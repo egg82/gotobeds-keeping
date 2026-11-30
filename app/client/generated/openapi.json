@@ -247,6 +247,7 @@
           "saves"
         ],
         "summary": "Get Save",
+        "description": "Through `load`, so a save a newer build last wrote answers 503 here as it will for its commands.",
         "operationId": "get_save_api_saves__save_id__get",
         "parameters": [
           {

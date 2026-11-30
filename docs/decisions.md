@@ -89,6 +89,16 @@ gives the ending more to read.
 
 - **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
 
+## The account is the browser
+
+No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,
+and a short transfer code, good once for ten minutes, joins another browser to it. A join merges the two accounts:
+the joining browser's saves move into the code's account, refused when together they would pass the cap on saves, so
+nothing is lost by joining. Sessions do not expire yet, and accounts left empty are not yet pruned.
+
+- **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
+  elsewhere to keep their saves.
+
 ## Achievements belong to the account, not the save
 
 They persist across playthroughs, so they double as the record of endings and ways seen. A locked one shows its title,

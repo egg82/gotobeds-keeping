@@ -49,10 +49,10 @@ def create_save(account: Account, svc: Svc, response: Response) -> SaveInfo:
 
 @router.get("/saves/{save_id}", response_model=SaveInfo, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
 def get_save(save_id: int, account: Account, svc: Svc) -> SaveInfo:
-    for info in [] if account is None else svc.saves.list(account):
-        if info.save_id == save_id:
-            return _info(info)
-    raise NotFound()
+    """Through `load`, so a save a newer build last wrote answers 503 here as it will for its commands."""
+    if account is None:
+        raise NotFound()
+    return _info(svc.saves.load(account, save_id).info)
 
 
 @router.delete("/saves/{save_id}", status_code=204, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})

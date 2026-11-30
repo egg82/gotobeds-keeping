@@ -66,7 +66,7 @@ def test_a_save_last_written_by_a_newer_build_is_a_503_for_an_older_one(db_url: 
             close()
     for release, status in ((4, 503), (5, 200), (6, 200)):
         client = make_client(release)
-        client.cookies.set("gotobeds_session", made.token, domain="testserver")
+        client.cookies.set("gotobeds_session", made.token)
         response = client.get(f"/api/saves/{save.save_id}")
         assert response.status_code == status, release
         if status == 503:

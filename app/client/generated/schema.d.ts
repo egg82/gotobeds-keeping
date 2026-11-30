@@ -103,7 +103,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Save */
+        /**
+         * Get Save
+         * @description Through `load`, so a save a newer build last wrote answers 503 here as it will for its commands.
+         */
         get: operations["get_save_api_saves__save_id__get"];
         put?: never;
         post?: never;
