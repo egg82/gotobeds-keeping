@@ -34,14 +34,20 @@ carried over, and a slot can be closed to the player (a sealed back room).
 The goal is fun, not playtime and not playing every day. A day is played only when something important or fun fills
 it, enough to make the whole day worth playing. Any other day passes as one line on the calendar. A small thing on its
 own (a regular, a rumour, an errand) never earns a played day; it rides along on a day that is already worth playing.
-Content marks which days are played, and passing a day is a cheap, first-class engine path, not an edge case.
 
-Skipping days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
-text: the calendar pages turn, the window changes season and weather, the shop's small details change, and the skip
-ends on one line in the shop's voice, never a system message. A skip never passes anything the player must act on: a
-deadline, a promise or an open commission falls on a played day or after the skip. The engine makes that hold by
-construction, since a day with something due is played whatever content marks, and the simulator checks it as an
-invariant.
+Days pass without play in two ways, both cheap, first-class engine paths, and neither may leave the player feeling
+cheated of time:
+
+- **A chapter skip**, made by the game: content places it between arcs, at a story beat, and it runs only when the
+  ledger is empty, with no open commission, promise or deadline. While anything is open the game never skips a day.
+  The engine refuses a chapter skip with anything open, and the simulator checks that as an invariant.
+- **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
+  the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
+  keeping is due Friday."), and what it shows comes true ("Every shown number comes true").
+
+Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
+text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
+one line in the shop's voice, never a system message.
 
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
