@@ -21,6 +21,10 @@ the grimoire, inspecting ingredients. Nobody waits with a patience meter, and no
 fast clicking, minigames included. Game time follows the story, never the wall clock, so there is no catch-up and no
 offline progress to compute.
 
+The days fall on a dated calendar, with weekdays and feast days that carry the story's visits and deadlines, and the
+game has a last day (the story bible's nine nights before Lady Day). A big job can run across slots and days, its hours
+carried over, and a slot can be closed to the player (a sealed back room).
+
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
 
@@ -73,11 +77,15 @@ player cares about.
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
-## Per-patron counts, no global meter
+## Per-patron trust, no global meter
 
-Each of the four patrons keeps their own count of how the player treated them. The ending reads those counts (the
-patron served most) and what the shopkeeper spent. Neglect changes what a patron says but never takes an earned bond
-away.
+Each of the four patrons keeps their own trust in the shopkeeper. Whoever trusts the shopkeeper most at the end decides
+the ending; what else the ending reads (each patron's progress through Ebba's notes, the kinds of working used, when a
+mixed ending plays) is the story bible's, and is carried here when the ending is built. Neglect changes what a patron
+says but never takes earned trust away.
+
+Superseded 2026-11-30: this section said "count" and "the patron served most"; the story bible names it trust and
+gives the ending more to read.
 
 - **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
 
