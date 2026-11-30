@@ -55,7 +55,7 @@ names them, never their values.
 
 Bought art (Time Fantasy and the other packs) never enters git, the image or any public place, because this repo and
 its image are public. It lives on an RWX assets volume at each site, mounted read-only by `web` and served at
-`/assets/` under versioned URLs. Git holds the code that cuts and picks it (`tools/assets/`<!--planned-->, ported from
+`/assets/` under versioned URLs. Git holds the code that cuts and picks it (`tools/assets/`, ported from
 the mock-up's cutting scripts), never its output; a seed script copies the cut set to each site's volume and checks
 file counts and bytes per kind. Small UI files (favicon, icons, the web font) stay in git. Before any art work, load
 the `sprite-catalog`<!--external--> skill. Intake of new packs follows the game-assets README on the NAS.

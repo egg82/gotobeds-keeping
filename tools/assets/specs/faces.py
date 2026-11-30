@@ -1,0 +1,19 @@
+"""Portraits: 48 px cells in 4-wide sheets; `char` is the sheet and `index` the cell, read left to right, top down."""
+from ..model import Cut, from_sheet
+from ..sheets import FACES
+
+FACE = 48
+PORTRAITS: dict[str, tuple[str, int]] = {
+    "bryony": ("char6", 1),
+    "kit": ("char1", 7),
+    "lettice": ("char3", 6),
+    "coldhythe": ("char2", 3),
+    "nan": ("char3", 1),  # the set's own older face, unedited: a hand-aged young face read as scarred
+}
+
+
+def cuts() -> list[Cut]:
+    return [
+        from_sheet(name, "faces", FACES.format(char), ((i % 4) * FACE, (i // 4) * FACE, FACE, FACE))
+        for name, (char, i) in PORTRAITS.items()
+    ]
