@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import type { StateView } from '../../src/api';
+import { counterFrom, hoursText } from '../../src/counter/facts';
+
+const base: StateView = {
+  save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
+  feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous',
+  slot: 'morning', slot_closed: false, hours_left: 4,
+};
+
+const counter = counterFrom(base);
+assert.equal(counter.day.weekday, 'Monday');
+assert.deepEqual(counter.day.villageNames, ['Carter']);
+assert.equal(counter.day.feast, 'Candlemas');
+assert.equal(counter.day.moon, 'Waning gibbous');
+assert.equal(counter.slot.label, 'Morning');
+assert.equal(counter.visitor, null, 'the API has no visits yet');
+assert.deepEqual(counter.supply, [], 'the API has no supply calendar yet');
+
+const bare = counterFrom({ ...base, feast: null, village_names: [], moon: null });
+assert.equal(bare.day.feast, null);
+assert.equal(bare.day.moon, null, 'an absent moon is never guessed');
+assert.equal(counterFrom({ ...base, moon: 'gibbous-ish' }).day.moon, null, 'a moon id the page does not know is drawn as absent');
+
+assert.equal(hoursText(counter.slot), '4 hours left');
+assert.equal(hoursText({ ...counter.slot, hoursLeft: 1 }), '1 hour left');
+assert.equal(hoursText({ ...counter.slot, hoursLeft: 0 }), '0 hours left');
+assert.equal(hoursText({ ...counter.slot, closed: true, hoursLeft: 0 }), 'Closed');

@@ -1,5 +1,5 @@
 import './style.css';
-import { FrontState } from './front';
+import { CounterState } from './counter/state';
 import { StateStack } from './shell/stack';
 
 try {
@@ -9,4 +9,5 @@ try {
 }
 const root = document.getElementById('game');
 if (root === null) throw new Error('index.html has no #game');
-new StateStack(root).push(new FrontState());
+const stack = new StateStack(root);
+stack.push(new CounterState(stack));
