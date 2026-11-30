@@ -51,7 +51,7 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 
 | System | Owns | Where | Pattern |
 |---|---|---|---|
-| Content loader and checks | Villagers, ingredients, cases, commissions, lines, the calendar, as data | `app/gotobeds_app/content/` | Type Object; the engine's pure parsers check it at load and in CI, the loader only reads files; reached as `Services.calendar` |
+| Content loader and checks | Villagers, ingredients, counter remedies, lines, visits, scenes, played days, cases and the calendar, as data | `app/gotobeds_app/content/`, `app/gotobeds_app/engine/content/` | Type Object; the engine's pure parsers (sharing `app/gotobeds_app/engine/fields.py`) read each kind, `check_content` checks across kinds (ids, speakers, outcomes, every case through the solver, placement), the loader only reads files; the calendar is reached as `Services.calendar` |
 | Simulator | Whether every shown number comes true and every case solves | | Module. Seeded players over the engine (`docs/engineering.md`, "Simulator") |
 
 ## The app
