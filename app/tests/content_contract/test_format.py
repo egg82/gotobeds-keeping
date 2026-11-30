@@ -83,6 +83,7 @@ BAD_TYPE: list[Case] = [
     (("visits", 0, "due_in_days"), True, "visits[0].due_in_days", "bad_type"),
     (("visits", 0, "request"), "ann_ask", "visits[0].request", "bad_type"),
     (("visits", 0, "request", 0), "", "visits[0].request[0]", "bad_type"),
+    (("visits", 0, "on_outcome", "o_tea", "line"), "", "visits[0].on_outcome.o_tea.line", "bad_type"),
     (("visits", 0, "request", 1), 4, "visits[0].request[1]", "bad_type"),
     (("visits", 0, "on_outcome"), [], "visits[0].on_outcome", "bad_type"),
     (("visits", 1, "offers"), "mint", "visits[1].offers", "bad_type"),

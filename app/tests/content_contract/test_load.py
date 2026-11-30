@@ -1,6 +1,7 @@
 """`load_content`: the files in a directory in, a checked `Library` out; and the shipped day-one data loads."""
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -30,7 +31,8 @@ def test_a_sound_directory_loads_into_a_library_of_content_cases_and_the_calenda
 def test_the_loaded_cases_are_read_only(tmp_path: Path) -> None:
     lib = load_content(write(data(), tmp_path), calendar())
     with pytest.raises(TypeError):
-        lib.cases["other"] = lib.cases["case_a"]  # type: ignore[index]
+        writable: Any = lib.cases
+        writable["other"] = lib.cases["case_a"]
 
 
 def test_each_kind_is_read_from_its_own_file(tmp_path: Path) -> None:

@@ -2,7 +2,7 @@
 uses, changes no problem and no parsed field."""
 import dataclasses
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -17,37 +17,43 @@ DECOYS = ["yawn", "trade", "diagnosis", "glad", "neutral", "worried", "sheepish"
 CALENDAR_IDS = {"carter", "market", "shop"}
 
 
+def is_dict(node: Any) -> bool:
+    return isinstance(node, dict)
+
+
+def is_list(node: Any) -> bool:
+    return isinstance(node, list)
+
+
+def dict_items(value: Any) -> list[tuple[Any, Any]]:
+    return list(value.items())
+
+
 def reword(node: Any) -> Any:
-    if isinstance(node, dict):
-        fields = cast(dict[str, Any], node)
+    if is_dict(node):
         return {k: ("shop yawn guided: bible, real_problem" if k in PROSE_KEYS and isinstance(v, str) else reword(v))
-                for k, v in fields.items()}
-    if isinstance(node, list):
-        items = cast(list[Any], node)
-        return [reword(x) for x in items]
+                for k, v in node.items()}
+    if is_list(node):
+        return [reword(x) for x in node]
     return node
 
 
 def ids_in(node: Any, found: list[str]) -> None:
-    if isinstance(node, dict):
-        fields = cast(dict[str, Any], node)
-        for k, v in fields.items():
+    if is_dict(node):
+        for k, v in node.items():
             if k in ("id", "outcome") and isinstance(v, str) and v not in found and v not in CALENDAR_IDS:
                 found.append(v)
             ids_in(v, found)
-    elif isinstance(node, list):
-        items = cast(list[Any], node)
-        for x in items:
+    elif is_list(node):
+        for x in node:
             ids_in(x, found)
 
 
 def rename(node: Any, mapping: dict[str, str]) -> Any:
-    if isinstance(node, dict):
-        fields = cast(dict[str, Any], node)
-        return {mapping.get(k, k): rename(v, mapping) for k, v in fields.items()}
-    if isinstance(node, list):
-        items = cast(list[Any], node)
-        return [rename(x, mapping) for x in items]
+    if is_dict(node):
+        return {mapping.get(k, k): rename(v, mapping) for k, v in node.items()}
+    if is_list(node):
+        return [rename(x, mapping) for x in node]
     return mapping.get(node, node) if isinstance(node, str) else node
 
 
@@ -80,8 +86,7 @@ def strip(value: Any) -> Any:
         seq: list[Any] = [*value]
         return [strip(v) for v in seq]
     if isinstance(value, Mapping):
-        pairs = cast(Mapping[Any, Any], value)
-        return {k: strip(v) for k, v in pairs.items()}
+        return {k: strip(v) for k, v in dict_items(value)}
     return value
 
 

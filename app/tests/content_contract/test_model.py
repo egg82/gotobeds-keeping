@@ -1,5 +1,6 @@
 """The parsed model: field values, defaults for the optional keys, and the derived `Line` and `Visit` views."""
 import dataclasses
+from typing import Any
 
 import pytest
 
@@ -95,6 +96,12 @@ def test_a_diagnosis_visits_optional_keys_default_to_unguided_no_due_date_no_ope
     assert (v.guided, v.due_in_days, v.opening) == (False, None, ())
 
 
+def test_a_diagnosis_visit_may_have_an_empty_opening_and_a_scene_no_lines() -> None:
+    d = put(put(data(), ("visits", 0, "opening"), []), ("scenes", 0, "lines"), [])
+    c = content(d)
+    assert c.visits[0].opening == () and c.scenes[0].lines == ()
+
+
 def test_a_trade_visit_carries_opening_offers_wants_and_empty_diagnosis_fields() -> None:
     v = content(data()).visits[1]
     assert (v.kind, v.villager, v.opening, v.offers, v.wants) == ("trade", "bo", ("bo_hi",), ("mint",), ("balm",))
@@ -174,10 +181,20 @@ def test_empty_played_and_unplaced_lists_parse() -> None:
 def test_values_are_frozen() -> None:
     c = content(data())
     with pytest.raises(dataclasses.FrozenInstanceError):
-        c.villagers[0].name = "x"  # type: ignore[misc]
+        setattr(c.villagers[0], "name", "x")
     with pytest.raises(dataclasses.FrozenInstanceError):
-        c.visits[0].guided = False  # type: ignore[misc]
+        setattr(c.visits[0], "guided", False)
     assert isinstance(c.villagers, tuple) and isinstance(c.lines, tuple) and isinstance(c.visits[0].request, tuple)
+
+
+def test_the_replies_and_the_slot_beats_cannot_be_changed_either() -> None:
+    c = content(data())
+    with pytest.raises(TypeError):
+        replies: Any = c.visits[0].on_outcome
+        replies["o_new"] = replies["o_tea"]
+    with pytest.raises(TypeError):
+        beats: Any = c.days.played[0].beats
+        beats[Slot.NIGHT] = ("x",)
 
 
 def test_parsing_does_not_change_the_input() -> None:
