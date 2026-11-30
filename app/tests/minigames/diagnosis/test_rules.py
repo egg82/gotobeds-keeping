@@ -1,4 +1,4 @@
-"""The rules: marks rule conditions out, the reading is live, a commit pays and gives."""
+"""The rules: marks rule conditions out, the reading is live, a commit gives the remedy."""
 import dataclasses
 
 import pytest
@@ -103,25 +103,27 @@ def committed(condition: str, remedy: str, **marks: str) -> Outcome:
     return commit(case, plan)
 
 
-def test_a_remedy_the_grimoire_does_not_give_for_the_condition_fizzles_for_free() -> None:
+def test_a_remedy_the_grimoire_does_not_give_for_the_condition_fizzles() -> None:
     out = committed("X", "r3")
-    assert out.kind == "fizzled" and dict(out.cost) == {}
+    assert (out.kind, out.condition, out.remedy) == ("fizzled", "X", "r3")
+    assert committed("Y", "r1").kind == "fizzled"
 
 
-def test_the_right_condition_with_a_treating_remedy_is_cured_and_pays_its_cost() -> None:
-    out = committed("X", "r1")
-    assert (out.kind, dict(out.cost)) == ("cured", {"years": 2})
-    assert dict(committed("X", "r2").cost) == {"sleep": 1}
+def test_a_fizzle_is_a_free_retry_and_changes_nothing() -> None:
+    case = base()
+    plan = pick_remedy(case, pick_condition(case, Plan(), "X"), "r3")
+    assert commit(case, plan).kind == "fizzled"
+    retry = pick_remedy(case, plan, "r1")
+    assert commit(case, retry).kind == "cured"
 
 
-def test_a_coherent_wrong_answer_worsens_and_still_pays() -> None:
+def test_the_right_condition_with_a_treating_remedy_is_cured() -> None:
+    assert committed("X", "r1").kind == "cured" == committed("X", "r2").kind
+
+
+def test_a_coherent_wrong_answer_worsens() -> None:
     out = committed("Y", "r3")
-    assert out.kind == "worsened" and out.condition == "Y" and out.remedy == "r3"
-    data = base_data()
-    data["remedies"][2]["cost"] = {"memories": 3}
-    case = case_from_data(data)
-    plan = pick_remedy(case, pick_condition(case, Plan(), "Y"), "r3")
-    assert dict(commit(case, plan).cost) == {"memories": 3}
+    assert (out.kind, out.condition, out.remedy) == ("worsened", "Y", "r3")
 
 
 def test_marks_do_not_change_the_verdict() -> None:

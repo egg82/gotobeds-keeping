@@ -34,7 +34,7 @@ def test_valid_data_loads_with_every_field() -> None:
     assert case.id == "base"
     assert [f.id for f in case.features] == ["a", "b", "c", "d"]
     assert case.condition("X").has["c"] == "either"
-    assert case.remedy("r1").cost == {"years": 2}
+    assert case.remedy("r1").outcome == "o1"
     assert case.treats["X"] == ("r1", "r2")
     assert case.truth["b"] == "no"
 
@@ -66,7 +66,7 @@ def test_an_unknown_nested_field_is_refused(path: list[Any], where: str) -> None
     (["features", 0, "name"], "features[0].name"),
     (["conditions", 0, "ends"], "conditions[0].ends"),
     (["conditions", 0, "has"], "conditions[0].has"),
-    (["remedies", 1, "cost"], "remedies[1].cost"),
+    (["remedies", 1, "outcome"], "remedies[1].outcome"),
 ])
 def test_a_missing_nested_field_is_refused(path: list[Any], where: str) -> None:
     assert refusal(mutated(path, DELETE)) == (where, "missing_field")
@@ -106,11 +106,11 @@ def test_duplicate_ids_are_refused(path: list[Any], where: str) -> None:
     assert refusal(mutated(path, first)) == (where, "duplicate_id")
 
 
-@pytest.mark.parametrize("bad", [-1, 1.5, "2", True])
-def test_a_cost_must_be_a_non_negative_int(bad: Any) -> None:
-    where, reason = refusal(mutated(["remedies", 0, "cost", "years"], bad))
-    assert where == "remedies[0].cost.years"
-    assert reason == ("bad_value" if bad == -1 else "bad_type")
+def test_an_outcome_must_be_a_non_empty_string_and_may_repeat() -> None:
+    assert refusal(mutated(["remedies", 0, "outcome"], "")) == ("remedies[0].outcome", "bad_type")
+    assert refusal(mutated(["remedies", 0, "outcome"], 3)) == ("remedies[0].outcome", "bad_type")
+    assert refusal(mutated(["remedies", 0, "cost"], {})) == ("remedies[0].cost", "unknown_field")
+    assert case_from_data(mutated(["remedies", 0, "outcome"], "o2")).remedy("r1").outcome == "o2"
 
 
 def test_an_empty_id_or_wrong_type_is_refused() -> None:

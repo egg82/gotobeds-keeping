@@ -38,21 +38,20 @@ class Condition:
 
 @dataclass(frozen=True)
 class Remedy:
-    """Something the shopkeeper can give. `cost` is what the working spends, by kind of cost (an id such as
-    `"years"`); it is paid on commit only, and a kind left out costs nothing."""
+    """Something the shopkeeper can give; front-counter remedies cost nothing. `outcome` is an opaque id naming the
+    story consequence of serving it, authored with the remedy: diagnosis never interprets it except to require that
+    winning remedies differ in it (solver check 4), and content keys flags on it."""
     id: str
     name: str
-    cost: Mapping[str, int]
-
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "cost", freeze(self.cost))
+    outcome: str
 
 
 @dataclass(frozen=True)
 class Case:
     """One customer's table. `treats[condition id]` is the remedy ids the grimoire says treat that condition (every
     condition has an entry, possibly empty). `truth[feature id]` is the customer's real mark for every feature; the
-    case is what the truth marks leave standing, never a stored answer. Build with `case_from_data`."""
+    one true condition is the one the truth marks leave standing, never a stored answer (`check_case` requires
+    exactly one). Build with `case_from_data`."""
     id: str
     features: tuple[Feature, ...]
     conditions: tuple[Condition, ...]

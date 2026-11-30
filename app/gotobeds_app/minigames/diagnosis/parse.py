@@ -4,11 +4,11 @@
 {"id": str,
  "features":   [{"id": str, "name": str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
- "remedies":   [{"id": str, "name": str, "cost": {cost kind: int >= 0}}, ...],
+ "remedies":   [{"id": str, "name": str, "outcome": str}, ...],
  "treats":     {condition id: [remedy id, ...]},
  "truth":      {feature id: "yes" | "no"}}
 ```
-Ids are non-empty strings, unique within their list. `has` and `truth` name every feature, `treats` every condition,
+Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every feature, `treats` every condition,
 and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
@@ -89,20 +89,6 @@ def _choice(data: Any, where: str, allowed: tuple[str, ...]) -> str:
     return data
 
 
-def _cost(data: Any, where: str) -> dict[str, int]:
-    if not _is_map(data):
-        raise CaseFormatError(where, "bad_type")
-    out: dict[str, int] = {}
-    for kind, n in data.items():
-        _text(kind, where)
-        if isinstance(n, bool) or not isinstance(n, int):
-            raise CaseFormatError(f"{where}.{kind}", "bad_type")
-        if n < 0:
-            raise CaseFormatError(f"{where}.{kind}", "bad_value")
-        out[kind] = n
-    return out
-
-
 def _features(data: Any) -> tuple[Feature, ...]:
     rows = _list(data, "features")
     if not rows:
@@ -137,8 +123,8 @@ def _remedies(data: Any) -> tuple[Remedy, ...]:
     out: list[Any] = []
     for i, row in enumerate(_list(data, "remedies")):
         w = f"remedies[{i}]"
-        r = _obj(row, w, ("id", "name", "cost"))
-        out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _cost(r["cost"], w + ".cost")))
+        r = _obj(row, w, ("id", "name", "outcome"))
+        out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["outcome"], w + ".outcome")))
     _unique([r.id for r in out], "remedies")
     return tuple(out)
 
