@@ -108,7 +108,8 @@ way. Each later puzzle adds one idea while the guide steps back. In play a minig
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
-grimoire fails visibly in the fiction and costs a retry.
+grimoire fails visibly in the fiction and costs a retry. The page gets only the grimoire's public table of a case;
+its truth and each remedy's `outcome` id stay on the server, since ids name the answer.
 
 A solver checks every case: it has few winning answers, no shortcut, and the answers that win differ in something the
 player cares about.
