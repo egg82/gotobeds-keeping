@@ -46,7 +46,12 @@ cheated of time:
   The engine refuses a chapter skip with anything open, and the simulator checks that as an invariant.
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
-  keeping is due Friday."), and what it shows comes true ("Every shown number comes true").
+  keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
+  played day: the engine refuses it, so the story's days are always played.
+
+On a played day the story's visits come to the counter one at a time. Letting a visitor go costs nothing and hides
+nothing: a commission stays on the ledger until its due day, shown with that date, and only then lapses; a trade
+visitor just leaves. Handing over a remedy is free; a trade states its hours.
 
 Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
 text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
