@@ -4,8 +4,7 @@ The inventory an agent checks before building something new (`CLAUDE.md`, the fi
 and which row below already answers that question? Extend or combine that system; add a row only when none fits, and
 say why in the issue's "Fits into:" line. Update this file in the same change that adds, merges or retires a system.
 
-Every row is planned from the design doc and Ostmere's inventory; none has code yet, so "Where" is empty until it
-does. Each cell is about a sentence; how a system works and why goes in `decisions.md`.
+Every row is planned from the design doc and Ostmere's inventory; "Where" stays empty until a row has code. Each cell is about a sentence; how a system works and why goes in `decisions.md`.
 
 ## What counts as a system
 
@@ -63,5 +62,5 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 | Accounts and sign-in | Who is asking | | Session from a device cookie, transfer code across devices (Ostmere's accounts) | Every request |
 | Achievements | What an account has earned, across playthroughs | | Module. Account-level, not save-level | The API after a command; the page's jar shelf |
 | Service locator | Which implementation answers each system | | Module. Service Locator with Null Object defaults | The systems above register here |
-| Logs and retention | What happened, and what piles up | | Module. One logfmt setup; writers delete past their limit | Every entry point |
+| Logs and retention | What happened, and what piles up | `app/gotobeds_app/logs.py` | Module. One logfmt setup; writers delete past their limit | Every entry point |
 | Page shell | The page's state and views; which build it runs | | Pushdown state stack (counter, back room, a minigame's surface, a sheet) | The browser |

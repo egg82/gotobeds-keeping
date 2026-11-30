@@ -1,0 +1,6 @@
+{
+  "include": ["gotobeds_app", "tests"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "strict",
+  "reportUnnecessaryTypeIgnoreComment": "error"
+}
