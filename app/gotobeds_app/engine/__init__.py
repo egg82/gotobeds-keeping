@@ -64,13 +64,25 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
 # Content
 
 Villagers, ingredients, counter remedies, lines, visits, scenes and the played days are immutable values built by `content_from_data`
-(format, `ContentFormatError(where, reason)` and every key: `content/__init__.py`). Nothing in the engine plays them yet.
+(format, `ContentFormatError(where, reason)` and every key: `content/__init__.py`).
+
+# The world, and visits
+
+`new_game`, `apply`, `replay` and `preview_wait` take a `World(calendar, content, cases)` (`world.py`; a case is a
+`Diagnosis`, which `gotobeds_app.content` builds) where the
+sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
+above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
+commands `Next`, `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
+deadlines are in `visits.py`. `counter(state, world)` is the beat at the counter. `State` also carries `beat`, `ledger`
+(of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
+`("next", {})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
+`from_wire` refusing them as it refuses the others.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, Wait, WaitFor, from_wire, to_wire
+from .commands import Command, EndSlot, Next, Serve, Trade, Wait, WaitFor, from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit,
@@ -80,11 +92,13 @@ from .content import (
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
-from .state import State
+from .state import Open, State
+from .visits import TRADE_HOURS, counter
+from .world import NO_CONTENT, Diagnosis, World
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "CONTENT_KINDS", "SLOT_HOURS", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",

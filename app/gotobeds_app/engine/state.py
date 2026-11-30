@@ -6,6 +6,13 @@ from .day import Slot
 
 
 @dataclass(frozen=True)
+class Open:
+    """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`."""
+    visit: str
+    due: int
+
+
+@dataclass(frozen=True)
 class State:
     seed: int
     day: int
@@ -18,6 +25,14 @@ class State:
     draws: tuple[tuple[str, int], ...] = ()
     """How many items each chance stream has drawn, as (stream, count) pairs sorted by stream; a stream never drawn
     is absent."""
+
+    beat: int = 0
+    """How many of the current slot's beats are behind the player; the next is the one at the counter (`visits.py`)."""
+    ledger: tuple["Open", ...] = ()
+    """Open commissions, in the order they opened."""
+    results: tuple[tuple[str, str], ...] = ()
+    """(beat id, result) for every beat concluded, in order: a remedy's `outcome` id, `"traded"`, `"left"`, `"seen"`,
+    or `"none"` for a commission whose deadline passed unserved."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
