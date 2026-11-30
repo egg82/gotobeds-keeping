@@ -1,0 +1,101 @@
+# Decisions
+
+**North star: a cozy front room, a tense back room, and a door the player chooses to walk through.** A single-player
+web game (PWA first) about keeping a missing partner's fen-village charm shop open by day and brewing forbidden things
+for desperate patrons by night. Played in sittings, not left running: game days pass only when the player spends them.
+
+The game design lives in the design doc (https://claude.ai/artifact/BBHDj4pSQ38nyPdA6FXHgc) and the story in the story
+bible (https://claude.ai/artifact/QxE5susjhirjYvgNyMwGw7; its Story tab is canonical, its Magic rules tab is for
+designers and writers). Where the bible and the design doc differ, the bible wins. This file holds the rules the code
+has to keep: each section states one, says why, and names what was rejected. When a design-doc rule is carried into
+code, its section lands here in the same change, and from then on this file wins where the two differ.
+
+A change of mind edits the section in place and leaves a dated "Superseded" note. Code and docs cite a decision by its
+heading, quoted after a mention of `decisions.md`.
+
+## Time is spent, never raced
+
+A day is a few big slots (morning at the counter, afternoon sourcing, night in the back room), and every commitment
+states its hours before the player commits: brewing, accepting a job, a trade. Looking costs nothing: talking, reading
+the grimoire, inspecting ingredients. Nobody waits with a patience meter, and nothing in the game is timed or rewards
+fast clicking, minigames included. Game time follows the story, never the wall clock, so there is no catch-up and no
+offline progress to compute.
+
+- **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
+  "busywork" complaints in the games that tried it.
+
+## The game is deterministic; chance decides flavour only
+
+A brew's outcome is fixed by what goes in, and every minigame case is a pure function of its pieces. Chance picks which
+villager comes in and what they say, through seeded shuffle bags drawn from one source per save; it never decides
+whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
+player's commands, so any save can be replayed exactly.
+
+- **Rejected:** dice on supply or brewing. A miss must trace to the player's scheduling or a gamble they chose.
+
+## Every shown number comes true
+
+A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
+holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
+rumour, and rumour is never presented as a promise. The simulator checks this as an invariant
+(`docs/engineering.md`, "Simulator").
+
+## Every option works as worded, and none is offered twice
+
+Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
+refused action pulses visually and never explains itself in text.
+
+## Choices are open sets
+
+The answer to a story puzzle lives in the ordinary verbs: what is brewed, which job is taken or dropped, who is told
+what, which payment is asked for. Being right never unlocks a special dialogue line or extra option, because a
+conspicuous choice gives the answer away. Content carries this as data: an offer's answers are the same kinds of verbs
+whether or not one of them is the clever one.
+
+## Behaviour keys on fields, never on words
+
+A villager's symptom, an ingredient's tags, a line's mood: anything the code acts on is an explicit field where the
+content is authored. Nothing matches words in natural-language text to decide behaviour.
+
+## Minigames teach by trying, not by text
+
+Each minigame's first appearance is a tiny, fully guided puzzle: each step allows exactly one action, the rest dimmed
+and inert, and each step says why in a few words, naming the rule that makes it necessary. Each later puzzle adds one
+idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
+a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
+everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
+for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
+grimoire fails visibly in the fiction and costs a retry.
+
+A solver checks every case: it has few winning answers, no shortcut, and the answers that win differ in something the
+player cares about.
+
+- **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
+  allowed any action taught nothing about cause and effect.
+
+## Per-patron counts, no global meter
+
+Each of the four patrons keeps their own count of how the player treated them. The ending reads those counts (the
+patron served most) and what the shopkeeper spent. Neglect changes what a patron says but never takes an earned bond
+away.
+
+- **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
+
+## Achievements belong to the account, not the save
+
+They persist across playthroughs, so they double as the record of endings and ways seen. A locked one shows its title,
+never its condition. No hint the design depends on lives only in an achievement.
+
+## Real art only
+
+Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
+In-game text uses the pixel font Pixelify Sans, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+The bought art never enters git or a public image (`docs/engineering.md`, "Assets").
+
+- **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
+
+## LLM-written lines follow Ostmere's writer rules, if any ship
+
+Open whether any runtime lines are generated. If they are: code makes every choice first and passes facts as
+attributes, rates come from seeded rolls in code (never "sometimes" in a prompt), a failure falls back to an authored
+line, and a daily budget caps the cost. A line ships only if it is true in every state it can fire in.

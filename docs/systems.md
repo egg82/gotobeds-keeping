@@ -1,0 +1,67 @@
+# Systems
+
+The inventory an agent checks before building something new (`CLAUDE.md`, the fit pass): what kind of thing is this,
+and which row below already answers that question? Extend or combine that system; add a row only when none fits, and
+say why in the issue's "Fits into:" line. Update this file in the same change that adds, merges or retires a system.
+
+Every row is planned from the design doc and Ostmere's inventory; none has code yet, so "Where" is empty until it
+does. Each cell is about a sentence; how a system works and why goes in `decisions.md`.
+
+## What counts as a system
+
+A **system** sits behind the service locator, so its implementation can be swapped: a Null Object for tests and
+tools, a fast stand-in for the simulator. That costs an interface and a registration, so a thing earns it only by
+passing all four:
+
+1. **Many callers, across packages.** One caller is a function call.
+2. **One question, behind a narrow interface.** If the interface keeps widening, it is two systems.
+3. **A second implementation is plausible.** A null, an A/B rule, a faster variant.
+4. **It owns a policy or state**, not a data shape.
+
+Rows that fail the test are still listed, marked Module or Data, so the next agent finds them.
+
+## The engine
+
+Pure Python, stdlib only, no clock or I/O: it takes a save's seed and command log and returns the state.
+
+| System | Owns | Where | Pattern | Who asks, how |
+|---|---|---|---|---|
+| Day and slots | Which slot it is, how many hours are left, what a commitment costs | | Module. Discrete steps advanced only by commands | Every command |
+| Commands | What the player did, in order; replay | | Command; the save is seed plus log (Ostmere's journal, simplified: no catch-up) | The API, one command per action |
+| Chance | Which villager comes in and what they say | | Seeded shuffle bags from one source per save | Day and slots, Commissions |
+| Supply calendar | What arrives when; the two certain days and the rumours | | Module. Schedule computed from content and accepted work | Commissions, the page's calendar |
+| Commissions | Accepted promises, deadlines, what a miss does | | Module. Promise objects pinned to the wall | Day and slots, Patrons |
+| Patrons | Each patron's count, and which ending the counts reach | | Module. Per-patron counters read by the ending | Commissions, Endings |
+| Grimoire | What the player knows, and the gaps it shows | | Module. Facts with sources, written once (Ostmere's journal rule) | Diagnosis, the page |
+| Costs | What the shopkeeper has spent (memories, years, sleep) | | Module | Workings, Endings |
+
+## Minigames
+
+One pure rules module each, its solver beside it; each case is data (pieces, goal, the readings it must show).
+
+| Minigame | Verb | Where | Pattern |
+|---|---|---|---|
+| Diagnosis chart | reading a customer's symptoms onto the chart | | Rules + solver; the customer is the start point, ingredients push along their tags |
+| Witch bottle | an asking: layers acting on the layer beneath | | Rules + solver |
+| Ring threading | a keeping: charms acting on their neighbours | | Rules + solver |
+| Unthreading | an unkeeping: a cascade of removals from a ring | | Rules + solver |
+| Forgetting | fire spreading through a bound bundle | | Rules + solver |
+| Guided first puzzle | one allowed action per step, and why | | Data. A lesson script per minigame over its real controls (`decisions.md`, "Minigames teach by trying, not by text") |
+
+## Content
+
+| System | Owns | Where | Pattern |
+|---|---|---|---|
+| Content loader and checks | Villagers, ingredients, cases, commissions, lines, as data | | Type Object; checks run at load and in CI |
+| Simulator | Whether every shown number comes true and every case solves | | Module. Seeded players over the engine (`docs/engineering.md`, "Simulator") |
+
+## The app
+
+| System | Owns | Where | Pattern | Who asks, how |
+|---|---|---|---|---|
+| Saves | Several per account, each a seed plus command log, written forward only | | Event log plus snapshots (Ostmere's saves) | The API, behind the locator (null: no database) |
+| Accounts and sign-in | Who is asking | | Session from a device cookie, transfer code across devices (Ostmere's accounts) | Every request |
+| Achievements | What an account has earned, across playthroughs | | Module. Account-level, not save-level | The API after a command; the page's jar shelf |
+| Service locator | Which implementation answers each system | | Module. Service Locator with Null Object defaults | The systems above register here |
+| Logs and retention | What happened, and what piles up | | Module. One logfmt setup; writers delete past their limit | Every entry point |
+| Page shell | The page's state and views; which build it runs | | Pushdown state stack (counter, back room, a minigame's surface, a sheet) | The browser |

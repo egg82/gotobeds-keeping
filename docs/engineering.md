@@ -1,0 +1,172 @@
+# Engineering
+
+How the code is built and shipped. Ostmere (https://github.com/egg82/ostmere) is the owner's earlier agent-built game
+on the same stack and the same two clusters; each rule below is one it learned, so here it holds from the first line
+of code. Game rules are in `decisions.md`.
+
+Nothing is built yet. Paths below marked `<!--planned-->` are where the code will go; the doc-citation gate, once it
+exists, fails a planned path that has appeared and an unmarked one that hasn't.
+
+## Shape: API first, one image, pods split by what scales
+
+The game is a server-authoritative API with the page as one client of it. Every player action is an HTTP call that
+the server validates against the rules and records; the page draws what the API returns and never decides an outcome
+itself. The contract is `openapi.json`, committed, and the client's types are generated from it; CI fails when the
+two drift.
+
+One container image, several commands, each run by its own Kubernetes workload so each scales on its own:
+
+| Workload | Command | Scales on | Notes |
+|---|---|---|---|
+| `api` Deployment | `python -m gotobeds_app.api` | requests | Stateless; replicas behind the gateway. Holds no shared state in process memory. |
+| `web` Deployment | `python -m gotobeds_app.web` | page loads | Serves the page bundle and the assets volume (read-only). The only workload that mounts the volume. |
+| `migrate` init container | `python -m gotobeds_app.db migrate` | n/a | Runs before `api` starts, from the same image. |
+| `jobs` | `python -m gotobeds_app.jobs <name>` | work queued | A worker Deployment or CronJob, added only when the first background work exists (retention, LLM lines if any). A job claims its work in Postgres before doing it. |
+
+The web process only answers requests: no background loops in `api` or `web`. A new kind of work that would grow on
+its own gets its own command and workload rather than a thread inside one that exists.
+
+## Two sites, one database
+
+The game runs at two sites (two clusters) at once, as Ostmere does, against one writable Postgres replicated between
+them. Each site's pods list both database hosts, their own site's first; libpq keeps the writable one. A failover
+turns the old primary read-only, so a request that meets one is replayed once or answered 503; Ostmere's design and
+what it rejected are in its `docs/decisions/saves.md`<!--external-->, and the code ports with the database layer.
+
+During a deploy the old and new builds answer at once and the gateway balances per request. So every response names
+its build in a header, the page loads only its own build's bundle, a save is written by one request at a time and only
+forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
+
+Test fixtures name sites `site-a` and `site-b`, never a real one.
+
+## The pipeline
+
+Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
+every job the run was meant to run passed. `.github/workflows/ci.yml`<!--planned--> runs tests (on a `postgres:18`
+service, production's version), strict pyright, the client's build and tests, the structural gates and an image build.
+A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
+
+On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
+`ghcr.io/egg82/gotobeds-keeping`. Flux image automation in the cluster repo picks the newest `main-` tag and rolls
+both sites. Secrets live in the cluster's secret store, read by External Secrets, never in either repo; the workflow
+names them, never their values.
+
+## Assets
+
+Bought art (Time Fantasy and the other packs) never enters git, the image or any public place, because this repo and
+its image are public. It lives on an RWX assets volume at each site, mounted read-only by `web` and served at
+`/assets/` under versioned URLs. Git holds the code that cuts and picks it (`tools/assets/`<!--planned-->, ported from
+the mock-up's cutting scripts), never its output; a seed script copies the cut set to each site's volume and checks
+file counts and bytes per kind. Small UI files (favicon, icons, the web font) stay in git. Before any art work, load
+the `sprite-catalog`<!--external--> skill. Intake of new packs follows the game-assets README on the NAS.
+
+## Patterns
+
+The aim behind every rule: **make bugs hard to create and easy to find.** Nystrom's *Game Programming Patterns*
+(gameprogrammingpatterns.com: read the chapter, not a summary) and the Gang of Four apply; judging the fit matters more
+than the pattern.
+
+- **Fit pass before a new kind of thing** (a system, new data, a new roll or schedule): what is it an instance of,
+  which row of `docs/systems.md` already does that, and how do games usually solve it? Extend or combine; build new
+  only when nothing fits, and say why on the issue's "Fits into:" line. Tweaks to lines, art and numbers need none.
+- **The usual shapes here:** Command for player actions (a save is its seed plus the command log, so replay and the
+  simulator come free); Type Object and data files for content (a new villager, ingredient or case is data, not a
+  class); one pure rules module per minigame with its solver beside it; seeded shuffle bags from one source per save.
+- **Shared systems sit behind a service locator** with Null Object defaults, from the first one.
+- **Don't:** singletons or module globals for shared systems; god objects; inheritance trees for content kinds;
+  behaviour decided by matching words in text.
+
+## How code gets written
+
+Agents write most of this code, and measured evidence says prompting doesn't stop agent code from eroding; only
+structural checks hold. So:
+
+- **A rule that can be a gate is one.** A gate checks structure (paths, symbols, ids, explicit fields), never the
+  wording of prose.
+- **Every gate proves it can fail** in the change that adds it (a planted violation goes red), and asserts it scanned
+  a non-empty input.
+- **Every defect becomes a permanent guard**: the fix lands with the test that would have caught it.
+- **Tests come from a different agent than the code**, written from the contract, and are proven able to fail.
+- **Structure and behaviour in separate commits.** A move or port lands byte-identical first.
+- **Comments where an implementer needs them**: API surfaces carry their contract; implementation code only the rare
+  "looks optimizable but isn't, because…". History goes in the commit and `decisions.md`.
+- **Reviewers look for correctness and contract gaps only**, never "anything that could be better".
+- **The orchestrator edits the shared single-file docs** (`systems.md`, `decisions.md`, `CLAUDE.md`, this file) from
+  the doc deltas its writers report.
+
+## Structural gates
+
+They arrive with the first code, and a new repo starts with every held list empty: nothing is grandfathered, so a
+violation is fixed, never ledgered. `app/tools/gates.sh`<!--planned--> runs every row.
+
+| Gate | Limit |
+|---|---|
+| file size (Python and client source) | 300 lines |
+| function size (Python and client) | 80 lines |
+| directory width | 20 files per directory |
+| package boundaries | package-to-package imports; a new edge fails until added to `ALLOWED`; the engine and the minigame rules import nothing but themselves and the stdlib |
+| suppressions | none allowed without a rule name and a ` -- reason` on the line |
+| doc citations | backticked paths in this file and `systems.md` resolve, or carry `<!--planned-->` |
+| OpenAPI drift | the committed `openapi.json` and generated client types match the app |
+| household names | no tracked file names the household (names from a CI secret; skips locally) |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling) |
+| CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
+
+**Never raise a limit or loosen a check to get a change through; split, reduce or report.**
+
+## Scope and test budget
+
+A single-player web game with an API, played in sittings. **A pull request's CI takes about 5 minutes of wall clock**,
+a docs-only one about a minute; each job's `timeout-minutes` is its budget. A unit test costs milliseconds. Locally,
+and in every subagent, run the tests a change touches plus the gates; CI runs the rest.
+
+Test depth follows risk:
+
+| Tier | Code | Tests |
+|---|---|---|
+| Logic | the engine (day, slots, commands, replay), minigame rules and solvers, the content loader and its checks, saves, anything that can lose progress | behaviour-level, written first, blind where it is a contract |
+| Glue | routes, registrations, config | one smoke test per entry point |
+| Page | screens and components | render and look; no snapshot assertions |
+| Tools | one-off scripts | none |
+
+## Simulator
+
+Plays the content through the engine with seeded players. It fails only on invariants: a commission whose ingredient
+never arrives in its window, a case with no solution or with a shortcut, a calendar date that doesn't hold, a
+softlock. Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. A pull
+request plays the days it touches; the nightly plays everything.
+
+## Rules from day one
+
+- **Postgres 18 from the first table**, C collation. SQL lives only in `db/`, through SQLAlchemy Core into typed
+  records; the schema changes only by a new Alembic revision, expand-then-contract, since the build already running
+  must still work on the new schema.
+- **Typed and checked.** Pyright strict on every Python package; the client is TypeScript from its first file, bundled,
+  with API types generated from `openapi.json`.
+- **One injectable clock.** Never `now()` in SQL or in game logic; game time is the save's own, advanced by commands.
+- **Accounts are the game's own**: an anonymous cookie session per browser, joined across devices by a transfer code
+  (Ostmere's design). No external sign-in.
+- **A value the server and the page both need lives in one data file**, or the server serves it.
+- **Generated files never share a directory with hand-edited ones.**
+- **A long cache only on a URL that changes with its content.**
+- **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
+- **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
+  failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
+  writer enforces.
+
+## Shared machines
+
+The host, the CI runners and both clusters are shared with other sessions and the household's services. Before a
+suite, a test container, a pipeline or an API burst, check who else is busy (method in the `fanout-craft` skill,
+`references/shared-resources.md`<!--external-->).
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Repo, CI, queue | GitHub; the queue is the Gotobed's Keeping: Work board, https://github.com/users/egg82/projects/4 |
+| Design doc | https://claude.ai/artifact/BBHDj4pSQ38nyPdA6FXHgc |
+| Story bible | https://claude.ai/artifact/QxE5susjhirjYvgNyMwGw7 |
+| Minigame mock-ups (logic and solver to port) | https://claude.ai/artifact/5TDS1JnQuVUQ8q4m13XUy9, source outside the repo |
+| Screen mock-ups with the real art | https://claude.ai/artifact/HuV3YhhEYW8UPM4hvZKR2K, source and cutting scripts outside the repo |
+| Deploy | the cluster repo, via Flux, at both sites |

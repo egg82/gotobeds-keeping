@@ -1,0 +1,20 @@
+# Gotobed's Keeping
+
+A single-player game for the browser. You keep your missing partner's charm shop open in a fen village: by day,
+villagers bring small troubles to the counter; by night, desperate patrons ask for forbidden things in the back room,
+each one a glimpse of how far you might go to bring your partner back.
+
+Nothing is playable yet. It's a one-person project, made mostly with Claude Code and published as it stands.
+
+---
+
+# For developers
+
+- `docs/decisions.md`: the rules the game keeps, and where the full design lives.
+- `docs/engineering.md`: how the code is built, split into pods, and deployed to two sites.
+- `docs/systems.md`: the planned systems.
+- Work is tracked on the project board: https://github.com/users/egg82/projects/4
+
+The art comes from bought asset packs and is not in this repository; the game serves it from a separate volume.
+
+Licensed under the GNU Affero General Public License v3.0 (`LICENSE`).
