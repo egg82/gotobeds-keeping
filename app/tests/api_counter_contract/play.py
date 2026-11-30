@@ -1,0 +1,56 @@
+"""A client and a save, playing day one over HTTP only."""
+import json
+from collections.abc import Callable, Mapping
+from pathlib import Path
+
+from httpx2 import Response
+from fastapi.testclient import TestClient
+
+W = {"Origin": "https://testserver"}
+Maker = Callable[[int], TestClient]
+DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
+CASE = "bryony_gran_tired"
+VISIT_REAL = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+
+
+class Play:
+    """One save. `log` is the command count the page last saw, so `send` is the page's own next command."""
+
+    def __init__(self, client: TestClient, save_id: int) -> None:
+        self.client, self.save_id, self.log = client, save_id, 0
+
+    def send(self, kind: str, payload: Mapping[str, object] | None = None, after: int | None = None) -> Response:
+        body = {"after": self.log if after is None else after, "kind": kind, "payload": payload or {}}
+        sent = self.client.post(f"/api/saves/{self.save_id}/commands", headers=W, json=body)
+        if sent.status_code == 200:
+            self.log += 1
+        return sent
+
+    def state(self) -> Response:
+        return self.client.get(f"/api/saves/{self.save_id}/state")
+
+
+def start(make_client: Maker) -> Play:
+    client = make_client(1)
+    return Play(client, client.post("/api/saves", headers=W).json()["save_id"])
+
+
+def another_save(play: Play) -> Play:
+    return Play(play.client, play.client.post("/api/saves", headers=W).json()["save_id"])
+
+
+def outcome_ids() -> set[str]:
+    """Every remedy story outcome id the shipped visits key their consequences on."""
+    visits = json.loads((DATA / "visits.json").read_text())
+    return {key for visit in visits for key in visit.get("on_outcome", {})}
+
+
+type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
+
+
+def keys_anywhere(value: Json) -> set[str]:
+    if isinstance(value, dict):
+        return set(value) | {k for v in value.values() for k in keys_anywhere(v)}
+    if isinstance(value, list):
+        return {k for v in value for k in keys_anywhere(v)}
+    return set()
