@@ -15,12 +15,12 @@ def _tables(url: str) -> set[str]:
 def test_migrate_builds_the_schema_and_runs_again_harmlessly(impl_url: str):
     migrate(impl_url)
     migrate(impl_url)
-    assert {"accounts", "sessions", "transfer_codes", "saves", "save_commands", "alembic_version"} <= _tables(impl_url)
+    assert {"accounts", "sessions", "transfer_codes", "saves", "save_commands", "tries", "alembic_version"} <= _tables(impl_url)
 
 
 def test_two_pods_migrating_at_once_take_turns(impl_url: str):
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     errors: list[BaseException] = []
 
     def run() -> None:

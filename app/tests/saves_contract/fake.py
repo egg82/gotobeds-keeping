@@ -105,7 +105,7 @@ class FakeAccounts:
         self.s.sessions[token] = account_id
         return token
 
-    def create(self) -> NewAccount:
+    def create(self, client: str | None = None) -> NewAccount:
         with self.s.lock:
             self.s.accounts += 1
             return NewAccount(self.s.accounts, self._session(self.s.accounts))
@@ -121,7 +121,7 @@ class FakeAccounts:
             self.s.codes[raw] = Code(account_id, self.clock().timestamp() + CODE_TTL_S)
             return NewCode(f"{raw[:4]}-{raw[4:]}", CODE_TTL_S)
 
-    def join(self, token: str | None, code: str) -> Joined:
+    def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
         with self.s.lock:
             entry = self.s.codes.get("".join(ch for ch in code.upper() if ch.isalnum()))
             if entry is None or entry.expires < self.clock().timestamp():

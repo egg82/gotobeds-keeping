@@ -35,4 +35,10 @@ def current(request: Request, response: Response, svc: Svc) -> int | None:
     return account_id
 
 
+def client_address(request: Request) -> str:
+    """The client's address as uvicorn's proxy headers left it (`proxy_headers=True` in __main__.py, trusting
+    X-Forwarded-For only from the IPs in FORWARDED_ALLOW_IPS), for the account limits only; never logged."""
+    return request.client.host if request.client else ""
+
+
 Account = Annotated[int | None, Depends(current)]
