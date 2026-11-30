@@ -11,7 +11,7 @@ appeared and an unmarked one that hasn't.
 
 The game is a server-authoritative API with the page as one client of it. Every player action is an HTTP call that
 the server validates against the rules and records; the page draws what the API returns and never decides an outcome
-itself. The contract is `app/client/generated/openapi.json`<!--planned-->, committed, and the client's types are generated from it; CI fails when the
+itself. The contract is `app/client/generated/openapi.json`, committed, and the client's types are generated from it; CI fails when the
 two drift.
 
 One container image, several commands, each run by its own Kubernetes workload so each scales on its own:

@@ -63,4 +63,4 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 | Achievements | What an account has earned, across playthroughs | | Module. Account-level, not save-level | The API after a command; the page's jar shelf |
 | Service locator | Which implementation answers each system | | Module. Service Locator with Null Object defaults | The systems above register here |
 | Logs and retention | What happened, and what piles up | `app/gotobeds_app/logs.py` | Module. One logfmt setup; writers delete past their limit | Every entry point |
-| Page shell | The page's state and views; which build it runs | | Pushdown state stack (counter, back room, a minigame's surface, a sheet) | The browser |
+| Page shell | The page's state and views; which build it runs | `app/client/src/shell/stack.ts` | Pushdown state stack (counter, back room, a minigame's surface, a sheet) | The browser |

@@ -1,6 +1,6 @@
 # CI for Gotobed's Keeping, inside the budget in docs/engineering.md ("Scope and test budget";
 # app/tests/gates/test_ci_budget.py checks it). A pull request that changes code runs the suite with every structural
-# gate, strict pyright and the app image; one that changes only docs runs `docs`. `ci-ok` is the one check branch
+# gate, strict pyright, the client and the app image; one that changes only docs runs `docs`. `ci-ok` is the one check branch
 # protection requires. On main the image is pushed by digest, and `release` tags it `main-<sha8>-<commit ts>`, the tag
 # Flux image automation sorts on, once `ci-ok` is green. Pull requests build the image and push nothing.
 
@@ -108,6 +108,33 @@ jobs:
       - working-directory: app
         run: pyright
 
+  # The client (app/client/): its generated types in step with the committed contract (the contract's own match with
+  # the api is app/tests/gates/test_openapi_drift.py, in `tests`), strict tsc, its tests and gates, and the bundle.
+  client:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    defaults:
+      run:
+        working-directory: app/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Generated types match the contract (on drift, run npm run types)
+        run: |
+          npx openapi-typescript generated/openapi.json -o "$RUNNER_TEMP/schema.d.ts"
+          diff generated/schema.d.ts "$RUNNER_TEMP/schema.d.ts"
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: test -s build/game.js && test -s build/game.css
+
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
   app-image:
@@ -150,7 +177,7 @@ jobs:
   # unless every job this run was meant to run succeeded and every other one was skipped.
   ci-ok:
     if: always()
-    needs: [changes, docs, tests, pyright, app-image]
+    needs: [changes, docs, tests, pyright, client, app-image]
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -160,7 +187,7 @@ jobs:
         run: |
           echo "$NEEDS" | jq -c 'map_values(.result)'
           echo "$NEEDS" | jq -e --arg code "$CODE" '
-            (["changes"] + (if $code == "true" then ["tests", "pyright", "app-image"] else ["docs"] end)) as $wanted
+            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "app-image"] else ["docs"] end)) as $wanted
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null

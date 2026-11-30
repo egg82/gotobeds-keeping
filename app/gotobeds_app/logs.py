@@ -6,21 +6,24 @@ Call sites say `logs.info(log, "app.start", build=version)`; a field is an id, a
 Never in a line: player text, client addresses, keys, tokens, cookies. An exception is written as its type chain and
 frames, never its message, since a message can carry any of those. `tag()` stands in for a value only ever compared."""
 
+import contextvars
 import hashlib
 import logging
 import os
 import re
 import sys
+import time
 import traceback
 from collections.abc import Mapping
 from datetime import datetime, timezone
 from types import TracebackType
-from typing import final
+from typing import Any, final
 
-_QUIET = ("urllib3", "httpx", "httpcore", "asyncio")  # their own lines carry URLs: warnings only
+_QUIET = ("urllib3", "httpx", "httpx2", "httpcore", "asyncio")  # their own lines carry URLs: warnings only
 _MAX = 300
 _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 _NAMED = {"\n": "\\n", "\r": "\\r", "\t": "\\t"}
+_PROBES = ("/healthz", "/webz")  # not worth a line each
 
 
 def tag(value: object) -> str:
@@ -92,8 +95,43 @@ class _Stdout(logging.Handler):
             self.handleError(record)
 
 
+_started: contextvars.ContextVar[float | None] = contextvars.ContextVar("request_started", default=None)
+
+
+class RequestClock:
+    """Starts the clock the access line reads: uvicorn writes that line from inside the app's own call, once the
+    response is complete, so the time since this middleware took the request is the request's server time."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope["type"] == "http":
+            _started.set(time.perf_counter())
+        await self.app(scope, receive, send)
+
+
+class Access(logging.Filter):
+    """Uvicorn's access line as an event: method, path, status and ms; no client address, no query string; probes
+    dropped."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = record.args
+        if not isinstance(args, tuple) or len(args) != 5:
+            return True
+        _, method, target, _, status = args
+        path = str(target).split("?", 1)[0]
+        if path in _PROBES:
+            return False
+        t0 = _started.get()
+        record.msg, record.args = "http.request", None
+        ms = None if t0 is None else int((time.perf_counter() - t0) * 1000)
+        record.fields = {"method": method, "path": path, "status": status, "ms": ms}
+        return True
+
+
 def setup(env: Mapping[str, str] = os.environ) -> None:
-    """Idempotent. Level from LOG_LEVEL (default info)."""
+    """Idempotent. Level from LOG_LEVEL (default info). Uvicorn's own loggers write through the same handler."""
     level = logging.getLevelNamesMapping().get((env.get("LOG_LEVEL") or "info").strip().upper(), logging.INFO)
     root = logging.getLogger()
     if not any(isinstance(h, _Stdout) for h in root.handlers):
@@ -101,6 +139,13 @@ def setup(env: Mapping[str, str] = os.environ) -> None:
         h.setFormatter(Logfmt())
         root.addHandler(h)
     root.setLevel(level)
+    for name in ("uvicorn", "uvicorn.error", "uvicorn.access"):
+        lg = logging.getLogger(name)
+        lg.handlers.clear()
+        lg.propagate = True
+    access = logging.getLogger("uvicorn.access")
+    if not any(isinstance(f, Access) for f in access.filters):
+        access.addFilter(Access())
     for name in _QUIET:
         logging.getLogger(name).setLevel(max(level, logging.WARNING))
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Gotobed's Keeping</title>
+<meta name="description" content="Keep your missing partner's charm shop open in a fen village.">
+<script>
+// A deploy rolls with two builds serving at once, so this page may come from one and its bundle be asked of the other,
+// which answers 404 (the bundle's path names its build). The first failure reloads after two seconds, when one build
+// likely serves everything; after that a visible tab retries every thirty seconds. main.ts clears the mark once booted.
+function bootFailed() {
+  if (window.gotobedsBootFailed) return;
+  window.gotobedsBootFailed = true;
+  var first = false;
+  try { first = sessionStorage.getItem("gotobeds.boot.reloaded") !== "1"; if (first) sessionStorage.setItem("gotobeds.boot.reloaded", "1"); } catch (_) { first = false; }
+  var again = function () {
+    if (document.visibilityState !== "visible") { setTimeout(again, 30000); return; }
+    fetch(location.href, { cache: "no-store" }).then(function (r) { if (r.ok) location.reload(); else setTimeout(again, 30000); },
+                                                     function () { setTimeout(again, 30000); });
+  };
+  setTimeout(again, first ? 2000 : 30000);
+}
+</script>
+<link rel="stylesheet" href="/build/{{build}}/game.css" onerror="bootFailed()">
+<script type="module" src="/build/{{build}}/game.js" onerror="bootFailed()"></script>
+</head>
+<body>
+<main id="game"></main>
+</body>
+</html>
