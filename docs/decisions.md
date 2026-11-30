@@ -126,7 +126,10 @@ gives the ending more to read.
 No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,
 and a short transfer code, good once for ten minutes, joins another browser to it. A join merges the two accounts:
 the joining browser's saves move into the code's account, refused when together they would pass the cap on saves, so
-nothing is lost by joining. Sessions do not expire yet, and accounts left empty are not yet pruned.
+nothing is lost by joining. Sessions do not expire yet. A client may make ten new accounts and ten code guesses an
+hour, each counted under a keyed hash of its address, never the address itself. An account a week old with no save,
+no session or code from the last week is deleted by the next new account's writer. Once achievements exist, holding
+one spares an account too, or deleting a last save would take them with it.
 
 - **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
   elsewhere to keep their saves.

@@ -16,8 +16,9 @@ from ..db import codes as code_rows
 from ..db import failover, unit
 from ..db import saves as save_rows
 from ..saves.interface import MAX_SAVES
-from . import codes
-from .interface import CODE_TTL_S, AccountsUnavailable, BadCode, Joined, JoinRefused, NewAccount, NewCode
+from . import codes, limits
+from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinRefused,
+                        NewAccount, NewCode)
 
 log = logging.getLogger("gotobeds.accounts")
 TRIES = 5   # fresh codes tried when one's hash is already stored
@@ -32,18 +33,22 @@ def _unavailable() -> AccountsUnavailable:
 
 
 class PgAccounts:
-    def __init__(self, engine: Engine, clock: Clock, join_key: bytes = b"") -> None:
+    def __init__(self, engine: Engine, clock: Clock, join_key: bytes = b"", rate_key: bytes = b"") -> None:
         self._engine = engine
         self._clock = clock
         self._key = join_key
+        self._rate_key = rate_key
 
-    def create(self) -> NewAccount:
+    def create(self, client: str | None = None) -> NewAccount:
         token = secrets.token_urlsafe(32)
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
             now = self._clock()
+            if client is not None:
+                limits.take(conn, limits.NEW_ACCOUNT, limits.client_key(self._rate_key, client), now)
+            pruned = rows.prune_unused(conn, now - timedelta(seconds=PRUNE_AFTER_S), PRUNE_BATCH)
             account_id = rows.create_account(conn, now)
             rows.insert_session(conn, account_id, token_hash(token), now)
-        logs.info(log, "account.created", account=account_id)
+        logs.info(log, "account.created", account=account_id, pruned=pruned)
         return NewAccount(account_id=account_id, token=token)
 
     def who(self, token: str) -> int | None:
@@ -61,7 +66,10 @@ class PgAccounts:
                     return NewCode(code=codes.shown(typed), expires_in_s=CODE_TTL_S)
         raise RuntimeError("no free transfer code in %d tries" % TRIES)
 
-    def join(self, token: str | None, code: str) -> Joined:
+    def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
+        if client is not None:
+            with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+                limits.take(conn, limits.CODE_GUESS, limits.client_key(self._rate_key, client), self._clock())
         typed = codes.normal(code)
         if typed is None:
             raise BadCode()

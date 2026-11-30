@@ -41,6 +41,16 @@ saves = Table(
     Index("saves_account_id_created_at", "account_id", "created_at", "id"),
 )
 
+tries = Table(
+    "tries", metadata,
+    Column("id", BigInteger, Identity(always=True), primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("who", LargeBinary, nullable=False),
+    Column("at", DateTime(timezone=True), nullable=False),
+    Index("tries_kind_who_at", "kind", "who", "at"),
+    Index("tries_kind_at", "kind", "at"),
+)
+
 save_commands = Table(
     "save_commands", metadata,
     Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), primary_key=True),

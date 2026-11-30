@@ -3,9 +3,9 @@
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel
 
-from .errors import ApiError, ErrorBody
+from .errors import RATE_LIMITED, ApiError, ErrorBody
 from .replay import ReplayRoute
-from .session import COOKIE, Account, Svc, set_cookie
+from .session import COOKIE, Account, Svc, client_address, set_cookie
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["accounts"])
 
@@ -44,10 +44,11 @@ def transfer_code(account: Account, svc: Svc) -> TransferCode:
 
 
 @router.post("/join", response_model=JoinResult,
-             responses={400: {"model": ErrorBody}, 409: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+             responses={400: {"model": ErrorBody}, 409: {"model": ErrorBody}, 503: {"model": ErrorBody}} | RATE_LIMITED)
 def join(body: JoinBody, request: Request, response: Response, svc: Svc) -> JoinResult:
-    """This browser joins the code's account; a browser with no session gets one."""
-    joined = svc.accounts.join(request.cookies.get(COOKIE) or None, body.code)
+    """This browser joins the code's account; a browser with no session gets one. Every call counts a try against its
+    client (GUESSES_PER_CLIENT in accounts/interface.py), so past it the answer is 429 `rate_limited`, whatever the code."""
+    joined = svc.accounts.join(request.cookies.get(COOKIE) or None, body.code, client_address(request))
     if joined.token is not None:
         set_cookie(response, joined.token)
     return JoinResult(moved=joined.moved)

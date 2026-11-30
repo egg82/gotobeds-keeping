@@ -66,7 +66,8 @@ export interface paths {
         put?: never;
         /**
          * Join
-         * @description This browser joins the code's account; a browser with no session gets one.
+         * @description This browser joins the code's account; a browser with no session gets one. Every call counts a try against its
+         *     client (GUESSES_PER_CLIENT in accounts/interface.py), so past it the answer is 429 `rate_limited`, whatever the code.
          */
         post: operations["join_api_join_post"];
         delete?: never;
@@ -87,7 +88,8 @@ export interface paths {
         put?: never;
         /**
          * Create Save
-         * @description Makes the browser's account, and its session cookie, when it has none.
+         * @description Makes the browser's account, and its session cookie, when it has none: 429 `rate_limited` when its client has
+         *     made ACCOUNTS_PER_CLIENT in the window (accounts/interface.py). A browser with a session is never limited here.
          */
         post: operations["create_save_api_saves_post"];
         delete?: never;
@@ -494,6 +496,17 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
+            /** @description A limit on this client is reached (accounts/interface.py). */
+            429: {
+                headers: {
+                    /** @description Whole seconds until the same call is no longer refused for this limit. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
             /** @description Service Unavailable */
             503: {
                 headers: {
@@ -555,6 +568,17 @@ export interface operations {
             /** @description Conflict */
             409: {
                 headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A limit on this client is reached (accounts/interface.py). */
+            429: {
+                headers: {
+                    /** @description Whole seconds until the same call is no longer refused for this limit. */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
