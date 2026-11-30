@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PKG = ROOT / "gotobeds_app"
 NAME = PKG.name
 
-ALLOWED: dict[str, set[str]] = {}
+ALLOWED: dict[str, set[str]] = {
+    "api": {"build_header", "logs"},
+    "web": {"build_header", "logs"},
+}
 PURE = {"engine", "minigames"}
 
 

@@ -12,4 +12,5 @@ def tracked() -> list[str]:
 
 
 def source() -> list[str]:
-    return [p for p in tracked() if Path(p).suffix in SOURCE]
+    """Hand-written source: generated files live in their own `generated/` directories and are not counted."""
+    return [p for p in tracked() if Path(p).suffix in SOURCE and "generated" not in Path(p).parts]
