@@ -3,6 +3,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
 
     Wait(hours)  ("wait", {"hours": n}): spend `n` hours watching the street or sitting by the fire; 1 <= n.
     EndSlot()    ("end_slot", {}): end this slot, leaving any hours unspent, and begin the next with its full hours.
+    WaitFor(target)  ("wait_for", {"target": str}): give up the rest of today and pass days until the feast or event
+                 with id `target` next begins; any string is a valid payload (`apply` refuses an unknown one).
 """
 
 from dataclasses import dataclass
@@ -20,7 +22,12 @@ class EndSlot:
     pass
 
 
-type Command = Wait | EndSlot
+@dataclass(frozen=True)
+class WaitFor:
+    target: str
+
+
+type Command = Wait | EndSlot | WaitFor
 type Payload = dict[str, object]
 
 
@@ -30,11 +37,20 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "wait", {"hours": hours}
         case EndSlot():
             return "end_slot", {}
+        case WaitFor(target=target):
+            return "wait_for", {"target": target}
 
 
 def _int(payload: Payload, key: str) -> int:
     value = payload.get(key)
     if type(value) is not int:
+        raise Refused("bad_payload")
+    return value
+
+
+def _str(payload: Payload, key: str) -> str:
+    value = payload.get(key)
+    if type(value) is not str:
         raise Refused("bad_payload")
     return value
 
@@ -50,4 +66,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if payload:
             raise Refused("bad_payload")
         return EndSlot()
+    if kind == "wait_for":
+        if set(payload) != {"target"}:
+            raise Refused("bad_payload")
+        return WaitFor(_str(payload, "target"))
     raise Refused("unknown_command")

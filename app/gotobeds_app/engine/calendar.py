@@ -1,0 +1,101 @@
+"""The calendar: an immutable value built from content data (`calendar_from_data`), passed to the engine explicitly.
+It lays game days onto real dates (7-day weeks, real months) and says what each day holds. A year is never part of
+a day's facts, so none can reach the page."""
+
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+from .day import Slot
+from .moon import Moon, MoonTable
+from .when import When
+
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+SEARCH_DAYS = 400
+"""How far ahead `next_start` looks: a yearly rule recurs inside it; a moveable one with dates further out is not found."""
+
+
+@dataclass(frozen=True)
+class Mark:
+    """A feast or an event as a day shows it. `id` is what behaviour keys on; `name` is display text."""
+
+    id: str
+    name: str
+    hour: int | None = None
+    """The hour of day (0-23) an event happens at, when it has one."""
+
+
+@dataclass(frozen=True)
+class Feast:
+    id: str
+    name: str
+    when: When
+
+
+@dataclass(frozen=True)
+class Event:
+    id: str
+    name: str
+    when: When
+    village_name: str | None = None
+    """Shown beside the weekday on the days it holds ("Thu · Cobb")."""
+    hour: int | None = None
+    closes: frozenset[Slot] = frozenset()
+    """Slots that are closed on the days it holds."""
+
+
+@dataclass(frozen=True)
+class DayFacts:
+    day: int
+    month: int
+    day_of_month: int
+    weekday: str
+    """Lower-case English name, "monday" to "sunday"."""
+    feast: Mark | None
+    """The first listed feast that holds that day, or None."""
+    village_names: tuple[str, ...]
+    """The `village_name` of each event that holds, in the order the data lists them."""
+    moon: Moon | None
+    """None when the moon table does not reach the day."""
+    events: tuple[Mark, ...]
+    """Every event that holds, in the order the data lists them."""
+    closed: tuple[Slot, ...]
+    """Slots the calendar closes that day, in slot order."""
+
+
+@dataclass(frozen=True)
+class Calendar:
+    first_day: date
+    feasts: tuple[Feast, ...] = ()
+    events: tuple[Event, ...] = ()
+    moon: MoonTable = MoonTable()
+
+    def date_of(self, day: int) -> date:
+        """The date of game day `day` (1 is `first_day`). Only used to lay out weekdays and months."""
+        return self.first_day + timedelta(days=day - 1)
+
+    def facts(self, day: int) -> DayFacts:
+        on = self.date_of(day)
+        held = [e for e in self.events if e.when.holds(on)]
+        feast = next((Mark(f.id, f.name) for f in self.feasts if f.when.holds(on)), None)
+        closed = frozenset(s for e in held for s in e.closes)
+        return DayFacts(
+            day=day, month=on.month, day_of_month=on.day, weekday=WEEKDAYS[on.weekday()], feast=feast,
+            village_names=tuple(e.village_name for e in held if e.village_name is not None), moon=self.moon.on(on),
+            events=tuple(Mark(e.id, e.name, e.hour) for e in held),
+            closed=tuple(s for s in Slot if s in closed),
+        )
+
+    def is_closed(self, day: int, slot: Slot) -> bool:
+        return slot in self.facts(day).closed
+
+    def knows(self, target: str) -> bool:
+        return any(x.id == target for x in (*self.feasts, *self.events))
+
+    def next_start(self, day: int, target: str) -> int | None:
+        """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not
+        hold the day before), looking `SEARCH_DAYS` ahead; None if there is none or `target` is not known."""
+        rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
+        if rule is None:
+            return None
+        return next((d for d in range(day + 1, day + 1 + SEARCH_DAYS) if rule.starts(self.date_of(d))), None)
