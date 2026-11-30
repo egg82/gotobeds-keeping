@@ -210,3 +210,12 @@ def test_the_preview_names_what_the_arrival_day_holds() -> None:
     preview = preview_wait(at(1), world(), "fair")
     assert preview.arrives.feast is not None and preview.arrives.feast.id == "fair"
     assert preview.arrives.feast.name == "Fair Feast"
+
+
+def test_next_start_is_the_landing_day_or_none() -> None:
+    calendar = world()
+    assert [calendar.next_start(d, "sat") for d in (1, 7, 8)] == [8, 8, 15]
+    assert calendar.next_start(10, "fair") == 376
+    assert calendar.next_start(1, "nobody") is None
+    assert calendar.next_start(1, "every") is None
+    assert calendar.next_start(1, "toofar") is None
