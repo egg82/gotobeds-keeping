@@ -59,7 +59,7 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 | System | Owns | Where | Pattern | Who asks, how |
 |---|---|---|---|---|
 | Saves | Several per account, each a seed plus command log, written forward only | `app/gotobeds_app/saves/service.py`, `app/gotobeds_app/db/saves.py` | Event log plus snapshots (Ostmere's saves) | The API, behind the locator (null: no database) |
-| Accounts and sign-in | Who is asking | `app/gotobeds_app/accounts/service.py`, `app/gotobeds_app/api/session.py` | Session from a device cookie, transfer code across devices (Ostmere's accounts) | Every request |
+| Accounts and sign-in | Who is asking; how often a client may make accounts and guess codes; pruning unused accounts | `app/gotobeds_app/accounts/service.py`, `app/gotobeds_app/accounts/limits.py`, `app/gotobeds_app/db/tries.py`, `app/gotobeds_app/api/session.py` | Session from a device cookie, transfer code across devices (Ostmere's accounts); a tries table its writer trims, and the prune done by the writer that makes accounts | Every request |
 | Achievements | What an account has earned, across playthroughs | | Module. Account-level, not save-level | The API after a command; the page's jar shelf |
 | Service locator | Which implementation answers each system | `app/gotobeds_app/services.py`, wired in `app/gotobeds_app/api/app.py` | Module. Service Locator with Null Object defaults | The systems above register here |
 | Logs and retention | What happened, and what piles up | `app/gotobeds_app/logs.py` | Module. One logfmt setup; writers delete past their limit | Every entry point |
