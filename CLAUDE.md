@@ -8,7 +8,8 @@ that finishes one says `Closes #n` (`Part of #n` when it finishes only part).
 How code is built and shipped, the pod split, the two sites and the rules carried over from Ostmere:
 `docs/engineering.md`. The inventory of systems: `docs/systems.md`.
 **Load the `agentic-engineering` skill before changing anything here**, and name it in every writer's brief.
-Every change reaches `main` through a pull request (`gh pr create`); the merge waits on CI's `ci-ok` check. Locally,
+Every change reaches `main` through a pull request (`gh pr create`); the merge waits on CI's `ci-ok` check, and the
+implementing session merges its own PRs once it is green (the owner's standing approval). Locally,
 run only the tests a change touches plus the structural gates. A push to `main` releases the image, and Flux deploys
 it to both sites from the registry.
 
