@@ -2,7 +2,8 @@
 
 from typing import Any
 
-from .fields import ContentFormatError, at, choice, flag, listed, obj, source, text
+from ..fields import Fault, at, choice, faults_as, flag, listed, obj, text
+from .error import ContentFormatError, source
 from .model import Ingredient, Line, Piece, Span, Supply, Villager
 
 ROLES = ("patron", "regular")
@@ -12,6 +13,7 @@ MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
 
 
+@faults_as(ContentFormatError)
 def villager_from_data(data: Any, where: str = "") -> Villager:
     o = obj(data, where, ("id", "name", "role", "source"), ("portrait",))
     portrait = text(o["portrait"], at(where, "portrait")) if "portrait" in o else None
@@ -27,6 +29,7 @@ def _supply(data: Any, where: str) -> Supply:
     return Supply(kind, None if ref_key is None else text(o[ref_key], at(where, ref_key)))
 
 
+@faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
     o = obj(data, where, ("id", "name", "from", "source"), ("kept",))
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
@@ -48,16 +51,17 @@ def _span(data: Any, where: str) -> Span:
     return Span(text(o["text"], at(where, "text")), pieces)
 
 
+@faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
     o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans"))
     if "text" in o and "spans" in o:
-        raise ContentFormatError(where, "conflicting_fields")
+        raise Fault(where, "conflicting_fields")
     if "spans" in o:
         w = at(where, "spans")
         spans = tuple(_span(s, f"{w}[{i}]") for i, s in enumerate(listed(o["spans"], w, 1)))
     elif "text" in o:
         spans = (Span(text(o["text"], at(where, "text")), ()),)
     else:
-        raise ContentFormatError(at(where, "text"), "missing_field")
+        raise Fault(at(where, "text"), "missing_field")
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
                 choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where))

@@ -48,7 +48,7 @@ text. The parsers check shape only; references between kinds, and against the ca
 `gotobeds_app.content.check_content`.
 """
 
-from .fields import ContentFormatError
+from .error import ContentFormatError
 from .model import Content, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit
 from .parse import KINDS, content_from_data
 from .parse_entries import ingredient_from_data, line_from_data, villager_from_data

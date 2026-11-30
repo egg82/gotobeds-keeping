@@ -2,7 +2,8 @@
 
 from typing import Any
 
-from .fields import ContentFormatError, listed, obj, unique
+from ..fields import Fault, faults_as, listed, obj, unique
+from .error import ContentFormatError
 from .model import Content
 from .parse_entries import ingredient_from_data, line_from_data, villager_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
@@ -10,6 +11,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 KINDS = ("villagers", "ingredients", "lines", "visits", "scenes", "days")
 
 
+@faults_as(ContentFormatError)
 def content_from_data(data: Any) -> Content:
     """The content `data` describes, or `ContentFormatError(where, reason)` for the first fault found."""
     o = obj(data, "", KINDS)
@@ -25,6 +27,6 @@ def content_from_data(data: Any) -> Content:
     seen = {v.id for v in visits}
     for i, s in enumerate(scenes):
         if s.id in seen:
-            raise ContentFormatError(f"scenes[{i}].id", "duplicate_id")
+            raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, lines, visits, scenes, days)

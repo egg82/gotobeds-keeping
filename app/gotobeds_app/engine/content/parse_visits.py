@@ -3,7 +3,8 @@
 from typing import Any
 
 from ..day import ORDER, Slot
-from .fields import ContentFormatError, at, choice, count, flag, listed, mapping, obj, source, text, texts
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
+from .error import ContentFormatError, source
 from .model import Days, PlayedDay, Reply, Scene, Unplaced, Visit
 
 VISIT_KINDS = ("diagnosis", "trade")
@@ -14,7 +15,7 @@ _COMMON = ("id", "villager", "kind", "source")
 def _replies(data: Any, where: str) -> dict[str, Reply]:
     o = mapping(data, where)
     if not o:
-        raise ContentFormatError(where, "bad_value")
+        raise Fault(where, "bad_value")
     out: dict[str, Reply] = {}
     for key, value in o.items():
         w = at(where, str(key))
@@ -23,6 +24,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     return out
 
 
+@faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
@@ -43,6 +45,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     )
 
 
+@faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast"), 1), texts(o["lines"], at(where, "lines")),
@@ -60,11 +63,12 @@ def _unplaced(data: Any, where: str) -> Unplaced:
     return Unplaced(text(o["beat"], at(where, "beat")), count(o["week"], at(where, "week")), source(o, where))
 
 
+@faults_as(ContentFormatError)
 def days_from_data(data: Any, where: str = "") -> Days:
     o = obj(data, where, ("played", "unplaced"))
     pw, uw = at(where, "played"), at(where, "unplaced")
     played = tuple(_played(d, f"{pw}[{i}]") for i, d in enumerate(listed(o["played"], pw)))
     for i in range(1, len(played)):
         if played[i].day <= played[i - 1].day:
-            raise ContentFormatError(f"{pw}[{i}].day", "bad_value")
+            raise Fault(f"{pw}[{i}].day", "bad_value")
     return Days(played, tuple(_unplaced(u, f"{uw}[{i}]") for i, u in enumerate(listed(o["unplaced"], uw))))
