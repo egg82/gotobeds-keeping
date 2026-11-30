@@ -1,0 +1,112 @@
+"""The counter and the ledger as the play routes show them, built from the engine's values and the world's content."""
+
+from typing import Literal
+
+from pydantic import BaseModel
+
+from .. import engine
+from .day_views import DayView, day_view
+from .line_views import LineView, line_view
+
+
+class PersonView(BaseModel):
+    """A villager."""
+
+    id: str
+    name: str
+    portrait: str | None
+    """A sprite id among the cut faces, or None when no owned face fits yet."""
+
+
+class IngredientView(BaseModel):
+    id: str
+    name: str
+    icon: str | None
+    """A sprite id among the cut icons, or None when no owned icon fits yet."""
+
+
+class CounterRemedyView(BaseModel):
+    id: str
+    name: str
+
+
+class TradeView(BaseModel):
+    """What a trade visit offers and asks."""
+
+    offers: list[IngredientView]
+    wants: list[CounterRemedyView]
+    """Counter remedies the villager takes for what they offer."""
+    hours: int
+    """Hours of the slot a `trade` command spends."""
+
+
+class CounterView(BaseModel):
+    """The beat at the counter: a visit or a scene, and what to show of it now."""
+
+    beat: str
+    """The visit or scene id: what `serve` and `trade` name as `visit` for a visit."""
+    kind: Literal["diagnosis", "trade", "scene"]
+    who: list[PersonView]
+    """Who is there: the visit's villager, or a scene's cast."""
+    lines: list[LineView]
+    """The lines to show now, in order: a diagnosis visit's opening then request, a trade's opening, a scene's lines."""
+    case: str | None
+    """A diagnosis visit's case id, for `GET /api/cases/{case_id}`; None for any other beat."""
+    guided: bool | None
+    """A diagnosis visit's `guided` flag (its request links to the table); None for any other beat."""
+    trade: TradeView | None
+    """A trade visit's offer; None for any other beat."""
+
+
+class LedgerView(BaseModel):
+    """An open commission: a diagnosis visit left unserved, servable through the end of `due`."""
+
+    visit: str
+    villager: PersonView
+    due: DayView
+    """The last day it may be served, with that day's date fields."""
+
+
+def person(content: engine.Content, villager_id: str) -> PersonView:
+    v = next(v for v in content.villagers if v.id == villager_id)
+    return PersonView(id=v.id, name=v.name, portrait=v.portrait)
+
+
+def trade_view(content: engine.Content, visit: engine.Visit) -> TradeView:
+    ingredients = {i.id: i for i in content.ingredients}
+    remedies = {r.id: r for r in content.remedies}
+    return TradeView(offers=[IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in visit.offers],
+                     wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants], hours=engine.TRADE_HOURS)
+
+
+def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
+    beat = engine.counter(state, world)
+    if beat is None:
+        return None
+    content = world.content
+    visit = next((v for v in content.visits if v.id == beat), None)
+    if visit is None:
+        scene = next(s for s in content.scenes if s.id == beat)
+        return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
+                           lines=[line_view(content, ln) for ln in scene.lines], case=None, guided=None, trade=None)
+    diagnosis = visit.kind == "diagnosis"
+    ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
+    return CounterView(beat=beat, kind="diagnosis" if diagnosis else "trade", who=[person(content, visit.villager)],
+                       lines=[line_view(content, ln) for ln in ids], case=visit.case if diagnosis else None,
+                       guided=visit.guided if diagnosis else None, trade=None if diagnosis else trade_view(content, visit))
+
+
+def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
+    visits = {v.id: v for v in world.content.visits}
+    return [LedgerView(visit=o.visit, villager=person(world.content, visits[o.visit].villager),
+                       due=day_view(world.calendar.facts(o.due))) for o in state.ledger]
+
+
+def said_lines(after: engine.State, command: engine.Command, world: engine.World) -> tuple[list[LineView], str | None]:
+    """What a successful command makes the villager say, and what it meets: a `serve`'s reply, nothing for any other."""
+    if not isinstance(command, engine.Serve):
+        return [], None
+    visit = next(v for v in world.content.visits if v.id == command.visit)
+    outcome = dict(after.results)[visit.id]
+    reply = visit.on_outcome[outcome]
+    return [line_view(world.content, reply.line)], reply.meets

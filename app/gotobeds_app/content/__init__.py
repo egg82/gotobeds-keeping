@@ -9,6 +9,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `calendar`, and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
   `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
+- `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
+  grimoire's `has` marks, remedies with the conditions they treat. The case's truth and each remedy's `outcome` id are
+  never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
   the case format's own reason; `duplicate_id` at `cases[i].id`.
@@ -47,5 +50,6 @@ from .calendar import load_calendar
 from .cases import cases_from_data
 from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
+from .tables import CaseTable, table_of, tables_of
 
-__all__ = ["ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "load_calendar", "load_content"]
+__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "load_calendar", "load_content", "table_of", "tables_of"]

@@ -610,10 +610,100 @@
           }
         }
       }
+    },
+    "/api/cases/{case_id}": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Case",
+        "operationId": "get_case_api_cases__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CaseView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureView"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionView"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "remedies": {
+            "items": {
+              "$ref": "#/components/schemas/RemedyView"
+            },
+            "type": "array",
+            "title": "Remedies"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "features",
+          "conditions",
+          "remedies"
+        ],
+        "title": "CaseView",
+        "description": "One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so\nwhich condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading."
+      },
       "CommandBody": {
         "properties": {
           "after": {
@@ -651,14 +741,158 @@
             },
             "type": "array",
             "title": "Passed"
+          },
+          "said": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Said"
+          },
+          "meets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meets"
           }
         },
         "type": "object",
         "required": [
           "state",
-          "passed"
+          "passed",
+          "said",
+          "meets"
         ],
         "title": "CommandResult"
+      },
+      "ConditionView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "ends": {
+            "type": "string",
+            "title": "Ends"
+          },
+          "has": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Has"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "ends",
+          "has"
+        ],
+        "title": "ConditionView"
+      },
+      "CounterRemedyView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "CounterRemedyView"
+      },
+      "CounterView": {
+        "properties": {
+          "beat": {
+            "type": "string",
+            "title": "Beat"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "diagnosis",
+              "trade",
+              "scene"
+            ],
+            "title": "Kind"
+          },
+          "who": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Who"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "case": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case"
+          },
+          "guided": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guided"
+          },
+          "trade": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "beat",
+          "kind",
+          "who",
+          "lines",
+          "case",
+          "guided",
+          "trade"
+        ],
+        "title": "CounterView",
+        "description": "The beat at the counter: a visit or a scene, and what to show of it now."
       },
       "DayView": {
         "properties": {
@@ -772,6 +1006,24 @@
         ],
         "title": "ErrorBody"
       },
+      "FeatureView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "FeatureView"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -803,6 +1055,36 @@
         ],
         "title": "Health"
       },
+      "IngredientView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "icon"
+        ],
+        "title": "IngredientView"
+      },
       "JoinBody": {
         "properties": {
           "code": {
@@ -830,6 +1112,59 @@
         "title": "JoinResult"
       },
       "JsonValue": {},
+      "LedgerView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "villager",
+          "due"
+        ],
+        "title": "LedgerView",
+        "description": "An open commission: a diagnosis visit left unserved, servable through the end of `due`."
+      },
+      "LineView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "speaker": {
+            "$ref": "#/components/schemas/SpeakerView"
+          },
+          "mood": {
+            "type": "string",
+            "title": "Mood"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/SpanView"
+            },
+            "type": "array",
+            "title": "Spans"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "speaker",
+          "mood",
+          "spans"
+        ],
+        "title": "LineView",
+        "description": "One line to show."
+      },
       "MarkView": {
         "properties": {
           "id": {
@@ -872,6 +1207,82 @@
           "account"
         ],
         "title": "Me"
+      },
+      "PersonView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "portrait": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portrait"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "portrait"
+        ],
+        "title": "PersonView",
+        "description": "A villager."
+      },
+      "PieceView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "PieceView",
+        "description": "A diagnosis piece a phrase points at."
+      },
+      "RemedyView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "treats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Treats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "treats"
+        ],
+        "title": "RemedyView"
       },
       "SaveInfo": {
         "properties": {
@@ -923,6 +1334,82 @@
           "max_saves"
         ],
         "title": "SaveList"
+      },
+      "SpanView": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "points_at": {
+            "items": {
+              "$ref": "#/components/schemas/PieceView"
+            },
+            "type": "array",
+            "title": "Points At"
+          },
+          "cue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "points_at",
+          "cue"
+        ],
+        "title": "SpanView",
+        "description": "A run of a line's text."
+      },
+      "SpeakerView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "villager",
+              "shop"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name"
+        ],
+        "title": "SpeakerView",
+        "description": "Who says a line: a villager, or the shop's own voice."
       },
       "StateView": {
         "properties": {
@@ -989,6 +1476,23 @@
           "hours_left": {
             "type": "integer",
             "title": "Hours Left"
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CounterView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ledger": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerView"
+            },
+            "type": "array",
+            "title": "Ledger"
           }
         },
         "type": "object",
@@ -1004,9 +1508,41 @@
           "moon",
           "slot",
           "slot_closed",
-          "hours_left"
+          "hours_left",
+          "counter",
+          "ledger"
         ],
         "title": "StateView"
+      },
+      "TradeView": {
+        "properties": {
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientView"
+            },
+            "type": "array",
+            "title": "Offers"
+          },
+          "wants": {
+            "items": {
+              "$ref": "#/components/schemas/CounterRemedyView"
+            },
+            "type": "array",
+            "title": "Wants"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "offers",
+          "wants",
+          "hours"
+        ],
+        "title": "TradeView",
+        "description": "What a trade visit offers and asks."
       },
       "TransferCode": {
         "properties": {
