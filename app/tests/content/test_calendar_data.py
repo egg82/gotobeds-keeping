@@ -1,0 +1,77 @@
+"""The shipped calendar data (gotobeds_app/content/calendar.json): it loads, and its dates land where the story says."""
+import json
+from pathlib import Path
+from datetime import date, timedelta
+
+import pytest
+
+from gotobeds_app import engine
+from gotobeds_app.content import load_calendar
+from gotobeds_app.content.calendar import PATH
+
+CAL = load_calendar()
+
+
+def day_of(month: int, day: int, year: int = 2026) -> int:
+    return (date(year, month, day) - CAL.first_day).days + 1
+
+
+def test_day_one_is_candlemas_on_a_monday() -> None:
+    f = CAL.facts(1)
+    assert (f.month, f.day_of_month, f.weekday) == (2, 2, "monday")
+    assert f.feast is not None and f.feast.id == "candlemas"
+
+
+@pytest.mark.parametrize("feast,month,day", [("lady_day", 3, 25), ("may_day", 5, 1), ("lammas", 8, 1),
+                                             ("michaelmas", 9, 29), ("martinmas", 11, 11)])
+def test_the_feasts_fall_on_their_dates_each_year(feast: str, month: int, day: int) -> None:
+    for year in (2026, 2027):
+        found = CAL.facts(day_of(month, day, year)).feast
+        assert found is not None and found.id == feast
+
+
+def test_plough_monday_is_the_first_monday_after_epiphany() -> None:
+    for year in (2027, 2028):
+        first = next(d for d in (date(year, 1, 7) + timedelta(n) for n in range(7)) if d.weekday() == 0)
+        found = CAL.facts(day_of(first.month, first.day, year)).feast
+        assert found is not None and found.id == "plough_monday"
+
+
+def test_the_weekly_events_and_village_names() -> None:
+    week = {f.weekday: f for f in (CAL.facts(d) for d in range(1, 8))}
+    assert {d for d, f in week.items() if "carter" in {e.id for e in f.events}} == {"tuesday", "friday"}
+    assert week["thursday"].village_names == ("Cobb",)
+    assert [e.hour for e in week["thursday"].events] == [10]
+    assert week["saturday"].village_names == ("Chalk",)
+    assert week["monday"].village_names == week["wednesday"].village_names == ()
+
+
+def test_the_nine_nights_end_the_night_before_lady_day_and_close_the_night_slot() -> None:
+    closed = [d for d in range(1, 800) if CAL.facts(d).closed]
+    for year in (2026, 2027):
+        nights = [d for d in closed if CAL.date_of(d).year == year and CAL.date_of(d).month == 3]
+        assert nights == list(range(day_of(3, 16, year), day_of(3, 25, year)))
+    assert all(CAL.facts(d).closed == (engine.Slot.NIGHT,) for d in closed)
+
+
+def test_the_may_fair_is_on_may_day() -> None:
+    assert "may_fair" in {e.id for e in CAL.facts(day_of(5, 1)).events}
+
+
+def test_the_moon_is_known_for_the_first_two_years_and_unknown_past_the_data() -> None:
+    assert all(CAL.facts(d).moon is not None for d in range(1, 731))
+    assert CAL.facts(day_of(2, 1, 2026) + 1).moon == engine.Moon.WANING_GIBBOUS   # the day after the 1 February full moon
+    assert CAL.facts(day_of(1, 1, 2030)).moon is None
+
+
+def test_the_moon_source_is_recorded_and_the_april_count_is_left_out() -> None:
+    data = json.loads(PATH.read_text(encoding="utf-8"))
+    assert "astropixels.com" in data["moon"]["source"]
+    assert "april_count" not in {e["id"] for e in data["events"]}
+
+
+def test_a_malformed_file_raises_a_format_error(tmp_path: Path) -> None:
+    bad = tmp_path / "bad.json"
+    bad.write_text('{"first_day": "2026-02-02"}', encoding="utf-8")
+    with pytest.raises(engine.CalendarFormatError):
+        load_calendar(bad)

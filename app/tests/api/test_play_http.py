@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from gotobeds_app.api.play_routes import replayed
+from gotobeds_app.content import load_calendar
 from gotobeds_app.saves.interface import Command, Info, Stored
 
 W = {"Origin": "https://testserver"}
@@ -22,17 +23,19 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
-                     "slot": "morning", "hours_left": engine.SLOT_HOURS[engine.Slot.MORNING]}
+                     "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
+                     "moon": "waning_gibbous", "slot": "morning", "slot_closed": False,
+                     "hours_left": engine.SLOT_HOURS[engine.Slot.MORNING]}
 
 
 def test_commands_append_and_the_state_is_what_replay_gives(make_client: Maker):
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/commands"
-    after = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}}).json()
+    after = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}}).json()["state"]
     assert (after["commands"], after["hours_left"]) == (1, engine.SLOT_HOURS[engine.Slot.MORNING] - 1)
     last = after
     for n in range(1, 4):
-        last = client.post(url, headers=W, json={"after": n, "kind": "end_slot", "payload": {}}).json()
+        last = client.post(url, headers=W, json={"after": n, "kind": "end_slot", "payload": {}}).json()["state"]
     assert (last["day"], last["weekday"], last["slot"]) == (2, "tuesday", "morning")
     assert client.get(f"/api/saves/{save_id}/state").json() == last
     assert client.get(f"/api/saves/{save_id}").json()["commands"] == 4
@@ -63,5 +66,5 @@ def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
     stored = Stored(info=Info(save_id=1, created_at=at, updated_at=at, commands=1), seed=1,
                     commands=(Command("wait", {"hours": 99}),))
     with pytest.raises(RuntimeError) as defect:
-        replayed(stored)
+        replayed(stored, load_calendar())
     assert isinstance(defect.value.__cause__, engine.Refused)

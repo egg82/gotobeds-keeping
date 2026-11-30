@@ -134,6 +134,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/wait-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Wait Preview
+         * @description What a `wait_for` command naming `target` (a feast or event id) would pass, from the save's current state.
+         */
+        get: operations["get_wait_preview_api_saves__save_id__wait_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -166,6 +186,44 @@ export interface components {
                 [key: string]: components["schemas"]["JsonValue"];
             };
         };
+        /** CommandResult */
+        CommandResult: {
+            state: components["schemas"]["StateView"];
+            /** Passed */
+            passed: components["schemas"]["DayView"][];
+        };
+        /**
+         * DayView
+         * @description One day of the calendar, as a wait shows the days it passes.
+         */
+        DayView: {
+            /** Day */
+            day: number;
+            /** Month */
+            month: number;
+            /** Day Of Month */
+            day_of_month: number;
+            /** Weekday */
+            weekday: string;
+            feast: components["schemas"]["MarkView"] | null;
+            /** Village Names */
+            village_names: string[];
+            /** Moon */
+            moon: string | null;
+            /** Events */
+            events: components["schemas"]["MarkView"][];
+            /** Closed */
+            closed: string[];
+        };
+        /** DueView */
+        DueView: {
+            /** Day */
+            day: number;
+            /** Kind */
+            kind: string;
+            /** Ref */
+            ref: string;
+        };
         /** ErrorBody */
         ErrorBody: {
             /** Error */
@@ -194,6 +252,15 @@ export interface components {
             moved: number;
         };
         JsonValue: unknown;
+        /** MarkView */
+        MarkView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Hour */
+            hour: number | null;
+        };
         /** Me */
         Me: {
             /** Account */
@@ -237,8 +304,15 @@ export interface components {
             day_of_month: number;
             /** Weekday */
             weekday: string;
+            feast: components["schemas"]["MarkView"] | null;
+            /** Village Names */
+            village_names: string[];
+            /** Moon */
+            moon: string | null;
             /** Slot */
             slot: string;
+            /** Slot Closed */
+            slot_closed: boolean;
             /** Hours Left */
             hours_left: number;
         };
@@ -261,6 +335,19 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * WaitPreviewView
+         * @description What a `wait_for` command with this `target` would do, exactly.
+         */
+        WaitPreviewView: {
+            /** Target */
+            target: string;
+            /** Days */
+            days: components["schemas"]["DayView"][];
+            arrives: components["schemas"]["DayView"];
+            /** Due */
+            due: components["schemas"]["DueView"][];
         };
     };
     responses: never;
@@ -630,6 +717,57 @@ export interface operations {
             };
         };
     };
+    get_wait_preview_api_saves__save_id__wait_preview_get: {
+        parameters: {
+            query: {
+                target: string;
+            };
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WaitPreviewView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     post_command_api_saves__save_id__commands_post: {
         parameters: {
             query?: never;
@@ -651,7 +789,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StateView"];
+                    "application/json": components["schemas"]["CommandResult"];
                 };
             };
             /** @description Not Found */

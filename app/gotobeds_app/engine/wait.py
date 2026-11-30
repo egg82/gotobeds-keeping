@@ -1,0 +1,46 @@
+"""The player's wait: pass days until a named feast or event comes round. `preview_wait` is the one place that says
+which days pass; `apply` of a `WaitFor` takes its landing day from it, so the committed wait is the previewed one."""
+
+from dataclasses import dataclass
+
+from .calendar import Calendar, DayFacts
+from .errors import Refused
+from .state import State
+
+
+@dataclass(frozen=True)
+class Due:
+    """Something that falls due on a passing day. Nothing yet: Commissions will say what `kind` and `ref` name."""
+
+    day: int
+    kind: str
+    ref: str
+
+
+@dataclass(frozen=True)
+class WaitPreview:
+    target: str
+    days: tuple[DayFacts, ...]
+    """Every day that passes, from the current day (whose remaining slots are given up) through the day before
+    `arrives`, in order. Never empty."""
+    arrives: DayFacts
+    """The day the wait ends on, at its morning."""
+    due: tuple[Due, ...]
+    """What falls due on `days`, in day order. Always empty until Commissions exist."""
+
+
+def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
+    """What falls due on days `first` to `last`: the place Commissions fills."""
+    return ()
+
+
+def preview_wait(state: State, calendar: Calendar, target: str) -> WaitPreview:
+    """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
+    Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days. Changes nothing."""
+    if not calendar.knows(target):
+        raise Refused("unknown_target")
+    arrival = calendar.next_start(state.day, target)
+    if arrival is None:
+        raise Refused("no_such_day")
+    return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
+                       due_on(state, state.day, arrival - 1))
