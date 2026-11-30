@@ -98,4 +98,16 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"target"}:
             raise Refused("bad_payload")
         return WaitFor(_str(payload, "target"))
+    if kind == "next":
+        if payload:
+            raise Refused("bad_payload")
+        return Next()
+    if kind == "serve":
+        if set(payload) != {"visit", "condition", "remedy"}:
+            raise Refused("bad_payload")
+        return Serve(_str(payload, "visit"), _str(payload, "condition"), _str(payload, "remedy"))
+    if kind == "trade":
+        if set(payload) != {"visit"}:
+            raise Refused("bad_payload")
+        return Trade(_str(payload, "visit"))
     raise Refused("unknown_command")

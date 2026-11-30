@@ -39,7 +39,7 @@ def replayed(stored: Stored, world: engine.World) -> engine.State:
 def get_state(save_id: int, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
-    return state_view(save_id, replayed(svc.saves.load(account, save_id), svc.world), svc.calendar)
+    return state_view(save_id, replayed(svc.saves.load(account, save_id), svc.world), svc.world.calendar)
 
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
@@ -66,4 +66,4 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
         passed = [day_view(d) for d in engine.preview_wait(before, svc.world, command.target).days]
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
-    return CommandResult(state=state_view(save_id, state, svc.calendar), passed=passed)
+    return CommandResult(state=state_view(save_id, state, svc.world.calendar), passed=passed)

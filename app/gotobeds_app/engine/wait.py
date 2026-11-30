@@ -6,12 +6,13 @@ from dataclasses import dataclass
 from .calendar import DayFacts
 from .errors import Refused
 from .state import State
+from . import visits
 from .world import World
 
 
 @dataclass(frozen=True)
 class Due:
-    """Something that falls due on a passing day. Nothing yet: Commissions will say what `kind` and `ref` name."""
+    """Something that falls due on a passing day: `kind` is `"commission"`, `ref` the visit id."""
 
     day: int
     kind: str
@@ -27,22 +28,25 @@ class WaitPreview:
     arrives: DayFacts
     """The day the wait ends on, at its morning."""
     due: tuple[Due, ...]
-    """What falls due on `days`, in day order. Always empty until Commissions exist."""
+    """What falls due on `days`, in day order."""
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
-    """What falls due on days `first` to `last`: the place Commissions fills."""
-    return ()
+    """The open commissions whose `due` is on days `first` to `last`, by day, ledger order within a day."""
+    return tuple(Due(o.due, "commission", o.visit) for o in sorted(state.ledger, key=lambda o: o.due) if first <= o.due <= last)
 
 
 def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
-    Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days. Changes nothing."""
+    Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days;
+    Refused("played_day_between") when a played day lies before the arrival. Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
         raise Refused("unknown_target")
     arrival = calendar.next_start(state.day, target)
     if arrival is None:
         raise Refused("no_such_day")
+    if visits.played_between(world, state.day, arrival):
+        raise Refused("played_day_between")
     return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
                        due_on(state, state.day, arrival - 1))

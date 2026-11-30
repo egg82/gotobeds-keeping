@@ -6,7 +6,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 - `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` for each of `engine.CONTENT_KINDS`
   (a list, or an object for `days`) and `cases.json` (a list of cases) from `data_dir`, and checks them against
   `calendar` (the shipped calendar when None). `Library` holds `content`, `cases` (case id to `Case`, read-only) and
-  `calendar`. Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
+  `calendar`, and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
+  `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with

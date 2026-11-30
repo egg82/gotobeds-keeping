@@ -7,11 +7,12 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ..engine import CONTENT_KINDS, Calendar, Content, content_from_data
+from ..engine import CONTENT_KINDS, Calendar, Content, World, content_from_data
 from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .cases import cases_from_data
 from .checks import Problem, check_content
+from .diagnosis import CaseDiagnosis
 
 DATA = Path(__file__).with_name("data")
 
@@ -30,6 +31,10 @@ class Library:
     content: Content
     cases: Mapping[str, Case]
     calendar: Calendar
+
+    def world(self) -> World:
+        """What a save is played against: the calendar, the content and each case as the engine's `Diagnosis`."""
+        return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()})
 
 
 def _read(path: Path) -> Any:

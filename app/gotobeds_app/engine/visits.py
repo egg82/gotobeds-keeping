@@ -33,13 +33,101 @@ whose `due` falls on the days the wait passes, in day then ledger order.
 record content keys consequences on later; nothing here reads a beat's text.
 """
 
-from .state import State
+from dataclasses import replace
+
+from .commands import Serve, Trade
+from .day import ORDER, Slot
+from .errors import Refused
+from .slots import spend
+from .content import Visit
+from .state import Open, State
 from .world import World
 
 TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""
 
 
+def _slot_beats(world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    for played in world.content.days.played:
+        if played.day == day:
+            return played.beats[slot]
+    return ()
+
+
 def counter(state: State, world: World) -> str | None:
     """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind."""
-    raise NotImplementedError
+    beats = _slot_beats(world, state.day, state.slot)
+    return beats[state.beat] if state.beat < len(beats) else None
+
+
+def _visit(world: World, beat: str) -> Visit | None:
+    return next((v for v in world.content.visits if v.id == beat), None)
+
+
+def _record(state: State, beat: str, result: str) -> State:
+    return replace(state, results=(*state.results, (beat, result)))
+
+
+def _go(state: State, world: World, beat: str) -> State:
+    """The beat goes without the player acting, as `Next()` says."""
+    visit = _visit(world, beat)
+    if visit is None:
+        return _record(state, beat, "seen")
+    if visit.kind == "diagnosis" and visit.due_in_days is not None:
+        return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
+    return _record(state, beat, "left")
+
+
+def next_beat(state: State, world: World) -> State:
+    beat = counter(state, world)
+    if beat is None:
+        raise Refused("nothing_here")
+    return replace(_go(state, world, beat), beat=state.beat + 1)
+
+
+def let_go_slot(state: State, world: World) -> State:
+    """Every beat still ahead in the current slot goes as by `Next()`."""
+    for beat in _slot_beats(world, state.day, state.slot)[state.beat:]:
+        state = _go(state, world, beat)
+    return state
+
+
+def let_go_day(state: State, world: World) -> State:
+    """Every beat still ahead today, this slot and the later ones, goes as by `Next()`."""
+    state = let_go_slot(state, world)
+    for slot in ORDER[ORDER.index(state.slot) + 1:]:
+        for beat in _slot_beats(world, state.day, slot):
+            state = _go(state, world, beat)
+    return state
+
+
+def expire(state: State) -> State:
+    """On entering a day: every commission due before it leaves the ledger, recording `"none"`."""
+    gone = tuple(o for o in state.ledger if o.due < state.day)
+    kept = tuple(o for o in state.ledger if o.due >= state.day)
+    return replace(state, ledger=kept, results=(*state.results, *((o.visit, "none") for o in gone)))
+
+
+def played_between(world: World, today: int, arrival: int) -> bool:
+    """A played day falls after `today` and before `arrival`."""
+    return any(today < d.day < arrival for d in world.content.days.played)
+
+
+def serve(state: State, world: World, command: Serve) -> State:
+    visit = _visit(world, command.visit)
+    at_counter = counter(state, world) == command.visit
+    if visit is None or visit.case is None or visit.kind != "diagnosis":
+        raise Refused("not_here")
+    if not at_counter and not any(o.visit == visit.id for o in state.ledger):
+        raise Refused("not_here")
+    outcome = world.cases[visit.case].serve(command.condition, command.remedy)
+    after = replace(_record(state, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
+    return replace(after, beat=state.beat + 1) if at_counter else after
+
+
+def trade(state: State, world: World, command: Trade) -> State:
+    visit = _visit(world, command.visit)
+    if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
+        raise Refused("not_here")
+    after = spend(state, world.calendar, TRADE_HOURS)
+    return replace(_record(after, visit.id, "traded"), beat=state.beat + 1)
