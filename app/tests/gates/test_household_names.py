@@ -1,8 +1,9 @@
 """No tracked file names the household that runs the game: its people, pets, network, towns or hosts. The names are
 never in the tree, in any form: CI supplies them in `GOTOBEDS_HOUSEHOLD_NAMES` (one per line or comma-separated, a
 CI secret), and without it the scan skips. Every word, every dotted or hyphenated compound (`host.example.home`,
-`10.0.0.1`) and every pair of adjacent words of each tracked text file is looked up, lower-cased. The output gives
-paths and counts, never the names."""
+`10.0.0.1`), every dotted suffix of a host name (`a.example.home` is also looked up as `example.home`, so one held
+domain covers its hosts while a public domain sharing a word passes) and every pair of adjacent words of each tracked
+text file is looked up, lower-cased. The output gives paths and counts, never the names."""
 import os
 import re
 from collections import Counter
@@ -28,7 +29,11 @@ def tokens(text: str) -> Iterable[str]:
     lowered = text.lower()
     words = WORD.findall(lowered)
     yield from words
-    yield from COMPOUND.findall(lowered)
+    for compound in COMPOUND.findall(lowered):
+        yield compound
+        parts = compound.split(".")
+        if not parts[-1].isdigit():
+            yield from (".".join(parts[i:]) for i in range(1, len(parts) - 1))
     yield from (f"{a} {b}" for a, b in zip(words, words[1:]))
 
 
@@ -68,3 +73,4 @@ def test_the_scan_finds_a_held_name(monkeypatch: pytest.MonkeyPatch) -> None:
     assert names == frozenset({"robin doe", "ws-robin01", "example.home", CANARY})
     assert hits("see Robin Doe on ws-robin01 at example.home", names) == 3
     assert hits("a household of Toby and Sam at ha.test", names) == 0
+    assert hits("the nas at nas01.example.home, the site at example.pub", names) == 1
