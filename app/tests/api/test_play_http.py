@@ -1,0 +1,67 @@
+from collections.abc import Callable
+from datetime import datetime, timezone
+
+import pytest
+
+from fastapi.testclient import TestClient
+
+from gotobeds_app import engine
+from gotobeds_app.api.play_routes import replayed
+from gotobeds_app.saves.interface import Command, Info, Stored
+
+W = {"Origin": "https://testserver"}
+Maker = Callable[[int], TestClient]
+
+
+def start(make_client: Maker) -> tuple[TestClient, int]:
+    client = make_client(1)
+    return client, client.post("/api/saves", headers=W).json()["save_id"]
+
+
+def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_client: Maker):
+    client, save_id = start(make_client)
+    state = client.get(f"/api/saves/{save_id}/state").json()
+    assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
+                     "slot": "morning", "hours_left": engine.SLOT_HOURS[engine.Slot.MORNING]}
+
+
+def test_commands_append_and_the_state_is_what_replay_gives(make_client: Maker):
+    client, save_id = start(make_client)
+    url = f"/api/saves/{save_id}/commands"
+    after = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}}).json()
+    assert (after["commands"], after["hours_left"]) == (1, engine.SLOT_HOURS[engine.Slot.MORNING] - 1)
+    last = after
+    for n in range(1, 4):
+        last = client.post(url, headers=W, json={"after": n, "kind": "end_slot", "payload": {}}).json()
+    assert (last["day"], last["weekday"], last["slot"]) == (2, "tuesday", "morning")
+    assert client.get(f"/api/saves/{save_id}/state").json() == last
+    assert client.get(f"/api/saves/{save_id}").json()["commands"] == 4
+
+
+def test_a_stale_after_and_a_refused_command_write_nothing(make_client: Maker):
+    client, save_id = start(make_client)
+    url = f"/api/saves/{save_id}/commands"
+    stale = client.post(url, headers=W, json={"after": 3, "kind": "wait", "payload": {"hours": 1}})
+    assert (stale.status_code, stale.json()) == (409, {"error": "stale"})
+    refused = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 99}})
+    assert (refused.status_code, refused.json()) == (422, {"error": "not_enough_hours"})
+    unknown = client.post(url, headers=W, json={"after": 0, "kind": "fly", "payload": {}})
+    assert (unknown.status_code, unknown.json()) == (422, {"error": "unknown_command"})
+    assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
+
+
+def test_someone_elses_save_and_no_session_are_not_found(make_client: Maker):
+    _, save_id = start(make_client)
+    stranger = make_client(1)
+    assert stranger.get(f"/api/saves/{save_id}/state").status_code == 404
+    posted = stranger.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": 0, "kind": "end_slot", "payload": {}})
+    assert posted.status_code == 404
+
+
+def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
+    at = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    stored = Stored(info=Info(save_id=1, created_at=at, updated_at=at, commands=1), seed=1,
+                    commands=(Command("wait", {"hours": 99}),))
+    with pytest.raises(RuntimeError) as defect:
+        replayed(stored)
+    assert isinstance(defect.value.__cause__, engine.Refused)

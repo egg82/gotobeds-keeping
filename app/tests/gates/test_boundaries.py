@@ -14,7 +14,7 @@ NAME = PKG.name
 
 ALLOWED: dict[str, set[str]] = {
     "accounts": {"clock", "db", "logs", "saves"},
-    "api": {"accounts", "build_header", "clock", "db", "logs", "saves", "services"},
+    "api": {"accounts", "build_header", "clock", "db", "engine", "logs", "saves", "services"},
     "db": {"logs"},
     "saves": {"clock", "db", "logs"},
     "services": {"accounts", "saves"},

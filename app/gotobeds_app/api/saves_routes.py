@@ -1,5 +1,4 @@
-"""The saves routes. No route appends commands yet: `append` is reached only from Python until the engine adds its
-command route. A save's own build rule (Unavailable "newer_build") answers 503 here like any unavailable save."""
+"""The saves routes; playing one is play_routes.py. A save's own build rule (Unavailable "newer_build") answers 503 here like any unavailable save."""
 
 from datetime import datetime
 

@@ -21,8 +21,9 @@ the grimoire, inspecting ingredients. Nobody waits with a patience meter, and no
 fast clicking, minigames included. Game time follows the story, never the wall clock, so there is no catch-up and no
 offline progress to compute.
 
-The days fall on a dated calendar, with weekdays and feast days that carry the story's visits and deadlines, and the
-game has a last day (the story bible's nine nights before Lady Day). A big job can run across slots and days, its hours
+The days fall on a dated calendar, with weekdays and feast days that carry the story's visits and deadlines (the
+story bible's nine nights before Lady Day fall on their dates whatever else is promised). No date ends the game: the
+endings come from the story, so the calendar runs on, and the page never shows a year. A big job can run across slots and days, its hours
 carried over, and a slot can be closed to the player (a sealed back room).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
