@@ -32,7 +32,7 @@
   {"id": "wilf_wants_salve", "speaker": "wilf", "mood": "sheepish", "source": "draft",
    "text": "Swap you for some salve? The reeds have cut me up."},
   {"id": "walk_window", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Someone at the window. By the time the door's open, she's out at the first post."},
-  {"id": "walk_shallows", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Past the third post they stand in the shallows, a dozen of them, and not one breath shows."},
+  {"id": "walk_shallows", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Past the third post they stand in the shallows, out into the fog, and not one breath shows."},
   {"id": "walk_ebba", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba's at the end, in the apron she wore for the jars."},
   {"id": "walk_hand", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Her hand is cold. She doesn't come."},
   {"id": "walk_cold", "speaker": "shop", "mood": "worried", "source": "draft", "text": "The cold is in your fingers now. Then your wrist."},
