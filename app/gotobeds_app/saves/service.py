@@ -1,0 +1,83 @@
+"""Saves on Postgres (interface.py has the contract). A save's log grows only through `append`, which holds the save's
+row for its whole transaction, so one request at a time writes it and the count it checks is the count it extends.
+
+A failover error is not swallowed: it leaves as Unavailable("database") with the error as its cause, so the request's
+route class can replay it or answer 503 (db/failover.py)."""
+
+import logging
+import secrets
+from collections.abc import Sequence
+
+from sqlalchemy import Engine
+
+from .. import logs
+from ..clock import Clock
+from ..db import accounts as account_rows
+from ..db import failover, unit
+from ..db import saves as rows
+from .interface import MAX_SAVES, Command, Info, NotFound, Stale, Stored, TooManySaves, Unavailable
+
+log = logging.getLogger("gotobeds.saves")
+
+
+def _info(record: rows.SaveRecord) -> Info:
+    return Info(save_id=record.id, created_at=record.created_at, updated_at=record.updated_at,
+                commands=record.commands)
+
+
+def _unavailable() -> Unavailable:
+    return Unavailable("database")
+
+
+class PgSaves:
+    def __init__(self, engine: Engine, clock: Clock, release: int) -> None:
+        self._engine = engine
+        self._clock = clock
+        self._release = release
+
+    def create(self, account_id: int) -> Info:
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            if not account_rows.lock_accounts(conn, {account_id}):
+                raise NotFound()
+            if rows.live_count(conn, account_id) >= MAX_SAVES:
+                raise TooManySaves()
+            record = rows.insert_save(conn, account_id, secrets.randbits(63), self._clock(), self._release)
+        logs.info(log, "save.created", account=account_id, save=record.id)
+        return _info(record)
+
+    def list(self, account_id: int) -> list[Info]:
+        with failover.translating(_unavailable), unit.read(self._engine) as conn:
+            return [_info(r) for r in rows.of_account(conn, account_id)]
+
+    def load(self, account_id: int, save_id: int) -> Stored:
+        with failover.translating(_unavailable), unit.read(self._engine) as conn:
+            found = rows.with_commands(conn, account_id, save_id)
+        if found is None:
+            raise NotFound()
+        record, commands = found
+        if record.release > self._release:
+            raise Unavailable("newer_build")
+        return Stored(info=_info(record), seed=record.seed, commands=tuple(Command(c.kind, c.payload) for c in commands))
+
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+        if not commands:
+            raise ValueError("append takes at least one command")
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            held = rows.lock(conn, account_id, save_id)
+            if held is None:
+                raise NotFound()
+            if held.release > self._release:
+                raise Unavailable("newer_build")
+            if held.commands != after:
+                raise Stale(held.commands)
+            record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
+                                 self._clock(), self._release)
+        logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
+        return _info(record)
+
+    def delete(self, account_id: int, save_id: int) -> None:
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            gone = rows.delete_save(conn, account_id, save_id)
+        if not gone:
+            raise NotFound()
+        logs.info(log, "save.deleted", account=account_id, save=save_id)

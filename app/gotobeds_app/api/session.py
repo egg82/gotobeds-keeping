@@ -1,0 +1,38 @@
+"""Who is asking: the session cookie and the dependencies the routes read it through. The cookie is the browser's session
+(accounts/interface.py); it is set when a session is made and again on each request that finds one, so a browser in use
+never reaches the end of its max-age."""
+
+from typing import Annotated
+
+from fastapi import Depends, Request, Response
+
+from ..services import Services
+
+COOKIE = "gotobeds_session"
+MAX_AGE_S = 400 * 24 * 3600   # Chrome's longest cookie
+
+
+def services(request: Request) -> Services:
+    found: Services = request.app.state.services
+    return found
+
+
+Svc = Annotated[Services, Depends(services)]
+
+
+def set_cookie(response: Response, token: str) -> None:
+    response.set_cookie(COOKIE, token, max_age=MAX_AGE_S, path="/", secure=True, httponly=True, samesite="lax")
+
+
+def current(request: Request, response: Response, svc: Svc) -> int | None:
+    """The account of the request's session, or None for no cookie or one that names no live session."""
+    token = request.cookies.get(COOKIE)
+    if not token:
+        return None
+    account_id = svc.accounts.who(token)
+    if account_id is not None:
+        set_cookie(response, token)
+    return account_id
+
+
+Account = Annotated[int | None, Depends(current)]
