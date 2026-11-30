@@ -20,7 +20,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
      `offers[j]` or `wants[j]` (`visits[i].<field>`); a scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>` or `scenes[i]:<line id>` when a line the visit or scene says
-     is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene). Then, per line in data
+     is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene); a visit naming an unknown
+     villager so reports every line it says. Then, per line in data
      order: `unused_line` at `lines[i]` when no visit or scene says it; otherwise `links_outside_request` at
      `lines[i]` when it has any `points_at` and is not in the `request` of some diagnosis visit.
   3. Visits. For a diagnosis visit whose case exists: `missing_outcome` at `visits[i].on_outcome`, detail

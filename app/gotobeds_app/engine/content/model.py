@@ -10,6 +10,7 @@ from ..day import Slot
 
 @dataclass(frozen=True)
 class Villager:
+    """`role` is `"patron"` (keeps trust in the shopkeeper) or `"regular"`; `portrait` a cut face's sprite id or None."""
     id: str
     name: str
     role: str
@@ -29,6 +30,8 @@ class Supply:
 
 @dataclass(frozen=True)
 class Ingredient:
+    """`kept`: under a keeping, so it cannot come inside and front-counter work does nothing to it. `on_hand`: how many
+    the shop holds on day one. `icon`: a cut icon's sprite id or None."""
     id: str
     name: str
     supplies: tuple[Supply, ...]
@@ -66,6 +69,8 @@ class Span:
 
 @dataclass(frozen=True)
 class Line:
+    """`speaker` is a villager id or `"shop"`. `spans` is the text in order (a plain line is one span pointing at
+    nothing); `text` joins the spans, and `linked` is true when any span has `points_at`."""
     id: str
     speaker: str
     """A villager id, or `"shop"` for the shop's own voice."""
@@ -131,6 +136,8 @@ class Scene:
 
 @dataclass(frozen=True)
 class PlayedDay:
+    """`beats` maps every slot, each present, to its visit and scene ids in order (read-only). `ends_arc`: the day
+    closes an arc, so a chapter skip may follow it."""
     day: int
     beats: Mapping[Slot, tuple[str, ...]]
     """Visit and scene ids in each slot, in order; every slot is present."""

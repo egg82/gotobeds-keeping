@@ -8,12 +8,14 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 and `reason` one of:
 
 - `missing_field`, `unknown_field`: a required key is absent, or a key not listed below is present, at any level.
-- `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`); a bool is not an int.
+- `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`,
+  except in an enum field, where it is `bad_value`); a bool is not an int.
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
   its minimum, an empty `on_outcome`, played days not in strictly ascending `day` order.
 - `duplicate_id`: an id repeated within villagers, ingredients, remedies, lines or visits, or a scene id equal to a visit id or
   an earlier scene id (visits and scenes share one namespace, the beats), reported at the repeat's `id`.
-- `conflicting_fields`: a line has both `text` and `spans`, reported at the line.
+- `conflicting_fields`: a line has both `text` and `spans`, reported at the line. A line with neither is
+  `missing_field` at `lines[i].text`.
 
 Every entry carries `source`: `"bible"` (taken from the story bible), `"design"` (decided by the design session, not in
 the bible) or `"draft"` (written or proposed for the game, still to review).
@@ -40,7 +42,7 @@ visit:      {"id", "villager", "kind", "source", ...}
 scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
   played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
-               (default false: the day closes an arc, so a chapter skip may follow it), "source"}
+               (default false; true marks a day that closes an arc, after which a chapter skip may follow), "source"}
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
 ```
 
