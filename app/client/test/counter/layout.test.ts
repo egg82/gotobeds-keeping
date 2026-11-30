@@ -17,7 +17,7 @@ assert.equal(artUrl('faces', 'bryony'), '/assets/faces/bryony.png');
 
 const state = counterFrom({
   save_id: 1, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday', feast: null, village_names: [],
-  moon: null, slot: 'morning', slot_closed: false, hours_left: 4,
+  moon: null, slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [],
 });
 assert.deepEqual(leavesFor(state).map((l) => l.kind), ['today', 'empty', 'empty'], 'no supply facts leave two empty leaves');
 const withSupply = { ...state, supply: [{ weekday: 'Tuesday', items: ['salt'] }, { weekday: 'Wednesday', items: [] }, { weekday: 'Thursday', items: [] }] };

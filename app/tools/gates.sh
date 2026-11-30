@@ -18,6 +18,7 @@ step() {
 
 step "python gates" python -m pytest -q -rs tests/gates
 step "pyright" pyright
+step "client typecheck" bash -c 'cd client && npm run typecheck --silent'
 step "client (tests and function-size gate)" bash -c 'cd client && npm test --silent'
 
 if [ ${#failed[@]} -gt 0 ]; then
