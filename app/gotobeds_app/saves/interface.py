@@ -1,0 +1,121 @@
+"""Saves (docs/systems.md): several per account, each a seed plus the log of the player's commands, written forward
+only (docs/decisions.md, "The game is deterministic; chance decides flavour only"). The implementation is service.py,
+on Postgres; NullSaves answers when the app has no database. Callers hold this interface, never the implementation.
+
+A save is written by one request at a time: `append` names how many commands the caller last saw (`after`), and a log
+that has moved on since is refused as Stale rather than merged. While a deploy rolls, two builds serve at once; each
+write records the writing build's release, and a build older than a save's last writer neither reads nor writes it
+(Unavailable "newer_build"), so an old build can never act on a log made under newer rules.
+
+Commands are opaque here (a kind and a JSON payload); the engine defines and validates them."""
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Protocol
+
+type Json = dict[str, object]
+
+MAX_SAVES = 5
+"""Live saves per account."""
+
+
+@dataclass(frozen=True)
+class Command:
+    kind: str
+    payload: Json
+
+
+@dataclass(frozen=True)
+class Info:
+    """A save as its list shows it."""
+
+    save_id: int
+    """Unique across accounts; stable for the save's life, including across a join."""
+    created_at: datetime
+    updated_at: datetime
+    """When its log last grew, or when it was made."""
+    commands: int
+    """The log's length: what a caller passes as `after` to append next."""
+
+
+@dataclass(frozen=True)
+class Stored:
+    """A whole save, for the engine to replay."""
+
+    info: Info
+    seed: int
+    """Non-negative, below 2**63; chosen by the store when the save is made, never by the caller."""
+    commands: tuple[Command, ...]
+    """In the order they were appended."""
+
+
+class SaveError(Exception):
+    pass
+
+
+class NotFound(SaveError):
+    """No live save with that id belongs to that account (another account's save is NotFound too)."""
+
+
+class Stale(SaveError):
+    """The log has moved on since the caller's `after`; nothing was written."""
+
+    def __init__(self, commands: int) -> None:
+        super().__init__(f"the log has {commands} commands")
+        self.commands = commands
+
+
+class TooManySaves(SaveError):
+    """The account already has MAX_SAVES live saves; nothing was made."""
+
+
+class Unavailable(SaveError):
+    """The save cannot be served by this process: `reason` is "newer_build" (a later release last wrote it) or
+    "database" (no database, or it failed)."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
+
+
+class Saves(Protocol):
+    def create(self, account_id: int) -> Info:
+        """A new empty save for the account. TooManySaves at the cap."""
+        ...
+
+    def list(self, account_id: int) -> list[Info]:
+        """The account's live saves, oldest first."""
+        ...
+
+    def load(self, account_id: int, save_id: int) -> Stored:
+        """NotFound; Unavailable("newer_build")."""
+        ...
+
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+        """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands.
+        NotFound; Stale; Unavailable("newer_build"). The save then records this build's release."""
+        ...
+
+    def delete(self, account_id: int, save_id: int) -> None:
+        """Removes the save for good. NotFound."""
+        ...
+
+
+class NullSaves:
+    """No database: nothing can be read or written."""
+
+    def create(self, account_id: int) -> Info:
+        raise Unavailable("database")
+
+    def list(self, account_id: int) -> list[Info]:
+        raise Unavailable("database")
+
+    def load(self, account_id: int, save_id: int) -> Stored:
+        raise Unavailable("database")
+
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+        raise Unavailable("database")
+
+    def delete(self, account_id: int, save_id: int) -> None:
+        raise Unavailable("database")
