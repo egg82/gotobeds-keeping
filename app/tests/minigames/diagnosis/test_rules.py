@@ -1,6 +1,5 @@
 """The rules: marks rule conditions out, the reading is live, a commit pays and gives."""
 import dataclasses
-from typing import Any, cast
 
 import pytest
 from collections.abc import Callable
@@ -149,4 +148,4 @@ def test_when_the_truth_leaves_two_conditions_both_are_cured() -> None:
 def test_plans_are_frozen() -> None:
     plan = Plan()
     with pytest.raises(dataclasses.FrozenInstanceError):
-        cast(Any, plan).condition = "X"
+        setattr(plan, "condition", "X")

@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
-from typing import Literal, cast
+from typing import Literal
 
 Mark = Literal["yes", "no"]
 Has = Literal["yes", "no", "either"]
@@ -84,4 +84,14 @@ class Plan:
 
 
 def mark_of(value: str) -> Mark:
-    return cast(Mark, value)
+    """`value` as a `Mark`; ValueError for anything but `"yes"` and `"no"`."""
+    if value == "yes":
+        return "yes"
+    if value == "no":
+        return "no"
+    raise ValueError(value)
+
+
+def has_of(value: str) -> Has:
+    """`value` as a `Has`; ValueError for anything but `"yes"`, `"no"` and `"either"`."""
+    return "either" if value == "either" else mark_of(value)
