@@ -1,23 +1,15 @@
 """The saves routes; playing one is play_routes.py. A save's own build rule (Unavailable "newer_build") answers 503 here like any unavailable save."""
 
-from datetime import datetime
-
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel
 
 from ..saves.interface import MAX_SAVES, Info, NotFound
 from .errors import RATE_LIMITED, ErrorBody
 from .replay import ReplayRoute
+from .save_views import SaveInfo
 from .session import Account, Svc, client_address, set_cookie
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["saves"])
-
-
-class SaveInfo(BaseModel):
-    save_id: int
-    created_at: datetime
-    updated_at: datetime
-    commands: int
 
 
 class SaveList(BaseModel):
@@ -26,7 +18,9 @@ class SaveList(BaseModel):
 
 
 def _info(info: Info) -> SaveInfo:
-    return SaveInfo(save_id=info.save_id, created_at=info.created_at, updated_at=info.updated_at, commands=info.commands)
+    # stub: the number and the summary come with the behaviour
+    return SaveInfo(save_id=info.save_id, number=0, created_at=info.created_at, updated_at=info.updated_at,
+                    commands=info.commands, summary=None)
 
 
 @router.get("/saves", response_model=SaveList, responses={503: {"model": ErrorBody}})

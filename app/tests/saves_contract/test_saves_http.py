@@ -9,7 +9,7 @@ from tests.pg import StepClock
 from tests.saves_contract.world import cmd, pg_world
 
 W = {"Origin": "https://testserver"}
-INFO_KEYS = {"save_id", "created_at", "updated_at", "commands"}
+INFO_KEYS = {"save_id", "number", "created_at", "updated_at", "commands", "summary"}
 Maker = Callable[[int], TestClient]
 
 

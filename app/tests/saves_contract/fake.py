@@ -7,7 +7,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from gotobeds_app.accounts.interface import (CODE_TTL_S, BadCode, Joined, JoinRefused, NewAccount, NewCode)
+from gotobeds_app.accounts.interface import (CODE_TTL_S, BadCode, Joined, JoinPreview, JoinRefused,
+                                          NewAccount, NewCode)
 from gotobeds_app.clock import Clock
 from gotobeds_app.saves.interface import (MAX_SAVES, Command, Info, NotFound, Stale, Stored, TooManySaves,
                                           Unavailable)
@@ -138,3 +139,6 @@ class FakeAccounts:
                 return Joined(target, 0, self._session(target))
             self.s.sessions[token or ""] = target
             return Joined(target, len(mine), None)
+
+    def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
+        raise NotImplementedError

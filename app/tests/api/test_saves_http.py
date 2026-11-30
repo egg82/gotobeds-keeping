@@ -31,7 +31,7 @@ def test_the_first_game_makes_the_account_and_sets_the_cookie(app_client: TestCl
     assert "gotobeds_session=" in cookie and "httponly" in cookie and "secure" in cookie
     assert "samesite=lax" in cookie and "path=/" in cookie and f"max-age={400 * 24 * 3600}" in cookie
     info = made.json()
-    assert set(info) == {"save_id", "created_at", "updated_at", "commands"} and info["commands"] == 0
+    assert set(info) == {"save_id", "number", "created_at", "updated_at", "commands", "summary"} and info["commands"] == 0
     assert app_client.get("/api/me").json() == {"account": True}
     assert app_client.get("/api/saves").json() == {"saves": [info], "max_saves": 5}
     assert app_client.get(f"/api/saves/{info['save_id']}").json() == info

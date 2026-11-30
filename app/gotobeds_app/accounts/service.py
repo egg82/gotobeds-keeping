@@ -17,8 +17,8 @@ from ..db import failover, unit
 from ..db import saves as save_rows
 from ..saves.interface import MAX_SAVES
 from . import codes, limits
-from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinRefused,
-                        NewAccount, NewCode)
+from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinPreview,
+                        JoinRefused, NewAccount, NewCode)
 
 log = logging.getLogger("gotobeds.accounts")
 TRIES = 5   # fresh codes tried when one's hash is already stored
@@ -77,6 +77,9 @@ class PgAccounts:
             joined = self._join(conn, token, codes.digest(self._key, typed))
         logs.info(log, "account.joined", account=joined.account_id, moved=joined.moved, new_session=joined.token is not None)
         return joined
+
+    def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
+        raise NotImplementedError
 
     def _join(self, conn: Connection, token: str | None, code_hash: bytes) -> Joined:
         now = self._clock()
