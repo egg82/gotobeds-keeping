@@ -8,13 +8,15 @@ closes keeps its beats: they come to the counter as in any slot, but nothing the
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
 
-- `Next()`: the beat at the counter goes without the player acting. A diagnosis visit opens a commission on the ledger,
+- `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
+  visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade visit
   records `"left"`; a scene records `"seen"`. Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission. Records the returned `outcome` id as
   the result (cured or worsened alike; the visit's `on_outcome` says what it means),
-  removes the commission from the ledger, and, if it was at the counter, puts the beat behind the player. Free:
+  removes the commission from the ledger, and, if it was at the counter, puts the beat behind the player (both, when
+  it is in both places). Free:
   handing over costs no hours. Refused: `not_here` (the visit is neither at the counter as a diagnosis visit nor open
   on the ledger), the minigame's own code for a bad step (`unknown_condition`, `unknown_remedy`), `fizzled` (the
   grimoire does not list that remedy for that condition: nothing is given and the player may try again).

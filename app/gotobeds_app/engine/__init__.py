@@ -45,6 +45,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   next 400 days), then `played_day_between` (`visits.py`). Nothing but the day, slot, hours and turn changes, except
   what `visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
+  (`played_day_between` included)
   and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
   for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the open commissions falling due: `visits.py`).
