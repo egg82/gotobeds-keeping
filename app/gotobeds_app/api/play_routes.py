@@ -10,9 +10,11 @@ from fastapi import APIRouter
 from pydantic import BaseModel, JsonValue
 
 from .. import engine
-from ..saves.interface import Command, NotFound, Stored
+from ..saves.interface import Command, NotFound, Stale, Stored
 from .errors import ErrorBody
-from .play_views import CommandResult, StateView, WaitPreviewView, day_view, preview_view, state_view
+from .counter_views import said_lines
+from .day_views import day_view
+from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
 from .session import Account, Svc
 
@@ -39,7 +41,7 @@ def replayed(stored: Stored, world: engine.World) -> engine.State:
 def get_state(save_id: int, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
-    return state_view(save_id, replayed(svc.saves.load(account, save_id), svc.world), svc.world.calendar)
+    return state_view(save_id, replayed(svc.saves.load(account, save_id), svc.world), svc.world)
 
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
@@ -59,11 +61,15 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     if account is None:
         raise NotFound()
     command = engine.from_wire(body.kind, dict(body.payload))
-    before = replayed(svc.saves.load(account, save_id), svc.world)
+    stored = svc.saves.load(account, save_id)
+    if body.after != len(stored.commands):
+        raise Stale(len(stored.commands))
+    before = replayed(stored, svc.world)
     state = engine.apply(before, command, svc.world)
     passed = []
     if isinstance(command, engine.WaitFor):
         passed = [day_view(d) for d in engine.preview_wait(before, svc.world, command.target).days]
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
-    return CommandResult(state=state_view(save_id, state, svc.world.calendar), passed=passed)
+    said, meets = said_lines(state, command, svc.world)
+    return CommandResult(state=state_view(save_id, state, svc.world), passed=passed, said=said, meets=meets)

@@ -1,0 +1,136 @@
+"""`next`, `serve` and `trade` as posted commands: what changes, what is said, and what a refusal leaves."""
+from collections.abc import Mapping
+
+import pytest
+
+from gotobeds_app import engine
+
+from .play import CASE, VISIT_REAL, Maker, Play, another_save, start
+
+WILF = {"visit": "wilf_eels"}
+SAID_FOR = {"sleep_tea": ("bryony_takes_sleep_tea", "real_problem"), "tonic": ("bryony_takes_tonic", "request"),
+            "cordial": ("bryony_takes_cordial", "neither")}
+TREATS = {"sleep_tea": "bryony_sleepless", "tonic": "gran_tired", "cordial": "gran_low"}
+
+
+def test_next_moves_the_counter_on_for_no_hours_and_says_nothing(make_client: Maker):
+    play = start(make_client)
+    before = play.state().json()
+    result = play.send("next")
+    assert result.status_code == 200
+    body = result.json()
+    assert (body["said"], body["meets"], body["passed"]) == ([], None, [])
+    assert body["state"]["commands"] == 1 and body["state"]["hours_left"] == before["hours_left"]
+    assert body["state"]["counter"]["beat"] == "wilf_eels"
+
+
+@pytest.mark.parametrize("remedy", sorted(SAID_FOR))
+def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: Maker, remedy: str):
+    play = start(make_client)
+    result = play.send("serve", {"visit": CASE, "condition": TREATS[remedy], "remedy": remedy}).json()
+    line, meets = SAID_FOR[remedy]
+    assert [said["id"] for said in result["said"]] == [line]
+    assert result["said"][0]["speaker"] == {"kind": "villager", "id": "bryony", "name": "Bryony Teale"}
+    assert result["meets"] == meets
+    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING]
+    assert result["state"]["counter"]["beat"] == "wilf_eels" and result["state"]["ledger"] == []
+
+
+def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
+    play = start(make_client)
+    play.send("next")
+    result = play.send("trade", WILF).json()
+    assert (result["said"], result["meets"]) == ([], None)
+    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING] - engine.TRADE_HOURS
+    assert result["state"]["counter"] is None
+
+
+def test_the_other_commands_say_nothing_either(make_client: Maker):
+    play = start(make_client)
+    for kind, payload in [("wait", {"hours": 1}), ("end_slot", {})]:
+        body = play.send(kind, payload).json()
+        assert (body["said"], body["meets"]) == ([], None)
+
+
+def refused(play: Play, kind: str, payload: Mapping[str, object], reason: str) -> None:
+    """A refusal is 422 with its reason code and changes nothing a later read can see."""
+    before_state, before_log = play.state().json(), play.log
+    result = play.send(kind, payload)
+    assert (result.status_code, result.json()) == (422, {"error": reason})
+    assert play.log == before_log and play.state().json() == before_state
+
+
+@pytest.mark.parametrize(("kind", "payload", "reason"), [
+    ("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "cordial"}, "fizzled"),
+    ("serve", {"visit": CASE, "condition": "nobody", "remedy": "tonic"}, "unknown_condition"),
+    ("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "nothing"}, "unknown_remedy"),
+    ("serve", {"visit": "wilf_eels", **{"condition": "gran_tired", "remedy": "tonic"}}, "not_here"),
+    ("serve", {"visit": "nobody_at_all", "condition": "gran_tired", "remedy": "tonic"}, "not_here"),
+    ("trade", {"visit": CASE}, "not_here"),
+    ("trade", {"visit": "wilf_eels"}, "not_here"),
+    ("serve", {"visit": CASE}, "bad_payload"),
+    ("trade", {"visit": 3}, "bad_payload"),
+    ("next", {"extra": 1}, "bad_payload"),
+])
+def test_a_refused_command_answers_422_with_its_reason_and_writes_nothing(make_client: Maker, kind: str,
+                                                                          payload: Mapping[str, object], reason: str):
+    refused(start(make_client), kind, payload, reason)
+
+
+def test_after_the_trade_is_taken_it_is_not_here_again_and_the_counter_is_empty(make_client: Maker):
+    play = start(make_client)
+    play.send("next")
+    play.send("trade", WILF)
+    refused(play, "trade", WILF, "not_here")
+    refused(play, "next", {}, "nothing_here")
+
+
+def test_a_trade_with_too_few_hours_left_is_refused_and_wilf_stays_at_the_counter(make_client: Maker):
+    play = start(make_client)
+    play.send("next")
+    left = play.send("wait", {"hours": engine.SLOT_HOURS[engine.Slot.MORNING]}).json()["state"]
+    assert (left["hours_left"], left["counter"]["beat"]) == (0, "wilf_eels")
+    refused(play, "trade", WILF, "not_enough_hours")
+    assert play.state().json()["counter"]["beat"] == "wilf_eels"
+
+
+def test_a_served_diagnosis_cannot_be_served_again(make_client: Maker):
+    play = start(make_client)
+    play.send("serve", VISIT_REAL)
+    refused(play, "serve", VISIT_REAL, "not_here")
+
+
+def test_a_refused_serve_may_be_tried_again_with_the_same_log(make_client: Maker):
+    play = start(make_client)
+    refused(play, "serve", {"visit": CASE, "condition": "gran_tired", "remedy": "cordial"}, "fizzled")
+    assert play.send("serve", VISIT_REAL).status_code == 200
+
+
+@pytest.mark.parametrize(("kind", "payload"), [("next", {}), ("serve", VISIT_REAL), ("end_slot", {})])
+def test_a_stale_after_is_409_and_writes_nothing(make_client: Maker, kind: str, payload: Mapping[str, object]):
+    play = start(make_client)
+    before = play.state().json()
+    for after in (1, 5):
+        result = play.send(kind, payload, after=after)
+        assert (result.status_code, result.json()) == (409, {"error": "stale"})
+    assert play.state().json() == before
+    play.send("next")
+    late = play.send(kind, payload, after=0)
+    assert (late.status_code, late.json()) == (409, {"error": "stale"})
+    assert play.state().json()["commands"] == 1
+
+
+def test_a_retried_serve_that_already_landed_is_stale_not_applied_twice(make_client: Maker):
+    play = start(make_client)
+    assert play.send("serve", VISIT_REAL, after=0).status_code == 200
+    again = play.send("serve", VISIT_REAL, after=0)
+    assert (again.status_code, again.json()) == (409, {"error": "stale"})
+    assert play.state().json()["commands"] == 1
+
+
+def test_saves_do_not_share_a_counter(make_client: Maker):
+    play = start(make_client)
+    other = another_save(play)
+    play.send("next")
+    assert other.state().json()["counter"]["beat"] == CASE
+    assert play.state().json()["counter"]["beat"] == "wilf_eels"

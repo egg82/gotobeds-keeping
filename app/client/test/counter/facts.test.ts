@@ -5,7 +5,7 @@ import { counterFrom, hoursText } from '../../src/counter/facts';
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
   feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous',
-  slot: 'morning', slot_closed: false, hours_left: 4,
+  slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [],
 };
 
 const counter = counterFrom(base);

@@ -173,10 +173,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cases/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Case */
+        get: operations["get_case_api_cases__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * CaseView
+         * @description One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so
+         *     which condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading.
+         */
+        CaseView: {
+            /** Id */
+            id: string;
+            /** Features */
+            features: components["schemas"]["FeatureView"][];
+            /** Conditions */
+            conditions: components["schemas"]["ConditionView"][];
+            /** Remedies */
+            remedies: components["schemas"]["RemedyView"][];
+        };
         /** CommandBody */
         CommandBody: {
             /** After */
@@ -193,6 +225,52 @@ export interface components {
             state: components["schemas"]["StateView"];
             /** Passed */
             passed: components["schemas"]["DayView"][];
+            /** Said */
+            said: components["schemas"]["LineView"][];
+            /** Meets */
+            meets: string | null;
+        };
+        /** ConditionView */
+        ConditionView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Ends */
+            ends: string;
+            /** Has */
+            has: {
+                [key: string]: string;
+            };
+        };
+        /** CounterRemedyView */
+        CounterRemedyView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /**
+         * CounterView
+         * @description The beat at the counter: a visit or a scene, and what to show of it now.
+         */
+        CounterView: {
+            /** Beat */
+            beat: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "diagnosis" | "trade" | "scene";
+            /** Who */
+            who: components["schemas"]["PersonView"][];
+            /** Lines */
+            lines: components["schemas"]["LineView"][];
+            /** Case */
+            case: string | null;
+            /** Guided */
+            guided: boolean | null;
+            trade: components["schemas"]["TradeView"] | null;
         };
         /**
          * DayView
@@ -231,6 +309,13 @@ export interface components {
             /** Error */
             error: string;
         };
+        /** FeatureView */
+        FeatureView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -243,6 +328,15 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** IngredientView */
+        IngredientView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Icon */
+            icon: string | null;
+        };
         /** JoinBody */
         JoinBody: {
             /** Code */
@@ -254,6 +348,29 @@ export interface components {
             moved: number;
         };
         JsonValue: unknown;
+        /**
+         * LedgerView
+         * @description An open commission: a diagnosis visit left unserved, servable through the end of `due`.
+         */
+        LedgerView: {
+            /** Visit */
+            visit: string;
+            villager: components["schemas"]["PersonView"];
+            due: components["schemas"]["DayView"];
+        };
+        /**
+         * LineView
+         * @description One line to show.
+         */
+        LineView: {
+            /** Id */
+            id: string;
+            speaker: components["schemas"]["SpeakerView"];
+            /** Mood */
+            mood: string;
+            /** Spans */
+            spans: components["schemas"]["SpanView"][];
+        };
         /** MarkView */
         MarkView: {
             /** Id */
@@ -267,6 +384,37 @@ export interface components {
         Me: {
             /** Account */
             account: boolean;
+        };
+        /**
+         * PersonView
+         * @description A villager.
+         */
+        PersonView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Portrait */
+            portrait: string | null;
+        };
+        /**
+         * PieceView
+         * @description A diagnosis piece a phrase points at.
+         */
+        PieceView: {
+            /** Kind */
+            kind: string;
+            /** Id */
+            id: string;
+        };
+        /** RemedyView */
+        RemedyView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Treats */
+            treats: string[];
         };
         /** SaveInfo */
         SaveInfo: {
@@ -291,6 +439,33 @@ export interface components {
             saves: components["schemas"]["SaveInfo"][];
             /** Max Saves */
             max_saves: number;
+        };
+        /**
+         * SpanView
+         * @description A run of a line's text.
+         */
+        SpanView: {
+            /** Text */
+            text: string;
+            /** Points At */
+            points_at: components["schemas"]["PieceView"][];
+            /** Cue */
+            cue: string | null;
+        };
+        /**
+         * SpeakerView
+         * @description Who says a line: a villager, or the shop's own voice.
+         */
+        SpeakerView: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "villager" | "shop";
+            /** Id */
+            id: string | null;
+            /** Name */
+            name: string | null;
         };
         /** StateView */
         StateView: {
@@ -317,6 +492,21 @@ export interface components {
             slot_closed: boolean;
             /** Hours Left */
             hours_left: number;
+            counter: components["schemas"]["CounterView"] | null;
+            /** Ledger */
+            ledger: components["schemas"]["LedgerView"][];
+        };
+        /**
+         * TradeView
+         * @description What a trade visit offers and asks.
+         */
+        TradeView: {
+            /** Offers */
+            offers: components["schemas"]["IngredientView"][];
+            /** Wants */
+            wants: components["schemas"]["CounterRemedyView"][];
+            /** Hours */
+            hours: number;
         };
         /** TransferCode */
         TransferCode: {
@@ -850,6 +1040,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_case_api_cases__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaseView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
