@@ -1,4 +1,4 @@
-"""The solver: it finds every winner, and each of the three checks fails on a planted bad case (and only that one)."""
+"""The solver: it finds every winner, and each of the four checks fails on a planted bad case (and only that one)."""
 import copy
 from typing import Any
 
@@ -19,9 +19,17 @@ def treats(**by_condition: list[str]) -> dict[str, list[str]]:
     return {**base_data()["treats"], **by_condition}
 
 
-def test_the_base_case_passes_all_three_checks() -> None:
+def decoyed(data: dict[str, Any]) -> dict[str, Any]:
+    """`data` with two more decoy remedies on every decoy condition, so a larger winner set still passes the guess check."""
+    data["remedies"] += [{"id": f"d{i}", "name": "n", "outcome": "od"} for i in (1, 2)]
+    for c in ("Y", "Z", "W"):
+        data["treats"][c] += ["d1", "d2"]
+    return data
+
+
+def test_the_base_case_passes_all_four_checks() -> None:
     v = check_case(base())
-    assert v.ok and v.failures == ()
+    assert v.ok and v.failures == () and v.standing == ("X",)
     assert (v.min_reading, v.required_reading) == (2, 2)
     assert v.blind_share == 2 / 5 <= MAX_BLIND_SHARE
 
@@ -58,16 +66,24 @@ def test_no_winner_fails() -> None:
 
 def test_too_many_winners_fails() -> None:
     data = base_data()
-    data["remedies"][0]["cost"] = {"years": 1, "sleep": 2}
-    data["remedies"][1]["cost"] = {"sleep": 1, "memories": 2}
-    data["remedies"] += [
-        {"id": "r4", "name": "Fourth", "cost": {"memories": 1, "years": 2}},
-        {"id": "r5", "name": "Fifth", "cost": {"years": 3}},
-        {"id": "r6", "name": "Sixth", "cost": {}},
-    ]
-    data["treats"] = {"X": ["r1", "r2", "r4", "r5"], "Y": ["r3", "r6"], "Z": ["r3", "r6"], "W": ["r3", "r6"]}
-    v = check_case(case_from_data(data))
+    data["remedies"] += [{"id": f"r{i}", "name": "n", "outcome": f"o{i}"} for i in (4, 5)]
+    data["treats"]["X"] = ["r1", "r2", "r4", "r5"]
+    v = check_case(case_from_data(decoyed(data)))
     assert len(v.winners) == MAX_WINNERS + 1 and v.failures == ("too_many_winners",)
+
+
+def test_a_truth_that_leaves_two_conditions_standing_fails() -> None:
+    data = base_data()
+    data["conditions"][1]["has"] = dict(data["truth"])
+    v = check_case(case_from_data(data))
+    assert v.standing == ("X", "Y") and v.failures[0] == "many_conditions"
+
+
+def test_a_truth_that_leaves_no_condition_standing_fails() -> None:
+    data = base_data()
+    data["conditions"][0]["has"] = {"a": "no", "b": "no", "c": "yes", "d": "no"}
+    v = check_case(case_from_data(data))
+    assert v.standing == () and v.winners == () and v.failures == ("no_condition", "no_winner")
 
 
 def test_a_lone_mark_that_isolates_the_answer_is_a_shortcut_reading() -> None:
@@ -104,27 +120,28 @@ def test_the_required_reading_scales_with_the_table() -> None:
     assert sizes == {1: 1, 2: 1, 3: 2, 5: 2, 6: 3, 10: 4}
 
 
-def test_a_winner_that_is_no_dearer_than_another_in_every_kind_is_dominated() -> None:
+def test_winners_sharing_an_outcome_fail_and_are_listed() -> None:
     data = base_data()
-    data["remedies"][1]["cost"] = {"years": 2, "sleep": 1}
+    data["remedies"][1]["outcome"] = "o1"
     v = check_case(case_from_data(data))
-    assert v.dominated == (Answer("X", "r2"),) and v.failures == ("dominated_winner",)
+    assert v.same_outcome == (Answer("X", "r1"), Answer("X", "r2")) and v.failures == ("same_outcome",)
 
 
-def test_winners_that_cost_the_same_dominate_each_other() -> None:
+def test_only_the_winners_that_share_are_listed() -> None:
     data = base_data()
-    data["remedies"][1]["cost"] = {"years": 2}
-    v = check_case(case_from_data(data))
-    assert v.dominated == (Answer("X", "r1"), Answer("X", "r2")) and v.failures == ("dominated_winner",)
+    data["remedies"] += [{"id": "r4", "name": "n", "outcome": "o1"}, {"id": "r5", "name": "n", "outcome": "o5"}]
+    data["treats"]["X"] = ["r1", "r2", "r4"]
+    v = check_case(case_from_data(decoyed(data)))
+    assert v.same_outcome == (Answer("X", "r1"), Answer("X", "r4")) and v.failures == ("same_outcome",)
 
 
-def test_a_missing_cost_kind_counts_as_zero() -> None:
+def test_a_decoy_remedy_may_share_an_outcome_with_a_winner() -> None:
     data = base_data()
-    data["remedies"][1]["cost"] = {"years": 2, "sleep": 0}
-    assert check_case(case_from_data(data)).failures == ("dominated_winner",)
+    data["remedies"][2]["outcome"] = "o1"
+    assert check_case(case_from_data(data)).ok
 
 
-def test_a_lone_winner_passes_the_difference_check() -> None:
+def test_a_lone_winner_passes_the_outcome_check() -> None:
     assert check_case(variant(treats=treats(X=["r1"]))).ok
 
 
@@ -133,5 +150,5 @@ def test_several_failures_are_all_reported_in_order() -> None:
     assert v.failures == ("no_winner",) and v.blind_share == 0.0
     data = base_data()
     data["treats"] = {"X": ["r1", "r2"], "Y": [], "Z": [], "W": []}
-    data["remedies"][1]["cost"] = {"years": 2}
-    assert check_case(case_from_data(data)).failures == ("shortcut_guess", "dominated_winner")
+    data["remedies"][1]["outcome"] = "o1"
+    assert check_case(case_from_data(data)).failures == ("shortcut_guess", "same_outcome")

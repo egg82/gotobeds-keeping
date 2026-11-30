@@ -1,9 +1,9 @@
 """The diagnosis rules: pencil marks, read the table live, then commit. Pure functions over frozen values."""
 from collections.abc import Mapping
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from typing import Literal
 
-from .model import MARKS, Case, Condition, Mark, Plan, freeze, mark_of
+from .model import MARKS, Case, Condition, Mark, Plan, mark_of
 
 Kind = Literal["fizzled", "worsened", "cured"]
 
@@ -29,16 +29,12 @@ class Reading:
 @dataclass(frozen=True)
 class Outcome:
     """What committing a plan did. `fizzled`: the grimoire says that remedy does not treat that condition, nothing was
-    given and nothing was paid (a retry). `cured`: the condition is one the customer's truth leaves standing and the
-    grimoire says the remedy treats it. `worsened`: given and paid for, but the condition is not one the truth leaves
-    standing (the case is spent). `cost` is what was paid, by kind: empty when fizzled."""
+    given (a free retry). `cured`: the condition is one the customer's truth leaves standing and the grimoire says the
+    remedy treats it. `worsened`: the remedy was given, but the condition is not one the truth leaves standing (the
+    case is spent). `condition` and `remedy` echo the committed plan."""
     kind: Kind
     condition: str
     remedy: str
-    cost: Mapping[str, int] = field(default_factory=dict[str, int])
-
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "cost", freeze(self.cost))
 
 
 def clashes(condition: Condition, marks: Mapping[str, Mark], feature_ids: tuple[str, ...]) -> tuple[str, ...]:
@@ -54,8 +50,11 @@ def survivors(case: Case, marks: Mapping[str, Mark]) -> tuple[str, ...]:
 
 
 def reading(case: Case, plan: Plan) -> Reading:
-    """The live reading of `plan`'s marks. It does not look at the chosen condition or remedy, and a ruled-out
-    condition may still be chosen and committed: a mark is the player's claim, and nothing checks it against the truth."""
+    """The live reading of `plan`'s marks. A condition is ruled out by a feature when the plan marks it `"yes"` or
+    `"no"` and the condition's `has` for it is the other one; `"either"` and an unmarked feature never rule out.
+    It does not look at the chosen condition or remedy, and a ruled-out condition may still be chosen and committed:
+    `commit` then judges it by the truth alone (`worsened` unless the truth leaves it standing, `fizzled` if the
+    remedy is not listed for it)."""
     ids = tuple(f.id for f in case.features)
     out = {c.id: bad for c in case.conditions if (bad := clashes(c, plan.marks, ids))}
     return Reading(out, tuple(c.id for c in case.conditions if c.id not in out))
@@ -63,7 +62,7 @@ def reading(case: Case, plan: Plan) -> Reading:
 
 def pencil(case: Case, plan: Plan, feature: str, mark: str | None) -> Plan:
     """`plan` with `feature` marked `"yes"` or `"no"`, or its mark cleared when `mark` is None. Refused:
-    `unknown_feature`, `bad_mark`."""
+    `unknown_feature`, `bad_mark`. A mark is never checked against `case.truth`: marking against the truth is allowed."""
     if feature not in {f.id for f in case.features}:
         raise Refused("unknown_feature")
     marks = dict(plan.marks)
@@ -91,12 +90,13 @@ def pick_remedy(case: Case, plan: Plan, remedy: str | None) -> Plan:
 
 
 def commit(case: Case, plan: Plan) -> Outcome:
-    """Pay for and give the plan's remedy for its condition. Refused: `incomplete_plan` when either is unset. The marks
-    play no part: they are for reading the table, not for the verdict."""
+    """Give the plan's remedy for its condition. Refused: `incomplete_plan` when either is unset. The verdict:
+    `fizzled` when the grimoire does not list the remedy under the condition (whatever the truth); otherwise `cured`
+    when the condition is one the truth leaves standing, else `worsened`. The marks play no part, and neither does
+    `reading`: a ruled-out condition may be committed and is judged by the truth alone."""
     if plan.condition is None or plan.remedy is None:
         raise Refused("incomplete_plan")
     if plan.remedy not in case.treats[plan.condition]:
         return Outcome("fizzled", plan.condition, plan.remedy)
-    cost = case.remedy(plan.remedy).cost
     kind: Kind = "cured" if plan.condition in survivors(case, case.truth) else "worsened"
-    return Outcome(kind, plan.condition, plan.remedy, cost)
+    return Outcome(kind, plan.condition, plan.remedy)
