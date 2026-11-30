@@ -28,6 +28,7 @@ html, body {
 
 .layer {
   position: absolute;
+  z-index: 0; /* a stacking context each, so a later layer paints over everything in an earlier one */
   inset: 0;
   display: grid;
   place-content: center;

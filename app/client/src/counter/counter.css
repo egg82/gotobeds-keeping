@@ -1,6 +1,6 @@
 /* The counter. One art pixel is --u CSS pixels (an integer set by state.ts), so every sprite stays crisp.
    Palette ramp and amber accent are the screen mock-up's (game-design/ui-v2). */
-.counter-layer {
+.counter-layer, .sheet-layer {
   --px: calc(var(--u) * 1px);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
@@ -30,7 +30,7 @@
 }
 [data-layout="tall"] .counter {
   min-height: 100%;
-  grid-template-rows: minmax(0, 1fr) minmax(12em, 38%) calc(var(--u) * 20px);
+  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 20px);
 }
 
 .region { position: relative; min-width: 0; min-height: 0; }
@@ -41,7 +41,7 @@
 .face img { filter: saturate(.7) brightness(.96); }
 
 /* Pixel-square frames: a dark line outside, a lighter one inside, both one art pixel thick. */
-.win-slot .plaque, .portrait, .leaf, .door, .open-shop, .notice {
+.plaque, .portrait, .obj, .slip, .case-slot, .notice, .leaf, .sheet, .open-shop {
   border: var(--px) solid var(--g0);
   box-shadow: inset 0 0 0 var(--px) var(--g4);
   background: var(--g2);
@@ -64,19 +64,20 @@
 }
 .region > * { position: relative; z-index: 1; }
 
-/* Top band: window and hours, the customer, the wall calendar. */
+/* Wall band: window and the day's label at left, the customer in the middle, the talk slot at right. */
 .band-top {
   display: grid;
   grid-template-columns: 21% 29% minmax(0, 1fr);
-  gap: 2.4%;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "win portrait talk" "plaque portrait talk";
+  gap: calc(var(--u) * 2px) 2.4%;
   padding: 2.6% 3% 1.6%;
 }
-.win-slot { display: grid; align-content: start; justify-items: center; gap: calc(var(--u) * 2px); }
-.plaque {
-  align-self: stretch; display: grid; gap: .2em; padding: .35em .6em; justify-items: start;
-}
-.plaque:empty { visibility: hidden; }
-.plaque .slot { font-weight: 400; color: var(--g8); }
+.win-slot { grid-area: win; display: grid; justify-items: center; }
+.plaque { grid-area: plaque; align-self: start; display: grid; gap: .2em; padding: .35em .6em; justify-items: start; min-height: 2.4em;
+  background: rgba(17, 23, 21, .72); border: 0; border-left: calc(var(--u) * 1px) solid var(--amb); box-shadow: none; }
+.plaque .when { font-weight: 400; color: var(--g8); }
+.plaque .feast, .plaque .moon { color: var(--g7); font-size: .85em; }
 .plaque .hours { color: var(--amb); font-size: .85em; }
 
 .win { position: relative; width: calc(14px * var(--wu)); height: calc(14px * var(--wu)); }
@@ -100,57 +101,44 @@
 .win .fog.near { bottom: -4%; animation-duration: 38s; }
 @keyframes drift { to { background-position-x: calc(176px * var(--wu) / 10); } }
 
-.portrait { align-self: start; justify-self: center; padding: var(--px); background: var(--g1); }
-.portrait.empty { visibility: hidden; }
-.portrait .face-box { width: calc(48px * var(--u)); height: calc(48px * var(--u)); }
+.portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--px); background: var(--g1);
+  width: calc(48px * var(--u)); height: calc(48px * var(--u)); box-sizing: content-box; overflow: hidden; }
+.portrait.empty { background: var(--g1); border-color: var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g2); }
+.portrait .face-box { display: block; width: 100%; height: 100%; }
 
-.wall-right { display: flex; flex-direction: column; gap: 3%; min-width: 0; min-height: 0; }
-.wallcal {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
-  grid-template-columns: 1.5fr 1fr 1fr;
-}
-.leaf { min-width: 0; padding: .3em .5em .5em; display: grid; gap: .25em; align-content: start; min-height: 7em;
-  background: var(--g8); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6); overflow-wrap: anywhere; }
-.leaf .weekday { font-weight: 400; font-size: 1.15em; }
-.leaf .village { color: var(--g4); }
-.leaf .feast { color: var(--g1); border-left: calc(var(--u) * 1px) solid var(--amb); padding-left: .4em; }
-.leaf .moon { color: var(--g4); font-size: .85em; }
-.leaf .item { font-size: .9em; }
-.leaf.today { background: var(--g2); color: var(--g8); box-shadow: inset 0 0 0 var(--px) var(--amb); }
-.leaf.today .village, .leaf.today .moon { color: var(--g7); }
-.leaf.today .feast { color: var(--g8); }
-.leaf.empty { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--g3);
-  display: grid; place-content: center; color: var(--g7); }
-.leaf.empty .dash { opacity: .6; }
-.talk { flex: 1; min-height: 0; }
-.furniture { position: absolute; left: 34%; bottom: 0; display: flex; align-items: flex-end; gap: calc(var(--u) * 3px); z-index: 1; }
+.talk { grid-area: talk; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); }
+.slip { background: var(--g8); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6); }
+.slip.empty { min-height: 11em; }
 
-/* Counter top and the edge shelf. */
-.surface { display: flex; align-items: flex-end; gap: 2%; padding: 1.4% 4%; position: relative; }
+/* Counter top: the case card's slot, the mortar, the candle. */
+.surface { display: flex; align-items: center; gap: 2.4%; padding: 1.4% 3%; }
 .surface .spacer, .shelf .spacer { flex: 1; }
-.candle-slot { position: relative; display: grid; justify-items: center; margin-right: 14%; }
-.candle { width: calc(16px * var(--u)); height: calc(32px * var(--u)); background-size: calc(48px * var(--u)) calc(32px * var(--u));
+.case-slot { width: 17em; height: 4em; background: var(--g8); box-shadow: inset 0 0 0 var(--px) var(--g6); opacity: .85; }
+.tool { flex-direction: column; opacity: .55; }
+.candle-slot { position: relative; display: grid; justify-items: center; align-self: flex-end; }
+.candle { width: calc(16px * var(--cu)); height: calc(32px * var(--cu)); background-size: calc(48px * var(--cu)) calc(32px * var(--cu));
   background-repeat: no-repeat; image-rendering: pixelated; animation: flame .6s steps(3) infinite; }
 .candle.candle_0 { background-image: var(--art-candle_0); }
 .candle.candle_1 { background-image: var(--art-candle_1); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
-@keyframes flame { to { background-position: calc(-48px * var(--u)) 0; } }
+@keyframes flame { to { background-position: calc(-48px * var(--cu)) 0; } }
 .glow {
   position: absolute; z-index: 2; pointer-events: none; border-radius: 50%;
-  width: calc(46px * var(--u)); height: calc(46px * var(--u)); left: 50%; top: 20%; translate: -50% -50%;
+  width: calc(46px * var(--cu)); height: calc(46px * var(--cu)); left: 50%; top: 20%; translate: -50% -50%;
   background: radial-gradient(circle, var(--amb-glow), rgba(232, 168, 78, .12) 45%, transparent 70%);
   animation: breathe 2.4s ease-in-out infinite;
 }
 @keyframes breathe { 50% { opacity: .75; } }
 
-.shelf { display: flex; align-items: center; padding: 0 3%; }
-.shelf::before { filter: var(--grade); }
-.door {
-  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: .6em; padding: .15em .8em;
-  color: var(--g8); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 var(--px) var(--amb);
+/* The drawer front as the edge shelf. */
+.shelf { display: flex; align-items: center; gap: 1.4%; padding: 0 3%; }
+.obj {
+  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .15em .7em; color: var(--g8); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 var(--px) var(--amb);
 }
-.door:focus-visible, .open-shop:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
-.door.refused { animation: refuse .3s steps(4); }
+.shelf .obj { height: calc(100% - 10px); max-height: 52px; }
+.obj:focus-visible, .open-shop:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
+.obj.refused { animation: refuse .3s steps(4); }
 @keyframes refuse { 25% { translate: calc(var(--u) * -2px) 0; } 75% { translate: calc(var(--u) * 2px) 0; } }
 
 .notice, .open-shop {
@@ -160,20 +148,45 @@
 .open-shop { cursor: pointer; box-shadow: inset 0 0 0 var(--px) var(--amb); min-height: 44px; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
-/* Phone: the window and the calendar share the top, the customer's frame drops out while nobody is there. */
-[data-layout="tall"] .band-top {
-  grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * 4px); padding: calc(var(--u) * 4px);
-  align-items: start;
+/* The calendar sheet, laid over the counter. */
+.sheet-layer { place-content: center; background: rgba(9, 13, 11, .6); }
+.sheet { background: var(--g8); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6);
+  padding: 1em; width: min(92vw, 56em); display: grid; gap: 1em; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; }
+.sheet .close { color: var(--g8); }
+.wallcal {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
+  grid-template-columns: 1.5fr 1fr 1fr;
 }
-[data-layout="tall"] .portrait { grid-column: 1 / -1; grid-row: 2; }
-[data-layout="tall"] .furniture { left: auto; right: calc(var(--u) * 4px); }
-[data-layout="tall"] .portrait.empty { display: none; }
-[data-layout="tall"] .portrait .face-box { width: calc(48px * var(--u)); height: calc(48px * var(--u)); }
-[data-layout="tall"] .wallcal { grid-template-columns: 1.3fr 1fr 1fr; gap: calc(var(--u) * 1px); }
-[data-layout="tall"] .leaf { min-height: 6em; padding: .25em .35em .4em; font-size: .88em; }
-[data-layout="tall"] .surface { padding: calc(var(--u) * 4px); }
+.leaf { min-width: 0; padding: .4em .6em .6em; display: grid; gap: .3em; align-content: start; min-height: 8em;
+  background: var(--g7); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6); overflow-wrap: anywhere; }
+.leaf .weekday { font-weight: 400; font-size: 1.15em; }
+.leaf .village { color: var(--g4); }
+.leaf .feast { border-left: calc(var(--u) * 1px) solid var(--amb); padding-left: .4em; }
+.leaf .moon { color: var(--g4); font-size: .85em; }
+.leaf .item { font-size: .9em; }
+.leaf.today { background: var(--g2); color: var(--g8); box-shadow: inset 0 0 0 var(--px) var(--amb); }
+.leaf.today .village, .leaf.today .moon { color: var(--g7); }
+.leaf.empty { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--g5);
+  display: grid; place-content: center; color: var(--g4); }
+
+/* Phone: the mock-up's head-crop stack: customer, the day's label and the window across the top, the talk slot under. */
+[data-layout="tall"] .band-top {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  grid-template-areas: "portrait plaque win" "talk talk talk";
+  gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); align-items: start; align-content: start;
+}
+[data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); justify-self: start; }
+[data-layout="tall"] .slip.empty { min-height: 10em; }
+[data-layout="tall"] .surface { flex-wrap: wrap; padding: calc(var(--u) * 3px); align-content: flex-end; }
+[data-layout="tall"] .case-slot { flex: 1; min-width: 8em; width: auto; }
+[data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
+[data-layout="tall"] .shelf .spacer { display: none; }
+[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 2px; font-size: .72em; min-width: 0; height: calc(100% - 8px); max-height: none; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
 @media (prefers-reduced-motion: reduce) {
   .win .fog, .candle, .glow { animation: none; }
 }
+.plaque:empty { visibility: hidden; }

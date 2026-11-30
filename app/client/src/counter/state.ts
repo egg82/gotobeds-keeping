@@ -1,15 +1,20 @@
 // The counter as the first page state: draws the room from the API, scaled by whole numbers to its layer.
 import './counter.css';
-import type { PageState } from '../shell/stack';
+import type { PageState, StateStack } from '../shell/stack';
+import { CalendarSheet } from './sheet';
 import { drawCounter } from './scene';
 import { el } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
-import { scaleFor } from './scale';
+import { applyScale, scaleFor } from './scale';
+import type { Counter } from './facts';
 
 export class CounterState implements PageState {
   readonly covers = true;
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
+  private counter: Counter | null = null;
+
+  constructor(private readonly stack: StateStack) {}
 
   enter(layer: HTMLElement): void {
     this.layer = layer;
@@ -27,18 +32,15 @@ export class CounterState implements PageState {
   private fit(): void {
     const layer = this.layer;
     if (layer === undefined) return;
-    const scale = scaleFor(layer.clientWidth, layer.clientHeight);
-    layer.style.setProperty('--u', String(scale.u));
-    layer.style.setProperty('--wu', String(scale.wu));
-    layer.style.setProperty('--su', String(scale.su));
-    layer.dataset['layout'] = scale.layout;
+    applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
   }
 
   private draw(loaded: Loaded): void {
     const layer = this.layer;
     if (layer === undefined) return;
     const doc = layer.ownerDocument;
-    const room = drawCounter(doc, loaded.kind === 'counter' ? loaded.counter : null);
+    this.counter = loaded.kind === 'counter' ? loaded.counter : null;
+    const room = drawCounter(doc, this.counter, { openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter)) });
     if (loaded.kind === 'closed') room.querySelector('.surface')?.append(notice(doc, 'The shop is closed for now.'));
     if (loaded.kind === 'no-save') room.querySelector('.surface')?.append(this.openButton(doc));
     layer.replaceChildren(room);

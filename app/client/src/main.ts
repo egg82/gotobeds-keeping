@@ -9,4 +9,5 @@ try {
 }
 const root = document.getElementById('game');
 if (root === null) throw new Error('index.html has no #game');
-new StateStack(root).push(new CounterState());
+const stack = new StateStack(root);
+stack.push(new CounterState(stack));
