@@ -1,0 +1,30 @@
+"""The whole content set: one dict of kinds in, a `Content` out, with ids unique per kind."""
+
+from typing import Any
+
+from .fields import ContentFormatError, listed, obj, unique
+from .model import Content
+from .parse_entries import ingredient_from_data, line_from_data, villager_from_data
+from .parse_visits import days_from_data, scene_from_data, visit_from_data
+
+KINDS = ("villagers", "ingredients", "lines", "visits", "scenes", "days")
+
+
+def content_from_data(data: Any) -> Content:
+    """The content `data` describes, or `ContentFormatError(where, reason)` for the first fault found."""
+    o = obj(data, "", KINDS)
+    villagers = tuple(villager_from_data(v, f"villagers[{i}]") for i, v in enumerate(listed(o["villagers"], "villagers")))
+    ingredients = tuple(ingredient_from_data(v, f"ingredients[{i}]") for i, v in enumerate(listed(o["ingredients"], "ingredients")))
+    lines = tuple(line_from_data(v, f"lines[{i}]") for i, v in enumerate(listed(o["lines"], "lines")))
+    visits = tuple(visit_from_data(v, f"visits[{i}]") for i, v in enumerate(listed(o["visits"], "visits")))
+    scenes = tuple(scene_from_data(v, f"scenes[{i}]") for i, v in enumerate(listed(o["scenes"], "scenes")))
+    days = days_from_data(o["days"], "days")
+    for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("lines", lines), ("visits", visits)):
+        unique([e.id for e in entries], kind)
+    # Visits and scenes share one namespace: a played day's slots name either.
+    seen = {v.id for v in visits}
+    for i, s in enumerate(scenes):
+        if s.id in seen:
+            raise ContentFormatError(f"scenes[{i}].id", "duplicate_id")
+        seen.add(s.id)
+    return Content(villagers, ingredients, lines, visits, scenes, days)

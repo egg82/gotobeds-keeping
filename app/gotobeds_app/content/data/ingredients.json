@@ -1,0 +1,8 @@
+[
+  {"id": "cold_eel", "name": "Eel", "from": [{"kind": "trade", "villager": "wilf"}], "kept": true, "source": "bible"},
+  {"id": "salt", "name": "Salt", "from": [{"kind": "event", "event": "carter"}], "source": "bible"},
+  {"id": "spirits", "name": "Spirits", "from": [{"kind": "event", "event": "carter"}], "source": "bible"},
+  {"id": "chamomile", "name": "Chamomile", "from": [{"kind": "herb_bed"}], "source": "draft"},
+  {"id": "feverfew", "name": "Feverfew", "from": [{"kind": "herb_bed"}], "source": "draft"},
+  {"id": "yarrow", "name": "Yarrow", "from": [{"kind": "herb_bed"}], "source": "draft"}
+]

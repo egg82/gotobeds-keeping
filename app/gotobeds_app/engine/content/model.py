@@ -1,0 +1,148 @@
+"""Content entries as frozen values (Type Object: a villager, ingredient, line, visit or scene is data, never a class).
+Every field behaviour keys on is explicit; `name` and line text are display words only."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from types import MappingProxyType
+
+from ..day import Slot
+
+
+@dataclass(frozen=True)
+class Villager:
+    id: str
+    name: str
+    role: str
+    """`"patron"` (keeps trust in the shopkeeper) or `"regular"`."""
+    portrait: str | None
+    """A sprite id among the cut faces, or None when no owned face fits yet."""
+    source: str
+
+
+@dataclass(frozen=True)
+class Supply:
+    """One way an ingredient reaches the shop. `kind` is `"herb_bed"`, `"event"` (`ref` is a calendar event id),
+    `"trade"` or `"forage"` (`ref` is a villager id)."""
+    kind: str
+    ref: str | None
+
+
+@dataclass(frozen=True)
+class Ingredient:
+    id: str
+    name: str
+    supplies: tuple[Supply, ...]
+    kept: bool
+    """Under a keeping: it cannot come inside, and front-counter work does nothing to it."""
+    source: str
+
+
+@dataclass(frozen=True)
+class Piece:
+    """A diagnosis piece a phrase points at: `kind` is `"feature"`, `"condition"` or `"remedy"`."""
+    kind: str
+    id: str
+
+
+@dataclass(frozen=True)
+class Span:
+    text: str
+    points_at: tuple[Piece, ...]
+
+
+@dataclass(frozen=True)
+class Line:
+    id: str
+    speaker: str
+    """A villager id, or `"shop"` for the shop's own voice."""
+    mood: str
+    spans: tuple[Span, ...]
+    """The text in order; a plain line is one span pointing at nothing."""
+    source: str
+
+    @property
+    def text(self) -> str:
+        return "".join(s.text for s in self.spans)
+
+    @property
+    def linked(self) -> bool:
+        return any(s.points_at for s in self.spans)
+
+
+@dataclass(frozen=True)
+class Reply:
+    """What serving a diagnosis remedy with this `outcome` id means: `meets` is `"real_problem"`, `"request"` or
+    `"neither"`; `line` is what the villager says."""
+    meets: str
+    line: str
+
+
+@dataclass(frozen=True)
+class Visit:
+    """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
+    `"trade"` uses `offers`. Fields of the other kind are empty."""
+    id: str
+    villager: str
+    kind: str
+    opening: tuple[str, ...]
+    case: str | None
+    request: tuple[str, ...]
+    on_outcome: Mapping[str, Reply]
+    """Keyed by the `outcome` id of a case remedy."""
+    guided: bool
+    due_in_days: int | None
+    offers: tuple[str, ...]
+    source: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
+
+    @property
+    def lines(self) -> tuple[str, ...]:
+        """Every line id the visit can say: opening, request, then replies in data order."""
+        return (*self.opening, *self.request, *(r.line for r in self.on_outcome.values()))
+
+
+@dataclass(frozen=True)
+class Scene:
+    """A story moment away from the counter, or one no customer brings."""
+    id: str
+    cast: tuple[str, ...]
+    """The villager ids in the scene."""
+    lines: tuple[str, ...]
+    source: str
+
+
+@dataclass(frozen=True)
+class PlayedDay:
+    day: int
+    beats: Mapping[Slot, tuple[str, ...]]
+    """Visit and scene ids in each slot, in order; every slot is present."""
+    source: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
+
+
+@dataclass(frozen=True)
+class Unplaced:
+    """A beat the story places in a week but on no day yet."""
+    beat: str
+    week: int
+    source: str
+
+
+@dataclass(frozen=True)
+class Days:
+    played: tuple[PlayedDay, ...]
+    unplaced: tuple[Unplaced, ...]
+
+
+@dataclass(frozen=True)
+class Content:
+    villagers: tuple[Villager, ...]
+    ingredients: tuple[Ingredient, ...]
+    lines: tuple[Line, ...]
+    visits: tuple[Visit, ...]
+    scenes: tuple[Scene, ...]
+    days: Days

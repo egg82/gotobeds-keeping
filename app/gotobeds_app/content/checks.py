@@ -1,0 +1,122 @@
+"""The load-time checks across kinds, as pure functions (the reasons and their `where` paths: `content/__init__.py`)."""
+
+from collections import Counter
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
+
+from ..engine import Calendar, Content, Visit
+from ..minigames.diagnosis import Case, check_case
+
+
+@dataclass(frozen=True)
+class Problem:
+    where: str
+    reason: str
+    detail: tuple[str, ...] = ()
+    """For `case_fails`, the `check_case` failure codes; otherwise empty."""
+
+
+def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
+    villagers = {v.id for v in content.villagers}
+    lines = {x.id for x in content.lines}
+    ingredients = {x.id for x in content.ingredients}
+    events = {e.id for e in calendar.events}
+    for i, line in enumerate(content.lines):
+        if line.speaker != "shop" and line.speaker not in villagers:
+            yield Problem(f"lines[{i}].speaker", "unknown_id")
+    for i, ing in enumerate(content.ingredients):
+        for j, s in enumerate(ing.supplies):
+            known = events if s.kind == "event" else villagers
+            if s.ref is not None and s.ref not in known:
+                yield Problem(f"ingredients[{i}].from[{j}]", "unknown_id")
+    for i, v in enumerate(content.visits):
+        w = f"visits[{i}]"
+        if v.villager not in villagers:
+            yield Problem(f"{w}.villager", "unknown_id")
+        if v.case is not None and v.case not in cases:
+            yield Problem(f"{w}.case", "unknown_id")
+        for field, ids in (("opening", v.opening), ("request", v.request)):
+            yield from (Problem(f"{w}.{field}[{j}]", "unknown_id") for j, x in enumerate(ids) if x not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
+        yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
+    for i, s in enumerate(content.scenes):
+        yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
+        yield from (Problem(f"scenes[{i}].lines[{j}]", "unknown_id") for j, x in enumerate(s.lines) if x not in lines)
+
+
+def _speech(content: Content) -> Iterator[Problem]:
+    by_id = {x.id: x for x in content.lines}
+    heard: set[str] = set()
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in v.request}
+    speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
+    speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
+    for where, ids, cast in speakers:
+        for x in ids:
+            heard.add(x)
+            line = by_id.get(x)
+            if line is not None and line.speaker != "shop" and line.speaker not in cast:
+                yield Problem(f"{where}:{x}", "wrong_speaker")
+    for i, line in enumerate(content.lines):
+        if line.id not in heard:
+            yield Problem(f"lines[{i}]", "unused_line")
+        elif line.linked and line.id not in request_lines:
+            yield Problem(f"lines[{i}]", "links_outside_request")
+
+
+def _case_pieces(case: Case) -> dict[str, set[str]]:
+    return {"feature": {f.id for f in case.features}, "condition": {c.id for c in case.conditions},
+            "remedy": {r.id for r in case.remedies}}
+
+
+def _diagnosis(v: Visit, w: str, content: Content, case: Case) -> Iterator[Problem]:
+    outcomes = {r.outcome for r in case.remedies}
+    yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in sorted(outcomes - set(v.on_outcome)))
+    yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in outcomes)
+    pieces = _case_pieces(case)
+    by_id = {x.id: x for x in content.lines}
+    for j, x in enumerate(v.request):
+        for k, span in enumerate(by_id[x].spans if x in by_id else ()):
+            for m, p in enumerate(span.points_at):
+                if p.id not in pieces[p.kind]:
+                    yield Problem(f"{w}.request[{j}]:{x}.spans[{k}].points_at[{m}]", "unknown_id")
+    if v.guided and not any(by_id[x].linked for x in v.request if x in by_id):
+        yield Problem(f"{w}.request", "guided_without_links")
+
+
+def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
+    ingredients = {x.id: x for x in content.ingredients}
+    for i, v in enumerate(content.visits):
+        w = f"visits[{i}]"
+        if v.case is not None and v.case in cases:
+            yield from _diagnosis(v, w, content, cases[v.case])
+        for j, x in enumerate(v.offers):
+            ing = ingredients.get(x)
+            if ing is not None and not any(s.kind == "trade" and s.ref == v.villager for s in ing.supplies):
+                yield Problem(f"{w}.offers[{j}]", "not_offered_by")
+
+
+def _cases(cases: Mapping[str, Case]) -> Iterator[Problem]:
+    for case_id, case in cases.items():
+        verdict = check_case(case)
+        if not verdict.ok:
+            yield Problem(f"cases.{case_id}", "case_fails", verdict.failures)
+
+
+def _placement(content: Content) -> Iterator[Problem]:
+    placed: list[tuple[str, str]] = []
+    for i, d in enumerate(content.days.played):
+        placed += [(f"days.played[{i}].{slot.value}[{j}]", b) for slot, ids in d.beats.items() for j, b in enumerate(ids)]
+    placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
+    beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
+    beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
+    known = {b for _, b in beats}
+    times = Counter(b for _, b in placed)
+    yield from (Problem(w, "unknown_id") for w, b in placed if b not in known)
+    yield from (Problem(w, "placed_twice") for w, b in beats if times[b] > 1)
+    yield from (Problem(w, "unplaced") for w, b in beats if times[b] == 0)
+
+
+def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
+    """Every problem across kinds, in check order (references, speech, visits, cases, placement); empty means sound."""
+    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *_cases(cases),
+            *_placement(content))

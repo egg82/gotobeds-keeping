@@ -1,0 +1,125 @@
+"""The shipped content (gotobeds_app/content/data/): it loads clean, day one holds what the story gives it, and every
+load-time check goes red on a planted fault, so a clean load means something."""
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from assets.specs.faces import PORTRAITS
+from gotobeds_app import engine
+from gotobeds_app.content import ContentCheckError, check_content, load_calendar, load_content
+from gotobeds_app.content.cases import cases_from_data
+from gotobeds_app.content.load import DATA
+from gotobeds_app.minigames.diagnosis import check_case
+
+LIB = load_content()
+
+
+def raw() -> dict[str, Any]:
+    return {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in (*engine.CONTENT_KINDS, "cases")}
+
+
+def problems(data: dict[str, Any]) -> list[tuple[str, str]]:
+    content = engine.content_from_data({k: data[k] for k in engine.CONTENT_KINDS})
+    return [(p.where, p.reason) for p in check_content(content, load_calendar(), cases_from_data(data["cases"]))]
+
+
+def test_the_shipped_content_has_no_problems() -> None:
+    assert problems(raw()) == []
+    assert LIB.content.visits and LIB.cases
+
+
+def test_day_one_morning_is_bryonys_guided_diagnosis_then_wilfs_eels() -> None:
+    day = LIB.content.days.played[0]
+    assert day.day == 1
+    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired", "wilf_eels")
+    assert day.beats[engine.Slot.NIGHT] == ()       # the bible has no back-room job on day one
+
+
+def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
+    visit = next(v for v in LIB.content.visits if v.guided)
+    case = LIB.cases[visit.case or ""]
+    verdict = check_case(case)
+    assert verdict.ok and len(case.features) <= 3 and len(case.conditions) <= 3
+    assert visit.on_outcome[case.remedy(verdict.winners[0].remedy).outcome].meets == "real_problem"
+
+
+def test_every_portrait_is_a_cut_face() -> None:
+    assert {v.portrait for v in LIB.content.villagers if v.portrait} <= set(PORTRAITS)
+
+
+def test_the_kept_eel_comes_only_by_trade() -> None:
+    eel = next(i for i in LIB.content.ingredients if i.kept)
+    assert [s.kind for s in eel.supplies] == ["trade"]
+
+
+def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:
+    d = copy.deepcopy(data or raw())
+    node: Any = d
+    for key in path[:-1]:
+        node = node[key]
+    node[path[-1]] = value
+    return d
+
+
+def rename_outcome(d: dict[str, Any]) -> dict[str, Any]:
+    d["visits"][0]["on_outcome"]["gran_honey"] = d["visits"][0]["on_outcome"].pop("gran_tonic")
+    return d
+
+
+def herb_bed_eel(d: dict[str, Any]) -> dict[str, Any]:
+    d["ingredients"][0]["from"] = [{"kind": "herb_bed"}]
+    return d
+
+
+def plain(d: dict[str, Any]) -> dict[str, Any]:
+    for i in (0, 1):
+        d["lines"][i] = {k: v for k, v in d["lines"][i].items() if k != "spans"} | {"text": "Plain."}
+    return d
+
+
+PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
+    ("speaker", plant(["lines", 0, "speaker"], "nobody"), ("lines[0].speaker", "unknown_id")),
+    ("event", plant(["ingredients", 1, "from", 0, "event"], "nobody"), ("ingredients[1].from[0]", "unknown_id")),
+    ("case", plant(["visits", 0, "case"], "nobody"), ("visits[0].case", "unknown_id")),
+    ("offer", plant(["visits", 1, "offers", 0], "nobody"), ("visits[1].offers[0]", "unknown_id")),
+    ("cast", plant(["scenes", 0, "cast", 0], "wilf"), ("scenes[0]:bryony_never_asked", "wrong_speaker")),
+    ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[8]", "unused_line")),
+    ("links", plant(["visits", 0, "opening"], ["bryony_gran_sharp"], plant(["visits", 0, "request"], ["bryony_asks_for_gran"])),
+     ("lines[1]", "links_outside_request")),
+    ("missing outcome", rename_outcome(raw()), ("visits[0].on_outcome", "missing_outcome")),
+    ("unknown outcome", rename_outcome(raw()), ("visits[0].on_outcome.gran_honey", "unknown_outcome")),
+    ("piece", plant(["lines", 1, "spans", 1, "points_at", 0, "id"], "nothing"),
+     ("visits[0].request[1]:bryony_gran_sharp.spans[1].points_at[0]", "unknown_id")),
+    ("guided", plain(raw()), ("visits[0].request", "guided_without_links")),
+    ("trade", herb_bed_eel(raw()), ("visits[1].offers[0]", "not_offered_by")),
+    ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),
+    ("placed twice", plant(["days", "played", 0, "night"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
+    ("unplaced", plant(["days", "unplaced"], [{"beat": "walk_to_third_post", "week": 1, "source": "bible"}]),
+     ("scenes[1]", "unplaced")),
+    ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
+]
+
+
+@pytest.mark.parametrize("data,expect", [p[1:] for p in PLANTS], ids=[p[0] for p in PLANTS])
+def test_each_check_goes_red_on_a_planted_fault(data: dict[str, Any], expect: tuple[str, str]) -> None:
+    assert expect in problems(data)
+
+
+def test_load_content_raises_with_every_problem(tmp_path: Path) -> None:
+    d = plant(["lines", 0, "speaker"], "nobody", plant(["visits", 0, "case"], "nobody"))
+    for k, v in d.items():
+        (tmp_path / f"{k}.json").write_text(json.dumps(v), encoding="utf-8")
+    with pytest.raises(ContentCheckError) as e:
+        load_content(tmp_path)
+    assert {p.reason for p in e.value.problems} >= {"unknown_id"} and len(e.value.problems) >= 2
+
+
+def test_a_malformed_case_reports_its_path_inside_cases() -> None:
+    d = raw()
+    del d["cases"][0]["truth"]
+    with pytest.raises(engine.ContentFormatError) as e:
+        cases_from_data(d["cases"])
+    assert (e.value.where, e.value.reason) == ("cases[0].truth", "missing_field")

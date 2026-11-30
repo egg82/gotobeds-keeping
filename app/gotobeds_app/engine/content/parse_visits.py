@@ -1,0 +1,70 @@
+"""Parsers for visits, scenes and the played days: one JSON-shaped value in, one frozen entry out."""
+
+from typing import Any
+
+from ..day import ORDER, Slot
+from .fields import ContentFormatError, at, choice, count, flag, listed, mapping, obj, source, text, texts
+from .model import Days, PlayedDay, Reply, Scene, Unplaced, Visit
+
+VISIT_KINDS = ("diagnosis", "trade")
+MEETS = ("real_problem", "request", "neither")
+_COMMON = ("id", "villager", "kind", "source")
+
+
+def _replies(data: Any, where: str) -> dict[str, Reply]:
+    o = mapping(data, where)
+    if not o:
+        raise ContentFormatError(where, "bad_value")
+    out: dict[str, Reply] = {}
+    for key, value in o.items():
+        w = at(where, str(key))
+        r = obj(value, w, ("meets", "line"))
+        out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")))
+    return out
+
+
+def visit_from_data(data: Any, where: str = "") -> Visit:
+    head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers"))
+    kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
+    if kind == "diagnosis":
+        o = obj(data, where, (*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days"))
+    else:
+        o = obj(data, where, (*_COMMON, "opening", "offers"))
+    opening = texts(o.get("opening", []), at(where, "opening"), 1 if kind == "trade" else 0)
+    return Visit(
+        id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening,
+        case=text(o["case"], at(where, "case")) if "case" in o else None,
+        request=texts(o["request"], at(where, "request"), 1) if "request" in o else (),
+        on_outcome=_replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {},
+        guided=flag(o["guided"], at(where, "guided")) if "guided" in o else False,
+        due_in_days=count(o["due_in_days"], at(where, "due_in_days")) if "due_in_days" in o else None,
+        offers=texts(o["offers"], at(where, "offers"), 1) if "offers" in o else (),
+        source=source(o, where),
+    )
+
+
+def scene_from_data(data: Any, where: str = "") -> Scene:
+    o = obj(data, where, ("id", "cast", "lines", "source"))
+    return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast"), 1), texts(o["lines"], at(where, "lines")),
+                 source(o, where))
+
+
+def _played(data: Any, where: str) -> PlayedDay:
+    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"))
+    beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
+    return PlayedDay(count(o["day"], at(where, "day")), beats, source(o, where))
+
+
+def _unplaced(data: Any, where: str) -> Unplaced:
+    o = obj(data, where, ("beat", "week", "source"))
+    return Unplaced(text(o["beat"], at(where, "beat")), count(o["week"], at(where, "week")), source(o, where))
+
+
+def days_from_data(data: Any, where: str = "") -> Days:
+    o = obj(data, where, ("played", "unplaced"))
+    pw, uw = at(where, "played"), at(where, "unplaced")
+    played = tuple(_played(d, f"{pw}[{i}]") for i, d in enumerate(listed(o["played"], pw)))
+    for i in range(1, len(played)):
+        if played[i].day <= played[i - 1].day:
+            raise ContentFormatError(f"{pw}[{i}].day", "bad_value")
+    return Days(played, tuple(_unplaced(u, f"{uw}[{i}]") for i, u in enumerate(listed(o["unplaced"], uw))))

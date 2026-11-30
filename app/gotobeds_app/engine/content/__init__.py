@@ -1,0 +1,61 @@
+"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, lines, visits, scenes
+and the played days as data, parsed by pure functions into frozen values. Callers import from `gotobeds_app.engine`.
+
+`content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "lines": [...], "visits": [...],
+"scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`). Each entry kind also has its own parser,
+`<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
+`ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
+and `reason` one of:
+
+- `missing_field`, `unknown_field`: a required key is absent, or a key not listed below is present, at any level.
+- `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`); a bool is not an int.
+- `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
+  its minimum, an empty `on_outcome`, played days not in strictly ascending `day` order.
+- `duplicate_id`: an id repeated within villagers, ingredients, lines or visits, or a scene id equal to a visit id or
+  an earlier scene id (visits and scenes share one namespace, the beats), reported at the repeat's `id`.
+- `conflicting_fields`: a line has both `text` and `spans`, reported at the line.
+
+Every entry carries `source`: `"bible"` (taken from the story bible) or `"draft"` (written for the game, to review).
+Keys, with optional ones marked `?`:
+
+```
+villager:   {"id", "name", "role": "patron" | "regular", "portrait"?: sprite id, "source"}
+ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false), "source"}
+  supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
+          | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
+line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
+             "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
+  span:     {"text", "points_at"?: [piece, ...] (at least 1)}
+  piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
+visit:      {"id", "villager", "kind", "source", ...}
+  kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
+                      "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
+                                                         "line": line id}} (at least 1 entry),
+                      "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1
+  kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1)
+scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
+days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
+  played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "source"}
+  unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
+```
+
+A field the other visit kind uses is refused as `unknown_field`. A plain `text` line parses to one span pointing at
+nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
+then each reply's line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
+playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
+`7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
+text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by
+`gotobeds_app.content.check_content`.
+"""
+
+from .fields import ContentFormatError
+from .model import Content, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit
+from .parse import KINDS, content_from_data
+from .parse_entries import ingredient_from_data, line_from_data, villager_from_data
+from .parse_visits import days_from_data, scene_from_data, visit_from_data
+
+__all__ = [
+    "KINDS", "Content", "ContentFormatError", "Days", "Ingredient", "Line", "Piece", "PlayedDay", "Reply", "Scene", "Span",
+    "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data", "ingredient_from_data",
+    "line_from_data", "scene_from_data", "villager_from_data", "visit_from_data",
+]

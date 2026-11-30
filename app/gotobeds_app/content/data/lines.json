@@ -1,0 +1,32 @@
+[
+  {"id": "bryony_asks_for_gran", "speaker": "bryony", "mood": "sheepish", "source": "draft", "spans": [
+    {"text": "Something "},
+    {"text": "for Gran", "points_at": [{"kind": "condition", "id": "gran_tired"}, {"kind": "condition", "id": "gran_low"}]},
+    {"text": ". She's getting... "},
+    {"text": "sorry", "points_at": [{"kind": "feature", "id": "bryony_yawning"}]},
+    {"text": ". She's "},
+    {"text": "getting tired", "points_at": [{"kind": "condition", "id": "gran_tired"}]},
+    {"text": "."}
+  ]},
+  {"id": "bryony_gran_sharp", "speaker": "bryony", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "She's "},
+    {"text": "still got an opinion on everything", "points_at": [{"kind": "feature", "id": "gran_opinions"}]},
+    {"text": ", mind."}
+  ]},
+  {"id": "bryony_takes_sleep_tea", "speaker": "bryony", "mood": "sheepish", "source": "draft",
+   "text": "Me? Oh. Don't tell Gran."},
+  {"id": "bryony_takes_tonic", "speaker": "bryony", "mood": "glad", "source": "draft",
+   "text": "Ta. She'll pull a face, but she'll take it."},
+  {"id": "bryony_takes_cordial", "speaker": "bryony", "mood": "neutral", "source": "draft",
+   "text": "Low? Gran? She told the sexton off on Saturday."},
+  {"id": "wilf_eels_on_step", "speaker": "wilf", "mood": "glad", "source": "draft",
+   "text": "Got you eels. Pail's on the step."},
+  {"id": "wilf_eels_cold", "speaker": "wilf", "mood": "neutral", "source": "draft",
+   "text": "From my trap by Thew's. They come up cold. Won't die, neither."},
+  {"id": "wilf_dare", "speaker": "wilf", "mood": "glad", "source": "draft",
+   "text": "Bet you it sleeps."},
+  {"id": "wilf_dare_lost", "speaker": "wilf", "mood": "worried", "source": "draft",
+   "text": "It's still looking at me."},
+  {"id": "bryony_never_asked", "speaker": "bryony", "mood": "worried", "source": "bible",
+   "text": "Never asked, never owed."}
+]
