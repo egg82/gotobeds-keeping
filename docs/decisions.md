@@ -36,6 +36,12 @@ it, enough to make the whole day worth playing. Any other day passes as one line
 own (a regular, a rumour, an errand) never earns a played day; it rides along on a day that is already worth playing.
 Content marks which days are played, and passing a day is a cheap, first-class engine path, not an edge case.
 
+Skipping days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
+text: the calendar pages turn, the window changes season and weather, the shop's small details change, and the skip
+ends on one line in the shop's voice, never a system message. A skip never passes anything the player must act on: a
+deadline, a promise or an open commission falls on a played day or after the skip. The engine refuses such a skip,
+and the simulator checks it as an invariant.
+
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure.
