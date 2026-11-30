@@ -1,0 +1,20 @@
+# One image for every workload (docs/engineering.md, "Shape: API first, one image, pods split by what scales"). It has
+# no CMD: each Deployment, init container or job names its own `python -m gotobeds_app.<command>`.
+FROM docker.io/library/python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+ && useradd --uid 1000 --user-group --no-create-home gotobeds
+# The root filesystem is read-only at run time, so nothing can write bytecode then: the stdlib and site-packages are
+# compiled here, before the app is copied, so this layer is rebuilt only when the requirements change.
+RUN python -m compileall -q "$(python -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')" \
+      "$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+COPY gotobeds_app ./gotobeds_app
+RUN python -m compileall -q gotobeds_app
+# The commit this image is built from (CI passes it).
+ARG BUILD_VERSION=dev
+ENV BUILD_VERSION=$BUILD_VERSION
+
+USER 1000

@@ -4,14 +4,14 @@ How the code is built and shipped. Ostmere (https://github.com/egg82/ostmere) is
 on the same stack and the same two clusters; each rule below is one it learned, so here it holds from the first line
 of code. Game rules are in `decisions.md`.
 
-Nothing is built yet. Paths below marked `<!--planned-->` are where the code will go; the doc-citation gate, once it
-exists, fails a planned path that has appeared and an unmarked one that hasn't.
+Paths below marked `<!--planned-->` are where code will go; the doc-citation gate fails a planned path that has
+appeared and an unmarked one that hasn't.
 
 ## Shape: API first, one image, pods split by what scales
 
 The game is a server-authoritative API with the page as one client of it. Every player action is an HTTP call that
 the server validates against the rules and records; the page draws what the API returns and never decides an outcome
-itself. The contract is `openapi.json`, committed, and the client's types are generated from it; CI fails when the
+itself. The contract is `app/client/generated/openapi.json`<!--planned-->, committed, and the client's types are generated from it; CI fails when the
 two drift.
 
 One container image, several commands, each run by its own Kubernetes workload so each scales on its own:
@@ -42,7 +42,7 @@ Test fixtures name sites `site-a` and `site-b`, never a real one.
 ## The pipeline
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
-every job the run was meant to run passed. `.github/workflows/ci.yml`<!--planned--> runs tests (on a `postgres:18`
+every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
 service, production's version), strict pyright, the client's build and tests, the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
@@ -97,7 +97,8 @@ structural checks hold. So:
 ## Structural gates
 
 They arrive with the first code, and a new repo starts with every held list empty: nothing is grandfathered, so a
-violation is fixed, never ledgered. `app/tools/gates.sh`<!--planned--> runs every row.
+violation is fixed, never ledgered. `app/tools/gates.sh` runs every row; the Python gates are `app/tests/gates/`, each
+with a planted violation proving it can fail.
 
 | Gate | Limit |
 |---|---|
@@ -107,9 +108,9 @@ violation is fixed, never ledgered. `app/tools/gates.sh`<!--planned--> runs ever
 | package boundaries | package-to-package imports; a new edge fails until added to `ALLOWED`; the engine and the minigame rules import nothing but themselves and the stdlib |
 | suppressions | none allowed without a rule name and a ` -- reason` on the line |
 | doc citations | backticked paths in this file and `systems.md` resolve, or carry `<!--planned-->` |
-| OpenAPI drift | the committed `openapi.json` and generated client types match the app |
+| OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
-| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling) |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`) |
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report.**
@@ -142,7 +143,7 @@ request plays the days it touches; the nightly plays everything.
   records; the schema changes only by a new Alembic revision, expand-then-contract, since the build already running
   must still work on the new schema.
 - **Typed and checked.** Pyright strict on every Python package; the client is TypeScript from its first file, bundled,
-  with API types generated from `openapi.json`.
+  with API types generated from the committed contract.
 - **One injectable clock.** Never `now()` in SQL or in game logic; game time is the save's own, advanced by commands.
 - **Accounts are the game's own**: an anonymous cookie session per browser, joined across devices by a transfer code
   (Ostmere's design). No external sign-in.
