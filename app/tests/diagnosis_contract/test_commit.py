@@ -130,5 +130,5 @@ def test_outcomes_are_immutable_values() -> None:
     case = random_case(8)
     out = commit(case, planned(case, case.conditions[0].id, case.remedies[0].id))
     with pytest.raises(AttributeError):
-        out.kind = "cured"  # type: ignore[misc]
+        out.kind = "cured"  # type: ignore[misc] -- the test asserts the runtime refusal
     assert hash(out) == hash(Outcome(out.kind, out.condition, out.remedy))

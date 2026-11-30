@@ -200,8 +200,8 @@ def test_a_case_and_its_parts_are_immutable() -> None:
         with pytest.raises(dataclasses.FrozenInstanceError):
             setattr(target, attr, "x")
     with pytest.raises(TypeError):
-        case.truth["f0"] = "yes"  # type: ignore[index]
+        case.truth["f0"] = "yes"  # type: ignore[index] -- the test asserts the runtime refusal
     with pytest.raises(TypeError):
-        case.conditions[0].has["f0"] = "no"  # type: ignore[index]
+        case.conditions[0].has["f0"] = "no"  # type: ignore[index] -- the test asserts the runtime refusal
     with pytest.raises(TypeError):
-        case.treats["c0"] = ()  # type: ignore[index]
+        case.treats["c0"] = ()  # type: ignore[index] -- the test asserts the runtime refusal

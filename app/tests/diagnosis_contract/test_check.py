@@ -1,5 +1,6 @@
 """`winners`, `min_reading` and `check_case`: every failure code, its order, the constants and the Verdict fields."""
 import dataclasses
+from functools import cache
 from typing import Any
 
 import pytest
@@ -11,7 +12,9 @@ from tests.diagnosis_contract.gen import (
     SEEDS, failures_oracle, min_reading_oracle, random_case, required_reading, same_outcome_oracle, standing_oracle,
     winners_oracle)
 
-CORPUS = [random_case(s) for s in SEEDS]
+@cache
+def corpus() -> tuple[Case, ...]:
+    return tuple(random_case(s) for s in SEEDS)
 
 
 def build(rows: list[str], treats: dict[str, list[str]], outcomes: list[str], truth: str | None = None) -> Case:
@@ -47,14 +50,14 @@ def test_a_passing_case_reports_every_field() -> None:
 
 
 def test_ok_is_false_exactly_when_there_are_failures() -> None:
-    for case in CORPUS[:100]:
+    for case in corpus()[:100]:
         verdict = check_case(case)
         assert verdict.ok == (verdict.failures == ())
 
 
 def test_a_verdict_is_immutable() -> None:
     with pytest.raises(dataclasses.FrozenInstanceError):
-        check_case(passing()).failures = ()  # type: ignore[misc]
+        check_case(passing()).failures = ()  # type: ignore[misc] -- the test asserts the runtime refusal
 
 
 def test_winners_follow_the_order_treats_gives() -> None:
@@ -63,7 +66,7 @@ def test_winners_follow_the_order_treats_gives() -> None:
 
 
 def test_winners_are_exactly_the_plans_commit_cures() -> None:
-    for case in CORPUS:
+    for case in corpus():
         cured = {(c.id, r.id) for c in case.conditions for r in case.remedies
                  if commit(case, Plan(condition=c.id, remedy=r.id)).kind == "cured"}
         got = winners(case)
@@ -72,14 +75,14 @@ def test_winners_are_exactly_the_plans_commit_cures() -> None:
 
 
 def test_winners_of_a_single_standing_condition_keep_treats_order() -> None:
-    for case in CORPUS:
+    for case in corpus():
         if len(standing_oracle(case)) == 1:
             assert [(a.condition, a.remedy) for a in winners(case)] == winners_oracle(case)
 
 
 def test_min_reading_is_the_fewest_true_marks_that_keep_the_same_survivors() -> None:
     seen: set[int] = set()
-    for case in CORPUS:
+    for case in corpus():
         assert min_reading(case) == min_reading_oracle(case)
         assert check_case(case).min_reading == min_reading(case)
         seen.add(min_reading(case))
@@ -190,7 +193,7 @@ def test_check_case_matches_the_documented_checks_on_generated_cases() -> None:
     seen: set[str] = set()
     boundaries: set[str] = set()
     passes = 0
-    for case in CORPUS:
+    for case in corpus():
         verdict = check_case(case)
         # with several conditions standing, whether one remedy cures two of them shares an outcome is not in the contract
         assert tuple(f for f in verdict.failures if f != "same_outcome" or len(standing_oracle(case)) == 1) == failures_oracle(case)
