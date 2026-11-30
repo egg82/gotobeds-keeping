@@ -120,8 +120,6 @@ def test_a_stale_after_is_409_and_writes_nothing(make_client: Maker, kind: str, 
     assert play.state().json()["commands"] == 1
 
 
-@pytest.mark.xfail(strict=True, reason="defect: the rules refuse a landed serve (422 not_here) before the stale check runs; "
-                   "play_routes promises a retried request that already landed answers 409 stale")
 def test_a_retried_serve_that_already_landed_is_stale_not_applied_twice(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", VISIT_REAL, after=0).status_code == 200

@@ -10,7 +10,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel, JsonValue
 
 from .. import engine
-from ..saves.interface import Command, NotFound, Stored
+from ..saves.interface import Command, NotFound, Stale, Stored
 from .errors import ErrorBody
 from .counter_views import said_lines
 from .day_views import day_view
@@ -61,7 +61,10 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     if account is None:
         raise NotFound()
     command = engine.from_wire(body.kind, dict(body.payload))
-    before = replayed(svc.saves.load(account, save_id), svc.world)
+    stored = svc.saves.load(account, save_id)
+    if body.after != len(stored.commands):
+        raise Stale(len(stored.commands))
+    before = replayed(stored, svc.world)
     state = engine.apply(before, command, svc.world)
     passed = []
     if isinstance(command, engine.WaitFor):
