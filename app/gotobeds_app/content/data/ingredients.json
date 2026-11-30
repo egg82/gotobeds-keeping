@@ -1,6 +1,6 @@
 [
   {"id": "cold_eel", "name": "Eel", "from": [{"kind": "trade", "villager": "wilf"}], "kept": true, "source": "bible"},
-  {"id": "salt", "name": "Salt", "from": [{"kind": "event", "event": "carter"}], "on_hand": 0, "icon": "salt", "source": "design"},
+  {"id": "salt", "name": "Salt", "from": [{"kind": "event", "event": "carter"}, {"kind": "trade", "villager": "josiah"}], "on_hand": 0, "icon": "salt", "source": "design"},
   {"id": "spirits", "name": "Spirits", "from": [{"kind": "event", "event": "carter"}], "source": "bible"},
   {"id": "bog_myrtle", "name": "Bog myrtle", "from": [{"kind": "herb_bed"}], "icon": "myrtle", "source": "design"},
   {"id": "comfrey", "name": "Comfrey", "from": [{"kind": "herb_bed"}], "icon": "comfrey", "source": "design"},

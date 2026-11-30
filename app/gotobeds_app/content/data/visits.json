@@ -8,5 +8,8 @@
      "gran_cordial": {"meets": "neither", "line": "bryony_takes_cordial"}
    }},
   {"id": "wilf_eels", "villager": "wilf", "kind": "trade", "source": "design",
-   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]}
+   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]},
+  {"id": "josiah_cart", "villager": "josiah", "kind": "trade", "source": "design",
+   "opening": ["josiah_salt_in", "josiah_sedge_door", "josiah_sedge_age", "josiah_wants_bottles"],
+   "offers": ["salt"], "wants": ["bottled_stock"]}
 ]

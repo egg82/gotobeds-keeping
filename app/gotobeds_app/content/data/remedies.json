@@ -1,3 +1,4 @@
 [
-  {"id": "reed_salve", "name": "Salve for reed cuts", "source": "design"}
+  {"id": "reed_salve", "name": "Salve for reed cuts", "source": "design"},
+  {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "source": "design"}
 ]
