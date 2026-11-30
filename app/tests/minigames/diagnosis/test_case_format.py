@@ -1,7 +1,6 @@
 """The case format: valid data loads; every kind of bad data is refused with its path and reason."""
 import copy
-from collections.abc import MutableMapping
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -42,8 +41,7 @@ def test_valid_data_loads_with_every_field() -> None:
 
 def test_loaded_values_are_read_only() -> None:
     case = case_from_data(base_data())
-    with pytest.raises(TypeError):
-        cast(MutableMapping[str, str], case.truth)["a"] = "no"
+    assert not hasattr(case.truth, "__setitem__") and not hasattr(case.condition("X").has, "__setitem__")
 
 
 @pytest.mark.parametrize("field", ["id", "features", "conditions", "remedies", "treats", "truth"])

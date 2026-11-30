@@ -11,9 +11,9 @@
 Ids are non-empty strings, unique within their list. `has` and `truth` name every feature, `treats` every condition,
 and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions."""
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any, TypeGuard
 
-from .model import HAS_VALUES, MARKS, Case, Condition, Feature, Has, Mark, Remedy, mark_of
+from .model import HAS_VALUES, MARKS, Case, Condition, Feature, Has, Mark, Remedy, has_of, mark_of
 
 MAX_FEATURES = 10
 MIN_CONDITIONS = 2
@@ -29,17 +29,25 @@ class CaseFormatError(ValueError):
         self.reason = reason
 
 
+def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
+    return isinstance(x, Mapping)
+
+
+def _is_list(x: object) -> TypeGuard[list[Any]]:
+    return isinstance(x, list)
+
+
 def _obj(data: Any, where: str, fields: tuple[str, ...]) -> Mapping[str, Any]:
-    if not isinstance(data, Mapping):
+    if not _is_map(data):
         raise CaseFormatError(where, "bad_type")
-    data = cast(Mapping[str, Any], data)
+    m = data
     for name in fields:
-        if name not in data:
+        if name not in m:
             raise CaseFormatError(f"{where}.{name}" if where else name, "missing_field")
-    for name in data:
+    for name in m:
         if name not in fields:
             raise CaseFormatError(f"{where}.{name}" if where else str(name), "unknown_field")
-    return data
+    return m
 
 
 def _text(data: Any, where: str) -> str:
@@ -49,9 +57,9 @@ def _text(data: Any, where: str) -> str:
 
 
 def _list(data: Any, where: str) -> list[Any]:
-    if not isinstance(data, list):
+    if not _is_list(data):
         raise CaseFormatError(where, "bad_type")
-    return cast(list[Any], data)
+    return data
 
 
 def _unique(ids: list[str], where: str) -> None:
@@ -61,16 +69,16 @@ def _unique(ids: list[str], where: str) -> None:
 
 def _keyed(data: Any, where: str, keys: list[str]) -> Mapping[str, Any]:
     """`data` as a mapping whose keys are exactly `keys`."""
-    if not isinstance(data, Mapping):
+    if not _is_map(data):
         raise CaseFormatError(where, "bad_type")
-    data = cast(Mapping[str, Any], data)
+    m = data
     for k in keys:
-        if k not in data:
+        if k not in m:
             raise CaseFormatError(f"{where}.{k}", "missing_field")
-    for k in data:
+    for k in m:
         if k not in keys:
             raise CaseFormatError(f"{where}.{k}", "unknown_id")
-    return data
+    return m
 
 
 def _choice(data: Any, where: str, allowed: tuple[str, ...]) -> str:
@@ -82,10 +90,10 @@ def _choice(data: Any, where: str, allowed: tuple[str, ...]) -> str:
 
 
 def _cost(data: Any, where: str) -> dict[str, int]:
-    if not isinstance(data, Mapping):
+    if not _is_map(data):
         raise CaseFormatError(where, "bad_type")
     out: dict[str, int] = {}
-    for kind, n in cast(Mapping[Any, Any], data).items():
+    for kind, n in data.items():
         _text(kind, where)
         if isinstance(n, bool) or not isinstance(n, int):
             raise CaseFormatError(f"{where}.{kind}", "bad_type")
@@ -119,7 +127,7 @@ def _conditions(data: Any, feature_ids: list[str]) -> tuple[Condition, ...]:
         w = f"conditions[{i}]"
         r = _obj(row, w, ("id", "name", "ends", "has"))
         has = _keyed(r["has"], w + ".has", feature_ids)
-        shown: dict[str, Has] = {f: cast(Has, _choice(has[f], f"{w}.has.{f}", HAS_VALUES)) for f in feature_ids}
+        shown: dict[str, Has] = {f: has_of(_choice(has[f], f"{w}.has.{f}", HAS_VALUES)) for f in feature_ids}
         out.append(Condition(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["ends"], w + ".ends"), shown))
     _unique([c.id for c in out], "conditions")
     return tuple(out)
