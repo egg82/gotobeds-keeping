@@ -73,9 +73,9 @@ def test_the_yawn_is_in_the_text_and_the_portrait_at_once() -> None:
     assert len(yawn) == 1 and engine.Piece("feature", "bryony_yawning") in yawn[0].points_at
 
 
-def test_week_one_ends_with_the_walk_at_dusk_and_an_arc() -> None:
+def test_week_one_ends_with_the_walk_on_a_clear_morning_and_an_arc() -> None:
     last = LIB.content.days.played[-1]
-    assert (last.day, last.beats[engine.Slot.NIGHT], last.ends_arc) == (7, ("walk_to_third_post",), True)
+    assert (last.day, last.beats[engine.Slot.MORNING], last.ends_arc) == (7, ("walk_to_third_post",), True)
 
 
 def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:
