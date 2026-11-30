@@ -5,10 +5,10 @@ from typing import Any
 from ..fields import Fault, faults_as, listed, obj, unique
 from .error import ContentFormatError
 from .model import Content
-from .parse_entries import ingredient_from_data, line_from_data, villager_from_data
+from .parse_entries import ingredient_from_data, line_from_data, remedy_from_data, villager_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
-KINDS = ("villagers", "ingredients", "lines", "visits", "scenes", "days")
+KINDS = ("villagers", "ingredients", "remedies", "lines", "visits", "scenes", "days")
 
 
 @faults_as(ContentFormatError)
@@ -17,11 +17,13 @@ def content_from_data(data: Any) -> Content:
     o = obj(data, "", KINDS)
     villagers = tuple(villager_from_data(v, f"villagers[{i}]") for i, v in enumerate(listed(o["villagers"], "villagers")))
     ingredients = tuple(ingredient_from_data(v, f"ingredients[{i}]") for i, v in enumerate(listed(o["ingredients"], "ingredients")))
+    remedies = tuple(remedy_from_data(v, f"remedies[{i}]") for i, v in enumerate(listed(o["remedies"], "remedies")))
     lines = tuple(line_from_data(v, f"lines[{i}]") for i, v in enumerate(listed(o["lines"], "lines")))
     visits = tuple(visit_from_data(v, f"visits[{i}]") for i, v in enumerate(listed(o["visits"], "visits")))
     scenes = tuple(scene_from_data(v, f"scenes[{i}]") for i, v in enumerate(listed(o["scenes"], "scenes")))
     days = days_from_data(o["days"], "days")
-    for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("lines", lines), ("visits", visits)):
+    for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies), ("lines", lines),
+                          ("visits", visits)):
         unique([e.id for e in entries], kind)
     # Visits and scenes share one namespace: a played day's slots name either.
     seen = {v.id for v in visits}
@@ -29,4 +31,4 @@ def content_from_data(data: Any) -> Content:
         if s.id in seen:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
-    return Content(villagers, ingredients, lines, visits, scenes, days)
+    return Content(villagers, ingredients, remedies, lines, visits, scenes, days)

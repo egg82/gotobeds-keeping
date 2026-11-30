@@ -3,7 +3,7 @@
     {"text": "Something "},
     {"text": "for Gran", "points_at": [{"kind": "condition", "id": "gran_tired"}, {"kind": "condition", "id": "gran_low"}]},
     {"text": ". She's getting... "},
-    {"text": "sorry", "points_at": [{"kind": "feature", "id": "bryony_yawning"}]},
+    {"text": "sorry", "cue": "yawn", "points_at": [{"kind": "feature", "id": "bryony_yawning"}]},
     {"text": ". She's "},
     {"text": "getting tired", "points_at": [{"kind": "condition", "id": "gran_tired"}]},
     {"text": "."}
@@ -28,5 +28,7 @@
   {"id": "wilf_dare_lost", "speaker": "wilf", "mood": "worried", "source": "draft",
    "text": "It's still looking at me."},
   {"id": "bryony_never_asked", "speaker": "bryony", "mood": "worried", "source": "bible",
-   "text": "Never asked, never owed."}
+   "text": "Never asked, never owed."},
+  {"id": "wilf_wants_salve", "speaker": "wilf", "mood": "sheepish", "source": "draft",
+   "text": "Swap you for some salve? The reeds have cut me up."}
 ]

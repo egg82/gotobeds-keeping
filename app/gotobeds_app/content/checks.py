@@ -20,6 +20,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     villagers = {v.id for v in content.villagers}
     lines = {x.id for x in content.lines}
     ingredients = {x.id for x in content.ingredients}
+    remedies = {x.id for x in content.remedies}
     events = {e.id for e in calendar.events}
     for i, line in enumerate(content.lines):
         if line.speaker != "shop" and line.speaker not in villagers:
@@ -39,6 +40,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield from (Problem(f"{w}.{field}[{j}]", "unknown_id") for j, x in enumerate(ids) if x not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
+        yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     for i, s in enumerate(content.scenes):
         yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
         yield from (Problem(f"scenes[{i}].lines[{j}]", "unknown_id") for j, x in enumerate(s.lines) if x not in lines)

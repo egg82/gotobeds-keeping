@@ -34,6 +34,18 @@ class Ingredient:
     supplies: tuple[Supply, ...]
     kept: bool
     """Under a keeping: it cannot come inside, and front-counter work does nothing to it."""
+    on_hand: int
+    """How many the shop holds on day one."""
+    icon: str | None
+    """A sprite id among the cut icons, or None when no owned icon fits yet."""
+    source: str
+
+
+@dataclass(frozen=True)
+class CounterRemedy:
+    """Something the front counter makes and hands over, as a trade's price."""
+    id: str
+    name: str
     source: str
 
 
@@ -48,6 +60,8 @@ class Piece:
 class Span:
     text: str
     points_at: tuple[Piece, ...]
+    cue: str | None
+    """A portrait beat shown as this span is read (`"yawn"`), or None."""
 
 
 @dataclass(frozen=True)
@@ -80,7 +94,7 @@ class Reply:
 @dataclass(frozen=True)
 class Visit:
     """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
-    `"trade"` uses `offers`. Fields of the other kind are empty."""
+    `"trade"` uses `offers` and `wants`. Fields of the other kind are empty."""
     id: str
     villager: str
     kind: str
@@ -92,6 +106,8 @@ class Visit:
     guided: bool
     due_in_days: int | None
     offers: tuple[str, ...]
+    wants: tuple[str, ...]
+    """Counter remedy ids the villager takes for what they offer."""
     source: str
 
     def __post_init__(self) -> None:
@@ -118,6 +134,8 @@ class PlayedDay:
     day: int
     beats: Mapping[Slot, tuple[str, ...]]
     """Visit and scene ids in each slot, in order; every slot is present."""
+    ends_arc: bool
+    """The day closes an arc: a chapter skip may follow it (docs/decisions.md, "Every played day is worth playing")."""
     source: str
 
     def __post_init__(self) -> None:
@@ -142,6 +160,7 @@ class Days:
 class Content:
     villagers: tuple[Villager, ...]
     ingredients: tuple[Ingredient, ...]
+    remedies: tuple[CounterRemedy, ...]
     lines: tuple[Line, ...]
     visits: tuple[Visit, ...]
     scenes: tuple[Scene, ...]

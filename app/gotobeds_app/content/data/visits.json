@@ -7,6 +7,6 @@
      "gran_tonic": {"meets": "request", "line": "bryony_takes_tonic"},
      "gran_cordial": {"meets": "neither", "line": "bryony_takes_cordial"}
    }},
-  {"id": "wilf_eels", "villager": "wilf", "kind": "trade", "source": "bible",
-   "opening": ["wilf_eels_on_step", "wilf_eels_cold"], "offers": ["cold_eel"]}
+  {"id": "wilf_eels", "villager": "wilf", "kind": "trade", "source": "draft",
+   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]}
 ]

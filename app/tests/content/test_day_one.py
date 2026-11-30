@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from assets.specs.faces import PORTRAITS
+from assets.specs.icons import PICKS
 from gotobeds_app import engine
 from gotobeds_app.content import ContentCheckError, check_content, load_calendar, load_content
 from gotobeds_app.content.cases import cases_from_data
@@ -46,13 +47,35 @@ def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
     assert visit.on_outcome[case.remedy(verdict.winners[0].remedy).outcome].meets == "real_problem"
 
 
-def test_every_portrait_is_a_cut_face() -> None:
+def test_every_portrait_is_a_cut_face_and_every_icon_a_cut_icon() -> None:
     assert {v.portrait for v in LIB.content.villagers if v.portrait} <= set(PORTRAITS)
+    assert {i.icon for i in LIB.content.ingredients if i.icon} <= set(PICKS)
 
 
-def test_the_kept_eel_comes_only_by_trade() -> None:
+def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
     eel = next(i for i in LIB.content.ingredients if i.kept)
     assert [s.kind for s in eel.supplies] == ["trade"]
+    trade = next(v for v in LIB.content.visits if eel.id in v.offers)
+    assert trade.wants and set(trade.wants) <= {r.id for r in LIB.content.remedies}
+
+
+def test_the_shop_starts_without_salt_and_the_carter_brings_it() -> None:
+    salt = next(i for i in LIB.content.ingredients if i.id == "salt")
+    assert salt.on_hand == 0
+    assert [(s.kind, s.ref) for s in salt.supplies] == [("event", "carter")]
+    assert "carter" not in {e.id for e in LIB.calendar.facts(1).events}
+    assert "carter" in {e.id for e in LIB.calendar.facts(2).events}
+
+
+def test_the_yawn_is_in_the_text_and_the_portrait_at_once() -> None:
+    line = next(x for x in LIB.content.lines if x.id == "bryony_asks_for_gran")
+    yawn = [s for s in line.spans if s.cue == "yawn"]
+    assert len(yawn) == 1 and engine.Piece("feature", "bryony_yawning") in yawn[0].points_at
+
+
+def test_week_one_ends_with_the_walk_at_dusk_and_an_arc() -> None:
+    last = LIB.content.days.played[-1]
+    assert (last.day, last.beats[engine.Slot.NIGHT], last.ends_arc) == (7, ("walk_to_third_post",), True)
 
 
 def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -85,6 +108,7 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("event", plant(["ingredients", 1, "from", 0, "event"], "nobody"), ("ingredients[1].from[0]", "unknown_id")),
     ("case", plant(["visits", 0, "case"], "nobody"), ("visits[0].case", "unknown_id")),
     ("offer", plant(["visits", 1, "offers", 0], "nobody"), ("visits[1].offers[0]", "unknown_id")),
+    ("want", plant(["visits", 1, "wants", 0], "nobody"), ("visits[1].wants[0]", "unknown_id")),
     ("cast", plant(["scenes", 0, "cast", 0], "wilf"), ("scenes[0]:bryony_never_asked", "wrong_speaker")),
     ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[8]", "unused_line")),
     ("links", plant(["visits", 0, "opening"], ["bryony_gran_sharp"], plant(["visits", 0, "request"], ["bryony_asks_for_gran"])),
@@ -97,8 +121,7 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("trade", herb_bed_eel(raw()), ("visits[1].offers[0]", "not_offered_by")),
     ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),
     ("placed twice", plant(["days", "played", 0, "night"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
-    ("unplaced", plant(["days", "unplaced"], [{"beat": "walk_to_third_post", "week": 1, "source": "bible"}]),
-     ("scenes[1]", "unplaced")),
+    ("unplaced", plant(["days", "unplaced"], []), ("scenes[1]", "unplaced")),
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
 ]
 

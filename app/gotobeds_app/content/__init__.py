@@ -17,8 +17,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 
   1. References. `unknown_id` for: a line `speaker` that is neither `"shop"` nor a villager (`lines[i].speaker`); an
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
-     (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line` or
-     `offers[j]` (`visits[i].<field>`); a scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`).
+     (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
+     `offers[j]` or `wants[j]` (`visits[i].<field>`); a scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>` or `scenes[i]:<line id>` when a line the visit or scene says
      is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene). Then, per line in data
      order: `unused_line` at `lines[i]` when no visit or scene says it; otherwise `links_outside_request` at

@@ -1,9 +1,9 @@
 {
   "played": [
-    {"day": 1, "morning": ["bryony_gran_tired", "wilf_eels"], "afternoon": [], "night": [], "source": "draft"}
+    {"day": 1, "morning": ["bryony_gran_tired", "wilf_eels"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 7, "morning": [], "afternoon": [], "night": ["walk_to_third_post"], "ends_arc": true, "source": "draft"}
   ],
   "unplaced": [
-    {"beat": "wilf_eel_dare", "week": 1, "source": "bible"},
-    {"beat": "walk_to_third_post", "week": 1, "source": "bible"}
+    {"beat": "wilf_eel_dare", "week": 1, "source": "bible"}
   ]
 }

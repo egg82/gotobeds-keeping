@@ -2,15 +2,16 @@
 
 from typing import Any
 
-from ..fields import Fault, at, choice, faults_as, flag, listed, obj, text
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text
 from .error import ContentFormatError, source
-from .model import Ingredient, Line, Piece, Span, Supply, Villager
+from .model import CounterRemedy, Ingredient, Line, Piece, Span, Supply, Villager
 
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
 SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage": "villager"}
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
+CUES = ("yawn",)
 
 
 @faults_as(ContentFormatError)
@@ -31,10 +32,20 @@ def _supply(data: Any, where: str) -> Supply:
 
 @faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
-    o = obj(data, where, ("id", "name", "from", "source"), ("kept",))
+    o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon"))
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
-    kept = flag(o["kept"], at(where, "kept")) if "kept" in o else False
-    return Ingredient(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), supplies, kept, source(o, where))
+    return Ingredient(
+        id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supplies=supplies,
+        kept=flag(o["kept"], at(where, "kept")) if "kept" in o else False,
+        on_hand=count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0,
+        icon=text(o["icon"], at(where, "icon")) if "icon" in o else None, source=source(o, where),
+    )
+
+
+@faults_as(ContentFormatError)
+def remedy_from_data(data: Any, where: str = "") -> CounterRemedy:
+    o = obj(data, where, ("id", "name", "source"))
+    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), source(o, where))
 
 
 def _piece(data: Any, where: str) -> Piece:
@@ -43,12 +54,13 @@ def _piece(data: Any, where: str) -> Piece:
 
 
 def _span(data: Any, where: str) -> Span:
-    o = obj(data, where, ("text",), ("points_at",))
+    o = obj(data, where, ("text",), ("points_at", "cue"))
     pieces: tuple[Piece, ...] = ()
     if "points_at" in o:
         w = at(where, "points_at")
         pieces = tuple(_piece(p, f"{w}[{i}]") for i, p in enumerate(listed(o["points_at"], w, 1)))
-    return Span(text(o["text"], at(where, "text")), pieces)
+    cue = choice(o["cue"], at(where, "cue"), CUES) if "cue" in o else None
+    return Span(text(o["text"], at(where, "text")), pieces, cue)
 
 
 @faults_as(ContentFormatError)
@@ -60,7 +72,7 @@ def line_from_data(data: Any, where: str = "") -> Line:
         w = at(where, "spans")
         spans = tuple(_span(s, f"{w}[{i}]") for i, s in enumerate(listed(o["spans"], w, 1)))
     elif "text" in o:
-        spans = (Span(text(o["text"], at(where, "text")), ()),)
+        spans = (Span(text(o["text"], at(where, "text")), (), None),)
     else:
         raise Fault(at(where, "text"), "missing_field")
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),

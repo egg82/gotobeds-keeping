@@ -26,12 +26,12 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
 
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
-    head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers"))
+    head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     if kind == "diagnosis":
         o = obj(data, where, (*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days"))
     else:
-        o = obj(data, where, (*_COMMON, "opening", "offers"))
+        o = obj(data, where, (*_COMMON, "opening", "offers", "wants"))
     opening = texts(o.get("opening", []), at(where, "opening"), 1 if kind == "trade" else 0)
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening,
@@ -41,6 +41,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         guided=flag(o["guided"], at(where, "guided")) if "guided" in o else False,
         due_in_days=count(o["due_in_days"], at(where, "due_in_days")) if "due_in_days" in o else None,
         offers=texts(o["offers"], at(where, "offers"), 1) if "offers" in o else (),
+        wants=texts(o["wants"], at(where, "wants"), 1) if "wants" in o else (),
         source=source(o, where),
     )
 
@@ -53,9 +54,10 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
 
 
 def _played(data: Any, where: str) -> PlayedDay:
-    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"))
+    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"), ("ends_arc",))
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
-    return PlayedDay(count(o["day"], at(where, "day")), beats, source(o, where))
+    ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
+    return PlayedDay(count(o["day"], at(where, "day")), beats, ends_arc, source(o, where))
 
 
 def _unplaced(data: Any, where: str) -> Unplaced:

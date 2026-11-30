@@ -5,7 +5,7 @@ from typing import Any
 
 from ..fields import at, choice
 
-SOURCES = ("bible", "draft")
+SOURCES = ("bible", "design", "draft")
 
 
 class ContentFormatError(ValueError):
