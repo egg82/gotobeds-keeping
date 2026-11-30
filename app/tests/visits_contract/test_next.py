@@ -76,7 +76,7 @@ def test_next_works_in_a_closed_slot() -> None:
     assert (closed.day, closed.hours_left) == (3, 0)
     assert counter(closed, w) == "t_two"
     after = apply(closed, Next(), w)
-    assert (after.results, counter(after, w)) == ((("t_two", "left"),), "d_alt")
+    assert (after.results, counter(after, w)) == (closed.results + (("t_two", "left"),), "d_alt")
 
 
 def test_results_and_ledger_accumulate_in_the_order_the_beats_went() -> None:

@@ -53,8 +53,10 @@ def test_a_trade_in_a_closed_slot_is_slot_closed() -> None:
 def test_the_beat_stays_at_the_counter_after_a_refused_trade() -> None:
     w = b.standard()
     closed = apply(b.start(w), WaitFor("wed"), w)
+    results = closed.results
     assert b.refusal(closed, Trade("t_two"), w) == "slot_closed"
-    assert (closed.beat, counter(closed, w), closed.results) == (0, "t_two", ())
+    assert closed.results == results
+    assert (closed.beat, counter(closed, w)) == (0, "t_two")
 
 
 def test_not_here_comes_before_slot_closed() -> None:

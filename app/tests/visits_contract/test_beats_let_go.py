@@ -57,8 +57,8 @@ def test_end_slot_from_a_closed_slot_lets_its_beats_go_too() -> None:
     w = b.standard()
     closed = apply(b.start(w), WaitFor("wed"), w)
     after = apply(closed, EndSlot(), w)
-    assert after.results == (("t_two", "left"),)
-    assert after.ledger == (Open("d_alt", 6),)
+    assert after.results == closed.results + (("t_two", "left"),)
+    assert after.ledger == closed.ledger + (Open("d_alt", 6),)
     assert after.slot == b.SLOT_OF["afternoon"]
 
 
