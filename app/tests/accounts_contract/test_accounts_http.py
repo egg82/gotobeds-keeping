@@ -1,0 +1,77 @@
+"""The account routes over HTTP: the session cookie, the Origin check, transfer codes and joining."""
+import re
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+
+W = {"Origin": "https://testserver"}
+Maker = Callable[[int], TestClient]
+
+
+def begin(client: TestClient, saves: int = 1) -> list[int]:
+    return [client.post("/api/saves", headers=W).json()["save_id"] for _ in range(saves)]
+
+
+def test_the_session_cookie_is_http_only_secure_and_lax(make_client: Maker):
+    response = make_client(1).post("/api/saves", headers=W)
+    cookies = [c for c in response.headers.get_list("set-cookie") if c.startswith("gotobeds_session=")]
+    assert len(cookies) == 1
+    attrs = cookies[0].lower()
+    assert "httponly" in attrs and "secure" in attrs and "samesite=lax" in attrs
+
+
+def test_a_write_without_a_same_host_https_origin_is_a_403_that_changes_nothing(make_client: Maker):
+    client = make_client(1)
+    for headers in ({}, {"Origin": "https://evil.example"}, {"Origin": "http://testserver"}):
+        response = client.post("/api/saves", headers=headers)
+        assert (response.status_code, response.json()) == (403, {"error": "origin"}), headers
+        assert not response.headers.get_list("set-cookie")
+    assert client.get("/api/me").json() == {"account": False}
+    assert client.post("/api/transfer-code").status_code == 403
+    assert client.post("/api/join", json={"code": "AAAA-BBBB"}).status_code == 403
+
+
+def test_a_transfer_code_needs_a_session_and_shows_its_ttl(make_client: Maker):
+    client = make_client(1)
+    refused = client.post("/api/transfer-code", headers=W)
+    assert (refused.status_code, refused.json()) == (401, {"error": "no_session"})
+    begin(client)
+    issued = client.post("/api/transfer-code", headers=W)
+    assert issued.status_code == 200
+    body = issued.json()
+    assert set(body) == {"code", "expires_in_s"} and body["expires_in_s"] == 600
+    assert re.fullmatch(r"[A-Z0-9]{4}-[A-Z0-9]{4}", body["code"])
+
+
+def test_join_moves_the_browsers_saves_to_the_codes_account(make_client: Maker):
+    host, guest = make_client(1), make_client(1)
+    host_ids, guest_ids = begin(host), begin(guest, 2)
+    code = host.post("/api/transfer-code", headers=W).json()["code"]
+    joined = guest.post("/api/join", json={"code": code}, headers=W)
+    assert (joined.status_code, joined.json()) == (200, {"moved": 2})
+    for browser in (host, guest):
+        assert sorted(s["save_id"] for s in browser.get("/api/saves").json()["saves"]) == sorted(host_ids + guest_ids)
+    assert guest.post("/api/join", json={"code": code}, headers=W).status_code == 400
+
+
+def test_a_browser_with_no_session_can_join_and_is_then_signed_in(make_client: Maker):
+    host, newcomer = make_client(1), make_client(1)
+    ids = begin(host, 2)
+    code = host.post("/api/transfer-code", headers=W).json()["code"]
+    joined = newcomer.post("/api/join", json={"code": code.lower()}, headers=W)
+    assert (joined.status_code, joined.json()) == (200, {"moved": 0})
+    assert newcomer.get("/api/me").json() == {"account": True}
+    assert [s["save_id"] for s in newcomer.get("/api/saves").json()["saves"]] == ids
+
+
+def test_a_bad_code_is_a_400_and_a_join_past_the_cap_is_a_409(make_client: Maker):
+    host, guest = make_client(1), make_client(1)
+    begin(host, 3)
+    guest_ids = begin(guest, 3)
+    bad = guest.post("/api/join", json={"code": "ZZZZ-ZZZZ"}, headers=W)
+    assert (bad.status_code, bad.json()) == (400, {"error": "bad_code"})
+    code = host.post("/api/transfer-code", headers=W).json()["code"]
+    refused = guest.post("/api/join", json={"code": code}, headers=W)
+    assert (refused.status_code, refused.json()) == (409, {"error": "join_refused"})
+    assert [s["save_id"] for s in guest.get("/api/saves").json()["saves"]] == guest_ids
+    assert len(host.get("/api/saves").json()["saves"]) == 3
