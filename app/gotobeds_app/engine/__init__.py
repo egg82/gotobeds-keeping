@@ -42,14 +42,16 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
-  next 400 days). Nothing but the day, slot, hours and turn changes.
+  next 400 days), then `played_day_between` (`visits.py`). Nothing but the day, slot, hours and turn changes, except
+  what `visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
   for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the open commissions falling due: `visits.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
-  `state` with that day's morning entered and `turn` + 1. When `apply` refuses, `preview_wait` refuses with the same
+  `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `visits.py`
+  gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same
   code.
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
   raise it.

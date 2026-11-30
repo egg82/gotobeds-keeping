@@ -3,7 +3,8 @@ worth playing"): the beats a played day places in each slot come to the counter 
 
 The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
 played has no beats in any slot. `State.beat` counts the current slot's beats behind the player and is 0 on entering
-any slot. The beat at the counter is the next one; once all are behind, the counter is empty.
+any slot. The beat at the counter is the next one; once all are behind, the counter is empty. A slot the calendar
+closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
 
