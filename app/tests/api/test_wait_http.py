@@ -59,13 +59,16 @@ def test_wait_refusals_are_422_with_their_codes_and_write_nothing(make_client: M
 
 def test_a_closed_night_shows_in_the_state_and_refuses_wait(make_client: Maker):
     client, save_id = start(make_client)
-    assert send(client, save_id, 0, "wait_for", {"target": "nine_nights"}).status_code == 200
-    for n in (1, 2):
+    refused_wait = send(client, save_id, 0, "wait_for", {"target": "nine_nights"})
+    assert (refused_wait.status_code, refused_wait.json()) == (422, {"error": "played_day_between"})
+    for n in range(42 * 3 + 2):
         assert send(client, save_id, n, "end_slot", {}).status_code == 200
+    n = 42 * 3 + 2
+    assert client.get(f"/api/saves/{save_id}/state").json()["day"] == 43
     assert client.get(f"/api/saves/{save_id}/state").json()["slot"] == "night"
     night = client.get(f"/api/saves/{save_id}/state").json()
     assert (night["slot"], night["slot_closed"], night["hours_left"]) == ("night", True, 0)
-    refused = send(client, save_id, 3, "wait", {"hours": 1})
+    refused = send(client, save_id, n, "wait", {"hours": 1})
     assert (refused.status_code, refused.json()) == (422, {"error": "slot_closed"})
-    passed = send(client, save_id, 3, "end_slot", {})
+    passed = send(client, save_id, n, "end_slot", {})
     assert passed.status_code == 200 and passed.json()["state"]["slot"] == "morning"

@@ -118,11 +118,11 @@ def test_no_items_is_a_value_error() -> None:
 
 SCRIPT = """
 import json, sys
-from gotobeds_app.engine import calendar_from_data, draw, new_game
+from gotobeds_app.engine import World, calendar_from_data, draw, new_game
 items = ["ada", "bram", "cora", "dov", "edda", "finn", "gwen", "hale"]
 out = {}
 for stream in ("visitors", "talk", "ünï"):
-    state = new_game(77, calendar_from_data({"first_day": "2026-02-02", "feasts": [], "events": [], "moon": {"source": "x", "phases": []}}))
+    state = new_game(77, World(calendar_from_data({"first_day": "2026-02-02", "feasts": [], "events": [], "moon": {"source": "x", "phases": []}})))
     out[stream] = []
     for _ in range(32):
         item, state = draw(state, stream, items)

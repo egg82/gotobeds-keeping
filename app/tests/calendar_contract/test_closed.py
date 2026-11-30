@@ -5,14 +5,15 @@ import random
 import pytest
 
 from gotobeds_app.engine import (
-    SLOT_HOURS,
     Calendar,
     Command,
     EndSlot,
     Refused,
+    SLOT_HOURS,
     Slot,
     State,
     Wait,
+    World,
     apply,
     calendar_from_data,
     new_game,
@@ -31,54 +32,54 @@ def closing(when: Data, *slots: str) -> Calendar:
 
 def reason(state: State, command: Command, calendar: Calendar) -> str:
     with pytest.raises(Refused) as caught:
-        apply(state, command, calendar)
+        apply(state, command, World(calendar))
     return caught.value.reason
 
 
 def test_an_open_calendar_starts_day_one_with_the_full_morning() -> None:
-    state = new_game(1, cal())
+    state = new_game(1, World(cal()))
     assert (state.day, state.slot, state.hours_left, state.turn) == (1, Slot.MORNING, SLOT_HOURS[Slot.MORNING], 0)
 
 
 def test_a_closed_slot_on_day_one_starts_with_0_hours() -> None:
-    state = new_game(1, closing(DAY1, "morning"))
+    state = new_game(1, World(closing(DAY1, "morning")))
     assert (state.day, state.slot, state.hours_left) == (1, Slot.MORNING, 0)
 
 
 def test_a_slot_closed_on_day_one_does_not_close_the_morning() -> None:
-    assert new_game(1, closing(DAY1, "afternoon", "night")).hours_left == SLOT_HOURS[Slot.MORNING]
+    assert new_game(1, World(closing(DAY1, "afternoon", "night"))).hours_left == SLOT_HOURS[Slot.MORNING]
 
 
 @pytest.mark.parametrize("hours", [1, 2, 4, 99])
 def test_wait_in_a_closed_slot_is_slot_closed(hours: int) -> None:
     calendar = closing(DAY1, "morning")
-    assert reason(new_game(1, calendar), Wait(hours), calendar) == "slot_closed"
+    assert reason(new_game(1, World(calendar)), Wait(hours), calendar) == "slot_closed"
 
 
 @pytest.mark.parametrize("hours", [0, -1, -50])
 def test_bad_hours_is_checked_before_slot_closed(hours: int) -> None:
     calendar = closing(DAY1, "morning")
-    assert reason(new_game(1, calendar), Wait(hours), calendar) == "bad_hours"
+    assert reason(new_game(1, World(calendar)), Wait(hours), calendar) == "bad_hours"
 
 
 def test_slot_closed_is_checked_before_not_enough_hours() -> None:
     calendar = closing(DAY1, "morning")
-    state = new_game(1, calendar)
+    state = new_game(1, World(calendar))
     assert reason(state, Wait(SLOT_HOURS[Slot.MORNING] + 5), calendar) == "slot_closed"
 
 
 def test_an_open_slot_with_too_few_hours_is_not_enough_hours_not_slot_closed() -> None:
     calendar = cal()
-    state = new_game(1, calendar)
+    state = new_game(1, World(calendar))
     assert reason(state, Wait(state.hours_left + 1), calendar) == "not_enough_hours"
-    spent = apply(state, Wait(state.hours_left), calendar)
+    spent = apply(state, Wait(state.hours_left), World(calendar))
     assert (spent.slot, spent.hours_left) == (Slot.MORNING, 0)
     assert reason(spent, Wait(1), calendar) == "not_enough_hours"
 
 
 def test_a_refused_wait_leaves_the_state_as_it_was() -> None:
     calendar = closing(DAY1, "morning")
-    state = new_game(3, calendar)
+    state = new_game(3, World(calendar))
     before = dataclasses.replace(state)
     for hours in (0, 1, 9):
         reason(state, Wait(hours), calendar)
@@ -87,43 +88,43 @@ def test_a_refused_wait_leaves_the_state_as_it_was() -> None:
 
 def test_end_slot_passes_a_closed_slot() -> None:
     calendar = closing(DAY1, "morning")
-    state = new_game(1, calendar)
-    after = apply(state, EndSlot(), calendar)
+    state = new_game(1, World(calendar))
+    after = apply(state, EndSlot(), World(calendar))
     assert (after.day, after.slot, after.hours_left, after.turn) == (1, Slot.AFTERNOON, SLOT_HOURS[Slot.AFTERNOON], 1)
 
 
 @pytest.mark.parametrize("slot", ORDER)
 def test_entering_a_closed_slot_gives_it_0_hours_and_the_next_slot_its_full_hours(slot: Slot) -> None:
     calendar = closing(DAY1, slot.value)
-    state = new_game(1, calendar)
+    state = new_game(1, World(calendar))
     while state.slot is not slot:
         assert state.hours_left == SLOT_HOURS[state.slot]
-        state = apply(state, EndSlot(), calendar)
+        state = apply(state, EndSlot(), World(calendar))
     assert (state.day, state.hours_left) == (1, 0)
-    nxt = apply(state, EndSlot(), calendar)
+    nxt = apply(state, EndSlot(), World(calendar))
     assert nxt.hours_left == SLOT_HOURS[nxt.slot]
     assert nxt.day == (2 if slot is Slot.NIGHT else 1)
 
 
 def test_closing_applies_to_that_day_only() -> None:
     calendar = closing(DAY2, "morning")
-    state = new_game(1, calendar)
+    state = new_game(1, World(calendar))
     assert state.hours_left == SLOT_HOURS[Slot.MORNING]
     for _ in range(3):
-        state = apply(state, EndSlot(), calendar)
+        state = apply(state, EndSlot(), World(calendar))
     assert (state.day, state.slot, state.hours_left) == (2, Slot.MORNING, 0)
     for _ in range(3):
-        state = apply(state, EndSlot(), calendar)
+        state = apply(state, EndSlot(), World(calendar))
     assert (state.day, state.slot, state.hours_left) == (3, Slot.MORNING, SLOT_HOURS[Slot.MORNING])
 
 
 def test_a_day_with_every_slot_closed_can_be_walked_through_with_end_slot() -> None:
     calendar = closing(DAY1, "morning", "afternoon", "night")
-    state = new_game(1, calendar)
+    state = new_game(1, World(calendar))
     seen = [(state.slot, state.hours_left)]
     for _ in range(3):
         assert reason(state, Wait(1), calendar) == "slot_closed"
-        state = apply(state, EndSlot(), calendar)
+        state = apply(state, EndSlot(), World(calendar))
         seen.append((state.slot, state.hours_left))
     assert seen == [(Slot.MORNING, 0), (Slot.AFTERNOON, 0), (Slot.NIGHT, 0), (Slot.MORNING, SLOT_HOURS[Slot.MORNING])]
     assert state.day == 2 and state.turn == 3
@@ -131,7 +132,7 @@ def test_a_day_with_every_slot_closed_can_be_walked_through_with_end_slot() -> N
 
 def test_spending_the_last_hour_does_not_end_the_slot() -> None:
     calendar = cal()
-    state = apply(new_game(1, calendar), Wait(SLOT_HOURS[Slot.MORNING]), calendar)
+    state = apply(new_game(1, World(calendar)), Wait(SLOT_HOURS[Slot.MORNING]), World(calendar))
     assert (state.day, state.slot, state.hours_left) == (1, Slot.MORNING, 0)
 
 

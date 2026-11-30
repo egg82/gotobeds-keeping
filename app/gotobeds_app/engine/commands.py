@@ -5,6 +5,11 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     EndSlot()    ("end_slot", {}): end this slot, leaving any hours unspent, and begin the next with its full hours.
     WaitFor(target)  ("wait_for", {"target": str}): give up the rest of today and pass days until the feast or event
                  with id `target` next begins; any string is a valid payload (`apply` refuses an unknown one).
+    Next()       ("next", {}): let the beat at the counter go without acting on it (`visits.py`).
+    Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
+                 for the visit at the counter or an open commission: the case condition and remedy chosen.
+    Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
+Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
 from dataclasses import dataclass
@@ -27,7 +32,24 @@ class WaitFor:
     target: str
 
 
-type Command = Wait | EndSlot | WaitFor
+@dataclass(frozen=True)
+class Next:
+    pass
+
+
+@dataclass(frozen=True)
+class Serve:
+    visit: str
+    condition: str
+    remedy: str
+
+
+@dataclass(frozen=True)
+class Trade:
+    visit: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade
 type Payload = dict[str, object]
 
 
@@ -39,6 +61,12 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "end_slot", {}
         case WaitFor(target=target):
             return "wait_for", {"target": target}
+        case Next():
+            return "next", {}
+        case Serve(visit=visit, condition=condition, remedy=remedy):
+            return "serve", {"visit": visit, "condition": condition, "remedy": remedy}
+        case Trade(visit=visit):
+            return "trade", {"visit": visit}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -70,4 +98,16 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"target"}:
             raise Refused("bad_payload")
         return WaitFor(_str(payload, "target"))
+    if kind == "next":
+        if payload:
+            raise Refused("bad_payload")
+        return Next()
+    if kind == "serve":
+        if set(payload) != {"visit", "condition", "remedy"}:
+            raise Refused("bad_payload")
+        return Serve(_str(payload, "visit"), _str(payload, "condition"), _str(payload, "remedy"))
+    if kind == "trade":
+        if set(payload) != {"visit"}:
+            raise Refused("bad_payload")
+        return Trade(_str(payload, "visit"))
     raise Refused("unknown_command")

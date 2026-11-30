@@ -4,7 +4,16 @@ from datetime import date
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Moon, Refused, Slot, Wait, apply, new_game
+from gotobeds_app.engine import (
+    EndSlot,
+    Moon,
+    Refused,
+    Slot,
+    Wait,
+    World,
+    apply,
+    new_game,
+)
 from tests.engine_contract.calfix import DAY_OF, calendar, data
 
 CAL = calendar()
@@ -70,9 +79,9 @@ def test_the_calendar_closes_a_slot_by_data() -> None:
 
 
 def play_to(day: int, slot: Slot):
-    state = new_game(1, CAL)
+    state = new_game(1, World(CAL))
     while (state.day, state.slot) != (day, slot):
-        state = apply(state, EndSlot(), CAL)
+        state = apply(state, EndSlot(), World(CAL))
     return state
 
 
@@ -80,33 +89,33 @@ def test_a_closed_slot_has_no_hours_and_refuses_wait() -> None:
     state = play_to(DAY_OF["mar16"], Slot.NIGHT)
     assert state.hours_left == 0
     with pytest.raises(Refused) as caught:
-        apply(state, Wait(1), CAL)
+        apply(state, Wait(1), World(CAL))
     assert caught.value.reason == "slot_closed"
-    assert apply(state, EndSlot(), CAL).turn == state.turn + 1
+    assert apply(state, EndSlot(), World(CAL)).turn == state.turn + 1
 
 
 def test_the_refusal_order_is_bad_hours_then_slot_closed_then_not_enough_hours() -> None:
     closed = play_to(DAY_OF["mar16"], Slot.NIGHT)
     for hours, reason in [(0, "bad_hours"), (-2, "bad_hours"), (1, "slot_closed"), (99, "slot_closed")]:
         with pytest.raises(Refused) as caught:
-            apply(closed, Wait(hours), CAL)
+            apply(closed, Wait(hours), World(CAL))
         assert caught.value.reason == reason
     open_night = play_to(DAY_OF["mar25"], Slot.NIGHT)
     with pytest.raises(Refused) as caught:
-        apply(open_night, Wait(99), CAL)
+        apply(open_night, Wait(99), World(CAL))
     assert caught.value.reason == "not_enough_hours"
 
 
 def test_end_slot_passes_a_closed_slot_to_the_next_morning() -> None:
-    state = apply(play_to(DAY_OF["mar16"], Slot.NIGHT), EndSlot(), CAL)
+    state = apply(play_to(DAY_OF["mar16"], Slot.NIGHT), EndSlot(), World(CAL))
     assert (state.day, state.slot, state.hours_left) == (DAY_OF["mar16"] + 1, Slot.MORNING, 4)
 
 
 def test_any_slot_can_be_closed_including_the_first() -> None:
     cal = calendar(events=[{"id": "shut", "name": "Shut", "closes": ["morning", "afternoon"], "when": {"weekdays": ["monday"]}}])
-    state = new_game(1, cal)
+    state = new_game(1, World(cal))
     assert (state.slot, state.hours_left) == (Slot.MORNING, 0)
-    state = apply(state, EndSlot(), cal)
+    state = apply(state, EndSlot(), World(cal))
     assert (state.slot, state.hours_left) == (Slot.AFTERNOON, 0)
-    assert apply(state, EndSlot(), cal).hours_left == 6
+    assert apply(state, EndSlot(), World(cal)).hours_left == 6
     assert data()["first_day"] == "2026-02-02"

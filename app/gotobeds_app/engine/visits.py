@@ -1,0 +1,136 @@
+"""Visits and scenes played from content (docs/systems.md, "Day and slots"; docs/decisions.md, "Every played day is
+worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
+
+The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
+played has no beats in any slot. `State.beat` counts the current slot's beats behind the player and is 0 on entering
+any slot. The beat at the counter is the next one; once all are behind, the counter is empty. A slot the calendar
+closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
+
+Commands (refusals checked in the order listed; a refusal changes nothing):
+
+- `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
+  visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
+  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade visit
+  records `"left"`; a scene records `"seen"`. Costs no hours. Refused `nothing_here` when the counter is empty.
+- `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
+  `visit`, which is the diagnosis visit at the counter or an open commission. Records the returned `outcome` id as
+  the result (cured or worsened alike; the visit's `on_outcome` says what it means),
+  removes the commission from the ledger, and, if it was at the counter, puts the beat behind the player (both, when
+  it is in both places). Free:
+  handing over costs no hours. Refused: `not_here` (the visit is neither at the counter as a diagnosis visit nor open
+  on the ledger), the minigame's own code for a bad step (`unknown_condition`, `unknown_remedy`), `fizzled` (the
+  grimoire does not list that remedy for that condition: nothing is given and the player may try again).
+- `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
+  `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); records `"traded"` and puts the beat behind
+  the player. Refused `not_here` first when `visit` is not the trade visit at the counter.
+- `EndSlot()`: every beat still ahead in the slot goes as by `Next()`, in order, then the next slot is entered.
+- `WaitFor(target)`: the beats ahead today go as by `Next()`. Refused `played_day_between` (after the calendar's own
+  refusals) when a played day falls after today and before the arrival day: a wait never passes a day the story fills.
+
+Deadlines: a commission is servable through the end of its `due` day. When a day is entered (by `EndSlot` from the
+night or by `WaitFor`), every commission whose `due` is before that day leaves the ledger, recording `"none"`, in
+ledger order. `preview_wait`'s `due` lists `Due(day=due, kind="commission", ref=visit)` for each open commission
+whose `due` falls on the days the wait passes, in day then ledger order.
+
+`counter(state, world)` is the id of the beat at the counter, or None. `results` and `ledger` on `State` are the
+record content keys consequences on later; nothing here reads a beat's text.
+"""
+
+from dataclasses import replace
+
+from .commands import Serve, Trade
+from .day import ORDER, Slot
+from .errors import Refused
+from .slots import spend
+from .content import Visit
+from .state import Open, State
+from .world import World
+
+TRADE_HOURS = 1
+"""Hours a trade takes: a tuning placeholder, not yet playtested."""
+
+
+def _slot_beats(world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    for played in world.content.days.played:
+        if played.day == day:
+            return played.beats[slot]
+    return ()
+
+
+def counter(state: State, world: World) -> str | None:
+    """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind."""
+    beats = _slot_beats(world, state.day, state.slot)
+    return beats[state.beat] if state.beat < len(beats) else None
+
+
+def _visit(world: World, beat: str) -> Visit | None:
+    return next((v for v in world.content.visits if v.id == beat), None)
+
+
+def _record(state: State, beat: str, result: str) -> State:
+    return replace(state, results=(*state.results, (beat, result)))
+
+
+def _go(state: State, world: World, beat: str) -> State:
+    """The beat goes without the player acting, as `Next()` says."""
+    visit = _visit(world, beat)
+    if visit is None:
+        return _record(state, beat, "seen")
+    if visit.kind == "diagnosis" and visit.due_in_days is not None:
+        return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
+    return _record(state, beat, "left")
+
+
+def next_beat(state: State, world: World) -> State:
+    beat = counter(state, world)
+    if beat is None:
+        raise Refused("nothing_here")
+    return replace(_go(state, world, beat), beat=state.beat + 1)
+
+
+def let_go_slot(state: State, world: World) -> State:
+    """Every beat still ahead in the current slot goes as by `Next()`."""
+    for beat in _slot_beats(world, state.day, state.slot)[state.beat:]:
+        state = _go(state, world, beat)
+    return state
+
+
+def let_go_day(state: State, world: World) -> State:
+    """Every beat still ahead today, this slot and the later ones, goes as by `Next()`."""
+    state = let_go_slot(state, world)
+    for slot in ORDER[ORDER.index(state.slot) + 1:]:
+        for beat in _slot_beats(world, state.day, slot):
+            state = _go(state, world, beat)
+    return state
+
+
+def expire(state: State) -> State:
+    """On entering a day: every commission due before it leaves the ledger, recording `"none"`."""
+    gone = tuple(o for o in state.ledger if o.due < state.day)
+    kept = tuple(o for o in state.ledger if o.due >= state.day)
+    return replace(state, ledger=kept, results=(*state.results, *((o.visit, "none") for o in gone)))
+
+
+def played_between(world: World, today: int, arrival: int) -> bool:
+    """A played day falls after `today` and before `arrival`."""
+    return any(today < d.day < arrival for d in world.content.days.played)
+
+
+def serve(state: State, world: World, command: Serve) -> State:
+    visit = _visit(world, command.visit)
+    at_counter = counter(state, world) == command.visit
+    if visit is None or visit.case is None or visit.kind != "diagnosis":
+        raise Refused("not_here")
+    if not at_counter and not any(o.visit == visit.id for o in state.ledger):
+        raise Refused("not_here")
+    outcome = world.cases[visit.case].serve(command.condition, command.remedy)
+    after = replace(_record(state, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
+    return replace(after, beat=state.beat + 1) if at_counter else after
+
+
+def trade(state: State, world: World, command: Trade) -> State:
+    visit = _visit(world, command.visit)
+    if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
+        raise Refused("not_here")
+    after = spend(state, world.calendar, TRADE_HOURS)
+    return replace(_record(after, visit.id, "traded"), beat=state.beat + 1)

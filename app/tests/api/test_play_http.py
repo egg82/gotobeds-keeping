@@ -66,5 +66,5 @@ def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
     stored = Stored(info=Info(save_id=1, created_at=at, updated_at=at, commands=1), seed=1,
                     commands=(Command("wait", {"hours": 99}),))
     with pytest.raises(RuntimeError) as defect:
-        replayed(stored, load_calendar())
+        replayed(stored, engine.World(load_calendar()))
     assert isinstance(defect.value.__cause__, engine.Refused)

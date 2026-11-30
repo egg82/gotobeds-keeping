@@ -6,8 +6,8 @@ interfaces named here, never an implementation."""
 from dataclasses import dataclass, field
 
 from .accounts.interface import Accounts, NullAccounts
-from .content import load_calendar
-from .engine import Calendar
+from .content import load_content
+from .engine import World
 from .saves.interface import NullSaves, Saves
 
 
@@ -15,5 +15,5 @@ from .saves.interface import NullSaves, Saves
 class Services:
     accounts: Accounts = field(default_factory=NullAccounts)
     saves: Saves = field(default_factory=NullSaves)
-    calendar: Calendar = field(default_factory=load_calendar)
-    """The game's calendar: content data, read once when the services are built."""
+    world: World = field(default_factory=lambda: load_content().world())
+    """What every save is played against: calendar, content and cases, read once when the services are built."""
