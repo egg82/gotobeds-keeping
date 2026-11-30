@@ -29,6 +29,19 @@ carried over, and a slot can be closed to the player (a sealed back room).
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
 
+## Every played day is worth playing
+
+The goal is fun, not playtime and not playing every day. A day is played only when something important or fun fills
+it, enough to make the whole day worth playing. Any other day passes as one line on the calendar. A small thing on its
+own (a regular, a rumour, an errand) never earns a played day; it rides along on a day that is already worth playing.
+Content marks which days are played, and passing a day is a cheap, first-class engine path, not an edge case.
+
+The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
+from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
+failure.
+
+- **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
+
 ## The game is deterministic; chance decides flavour only
 
 A brew's outcome is fixed by what goes in, and every minigame case is a pure function of its pieces. Chance picks which
