@@ -25,14 +25,14 @@ Pure Python, stdlib only, no clock or I/O: it takes a save's seed and command lo
 
 | System | Owns | Where | Pattern | Who asks, how |
 |---|---|---|---|---|
-| Day and slots | Which slot it is, how many hours are left, what a commitment costs | | Module. Discrete steps advanced only by commands | Every command |
-| Commands | What the player did, in order; replay | | Command; the save is seed plus log (Ostmere's journal, simplified: no catch-up) | The API, one command per action |
-| Chance | Which villager comes in and what they say | | Seeded shuffle bags from one source per save | Day and slots, Commissions |
+| Day and slots | The dated calendar and the last day; which slot it is, whether it is open, how many hours are left, what a commitment costs | `app/gotobeds_app/engine/day.py` | Module. Discrete steps advanced only by commands | Every command |
+| Commands | What the player did, in order; replay | `app/gotobeds_app/engine/commands.py`, `app/gotobeds_app/engine/play.py` | Command; the save is seed plus log (Ostmere's journal, simplified: no catch-up) | The API, one command per action |
+| Chance | Which villager comes in and what they say | `app/gotobeds_app/engine/chance.py` | Seeded shuffle bags from one source per save | Day and slots, Commissions |
 | Supply calendar | What arrives when; the two certain days and the rumours | | Module. Schedule computed from content and accepted work | Commissions, the page's calendar |
 | Commissions | Accepted promises, deadlines, what a miss does | | Module. Promise objects pinned to the wall | Day and slots, Patrons |
-| Patrons | Each patron's count, and which ending the counts reach | | Module. Per-patron counters read by the ending | Commissions, Endings |
+| Patrons | Each patron's trust, and which ending it reaches | | Module. Per-patron trust read by the ending | Commissions, Endings |
 | Grimoire | What the player knows, and the gaps it shows | | Module. Facts with sources, written once (Ostmere's journal rule) | Diagnosis, the page |
-| Costs | What the shopkeeper has spent (memories, years, sleep) | | Module | Workings, Endings |
+| Costs | What the shopkeeper has spent (years, sleep, memories, by kind of working) | | Module | Workings, Endings |
 
 ## Minigames
 
@@ -40,10 +40,10 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 
 | Minigame | Verb | Where | Pattern |
 |---|---|---|---|
-| Diagnosis chart | reading a customer's symptoms onto the chart | | Rules + solver; the customer is the start point, ingredients push along their tags |
-| Witch bottle | an asking: layers acting on the layer beneath | | Rules + solver |
+| Diagnosis chart | reading a customer's symptoms off a feature table | | Rules + solver; conditions by features, each feature read rules conditions out, a cure per condition (the Brewing Table mock-up's diagnosis) |
+| Witch bottle | a calling back: layers acting on the layer beneath | | Rules + solver |
 | Ring threading | a keeping: charms acting on their neighbours | | Rules + solver |
-| Unthreading | an unkeeping: a cascade of removals from a ring | | Rules + solver |
+| Unthreading | a releasing: a cascade of removals from a ring | | Rules + solver |
 | Forgetting | fire spreading through a bound bundle | | Rules + solver |
 | Guided first puzzle | one allowed action per step, and why | | Data. A lesson script per minigame over its real controls (`decisions.md`, "Minigames teach by trying, not by text") |
 
