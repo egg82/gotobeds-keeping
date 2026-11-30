@@ -62,9 +62,12 @@ def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
 def test_the_shop_starts_without_salt_and_the_carter_brings_it() -> None:
     salt = next(i for i in LIB.content.ingredients if i.id == "salt")
     assert salt.on_hand == 0
-    assert [(s.kind, s.ref) for s in salt.supplies] == [("event", "carter")]
+    assert [(s.kind, s.ref) for s in salt.supplies] == [("event", "carter"), ("trade", "josiah")]
     assert "carter" not in {e.id for e in LIB.calendar.facts(1).events}
     assert "carter" in {e.id for e in LIB.calendar.facts(2).events}
+    day_two = next(d for d in LIB.content.days.played if d.day == 2)
+    cart = next(v for v in LIB.content.visits if v.id in day_two.beats[engine.Slot.MORNING])
+    assert (cart.villager, cart.kind, cart.offers) == ("josiah", "trade", ("salt",))
 
 
 def test_the_yawn_is_in_the_text_and_the_portrait_at_once() -> None:
