@@ -4,12 +4,21 @@ edge sends here (`SERVER_PREFIXES`, `SERVER_EXACT`); a new kind of path is added
 
 import logging
 import os
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 from .. import logs
+from ..accounts.service import PgAccounts
 from ..build_header import name_every_answer
+from ..clock import Clock, system
+from ..db.engine import Database, from_env
+from ..saves.service import PgSaves
+from ..services import Services
+from . import accounts_routes, errors, saves_routes
+from .origin import OriginCheck
 
 SERVER_PREFIXES = ("/api/",)
 SERVER_EXACT = ("/healthz", "/openapi.json")
@@ -24,11 +33,34 @@ def is_server_path(path: str) -> bool:
     return path in SERVER_EXACT or path.startswith(SERVER_PREFIXES)
 
 
-def create_app() -> FastAPI:
+def wire(database: Database | None, clock: Clock) -> Services:
+    """The systems the database backs; the Null Objects when there is none."""
+    if database is None:
+        return Services()
+    key = os.environ.get("GOTOBEDS_JOIN_KEY", "").encode()
+    # A missing key still works (codes are hashed unkeyed), so say so where an operator will see it.
+    (logs.info if key else logs.warning)(logging.getLogger("gotobeds.api"), "api.join_key", state="set" if key else "missing")
+    release = int(os.environ.get("BUILD_RELEASE", "0"))
+    return Services(accounts=PgAccounts(database.engine, clock, key), saves=PgSaves(database.engine, clock, release))
+
+
+def create_app(clock: Clock = system) -> FastAPI:
+    """With DATABASE_URL set the app opens its pool now and closes it on shutdown (`app.state.database`)."""
     logs.setup()
     version = os.environ.get("BUILD_VERSION", "dev")
     logs.info(logging.getLogger("gotobeds.api"), "api.start", version=version)
-    app = FastAPI(title="Gotobed's Keeping", docs_url=None, redoc_url=None)
+    database = from_env(os.environ)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+        yield
+        if database is not None:
+            database.close()
+
+    app = FastAPI(title="Gotobed's Keeping", docs_url=None, redoc_url=None, lifespan=lifespan)
+    app.state.database = database
+    app.state.services = wire(database, clock)
+    app.add_middleware(OriginCheck)
     app.add_middleware(logs.RequestClock)
     name_every_answer(app, version, "api")
 
@@ -36,4 +68,7 @@ def create_app() -> FastAPI:
     def healthz() -> Health:
         return Health(status="ok", version=version)
 
+    errors.install(app)
+    app.include_router(accounts_routes.router)
+    app.include_router(saves_routes.router)
     return app

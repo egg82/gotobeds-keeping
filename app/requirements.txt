@@ -1,3 +1,7 @@
 # What the image installs. The dev and CI set adds requirements-dev.txt.
 fastapi==0.165.0
 uvicorn==0.55.0
+sqlalchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
