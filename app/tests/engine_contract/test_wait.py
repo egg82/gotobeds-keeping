@@ -5,8 +5,22 @@ from collections.abc import Callable
 
 import pytest
 
-from gotobeds_app.engine import (Calendar, EndSlot, Refused, Slot, State, Wait, WaitFor, apply, from_wire, new_game,
-                                 preview_wait, replay, to_wire)
+from gotobeds_app.engine import (
+    Calendar,
+    EndSlot,
+    Refused,
+    Slot,
+    State,
+    Wait,
+    WaitFor,
+    World,
+    apply,
+    from_wire,
+    new_game,
+    preview_wait,
+    replay,
+    to_wire,
+)
 from tests.engine_contract.calfix import DAY_OF, calendar
 
 CAL = calendar()
@@ -16,7 +30,7 @@ TARGETS = ["carter", "cobb", "quiet", "nine_nights", "fair", "candlemas", "lady_
 
 def reason(state: State, command: WaitFor, cal: Calendar = CAL) -> str:
     with pytest.raises(Refused) as caught:
-        apply(state, command, cal)
+        apply(state, command, World(cal))
     return caught.value.reason
 
 
@@ -25,12 +39,12 @@ def states(n: int) -> list[State]:
     out: list[State] = []
     for seed in range(n):
         rng = random.Random(seed)
-        state = new_game(seed, CAL)
+        state = new_game(seed, World(CAL))
         for _ in range(rng.randint(0, 150)):
             roll = rng.random()
             command = EndSlot() if roll < 0.7 else Wait(1) if roll < 0.9 else WaitFor(rng.choice(TARGETS))
             try:
-                state = apply(state, command, CAL)
+                state = apply(state, command, World(CAL))
             except Refused:
                 continue
             if rng.random() < 0.3:
@@ -39,67 +53,67 @@ def states(n: int) -> list[State]:
 
 
 def test_wait_for_the_carter_from_a_monday_passes_one_day() -> None:
-    after = apply(new_game(1, CAL), WaitFor("carter"), CAL)
+    after = apply(new_game(1, World(CAL)), WaitFor("carter"), World(CAL))
     assert (after.day, after.slot, after.hours_left, after.turn) == (2, Slot.MORNING, 4, 1)
 
 
 def test_wait_from_the_carter_day_itself_goes_on_to_the_next_one() -> None:
-    tuesday = apply(new_game(1, CAL), WaitFor("carter"), CAL)
-    friday = apply(tuesday, WaitFor("carter"), CAL)
+    tuesday = apply(new_game(1, World(CAL)), WaitFor("carter"), World(CAL))
+    friday = apply(tuesday, WaitFor("carter"), World(CAL))
     assert friday.day == 5
-    assert apply(friday, WaitFor("carter"), CAL).day == 9   # next Tuesday
+    assert apply(friday, WaitFor("carter"), World(CAL)).day == 9   # next Tuesday
 
 
 def test_wait_gives_up_the_rest_of_the_day_from_any_slot_and_hours() -> None:
-    state = apply(apply(new_game(1, CAL), EndSlot(), CAL), Wait(3), CAL)
+    state = apply(apply(new_game(1, World(CAL)), EndSlot(), World(CAL)), Wait(3), World(CAL))
     assert (state.slot, state.hours_left) == (Slot.AFTERNOON, 1)
-    after = apply(state, WaitFor("carter"), CAL)
+    after = apply(state, WaitFor("carter"), World(CAL))
     assert (after.day, after.slot, after.hours_left) == (2, Slot.MORNING, 4)
 
 
 def test_a_run_begins_once_so_waiting_for_the_nine_nights_lands_on_the_first() -> None:
-    first = apply(new_game(1, CAL), WaitFor("nine_nights"), CAL)
+    first = apply(new_game(1, World(CAL)), WaitFor("nine_nights"), World(CAL))
     assert first.day == DAY_OF["mar16"]
-    inside = apply(first, EndSlot(), CAL)
-    assert apply(inside, WaitFor("nine_nights"), CAL).day == DAY_OF["mar16"] + 365   # the next year's first night
+    inside = apply(first, EndSlot(), World(CAL))
+    assert apply(inside, WaitFor("nine_nights"), World(CAL)).day == DAY_OF["mar16"] + 365   # the next year's first night
 
 
 def test_a_feast_is_a_target_and_a_dated_one_is_found() -> None:
-    assert apply(new_game(1, CAL), WaitFor("lady_day"), CAL).day == DAY_OF["mar25"]
-    plough = apply(new_game(1, CAL), WaitFor("plough_monday"), CAL)
+    assert apply(new_game(1, World(CAL)), WaitFor("lady_day"), World(CAL)).day == DAY_OF["mar25"]
+    plough = apply(new_game(1, World(CAL)), WaitFor("plough_monday"), World(CAL))
     assert (feast := CAL.facts(plough.day).feast) is not None and feast.id == "plough_monday"
 
 
 def test_wait_works_from_a_closed_slot() -> None:
-    night = new_game(1, CAL)
+    night = new_game(1, World(CAL))
     while (night.day, night.slot) != (DAY_OF["mar16"], Slot.NIGHT):
-        night = apply(night, EndSlot(), CAL)
-    assert night.hours_left == 0 and apply(night, WaitFor("fair"), CAL).day == DAY_OF["may1"]
+        night = apply(night, EndSlot(), World(CAL))
+    assert night.hours_left == 0 and apply(night, WaitFor("fair"), World(CAL)).day == DAY_OF["may1"]
 
 
 def test_the_landing_morning_can_itself_be_closed() -> None:
     cal = calendar(events=[{"id": "shut", "name": "Shut", "closes": ["morning"], "when": {"weekdays": ["friday"]}}])
-    after = apply(new_game(1, cal), WaitFor("shut"), cal)
+    after = apply(new_game(1, World(cal)), WaitFor("shut"), World(cal))
     assert (after.day, after.slot, after.hours_left) == (5, Slot.MORNING, 0)
 
 
 def test_refusals_in_order() -> None:
-    assert reason(new_game(1, CAL), WaitFor("nobody")) == "unknown_target"
-    assert reason(new_game(1, CAL), WaitFor("")) == "unknown_target"
+    assert reason(new_game(1, World(CAL)), WaitFor("nobody")) == "unknown_target"
+    assert reason(new_game(1, World(CAL)), WaitFor("")) == "unknown_target"
     gone = calendar(feasts=[{"id": "once", "name": "Once", "when": {"dates": ["2026-02-02"]}}])
-    assert reason(new_game(1, gone), WaitFor("once"), gone) == "no_such_day"   # only today, and none after
+    assert reason(new_game(1, World(gone)), WaitFor("once"), gone) == "no_such_day"   # only today, and none after
     far = calendar(feasts=[{"id": "later", "name": "Later", "when": {"dates": ["2030-01-01"]}}])
-    assert reason(new_game(1, far), WaitFor("later"), far) == "no_such_day"   # beyond the 400 days looked ahead
+    assert reason(new_game(1, World(far)), WaitFor("later"), far) == "no_such_day"   # beyond the 400 days looked ahead
 
 
 def test_a_refused_wait_changes_nothing() -> None:
-    state = new_game(3, CAL)
+    state = new_game(3, World(CAL))
     assert reason(state, WaitFor("nobody")) == "unknown_target"
-    assert state == new_game(3, CAL)
+    assert state == new_game(3, World(CAL))
 
 
 def test_the_preview_lists_the_days_with_their_events() -> None:
-    preview = preview_wait(new_game(1, CAL), CAL, "lady_day")
+    preview = preview_wait(new_game(1, World(CAL)), World(CAL), "lady_day")
     assert [d.day for d in preview.days] == list(range(1, DAY_OF["mar25"]))
     assert preview.arrives.day == DAY_OF["mar25"] and preview.arrives.feast is not None
     assert preview.days[0].feast is not None and preview.days[0].feast.id == "candlemas"   # today's feast passes too
@@ -108,19 +122,19 @@ def test_the_preview_lists_the_days_with_their_events() -> None:
 
 
 def test_the_preview_changes_nothing() -> None:
-    state = new_game(1, CAL)
-    preview_wait(state, CAL, "fair")
-    assert state == new_game(1, CAL)
+    state = new_game(1, World(CAL))
+    preview_wait(state, World(CAL), "fair")
+    assert state == new_game(1, World(CAL))
 
 
 def test_the_commit_matches_the_preview_over_many_states() -> None:
     seen = 0
     for i, state in enumerate(states(12)):
         for target in TARGETS if i % 6 == 0 else SHORT:   # a long wait builds hundreds of days: fewer of those
-            if reason_of(lambda: preview_wait(state, CAL, target)) is not None:
+            if reason_of(lambda: preview_wait(state, World(CAL), target)) is not None:
                 continue   # a dated feast already behind us: refused alike by both (the next test)
-            preview = preview_wait(state, CAL, target)
-            after = apply(state, WaitFor(target), CAL)
+            preview = preview_wait(state, World(CAL), target)
+            after = apply(state, WaitFor(target), World(CAL))
             first, last = state.day, after.day
             assert [d.day for d in preview.days] == list(range(first, last)) and preview.days
             assert preview.arrives.day == last and preview.arrives == CAL.facts(last)
@@ -148,19 +162,19 @@ def test_the_preview_refuses_exactly_when_apply_does() -> None:
     refused: set[str | None] = set()
     for i, state in enumerate(states(5)):
         for target in [*(TARGETS if i % 3 == 0 else SHORT), "nobody", ""]:
-            applied = reason_of(lambda: apply(state, WaitFor(target), CAL))
-            assert applied == reason_of(lambda: preview_wait(state, CAL, target))
+            applied = reason_of(lambda: apply(state, WaitFor(target), World(CAL)))
+            assert applied == reason_of(lambda: preview_wait(state, World(CAL), target))
             refused.add(applied)
     assert refused == {None, "unknown_target", "no_such_day"}
 
 
 def test_a_wait_replays_exactly() -> None:
     log = [Wait(2), WaitFor("carter"), EndSlot(), WaitFor("cobb"), WaitFor("lady_day"), EndSlot(), Wait(1)]
-    state = new_game(5, CAL)
+    state = new_game(5, World(CAL))
     for command in log:
-        state = apply(state, command, CAL)
-    assert replay(5, log, CAL) == state
-    assert replay(5, [from_wire(*to_wire(c)) for c in log], CAL) == state
+        state = apply(state, command, World(CAL))
+    assert replay(5, log, World(CAL)) == state
+    assert replay(5, [from_wire(*to_wire(c)) for c in log], World(CAL)) == state
 
 
 def test_the_wire_form() -> None:

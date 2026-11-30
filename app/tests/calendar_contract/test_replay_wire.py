@@ -13,6 +13,7 @@ from gotobeds_app.engine import (
     State,
     Wait,
     WaitFor,
+    World,
     calendar_from_data,
     from_wire,
     new_game,
@@ -29,26 +30,26 @@ def accepted(seed: int, n: int) -> tuple[Calendar, list[Command], list[State]]:
     commands = [gen_command(rng, ids(data)) for _ in range(n)]
     run = play(seed, calendar, commands)
     good = [c for _, c, after in run if isinstance(after, State)]
-    return calendar, good, [new_game(seed, calendar)] + [a for _, _, a in run if isinstance(a, State)]
+    return calendar, good, [new_game(seed, World(calendar))] + [a for _, _, a in run if isinstance(a, State)]
 
 
 @pytest.mark.parametrize("seed", range(60))
 def test_replay_equals_live_play_under_the_same_calendar(seed: int) -> None:
     calendar, good, states = accepted(seed, 40)
-    assert replay(seed, good, calendar) == states[-1]
-    assert replay(seed, iter(good), calendar) == states[-1]
-    assert replay(seed, tuple(good), calendar) == replay(seed, good, calendar)
+    assert replay(seed, good, World(calendar)) == states[-1]
+    assert replay(seed, iter(good), World(calendar)) == states[-1]
+    assert replay(seed, tuple(good), World(calendar)) == replay(seed, good, World(calendar))
 
 
 @pytest.mark.parametrize("seed", range(15))
 def test_every_prefix_replays_to_the_state_live_play_had_there(seed: int) -> None:
     calendar, good, states = accepted(seed, 30)
-    assert [replay(seed, good[:k], calendar) for k in range(len(good) + 1)] == states
+    assert [replay(seed, good[:k], World(calendar)) for k in range(len(good) + 1)] == states
 
 
 def test_a_replayed_log_holding_a_wait_for_runs_the_wait() -> None:
     calendar = cal("2000-01-01", events=[event("sat", {"weekdays": ["saturday"]})])
-    state = replay(4, [Wait(1), WaitFor("sat"), EndSlot(), WaitFor("sat")], calendar)
+    state = replay(4, [Wait(1), WaitFor("sat"), EndSlot(), WaitFor("sat")], World(calendar))
     assert (state.day, state.turn, state.seed) == (15, 4, 4)
 
 
@@ -57,13 +58,13 @@ def test_the_same_log_under_another_calendar_may_refuse() -> None:
     open_cal = cal("2000-01-01", events=[event("sat", {"weekdays": ["saturday"]})])
     shut = cal("2000-01-01", events=[event("sat", {"weekdays": ["saturday"]}),
                                       event("shut", {"dates": ["2000-01-01"]}, closes=["morning"])])
-    assert replay(1, log, open_cal).day == 8
+    assert replay(1, log, World(open_cal)).day == 8
     with pytest.raises(Refused) as caught:
-        replay(1, log, shut)
+        replay(1, log, World(shut))
     assert caught.value.reason == "slot_closed"
     renamed = cal("2000-01-01", events=[event("sun", {"weekdays": ["sunday"]})])
     with pytest.raises(Refused) as caught:
-        replay(1, log, renamed)
+        replay(1, log, World(renamed))
     assert caught.value.reason == "unknown_target"
 
 
@@ -71,14 +72,14 @@ def test_the_same_log_may_land_on_other_days_under_another_calendar() -> None:
     log = [WaitFor("x")]
     mon = cal("2000-01-01", events=[event("x", {"weekdays": ["monday"]})])
     wed = cal("2000-01-01", events=[event("x", {"weekdays": ["wednesday"]})])
-    assert (replay(1, log, mon).day, replay(1, log, wed).day) == (3, 5)
+    assert (replay(1, log, World(mon)).day, replay(1, log, World(wed)).day) == (3, 5)
 
 
 def test_replay_of_nothing_is_the_new_game_under_that_calendar() -> None:
     shut = cal("2000-01-01", events=[event("shut", {"dates": ["2000-01-01"]}, closes=["morning"])])
     for calendar in (cal(), shut):
-        assert replay(3, [], calendar) == new_game(3, calendar)
-    assert new_game(3, shut).hours_left == 0 != new_game(3, cal()).hours_left
+        assert replay(3, [], World(calendar)) == new_game(3, World(calendar))
+    assert new_game(3, World(shut)).hours_left == 0 != new_game(3, World(cal())).hours_left
 
 
 WEEK = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -92,7 +93,7 @@ WEEK = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sun
 ])
 def test_replay_refuses_a_log_holding_a_refused_command(log: list[Command], calendar: Calendar, code: str) -> None:
     with pytest.raises(Refused) as caught:
-        replay(3, log, calendar)
+        replay(3, log, World(calendar))
     assert caught.value.reason == code
 
 

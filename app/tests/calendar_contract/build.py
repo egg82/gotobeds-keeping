@@ -6,15 +6,16 @@ import random
 from typing import Any
 
 from gotobeds_app.engine import (
-    SLOT_HOURS,
     Calendar,
     Command,
     EndSlot,
     Refused,
+    SLOT_HOURS,
     Slot,
     State,
     Wait,
     WaitFor,
+    World,
     apply,
     calendar_from_data,
     new_game,
@@ -153,11 +154,11 @@ def gen_command(rng: random.Random, targets: list[str]) -> Command:
 
 def play(seed: int, calendar: Calendar, commands: list[Command]) -> list[tuple[State, Command, State | str]]:
     """Live play: (state before, command, state after or the refusal code) for every command."""
-    state = new_game(seed, calendar)
+    state = new_game(seed, World(calendar))
     out: list[tuple[State, Command, State | str]] = []
     for command in commands:
         try:
-            after = apply(state, command, calendar)
+            after = apply(state, command, World(calendar))
         except Refused as refused:
             out.append((state, command, refused.reason))
             continue
@@ -170,6 +171,6 @@ def random_states(seed: int, calendar: Calendar, targets: list[str], steps: int)
     """The new game and every state live random play reaches."""
     rng = random.Random(seed * 7 + 1)
     commands = [gen_command(rng, targets) for _ in range(steps)]
-    states = [new_game(seed, calendar)]
+    states = [new_game(seed, World(calendar))]
     states += [r[2] for r in play(seed, calendar, commands) if isinstance(r[2], State)]
     return states

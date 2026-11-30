@@ -5,13 +5,14 @@ import random
 import pytest
 
 from gotobeds_app.engine import (
-    SLOT_HOURS,
     Calendar,
     Refused,
+    SLOT_HOURS,
     Slot,
     State,
     WaitFor,
     WaitPreview,
+    World,
     apply,
     calendar_from_data,
     preview_wait,
@@ -22,14 +23,14 @@ from tests.calendar_contract.build import Data, gen_data, ids, random_states
 
 def outcome(state: State, calendar: Calendar, target: str) -> State | str:
     try:
-        return apply(state, WaitFor(target), calendar)
+        return apply(state, WaitFor(target), World(calendar))
     except Refused as refused:
         return refused.reason
 
 
 def preview_outcome(state: State, calendar: Calendar, target: str) -> WaitPreview | str:
     try:
-        return preview_wait(state, calendar, target)
+        return preview_wait(state, World(calendar), target)
     except Refused as refused:
         return refused.reason
 
@@ -55,7 +56,7 @@ def check(state: State, calendar: Calendar, data: Data, target: str) -> str:
     assert [f.day for f in preview.days] == list(range(state.day, done.day))
     morning = 0 if Slot.MORNING in preview.arrives.closed else SLOT_HOURS[Slot.MORNING]
     assert done == dataclasses.replace(state, day=done.day, slot=Slot.MORNING, hours_left=morning, turn=state.turn + 1)
-    assert preview_wait(state, calendar, target) == preview
+    assert preview_wait(state, World(calendar), target) == preview
     return "landed"
 
 

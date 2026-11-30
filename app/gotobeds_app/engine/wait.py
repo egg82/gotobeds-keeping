@@ -3,9 +3,10 @@ which days pass; `apply` of a `WaitFor` takes its landing day from it, so the co
 
 from dataclasses import dataclass
 
-from .calendar import Calendar, DayFacts
+from .calendar import DayFacts
 from .errors import Refused
 from .state import State
+from .world import World
 
 
 @dataclass(frozen=True)
@@ -34,9 +35,10 @@ def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
     return ()
 
 
-def preview_wait(state: State, calendar: Calendar, target: str) -> WaitPreview:
+def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
     Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days. Changes nothing."""
+    calendar = world.calendar
     if not calendar.knows(target):
         raise Refused("unknown_target")
     arrival = calendar.next_start(state.day, target)
