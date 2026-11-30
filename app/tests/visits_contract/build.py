@@ -126,6 +126,13 @@ class FakeCase:
         return self.table[(condition, remedy)]
 
 
+def calls(w: World, case: str) -> list[tuple[str, str]]:
+    """The (condition, remedy) steps asked of the fake case `case` so far."""
+    fake = w.cases[case]
+    assert isinstance(fake, FakeCase)
+    return fake.calls
+
+
 def cases() -> dict[str, FakeCase]:
     """Two cases that answer the same step differently, so a wrong case lookup shows."""
     return {

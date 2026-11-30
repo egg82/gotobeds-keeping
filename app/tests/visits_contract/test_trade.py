@@ -2,12 +2,12 @@
 many hours would be, and not_here first."""
 import pytest
 
-from gotobeds_app.engine import TRADE_HOURS, Next, Trade, Wait, WaitFor, apply, counter
+from gotobeds_app.engine import TRADE_HOURS, Next, State, Trade, Wait, WaitFor, World, apply, counter
 
 from tests.visits_contract import build as b
 
 
-def at_trade(w):
+def at_trade(w: World) -> State:
     return b.to_counter(b.start(w), w, "t_one")
 
 

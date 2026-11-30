@@ -4,9 +4,9 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import Next, Refused, Serve, Trade, from_wire, to_wire
+from gotobeds_app.engine import Command, Next, Refused, Serve, Trade, from_wire, to_wire
 
-COMMANDS = [Next(), Serve("d_three", "c1", "r1"), Serve("nobody", "zz", ""), Serve("", "", ""), Trade("t_one"),
+COMMANDS: list[Command] = [Next(), Serve("d_three", "c1", "r1"), Serve("nobody", "zz", ""), Serve("", "", ""), Trade("t_one"),
             Trade("nobody"), Trade(""), Serve("a b", "é", "日本")]
 
 
@@ -17,12 +17,12 @@ def refusal(kind: str, payload: Any) -> str:
 
 
 @pytest.mark.parametrize("command", COMMANDS)
-def test_round_trip(command) -> None:
+def test_round_trip(command: Command) -> None:
     assert from_wire(*to_wire(command)) == command
 
 
 @pytest.mark.parametrize("command", COMMANDS)
-def test_round_trip_survives_json(command) -> None:
+def test_round_trip_survives_json(command: Command) -> None:
     kind, payload = to_wire(command)
     assert from_wire(kind, json.loads(json.dumps(payload))) == command
 
@@ -49,7 +49,7 @@ def test_next_with_any_field_is_bad_payload(payload: dict[str, Any]) -> None:
     assert refusal("next", payload) == "bad_payload"
 
 
-GOOD = {"visit": "v", "condition": "c", "remedy": "r"}
+GOOD: dict[str, object] = {"visit": "v", "condition": "c", "remedy": "r"}
 BAD_VALUES = [1, 1.5, None, True, False, ["v"], {"a": "b"}]
 
 
@@ -87,6 +87,6 @@ def test_an_unknown_id_is_a_good_payload_apply_refuses_later() -> None:
 
 
 def test_reading_a_payload_does_not_change_it() -> None:
-    payload = dict(GOOD)
+    payload: dict[str, object] = dict(GOOD)
     from_wire("serve", payload)
     assert payload == GOOD

@@ -49,7 +49,7 @@ def test_the_case_used_is_the_visits_case() -> None:
     assert first.results == (("d_alt", "cured_b"),)
     second = apply(first, Serve("d_three", "c1", "r1"), w)
     assert second.results == (("d_alt", "cured_b"), ("d_three", "cured_a"))
-    assert w.cases["case_b"].calls == [("c1", "r1")] and w.cases["case_a"].calls == [("c1", "r1")]
+    assert b.calls(w, "case_b") == [("c1", "r1")] and b.calls(w, "case_a") == [("c1", "r1")]
 
 
 def test_a_visit_with_no_due_can_be_served_at_the_counter_and_never_touches_the_ledger() -> None:

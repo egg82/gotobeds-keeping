@@ -2,14 +2,14 @@
 slot; a day that is not played has no beats."""
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Slot, Wait, apply, counter, new_game
+from gotobeds_app.engine import EndSlot, Next, State, Wait, World, apply, counter, new_game
 
 from tests.visits_contract import build as b
 
 
-def walk(state, w):
+def walk(state: State, w: World) -> tuple[list[str], State]:
     """The beat ids at the counter, taking Next until it is empty."""
-    seen = []
+    seen: list[str] = []
     while (beat := counter(state, w)) is not None:
         seen.append(beat)
         state = apply(state, Next(), w)

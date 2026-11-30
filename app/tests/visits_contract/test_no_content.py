@@ -1,9 +1,10 @@
 """`World(calendar)` has no content, so no slot holds a beat and every calendar rule holds unchanged."""
 import random
+from collections.abc import Callable
 
 import pytest
 
-from gotobeds_app.engine import (NO_CONTENT, EndSlot, Next, Refused, Serve, Trade, Wait, WaitFor, World, apply,
+from gotobeds_app.engine import (NO_CONTENT, Command, EndSlot, Next, Refused, Serve, State, Trade, Wait, WaitFor, World, apply,
                                  counter, new_game, preview_wait, replay)
 
 from tests.visits_contract import build as b
@@ -11,14 +12,16 @@ from tests.visits_contract import build as b
 TARGETS = ["tue", "wed", "thu", "fri", "ghost", "nobody"]
 
 
-def commands(seed: int, n: int) -> list:
+def commands(seed: int, n: int) -> list[Command]:
     rng = random.Random(seed)
-    pool = [lambda: EndSlot(), lambda: Wait(rng.randint(-1, 7)), lambda: WaitFor(rng.choice(TARGETS))]
+    pool: list[Callable[[], Command]] = [lambda: EndSlot(), lambda: Wait(rng.randint(-1, 7)),
+                                         lambda: WaitFor(rng.choice(TARGETS))]
     return [rng.choice(pool)() for _ in range(n)]
 
 
-def run(seed: int, w: World, log: list) -> list:
-    state, seen = new_game(seed, w), []
+def run(seed: int, w: World, log: list[Command]) -> list[State | str]:
+    state = new_game(seed, w)
+    seen: list[State | str] = []
     for command in log:
         try:
             state = apply(state, command, w)
@@ -49,7 +52,7 @@ def test_no_slot_holds_a_beat() -> None:
 
 
 @pytest.mark.parametrize("command", [Next(), Serve("d_three", "c1", "r1"), Trade("t_one")])
-def test_the_visit_commands_are_refused_with_nothing_there(command) -> None:
+def test_the_visit_commands_are_refused_with_nothing_there(command: Command) -> None:
     w = World(b.calendar())
     state = new_game(1, w)
     code = "nothing_here" if isinstance(command, Next) else "not_here"

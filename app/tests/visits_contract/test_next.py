@@ -1,12 +1,12 @@
 """Next: the beat at the counter goes without the player acting, per beat kind. It costs no hours."""
 import pytest
 
-from gotobeds_app.engine import Next, Open, Wait, WaitFor, apply, counter
+from gotobeds_app.engine import Next, Open, State, Wait, WaitFor, World, apply, counter
 
 from tests.visits_contract import build as b
 
 
-def after_next(w, beat: str):
+def after_next(w: World, beat: str) -> tuple[State, State]:
     """The state before and after `Next` with `beat` at the counter (earlier beats of the morning gone first)."""
     before = b.to_counter(b.start(w), w, beat)
     return before, apply(before, Next(), w)
@@ -121,4 +121,4 @@ def test_next_never_reads_the_cases() -> None:
     state = b.start(w)
     for _ in range(4):
         state = apply(state, Next(), w)
-    assert all(case.calls == [] for case in w.cases.values())
+    assert all(b.calls(w, name) == [] for name in w.cases)

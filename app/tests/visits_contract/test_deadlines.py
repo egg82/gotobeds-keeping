@@ -2,12 +2,12 @@
 recording "none", in ledger order."""
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Open, Wait, WaitFor, apply
+from gotobeds_app.engine import EndSlot, Next, Open, Serve, State, Wait, WaitFor, World, apply, preview_wait
 
 from tests.visits_contract import build as b
 
 
-def opened(w, n: int):
+def opened(w: World, n: int) -> State:
     state = b.start(w)
     for _ in range(n):
         state = apply(state, Next(), w)
@@ -93,7 +93,6 @@ def test_the_beats_of_the_last_night_go_before_the_deadlines_are_recorded() -> N
 
 def test_a_served_commission_never_expires() -> None:
     w = b.world([(1, b.day_of(["d_one"]))])
-    from gotobeds_app.engine import Serve
     served = apply(opened(w, 1), Serve("d_one", "c1", "r1"), w)
     later = b.to_slot(served, w, 5, "morning")
     assert later.results == (("d_one", "cured_a"),)
@@ -110,8 +109,7 @@ def test_wait_for_and_end_slot_agree_on_what_leaves(target: str, day: int, left:
 
 # preview_wait's due list.
 
-def due(state, w, target):
-    from gotobeds_app.engine import preview_wait
+def due(state: State, w: World, target: str) -> list[tuple[int, str, str]]:
     return [(d.day, d.kind, d.ref) for d in preview_wait(state, w, target).due]
 
 

@@ -4,10 +4,13 @@ import random
 
 import pytest
 
-from gotobeds_app.engine import (Command, EndSlot, Next, Refused, Serve, Slot, Trade, Wait, WaitFor, apply, counter,
-                                 new_game, preview_wait, replay)
+from gotobeds_app.engine import (Command, EndSlot, Next, Refused, Serve, Slot, State, Trade, Wait, WaitFor, World,
+                                 apply, counter, new_game, preview_wait, replay)
 
 from tests.visits_contract import build as b
+
+Step = tuple[State, Command, State | str]
+"""One command tried: the state before, the command, and the state after or the refusal code."""
 
 DAYS = (
     (1, b.DAY1),
@@ -19,7 +22,7 @@ DAYS = (
 BEATS = ["d_three", "d_one", "d_two", "d_free", "d_alt", "t_one", "t_two", "s_one", "s_two", "nobody"]
 
 
-def random_command(rng: random.Random, state, w) -> Command:
+def random_command(rng: random.Random, state: State, w: World) -> Command:
     roll = rng.random()
     here = counter(state, w)
     if roll < 0.3:
@@ -36,12 +39,13 @@ def random_command(rng: random.Random, state, w) -> Command:
     return WaitFor(rng.choice(["tue", "wed", "thu", "fri", "ghost", "nobody"]))
 
 
-def play(seed: int, steps: int):
-    """(world, log of accepted commands, every (before, command, after or refusal))."""
+def play(seed: int, steps: int) -> tuple[World, list[Command], list[Step]]:
+    """(world, log of accepted commands, every step tried)."""
     w = b.world(DAYS)
     rng = random.Random(seed)
     state = new_game(seed, w)
-    log, trace = [], []
+    log: list[Command] = []
+    trace: list[Step] = []
     for _ in range(steps):
         command = random_command(rng, state, w)
         before = state
@@ -57,21 +61,21 @@ def play(seed: int, steps: int):
 
 @pytest.mark.parametrize("seed", range(30))
 def test_replay_reproduces_live_play(seed: int) -> None:
-    w, log, trace = play(seed, 70)
-    final = [t[2] for t in trace if not isinstance(t[2], str)]
+    _, log, trace = play(seed, 70)
+    final = [t[2] for t in trace if isinstance(t[2], State)]
     assert final, "the random play never got a command accepted"
     assert replay(seed, log, b.world(DAYS)) == final[-1]
 
 
 def test_random_play_reaches_every_kind_of_command() -> None:
-    kinds = set()
+    kinds: set[str] = set()
     for seed in range(30):
-        kinds |= {type(t[1]).__name__ for t in play(seed, 70)[2] if not isinstance(t[2], str)}
+        kinds |= {type(t[1]).__name__ for t in play(seed, 70)[2] if isinstance(t[2], State)}
     assert kinds == {"Next", "Serve", "Trade", "Wait", "EndSlot", "WaitFor"}
 
 
 def test_random_play_meets_each_refusal_the_contract_lists() -> None:
-    codes = set()
+    codes: set[str] = set()
     for seed in range(30):
         codes |= {t[2] for t in play(seed, 70)[2] if isinstance(t[2], str)}
     assert {"nothing_here", "not_here", "fizzled", "unknown_condition", "unknown_remedy", "slot_closed",
@@ -92,11 +96,10 @@ def test_a_refused_command_changes_nothing_and_refuses_the_same_way_again(seed: 
 
 @pytest.mark.parametrize("seed", range(30))
 def test_replay_of_a_log_ending_in_a_refused_command_refuses(seed: int) -> None:
-    w, log, trace = play(seed, 70)
-    refused = [(i, t) for i, t in enumerate(trace) if isinstance(t[2], str)]
-    assert refused
-    index = len([t for t in trace[: refused[0][0]] if not isinstance(t[2], str)])
-    command, code = refused[0][1][1], refused[0][1][2]
+    _, log, trace = play(seed, 70)
+    first = next(i for i, t in enumerate(trace) if isinstance(t[2], str))
+    index = len([t for t in trace[:first] if isinstance(t[2], State)])
+    _, command, code = trace[first]
     with pytest.raises(Refused) as caught:
         replay(seed, [*log[:index], command], b.world(DAYS))
     assert caught.value.reason == code
@@ -122,7 +125,7 @@ def test_the_states_keep_their_invariants(seed: int) -> None:
             assert (after.day, after.slot) == (before.day, before.slot)
 
 
-def _beats(w, day, slot: Slot):
+def _beats(w: World, day: int, slot: Slot) -> tuple[str, ...]:
     for played in w.content.days.played:
         if played.day == day:
             return played.beats[slot]
