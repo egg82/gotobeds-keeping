@@ -6,11 +6,14 @@ The contract, re-exported here; callers import from `gotobeds_app.engine`, never
 
 - `new_game(seed) -> State`: day 1, the morning slot, its full hours.
 - `apply(state, command) -> State`: the state after one command, its `turn` one higher, or `Refused` with a reason
-  code (`bad_hours`, `not_enough_hours`); a refused command leaves nothing changed (states are immutable values).
+  code (`bad_hours`, `not_enough_hours`, checked in that order); a refused command leaves nothing changed (states are
+  immutable values). Spending a slot's last hour does not end it: only `EndSlot` moves to the next slot.
+- `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay` and `from_wire` raise it.
 - `replay(seed, commands) -> State`: `new_game` then `apply` of each, in order; `Refused` if any is refused.
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a
   JSON-shaped dict), so a save's log holds no engine types. `from_wire` raises `Refused("unknown_command")` or
-  `Refused("bad_payload")`; `from_wire(*to_wire(c)) == c` for every command.
+  `Refused("bad_payload")`; `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse
+  (a `Wait(0)` survives the wire and is refused by `apply` as `bad_hours`).
 - `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`).
 """
 

@@ -147,4 +147,4 @@ def test_draws_do_not_depend_on_the_hash_seed_or_the_process() -> None:
 def test_state_is_a_value() -> None:
     state: State = new_game(1)
     with pytest.raises(dataclasses.FrozenInstanceError):
-        state.day = 5  # type: ignore[misc]
+        setattr(state, "day", 5)
