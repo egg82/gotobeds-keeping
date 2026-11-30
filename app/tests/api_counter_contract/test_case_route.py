@@ -27,6 +27,9 @@ def test_a_condition_reads_as_a_name_an_ending_and_what_it_shows_of_each_feature
     by_id = {c["id"]: c for c in table(make_client)["conditions"]}
     assert set(by_id["gran_tired"]) == {"id", "name", "ends", "has"}
     assert by_id["gran_tired"]["name"] == "Gran's worn out"
+    assert [c["ends"] for c in by_id.values()] == ["Tonic, a spoon at breakfast. She will want two.",
+                                                   "Cordial, and someone to argue with.",
+                                                   "Sleep tea. Ask what keeps her up."]
     assert by_id["gran_tired"]["has"] == {"gran_opinions": "either", "bryony_yawning": "no"}
     assert by_id["gran_low"]["has"] == {"gran_opinions": "no", "bryony_yawning": "either"}
     assert by_id["bryony_sleepless"]["has"] == {"gran_opinions": "either", "bryony_yawning": "yes"}

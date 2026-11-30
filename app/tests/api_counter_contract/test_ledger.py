@@ -75,3 +75,13 @@ def test_serving_at_the_counter_opens_no_commission(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", VISIT_REAL).json()["state"]["ledger"] == []
     assert play.send("next").json()["state"]["ledger"] == []
+
+
+def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make_client: Maker):
+    play = start(make_client)
+    result = play.send("wait_for", {"target": "chalk"}).json()
+    assert [day["day"] for day in result["passed"]] == [1, 2, 3, 4, 5]
+    state = result["state"]
+    assert (state["day"], state["weekday"], state["counter"]) == (6, "saturday", None)
+    assert [entry["visit"] for entry in state["ledger"]] == [CASE]
+    assert (result["said"], result["meets"]) == ([], None)
