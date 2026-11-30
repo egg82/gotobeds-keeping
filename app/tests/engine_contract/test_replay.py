@@ -1,7 +1,8 @@
 """Replay equals live play: a save is its seed plus its accepted commands."""
 import pytest
 
-from gotobeds_app.engine import EndSlot, Refused, Wait, apply, new_game, replay
+from gotobeds_app.engine import EndSlot, Refused, Wait
+from tests.engine_contract.plain import apply, new_game, replay
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 
 

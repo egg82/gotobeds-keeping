@@ -419,6 +419,78 @@
         }
       }
     },
+    "/api/saves/{save_id}/wait-preview": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Wait Preview",
+        "description": "What a `wait_for` command naming `target` (a feast or event id) would pass, from the save's current state.",
+        "operationId": "get_wait_preview_api_saves__save_id__wait_preview_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Target"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitPreviewView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -453,7 +525,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StateView"
+                  "$ref": "#/components/schemas/CommandResult"
                 }
               }
             }
@@ -530,6 +602,125 @@
         ],
         "title": "CommandBody"
       },
+      "CommandResult": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/StateView"
+          },
+          "passed": {
+            "items": {
+              "$ref": "#/components/schemas/DayView"
+            },
+            "type": "array",
+            "title": "Passed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "passed"
+        ],
+        "title": "CommandResult"
+      },
+      "DayView": {
+        "properties": {
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "day_of_month": {
+            "type": "integer",
+            "title": "Day Of Month"
+          },
+          "weekday": {
+            "type": "string",
+            "title": "Weekday"
+          },
+          "feast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "village_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Village Names"
+          },
+          "moon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moon"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/MarkView"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "closed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Closed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "month",
+          "day_of_month",
+          "weekday",
+          "feast",
+          "village_names",
+          "moon",
+          "events",
+          "closed"
+        ],
+        "title": "DayView",
+        "description": "One day of the calendar, as a wait shows the days it passes."
+      },
+      "DueView": {
+        "properties": {
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "kind",
+          "ref"
+        ],
+        "title": "DueView"
+      },
       "ErrorBody": {
         "properties": {
           "error": {
@@ -601,6 +792,36 @@
         "title": "JoinResult"
       },
       "JsonValue": {},
+      "MarkView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hour"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "hour"
+        ],
+        "title": "MarkView"
+      },
       "Me": {
         "properties": {
           "account": {
@@ -691,9 +912,41 @@
             "type": "string",
             "title": "Weekday"
           },
+          "feast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "village_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Village Names"
+          },
+          "moon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moon"
+          },
           "slot": {
             "type": "string",
             "title": "Slot"
+          },
+          "slot_closed": {
+            "type": "boolean",
+            "title": "Slot Closed"
           },
           "hours_left": {
             "type": "integer",
@@ -708,7 +961,11 @@
           "month",
           "day_of_month",
           "weekday",
+          "feast",
+          "village_names",
+          "moon",
           "slot",
+          "slot_closed",
           "hours_left"
         ],
         "title": "StateView"
@@ -770,6 +1027,40 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WaitPreviewView": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/DayView"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "arrives": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "due": {
+            "items": {
+              "$ref": "#/components/schemas/DueView"
+            },
+            "type": "array",
+            "title": "Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "days",
+          "arrives",
+          "due"
+        ],
+        "title": "WaitPreviewView",
+        "description": "What a `wait_for` command with this `target` would do, exactly."
       }
     }
   }

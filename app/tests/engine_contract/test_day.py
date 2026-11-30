@@ -1,7 +1,8 @@
 """Slots and days: morning, afternoon, night, then the next day's morning, each slot beginning with its full hours."""
 import pytest
 
-from gotobeds_app.engine import SLOT_HOURS, Command, EndSlot, Slot, State, Wait, apply, new_game
+from gotobeds_app.engine import SLOT_HOURS, Command, EndSlot, Slot, State, Wait
+from tests.engine_contract.plain import apply, new_game
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 
 ORDER = [Slot.MORNING, Slot.AFTERNOON, Slot.NIGHT]

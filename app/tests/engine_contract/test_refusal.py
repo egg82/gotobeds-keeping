@@ -3,7 +3,8 @@ import dataclasses
 
 import pytest
 
-from gotobeds_app.engine import SLOT_HOURS, Command, EndSlot, Refused, Slot, State, Wait, apply, new_game
+from gotobeds_app.engine import SLOT_HOURS, Command, EndSlot, Refused, Slot, State, Wait
+from tests.engine_contract.plain import apply, new_game
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 
 

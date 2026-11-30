@@ -1,8 +1,10 @@
 """Helpers for the engine contract tests: seeded command sequences and live play. Only the engine's exports are used."""
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
 
-from gotobeds_app.engine import Command, EndSlot, Refused, State, Wait, apply, new_game
+from gotobeds_app.engine import Command, EndSlot, Refused, State, Wait
+from tests.engine_contract.plain import apply, new_game
 
 SEEDS = (0, 1, 7, 42, 2026, 123456789, -5)
 
@@ -36,7 +38,7 @@ class Play:
         return self.states[-1]
 
 
-def play_live(seed: int, commands: list[Command]) -> Play:
+def play_live(seed: int, commands: Sequence[Command]) -> Play:
     state = new_game(seed)
     run = Play(seed, [], [], [state])
     for command in commands:

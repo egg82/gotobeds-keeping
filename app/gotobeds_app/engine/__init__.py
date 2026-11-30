@@ -1,30 +1,79 @@
-"""The engine (docs/systems.md, "The engine"): pure Python, stdlib only, no clock and no I/O. A save's seed and its
-command log give its state, so any save replays exactly (docs/decisions.md, "The game is deterministic; chance decides
-flavour only" and "Time is spent, never raced").
+"""The engine (docs/systems.md, "The engine"): pure Python, stdlib only, no clock and no I/O. A save's seed, its command
+log and the calendar give its state, so any save replays exactly (docs/decisions.md, "The game is deterministic; chance
+decides flavour only" and "Time is spent, never raced"). Callers import from `gotobeds_app.engine`, never its modules.
 
-The contract, re-exported here; callers import from `gotobeds_app.engine`, never from its modules:
+# The calendar
 
-- `new_game(seed) -> State`: day 1, the morning slot, its full hours.
-- `apply(state, command) -> State`: the state after one command, its `turn` one higher, or `Refused` with a reason
-  code (`bad_hours`, `not_enough_hours`, checked in that order); a refused command leaves nothing changed (states are
-  immutable values). Spending a slot's last hour does not end it: only `EndSlot` moves to the next slot.
-- `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay` and `from_wire` raise it.
-- `replay(seed, commands) -> State`: `new_game` then `apply` of each, in order; `Refused` if any is refused.
+`Calendar` is an immutable value built from content data by `calendar_from_data(data)` (format and
+`CalendarFormatError(where, reason)`: `calendar_parse.py`; the app's data file and loader: `gotobeds_app.content`).
+It is passed to `new_game`, `apply` and `replay` explicitly; the engine holds no calendar of its own, and replaying a log
+under a different calendar may give a different state or a refusal. Game day 1 is `calendar.first_day`; later days are
+consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day
+reports.
+
+`calendar.facts(day) -> DayFacts` is a pure function of the calendar and the day number (>= 1). Its fields: `day`,
+`month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
+first listed feast whose rule holds that date), `village_names` (the `village_name` of every event that holds, in data
+order, events without one adding nothing), `events` (a `Mark` for every event that holds, in data order), `closed`
+(the slots the calendar closes that day, in slot order) and `moon`.
+
+A feast or event holds on a date when its rule matches: a weekday, a yearly month-day range (inclusive, repeating
+every year), or an explicit date. Ids are unique across feasts and events together.
+
+`moon` is a `Moon` or None. On a principal phase date (new, first_quarter, full, last_quarter, as listed in the data)
+it is that phase; on the dates between two listed phases it is the one after the earlier: waxing_crescent after new,
+waxing_gibbous after first_quarter, waning_gibbous after full, waning_crescent after last_quarter. Before the first
+listed date or after the last it is None (unknown), never extrapolated. With no phases listed it is always None.
+
+# Commands and rules
+
+- `new_game(seed, calendar) -> State`: day 1, the morning slot, with its hours (`SLOT_HOURS`), or 0 if the calendar
+  closes that slot.
+- `apply(state, command, calendar) -> State`: the state after one command, its `turn` one higher, or `Refused` with a
+  reason code; a refused command leaves nothing changed (states are immutable values).
+- Slots: morning, afternoon, night, then the next day's morning. Entering a slot gives it its full hours, except a slot
+  the calendar closes on that day, which has 0.
+- `Wait(hours)` spends `hours` of the current slot. Refusal codes, checked in this order: `bad_hours` (hours < 1),
+  `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). Spending a slot's
+  last hour does not end it.
+- `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
+  passed by it.
+- `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
+  or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
+  which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
+  Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
+  next 400 days). Nothing but the day, slot, hours and turn changes.
+- `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
+  and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
+  arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
+  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, always empty until Commissions exist).
+  Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
+  resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
+  `state` with that day's morning entered and `turn` + 1. When `apply` refuses, `preview_wait` refuses with the same
+  code.
+- `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
+  raise it.
+- `replay(seed, commands, calendar) -> State`: `new_game` then `apply` of each, in order; `Refused` if any is refused.
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a
-  JSON-shaped dict), so a save's log holds no engine types. `from_wire` raises `Refused("unknown_command")` or
-  `Refused("bad_payload")`; `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse
-  (a `Wait(0)` survives the wire and is refused by `apply` as `bad_hours`).
-- `date_of(day) -> date`: the calendar date of a game day; no date ends the game.
+  JSON-shaped dict): `("wait", {"hours": int})`, `("end_slot", {})`, `("wait_for", {"target": str})`. `from_wire`
+  raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
+  int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
+  `WaitFor("nobody")`).
 - `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`).
 """
 
+from .calendar import Calendar, DayFacts, Event, Feast, Mark
+from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, Wait, from_wire, to_wire
-from .day import FIRST_DAY, SLOT_HOURS, Slot, date_of
+from .commands import Command, EndSlot, Wait, WaitFor, from_wire, to_wire
+from .day import SLOT_HOURS, Slot
+from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import State
+from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "FIRST_DAY", "SLOT_HOURS", "Command", "EndSlot", "Refused", "Slot", "State", "Wait", "apply", "date_of", "draw", "from_wire", "new_game",
-    "replay", "to_wire",
+    "SLOT_HOURS", "Calendar", "CalendarFormatError", "Command", "DayFacts", "Due", "EndSlot", "Event", "Feast", "Mark", "Moon",
+    "Refused", "Slot", "State", "Wait", "WaitFor", "WaitPreview", "apply", "calendar_from_data", "draw", "from_wire", "new_game",
+    "preview_wait", "replay", "to_wire",
 ]
