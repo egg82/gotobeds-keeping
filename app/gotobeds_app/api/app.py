@@ -17,7 +17,7 @@ from ..clock import Clock, system
 from ..db.engine import Database, from_env
 from ..saves.service import PgSaves
 from ..services import Services
-from . import accounts_routes, errors, saves_routes
+from . import accounts_routes, errors, play_routes, saves_routes
 from .origin import OriginCheck
 
 SERVER_PREFIXES = ("/api/",)
@@ -71,4 +71,5 @@ def create_app(clock: Clock = system) -> FastAPI:
     errors.install(app)
     app.include_router(accounts_routes.router)
     app.include_router(saves_routes.router)
+    app.include_router(play_routes.router)
     return app

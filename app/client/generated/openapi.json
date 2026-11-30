@@ -356,10 +356,180 @@
           }
         }
       }
+    },
+    "/api/saves/{save_id}/state": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get State",
+        "operationId": "get_state_api_saves__save_id__state_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/saves/{save_id}/commands": {
+      "post": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Post Command",
+        "operationId": "post_command_api_saves__save_id__commands_post",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CommandBody": {
+        "properties": {
+          "after": {
+            "type": "integer",
+            "title": "After"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "payload": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "after",
+          "kind",
+          "payload"
+        ],
+        "title": "CommandBody"
+      },
       "ErrorBody": {
         "properties": {
           "error": {
@@ -430,6 +600,7 @@
         ],
         "title": "JoinResult"
       },
+      "JsonValue": {},
       "Me": {
         "properties": {
           "account": {
@@ -493,6 +664,54 @@
           "max_saves"
         ],
         "title": "SaveList"
+      },
+      "StateView": {
+        "properties": {
+          "save_id": {
+            "type": "integer",
+            "title": "Save Id"
+          },
+          "commands": {
+            "type": "integer",
+            "title": "Commands"
+          },
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "day_of_month": {
+            "type": "integer",
+            "title": "Day Of Month"
+          },
+          "weekday": {
+            "type": "string",
+            "title": "Weekday"
+          },
+          "slot": {
+            "type": "string",
+            "title": "Slot"
+          },
+          "hours_left": {
+            "type": "integer",
+            "title": "Hours Left"
+          }
+        },
+        "type": "object",
+        "required": [
+          "save_id",
+          "commands",
+          "day",
+          "month",
+          "day_of_month",
+          "weekday",
+          "slot",
+          "hours_left"
+        ],
+        "title": "StateView"
       },
       "TransferCode": {
         "properties": {

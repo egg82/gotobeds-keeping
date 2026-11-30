@@ -14,16 +14,17 @@ The contract, re-exported here; callers import from `gotobeds_app.engine`, never
   JSON-shaped dict), so a save's log holds no engine types. `from_wire` raises `Refused("unknown_command")` or
   `Refused("bad_payload")`; `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse
   (a `Wait(0)` survives the wire and is refused by `apply` as `bad_hours`).
+- `date_of(day) -> date`: the calendar date of a game day; no date ends the game.
 - `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`).
 """
 
 from .chance import draw
 from .commands import Command, EndSlot, Wait, from_wire, to_wire
-from .day import SLOT_HOURS, Slot
+from .day import FIRST_DAY, SLOT_HOURS, Slot, date_of
 from .play import Refused, apply, new_game, replay
 from .state import State
 
 __all__ = [
-    "SLOT_HOURS", "Command", "EndSlot", "Refused", "Slot", "State", "Wait", "apply", "draw", "from_wire", "new_game",
+    "FIRST_DAY", "SLOT_HOURS", "Command", "EndSlot", "Refused", "Slot", "State", "Wait", "apply", "date_of", "draw", "from_wire", "new_game",
     "replay", "to_wire",
 ]

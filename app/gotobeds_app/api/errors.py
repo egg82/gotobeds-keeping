@@ -7,7 +7,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused
-from ..saves.interface import NotFound, TooManySaves, Unavailable
+from ..engine import Refused
+from ..saves.interface import NotFound, Stale, TooManySaves, Unavailable
 
 RETRY_AFTER_S = 5
 
@@ -60,6 +61,14 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(AccountsUnavailable)
     def accounts_unavailable(request: Request, ex: AccountsUnavailable) -> JSONResponse:
         return _unavailable()
+
+    @app.exception_handler(Stale)
+    def stale(request: Request, ex: Stale) -> JSONResponse:
+        return body(409, "stale")
+
+    @app.exception_handler(Refused)
+    def refused(request: Request, ex: Refused) -> JSONResponse:
+        return body(422, ex.reason)
 
     @app.exception_handler(RequestValidationError)
     def invalid(request: Request, ex: RequestValidationError) -> JSONResponse:
