@@ -8,7 +8,20 @@ passes: an IPv4 address is one client, an IPv6 address is its /64 (one household
 address would be no limit), and an IPv4-mapped IPv6 address is that IPv4 address. A client is stored only as a keyed
 hash. Each limit counts tries of its own kind in the last WINDOW seconds, up to now: a try made exactly WINDOW
 seconds ago no longer counts. Clients do not share a count and the two kinds do not share one. A refused call counts
-nothing and changes nothing."""
+nothing and changes nothing.
+
+- New accounts: `create` called with a client may make at most ACCOUNTS_PER_CLIENT accounts in any ACCOUNT_WINDOW_S;
+  the next is RateLimited("new_account"). An account made counts one try, in the transaction that makes it.
+- Code guesses: every `join` called with a client counts one try, before the code is looked at and whatever the code
+  is (well formed or not, right or wrong), so a right code is refused too once the limit is reached. At most
+  GUESSES_PER_CLIENT in any GUESS_WINDOW_S; the next is RateLimited("code_guess").
+
+Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
+and holds no save, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
+PRUNE_AFTER_S (a session made, or a code expiring, exactly PRUNE_AFTER_S ago still keeps it). Every `create` deletes
+unused accounts, with their sessions and codes, in the transaction that makes the new one: at most PRUNE_BATCH of
+them, lowest id first, the rest on later calls. A refused `create` deletes nothing. An account that holds a save is
+never deleted, and nothing else deletes an account for being unused."""
 
 from dataclasses import dataclass
 from typing import Protocol
@@ -18,22 +31,11 @@ CODE_TTL_S = 600
 
 ACCOUNTS_PER_CLIENT = 10
 ACCOUNT_WINDOW_S = 3600
-"""`create` called with a client: a client may make at most ACCOUNTS_PER_CLIENT accounts in any ACCOUNT_WINDOW_S; the
-next is RateLimited("new_account"). An account made counts one try, in the same transaction that makes it."""
 
 GUESSES_PER_CLIENT = 10
 GUESS_WINDOW_S = 3600
-"""`join` called with a client: every call counts one try, before the code is looked at and whatever the code is (well
-formed or not, right or wrong), so a right code is refused too once the limit is reached. A client may make at most
-GUESSES_PER_CLIENT in any GUESS_WINDOW_S; the next is RateLimited("code_guess"). A call that is refused by the
-limit is not counted."""
 
 PRUNE_AFTER_S = 7 * 24 * 3600
-"""An account is unused when it is older than PRUNE_AFTER_S and holds no save, no session made within the last
-PRUNE_AFTER_S and no transfer code that expired within the last PRUNE_AFTER_S. `create` deletes unused accounts, with
-their sessions and codes, in the transaction that makes the new one, at most PRUNE_BATCH of them, lowest id first.
-An account that holds a save, or a session or code younger than that, is never deleted. Nothing else deletes an
-account for being unused."""
 PRUNE_BATCH = 100
 
 
@@ -79,7 +81,8 @@ class AccountsUnavailable(AccountError):
 
 
 class RateLimited(AccountError):
-    """A client is past a limit above; nothing was changed."""
+    """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account" or "code_guess");
+    `.retry_after_s` is whole seconds, at least one, until the client's earliest try still counted leaves its window."""
 
     def __init__(self, scope: str, retry_after_s: int) -> None:
         super().__init__(scope)
@@ -92,7 +95,7 @@ class RateLimited(AccountError):
 
 class Accounts(Protocol):
     def create(self, client: str | None = None) -> NewAccount:
-        """A new account with one session, and the prune of PRUNE_AFTER_S. `client` is the caller's name for who is
+        """A new account with one session, after deleting unused accounts (the module's "Pruning"). `client` is the caller's name for who is
         asking (see above); with None nothing is counted. RateLimited("new_account")."""
         ...
 
