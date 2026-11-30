@@ -40,7 +40,7 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 
 | Minigame | Verb | Where | Pattern |
 |---|---|---|---|
-| Diagnosis chart | reading a customer's symptoms off a feature table | | Rules + solver; conditions by features, each feature read rules conditions out, a cure per condition (the Brewing Table mock-up's diagnosis) |
+| Diagnosis chart | reading a customer's symptoms off a feature table | `app/gotobeds_app/minigames/diagnosis/` | Rules + solver; conditions by features, each mark rules conditions out, one true condition per case; each remedy carries an authored `outcome` id content keys on, and winners must differ in it. No costs of its own |
 | Witch bottle | a calling back: layers acting on the layer beneath | | Rules + solver |
 | Ring threading | a keeping: charms acting on their neighbours | | Rules + solver |
 | Unthreading | a releasing: a cascade of removals from a ring | | Rules + solver |
