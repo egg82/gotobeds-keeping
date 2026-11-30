@@ -63,9 +63,11 @@ content is authored. Nothing matches words in natural-language text to decide be
 
 ## Minigames teach by trying, not by text
 
-Each minigame's first appearance is a tiny, fully guided puzzle: each step allows exactly one action, the rest dimmed
-and inert, and each step says why in a few words, naming the rule that makes it necessary. Each later puzzle adds one
-idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
+Each minigame's first appearance is a tutorial puzzle worked into the story, a real visit rather than a separate
+practice mode: tiny and fully guided, each step allowing exactly one action (only the glowing control acts, the rest
+dimmed and inert), and each step saying why in a few words, naming the rule that makes it necessary. The phrases of
+the request that matter are linked to the pieces they name. At the end it walks through why the puzzle was solved that
+way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
