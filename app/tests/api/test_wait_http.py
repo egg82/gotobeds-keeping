@@ -32,13 +32,16 @@ def test_the_preview_names_the_days_that_pass_and_changes_nothing(make_client: M
 
 def test_a_committed_wait_passes_the_previewed_days(make_client: Maker):
     client, save_id = start(make_client)
+    over_day_two = send(client, save_id, 0, "wait_for", {"target": "cobb"})
+    assert (over_day_two.status_code, over_day_two.json()) == (422, {"error": "played_day_between"})
+    assert send(client, save_id, 0, "wait_for", {"target": "carter"}).status_code == 200
     preview = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "cobb"}).json()
-    done = send(client, save_id, 0, "wait_for", {"target": "cobb"})
+    done = send(client, save_id, 1, "wait_for", {"target": "cobb"})
     assert done.status_code == 200
     result = done.json()
-    assert result["passed"] == preview["days"] and [d["day"] for d in result["passed"]] == [1, 2, 3]
+    assert result["passed"] == preview["days"] and [d["day"] for d in result["passed"]] == [2, 3]
     state = result["state"]
-    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Cobb"], 1)
+    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Cobb"], 2)
     assert client.get(f"/api/saves/{save_id}/state").json() == state
 
 
