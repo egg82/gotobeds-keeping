@@ -1,0 +1,12 @@
+[
+  {"id": "bryony_gran_tired", "villager": "bryony", "kind": "diagnosis", "source": "bible",
+   "case": "bryony_gran_tired", "guided": true, "due_in_days": 12,
+   "request": ["bryony_asks_for_gran", "bryony_gran_sharp"],
+   "on_outcome": {
+     "bryony_sleep_tea": {"meets": "real_problem", "line": "bryony_takes_sleep_tea"},
+     "gran_tonic": {"meets": "request", "line": "bryony_takes_tonic"},
+     "gran_cordial": {"meets": "neither", "line": "bryony_takes_cordial"}
+   }},
+  {"id": "wilf_eels", "villager": "wilf", "kind": "trade", "source": "design",
+   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]}
+]

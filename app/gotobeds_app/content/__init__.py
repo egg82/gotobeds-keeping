@@ -1,6 +1,50 @@
-"""Game content as data files, read at load (docs/systems.md, "Content loader and checks"). Only the calendar so far;
-the general loader grows around it. Loading does the I/O, so the engine stays pure: it gets the parsed value."""
+"""Game content as data files, read at load (docs/systems.md, "Content loader and checks"). Loading does the I/O; the
+engine's pure parsers (`gotobeds_app.engine.content_from_data`, format in `engine/content/__init__.py`) and the
+diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, and `check_content` checks them.
+
+- `load_calendar(path=calendar.PATH) -> Calendar`: the calendar file.
+- `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` for each of `engine.CONTENT_KINDS`
+  (a list, or an object for `days`) and `cases.json` (a list of cases) from `data_dir`, and checks them against
+  `calendar` (the shipped calendar when None). `Library` holds `content`, `cases` (case id to `Case`, read-only) and
+  `calendar`. Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
+  `ContentCheckError`, whose `problems` holds every `Problem` found.
+- `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
+  `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
+  the case format's own reason; `duplicate_id` at `cases[i].id`.
+- `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
+  `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
+  check walking its entries in data order:
+
+  1. References. `unknown_id` for: a line `speaker` that is neither `"shop"` nor a villager (`lines[i].speaker`); an
+     ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
+     (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
+     `offers[j]` or `wants[j]` (`visits[i].<field>`); a scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`).
+  2. Speech. `wrong_speaker` at `visits[i]:<line id>` or `scenes[i]:<line id>` when a line the visit or scene says
+     is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene); a visit naming an unknown
+     villager so reports every line it says. Then, per line in data
+     order: `unused_line` at `lines[i]` when no visit or scene says it; otherwise `links_outside_request` at
+     `lines[i]` when it has any `points_at` and is not in the `request` of some diagnosis visit.
+  3. Visits. For a diagnosis visit whose case exists: `missing_outcome` at `visits[i].on_outcome`, detail
+     `(outcome id,)`, for each `outcome` id of the case's remedies with no entry (sorted by id); `unknown_outcome` at
+     `visits[i].on_outcome.<k>` for an entry no remedy of the case has; `unknown_id` at
+     `visits[i].request[j]:<line id>.spans[k].points_at[m]` for a piece whose id is not a feature, condition or remedy
+     (by its `kind`) of the case; `guided_without_links` at `visits[i].request` when `guided` is true and no request
+     line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
+     but has no `trade` supply naming the visit's villager.
+  4. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail
+     its failure codes in its order. Every case is checked, used by a visit or not.
+  5. Placement. Each visit and scene must appear exactly once across every played day's slots and `unplaced`.
+     `unknown_id` at `days.played[i].<slot>[j]` or `days.unplaced[i].beat` for a beat id no visit or scene has;
+     `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
+     `scenes[i]` for one placed nowhere.
+
+The shipped data in `data/` is day one and the rest of week one as far as the story bible places it; each entry's
+`source` says whether the bible gives it or it is a draft to review.
+"""
 
 from .calendar import load_calendar
+from .cases import cases_from_data
+from .checks import Problem, check_content
+from .load import ContentCheckError, Library, load_content
 
-__all__ = ["load_calendar"]
+__all__ = ["ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "load_calendar", "load_content"]

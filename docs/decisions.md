@@ -41,8 +41,8 @@ own (a regular, a rumour, an errand) never earns a played day; it rides along on
 Days pass without play in two ways, both cheap, first-class engine paths, and neither may leave the player feeling
 cheated of time:
 
-- **A chapter skip**, made by the game: content places it between arcs, at a story beat, and it runs only when the
-  ledger is empty, with no open commission, promise or deadline. While anything is open the game never skips a day.
+- **A chapter skip**, made by the game: content places it between arcs, marking the played day that ends an arc, and
+  it runs only after that day and only when the ledger is empty, with no open commission, promise or deadline. While anything is open the game never skips a day.
   The engine refuses a chapter skip with anything open, and the simulator checks that as an invariant.
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
@@ -96,7 +96,9 @@ content is authored. Nothing matches words in natural-language text to decide be
 Each minigame's first appearance is a tutorial puzzle worked into the story, a real visit rather than a separate
 practice mode: tiny and fully guided, each step allowing exactly one action (only the glowing control acts, the rest
 dimmed and inert), and each step saying why in a few words, naming the rule that makes it necessary. The phrases of
-the request that matter are linked to the pieces they name. At the end it walks through why the puzzle was solved that
+the request that matter are linked to the pieces they name, as data on the request's lines, never found by matching
+words. A clue is carried by the text and the portrait at once (her break in speech and the yawn), never by one
+alone. At the end it walks through why the puzzle was solved that
 way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in

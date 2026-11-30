@@ -19,12 +19,12 @@ Ids are non-empty strings, unique across feasts and events together (a wait name
 date and each is the principal phase that follows the one before it (new, first_quarter, full, last_quarter, new, ...);
 the list may be empty."""
 
-from collections.abc import Mapping
 from datetime import date
-from typing import Any, TypeGuard
+from typing import Any
 
 from .calendar import WEEKDAYS, Calendar, Event, Feast
 from .day import Slot
+from .fields import count, faults_as, listed, obj, text
 from .moon import PRINCIPAL, Moon, MoonTable
 from .when import MonthDay, When
 
@@ -39,120 +39,84 @@ class CalendarFormatError(ValueError):
         self.reason = reason
 
 
-def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
-    return isinstance(x, Mapping)
-
-
-def _is_list(x: object) -> TypeGuard[list[Any]]:
-    return isinstance(x, list)
-
-
-def _obj(data: Any, where: str, required: tuple[str, ...], optional: tuple[str, ...] = ()) -> Mapping[str, Any]:
-    if not _is_map(data):
-        raise CalendarFormatError(where, "bad_type")
-    for name in required:
-        if name not in data:
-            raise CalendarFormatError(f"{where}.{name}" if where else name, "missing_field")
-    for name in data:
-        if name not in required and name not in optional:
-            raise CalendarFormatError(f"{where}.{name}" if where else str(name), "unknown_field")
-    return data
-
-
-def _list(data: Any, where: str) -> list[Any]:
-    if not _is_list(data):
-        raise CalendarFormatError(where, "bad_type")
-    return data
-
-
-def _text(data: Any, where: str) -> str:
-    if not isinstance(data, str) or not data:
-        raise CalendarFormatError(where, "bad_type")
-    return data
-
-
 def _date(data: Any, where: str) -> date:
     try:
-        return date.fromisoformat(_text(data, where))
+        return date.fromisoformat(text(data, where))
     except ValueError:
         raise CalendarFormatError(where, "bad_value") from None
 
 
 def _month_day(data: Any, where: str) -> MonthDay:
-    text = _text(data, where)
+    md = text(data, where)
     try:
-        parsed = date.fromisoformat(f"2025-{text}")  # 2025 is no leap year, so 02-29 is refused
+        parsed = date.fromisoformat(f"2025-{md}")  # 2025 is no leap year, so 02-29 is refused
     except ValueError:
         raise CalendarFormatError(where, "bad_value") from None
-    if len(text) != 5:
+    if len(md) != 5:
         raise CalendarFormatError(where, "bad_value")
     return parsed.month, parsed.day
 
 
 def _range(data: Any, where: str) -> tuple[MonthDay, MonthDay]:
-    obj = _obj(data, where, ("from",), ("to",))
-    start = _month_day(obj["from"], f"{where}.from")
-    end = _month_day(obj["to"], f"{where}.to") if "to" in obj else start
+    o = obj(data, where, ("from",), ("to",))
+    start = _month_day(o["from"], f"{where}.from")
+    end = _month_day(o["to"], f"{where}.to") if "to" in o else start
     if end < start:
         raise CalendarFormatError(where, "bad_value")
     return start, end
 
 
 def _when(data: Any, where: str) -> When:
-    obj = _obj(data, where, (), ("weekdays", "each_year", "dates"))
-    if not any(obj.get(k) for k in obj):
+    o = obj(data, where, (), ("weekdays", "each_year", "dates"))
+    if not any(o.get(k) for k in o):
         raise CalendarFormatError(where, "bad_value")
     days: set[int] = set()
-    for i, name in enumerate(_list(obj.get("weekdays", []), f"{where}.weekdays")):
+    for i, name in enumerate(listed(o.get("weekdays", []), f"{where}.weekdays")):
         if name not in WEEKDAYS:
             raise CalendarFormatError(f"{where}.weekdays[{i}]", "bad_value")
         days.add(WEEKDAYS.index(name))
-    yearly = tuple(_range(r, f"{where}.each_year[{i}]") for i, r in enumerate(_list(obj.get("each_year", []), f"{where}.each_year")))
-    dates = frozenset(_date(d, f"{where}.dates[{i}]") for i, d in enumerate(_list(obj.get("dates", []), f"{where}.dates")))
+    yearly = tuple(_range(r, f"{where}.each_year[{i}]") for i, r in enumerate(listed(o.get("each_year", []), f"{where}.each_year")))
+    dates = frozenset(_date(d, f"{where}.dates[{i}]") for i, d in enumerate(listed(o.get("dates", []), f"{where}.dates")))
     return When(frozenset(days), yearly, dates)
 
 
 def _slots(data: Any, where: str) -> frozenset[Slot]:
     out: set[Slot] = set()
-    for i, name in enumerate(_list(data, where)):
+    for i, name in enumerate(listed(data, where)):
         try:
-            out.add(Slot(_text(name, f"{where}[{i}]")))
+            out.add(Slot(text(name, f"{where}[{i}]")))
         except ValueError:
             raise CalendarFormatError(f"{where}[{i}]", "bad_value") from None
     return frozenset(out)
 
 
 def _hour(data: Any, where: str) -> int:
-    if type(data) is not int:
-        raise CalendarFormatError(where, "bad_type")
-    if not 0 <= data <= 23:
-        raise CalendarFormatError(where, "bad_value")
-    return data
+    return count(data, where, 0, 23)
 
 
 def _feast(data: Any, where: str) -> Feast:
-    obj = _obj(data, where, ("id", "name", "when"))
-    return Feast(_text(obj["id"], f"{where}.id"), _text(obj["name"], f"{where}.name"), _when(obj["when"], f"{where}.when"))
+    o = obj(data, where, ("id", "name", "when"))
+    return Feast(text(o["id"], f"{where}.id"), text(o["name"], f"{where}.name"), _when(o["when"], f"{where}.when"))
 
 
 def _event(data: Any, where: str) -> Event:
-    obj = _obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes"))
-    village = _text(obj["village_name"], f"{where}.village_name") if "village_name" in obj else None
-    hour = _hour(obj["hour"], f"{where}.hour") if "hour" in obj else None
-    closes = _slots(obj["closes"], f"{where}.closes") if "closes" in obj else frozenset[Slot]()
-    return Event(_text(obj["id"], f"{where}.id"), _text(obj["name"], f"{where}.name"), _when(obj["when"], f"{where}.when"),
+    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes"))
+    village = text(o["village_name"], f"{where}.village_name") if "village_name" in o else None
+    hour = _hour(o["hour"], f"{where}.hour") if "hour" in o else None
+    closes = _slots(o["closes"], f"{where}.closes") if "closes" in o else frozenset[Slot]()
+    return Event(text(o["id"], f"{where}.id"), text(o["name"], f"{where}.name"), _when(o["when"], f"{where}.when"),
                  village, hour, closes)
 
 
 def _moon(data: Any, where: str) -> MoonTable:
-    obj = _obj(data, where, ("source", "phases"))
-    _text(obj["source"], f"{where}.source")
+    o = obj(data, where, ("source", "phases"))
+    text(o["source"], f"{where}.source")
     phases: list[tuple[date, Moon]] = []
-    for i, entry in enumerate(_list(obj["phases"], f"{where}.phases")):
+    for i, entry in enumerate(listed(o["phases"], f"{where}.phases")):
         at = f"{where}.phases[{i}]"
-        item = _obj(entry, at, ("date", "phase"))
+        item = obj(entry, at, ("date", "phase"))
         try:
-            phase = Moon(_text(item["phase"], f"{at}.phase"))
+            phase = Moon(text(item["phase"], f"{at}.phase"))
         except ValueError:
             raise CalendarFormatError(f"{at}.phase", "bad_value") from None
         if phase not in PRINCIPAL:
@@ -163,14 +127,15 @@ def _moon(data: Any, where: str) -> MoonTable:
     return MoonTable(tuple(phases))
 
 
+@faults_as(CalendarFormatError)
 def calendar_from_data(data: Any) -> Calendar:
     """The calendar the data describes, or `CalendarFormatError(where, reason)`."""
-    obj = _obj(data, "", ("first_day", "feasts", "events", "moon"))
-    feasts = tuple(_feast(f, f"feasts[{i}]") for i, f in enumerate(_list(obj["feasts"], "feasts")))
-    events = tuple(_event(e, f"events[{i}]") for i, e in enumerate(_list(obj["events"], "events")))
+    o = obj(data, "", ("first_day", "feasts", "events", "moon"))
+    feasts = tuple(_feast(f, f"feasts[{i}]") for i, f in enumerate(listed(o["feasts"], "feasts")))
+    events = tuple(_event(e, f"events[{i}]") for i, e in enumerate(listed(o["events"], "events")))
     seen: set[str] = set()
     for where, item in [*((f"feasts[{i}].id", f) for i, f in enumerate(feasts)), *((f"events[{i}].id", e) for i, e in enumerate(events))]:
         if item.id in seen:
             raise CalendarFormatError(where, "duplicate_id")
         seen.add(item.id)
-    return Calendar(_date(obj["first_day"], "first_day"), feasts, events, _moon(obj["moon"], "moon"))
+    return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"))

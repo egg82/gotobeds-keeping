@@ -26,7 +26,8 @@ Rules that must hold even if nothing else was read:
 - **The bought art never enters git, the image or any public place**; this repo and its image are public. It is
   served from each site's assets volume (`docs/engineering.md`, "Assets").
 - **Every line the player sees gets a `writing-craft` pass before it ships** (UI text, characters' lines, the README):
-  no LLM tells, one voice across the UI, each character in their own voice from the story bible.
+  no LLM tells, one voice across the UI, each character in their own voice from the story bible. The owner judges the
+  bible, not the lines: that pass is the review, so don't queue lines for him.
 - **Real art only**: no agent draws or redraws a sprite. Load the `sprite-catalog` skill before any art work.
 - **The server decides; the page draws.** Every player action is an API call against `openapi.json`.
 - **Nothing is timed and chance never decides progress** (`decisions.md`, "Time is spent, never raced" and "The game

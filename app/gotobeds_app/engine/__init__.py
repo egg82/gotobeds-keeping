@@ -60,12 +60,23 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
 - `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`).
+
+# Content
+
+Villagers, ingredients, counter remedies, lines, visits, scenes and the played days are immutable values built by `content_from_data`
+(format, `ContentFormatError(where, reason)` and every key: `content/__init__.py`). Nothing in the engine plays them yet.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import Command, EndSlot, Wait, WaitFor, from_wire, to_wire
+from .content import KINDS as CONTENT_KINDS
+from .content import (
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit,
+    content_from_data, days_from_data, ingredient_from_data, line_from_data, remedy_from_data, scene_from_data,
+    villager_from_data, visit_from_data,
+)
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -73,7 +84,10 @@ from .state import State
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "SLOT_HOURS", "Calendar", "CalendarFormatError", "Command", "DayFacts", "Due", "EndSlot", "Event", "Feast", "Mark", "Moon",
-    "Refused", "Slot", "State", "Wait", "WaitFor", "WaitPreview", "apply", "calendar_from_data", "draw", "from_wire", "new_game",
-    "preview_wait", "replay", "to_wire",
+    "CONTENT_KINDS", "SLOT_HOURS", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
+    "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
+    "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
+    "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
+    "visit_from_data",
 ]
