@@ -38,10 +38,13 @@ def wire(database: Database | None, clock: Clock) -> Services:
     if database is None:
         return Services()
     key = os.environ.get("GOTOBEDS_JOIN_KEY", "").encode()
-    # A missing key still works (codes are hashed unkeyed), so say so where an operator will see it.
+    # A missing key still works (hashed unkeyed), so say so where an operator will see it.
     (logs.info if key else logs.warning)(logging.getLogger("gotobeds.api"), "api.join_key", state="set" if key else "missing")
     release = int(os.environ.get("BUILD_RELEASE", "0"))
-    return Services(accounts=PgAccounts(database.engine, clock, key), saves=PgSaves(database.engine, clock, release))
+    rate_key = os.environ.get("GOTOBEDS_RATE_KEY", "").encode()
+    (logs.info if rate_key else logs.warning)(logging.getLogger("gotobeds.api"), "api.rate_key",
+                                              state="set" if rate_key else "missing")
+    return Services(accounts=PgAccounts(database.engine, clock, key, rate_key), saves=PgSaves(database.engine, clock, release))
 
 
 def create_app(clock: Clock = system) -> FastAPI:

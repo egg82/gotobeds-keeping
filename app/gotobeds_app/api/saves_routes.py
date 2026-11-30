@@ -2,13 +2,13 @@
 
 from datetime import datetime
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel
 
 from ..saves.interface import MAX_SAVES, Info, NotFound
-from .errors import ErrorBody
+from .errors import RATE_LIMITED, ErrorBody
 from .replay import ReplayRoute
-from .session import Account, Svc, set_cookie
+from .session import Account, Svc, client_address, set_cookie
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["saves"])
 
@@ -36,11 +36,12 @@ def list_saves(account: Account, svc: Svc) -> SaveList:
 
 
 @router.post("/saves", status_code=201, response_model=SaveInfo,
-             responses={409: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def create_save(account: Account, svc: Svc, response: Response) -> SaveInfo:
-    """Makes the browser's account, and its session cookie, when it has none."""
+             responses={409: {"model": ErrorBody}, 503: {"model": ErrorBody}} | RATE_LIMITED)
+def create_save(account: Account, svc: Svc, request: Request, response: Response) -> SaveInfo:
+    """Makes the browser's account, and its session cookie, when it has none: 429 `rate_limited` when its client has
+    made ACCOUNTS_PER_CLIENT in the window (accounts/interface.py). A browser with a session is never limited here."""
     if account is None:
-        new = svc.accounts.create()
+        new = svc.accounts.create(client_address(request))
         account = new.account_id
         set_cookie(response, new.token)
     return _info(svc.saves.create(account))

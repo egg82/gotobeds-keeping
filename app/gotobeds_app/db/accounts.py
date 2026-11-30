@@ -3,9 +3,9 @@ reads and writes, in the caller's transaction. Wall times are the caller's clock
 
 from datetime import datetime
 
-from sqlalchemy import Connection, delete, insert, select, update
+from sqlalchemy import ColumnElement, Connection, and_, delete, exists, insert, select, update
 
-from .tables import accounts, saves, sessions
+from .tables import accounts, saves, sessions, transfer_codes
 
 
 def create_account(conn: Connection, now: datetime) -> int:
@@ -41,3 +41,23 @@ def move_saves(conn: Connection, from_id: int, to_id: int) -> int:
 def delete_account(conn: Connection, account_id: int) -> None:
     """Its sessions and codes go with it."""
     conn.execute(delete(accounts).where(accounts.c.id == account_id))
+
+
+def _unused(quiet_since: datetime) -> ColumnElement[bool]:
+    return and_(accounts.c.created_at < quiet_since,
+                ~exists().where(saves.c.account_id == accounts.c.id),
+                ~exists().where(sessions.c.account_id == accounts.c.id, sessions.c.created_at >= quiet_since),
+                ~exists().where(transfer_codes.c.account_id == accounts.c.id, transfer_codes.c.expires_at >= quiet_since))
+
+
+def prune_unused(conn: Connection, quiet_since: datetime, batch: int) -> int:
+    """Deletes up to `batch` accounts, lowest id first, that are older than `quiet_since` and hold no save, no session
+    made since then and no transfer code that expired since then; how many went. Never one that has a save: the
+    candidates are locked first (skipping any a request is using, which waits on our lock if it comes later), then
+    deleted by a second statement that tests again under those locks, so a save or session written in between is
+    seen or blocked, never cascaded away."""
+    candidates = select(accounts.c.id).where(_unused(quiet_since)).order_by(accounts.c.id).limit(batch)
+    ids = [int(i) for i in conn.execute(candidates.with_for_update(skip_locked=True)).scalars()]
+    if not ids:
+        return 0
+    return conn.execute(delete(accounts).where(accounts.c.id.in_(ids), _unused(quiet_since))).rowcount

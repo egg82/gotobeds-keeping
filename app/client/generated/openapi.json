@@ -104,7 +104,7 @@
           "accounts"
         ],
         "summary": "Join",
-        "description": "This browser joins the code's account; a browser with no session gets one.",
+        "description": "This browser joins the code's account; a browser with no session gets one. Every call counts a try against its\nclient (GUESSES_PER_CLIENT in accounts/interface.py), so past it the answer is 429 `rate_limited`, whatever the code.",
         "operationId": "join_api_join_post",
         "requestBody": {
           "content": {
@@ -149,6 +149,25 @@
           },
           "503": {
             "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit on this client is reached (accounts/interface.py).",
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds until the same call is no longer refused for this limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -205,7 +224,7 @@
           "saves"
         ],
         "summary": "Create Save",
-        "description": "Makes the browser's account, and its session cookie, when it has none.",
+        "description": "Makes the browser's account, and its session cookie, when it has none: 429 `rate_limited` when its client has\nmade ACCOUNTS_PER_CLIENT in the window (accounts/interface.py). A browser with a session is never limited here.",
         "operationId": "create_save_api_saves_post",
         "responses": {
           "201": {
@@ -230,6 +249,25 @@
           },
           "503": {
             "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit on this client is reached (accounts/interface.py).",
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds until the same call is no longer refused for this limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {

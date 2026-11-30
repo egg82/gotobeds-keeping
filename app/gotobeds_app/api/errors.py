@@ -1,12 +1,14 @@
 """Every error the API answers is JSON `{"error": "<code>"}`. The services raise their own errors (saves.interface,
 accounts.interface); this maps each to its status and code, so a route never repeats the mapping."""
 
+from typing import Any
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused
+from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused, RateLimited
 from ..engine import Refused
 from ..saves.interface import NotFound, Stale, TooManySaves, Unavailable
 
@@ -15,6 +17,12 @@ RETRY_AFTER_S = 5
 
 class ErrorBody(BaseModel):
     error: str
+
+
+RATE_LIMITED: dict[int | str, dict[str, Any]] = {
+    429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).",
+          "headers": {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
+                                      "schema": {"type": "integer", "minimum": 1}}}}}
 
 
 class ApiError(Exception):
@@ -53,6 +61,10 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(JoinRefused)
     def join_refused(request: Request, ex: JoinRefused) -> JSONResponse:
         return body(409, "join_refused")
+
+    @app.exception_handler(RateLimited)
+    def rate_limited(request: Request, ex: RateLimited) -> JSONResponse:
+        return body(429, "rate_limited", {"Retry-After": str(ex.retry_after_s)})
 
     @app.exception_handler(Unavailable)
     def unavailable(request: Request, ex: Unavailable) -> JSONResponse:
