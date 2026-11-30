@@ -25,7 +25,7 @@ Pure Python, stdlib only, no clock or I/O: it takes a save's seed and command lo
 
 | System | Owns | Where | Pattern | Who asks, how |
 |---|---|---|---|---|
-| Day and slots | The dated calendar and the last day; which slot it is, whether it is open, how many hours are left, what a commitment costs | `app/gotobeds_app/engine/day.py` | Module. Discrete steps advanced only by commands | Every command |
+| Day and slots | The dated calendar (feasts, village day names, events, moon) from content data; which slot it is, whether it is open, how many hours are left, what a commitment costs; the player's wait, whose preview is what happens | `app/gotobeds_app/engine/day.py`, `app/gotobeds_app/engine/calendar.py`, `app/gotobeds_app/engine/wait.py` | Module. Discrete steps advanced only by commands; the calendar is a value passed in, never a global | Every command |
 | Commands | What the player did, in order; replay | `app/gotobeds_app/engine/commands.py`, `app/gotobeds_app/engine/play.py` | Command; the save is seed plus log (Ostmere's journal, simplified: no catch-up) | The API, one command per action |
 | Chance | Which villager comes in and what they say | `app/gotobeds_app/engine/chance.py` | Seeded shuffle bags from one source per save | Day and slots, Commissions |
 | Supply calendar | What arrives when; the two certain days and the rumours | | Module. Schedule computed from content and accepted work | Commissions, the page's calendar |
@@ -51,7 +51,7 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 
 | System | Owns | Where | Pattern |
 |---|---|---|---|
-| Content loader and checks | Villagers, ingredients, cases, commissions, lines, as data | | Type Object; checks run at load and in CI |
+| Content loader and checks | Villagers, ingredients, cases, commissions, lines, the calendar, as data | `app/gotobeds_app/content/` | Type Object; the engine's pure parsers check it at load and in CI, the loader only reads files; reached as `Services.calendar` |
 | Simulator | Whether every shown number comes true and every case solves | | Module. Seeded players over the engine (`docs/engineering.md`, "Simulator") |
 
 ## The app

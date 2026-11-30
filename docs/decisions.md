@@ -23,8 +23,11 @@ offline progress to compute.
 
 The days fall on a dated calendar, with weekdays and feast days that carry the story's visits and deadlines (the
 story bible's nine nights before Lady Day fall on their dates whatever else is promised). No date ends the game: the
-endings come from the story, so the calendar runs on, and the page never shows a year. A big job can run across slots and days, its hours
-carried over, and a slot can be closed to the player (a sealed back room).
+endings come from the story, so the calendar runs on, and the page never shows a year. The calendar is content data:
+feasts, the village's day names beside the weekday, the weekly and dated events, and the moon, which past the data is
+shown as absent, never guessed. A big job can run across slots and days, its hours carried over. A slot can be closed
+to the player: the calendar closes the night during the nine nights, and a closed slot has no hours and is passed by
+ending it (a sealed back room will close one from the story's state).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
