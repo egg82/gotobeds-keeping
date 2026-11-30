@@ -79,7 +79,7 @@ def test_order_of_planning_does_not_matter() -> None:
 def test_an_unusable_mark_is_refused_bad_mark(bad: object) -> None:
     case = random_case(2)
     with pytest.raises(Refused) as caught:
-        pencil(case, Plan(), case.features[0].id, bad)  # type: ignore[arg-type]
+        pencil(case, Plan(), case.features[0].id, bad)  # type: ignore[arg-type] -- the test asserts the runtime refusal
     assert caught.value.reason == "bad_mark"
 
 
@@ -134,7 +134,7 @@ def test_plans_are_immutable() -> None:
     case = random_case(1)
     marked = pencil(case, plan, case.features[0].id, "yes")
     with pytest.raises(TypeError):
-        marked.marks["other"] = "no"  # type: ignore[index]
+        marked.marks["other"] = "no"  # type: ignore[index] -- the test asserts the runtime refusal
 
 
 def test_a_plan_does_not_follow_the_dict_it_was_built_from() -> None:
