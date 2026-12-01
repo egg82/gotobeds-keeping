@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type { SaveInfo } from '../../src/api';
 import { loadCounter, newestSave, openShop } from '../../src/counter/load';
 
-const save = (id: number, updated: string): SaveInfo => ({ save_id: id, created_at: '2026-11-01T00:00:00Z', updated_at: updated, commands: 0 });
+const save = (id: number, updated: string): SaveInfo => ({ save_id: id, created_at: '2026-11-01T00:00:00Z', updated_at: updated, commands: 0, number: id, summary: null });
 assert.equal(newestSave([]), undefined);
 assert.equal(newestSave([save(1, '2026-11-02T00:00:00Z'), save(2, '2026-11-03T00:00:00Z'), save(3, '2026-11-01T00:00:00Z')])?.save_id, 2);
 
