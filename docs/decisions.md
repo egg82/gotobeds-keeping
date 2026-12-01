@@ -131,8 +131,8 @@ Each minigame's first appearance is a tutorial puzzle worked into the story, a r
 practice mode: tiny and fully guided, each step allowing exactly one action (only the glowing control acts, the rest
 dimmed and inert), and each step saying why in a few words, naming the rule that makes it necessary. The phrases of
 the request that matter are linked to the pieces they name, as data on the request's lines, never found by matching
-words. A clue is carried by the text and the portrait at once (her break in speech and the yawn), never by one
-alone. At the end it walks through why the puzzle was solved that
+words. A clue is always in the text (her break in speech, then a beat in the shop's voice for the yawn); the portrait carries
+it too only when the owned art has the expression. At the end it walks through why the puzzle was solved that
 way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in

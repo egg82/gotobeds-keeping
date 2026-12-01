@@ -71,8 +71,8 @@ assert.equal(allows(uiFor(plan, false), { kind: 'commit' }), true);
 // Phrases light through `points_at`: the yawn at step one (with its cue), Gran's opinions at step two, none after.
 const spans = visit.lines.flatMap((l) => l.spans);
 const litAt = (i: number) => spans.filter((s) => lights(script.steps[i] ?? null, s.points_at as Piece[])).map((s) => s.text);
-assert.deepEqual(litAt(0), ['sorry']);
-assert.deepEqual(spans.find((s) => s.text === 'sorry')?.cue, 'yawn');
+assert.deepEqual(litAt(0), ['yawns behind her hand']);
+assert.deepEqual(spans.find((s) => s.text === 'yawns behind her hand')?.cue, 'yawn');
 assert.deepEqual(litAt(1), ['still got an opinion on everything']);
 assert.deepEqual(litAt(2), [], 'no phrase points at the condition that stands: the table says what the request did not');
 assert.equal(lights(null, [{ kind: 'feature', id: 'bryony_yawning' }]), false);
