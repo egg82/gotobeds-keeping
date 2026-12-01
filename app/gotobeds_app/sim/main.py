@@ -7,10 +7,10 @@ from collections.abc import Sequence
 from .. import logs
 from gotobeds_app.content import Library, load_content
 
-from .branches import check_branches
+from .branches import check_branches, check_names
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import LOG, print_branch, print_failure, print_not_checked, print_run
+from .report import LOG, print_branch, print_failure, print_named, print_not_checked, print_run
 from .run import Failure, play
 from .content.weather import check_weather
 
@@ -21,8 +21,8 @@ def target_day(library: Library) -> int:
 
 
 def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
-    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), then every branch (`branches/`),
-    printing as it goes."""
+    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), then every branch and every name on
+    Ebba's list (`branches/`), printing as it goes."""
     target = days if days is not None else target_day(library)
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
@@ -35,6 +35,9 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     for branch in check_branches(library):
         print_branch(branch)
         failures += branch.failures
+    for named in check_names(library):
+        print_named(named)
+        failures += named.failures
     print_not_checked()
     return failures
 

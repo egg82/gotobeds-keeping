@@ -22,8 +22,10 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   each state its `when` names, and every scene with a `when` on trust comes in a run steered to each band it names (the
   patron's earlier visits served for the most trust, left owed to lapse, or let go), with every invariant above checked
   on the way; a `Branch` per run, its `failures` empty when it came.
+- `check_names(library)` (`branches/names.py`): every name on Ebba's list is written in a run steered to each state of
+  the beat its `learned` names; a `Named` per run.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, every player, to day D (default: the day after
-  the last played day), then every branch, prints logfmt readouts and exits 1 on a violation.
+  the last played day), then every branch and name, prints logfmt readouts and exits 1 on a violation.
 
 Imports the engine, the content loader and the minigame solvers through their public entry points; nothing imports it.
 """
