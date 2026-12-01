@@ -73,7 +73,11 @@ def _giving(due: engine.Due, state: engine.State, world: engine.World) -> RingVi
 
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
-    preview = engine.preview_end_slot(state, world)
+    return preview_of(engine.preview_end_slot(state, world), state, world)
+
+
+def preview_of(preview: engine.EndSlotPreview, state: engine.State, world: engine.World) -> EndSlotPreviewView:
+    """`preview` as the page reads it; `state` is the one it was previewed from, or the same but for the hours."""
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),

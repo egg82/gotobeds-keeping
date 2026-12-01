@@ -22,6 +22,8 @@ import waitLapse from './fixtures/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 import waitableThirtyFive from './fixtures/waitable_day_thirty_five.json';
 import keptEel from '../make/fixtures/made_kept_eel.json';
+import idleLastHour from './fixtures/idle/last_hour.json';
+import sitOutResult from './fixtures/idle/sit_out_result.json';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const counterOf = (state: unknown) => counterFrom(state as StateView);
@@ -122,3 +124,11 @@ const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null
   spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }] };
 assert.deepEqual(passingText([step] as LineView[]), ['Ebba is at the back step.']);
 assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'nothing passes unseen on a wait with no figure');
+
+// The last-hour sit ends the slot, so it shows what ending the slot lets go, from the preview the state carries: the same
+// lines as the end sheet's, but the hour is spent by sitting, so none goes unspent. The sit it sends lands where that says.
+const sit = counterOf((idleLastHour as CommandResult).state).idle!;
+assert.deepEqual(letGoLines(sit.ends!), ['No one is at the counter.']);
+const sat = (sitOutResult as CommandResult).state;
+assert.deepEqual([sat.slot, sat.day], [sit.ends!.next_slot, sit.ends!.arrives.day], 'the sit lands where its preview said');
+assert.equal(sat.hours_left > 0, true, 'the next slot has its hours');

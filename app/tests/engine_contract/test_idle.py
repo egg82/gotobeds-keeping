@@ -10,7 +10,7 @@ import pytest
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import (IDLE_HOURS, NO_CONTENT, ContentFormatError, Days, EndSlot, Idle, PlayedDay, Refused,
                                  Scene, Sit, Slot, State, Vignette, Wait, World, apply, calendar_from_data, counter, idles,
-                                 new_game, replay, vignette)
+                                 new_game, preview_end_slot, replay, sit_end, vignette)
 from gotobeds_app.engine.content import idle_from_data
 
 SEASONS: list[dict[str, Any]] = [{"id": "cold", "when": {"each_year": [{"from": "01-01", "to": "06-30"}]}},
@@ -115,7 +115,32 @@ def test_the_wait_says_before_it_is_sat_when_it_spends_the_slot_s_last_hour() ->
     assert idles(at(hours=IDLE_HOURS + 1), world()) == Sit(IDLE_HOURS, ends_slot=False)
     last = idles(at(hours=IDLE_HOURS), world())
     assert last == Sit(IDLE_HOURS, ends_slot=True)
-    assert apply(at(hours=IDLE_HOURS), Wait(IDLE_HOURS), world()).hours_left == 0
+
+
+def test_the_last_hour_sit_ends_the_slot_as_ending_it_does_and_its_preview_says_so() -> None:
+    w = world()
+    last = at(hours=IDLE_HOURS)
+    shown = sit_end(last, w, IDLE_HOURS)
+    sat = apply(last, Wait(IDLE_HOURS), w)
+    ended = apply(replace(last, hours_left=0), EndSlot(), w)
+    assert shown is not None and shown == preview_end_slot(replace(last, hours_left=0), w)
+    assert (sat.slot, sat.day) == (shown.next_slot, shown.arrives.day) == (ended.slot, ended.day)
+    assert sat.hours_left == ended.hours_left > 0
+    assert replace(sat, draws=(), turn=0) == replace(ended, turn=0)
+    assert dict(sat.draws)["idle.off"] == 1, "the vignette it drew is counted before the slot ends"
+
+
+def test_a_sit_that_leaves_hours_or_is_no_front_room_wait_has_no_slot_to_end() -> None:
+    assert sit_end(at(hours=IDLE_HOURS + 1), world(), IDLE_HOURS) is None
+    assert apply(at(hours=IDLE_HOURS + 1), Wait(IDLE_HOURS), world()).hours_left == 1
+    with_visitor = world(beats=("visitor",))
+    assert sit_end(at(hours=IDLE_HOURS), with_visitor, IDLE_HOURS) is None
+    assert apply(at(hours=IDLE_HOURS), Wait(IDLE_HOURS), with_visitor).hours_left == 0, "a wait over a visitor is no sit"
+    assert sit_end(at(hours=IDLE_HOURS), world(None), IDLE_HOURS) is None
+    assert sit_end(at(slot=Slot.NIGHT, hours=IDLE_HOURS), world(), IDLE_HOURS) is None
+    assert apply(at(slot=Slot.NIGHT, hours=IDLE_HOURS), Wait(IDLE_HOURS), world()).hours_left == 0
+    with pytest.raises(Refused, match="not_enough_hours"):
+        sit_end(at(hours=IDLE_HOURS), world(), IDLE_HOURS + 1)
 
 
 def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:

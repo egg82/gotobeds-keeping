@@ -45,34 +45,36 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
 /** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
 export type Offer = { label: string; open: () => void };
 
+function offerButton(doc: Document, offer: Offer, className: string): HTMLButtonElement {
+  const b = el(doc, 'button', className, offer.label);
+  b.type = 'button';
+  b.addEventListener('click', () => offer.open());
+  return b;
+}
+
 /** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`). The label names no
- * place, since the vignette may be at the window or the stove. When the hours are the slot's last, it says so before
- * it is sent: "Sit out the morning". */
-export function idleSpec(idle: IdleView, slotLabel: string): Spec {
+ * place, since the vignette may be at the window or the stove. When the hours are the slot's last, sitting them ends the
+ * slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
+export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void): Spec | Offer {
   const { hours } = idle;
-  const label = idle.ends_slot ? `Sit out the ${slotLabel.toLowerCase()}` : hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`;
-  return { label, command: { kind: 'wait', payload: { hours } } };
+  if (idle.ends_slot) return { label: `Sit out the ${slotLabel.toLowerCase()}`, open: sitOut };
+  return { label: hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
  * until the lines are read. With nobody at the counter, the only choice is `idle`, when the API offers it. */
 export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
-  offer: Offer | null = null, idle: Spec | null = null): HTMLElement {
+  offer: Offer | null = null, idle: Spec | Offer | null = null): HTMLElement {
   const box = el(doc, 'div', 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');
     box.append(line);
   }
-  if (ready && visit === null && idle !== null) box.append(drawChoice(doc, idle, send));
+  if (ready && visit === null && idle !== null) box.append('open' in idle ? offerButton(doc, idle, 'obj choice') : drawChoice(doc, idle, send));
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
-  if (offer !== null) {
-    const b = el(doc, 'button', 'obj choice wait-offer', offer.label);
-    b.type = 'button';
-    b.addEventListener('click', () => offer.open());
-    box.append(b);
-  }
+  if (offer !== null) box.append(offerButton(doc, offer, 'obj choice wait-offer'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }

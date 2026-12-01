@@ -107,8 +107,13 @@ With nobody at the counter and an hour left in the morning or afternoon, the pla
 a `wait` of one hour. It spends the hour and shows one short vignette in the shop's voice: a neighbour passing, or
 something in the shop itself. It changes nothing else, so idling is never worth optimising. It is offered only in a
 slot the player is already in, and an empty slot still passes on its own, so a wait never makes a day worth playing.
-It trades an hour for a vignette, so it is as honest as any commitment: when the hour is the slot's last, the offer
-says so before it is sent (`ends_slot`), and the page reads "Sit out the morning" (design session on #112).
+It trades an hour for a vignette, so it is as honest as any commitment: when the hour is the slot's last, the sit ends
+the slot in the same command, and the offer says so before it is sent (`ends_slot`): the page reads "Sit out the
+morning" and opens the end-of-slot sheet with the end-slot preview taken after the hour is spent (`idle.ends`), so what
+ending lets go is shown by the one preview, not a second (design sessions on #112 and #214).
+
+- **Rejected:** a sit that leaves the slot at 0 hours for the player to end. A button that leaves you at 0 hours to tap
+  again is friction with no decision in it.
 
 Most vignettes are ordinary village life. One in every `off_one_in` waits (content data, `front/idle.json`) is an off
 customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is a
@@ -136,8 +141,17 @@ spends no time and changes nothing, so it is page state and sends no command. Th
 (`front/shelves.json`), never drawn by chance.
 
 What a shelf shows once it is in order, and whether it shows anything, is the server's: the state view serves each
-shelf's clue lines (`clue`, empty on a shelf that holds none), and the page only draws them. Finding a clue is not
-recorded, since nothing reads it yet; a clue that a later beat or a grimoire entry must key on becomes a command then.
+shelf's clue lines (`clue`, empty on a shelf that holds none), and the page only draws them. The first time the page
+shows a clue it sends `find_clue(shelf)`, which takes no time and records the shelf on `State.clues`; a grimoire entry
+keyed `{"clue": shelf}` is written after it, as any entry is, because the grimoire is the shopkeeper's memory and a clue
+the player has to remember is a hidden note. The page only says what it showed; arranging stays its own.
+
+Ebba's clue shows from day one, a seed for the mystery rather than a reward. It is a column of Saturdays with the same
+number beside each, the water mark stuck for weeks and ending the week before she went (a stuck mark means the work
+was done too hard, which is how the story bible has anyone who works too long end in the marsh). Climbing numbers
+would mean the mark moved normally. Weekdays and numbers only: the bible gives no month for her going. Its entry is
+on the inspector's page, since the grimoire's pages are ingredients, villagers and ways, and a villager's page shows
+once an entry is written on it, though the account book's page for them waits until they are met.
 
 - **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
   save's log for no reader.

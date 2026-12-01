@@ -3,7 +3,7 @@
 from typing import TypeGuard
 
 from ..errors import Refused
-from .types import (Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Payload, Renew, Serve, Source, StayUp,
+from .types import (Burn, CallBack, Choose, Command, EndSlot, FindClue, HandOver, Make, Name, Next, Payload, Renew, Serve, Source, StayUp,
                     Terms, Thread, Trade, Unthread, Wait, WaitFor)
 
 
@@ -43,6 +43,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "stay_up", {}
         case Terms(visit=visit, term=term):
             return "terms", {"visit": visit, "term": term}
+        case FindClue(shelf=shelf):
+            return "find_clue", {"shelf": shelf}
         case Burn(visit=visit, light=light, wet=wet, cut=cut):
             return "burn", {"visit": visit, "light": light, "wet": wet, "cut": cut}
 
@@ -154,4 +156,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "light", "wet", "cut"}:
             raise Refused("bad_payload")
         return Burn(_str(payload, "visit"), _str(payload, "light"), _maybe_str(payload, "wet"), _maybe_str(payload, "cut"))
+    if kind == "find_clue":
+        if set(payload) != {"shelf"}:
+            raise Refused("bad_payload")
+        return FindClue(_str(payload, "shelf"))
     raise Refused("unknown_command")

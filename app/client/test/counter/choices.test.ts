@@ -54,12 +54,14 @@ assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1
 // Sitting in the front room: offered only with nobody at the counter, by the hours the API names, and what it says
 // comes back as the shop's own line, read like any reply. The slot's last hour says it sits the slot out.
 const idle = counterFrom((emptyCounter as CommandResult).state);
-assert.deepEqual(idle.idle, { hours: 1, ends_slot: false });
-assert.deepEqual(idleSpec(idle.idle!, idle.slot.label), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
+assert.deepEqual(idle.idle, { hours: 1, ends_slot: false, ends: null });
+const sitOut = (): void => {};
+assert.deepEqual(idleSpec(idle.idle!, idle.slot.label, sitOut), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
 const last = counterFrom((idleLastHour as CommandResult).state);
 assert.equal(last.slot.hoursLeft, 1);
-assert.deepEqual(last.idle, { hours: 1, ends_slot: true });
-assert.deepEqual(idleSpec(last.idle!, last.slot.label), { label: 'Sit out the morning', command: { kind: 'wait', payload: { hours: 1 } } });
+assert.equal(last.idle?.ends_slot, true);
+assert.deepEqual(idleSpec(last.idle!, last.slot.label, sitOut), { label: 'Sit out the morning', open: sitOut },
+  'the slot\'s last hour opens what ending it lets go, and sends nothing itself');
 assert.equal(bryony.idle, null, 'nobody sits by the window while Bryony waits at the counter');
 assert.equal(counterFrom(nightEmpty as StateView).idle, null, 'the back room at night offers no front-room wait');
 const waited = idleWait as CommandResult;

@@ -32,6 +32,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Burn(visit, light, wet, cut)  ("burn", {"visit": str, "light": str, "wet": str | null, "cut": str | null}): burn the
                  bundle a commission owes at night, lit at `light`, with `wet` wetted and `cut` cut (null: none)
                  (`back_room/forgetting.py`).
+    FindClue(shelf)  ("find_clue", {"shelf": str}): see the clue of the arranging shelf `shelf` once it is in order; it
+                 takes no time (`counter/clue.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -140,6 +142,11 @@ class Terms:
     term: str
 
 
+@dataclass(frozen=True)
+class FindClue:
+    shelf: str
+
+
 type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms | CallBack | Burn)
+                | Unthread | StayUp | Terms | CallBack | Burn | FindClue)
 type Payload = dict[str, object]

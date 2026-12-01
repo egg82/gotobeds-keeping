@@ -35,6 +35,12 @@ class Paid:
 
 
 @dataclass(frozen=True)
+class Found:
+    """Learned the first time the player sees the clue of arranging shelf `shelf` (`counter/clue.py`)."""
+    shelf: str
+
+
+@dataclass(frozen=True)
 class Entry:
     id: str
     about: tuple[str, str]
@@ -46,7 +52,7 @@ class Entry:
     kind: str
     """`"fact"`, `"guess"` or `"gap"` (an open question)."""
     text: str
-    learned: When | Used | Made | Paid | None
+    learned: When | Used | Made | Paid | Found | None
     """When it is written; None: on the page from the start."""
     closes: str | None
     """An earlier guess this entry crosses out, or gap it answers."""

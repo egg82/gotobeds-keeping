@@ -3,7 +3,7 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import type { Outcome, PageView, StateView } from '../api';
+import { postCommand, type Outcome, type PageView, type StateView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
@@ -92,7 +92,7 @@ export class CounterState implements PageState {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
       openWindow: () => { if (this.counter !== null) this.stack.push(new WindowSheet(this.stack, this.counter)); },
-      openShelves: () => { if (this.counter !== null) this.stack.push(new ShelvesSheet(this.stack, this.counter)); },
+      openShelves: () => { if (this.counter !== null) this.stack.push(new ShelvesSheet(this.stack, this.counter, (shelf) => this.findClue(shelf))); },
       openGrimoire: () => { if (this.counter !== null) this.stack.push(new GrimoireSheet(this.stack, this.counter.saveId)); },
       openMortar: () => {
         if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c), this.guide()));
@@ -101,6 +101,7 @@ export class CounterState implements PageState {
         if (this.counter !== null) this.stack.push(new SourceSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c)));
       },
       openWait: () => { if (this.counter !== null) this.stack.push(new WaitOfferSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
+      sitOut: () => this.sitOut(),
       toTitle: () => this.stack.replace(this.home()),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
@@ -109,6 +110,26 @@ export class CounterState implements PageState {
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
     };
+  }
+
+  /** The last-hour sit ends the slot, so it is confirmed on the end-of-slot sheet with the preview the state carries. */
+  private sitOut(): void {
+    const { counter } = this;
+    const ends = counter?.idle?.ends;
+    if (counter === null || counter.idle === null || ends == null) return;
+    this.stack.push(new EndSheet(this.stack, counter, (k, p, c) => this.send(k, p, c), fetch, { hours: counter.idle.hours, preview: ends }));
+  }
+
+  /** A shelf's clue was shown: tell the server, which writes the grimoire entry. The room is not redrawn, so the shelves
+   * stay open; the counter only takes the newer state, so its next command is not stale. */
+  private findClue(shelf: string): void {
+    const { counter } = this;
+    if (counter === null || this.sending) return;
+    this.sending = true;
+    void postCommand(counter.saveId, counter.commands, 'find_clue', { shelf }).then((outcome) => {
+      this.sending = false;
+      if (outcome.kind === 'played') this.counter = counterFrom(outcome.result.state);
+    });
   }
 
   /** How the back room, laid over the counter, keeps it on the newest state and hands back to it. */

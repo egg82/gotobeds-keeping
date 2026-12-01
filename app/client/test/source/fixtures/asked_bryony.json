@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 116,
+  "save_id": 82,
   "commands": 14,
   "day": 4,
   "month": 2,
@@ -480,7 +480,8 @@
       "mark": 2
      }
     ],
-    "clue": []
+    "clue": [],
+    "found": false
    },
    {
     "id": "ebba",
@@ -534,13 +535,14 @@
       "mood": "neutral",
       "spans": [
        {
-        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with a number beside each. The numbers only climb. The last Saturday is the one before she went.",
+        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with a number beside each. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
         "points_at": [],
         "cue": null
        }
       ]
      }
-    ]
+    ],
+    "found": false
    }
   ]
  },

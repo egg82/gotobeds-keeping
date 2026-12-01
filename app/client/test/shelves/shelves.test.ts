@@ -6,6 +6,7 @@ import type { CommandResult } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { arranged, inOrder, stroke, swap } from '../../src/counter/shelves/order';
 import emptyCounter from '../counter/fixtures/empty_counter.json';
+import shelfClueFound from './fixtures/clue_found.json';
 
 const shelves = counterFrom((emptyCounter as CommandResult).state).shelves;
 assert.deepEqual(shelves.map((s) => s.id), ['front', 'ebba']);
@@ -31,3 +32,8 @@ assert.ok(stroke(0, n).from < stroke(n - 1, n).to, 'it falls, left to right');
 assert.deepEqual(arranged(ebba.jars, undefined), ebba.jars, 'with nothing kept, the shelf is as found');
 assert.deepEqual(arranged(ebba.jars, sorted.map((j) => j.id)), sorted, 'the order left earlier this session');
 assert.deepEqual(arranged(ebba.jars, ['rue', 'nobody']), ebba.jars, 'a kept order that no longer names its jars is dropped');
+
+// Seeing the clue is told to the server, which says so: the shelf is found until the clue is, and only a shelf with a clue can be.
+assert.deepEqual(shelves.map((s) => s.found), [false, false]);
+const found = counterFrom((shelfClueFound as CommandResult).state).shelves;
+assert.deepEqual(found.map((s) => [s.id, s.found]), [['front', false], ['ebba', true]]);
