@@ -10,12 +10,13 @@ from fastapi import APIRouter
 from pydantic import BaseModel, JsonValue
 
 from .. import engine
-from ..saves.interface import Command, NotFound, Stale, Stored
+from ..saves.interface import Command, NotFound, Stale
 from .errors import ErrorBody
 from .counter_views import said_lines
 from .day_views import day_view
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
+from .save_views import replayed
 from .session import Account, Svc
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -25,15 +26,6 @@ class CommandBody(BaseModel):
     after: int
     kind: str
     payload: dict[str, JsonValue]
-
-
-def replayed(stored: Stored, world: engine.World) -> engine.State:
-    """The state the stored log gives. A log the current rules refuse is a defect in a rules change, not the player's:
-    it raises, and the request answers 500."""
-    try:
-        return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.commands], world)
-    except engine.Refused as refused:
-        raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
 
 
 @router.get("/saves/{save_id}/state", response_model=StateView,

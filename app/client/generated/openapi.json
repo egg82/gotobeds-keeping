@@ -63,6 +63,7 @@
           "accounts"
         ],
         "summary": "Transfer Code",
+        "description": "A new code for this account; the account's earlier code stops working. 429 `rate_limited` past CODES_PER_ACCOUNT\nin the window (accounts/interface.py).",
         "operationId": "transfer_code_api_transfer_code_post",
         "responses": {
           "200": {
@@ -87,6 +88,25 @@
           },
           "503": {
             "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit on this client is reached (accounts/interface.py).",
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds until the same call is no longer refused for this limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -189,12 +209,104 @@
         }
       }
     },
+    "/api/join-preview": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Join Preview",
+        "description": "What `join` with this code would move, changing nothing: the code stays usable. The answers `join` gives for a\nbad or expired code (400 `bad_code`) and for too many saves together (409 `join_refused`, nothing moves). It counts\na code guess against the client like `join` does, so past the limit the answer is 429 `rate_limited`.",
+        "operationId": "join_preview_api_join_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinPreview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit on this client is reached (accounts/interface.py).",
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds until the same call is no longer refused for this limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/saves": {
       "get": {
         "tags": [
           "saves"
         ],
         "summary": "List Saves",
+        "description": "The account's saves, oldest first, each with its number and its in-game date from replaying its log.",
         "operationId": "list_saves_api_saves_get",
         "responses": {
           "200": {
@@ -346,6 +458,7 @@
           "saves"
         ],
         "summary": "Delete Save",
+        "description": "Removes the save for good, the account's last one included: the account stays (docs/decisions.md, \"The account\nis the browser\").",
         "operationId": "delete_save_api_saves__save_id__delete",
         "parameters": [
           {
@@ -1098,6 +1211,41 @@
         ],
         "title": "JoinBody"
       },
+      "JoinPreview": {
+        "properties": {
+          "here": {
+            "items": {
+              "$ref": "#/components/schemas/SaveInfo"
+            },
+            "type": "array",
+            "title": "Here"
+          },
+          "there": {
+            "items": {
+              "$ref": "#/components/schemas/SaveInfo"
+            },
+            "type": "array",
+            "title": "There"
+          },
+          "max_saves": {
+            "type": "integer",
+            "title": "Max Saves"
+          },
+          "same_account": {
+            "type": "boolean",
+            "title": "Same Account"
+          }
+        },
+        "type": "object",
+        "required": [
+          "here",
+          "there",
+          "max_saves",
+          "same_account"
+        ],
+        "title": "JoinPreview",
+        "description": "What joining with a code would do, from the same checks `join` makes."
+      },
       "JoinResult": {
         "properties": {
           "moved": {
@@ -1290,6 +1438,10 @@
             "type": "integer",
             "title": "Save Id"
           },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -1303,14 +1455,26 @@
           "commands": {
             "type": "integer",
             "title": "Commands"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SaveSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "save_id",
+          "number",
           "created_at",
           "updated_at",
-          "commands"
+          "commands",
+          "summary"
         ],
         "title": "SaveInfo"
       },
@@ -1334,6 +1498,54 @@
           "max_saves"
         ],
         "title": "SaveList"
+      },
+      "SaveSummary": {
+        "properties": {
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "weekday": {
+            "type": "string",
+            "title": "Weekday"
+          },
+          "day_of_month": {
+            "type": "integer",
+            "title": "Day Of Month"
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "feast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "village_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Village Names"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "weekday",
+          "day_of_month",
+          "month",
+          "feast",
+          "village_names"
+        ],
+        "title": "SaveSummary",
+        "description": "Where the save's calendar stands, from replaying its log; the page never shows a year."
       },
       "SpanView": {
         "properties": {

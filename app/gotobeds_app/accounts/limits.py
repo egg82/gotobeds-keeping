@@ -15,7 +15,8 @@ from sqlalchemy import Connection
 
 from .. import logs
 from ..db import tries
-from .interface import (ACCOUNT_WINDOW_S, ACCOUNTS_PER_CLIENT, GUESS_WINDOW_S, GUESSES_PER_CLIENT, RateLimited)
+from .interface import (ACCOUNT_WINDOW_S, ACCOUNTS_PER_CLIENT, CODE_WINDOW_S, CODES_PER_ACCOUNT, GUESS_WINDOW_S,
+                        GUESSES_PER_CLIENT, RateLimited)
 
 log = logging.getLogger("gotobeds.accounts")
 
@@ -25,10 +26,18 @@ class Limit:
     kind: str
     n: int
     window: timedelta
+    scope: str = "client"
+    """What `who` names, for the log: "client" (a keyed address hash) or "account"."""
 
 
 NEW_ACCOUNT = Limit("new_account", ACCOUNTS_PER_CLIENT, timedelta(seconds=ACCOUNT_WINDOW_S))
 CODE_GUESS = Limit("code_guess", GUESSES_PER_CLIENT, timedelta(seconds=GUESS_WINDOW_S))
+CODE_MADE = Limit("code_made", CODES_PER_ACCOUNT, timedelta(seconds=CODE_WINDOW_S), scope="account")
+
+
+def account_key(account_id: int) -> bytes:
+    """What an account is counted under: its id, which is no secret."""
+    return str(account_id).encode()
 
 
 def client_key(key: bytes, address: str) -> bytes:
@@ -56,7 +65,7 @@ def take(conn: Connection, limit: Limit, who: bytes, now: datetime) -> None:
     found, oldest = tries.count(conn, limit.kind, who, now - limit.window)
     if found >= limit.n:
         wait = 1 if oldest is None else max(1, math.ceil((oldest + limit.window - now).total_seconds()))
-        logs.warning(log, "limit.refused", kind=limit.kind, scope="client", limit=limit.n,
+        logs.warning(log, "limit.refused", kind=limit.kind, scope=limit.scope, limit=limit.n,
                      window_s=int(limit.window.total_seconds()), retry_after_s=wait)
         raise RateLimited(limit.kind, wait)
     tries.add(conn, limit.kind, who, now)

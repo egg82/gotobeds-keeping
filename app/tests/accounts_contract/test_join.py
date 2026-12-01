@@ -24,7 +24,8 @@ def test_join_moves_the_browsers_saves_keeping_their_ids_and_contents(world: Wor
     assert sorted(i.save_id for i in world.saves.list(host)) == sorted(host_ids + guest_ids)
     assert world.saves.list(guest) == []
     for i, was in before.items():
-        assert world.saves.load(host, i) == was
+        now = world.saves.load(host, i)
+        assert (now.info.save_id, now.seed, now.commands) == (was.info.save_id, was.seed, was.commands)
         with pytest.raises(NotFound):
             world.saves.load(guest, i)
 

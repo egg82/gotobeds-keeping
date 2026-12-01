@@ -14,7 +14,10 @@ nothing and changes nothing.
   the next is RateLimited("new_account"). An account made counts one try, in the transaction that makes it.
 - Code guesses: every `join` called with a client counts one try, before the code is looked at and whatever the code
   is (well formed or not, right or wrong), so a right code is refused too once the limit is reached. At most
-  GUESSES_PER_CLIENT in any GUESS_WINDOW_S; the next is RateLimited("code_guess").
+  GUESSES_PER_CLIENT in any GUESS_WINDOW_S; the next is RateLimited("code_guess"). `preview` counts the same try: it
+  is a guess at a code like any other, so it cannot be used to test codes for free.
+- New codes: an account may make at most CODES_PER_ACCOUNT in any CODE_WINDOW_S, counted under the account, not the
+  client; the next is RateLimited("code_made"). A refused `code` leaves the account's live code working.
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
 and holds no save, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
@@ -35,6 +38,9 @@ ACCOUNT_WINDOW_S = 3600
 GUESSES_PER_CLIENT = 10
 GUESS_WINDOW_S = 3600
 
+CODES_PER_ACCOUNT = 10
+CODE_WINDOW_S = 3600
+
 PRUNE_AFTER_S = 7 * 24 * 3600
 PRUNE_BATCH = 100
 
@@ -52,6 +58,16 @@ class NewCode:
     """As shown: eight characters from an alphabet without look-alikes, grouped "ABCD-EFGH". Stored only hashed.
     Matching ignores case, spaces and the dash."""
     expires_in_s: int
+
+
+@dataclass(frozen=True)
+class JoinPreview:
+    """What `join` with the same arguments would do, without doing it."""
+
+    here: int | None
+    """The browser's own account, whose live saves would move; None when it has no live session."""
+    there: int
+    """The code's account, which the browser would belong to."""
 
 
 @dataclass(frozen=True)
@@ -81,13 +97,13 @@ class AccountsUnavailable(AccountError):
 
 
 class RateLimited(AccountError):
-    """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account" or "code_guess");
+    """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account", "code_guess" or "code_made");
     `.retry_after_s` is whole seconds, at least one, until the client's earliest try still counted leaves its window."""
 
     def __init__(self, scope: str, retry_after_s: int) -> None:
         super().__init__(scope)
         self.scope = scope
-        """Which limit: "new_account" or "code_guess"."""
+        """Which limit: "new_account", "code_guess" or "code_made"."""
         self.retry_after_s = retry_after_s
         """Whole seconds, at least one, until the client's earliest try still counted leaves its window: the least wait
         after which the same call would no longer be refused for this limit."""
@@ -104,7 +120,8 @@ class Accounts(Protocol):
         ...
 
     def code(self, account_id: int) -> NewCode:
-        """A new transfer code for the account; any earlier unused code of the account stops working."""
+        """A new transfer code for the account; any earlier unused code of the account stops working, so an account has
+        one live code. RateLimited("code_made")."""
         ...
 
     def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
@@ -113,6 +130,13 @@ class Accounts(Protocol):
         the browser is already in uses the code and moves nothing. With a `client`, the try is counted first (see
         GUESSES_PER_CLIENT) and stays counted whatever the join then does. RateLimited("code_guess"); BadCode;
         JoinRefused (the code stays unused)."""
+        ...
+
+    def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
+        """`join`'s checks and nothing else: changes nothing and does not use the code, so the same code still joins.
+        The same answers as `join` for the same arguments: RateLimited("code_guess") (the try is counted, see above);
+        BadCode; JoinRefused (the two accounts' live saves together would pass the cap). Joining the account the
+        browser is already in is allowed and has `here == there`."""
         ...
 
 
@@ -129,4 +153,7 @@ class NullAccounts:
         raise AccountsUnavailable()
 
     def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
+        raise AccountsUnavailable()
+
+    def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
         raise AccountsUnavailable()

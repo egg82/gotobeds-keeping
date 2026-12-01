@@ -9,7 +9,7 @@ from tests.pg import StepClock
 from tests.saves_contract.world import cmd, pg_world
 
 W = {"Origin": "https://testserver"}
-INFO_KEYS = {"save_id", "created_at", "updated_at", "commands"}
+INFO_KEYS = {"save_id", "number", "created_at", "updated_at", "commands", "summary"}
 Maker = Callable[[int], TestClient]
 
 
@@ -60,7 +60,7 @@ def test_a_save_last_written_by_a_newer_build_is_a_503_for_an_older_one(db_url: 
     try:
         made = world.accounts.create()
         save = world.saves.create(made.account_id)
-        world.make_saves(5).append(made.account_id, save.save_id, 0, [cmd("newer")])
+        world.make_saves(5).append(made.account_id, save.save_id, 0, [cmd("end_slot")])
     finally:
         for close in closers:
             close()
@@ -80,3 +80,20 @@ def test_without_a_database_a_write_is_a_503_with_retry_after(monkeypatch: pytes
         response = client.post("/api/saves", headers=W)
     assert (response.status_code, response.json()) == (503, {"error": "save_unavailable"})
     assert "retry-after" in response.headers
+
+
+def test_a_save_a_newer_build_wrote_is_listed_without_a_summary_by_an_older_one(db_url: str, make_client: Maker):
+    closers: list[Callable[[], None]] = []
+    world = pg_world(db_url, StepClock(), closers)
+    try:
+        made = world.accounts.create()
+        world.saves.create(made.account_id)
+        newer = world.saves.create(made.account_id)
+        world.make_saves(5).append(made.account_id, newer.save_id, 0, [cmd("end_slot")])
+    finally:
+        for close in closers:
+            close()
+    client = make_client(4)
+    client.cookies.set("gotobeds_session", made.token)
+    listed = client.get("/api/saves").json()["saves"]
+    assert [(s["number"], s["summary"] is None) for s in listed] == [(1, False), (2, True)]

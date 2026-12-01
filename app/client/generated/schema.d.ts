@@ -47,7 +47,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Transfer Code */
+        /**
+         * Transfer Code
+         * @description A new code for this account; the account's earlier code stops working. 429 `rate_limited` past CODES_PER_ACCOUNT
+         *     in the window (accounts/interface.py).
+         */
         post: operations["transfer_code_api_transfer_code_post"];
         delete?: never;
         options?: never;
@@ -76,6 +80,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/join-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join Preview
+         * @description What `join` with this code would move, changing nothing: the code stays usable. The answers `join` gives for a
+         *     bad or expired code (400 `bad_code`) and for too many saves together (409 `join_refused`, nothing moves). It counts
+         *     a code guess against the client like `join` does, so past the limit the answer is 429 `rate_limited`.
+         */
+        post: operations["join_preview_api_join_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves": {
         parameters: {
             query?: never;
@@ -83,7 +109,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Saves */
+        /**
+         * List Saves
+         * @description The account's saves, oldest first, each with its number and its in-game date from replaying its log.
+         */
         get: operations["list_saves_api_saves_get"];
         put?: never;
         /**
@@ -112,7 +141,11 @@ export interface paths {
         get: operations["get_save_api_saves__save_id__get"];
         put?: never;
         post?: never;
-        /** Delete Save */
+        /**
+         * Delete Save
+         * @description Removes the save for good, the account's last one included: the account stays (docs/decisions.md, "The account
+         *     is the browser").
+         */
         delete: operations["delete_save_api_saves__save_id__delete"];
         options?: never;
         head?: never;
@@ -342,6 +375,20 @@ export interface components {
             /** Code */
             code: string;
         };
+        /**
+         * JoinPreview
+         * @description What joining with a code would do, from the same checks `join` makes.
+         */
+        JoinPreview: {
+            /** Here */
+            here: components["schemas"]["SaveInfo"][];
+            /** There */
+            there: components["schemas"]["SaveInfo"][];
+            /** Max Saves */
+            max_saves: number;
+            /** Same Account */
+            same_account: boolean;
+        };
         /** JoinResult */
         JoinResult: {
             /** Moved */
@@ -420,6 +467,8 @@ export interface components {
         SaveInfo: {
             /** Save Id */
             save_id: number;
+            /** Number */
+            number: number;
             /**
              * Created At
              * Format: date-time
@@ -432,6 +481,7 @@ export interface components {
             updated_at: string;
             /** Commands */
             commands: number;
+            summary: components["schemas"]["SaveSummary"] | null;
         };
         /** SaveList */
         SaveList: {
@@ -439,6 +489,23 @@ export interface components {
             saves: components["schemas"]["SaveInfo"][];
             /** Max Saves */
             max_saves: number;
+        };
+        /**
+         * SaveSummary
+         * @description Where the save's calendar stands, from replaying its log; the page never shows a year.
+         */
+        SaveSummary: {
+            /** Day */
+            day: number;
+            /** Weekday */
+            weekday: string;
+            /** Day Of Month */
+            day_of_month: number;
+            /** Month */
+            month: number;
+            feast: components["schemas"]["MarkView"] | null;
+            /** Village Names */
+            village_names: string[];
         };
         /**
          * SpanView
@@ -626,6 +693,17 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
+            /** @description A limit on this client is reached (accounts/interface.py). */
+            429: {
+                headers: {
+                    /** @description Whole seconds until the same call is no longer refused for this limit. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
             /** @description Service Unavailable */
             503: {
                 headers: {
@@ -657,6 +735,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JoinResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description A limit on this client is reached (accounts/interface.py). */
+            429: {
+                headers: {
+                    /** @description Whole seconds until the same call is no longer refused for this limit. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    join_preview_api_join_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoinBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JoinPreview"];
                 };
             };
             /** @description Bad Request */

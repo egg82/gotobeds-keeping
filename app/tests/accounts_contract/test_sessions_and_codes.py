@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 import pytest
 
-from gotobeds_app.accounts.interface import CODE_TTL_S, BadCode
+from gotobeds_app.accounts.interface import CODE_TTL_S, CODES_PER_ACCOUNT, BadCode
 from tests.saves_contract.world import World
 
 
@@ -21,7 +21,7 @@ def test_a_session_token_names_its_account_and_an_unknown_one_names_none(world: 
 
 def test_a_code_is_eight_characters_in_two_groups_and_lives_ten_minutes(world: World):
     a = world.accounts.create().account_id
-    codes = [world.accounts.code(a) for _ in range(20)]
+    codes = [world.accounts.code(a) for _ in range(CODES_PER_ACCOUNT)]
     assert all(re.fullmatch(r"[A-Z0-9]{4}-[A-Z0-9]{4}", c.code) for c in codes)
     assert all(c.expires_in_s == CODE_TTL_S == 600 for c in codes)
     assert len({c.code for c in codes}) > 1

@@ -17,8 +17,8 @@ from ..db import failover, unit
 from ..db import saves as save_rows
 from ..saves.interface import MAX_SAVES
 from . import codes, limits
-from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinRefused,
-                        NewAccount, NewCode)
+from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinPreview,
+                        JoinRefused, NewAccount, NewCode)
 
 log = logging.getLogger("gotobeds.accounts")
 TRIES = 5   # fresh codes tried when one's hash is already stored
@@ -58,6 +58,7 @@ class PgAccounts:
     def code(self, account_id: int) -> NewCode:
         now = self._clock()
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            limits.take(conn, limits.CODE_MADE, limits.account_key(account_id), now)
             for _ in range(TRIES):
                 typed = codes.make()
                 if code_rows.insert_code(conn, account_id, codes.digest(self._key, typed), now,
@@ -67,23 +68,47 @@ class PgAccounts:
         raise RuntimeError("no free transfer code in %d tries" % TRIES)
 
     def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
+        typed = self._counted_guess(code, client)
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            joined = self._join(conn, token, codes.digest(self._key, typed))
+        logs.info(log, "account.joined", account=joined.account_id, moved=joined.moved, new_session=joined.token is not None)
+        return joined
+
+    def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
+        typed = self._counted_guess(code, client)
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            here, there = self._ends(conn, token, codes.digest(self._key, typed))
+            if here is not None and here != there:
+                self._check_cap(conn, here, there)
+        logs.info(log, "join.previewed", account=there, same=here == there)
+        return JoinPreview(here=here, there=there)
+
+    def _counted_guess(self, code: str, client: str | None) -> str:
+        """Counts the try (when there is a client), then the code as stored; BadCode for one that cannot be a code."""
         if client is not None:
             with failover.translating(_unavailable), unit.begin(self._engine) as conn:
                 limits.take(conn, limits.CODE_GUESS, limits.client_key(self._rate_key, client), self._clock())
         typed = codes.normal(code)
         if typed is None:
             raise BadCode()
-        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
-            joined = self._join(conn, token, codes.digest(self._key, typed))
-        logs.info(log, "account.joined", account=joined.account_id, moved=joined.moved, new_session=joined.token is not None)
-        return joined
+        return typed
+
+    def _ends(self, conn: Connection, token: str | None, code_hash: bytes) -> tuple[int | None, int]:
+        """The browser's account (None without a live session) and the code's; BadCode for a code not live."""
+        there = code_rows.holder(conn, code_hash, self._clock())
+        if there is None:
+            raise BadCode()
+        return (None if token is None else rows.account_of_session(conn, token_hash(token))), there
+
+    @staticmethod
+    def _check_cap(conn: Connection, here: int, there: int) -> None:
+        rows.lock_accounts(conn, {here, there})
+        if save_rows.live_count(conn, here) + save_rows.live_count(conn, there) > MAX_SAVES:
+            raise JoinRefused()
 
     def _join(self, conn: Connection, token: str | None, code_hash: bytes) -> Joined:
         now = self._clock()
-        there = code_rows.holder(conn, code_hash, now)
-        if there is None:
-            raise BadCode()
-        here = None if token is None else rows.account_of_session(conn, token_hash(token))
+        here, there = self._ends(conn, token, code_hash)
         if here is None:
             fresh = secrets.token_urlsafe(32)
             rows.insert_session(conn, there, token_hash(fresh), now)
@@ -92,10 +117,10 @@ class PgAccounts:
         if here == there:
             code_rows.use(conn, code_hash)
             return Joined(account_id=there, moved=0, token=None)
-        rows.lock_accounts(conn, {here, there})
-        if save_rows.live_count(conn, here) + save_rows.live_count(conn, there) > MAX_SAVES:
-            raise JoinRefused()
+        self._check_cap(conn, here, there)
+        ordered = save_rows.ids_of_account(conn, here)
         moved = rows.move_saves(conn, here, there)
+        save_rows.renumber(conn, ordered, there)
         rows.move_sessions(conn, here, there)
         rows.delete_account(conn, here)
         code_rows.use(conn, code_hash)

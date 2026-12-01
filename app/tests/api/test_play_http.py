@@ -64,7 +64,7 @@ def test_someone_elses_save_and_no_session_are_not_found(make_client: Maker):
 
 def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
     at = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    stored = Stored(info=Info(save_id=1, created_at=at, updated_at=at, commands=1), seed=1,
+    stored = Stored(info=Info(save_id=1, number=1, created_at=at, updated_at=at, commands=1), seed=1,
                     commands=(Command("wait", {"hours": 99}),))
     with pytest.raises(RuntimeError) as defect:
         replayed(stored, engine.World(load_calendar()))
