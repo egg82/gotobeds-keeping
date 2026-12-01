@@ -16,6 +16,7 @@
     {"id": "nine_nights", "name": "The nine nights", "closes": ["night"], "closes_in_ending": "nine_nights", "closes_after": "martinmas", "when": {"each_year": [{"from": "03-16", "to": "03-24"}]}},
     {"id": "may_fair", "name": "The May fair", "when": {"each_year": [{"from": "05-01"}]}}
   ],
+  "water": {"read_on": "chalk", "start_inches": 58, "weekly": [2, 1, -1, -2, -2, -3, -3, -2, 1, 2, 3, 4]},
   "seasons": [
     {"id": "winter", "when": {"each_year": [{"from": "01-01", "to": "02-14"}, {"from": "12-01", "to": "12-31"}]}},
     {"id": "thaw", "when": {"each_year": [{"from": "02-15", "to": "04-14"}]}},

@@ -28,6 +28,7 @@ export type RecipeView = components['schemas']['RecipeView'];
 export type SourcingView = components['schemas']['SourcingView'];
 export type RingView = components['schemas']['RingView'];
 export type StayUpView = components['schemas']['StayUpView'];
+export type ChalkView = components['schemas']['ChalkView'];
 export type NightWorkView = components['schemas']['NightWorkView'];
 export type CostsView = components['schemas']['CostsView'];
 export type ThreadingView = components['schemas']['ThreadingView'];

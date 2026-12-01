@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 70,
+  "save_id": 35,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -72,6 +72,7 @@
    "memories_spent": 0,
    "next_memory": null
   },
+  "chalk": null,
   "you": {
    "name": null,
    "gender": null,

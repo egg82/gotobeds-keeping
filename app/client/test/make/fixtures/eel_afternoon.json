@@ -1,5 +1,5 @@
 {
- "save_id": 91,
+ "save_id": 15,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -367,6 +367,27 @@
   "sleep_band": 0,
   "memories_spent": 0,
   "next_memory": null
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 52,
+    "stuck": false
+   },
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0
  },
  "you": {
   "name": null,

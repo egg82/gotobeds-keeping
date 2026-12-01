@@ -1,5 +1,5 @@
 {
- "save_id": 70,
+ "save_id": 35,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -168,7 +168,8 @@
      "portrait": null
     }
    ],
-   "workable": true
+   "workable": true,
+   "sticks_mark": null
   }
  ],
  "stay_up": {
@@ -221,6 +222,7 @@
   "memories_spent": 0,
   "next_memory": null
  },
+ "chalk": null,
  "you": {
   "name": null,
   "gender": null,

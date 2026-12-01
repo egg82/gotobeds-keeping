@@ -115,7 +115,7 @@ past `holds_through(hung)` gives way as a day begins, and one whose last holder 
 `works` leaves the visit owed a threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing
 the ring's case as the world's `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its
 price and refusal). Each keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and
-`walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
+`walked_into_marsh(state)` read the keepings on `State.workings`, and past `YEARS_LIMIT` every command is refused
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
 or a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band
 of `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
@@ -177,6 +177,15 @@ The content's `grimoire` holds the tags ingredients carry and the entries writte
 `State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
 recipe it is committed for on `State.tried`, and
 `tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`).
+
+# The marsh's hold
+
+Derived from the save, never stored (`marsh/hold.py`). `chalk(state, calendar) -> Chalk | None` is the water mark: the
+last `SHOWN` readings chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
+when the week before it held more workings than releasings, and the calendar's `water` (`Water`, `water.py`) says on
+which event's days the post is read and how far a moving mark moves. `sticks_next(state, calendar, working)` previews
+whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
+the wall. A `when` on `hold` keys on `hold_band(state, calendar, reading)`, a band of `HOLD_BANDS`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -207,11 +216,13 @@ from .back_room.release import ReleaseWork, release_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
+from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
 from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
+from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
+from .water import Water
 from .passing.beat_state import standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
@@ -243,4 +254,5 @@ __all__ = [
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
 ]

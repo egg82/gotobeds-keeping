@@ -84,8 +84,10 @@ visit:      {"id", "villager", "kind", "source", ...}
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
-                      (at least 1)} (only while that patron's trust stands in one of these bands); exactly one of
-                      `beat` and `trust`, else `conflicting_fields` at `when`,
+                      (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
+                      "spread" | "stuck", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
+                      stands in one of these bands: `marsh/hold.py`); exactly one of `beat`, `trust` and `hold`, else
+                      `conflicting_fields` at `when`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
              "offers_wait"?: feast or event id (the scene offers waiting for it)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day

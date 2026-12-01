@@ -14,6 +14,7 @@ import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor'
 import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
+import { waterText } from './room/chalk';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -39,6 +40,8 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   if (day.feast !== null) box.append(el(doc, 'span', 'feast', day.feast));
   if (day.moon !== null) box.append(el(doc, 'span', 'moon', day.moon));
   box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
+  const water = counter.chalk === null ? null : waterText(counter.chalk);
+  if (water !== null) box.append(el(doc, 'span', 'water', water));
   return box;
 }
 
@@ -53,7 +56,7 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null))),
+    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null)),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,

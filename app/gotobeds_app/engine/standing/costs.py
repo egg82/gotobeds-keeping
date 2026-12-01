@@ -2,8 +2,8 @@
 each cost bites").
 
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
-`State.keepings` is k so far; the years spent are derived from it, never stored beside it. At `YEARS_LIMIT` years spent
-the shopkeeper walks into the marsh, and `apply` refuses every later command with `walked_into_marsh`; the ending that
+`keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.
+At `YEARS_LIMIT` years spent the shopkeeper walks into the marsh, and `apply` refuses every later command with `walked_into_marsh`; the ending that
 follows is not built yet.
 
 Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
@@ -14,7 +14,7 @@ the shop later at every hour by it (placeholders, tuned with the other costs).
 
 Memories: a forgetting spends one by rule, never by choice: the recipe made most often so far, ties to the one made most
 recently (`memory_at_stake`, which a forgetting's preview names). `forget` puts it on `State.forgotten`, a blank jar
-label, and resets its mastery count; making it again relearns it at its first-make hours (`make.py`). `memories_spent`
+label, resets its mastery count and records the forgetting on `State.workings`; making it again relearns it at its first-make hours (`make.py`). `memories_spent`
 counts the blank labels. No content calls `forget` yet."""
 
 from dataclasses import replace
@@ -27,16 +27,23 @@ PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45
 """Years spent at which the shopkeeper walks into the marsh."""
+PAID_IN_YEARS = ("keeping",)
+"""The kinds of working on `State.workings` that cost years."""
+
+
+def keepings_paid(state: State) -> int:
+    """Keepings and callings back paid for, renewals included."""
+    return sum(kind in PAID_IN_YEARS for _, kind in state.workings)
 
 
 def keeping_price(state: State) -> int:
     """The years the next keeping or calling back costs."""
-    return state.keepings + 1 + PRICE_OVER_COUNT
+    return keepings_paid(state) + 1 + PRICE_OVER_COUNT
 
 
 def years_spent(state: State) -> int:
     """Years paid so far: the sum of k + `PRICE_OVER_COUNT` over the keepings paid."""
-    k = state.keepings
+    k = keepings_paid(state)
     return k * (k + 1) // 2 + PRICE_OVER_COUNT * k
 
 
@@ -70,7 +77,8 @@ def forget(state: State) -> State:
     if recipe is None:
         return state
     return replace(state, forgotten=(*state.forgotten, recipe), made=tuple((r, n) for r, n in state.made if r != recipe),
-                   last_made=tuple(r for r in state.last_made if r != recipe))
+                   last_made=tuple(r for r in state.last_made if r != recipe),
+                   workings=(*state.workings, (state.day, "forgetting")))
 
 
 def walked_into_marsh(state: State) -> bool:
@@ -78,5 +86,5 @@ def walked_into_marsh(state: State) -> bool:
 
 
 def pay_keeping(state: State) -> State:
-    """`state` with one more keeping paid for, at `keeping_price(state)`."""
-    return replace(state, keepings=state.keepings + 1)
+    """`state` with one more keeping paid for today, at `keeping_price(state)`."""
+    return replace(state, workings=(*state.workings, (state.day, "keeping")))

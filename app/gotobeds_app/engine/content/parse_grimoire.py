@@ -8,7 +8,7 @@ tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is disp
 entry:    {"id", "about": {"ingredient": id} | {"villager": id} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
            "learned"?: learned, "closes"?: entry id, "source"}
-learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]}   (as a scene's `when`)
+learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}   (as a scene's `when`)
         | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
         | {"recipe": recipe id}      (the first time making it is committed, stopped or not: a fact about the recipe)
 ```
@@ -36,7 +36,7 @@ def _about(data: Any, where: str) -> tuple[str, str]:
 
 
 def _learned(data: Any, where: str) -> When | Used | Made:
-    head = obj(data, where, (), ("used", "recipe", "beat", "trust", "is"))
+    head = obj(data, where, (), ("used", "recipe", "beat", "trust", "hold", "is"))
     if "used" in head:
         o = obj(data, where, ("used",))
         return Used(text(o["used"], at(where, "used")))

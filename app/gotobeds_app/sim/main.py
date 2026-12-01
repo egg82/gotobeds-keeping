@@ -24,7 +24,6 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), then every branch (`branches/`),
     printing as it goes."""
     target = days if days is not None else target_day(library)
-    print_not_checked()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
@@ -36,6 +35,7 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     for branch in check_branches(library):
         print_branch(branch)
         failures += branch.failures
+    print_not_checked()
     return failures
 
 

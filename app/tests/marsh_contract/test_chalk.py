@@ -1,0 +1,98 @@
+"""The water mark (`engine/marsh/hold.py`; docs/decisions.md, "Workings stick the water mark, week by week"): a reading
+is stuck when the week before it held more workings than releasings, shows the number before when stuck and moves by
+its month's step otherwise, and nothing carries from one week to the next. Expected numbers are worked by hand from
+`build.py`'s calendar."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.engine import Calendar, State, chalk, hold_band, sticks_next
+from tests.marsh_contract.build import calendar, on
+
+CAL = calendar()
+
+
+def _shown(state: State, cal: Calendar = CAL) -> list[tuple[int, bool]]:
+    mark = chalk(state, cal)
+    assert mark is not None
+    return [(r.inches, r.stuck) for r in mark.shown]
+
+
+def test_before_the_first_reading_the_door_shows_the_four_readings_before_day_one() -> None:
+    assert _shown(on(1)) == [(47, False), (48, False), (49, False), (50, False)]
+    mark = chalk(on(5), CAL)
+    assert mark is not None and [r.day for r in mark.shown] == [-22, -15, -8, -1] and mark.weeks_stuck == 0
+
+
+def test_with_no_workings_each_reading_moves_by_its_months_step() -> None:
+    assert _shown(on(13)) == [(49, False), (50, False), (52, False), (54, False)]
+    assert _shown(on(34))[-1] == (61, False)  # four February readings, then 7 March
+
+
+def test_a_keeping_sticks_the_next_reading_and_only_that_one() -> None:
+    assert _shown(on(6, keepings=(3,))) == [(48, False), (49, False), (50, False), (50, True)]
+    assert _shown(on(13, keepings=(3,))) == [(49, False), (50, False), (50, True), (52, False)]
+
+
+def test_a_releasing_in_the_same_week_cancels_one_working() -> None:
+    assert _shown(on(6, keepings=(3,), released=(4,)))[-1] == (52, False)
+    assert _shown(on(6, keepings=(2, 3), released=(4,)))[-1] == (50, True)
+
+
+def test_two_workings_in_one_week_stick_one_reading_and_carry_nothing() -> None:
+    assert _shown(on(13, keepings=(2, 3))) == [(49, False), (50, False), (50, True), (52, False)]
+
+
+def test_a_working_on_the_reading_days_night_counts_toward_the_next_reading() -> None:
+    assert _shown(on(6, keepings=(6,)))[-1] == (52, False)
+    assert _shown(on(13, keepings=(6,)))[-1] == (52, True)
+    assert _shown(on(6, keepings=(3,), released=(6,)))[-1] == (50, True)
+
+
+def test_weeks_stuck_counts_stuck_readings_in_a_row_and_bands_from_four() -> None:
+    weekly = (1, 8, 15, 22, 29)
+    for day, weeks, band in [(5, 0, "moving"), (6, 1, "one"), (13, 2, "two"), (20, 3, "three"), (27, 4, "four"),
+                             (34, 5, "four")]:
+        mark = chalk(on(day, keepings=weekly), CAL)
+        assert mark is not None and mark.weeks_stuck == weeks, day
+        assert hold_band(on(day, keepings=weekly), CAL, "stuck") == band
+    assert _shown(on(34, keepings=weekly)) == [(50, True)] * 4
+    gap = chalk(on(20, keepings=(1, 15)), CAL)
+    assert gap is not None and gap.weeks_stuck == 1
+
+
+@pytest.mark.parametrize(("state", "working", "expected"), [
+    (on(2), 1, True), (on(2), -1, False),
+    (on(2, keepings=(1,)), -1, False), (on(2, keepings=(1,)), 1, True),
+    (on(2, keepings=(1, 2)), -1, True),
+    (on(6, keepings=(3,)), -1, False), (on(6, keepings=(3,)), 1, True),
+])
+def test_the_preview_says_whether_tonights_work_leaves_the_next_reading_stuck(state: State, working: int,
+                                                                               expected: bool) -> None:
+    assert sticks_next(state, CAL, working) is expected
+
+
+@pytest.mark.parametrize("working", [1, -1])
+@pytest.mark.parametrize("before", [(), (2,), (1, 2)])
+def test_what_the_preview_says_is_what_the_next_reading_shows(before: tuple[int, ...], working: int) -> None:
+    tonight = on(3, keepings=before)
+    after = on(3, keepings=(*before, 3)) if working == 1 else on(3, keepings=before, released=(3,))
+    mark = chalk(replace(after, day=6), CAL)
+    assert mark is not None and mark.shown[-1].stuck is sticks_next(tonight, CAL, working)
+
+
+def test_with_no_water_nothing_is_chalked_or_previewed() -> None:
+    bare = Calendar(CAL.first_day, events=CAL.events)
+    assert chalk(on(13, keepings=(3,)), bare) is None
+    assert sticks_next(on(3), bare, 1) is None
+    assert hold_band(on(13, keepings=(3,)), bare, "stuck") == "moving"
+
+
+def test_a_forgetting_sticks_the_mark_as_a_keeping_does() -> None:
+    assert _shown(on(6, forgot=(3,)))[-1] == (50, True)
+    assert _shown(on(6, forgot=(3,), released=(4,)))[-1] == (52, False)
+
+
+def test_a_morning_slept_without_a_releasing_loosens_nothing() -> None:
+    stayed_up = replace(on(6, keepings=(3,)), slept=(5,))
+    assert _shown(stayed_up)[-1] == (50, True)

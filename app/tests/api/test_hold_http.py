@@ -1,0 +1,33 @@
+"""The water mark over HTTP: a new save's church door shows four moving readings, Wat's threading says beforehand that it
+sticks the next chalk, and once it is tied the next Saturday's reading repeats the number before it."""
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+
+from tests.api.test_back_room_http import VISIT, at_wat
+from tests.api.test_make_http import Save
+
+Maker = Callable[[int], TestClient]
+
+
+def test_a_new_save_shows_four_moving_readings(make_client: Maker) -> None:
+    chalk = Save(make_client).state()["chalk"]
+    assert [r["stuck"] for r in chalk["readings"]] == [False] * 4 and chalk["weeks_stuck"] == 0
+    inches = [r["inches"] for r in chalk["readings"]]
+    assert len(set(inches)) == 4, "a moving mark always shows a new number"
+
+
+def test_a_keeping_says_it_sticks_the_next_chalk_and_then_does(make_client: Maker) -> None:
+    save = at_wat(make_client)
+    save.send("serve", {"visit": VISIT, "condition": "keeping_slack", "remedy": "renew"})
+    while save.state()["slot"] != "night":
+        save.send("end_slot")
+    [work] = save.state()["night_work"]
+    assert work["sticks_mark"] is True
+    before = save.state()["chalk"]["readings"][-1]["inches"]
+    save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "grass"]})
+    while save.state()["weekday"] != "saturday":
+        state = save.state()
+        save.send("next" if state["counter"] is not None else "end_slot")
+    chalk = save.state()["chalk"]
+    assert chalk["readings"][-1] == {"inches": before, "stuck": True} and chalk["weeks_stuck"] == 1

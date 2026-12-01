@@ -68,13 +68,15 @@ def _when(o: Any, where: str) -> When | None:
 
 
 def when_from_data(data: Any, here: str) -> When:
-    """A `when`: on a beat's state, or on a patron's trust band."""
-    w = obj(data, here, ("is",), ("beat", "trust"))
-    if ("beat" in w) == ("trust" in w):
+    """A `when`: on a beat's state, a patron's trust band, or a band of the marsh's hold."""
+    w = obj(data, here, ("is",), ("beat", "trust", "hold"))
+    if sum(k in w for k in ("beat", "trust", "hold")) != 1:
         raise Fault(here, "conflicting_fields")
     states = texts(w["is"], at(here, "is"), 1)
     if "trust" in w:
         return When(None, states, trust=text(w["trust"], at(here, "trust")))
+    if "hold" in w:
+        return When(None, states, hold=text(w["hold"], at(here, "hold")))
     return When(text(w["beat"], at(here, "beat")), states)
 
 

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 87,
+  "save_id": 11,
   "commands": 5,
   "day": 2,
   "month": 2,
@@ -280,6 +280,27 @@
    "sleep_band": 0,
    "memories_spent": 0,
    "next_memory": null
+  },
+  "chalk": {
+   "readings": [
+    {
+     "inches": 52,
+     "stuck": false
+    },
+    {
+     "inches": 54,
+     "stuck": false
+    },
+    {
+     "inches": 56,
+     "stuck": false
+    },
+    {
+     "inches": 58,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0
   },
   "you": {
    "name": null,

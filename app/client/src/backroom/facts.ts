@@ -43,6 +43,19 @@ function plural(n: number, one: string): string {
   return `${n} ${n === 1 ? one : `${one}s`}`;
 }
 
+/** What a night's work does to the water mark at the next chalk, from the API's `sticks_mark`, so the Assessor's
+ * ladder is seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still
+ * does. */
+export function markText(sticks: boolean | null, releasing: boolean): string | null {
+  if (sticks === null) return null;
+  if (releasing) return sticks ? 'The water mark still sticks at the next chalk' : 'The water mark moves at the next chalk';
+  return sticks ? 'The water mark sticks at the next chalk' : 'The water mark still moves at the next chalk';
+}
+
+function priced(parts: (string | null)[]): string {
+  return parts.filter((p) => p !== null).join(' · ');
+}
+
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   const renewal = ring.renewal;
   if (renewal === null || ring.holds_through === null) return null;
@@ -52,7 +65,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     title: ring.name,
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
-    price: `${takesText(renewal.hours)} · costs ${plural(renewal.years, 'year')}`,
+    price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false)]),
     workable: renewal.workable,
     guided: costs.years_spent === 0,
   };
@@ -99,7 +112,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: `${takesText(work.hours)} · costs ${plural(work.years, 'year')}`,
+    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
     years: work.years,
     workable: work.workable,
   };
@@ -122,7 +135,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: "Takes the night · You'll sleep through tomorrow morning",
+    price: priced(['Takes the night', "You'll sleep through tomorrow morning", markText(work.sticks_mark, true)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
   };
