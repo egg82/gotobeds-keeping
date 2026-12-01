@@ -459,8 +459,8 @@ The count is derived, never stored: a base, plus each listed child whose `stands
 read. It is shown from the count day on and must not change after it, so each child's `stands` may name only beats in
 settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
 The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
-counted standing whose walk home did. Cobb counts on Thursday 23 April, a day nobody plays yet, so the count lands on
-the next played day's plaque, the way his other unplayed visits do.
+counted standing whose walk home did. Cobb counts on Thursday 23 April, the day of Wat's third visit, so the count is on
+that day's plaque; were the day unplayed, it would land on the next played day's, the way his other unplayed visits do.
 
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
 sent to Saltcote adds one to the count the endings read (#104): that is Wat's fourth visit's result, `kit_to_saltcote`,
