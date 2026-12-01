@@ -10,6 +10,7 @@ accounts = Table(
     "accounts", metadata,
     Column("id", BigInteger, Identity(always=True), primary_key=True),
     Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("next_save_number", Integer, nullable=False, server_default="1"),
 )
 
 sessions = Table(
@@ -38,7 +39,9 @@ saves = Table(
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("commands", Integer, nullable=False),
     Column("release", Integer, nullable=False),
+    Column("number", Integer, nullable=True),
     Index("saves_account_id_created_at", "account_id", "created_at", "id"),
+    Index("saves_account_id_number", "account_id", "number", unique=True),
 )
 
 tries = Table(

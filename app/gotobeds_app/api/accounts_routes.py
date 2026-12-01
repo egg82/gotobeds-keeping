@@ -3,9 +3,10 @@
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel
 
+from ..saves.interface import MAX_SAVES
 from .errors import RATE_LIMITED, ApiError, ErrorBody
 from .replay import ReplayRoute
-from .save_views import SaveInfo
+from .save_views import SaveInfo, account_infos
 from .session import COOKIE, Account, Svc, client_address, set_cookie
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["accounts"])
@@ -76,4 +77,7 @@ def join_preview(body: JoinBody, request: Request, svc: Svc) -> JoinPreview:
     """What `join` with this code would move, changing nothing: the code stays usable. The answers `join` gives for a
     bad or expired code (400 `bad_code`) and for too many saves together (409 `join_refused`, nothing moves). It counts
     a code guess against the client like `join` does, so past the limit the answer is 429 `rate_limited`."""
-    raise NotImplementedError
+    seen = svc.accounts.preview(request.cookies.get(COOKIE) or None, body.code, client_address(request))
+    moving = [] if seen.here is None or seen.here == seen.there else account_infos(svc, seen.here)
+    return JoinPreview(here=moving, there=account_infos(svc, seen.there), max_saves=MAX_SAVES,
+                       same_account=seen.here == seen.there)

@@ -1,21 +1,11 @@
 """Smoke tests of the saves and accounts routes against a real Postgres: every entry point once, plus the cookie and
 Origin rules. The services' own behaviour is the contract suites'."""
-from collections.abc import Generator
-
 import pytest
 from fastapi.testclient import TestClient
 
 from gotobeds_app.api.app import create_app
-from tests.db.impl_fixture import Stepped
 
 ORIGIN = {"Origin": "https://testserver"}
-
-
-@pytest.fixture
-def app_client(impl_url: str, impl_clock: Stepped, monkeypatch: pytest.MonkeyPatch) -> Generator[TestClient]:
-    monkeypatch.setenv("DATABASE_URL", impl_url)
-    with TestClient(create_app(impl_clock), base_url="https://testserver") as client:
-        yield client
 
 
 def second_browser(first: TestClient) -> TestClient:

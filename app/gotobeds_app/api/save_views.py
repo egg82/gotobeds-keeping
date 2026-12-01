@@ -5,7 +5,10 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
-from .day_views import MarkView
+from .. import engine
+from ..saves.interface import Info, NotFound, Stored, Unavailable
+from ..services import Services
+from .day_views import MarkView, day_view
 
 
 class SaveSummary(BaseModel):
@@ -33,3 +36,46 @@ class SaveInfo(BaseModel):
     commands: int
     summary: SaveSummary | None
     """None only when a newer build last wrote the save and this one cannot replay it; the page shows its number alone."""
+
+
+def replayed(stored: Stored, world: engine.World) -> engine.State:
+    """The state the stored log gives. A log the current rules refuse is a defect in a rules change, not the player's:
+    it raises, and the request answers 500."""
+    try:
+        return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.commands], world)
+    except engine.Refused as refused:
+        raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
+
+
+def save_info(info: Info, summary: SaveSummary | None) -> SaveInfo:
+    return SaveInfo(save_id=info.save_id, number=info.number, created_at=info.created_at, updated_at=info.updated_at,
+                    commands=info.commands, summary=summary)
+
+
+def summary_of(state: engine.State, world: engine.World) -> SaveSummary:
+    today = day_view(world.calendar.facts(state.day))
+    return SaveSummary(day=today.day, weekday=today.weekday, day_of_month=today.day_of_month, month=today.month,
+                       feast=today.feast, village_names=today.village_names)
+
+
+def summarised(svc: Services, account_id: int, info: Info) -> SaveInfo:
+    """The save with its summary, replayed from its log. A save a newer build last wrote cannot be replayed here and
+    has no summary; any other failure is the caller's."""
+    try:
+        stored = svc.saves.load(account_id, info.save_id)
+    except Unavailable as unavailable:
+        if unavailable.reason != "newer_build":
+            raise
+        return save_info(info, None)
+    return save_info(stored.info, summary_of(replayed(stored, svc.world), svc.world))
+
+
+def account_infos(svc: Services, account_id: int) -> list[SaveInfo]:
+    """The account's live saves, oldest first, each with its summary; one deleted while the list is read is left out."""
+    found: list[SaveInfo] = []
+    for info in svc.saves.list(account_id):
+        try:
+            found.append(summarised(svc, account_id, info))
+        except NotFound:
+            continue
+    return found

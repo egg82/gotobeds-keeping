@@ -32,6 +32,10 @@ class Info:
 
     save_id: int
     """Unique across accounts; stable for the save's life, including across a join."""
+    number: int
+    """Within the account, from 1: given when the save is made and never given again, so a deleted save's number is
+    not reused. Stable while the save stays in its account. A join gives the saves that move the next numbers of the
+    account they join, in their old number order, after that account's own."""
     created_at: datetime
     updated_at: datetime
     """When its log last grew, or when it was made."""
@@ -85,7 +89,7 @@ class Saves(Protocol):
         ...
 
     def list(self, account_id: int) -> list[Info]:
-        """The account's live saves, oldest first."""
+        """The account's live saves, oldest first (by `number`)."""
         ...
 
     def load(self, account_id: int, save_id: int) -> Stored:
@@ -98,7 +102,8 @@ class Saves(Protocol):
         ...
 
     def delete(self, account_id: int, save_id: int) -> None:
-        """Removes the save for good. NotFound."""
+        """Removes the save for good, the account's last one too: an account with no save stays (docs/decisions.md, "The
+        account is the browser"). NotFound."""
         ...
 
 

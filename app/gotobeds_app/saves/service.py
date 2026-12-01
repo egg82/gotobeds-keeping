@@ -6,9 +6,9 @@ route class can replay it or answer 503 (db/failover.py)."""
 
 import logging
 import secrets
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
-from sqlalchemy import Engine
+from sqlalchemy import Connection, Engine
 
 from .. import logs
 from ..clock import Clock
@@ -21,7 +21,8 @@ log = logging.getLogger("gotobeds.saves")
 
 
 def _info(record: rows.SaveRecord) -> Info:
-    return Info(save_id=record.id, created_at=record.created_at, updated_at=record.updated_at,
+    assert record.number is not None
+    return Info(save_id=record.id, number=record.number, created_at=record.created_at, updated_at=record.updated_at,
                 commands=record.commands)
 
 
@@ -45,13 +46,26 @@ class PgSaves:
         logs.info(log, "save.created", account=account_id, save=record.id)
         return _info(record)
 
-    def list(self, account_id: int) -> list[Info]:
+    def _numbered[T](self, account_id: int, read: Callable[[Connection], T], whole: Callable[[T], bool]) -> T:
+        """`read`'s answer once every save in it has a number. A save a build older than the numbers wrote has none:
+        the first reader to meet one numbers the account's, under its lock, and reads again."""
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            return [_info(r) for r in rows.of_account(conn, account_id)]
+            found = read(conn)
+        if whole(found):
+            return found
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            account_rows.lock_accounts(conn, {account_id})
+            rows.number_unnumbered(conn, account_id)
+            return read(conn)
+
+    def list(self, account_id: int) -> list[Info]:
+        found = self._numbered(account_id, lambda c: rows.of_account(c, account_id),
+                               lambda rs: all(r.number is not None for r in rs))
+        return [_info(r) for r in found]
 
     def load(self, account_id: int, save_id: int) -> Stored:
-        with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            found = rows.with_commands(conn, account_id, save_id)
+        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id),
+                               lambda f: f is None or f[0].number is not None)
         if found is None:
             raise NotFound()
         record, commands = found
@@ -66,6 +80,9 @@ class PgSaves:
             held = rows.lock(conn, account_id, save_id)
             if held is None:
                 raise NotFound()
+            if held.number is None:
+                rows.number_unnumbered(conn, account_id)
+                held = rows.lock(conn, account_id, save_id) or held
             if held.release > self._release:
                 raise Unavailable("newer_build")
             if held.commands != after:

@@ -12,6 +12,13 @@ def create_account(conn: Connection, now: datetime) -> int:
     return int(conn.execute(insert(accounts).values(created_at=now).returning(accounts.c.id)).scalar_one())
 
 
+def take_number(conn: Connection, account_id: int) -> int:
+    """The next save number of the account, which never comes again; hold the account's row (`lock_accounts`) first."""
+    return int(conn.execute(update(accounts).where(accounts.c.id == account_id)
+                            .values(next_save_number=accounts.c.next_save_number + 1)
+                            .returning(accounts.c.next_save_number - 1)).scalar_one())
+
+
 def insert_session(conn: Connection, account_id: int, token_hash: bytes, now: datetime) -> int:
     return int(conn.execute(insert(sessions).values(account_id=account_id, token_hash=token_hash, created_at=now)
                             .returning(sessions.c.id)).scalar_one())
@@ -34,8 +41,10 @@ def move_sessions(conn: Connection, from_id: int, to_id: int) -> None:
 
 
 def move_saves(conn: Connection, from_id: int, to_id: int) -> int:
-    """Every save of one account becomes the other's, ids unchanged; how many moved."""
-    return conn.execute(update(saves).where(saves.c.account_id == from_id).values(account_id=to_id)).rowcount
+    """Every save of one account becomes the other's, ids unchanged and numbers cleared (db/saves.py `renumber` gives
+    them the new account's); how many moved."""
+    return conn.execute(update(saves).where(saves.c.account_id == from_id)
+                        .values(account_id=to_id, number=None)).rowcount
 
 
 def delete_account(conn: Connection, account_id: int) -> None:

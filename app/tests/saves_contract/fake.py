@@ -7,8 +7,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from gotobeds_app.accounts.interface import (CODE_TTL_S, BadCode, Joined, JoinPreview, JoinRefused,
-                                          NewAccount, NewCode)
+from gotobeds_app.accounts.interface import (CODE_TTL_S, CODES_PER_ACCOUNT, BadCode, Joined, JoinPreview, JoinRefused,
+                                          NewAccount, NewCode, RateLimited)
 from gotobeds_app.clock import Clock
 from gotobeds_app.saves.interface import (MAX_SAVES, Command, Info, NotFound, Stale, Stored, TooManySaves,
                                           Unavailable)
@@ -23,6 +23,7 @@ class Rec:
     created: datetime
     updated: datetime
     release: int = 0
+    number: int = 0
     commands: list[Command] = field(default_factory=list[Command])
 
 
@@ -40,6 +41,13 @@ class Store:
     codes: dict[str, Code] = field(default_factory=dict[str, Code])
     accounts: int = 0
     next_save: int = 100
+    numbers: dict[int, int] = field(default_factory=dict[int, int])
+    code_makes: dict[int, int] = field(default_factory=dict[int, int])
+
+
+def _next(s: Store, account_id: int) -> int:
+    s.numbers[account_id] = s.numbers.get(account_id, 0) + 1
+    return s.numbers[account_id]
 
 
 class FakeSaves:
@@ -48,7 +56,7 @@ class FakeSaves:
 
     def _info(self, sid: int) -> Info:
         r = self.s.saves[sid]
-        return Info(sid, r.created, r.updated, len(r.commands))
+        return Info(sid, r.number, r.created, r.updated, len(r.commands))
 
     def _own(self, account_id: int, sid: int) -> Rec:
         r = self.s.saves.get(sid)
@@ -62,7 +70,7 @@ class FakeSaves:
                 raise TooManySaves()
             sid, self.s.next_save = self.s.next_save, self.s.next_save + 7
             now = self.clock()
-            self.s.saves[sid] = Rec(account_id, secrets.randbelow(2**63), now, now)
+            self.s.saves[sid] = Rec(account_id, secrets.randbelow(2**63), now, now, number=_next(self.s, account_id))
             return self._info(sid)
 
     def list(self, account_id: int) -> list[Info]:
@@ -117,6 +125,9 @@ class FakeAccounts:
 
     def code(self, account_id: int) -> NewCode:
         with self.s.lock:
+            self.s.code_makes[account_id] = self.s.code_makes.get(account_id, 0) + 1
+            if self.s.code_makes[account_id] > CODES_PER_ACCOUNT:
+                raise RateLimited("code_made", 1)
             self.s.codes = {k: v for k, v in self.s.codes.items() if v.account != account_id}
             raw = "".join(secrets.choice(ALPHABET) for _ in range(8))
             self.s.codes[raw] = Code(account_id, self.clock().timestamp() + CODE_TTL_S)
@@ -132,8 +143,9 @@ class FakeAccounts:
             mine = [i for i, r in self.s.saves.items() if r.account == old and old != target]
             if len(mine) + sum(r.account == target for r in self.s.saves.values()) > MAX_SAVES:
                 raise JoinRefused()
-            for i in mine:
+            for i in sorted(mine, key=lambda i: self.s.saves[i].number):
                 self.s.saves[i].account = target
+                self.s.saves[i].number = _next(self.s, target)
             self.s.codes = {k: v for k, v in self.s.codes.items() if v is not entry}
             if old is None:
                 return Joined(target, 0, self._session(target))
@@ -141,4 +153,13 @@ class FakeAccounts:
             return Joined(target, len(mine), None)
 
     def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
-        raise NotImplementedError
+        with self.s.lock:
+            entry = self.s.codes.get("".join(ch for ch in code.upper() if ch.isalnum()))
+            if entry is None or entry.expires < self.clock().timestamp():
+                raise BadCode()
+            here = self.s.sessions.get(token) if token else None
+            if here is not None and here != entry.account and (
+                    sum(r.account == here for r in self.s.saves.values())
+                    + sum(r.account == entry.account for r in self.s.saves.values()) > MAX_SAVES):
+                raise JoinRefused()
+            return JoinPreview(here, entry.account)

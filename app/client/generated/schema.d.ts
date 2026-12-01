@@ -109,7 +109,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Saves */
+        /**
+         * List Saves
+         * @description The account's saves, oldest first, each with its number and its in-game date from replaying its log.
+         */
         get: operations["list_saves_api_saves_get"];
         put?: never;
         /**
@@ -138,7 +141,11 @@ export interface paths {
         get: operations["get_save_api_saves__save_id__get"];
         put?: never;
         post?: never;
-        /** Delete Save */
+        /**
+         * Delete Save
+         * @description Removes the save for good, the account's last one included: the account stays (docs/decisions.md, "The account
+         *     is the browser").
+         */
         delete: operations["delete_save_api_saves__save_id__delete"];
         options?: never;
         head?: never;
