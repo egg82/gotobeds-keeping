@@ -4,7 +4,7 @@ open. The reasons and their
 `where` paths: `content/__init__.py`. The simulator checks the same rule on the dates a run reaches
 (`sim/deadlines.py`)."""
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
 from ..engine import SLACK_DAYS, Calendar, Content, Slot, Visit
 from .problem import Problem
@@ -15,14 +15,19 @@ YEARS = 3
 
 def acting_slots(visit: Visit) -> tuple[Slot, ...]:
     """The slots a commission of `visit` can be concluded in: serving and handing over are free in any slot, but a ring
-    it owes is threaded at night."""
-    return (Slot.NIGHT,) if any(r.works is not None for r in visit.on_outcome.values()) else tuple(Slot)
+    it owes is threaded, and a keeping it owes released, at night."""
+    night = any(r.works is not None or r.releases is not None for r in visit.on_outcome.values())
+    return (Slot.NIGHT,) if night else tuple(Slot)
 
 
-def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: tuple[Slot, ...]) -> bool:
-    """Some slot of `slots` is open from `start` (a day and slot) through the end of `last_day`."""
+def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: tuple[Slot, ...],
+            shut: Callable[[int, Slot], bool] | None = None) -> bool:
+    """Some slot of `slots` is open from `start` (a day and slot) through the end of `last_day`. `shut` says whether a
+    slot is closed: the calendar's own closings by default; the simulator passes the engine's `is_shut`, which adds the
+    mornings a releasing sleeps through."""
     day, first = start
-    return any(not calendar.is_closed(d, s) for d in range(day, last_day + 1) for s in slots
+    closed = shut if shut is not None else calendar.is_closed
+    return any(not closed(d, s) for d in range(day, last_day + 1) for s in slots
                if d > day or list(Slot).index(s) >= list(Slot).index(first))
 
 

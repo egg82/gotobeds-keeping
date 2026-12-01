@@ -263,6 +263,8 @@ brought. A slept-through morning is shut the way a slot the calendar closes is, 
 open asks both (`slots.is_shut`): it has no hours, it passes on its own, and its visitors come in the afternoon
 instead, ahead of the afternoon's own, so nothing is lost unannounced. A releasing that leaves nothing held ends the
 keeping and takes its ring off the wall; a partial one, "like letting out a hem" (story bible, Abner), leaves it hanging.
+For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
+does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
 
 The puzzle is the mock-up's: charms come off a ring one at a time, the cord closes up behind each so neighbours change,
 and each subject's fate settles for good the first time the cord stops holding it, freed or lost. Each charm off is an
