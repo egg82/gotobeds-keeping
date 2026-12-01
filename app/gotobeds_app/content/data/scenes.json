@@ -37,5 +37,5 @@
   {"id": "abner_terms_nothing", "cast": ["abner"], "lines": ["abner_terms_nothing"], "when": {"terms": "abner", "is": ["nothing"]}, "source": "draft"},
   {"id": "hob_sweet_churn", "cast": ["hob"], "lines": ["hob_in_for_syrup", "hob_churn_sweet", "hob_wat_next_door"], "when": [{"beat": "wat_kit_renewal", "is": ["kit_kept"]}, {"hold": "spread", "is": ["near"]}], "source": "bible"},
   {"id": "hob_follows_abner", "cast": ["hob"], "lines": ["hob_after_milking", "hob_sees_abner", "hob_never_asked"], "when": {"trust": "abner", "is": ["wary", "even"]}, "source": "bible"},
-  {"id": "amos_pear", "cast": ["amos"], "lines": ["amos_brings_pear", "amos_ebba_pears", "amos_back_to_church"], "source": "bible"}
+  {"id": "amos_pear", "cast": ["amos"], "lines": ["amos_brings_pear", "amos_ebba_pears", "amos_ebba_saying", "amos_back_to_church"], "source": "bible"}
 ]

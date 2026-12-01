@@ -336,5 +336,6 @@
   {"id": "hob_never_asked", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I've never asked him where they're going. It isn't a thing you ask a man."},
   {"id": "amos_brings_pear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Amos Rook comes across from the church with a pear in his coat pocket and sets it down by the scales."},
   {"id": "amos_ebba_pears", "speaker": "amos", "mood": "neutral", "source": "bible", "text": "Ebba liked a pear at this time of year, so I brought her one every autumn. I don't see why I should stop now."},
+  {"id": "amos_ebba_saying", "speaker": "amos", "mood": "neutral", "source": "bible", "text": "She used to say the marsh only keeps what somebody's clutching. Never could work out who she meant."},
   {"id": "amos_back_to_church", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He leaves it there and goes back across the street to the church."}
 ]
