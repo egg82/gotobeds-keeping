@@ -2,12 +2,12 @@
 never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
 asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
 terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
-(`endings/pick.py`). A
+(`endings/pick.py`), and for one on `fiction`, on the colouring of the ending reached when it carries that fiction. A
 `when` of several conditions holds while every one does."""
 
 from ..content import When
 from ..counter.terms import last_kind
-from ..endings.pick import door_state, ending_state
+from ..endings.pick import door_state, ending_state, fiction_state
 from ..marsh.hold import hold_band
 from ..standing.patrons import asking, band
 from ..state import State
@@ -35,6 +35,8 @@ def _at(state: State, world: World, c: When) -> str:
         return ending_state(state, world, c.ending)
     if c.door is not None:
         return door_state(state, world, c.door)
+    if c.fiction is not None:
+        return fiction_state(state, world, c.fiction)
     if c.hold is not None:
         return hold_band(state, world, c.hold)
     if c.trust is not None:

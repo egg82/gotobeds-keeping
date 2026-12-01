@@ -14,8 +14,10 @@ class When:
     With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
     (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
-    with one of them at the door in its last scene. Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending` and
-    `door` is set; `also` holds further conditions, all of which must hold too."""
+    with one of them at the door in its last scene. With `fiction` set, `states` name colourings: the beat comes only once
+    the ending reached carries that fiction (`EndingType.fiction`), coloured so, whichever ending it is. Exactly one of
+    `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door` and `fiction` is set; `also` holds further conditions, all
+    of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -32,9 +34,16 @@ class When:
     """The ending whose colouring `states` names, or None."""
     door: str | None = None
     """The ending whose patron at the door `states` names, or None."""
+    fiction: str | None = None
+    """The fiction (`FICTIONS`) the ending reached must carry for `states` to name its colouring, or None."""
+
+    @property
+    def on_ending(self) -> bool:
+        """This condition, without `also`, keys on the ending reached: its colouring, its door or its fiction."""
+        return self.ending is not None or self.door is not None or self.fiction is not None
 
     @property
     def conditions(self) -> tuple["When", ...]:
         """This condition without `also`, then each of `also`."""
         return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
-                     door=self.door), *self.also)
+                     door=self.door, fiction=self.fiction), *self.also)

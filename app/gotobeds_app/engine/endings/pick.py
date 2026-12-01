@@ -15,7 +15,8 @@ The ending is fixed on `State.ending` by the first command that reaches it (`fix
 day never changes an ending already shown.
 
 Content keys a scene on the ending through a `when` on `ending` (`ending_state`), naming colourings (`colour.py`), and
-on the patron at its door through a `when` on `door` (`door_state`)."""
+on the patron at its door through a `when` on `door` (`door_state`), and on what is true in its world, whichever ending
+it is, through a `when` on `fiction` (`fiction_state`)."""
 
 from dataclasses import replace
 
@@ -115,3 +116,13 @@ def door_state(state: State, world: World, ending_id: str) -> str:
     if reached is None or reached.id != ending_id:
         return UNREACHED
     return reached.door or NO_DOOR
+
+
+def fiction_state(state: State, world: World, fiction: str) -> str:
+    """Where a `when` on `fiction` stands: the colouring of the ending reached when its content carries `fiction`, else
+    `UNREACHED`."""
+    reached, endings = ending(state, world), world.content.endings
+    if reached is None or endings is None:
+        return UNREACHED
+    carried = any(e.id == reached.id and fiction in e.fiction for e in endings.endings)
+    return reached.colouring if carried else UNREACHED
