@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from .. import engine
+from ... import engine
 
 
 class PersonView(BaseModel):

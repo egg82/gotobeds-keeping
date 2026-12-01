@@ -3,7 +3,7 @@ each now and after; nothing outside the afternoon."""
 from dataclasses import replace
 
 from gotobeds_app.api.play_views import state_view
-from gotobeds_app.api.source_views import SourcingView, sourcing_view
+from gotobeds_app.api.views.sourcing import SourcingView, sourcing_view
 from gotobeds_app.engine import Open, Source, apply
 
 from tests.source_contract import build as sb

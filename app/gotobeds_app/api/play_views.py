@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .source_views import SourcingView, sourcing_view
+from .views.sourcing import SourcingView, sourcing_view
 from .back_room_views import CostsView, NightWorkView, RingView, TrustView, costs_view, night_work_view, trust_view, wall_view
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view

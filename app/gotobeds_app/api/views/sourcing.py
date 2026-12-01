@@ -3,8 +3,8 @@ what it brings, what it takes in kind, its hours and what the shop holds of each
 
 from pydantic import BaseModel
 
-from .. import engine
-from .item_views import CounterRemedyView, HoldingView, IngredientView, holding_view
+from ... import engine
+from .items import CounterRemedyView, HoldingView, IngredientView, holding_view
 
 
 class BringView(BaseModel):

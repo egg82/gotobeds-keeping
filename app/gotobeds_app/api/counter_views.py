@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from .day_views import DayView, day_view
-from .item_views import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
+from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
 
 
