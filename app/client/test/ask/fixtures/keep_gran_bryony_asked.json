@@ -9,6 +9,8 @@
   "feast": null,
   "village_names": [],
   "moon": "waxing_crescent",
+  "season": "thaw",
+  "weather": null,
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -30,7 +32,9 @@
      "village_names": [],
      "moon": "waxing_gibbous",
      "events": [],
-     "closed": []
+     "closed": [],
+     "season": "thaw",
+     "weather": null
     },
     "owes": null,
     "works": "gran",
@@ -80,6 +84,7 @@
     "hours": 1
    }
   ],
+  "sourcing": [],
   "wall": [
    {
     "ring": "kit",
@@ -110,7 +115,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "is_due": false,
     "holds_through": {
@@ -130,7 +137,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "renewal": null
    }
@@ -149,7 +158,9 @@
      "village_names": [],
      "moon": "waxing_gibbous",
      "events": [],
-     "closed": []
+     "closed": [],
+     "season": "thaw",
+     "weather": null
     },
     "hours": 6,
     "years": 3,

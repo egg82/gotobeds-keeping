@@ -15,6 +15,8 @@
    "Carter"
   ],
   "moon": "waning_gibbous",
+  "season": "harvest",
+  "weather": null,
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
@@ -44,6 +46,7 @@
    }
   ],
   "recipes": [],
+  "sourcing": [],
   "wall": [
    {
     "ring": "kit",
@@ -66,7 +69,9 @@
      "village_names": [],
      "moon": "waning_crescent",
      "events": [],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "is_due": false,
     "holds_through": {
@@ -86,7 +91,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "renewal": null
    }

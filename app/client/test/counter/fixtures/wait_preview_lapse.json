@@ -10,7 +10,9 @@
    "village_names": [],
    "moon": "waxing_gibbous",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 30,
@@ -29,7 +31,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 31,
@@ -40,7 +44,9 @@
    "village_names": [],
    "moon": "waning_gibbous",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
   },
   {
    "day": 32,
@@ -59,7 +65,9 @@
      "hour": 10
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
   },
   {
    "day": 33,
@@ -78,7 +86,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
   }
  ],
  "arrives": {
@@ -98,7 +108,9 @@
     "hour": null
    }
   ],
-  "closed": []
+  "closed": [],
+  "season": "thaw",
+  "weather": null
  },
  "due": [
   {

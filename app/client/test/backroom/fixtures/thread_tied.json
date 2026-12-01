@@ -9,6 +9,8 @@
   "feast": null,
   "village_names": [],
   "moon": "waning_crescent",
+  "season": "winter",
+  "weather": "fog",
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
@@ -38,7 +40,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": null
     },
     "owes": null,
     "works": null,
@@ -69,6 +73,7 @@
    }
   ],
   "recipes": [],
+  "sourcing": [],
   "wall": [
    {
     "ring": "kit",
@@ -99,7 +104,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "is_due": false,
     "holds_through": {
@@ -119,7 +126,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "renewal": null
    }
