@@ -40,12 +40,12 @@ def test_the_afternoon_offers_the_sleep_tea_with_its_hours_and_making_it_moves_t
     save.send("next")
     afternoon = save.send("end_slot").json()["state"]
     assert afternoon["recipes"] == [{
-        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 1,
+        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],
     }]
     made = save.send("make", {"recipe": "sleep_tea"}).json()
     assert (made["said"], made["meets"], made["passed"]) == ([], None, [])
-    assert made["state"]["hours_left"] == afternoon["hours_left"] - 1
+    assert made["state"]["hours_left"] == afternoon["hours_left"] - 2
     assert [(s["id"], s["kind"], s["count"]) for s in made["state"]["stock"]] == [
         ("bottled_stock", "remedy", 1), ("reed_salve", "remedy", 1), ("sleep_tea", "remedy", 1)]
     assert made["state"]["recipes"] == []

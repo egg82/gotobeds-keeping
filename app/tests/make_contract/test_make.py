@@ -1,5 +1,9 @@
 """Make: refusal order, what a success spends and takes, and the kept-input rule."""
-from gotobeds_app.engine import EndSlot, Make, State, Wait, apply
+from dataclasses import replace
+
+from gotobeds_app.engine import EndSlot, Make, State, Wait, apply, hours_now, makeable
+
+from gotobeds_app.api.stock_views import recipes_view
 
 from tests.make_contract import build as mb
 from tests.visits_contract import build as vb
@@ -115,3 +119,43 @@ def test_make_changes_nothing_but_stock_hours_and_turn() -> None:
 def test_make_is_not_a_slot_change() -> None:
     state = apply(day_one(), EndSlot(), W)
     assert apply(state, Make("r_tonic"), W).slot == state.slot
+
+
+def test_hours_fall_with_times_made_and_the_last_entry_holds() -> None:
+    state = replace(day_one(), hours_left=20)
+    spent: list[int] = []
+    for _ in range(4):
+        after = apply(state, Make("r_mastery"), W)
+        spent.append(state.hours_left - after.hours_left)
+        state = after
+    assert spent == [3, 2, 1, 1]
+    assert dict(state.made) == {"r_mastery": 4}
+
+
+def test_the_hours_shown_are_those_the_make_is_refused_on() -> None:
+    state = day_one()
+    state = apply(state, Wait(state.hours_left - 2), W)
+    mb.refuses(state, Make("r_mastery"), W, "not_enough_hours")
+    assert all(r.id != "r_mastery" for r in makeable(state, W))
+
+
+def test_a_make_that_stops_on_a_kept_input_does_not_count() -> None:
+    after = apply(day_one(), Make("r_kept"), W)
+    assert after.made == ()
+
+
+def test_each_recipe_counts_by_itself() -> None:
+    state = apply(apply(replace(day_one(), hours_left=20), Make("r_mastery"), W), Make("r_tonic"), W)
+    assert state.made == (("r_mastery", 1), ("r_tonic", 1))
+    assert hours_now(state, W.content.recipes[0]) == 2
+
+
+def test_the_listing_the_page_draws_states_the_hours_the_next_make_costs() -> None:
+    def shown(state: State) -> int:
+        return next(r.hours for r in recipes_view(state, W) if r.id == "r_mastery")
+
+    state = replace(day_one(), hours_left=20)
+    first = shown(state)
+    after = apply(state, Make("r_mastery"), W)
+    assert (first, shown(after)) == (3, 2)
+    assert shown(after) == after.hours_left - apply(after, Make("r_mastery"), W).hours_left

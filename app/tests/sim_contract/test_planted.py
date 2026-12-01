@@ -129,8 +129,14 @@ def _made(log: tuple[Command, ...], recipe: str) -> tuple[State, State, Recipe, 
 def test_a_make_that_spends_other_hours_than_shown_goes_red():
     before, after, shown, world = _made((EndSlot(),), "sleep_tea")
     assert check_make(before, after, shown, world) == []
-    assert check_make(before, after, replace(shown, hours=shown.hours + 1), world)
+    assert check_make(before, after, replace(shown, hours=(shown.hours[0] + 1,)), world)
     assert check_make(before, replace(after, stock=before.stock), shown, world)
+    assert check_make(before, replace(after, made=before.made), shown, world)
+
+
+def test_a_make_whose_next_hours_rise_goes_red():
+    before, after, shown, world = _made((EndSlot(),), "sleep_tea")
+    assert check_make(before, after, replace(shown, hours=(1, 2)), world)
 
 
 def test_a_make_that_changes_a_kept_input_goes_red():
@@ -143,7 +149,7 @@ def test_a_make_that_changes_a_kept_input_goes_red():
 
 def test_a_make_listed_with_the_wrong_hours_fails_a_run(monkeypatch: pytest.MonkeyPatch):
     def wrong(state: State, world: World) -> tuple[Recipe, ...]:
-        return tuple(replace(r, hours=r.hours + 1) for r in makeable(state, world))
+        return tuple(replace(r, hours=(r.hours[0] + 1,)) for r in makeable(state, world))
     monkeypatch.setattr("gotobeds_app.sim.step.makeable", wrong)
     run = play(library(), 1, "diligent", 8)
     assert [f.violation.invariant for f in run.failures] == ["make_shown"]

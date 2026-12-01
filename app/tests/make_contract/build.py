@@ -3,7 +3,7 @@ the visits calendar of `visits_contract.build` closes day 3's morning and day 4'
 
 Stock on day one: salt 3, dew 5, fern 2 (kept), moss 0; tea 1, tonic 0, balm 0, draught 2 (override with `on_hand`).
 Recipes: r_tonic (salt 2 + dew 1, 2 hours, makes tonic, known day 1 morning), r_late (dew 1, makes balm, known from day 2
-afternoon), r_kept (fern 1 + dew 1, kept input: nothing made), r_bighours (moss 1, 99 hours), r_salt9 (salt 9)."""
+afternoon), r_kept (fern 1 + dew 1, kept input: nothing made), r_bighours (moss 1, 99 hours), r_salt9 (salt 9), r_mastery (dew 1, hours 3 then 2 then 1 by times made)."""
 from typing import Any
 
 from gotobeds_app.engine import Command, Refused, State, World, apply, content_from_data
@@ -17,7 +17,7 @@ def _line(ident: str) -> dict[str, Any]:
     return {"id": ident, "speaker": "shop", "mood": "neutral", "text": ident, **SRC}
 
 
-def _recipe(ident: str, inputs: dict[str, int], hours: int, makes: str, day: int = 1, slot: str = "morning",
+def _recipe(ident: str, inputs: dict[str, int], hours: int | list[int], makes: str, day: int = 1, slot: str = "morning",
             unchanged: str | None = None) -> dict[str, Any]:
     recipe: dict[str, Any] = {"id": ident, "inputs": inputs, "hours": hours, "makes": makes,
                               "known_from": {"day": day, "slot": slot}, **SRC}
@@ -67,6 +67,7 @@ def content_data(on_hand: dict[str, int] | None = None) -> dict[str, Any]:
             _recipe("r_kept", {"fern": 1, "dew": 1}, 1, "balm", unchanged="l_unch"),
             _recipe("r_bighours", {"moss": 1}, 99, "balm"),
             _recipe("r_salt9", {"salt": 9}, 1, "balm"),
+            _recipe("r_mastery", {"dew": 1}, [3, 2, 1], "balm"),
         ],
         "lines": [_line(x) for x in ("l_req", "l_out", "l_prom", "l_unch")],
         "visits": [

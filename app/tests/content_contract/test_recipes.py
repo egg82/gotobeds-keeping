@@ -27,9 +27,14 @@ def kept_recipe() -> Data:
 
 def test_a_sound_recipe_parses_to_its_fields() -> None:
     recipe = content(kept_recipe()).recipes[0]
-    assert recipe == Recipe(id="balm", inputs=(("mint", 1), ("fern", 1)), hours=2, makes="balm",
+    assert recipe == Recipe(id="balm", inputs=(("mint", 1), ("fern", 1)), hours=(2,), makes="balm",
                             unchanged="shop_unchanged", known_day=1, known_slot=Slot.AFTERNOON, source="draft")
     assert listing(kept_recipe()) == []
+
+
+def test_hours_by_times_made_parse_as_a_list_that_may_hold_steady() -> None:
+    d = put(kept_recipe(), ("recipes", 0, "hours"), [3, 2, 2, 1])
+    assert content(d).recipes[0].hours == (3, 2, 2, 1)
 
 
 def test_a_recipe_without_unchanged_has_none() -> None:
@@ -65,6 +70,9 @@ FORMAT: list[tuple[Path, Any, str, str]] = [
     (("recipes", 0, "inputs", "mint"), 0, "recipes[0].inputs.mint", "bad_value"),
     (("recipes", 0, "inputs", "mint"), True, "recipes[0].inputs.mint", "bad_type"),
     (("recipes", 0, "hours"), 0, "recipes[0].hours", "bad_value"),
+    (("recipes", 0, "hours"), [], "recipes[0].hours", "bad_value"),
+    (("recipes", 0, "hours"), [2, 0], "recipes[0].hours[1]", "bad_value"),
+    (("recipes", 0, "hours"), [2, 3], "recipes[0].hours[1]", "bad_value"),
     (("recipes", 0, "known_from", "day"), 0, "recipes[0].known_from.day", "bad_value"),
     (("recipes", 0, "known_from", "slot"), "noon", "recipes[0].known_from.slot", "bad_value"),
     (("recipes", 0, "unchanged"), "", "recipes[0].unchanged", "bad_type"),

@@ -102,7 +102,8 @@ it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it
 whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`), and
 `HandOver(visit)` later takes that remedy from stock and concludes it (`counter/visits.py`; `owed(state, visit)`).
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
-`makeable(state, world)`). Wire forms: `("make", {"recipe": str})`, `("hand_over", {"visit": str})`.
+`makeable(state, world)`). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
+page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str})`, `("hand_over", {"visit": str})`.
 
 # The back room, costs and trust
 
@@ -203,7 +204,7 @@ from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
 from .passing.beat_state import standing, when_of
-from .make import COUNTER_SLOTS, known_recipes, makeable, stopped
+from .make import COUNTER_SLOTS, hours_now, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -221,7 +222,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",

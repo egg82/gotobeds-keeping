@@ -7,15 +7,18 @@ one counter remedy.
 - `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
   `known_slot` onward (later slots that day, and every later day).
 - `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
-- `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's `hours` refused as a `Wait` of that many would be.
+- `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's hours now (`hours_now`: they fall with `State.made`)
+  refused as a `Wait` of that many would be.
 - `not_in_stock`: some input is held fewer times than the recipe takes.
 
-Otherwise it spends `hours` and takes every input from stock, recording each input it uses up on `State.used` the
+Otherwise it spends those hours and takes every input from stock, recording each input it uses up on `State.used` the
 first time and the recipe on `State.tried` (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
-says (`stopped` is true). Whether it is stopped keys on the `kept` field alone.
+says (`stopped` is true). A make that makes a remedy counts in `State.made`. Whether it is stopped keys on the `kept` field alone.
 """
+
+from dataclasses import replace
 
 from .commands import Make
 from .content import Recipe
@@ -39,6 +42,17 @@ def known_recipes(state: State, world: World) -> tuple[Recipe, ...]:
     return tuple(r for r in world.content.recipes if _known(state, r))
 
 
+def hours_now(state: State, recipe: Recipe) -> int:
+    """The hours `Make(recipe)` costs at `state`: the entry for the times it has been made, the last once past them."""
+    return recipe.hours[min(dict(state.made).get(recipe.id, 0), len(recipe.hours) - 1)]
+
+
+def _mastered(state: State, recipe: Recipe) -> State:
+    counts = dict(state.made)
+    counts[recipe.id] = counts.get(recipe.id, 0) + 1
+    return replace(state, made=tuple(sorted(counts.items())))
+
+
 def stopped(world: World, recipe: Recipe) -> bool:
     """An input is a kept ingredient, so making it leaves the kept inputs unchanged and makes nothing."""
     kept = {x.id for x in world.content.ingredients if x.kept}
@@ -51,12 +65,12 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")
-    after = take(spend(state, world.calendar, recipe.hours), recipe.inputs)
+    after = take(spend(state, world.calendar, hours_now(state, recipe)), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
     after = tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id)
     if stopped(world, recipe):
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
-    return put(after, ((recipe.makes, 1),))
+    return put(_mastered(after, recipe), ((recipe.makes, 1),))
 
 
 def makeable(state: State, world: World) -> tuple[Recipe, ...]:

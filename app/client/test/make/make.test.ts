@@ -20,7 +20,7 @@ assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is 
 // Day one's afternoon: the tea, from the one valerian, for its stated hour.
 const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map(rowOf), [{
-  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 1 hour',
+  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours',
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
 }]);
 
@@ -57,7 +57,7 @@ assert.deepEqual(calls, [`/api/saves/${afternoon.saveId}/commands {"after":${aft
 assert.equal(made.kind, 'moved');
 if (made.kind === 'moved') {
   assert.deepEqual(made.replies, []);
-  assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 1, 'the stated hour is the hour spent');
+  assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 2, 'the stated hours are the hours spent');
   assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve', 'sleep_tea']);
   assert.deepEqual(made.counter.recipes, [], 'no more valerian, so nothing left to make');
   assert.equal(made.counter.ledger[0]?.handable, true);

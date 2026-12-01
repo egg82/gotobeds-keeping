@@ -73,6 +73,9 @@ class State:
     trust: tuple[tuple[str, int], ...] = ()
     """Each patron's trust, as (villager id, trust) pairs sorted by id; a patron never moved is absent and reads 0
     (`standing/patrons.py`)."""
+    made: tuple[tuple[str, int], ...] = ()
+    """How many times each recipe has been made, as (recipe id, count) pairs sorted by id; never made is absent
+    (`make.py`). A make that stops on a kept input does not count."""
     wall: tuple[Hung, ...] = ()
     """The rings on the back-room wall, in the order they were hung (`back_room/wall.py`)."""
     asked: tuple[tuple[str, str], ...] = ()
