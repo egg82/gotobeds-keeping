@@ -14,11 +14,12 @@ assert.equal(visit.kind, 'ask');
 assert.equal(visit.lines.at(-1)?.id, 'bryony_starts_asking', 'the picks come while she is still asking');
 
 const specs = choiceSpecs(visit);
-assert.deepEqual(specs.map((s) => s.label), ['Let her finish', 'Ask for it yourself']);
+assert.deepEqual(specs.map((s) => s.label), ['Let her finish', 'Ask for it yourself', 'Turn it down']);
 assert.deepEqual(specs.map((s) => s.command), [
   { kind: 'choose', payload: { visit: 'bryony_keep_gran', pick: 'bryony_asked' } },
   { kind: 'choose', payload: { visit: 'bryony_keep_gran', pick: 'you_asked' } },
-], 'the two picks alone, no letting her go');
+  { kind: 'decline', payload: { visit: 'bryony_keep_gran' } },
+], 'the two picks, then turning her down; no letting her go');
 
 const said = (r: CommandResult): string[] => r.said.map((l) => l.id);
 const herAsking = bryonyAsked as CommandResult;

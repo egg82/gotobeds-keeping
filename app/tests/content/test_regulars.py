@@ -36,9 +36,10 @@ def test_hob_s_churn_comes_on_day_fifteen_only_after_kit_s_ring_was_renewed():
 
 def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear():
     days = {d.day: d.beats for d in LIB.content.days.played}
-    assert days[215][engine.Slot.MORNING] == ("abner_offer", "hob_follows_abner", "amos_pear")
+    assert days[215][engine.Slot.MORNING][-3:] == ("abner_offer", "hob_follows_abner", "amos_pear")
     for trust, first in ((-1, "hob_follows_abner"), (0, "hob_follows_abner"), (engine.BOND, "abner_offer")):
         state = replace(morning(215, 0), trust=(("abner", trust),))
         assert engine.counter(state, WORLD) == first, trust
-    close = replace(morning(215, 1), trust=(("abner", engine.BOND),))
+    past_offer = days[215][engine.Slot.MORNING].index("abner_offer") + 1
+    close = replace(morning(215, past_offer), trust=(("abner", engine.BOND),))
     assert engine.counter(close, WORLD) == "amos_pear"

@@ -52,7 +52,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
   (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
-  when it has no due day; an ask visit `unmet`, `left`, `none`, `owed`; a trade `unmet`, `traded`, `left`; a scene
+  when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
   `unmet`, `seen`; and a diagnosis or ask visit each outcome it can record: a reply's own key, or for a reply owing a
   keeping each `holds` outcome of its ring's threading case). For a visit's `when` also: `unsettled_state` at
   `visits[i].when.is[j]` for a state the beat can stand in but leaves again (`unmet`, `open`, `owed`); `when_too_soon`
@@ -69,10 +69,14 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   in `engine.ASKED_STATES`, and for a visit `unsettled_state` for each. A `when` that is a list is checked condition by
   condition, each at `<entry>.when[j]` in place of `<entry>.when`.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
-  placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
-  `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
+  placed visit with too few open slots its work needs from its beat's slot through its due day (its played day plus
+  `due_in_days`; a night for each night working a reply can owe, its `nights`, when any reply's work is a night's,
+  else one slot of any kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
+  `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`)
+  with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
+  after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
   `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
   ingredient or villager, `not_patron` at `.about.way` or `.about.list` for a way's page or a name on Ebba's list whose
