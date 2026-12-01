@@ -37,6 +37,7 @@ ending it (a sealed back room will close one from the story's state).
 The goal is fun, not playtime and not playing every day. A day is played only when something important or fun fills
 it, enough to make the whole day worth playing. Any other day passes as one line on the calendar. A small thing on its
 own (a regular, a rumour, an errand) never earns a played day; it rides along on a day that is already worth playing.
+Which days the year plays, and what fills each, is planned in `year.md`.
 
 Days pass without play in two ways, both cheap, first-class engine paths, and neither may leave the player feeling
 cheated of time:
