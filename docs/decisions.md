@@ -243,6 +243,17 @@ days over a ring that would hang slack on one of them.
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
+## A deadline falls where the player can act
+
+A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading
+needs a night, so a commission that can owe a ring needs an open night between the slot it was taken in and its due day,
+and a ring needs an open night in its slack window; serving or handing over needs any open slot. Not every closed slot on
+a due day counts, only the slots the action needs. A player who lets open nights pass by choice is not a placement
+fault. The content loader refuses a placement with no such slot; the simulator checks each commission taken and each
+ring hung or renewed in the runs it plays.
+
+- **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
+
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's

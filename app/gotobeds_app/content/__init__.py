@@ -38,8 +38,13 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   expected visitors true on every certain day. A `when` on `trust` is checked in the same walk, before any of the
   above: `unknown_id` at `<entry>.when.trust` for no villager, `not_patron` there for a villager whose `role` is not
   `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
-  `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong). The loader raises `ContentCheckError` with `check_content`'s problems
-  followed by these, in that order.
+  `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong).
+  `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
+  placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
+  `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
+  ring with no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
+  `detail` is the due day. The loader
+  raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:

@@ -16,6 +16,7 @@ from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping
 from .book_checks import check_book
+from .deadline_checks import check_deadlines
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .when_checks import check_whens
 
@@ -62,7 +63,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     cases = cases_from_data(_read(data_dir / "cases.json"))
     threadings = threadings_from_data(_read(data_dir / "threadings.json"))
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_book(content) + check_whens(content, threadings))
+                + check_book(content) + check_whens(content, threadings)
+                + check_deadlines(content, cal))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings))
