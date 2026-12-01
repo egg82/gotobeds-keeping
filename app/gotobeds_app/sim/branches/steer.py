@@ -23,11 +23,13 @@ LEAVE_ALONE = frozenset({"none", "open", "owed"})
 
 def _ends(library: Library, outcome: str, reply: Reply | None) -> set[str]:
     """What a serve ending in `outcome` can leave its visit's result as: the outcome, or, when its reply owes a ring,
-    each result the ring's threading records once it holds."""
+    each result the ring's threading records once it holds, or, when it owes a releasing, the result that records."""
     ring = None if reply is None or reply.works is None else next(
         (r for r in library.content.rings if r.id == reply.works), None)
     keeping = None if ring is None or ring.threading is None else library.threadings.get(ring.threading)
-    return {outcome, *(keeping.holds.values() if keeping is not None else ())}
+    release = None if reply is None or reply.releases is None else library.unthreadings.get(reply.releases)
+    return {outcome, *(keeping.holds.values() if keeping is not None else ()),
+            *((release.case.outcome,) if release is not None else ())}
 
 
 def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Serve]:
@@ -54,7 +56,7 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     if visit.kind == "trade":
         return (Trade(visit.id) if aim == "traded" and state.hours_left >= TRADE_HOURS else Next()) if at_counter else None
     if visit.kind == "ask":
-        if not at_counter:
+        if not at_counter or any(o.visit == visit.id for o in state.ledger):
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
         return Next() if aim == "left" else Choose(visit.id, pick)

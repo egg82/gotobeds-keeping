@@ -161,7 +161,8 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
 
 
 def _together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
-    """Every condition's aims, those on asking first: the steered player follows the first aim for a beat, and a trust
-    aim would let an asking visit go that the asking condition needs answered."""
-    first = sorted(aimed, key=lambda x: x[0].asked is None)
+    """Every condition's aims, those on asking first and those on terms last: the steered player follows the first aim
+    for a beat, a trust aim would let an asking visit go that the asking condition needs answered, and a beat aim picks
+    which reply owes the work that a terms aim on the same visit then takes its term on."""
+    first = sorted(aimed, key=lambda x: (x[0].asked is None, x[0].terms is not None))
     return tuple(a for c, s in first for a in _aims(world, c, s, day))
