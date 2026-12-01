@@ -170,8 +170,9 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
 
 def _ring_horizon(state: State) -> int:
     """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
-    wall gives way."""
-    return min((holds_through(h) for h in state.wall if holds_through(h) >= state.day), default=state.day + 10**6)
+    wall gives way (a ring with no due date never does)."""
+    lasts = (last for h in state.wall if (last := holds_through(h)) is not None and last >= state.day)
+    return min(lasts, default=state.day + 10**6)
 
 
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
