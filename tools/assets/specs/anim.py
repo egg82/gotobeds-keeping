@@ -1,8 +1,9 @@
-"""Animated strips: a candle (3 flicker frames at each of 4 heights as it burns down), fire and smoke (4 frames)."""
+"""Animated strips: a candle (3 flicker frames at each of 4 heights as it burns down), fire, smoke and the shop door
+swinging open (4 frames each)."""
 from PIL import Image
 
 from ..model import Cut
-from ..sheets import HOMETOWN_FIRES, HOMETOWN_OBJECTS, HOMETOWN_SMOKE
+from ..sheets import HOMETOWN_DOORS, HOMETOWN_FIRES, HOMETOWN_OBJECTS, HOMETOWN_SMOKE
 from ..source import Source, crop
 
 FRAME = (16, 32)
@@ -34,4 +35,5 @@ def cuts() -> list[Cut]:
         *(candle(k, y) for k, y in enumerate((128, 160, 192, 224))),
         column("fire", HOMETOWN_FIRES),
         column("smoke", HOMETOWN_SMOKE),
+        column("door_open", HOMETOWN_DOORS),
     ]
