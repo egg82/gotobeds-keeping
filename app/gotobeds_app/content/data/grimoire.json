@@ -42,6 +42,8 @@
     {"id": "lettice_way_never", "about": {"way": "lettice"}, "hand": "mine", "kind": "fact", "text": "Lettice doesn't want Jory back. Since she told me about the door, I think what she wants is never to have had him.", "learned": {"beat": "lettice_dream", "is": ["lettice_confessed"]}, "source": "bible"},
     {"id": "lettice_way_coat", "about": {"way": "lettice"}, "hand": "mine", "kind": "fact", "text": "Jory's coat went up on my stove the next time she came in. It was her grip on him that had kept it from burning.", "learned": {"beat": "lettice_coat", "is": ["coat_burns"]}, "source": "draft"},
     {"id": "maud_hem", "about": {"villager": "abner"}, "hand": "ebba", "kind": "fact", "text": "Maud Thew's keeping. It can be let out a littel at a time, like letting out a hem.", "source": "bible"},
-    {"id": "ebba_route", "about": {"villager": "abner"}, "hand": "mine", "kind": "fact", "text": "Abner saw Ebba go: past his cottage, along the dyke, and out to the third post. He'll carry anything I make for her out there.", "learned": {"beat": "abner_offer", "is": ["seen"]}, "source": "bible"}
+    {"id": "ebba_route", "about": {"villager": "abner"}, "hand": "mine", "kind": "fact", "text": "Abner saw Ebba go: past his cottage, along the dyke, and out to the third post. He'll carry anything I make for her out there.", "learned": {"beat": "abner_offer", "is": ["seen"]}, "source": "bible"},
+    {"id": "spirits_wat", "about": {"ingredient": "spirits"}, "hand": "mine", "kind": "fact", "text": "Wat rubs spirits into his horses' legs on a frosty morning. He says it warms them through, and it will do the same for a person.", "learned": {"paid": "wat_spirits"}, "source": "draft"},
+    {"id": "salt_abner", "about": {"ingredient": "salt"}, "hand": "mine", "kind": "fact", "text": "Abner puts a handful of salt in the water he soaks his reed in, so it won't go soft. Salt holds a thing together.", "learned": {"paid": "abner_salt"}, "source": "draft"}
   ]
 }

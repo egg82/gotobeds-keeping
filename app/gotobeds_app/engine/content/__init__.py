@@ -63,7 +63,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          Ebba's book: the first one sold earns the player's name),
                                                          "asker"?: villager id | "shop",
                                                          "lets_go"?: ring id, "credits"?: patron id,
-                                                         "pays"?: {ingredient id: int >= 1, ...} (at least 1)}}
+                                                         "pays"?: {ingredient id: int >= 1, ...} (at least 1),
+                                                         "terms"?: [term, ...] (at least 2)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
                                     that ring at night, when `line` is said; releases: the serve leaves it owed
@@ -72,7 +73,11 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     lets_go: the visit's villager lets go of that keeping when the visit concludes;
                                     credits: the patron whose trust the work moves when it concludes, in place of
                                     the visit's villager;
-                                    pays: put in stock when the visit concludes with that outcome),
+                                    pays: put in stock when the visit concludes with that outcome; terms: what may be
+                                    asked in return for the night work it promises, ids distinct and exactly one of
+                                    kind "nothing", else `bad_value` at `terms`),
+  term:             {"id", "kind": "rarity" | "secret" | "nothing", "name": str (what the choice says), "line": line id
+                     (the patron's answer), "brings"?: {ingredient id: int >= 1, ...} (exactly when "rarity")}
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)
@@ -90,7 +95,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       "spread" | "stuck", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
-                      promised); exactly one of `beat`, `trust`, `hold` and `asked`, else `conflicting_fields` at
+                      promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
+                      the last terms that patron was paid on are of one of these kinds); exactly one of `beat`,
+                      `trust`, `hold`, `asked` and `terms`, else `conflicting_fields` at
                       `when`; or a list of these (at least 1), holding only while every one does, each reported at
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
@@ -122,9 +129,9 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
-from .model_grimoire import Entry, Grimoire, Made, Tag, Used
+from .model_grimoire import Entry, Grimoire, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
-from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Unplaced, Villager, Visit, When
+from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
@@ -136,8 +143,8 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "Assessor", "Sign", "Stage", "assessor_from_data", "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "Assessor", "Sign", "Stage", "assessor_from_data", "Entry", "Grimoire", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "PlayedDay", "Recipe", "Reply", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]

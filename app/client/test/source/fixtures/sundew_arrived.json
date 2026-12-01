@@ -40,7 +40,9 @@
    "owes": null,
    "works": null,
    "releases": null,
-   "handable": false
+   "handable": false,
+   "terms": [],
+   "taken": null
   }
  ],
  "stock": [

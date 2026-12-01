@@ -1175,7 +1175,8 @@
             "enum": [
               "commission",
               "leaves",
-              "unseen"
+              "unseen",
+              "asks_nothing"
             ],
             "title": "Effect"
           },
@@ -1763,6 +1764,20 @@
             ],
             "title": "Guides Make"
           },
+          "terms": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TermView"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms"
+          },
           "sealed_until": {
             "anyOf": [
               {
@@ -1786,6 +1801,7 @@
           "picks",
           "pages",
           "guides_make",
+          "terms",
           "sealed_until"
         ],
         "title": "CounterView",
@@ -2454,6 +2470,23 @@
           "handable": {
             "type": "boolean",
             "title": "Handable"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/TermView"
+            },
+            "type": "array",
+            "title": "Terms"
+          },
+          "taken": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TermView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2464,7 +2497,9 @@
           "owes",
           "works",
           "releases",
-          "handable"
+          "handable",
+          "terms",
+          "taken"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
@@ -3963,6 +3998,55 @@
           "name"
         ],
         "title": "TagView"
+      },
+      "TermView": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "rarity",
+              "secret",
+              "nothing"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brings": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingView"
+            },
+            "type": "array",
+            "title": "Brings"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "term",
+          "kind",
+          "name",
+          "brings",
+          "page"
+        ],
+        "title": "TermView",
+        "description": "One thing the shopkeeper may ask for the work, paid when the work is done; a job that lapses pays nothing."
       },
       "ThreadingView": {
         "properties": {

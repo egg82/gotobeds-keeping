@@ -29,6 +29,12 @@ class Made:
 
 
 @dataclass(frozen=True)
+class Paid:
+    """Learned once secret term `term` is paid: its night job taken on that term has concluded (`counter/terms.py`)."""
+    term: str
+
+
+@dataclass(frozen=True)
 class Entry:
     id: str
     about: tuple[str, str]
@@ -39,7 +45,7 @@ class Entry:
     kind: str
     """`"fact"`, `"guess"` or `"gap"` (an open question)."""
     text: str
-    learned: When | Used | Made | None
+    learned: When | Used | Made | Paid | None
     """When it is written; None: on the page from the start."""
     closes: str | None
     """An earlier guess this entry crosses out, or gap it answers."""

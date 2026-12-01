@@ -1,9 +1,11 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
 never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
-asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`). A
+asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
+terms that patron was paid on (`counter/terms.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..content import When
+from ..counter.terms import last_kind
 from ..marsh.hold import hold_band
 from ..standing.patrons import asking, band
 from ..state import State
@@ -31,6 +33,8 @@ def _at(state: State, world: World, c: When) -> str:
         return hold_band(state, world.calendar, c.hold)
     if c.trust is not None:
         return band(state, c.trust)
+    if c.terms is not None:
+        return last_kind(state, world, c.terms)
     return asking(state, c.asked) if c.asked is not None else standing(state, c.beat or "")
 
 

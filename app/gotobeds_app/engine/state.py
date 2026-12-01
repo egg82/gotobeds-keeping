@@ -17,6 +17,9 @@ class Open:
     outcome: str | None = None
     works: str | None = None
     releases: str | None = None
+    asking: bool = False
+    """Its terms are being asked (`counter/terms.py`): promised night work whose reply has terms, none taken yet; until
+    the visit leaves the counter or the slot ends. What was taken is `State.terms`."""
 
     @property
     def promised(self) -> bool:
@@ -114,6 +117,9 @@ class State:
     (`standing/known.py`). Never removed. An entry with no `learned` is on the page from the start and is not listed."""
     used: tuple[tuple[str, int], ...] = ()
     """(ingredient id, day) for each ingredient the first time making something used it up, in that order."""
+    terms: tuple[tuple[str, str], ...] = ()
+    """(visit id, term id) for each night job's terms as the asking closed, in order: the term taken, or the reply's
+    `"nothing"` term when none was (`counter/terms.py`). Never removed; paid only if the work concludes."""
     tried: tuple[tuple[str, int], ...] = ()
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""

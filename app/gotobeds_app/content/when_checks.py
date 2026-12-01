@@ -1,9 +1,9 @@
-"""The checks on a beat's `when`, on a beat's state, a patron's trust, the marsh's hold or a villager's asking, each
+"""The checks on a beat's `when`, on a beat's state, a patron's trust or last terms, the marsh's hold or a villager's asking, each
 condition of a `when` checked alone (the reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
 from .unthreadings import Unthreading
@@ -116,6 +116,17 @@ def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on a patron's last terms. Terms are still to be taken, so a visit may not wait on them (as on trust)."""
+    if all(v.id != when.terms or v.role != "patron" for v in content.villagers):
+        yield Problem(f"{where}.terms", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in TERM_KINDS:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading]
            ) -> Iterator[Problem]:
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
@@ -129,6 +140,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from hold_when(at, c, is_visit)
             if c.asked is not None:
                 yield from asked_when(content, at, c, is_visit)
+            if c.terms is not None:
+                yield from terms_when(content, at, c, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue
             can = beat_states(content, threadings, unthreadings, c.beat)

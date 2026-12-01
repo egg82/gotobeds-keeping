@@ -1,8 +1,9 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
-// let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene. A trade shows its hours before the button that spends them,
+// let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene, or, once night work is
+// promised, ask one of the patron's terms for it. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
-import type { CounterView, HoldingView } from '../../api';
+import type { CounterView, HoldingView, TermView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
@@ -19,6 +20,9 @@ export type Spec = { label: string; command: { kind: string; payload: Record<str
  * ask offers its picks alone, in order, as the API lists them, or only letting it go when the seal leaves none. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
+  if (visit.terms != null) {
+    return visit.terms.map((t) => ({ label: t.name, command: { kind: 'terms', payload: { visit: visit.beat, term: t.term } } }));
+  }
   if (visit.kind === 'trade') {
     const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
     return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
@@ -80,6 +84,20 @@ export function itemBlock(doc: Document, holding: HoldingView | undefined, icon:
   return block;
 }
 
+/** What a term brings in, as the API says: a rarity's items, a secret's grimoire page, or nothing. */
+export function bringsBlock(doc: Document, term: TermView): HTMLElement[] {
+  if (term.kind === 'rarity') return term.brings.map((h) => itemBlock(doc, h, null, h.name));
+  if (term.kind === 'secret') return [el(doc, 'span', 'item', el(doc, 'span', 'what', `A page in the grimoire: ${term.page ?? ''}`))];
+  return [el(doc, 'span', 'item', el(doc, 'span', 'what', 'Nothing comes in'))];
+}
+
+function termsCard(doc: Document, terms: TermView[]): HTMLElement {
+  const card = el(doc, 'div', 'case-slot trade-card terms-card');
+  const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
+  card.append(...terms.map((t) => pair(doc, kinds[t.kind], ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
+  return card;
+}
+
 function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTMLElement {
   const card = el(doc, 'div', 'case-slot trade-card');
   const held = (id: string): HoldingView | undefined => trade.holdings.find((h) => h.id === id);
@@ -93,9 +111,11 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** The card on the counter top beside the buttons: a trade's terms, or the diagnosis's slot, which opens the case. */
+/** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, or the
+ * diagnosis's slot, which opens the case. */
 export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, openCase: (control: HTMLElement) => void): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
+  if (visit.terms != null) return termsCard(doc, visit.terms);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.kind !== 'diagnosis') return el(doc, 'div', 'case-slot none');
   const slot = el(doc, 'button', 'case-slot diagnosis-slot', el(doc, 'b', '', 'The case'), el(doc, 'span', 'k', 'Open it'));

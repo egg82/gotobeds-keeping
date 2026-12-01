@@ -5,24 +5,27 @@ An entry with no `learned` is on its page from the start. Any other is written, 
 the first command (or the new game) that leaves its `learned` holding: a `when` on a beat, a trust band or the hold, read as a
 scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making something has used that ingredient up
 (`State.used`); or `Made(recipe)`, true once a `Make` of that recipe has been committed, stopped by a kept input or not
-(`State.tried`). `make.py` records both. A written entry is never removed, whatever happens after.
+(`State.tried`), `make.py` recording both; or `Paid(term)`, true once that secret term is paid (`counter/terms.py`). A written entry is never removed, whatever happens after.
 
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
-knowing only the herb bed), and otherwise once it has been used."""
+knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
 from dataclasses import replace
 
-from ..content import Ingredient, Made, Used, When
+from ..content import Ingredient, Made, Paid, Used, When
+from ..counter.terms import paid
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
 
 
-def _holds(state: State, world: World, learned: When | Used | Made) -> bool:
+def _holds(state: State, world: World, learned: When | Used | Made | Paid) -> bool:
     if isinstance(learned, Used):
         return any(x == learned.ingredient for x, _ in state.used)
     if isinstance(learned, Made):
         return any(x == learned.recipe for x, _ in state.tried)
+    if isinstance(learned, Paid):
+        return paid(state, learned.term)
     return holds(state, world, learned)
 
 
@@ -47,6 +50,11 @@ def tried(state: State, recipe: str) -> State:
     return state if any(x == recipe for x, _ in state.tried) else replace(state, tried=(*state.tried, (recipe, state.day)))
 
 
-def tags_known(state: State, ingredient: Ingredient) -> bool:
-    """The shopkeeper knows `ingredient`'s tags: it grows in the herb bed, or making something has used it up."""
-    return any(s.kind == "herb_bed" for s in ingredient.supplies) or any(x == ingredient.id for x, _ in state.used)
+def tags_known(state: State, world: World, ingredient: Ingredient) -> bool:
+    """The shopkeeper knows `ingredient`'s tags: it grows in the herb bed, making something has used it up, or a patron
+    has told them, as a secret paid for night work: an entry about it `learned` by `Paid` is written."""
+    if any(s.kind == "herb_bed" for s in ingredient.supplies) or any(x == ingredient.id for x, _ in state.used):
+        return True
+    written = {x for x, _ in state.learned}
+    return any(e.id in written and isinstance(e.learned, Paid) and e.about == ("ingredient", ingredient.id)
+               for e in world.content.grimoire.entries)

@@ -10,6 +10,7 @@ from gotobeds_app.engine import (
 )
 
 from ..players import Player, working_player
+from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
 """(beat id, the state to play it into)."""
@@ -32,6 +33,8 @@ def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Ser
 
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
+    if aim.startswith(PREFIX):
+        return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
     at_counter = counter(state, world) == visit.id
     now = standing(state, visit.id)
     if visit.kind == "trade":

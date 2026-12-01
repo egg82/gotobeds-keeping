@@ -9,7 +9,8 @@ by unthreading charms off its ring, which takes the whole night and costs the ne
 nothing). When it releases: the night's hours are spent; tomorrow's morning is slept through (`State.slept`, so the
 morning is shut and its beats come in the afternoon); the commission leaves the ledger recording the case's `outcome`
 id as the visit's result; the patron's trust moves by what the promise
-met (`standing/patrons.py`); and a releasing that leaves nothing held ends the keeping: its ring leaves the wall,
+met (`standing/patrons.py`); the term taken for it is paid
+(`counter/terms.py`); and a releasing that leaves nothing held ends the keeping: its ring leaves the wall,
 recorded `"released"`. A partial releasing leaves the ring where it is, let out: its charms off the cord and its
 subjects settled (`Hung.off`, `Hung.settled`), which the next releasing on it opens from.
 
@@ -22,6 +23,7 @@ preview: what it shows is what `Unthread` does."""
 from dataclasses import dataclass, replace
 
 from ..commands import Unthread
+from ..counter import terms
 from ..counter.visits import placed, visit_of
 from ..day import Slot
 from ..errors import Refused
@@ -116,5 +118,6 @@ def unthread(state: State, world: World, command: Unthread) -> State:
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
         after = kept(after, world, visit, visit.on_outcome[entry.outcome])
+    after = terms.pay(after, world, entry)
     return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
                    results=(*after.results, (entry.visit, done.outcome)))

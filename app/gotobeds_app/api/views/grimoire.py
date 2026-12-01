@@ -30,7 +30,7 @@ class EntryView(BaseModel):
     written: DayView | None
     """The day it was written; None for an entry on the page from the start."""
     who: PersonView | None
-    """Whose visit or scene, or whose trust, wrote it; None when it was on the page from the start, or learned by using an
+    """Whose visit or scene, whose trust, or which patron's paid secret wrote it; None when it was on the page from the start, or learned by using an
     ingredient or making a recipe."""
     closed_by: str | None
     """The id of a written entry on this page that crosses this guess out or answers this gap; None while it stands."""
@@ -63,7 +63,11 @@ class GrimoireView(BaseModel):
     """Ebba's notes: a page per patron's way back to her, for each patron met or with a piece written (`ways.py`)."""
 
 
-def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | None) -> PersonView | None:
+def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | engine.Paid | None) -> PersonView | None:
+    if isinstance(learned, engine.Paid):
+        teller = next((v.villager for v in world.content.visits for r in v.on_outcome.values() for t in r.terms
+                       if t.id == learned.term), None)
+        return None if teller is None else person(world.content, teller)
     if not isinstance(learned, engine.When):
         return None
     if learned.trust is not None:
@@ -89,7 +93,7 @@ def _entries(state: engine.State, world: engine.World, about: tuple[str, str]) -
 
 def _ingredient(state: engine.State, world: engine.World, x: engine.Ingredient) -> IngredientPageView:
     names = {t.id: t.name for t in world.content.grimoire.tags}
-    known = engine.tags_known(state, x)
+    known = engine.tags_known(state, world, x)
     used = dict(state.used)
     learned = day_view(world.calendar.facts(used[x.id])) if known and x.id in used and not \
         any(s.kind == "herb_bed" for s in x.supplies) else None

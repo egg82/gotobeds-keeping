@@ -62,6 +62,7 @@
    "picks": null,
    "pages": [],
    "guides_make": "sleep_tea",
+   "terms": null,
    "sealed_until": null
   },
   "ledger": [
@@ -99,7 +100,9 @@
     },
     "works": null,
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [

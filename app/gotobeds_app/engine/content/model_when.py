@@ -11,7 +11,8 @@ class When:
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
-    Exactly one of `beat`, `trust`, `hold` and `asked` is set; `also` holds further conditions, all of which must hold
+    With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`).
+    Exactly one of `beat`, `trust`, `hold`, `asked` and `terms` is set; `also` holds further conditions, all of which must hold
     too."""
     beat: str | None
     states: tuple[str, ...]
@@ -21,10 +22,12 @@ class When:
     """`"spread"` or `"stuck"`: the reading of the marsh's hold whose band `states` names, or None."""
     asked: str | None = None
     """The villager whose asking `states` names, or None."""
+    terms: str | None = None
+    """The patron whose last paid terms `states` names, by kind (`counter/terms.py`, `TERM_KINDS`), or None."""
     also: tuple["When", ...] = ()
     """More conditions, none with an `also` of its own; the `when` holds only while every one does."""
 
     @property
     def conditions(self) -> tuple["When", ...]:
         """This condition without `also`, then each of `also`."""
-        return (When(self.beat, self.states, self.trust, self.hold, self.asked), *self.also)
+        return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms), *self.also)

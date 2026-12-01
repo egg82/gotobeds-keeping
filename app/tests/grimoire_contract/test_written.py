@@ -81,9 +81,9 @@ def test_tags_are_known_for_the_herb_bed_and_once_used() -> None:
     w = gb.world()
     found = {x.id: x for x in w.content.ingredients}
     start = vb.start(w)
-    assert tags_known(start, found["dew"]) and tags_known(start, found["fern"])
-    assert not tags_known(start, found["salt"])
-    assert tags_known(apply(start, Make("r_tonic"), w), found["salt"])
+    assert tags_known(start, w, found["dew"]) and tags_known(start, w, found["fern"])
+    assert not tags_known(start, w, found["salt"])
+    assert tags_known(apply(start, Make("r_tonic"), w), w, found["salt"])
 
 
 def test_replay_writes_the_same_grimoire() -> None:

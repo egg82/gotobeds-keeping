@@ -4,17 +4,8 @@ beat's day. The beat must come (it can only come while the band holds), and ever
 
 from gotobeds_app.engine import Visit, World
 
+from .placed import LET_GO, placed_before
 from .steer import Aim
-
-LET_GO = {"diagnosis": "none", "ask": "left"}
-"""The aim that leaves a patron's visit unserved, by kind: it moves no trust."""
-
-
-def placed_before(world: World, patron: str, day: int) -> tuple[Visit, ...]:
-    days = {b: d.day for d in world.content.days.played for beats in d.beats.values() for b in beats}
-    return tuple(v for v in world.content.visits
-                 if v.villager == patron and v.kind in LET_GO and days.get(v.id, day + 1) <= day)
-
 
 def _best(visit: Visit) -> str:
     """The outcome that earns `visit`'s patron the most trust, or the let-go aim when no reply concludes on its own

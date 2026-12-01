@@ -5,7 +5,7 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import Days, Pick, PlayedDay, Reply, Scene, Unplaced, Visit, When
+from .model import Days, Pick, PlayedDay, Reply, Scene, Term, Unplaced, Visit, When
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -20,7 +20,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     for key, value in o.items():
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
-                ("hands_over", "promised", "works", "releases", "off_book", "asker", "lets_go", "pays", "credits"))
+                ("hands_over", "promised", "works", "releases", "off_book", "asker", "lets_go", "pays", "credits", "terms"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -33,7 +33,8 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, off_book=off_book, asker=asker, lets_go=lets_go,
                                   pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
-                                  credits=text(r["credits"], at(w, "credits")) if "credits" in r else None)
+                                  credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
+                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
     return out
 
 
@@ -42,6 +43,25 @@ def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
     if not o:
         raise Fault(where, "bad_value")
     return tuple((text(k, at(where, str(k))), count(v, at(where, str(k)))) for k, v in o.items())
+
+
+TERM_KINDS = ("rarity", "secret", "nothing")
+
+
+def _term(data: Any, where: str) -> Term:
+    t = obj(data, where, ("id", "kind", "name", "line"), ("brings",))
+    kind = choice(t["kind"], at(where, "kind"), TERM_KINDS)
+    if (kind == "rarity") != ("brings" in t):
+        raise Fault(at(where, "brings"), "missing_field" if kind == "rarity" else "unknown_field")
+    return Term(text(t["id"], at(where, "id")), kind, text(t["name"], at(where, "name")), text(t["line"], at(where, "line")),
+                _pays(t["brings"], at(where, "brings")) if "brings" in t else ())
+
+
+def _terms(data: Any, where: str) -> tuple[Term, ...]:
+    out = tuple(_term(v, f"{where}[{i}]") for i, v in enumerate(listed(data, where, 2)))
+    if len({t.id for t in out}) < len(out) or sum(t.kind == "nothing" for t in out) != 1:
+        raise Fault(where, "bad_value")
+    return out
 
 
 def _picks(data: Any, where: str) -> tuple[Pick, ...]:
@@ -68,7 +88,7 @@ def _when(o: Any, where: str) -> When | None:
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
 
 
-_ON = ("beat", "trust", "hold", "asked")
+_ON = ("beat", "trust", "hold", "asked", "terms")
 
 
 def _condition(data: Any, here: str) -> When:
@@ -82,6 +102,8 @@ def _condition(data: Any, here: str) -> When:
         return When(on, states)
     if named[0] == "trust":
         return When(None, states, trust=on)
+    if named[0] == "terms":
+        return When(None, states, terms=on)
     return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
 
 
@@ -91,7 +113,7 @@ def when_from_data(data: Any, here: str) -> When:
     if not isinstance(data, list):
         return _condition(data, here)
     first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
-    return When(first.beat, first.states, first.trust, first.hold, first.asked, tuple(rest))
+    return When(first.beat, first.states, first.trust, first.hold, first.asked, first.terms, tuple(rest))
 
 
 @faults_as(ContentFormatError)

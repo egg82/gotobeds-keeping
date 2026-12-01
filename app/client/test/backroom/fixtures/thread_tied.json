@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 24,
-  "commands": 31,
+  "commands": 32,
   "day": 10,
   "month": 2,
   "day_of_month": 11,
@@ -47,7 +47,9 @@
     "owes": null,
     "works": null,
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [
@@ -57,6 +59,13 @@
     "name": "Bottled remedies for Coldhythe",
     "icon": "water",
     "count": 1
+   },
+   {
+    "id": "horse_chestnut",
+    "kind": "ingredient",
+    "name": "Horse chestnuts",
+    "icon": null,
+    "count": 2
    },
    {
     "id": "reed_salve",

@@ -130,7 +130,15 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
-  9. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
+  9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
+     `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
+     when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;
+     `duplicate_id` at `.terms[j].id` for a term id used elsewhere for a different term (one term may be
+     offered by several replies); `secret_without_entry` at `.terms[j]` for a
+     secret no single grimoire entry is `learned` `{"paid": id}` on. Then `unknown_id` (no term) or `not_secret` at
+     `grimoire.entries[i].learned.paid`. A `when` on `terms` (with the `when` checks): `unknown_id` at `.terms` for no
+     patron, `unknown_state` at `.is[j]` for no term kind, `unsettled_state` there for a visit.
+  10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
      an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
      unknown releasing case or owing one with no due day.
 

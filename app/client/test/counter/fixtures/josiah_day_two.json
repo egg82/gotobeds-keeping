@@ -152,6 +152,7 @@
     }
    ],
    "guides_make": null,
+   "terms": null,
    "sealed_until": null
   },
   "ledger": [
@@ -186,7 +187,9 @@
     "owes": null,
     "works": null,
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [

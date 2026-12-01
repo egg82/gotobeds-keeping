@@ -4,13 +4,13 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from .counter import visits
-from .counter.ask import choose
+from .counter.ask import ask_terms, choose
 from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
 from .commands import (Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
-                       Unthread, Wait, WaitFor)
+                       Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
@@ -76,6 +76,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = unthread(state, world, command)
         case StayUp():
             after = stay_up(state, world)
+        case Terms():
+            after = ask_terms(state, world, command)
     return write(replace(after, turn=state.turn + 1), world)
 
 

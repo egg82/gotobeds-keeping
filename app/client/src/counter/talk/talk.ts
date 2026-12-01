@@ -14,9 +14,12 @@ export interface Talk {
   items: Item[];
 }
 
-/** `replies` (the lines a command answered with) come first, then the beat's own lines. */
+/** `replies` (the lines a command answered with) come first, then the beat's own lines. A visit asking its terms lists
+ * the lines that promised its work, which the reply to that promise has just said, so after a reply they are not read
+ * twice. */
 export function talkFor(visit: CounterView | null, replies: Item[]): Talk {
-  const own = (visit?.lines ?? []).map((line): Item => ({ line, people: visit?.who ?? [] }));
+  const asking = visit?.terms != null && replies.length > 0;
+  const own = (asking ? [] : visit?.lines ?? []).map((line): Item => ({ line, people: visit?.who ?? [] }));
   return { items: [...replies, ...own] };
 }
 

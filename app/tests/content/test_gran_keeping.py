@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app.content import load_content
 from gotobeds_app.engine import (
-    Choose, EndSlot, Next, Refused, Serve, State, Thread, World, apply, counter, never_asked, new_game, night_work,
+    Choose, EndSlot, Next, Refused, Serve, State, Terms, Thread, World, apply, counter, never_asked, new_game, night_work,
     years_spent,
 )
 from gotobeds_app.minigames.ring import check_case, winners
@@ -19,7 +19,7 @@ def at_counter(world: World, renew_kit: bool = False) -> State:
     state = new_game(1, world)
     while counter(state, world) != VISIT:
         if renew_kit and counter(state, world) == "wat_kit_renewal":
-            state = apply(state, Serve("wat_kit_renewal", "keeping_slack", "renew"), world)
+            state = apply(apply(state, Serve("wat_kit_renewal", "keeping_slack", "renew"), world), Terms("wat_kit_renewal", "wat_nothing"), world)
         elif renew_kit and state.slot.value == "night" and night_work(state, world):
             state = apply(state, Thread("wat_kit_renewal", ("tooth", "bit", "grass")), world)
         else:
@@ -69,7 +69,7 @@ def test_who_asked_is_recorded_and_gran_is_kept_for_the_usual_years(pick: str, a
     world = LIB.world()
     state = at_counter(world)
     assert never_asked(state, "bryony")
-    chosen = apply(state, Choose(VISIT, pick), world)
+    chosen = apply(apply(state, Choose(VISIT, pick), world), Terms(VISIT, "bryony_nothing"), world)
     assert chosen.asked == (("gran", asker),) and never_asked(chosen, "bryony") is untied
     assert counter(chosen, world) is None and [(o.visit, o.works, o.outcome) for o in chosen.ledger] == [(VISIT, "gran", pick)]
     night = to_night(chosen, world)
@@ -84,7 +84,7 @@ def test_after_kits_renewal_grans_keeping_is_the_second_and_costs_four() -> None
     world = LIB.world()
     state = at_counter(world, renew_kit=True)
     assert state.asked == (("kit", "wat"),) and years_spent(state) == 3
-    night = to_night(apply(state, Choose(VISIT, "you_asked"), world), world)
+    night = to_night(apply(apply(state, Choose(VISIT, "you_asked"), world), Terms(VISIT, "bryony_nothing"), world), world)
     assert night_work(night, world)[0].years == 4
     assert years_spent(apply(night, Thread(VISIT, winning_ring()), world)) == 7
 
