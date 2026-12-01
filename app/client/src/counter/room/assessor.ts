@@ -7,6 +7,8 @@ import { dayText, shortDayText } from '../facts';
 
 /** The plaque has room for this many of his lines; the rest wait until the more pressing ones are gone. */
 const SHOWN = 3;
+/** A phone's day strip shares its column with the signs, so it keeps this many. */
+const PHONE = 2;
 
 function stageName(a: AssessorView, id: string | null): string | null {
   return a.stages.find((s) => s.id === id)?.name ?? null;
@@ -36,15 +38,34 @@ function nextText(a: AssessorView): string | null {
 
 /** The plaque's lines about the Assessor, most pressing first and no more than fit; empty while there is nothing to say. */
 export function assessorTexts(a: AssessorView, today: number): string[] {
+  return assessorLines(a, today).map((l) => l.text);
+}
+
+/** A plaque line, and whether it is what his next visit brings: the one line the player can act on. */
+export type LawLine = { text: string; next: boolean };
+
+/** The lines a phone's day strip shows: no more than `PHONE` of them, never dropping his next visit (design ruling on
+ * #92), since a seal or the book away also shows in its own place. */
+export function phoneShown(lines: LawLine[]): boolean[] {
+  const shown = lines.map(() => true);
+  for (let i = lines.length - 1, extra = lines.length - PHONE; i >= 0 && extra > 0; i--) {
+    if (!lines[i]!.next) { shown[i] = false; extra--; }
+  }
+  return shown;
+}
+
+/** `assessorTexts` with each line marked. */
+export function assessorLines(a: AssessorView, today: number): LawLine[] {
   const last = a.last_visit;
   const lastName = last !== null && last.news ? stageName(a, last.stage) : null;
+  const next = nextText(a);
   return [
     sealText(a, today),
     a.book_back === null ? null : `Recipe book away until ${shortDayText(a.book_back)}`,
     lastName === null || last === null ? null : `Cobb came ${shortDayText(last.on)}: he ${lastName}`,
     a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes tomorrow at ten` : null,
-    nextText(a),
-  ].filter((t): t is string => t !== null).slice(0, SHOWN);
+  ].filter((t): t is string => t !== null).slice(0, next === null ? SHOWN : SHOWN - 1).map((text) => ({ text, next: false }))
+    .concat(next === null ? [] : [{ text: next, next: true }]);
 }
 
 /** The village's signs of turning in a few words each, joined for one line beside the chalk; null while there are none. */
@@ -64,6 +85,12 @@ export function drawSigns(doc: Document, a: AssessorView | null): HTMLElement | 
     box.append(...(i === 0 ? [] : [' · ']), sign);
   });
   return box;
+}
+
+/** The mortar sheet's word while the county has the recipe book; null while it is home. */
+export function bookAwayText(a: AssessorView | null): string | null {
+  return a === null || a.book_back === null ? null
+    : `The county has Ebba's recipe book until ${dayText(a.book_back)}. Only what you know by heart can be made.`;
 }
 
 /** What a visit at the counter says when the seal leaves no night for its work. */

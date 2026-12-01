@@ -343,7 +343,9 @@ stage, what his last visit did, what the next will do (or what it will do if Sat
 book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
 village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
-and on a narrow screen with the reading in the day strip (design ruling on #92). His visits earn no played day: on a Thursday already played his scene
+and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
+since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
+sealed line, the mortar sheet). His visits earn no played day: on a Thursday already played his scene
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 

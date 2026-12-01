@@ -2,7 +2,7 @@
 // counter's line when the seal leaves a visit's night work no night.
 import assert from 'node:assert/strict';
 import type { AssessorView, StateView } from '../../src/api';
-import { assessorTexts, sealedText, signsText } from '../../src/counter/room/assessor';
+import { assessorLines, assessorTexts, bookAwayText, phoneShown, sealedText, signsText } from '../../src/counter/room/assessor';
 import { choiceSpecs } from '../../src/counter/talk/choices';
 import askJson from '../ask/fixtures/keep_gran_ask.json';
 import climbingJson from './fixtures/climbing.json';
@@ -24,7 +24,10 @@ assert.equal(signsText(null), null);
 const warned = warnedJson as AssessorView;
 const said = assessorTexts(warned, 31);
 assert.deepEqual(said, ['Back room sealed Thu 5 Mar to Tue 10 Mar', 'Recipe book away until Thu 12 Mar',
-  'Wat warned you: Cobb comes tomorrow at ten'], 'a seal still to come says when it starts');
+  'Cobb, Thu 5 Mar: seals the back room'], 'a seal still to come says when it starts, and his next visit always shows');
+assert.ok(assessorTexts({ ...warned, sealed: null }, 31).includes('Wat warned you: Cobb comes tomorrow at ten'));
+assert.deepEqual(phoneShown(assessorLines(sealed, 33)), [true, false, true], 'a phone drops the book (the mortar says it), never the next visit');
+assert.deepEqual(phoneShown(assessorLines({ ...sealed, next_visit: null }, 33)), [true, true]);
 assert.ok(assessorTexts({ ...warned, sealed: null, book_back: null }, 31).includes('Cobb, Thu 5 Mar: seals the back room'),
   'a known visit says what it will do');
 
@@ -44,3 +47,5 @@ const asking = (askJson as StateView).counter;
 assert.ok(asking !== null && asking.kind === 'ask');
 const ask = { ...asking, picks: [], sealed_until: until };
 assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next'], 'an ask with every pick sealed out can still be let go');
+assert.equal(bookAwayText(sealed), "The county has Ebba's recipe book until Thursday 12 March. Only what you know by heart can be made.");
+assert.equal(bookAwayText(climbing), null);

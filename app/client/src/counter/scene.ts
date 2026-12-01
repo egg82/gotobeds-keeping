@@ -15,7 +15,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
-import { assessorTexts, drawSigns, signsText } from './room/assessor';
+import { assessorLines, drawSigns, phoneShown, signsText } from './room/assessor';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -46,7 +46,11 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   if (water !== null) box.append(el(doc, 'span', 'water', water));
   const signs = signsText(counter.assessor);
   if (signs !== null) box.append(el(doc, 'span', 'sign', signs));
-  if (counter.assessor !== null) box.append(...assessorTexts(counter.assessor, day.number).map((t, i) => el(doc, 'span', i < 2 ? 'law' : 'law third', t)));
+  if (counter.assessor !== null) {
+    const lines = assessorLines(counter.assessor, day.number);
+    const phone = phoneShown(lines);
+    box.append(...lines.map((l, i) => el(doc, 'span', phone[i] ? 'law' : 'law wide-only', l.text)));
+  }
   return box;
 }
 
@@ -86,11 +90,11 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
 }
 
-/** The mortar opens its sheet while something can be made; otherwise it is inert and says nothing. Making's guided
+/** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
  * First lights it as the one control that acts. */
 function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const parts = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar')];
-  if (counter === null || counter.recipes.length === 0) return inert(doc, 'obj tool', ...parts);
+  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) return inert(doc, 'obj tool', ...parts);
   const button = el(doc, 'button', guide === null ? 'obj tool live' : 'obj tool live target', ...parts);
   button.type = 'button';
   button.addEventListener('click', () => actions.openMortar());
