@@ -36,7 +36,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   the calendar closes on that day, which has 0.
 - `Wait(hours)` spends `hours` of the current slot. Refusal codes, checked in this order: `bad_hours` (hours < 1),
   `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). Spending a slot's
-  last hour does not end it.
+  last hour does not end it. In the front room it draws the vignette `vignette(state, world)` names (`counter/idle.py`).
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
   passed by it. Ending a night with nothing open may also skip to the next played day's morning (`skip.py`), and with
   content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`).
@@ -74,7 +74,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
-- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`).
+- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `idles(state, world)`: a wait of `IDLE_HOURS` is offered.
 
 # Content
 
@@ -215,11 +215,10 @@ from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
     Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
-    Unthread, Wait, WaitFor, from_wire, to_wire,
-)
+    Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Assessor, Book, Child, Figure, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
+from .content import Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -261,6 +260,7 @@ from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind
+from .counter.idle import IDLE_HOURS, idles, vignette
 from .counter.terms import asking as asking_terms
 from .counter.terms import offered as terms_offered
 from .counter.terms import taken as term_taken
@@ -296,5 +296,5 @@ __all__ = [
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Vignette", "idles", "vignette",
 ]

@@ -11,10 +11,11 @@ import { holdsText, labelText, owedTexts, usedText } from './holdings';
 import { sealedText } from '../room/assessor';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
-export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
+export type Payload = Record<string, string | number>;
+export type Send = (kind: string, payload: Payload, control: HTMLElement) => void;
 
 /** One choice: what it says, and what it does. */
-export type Spec = { label: string; command: { kind: string; payload: Record<string, string> } };
+export type Spec = { label: string; command: { kind: string; payload: Payload } };
 
 /** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go; an
  * ask offers its picks alone, in order, as the API lists them, or only letting it go when the seal leaves none. */
@@ -44,16 +45,23 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
 /** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
 export type Offer = { label: string; open: () => void };
 
+/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle_hours`). The label names
+ * no place, since the vignette may be at the window or the stove. */
+export function idleSpec(hours: number): Spec {
+  return { label: hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
+}
+
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
- * until the lines are read. */
+ * until the lines are read. With nobody at the counter, the only choice is `idle`, when the API offers it. */
 export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
-  offer: Offer | null = null): HTMLElement {
+  offer: Offer | null = null, idle: Spec | null = null): HTMLElement {
   const box = el(doc, 'div', 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');
     box.append(line);
   }
+  if (ready && visit === null && idle !== null) box.append(drawChoice(doc, idle, send));
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   if (offer !== null) {

@@ -1,0 +1,252 @@
+{
+ "state": {
+  "save_id": 7,
+  "commands": 2,
+  "day": 1,
+  "month": 2,
+  "day_of_month": 2,
+  "weekday": "monday",
+  "feast": {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "hour": null
+  },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "season": "winter",
+  "weather": "fog",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 3,
+  "counter": null,
+  "ledger": [
+   {
+    "visit": "bryony_gran_tired",
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "due": {
+     "day": 13,
+     "month": 2,
+     "day_of_month": 14,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    },
+    "owes": null,
+    "works": null,
+    "releases": null,
+    "calls": null,
+    "forgets": null,
+    "handable": false,
+    "terms": [],
+    "taken": null
+   }
+  ],
+  "stock": [
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
+   }
+  ],
+  "recipes": [],
+  "sourcing": [],
+  "wall": [],
+  "night_work": [],
+  "release_work": [],
+  "call_work": [],
+  "forget_work": [],
+  "stay_up": null,
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false,
+   "mornings_slept": 0,
+   "sleep_band": 0,
+   "memories_spent": 0,
+   "next_memory": null
+  },
+  "chalk": {
+   "readings": [
+    {
+     "inches": 52,
+     "stuck": false
+    },
+    {
+     "inches": 54,
+     "stuck": false
+    },
+    {
+     "inches": 56,
+     "stuck": false
+    },
+    {
+     "inches": 58,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0
+  },
+  "figure": null,
+  "assessor": {
+   "level": 0,
+   "stage": null,
+   "stages": [
+    {
+     "id": "weighs",
+     "name": "weighs your rare stock against the ledger",
+     "level": 2,
+     "book_away_days": 0,
+     "seal_nights": 0
+    },
+    {
+     "id": "notice",
+     "name": "serves a notice and takes Ebba's recipe book to the county",
+     "level": 3,
+     "book_away_days": 14,
+     "seal_nights": 0
+    },
+    {
+     "id": "seal",
+     "name": "seals the back room",
+     "level": 4,
+     "book_away_days": 0,
+     "seal_nights": 5
+    }
+   ],
+   "last_visit": null,
+   "next_visit": {
+    "on": {
+     "day": 4,
+     "month": 2,
+     "day_of_month": 5,
+     "weekday": "thursday",
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    },
+    "known": true,
+    "stage": null,
+    "if_stuck": null,
+    "if_moving": null
+   },
+   "book_back": null,
+   "sealed": null,
+   "warning": [],
+   "signs": [],
+   "count": null
+  },
+  "you": {
+   "name": null,
+   "gender": null,
+   "genders": [
+    "she",
+    "he",
+    "they"
+   ],
+   "name_max": 24
+  },
+  "opening": null,
+  "offered_wait": null,
+  "idle_hours": 1
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "idle_winter_stove",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "You sit by the stove and darn the heel of a stocking. Each time the wind leans on the door, the flame lies down flat and gets up again.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "meets": null
+}

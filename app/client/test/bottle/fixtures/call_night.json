@@ -161,5 +161,6 @@
   "name_max": 24
  },
  "opening": null,
- "offered_wait": null
+ "offered_wait": null,
+ "idle_hours": null
 }
