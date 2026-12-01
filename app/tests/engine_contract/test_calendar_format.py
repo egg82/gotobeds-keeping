@@ -45,6 +45,8 @@ def test_bad_values_say_where() -> None:
     assert refusal(edit(lambda d: d["events"][0]["when"].update(weekdays=["funday"]))) == ("events[0].when.weekdays[0]", "bad_value")
     assert refusal(edit(lambda d: d["events"][1].update(hour=24))) == ("events[1].hour", "bad_value")
     assert refusal(edit(lambda d: d["events"][3].update(closes=["dusk"]))) == ("events[3].closes[0]", "bad_value")
+    assert refusal(edit(lambda d: d["events"][1].update(closes_in_ending="x"))) == ("events[1].closes_in_ending", "bad_value")
+    assert refusal(edit(lambda d: d["events"][3].update(closes_in_ending=3))) == ("events[3].closes_in_ending", "bad_type")
     assert refusal(edit(lambda d: d["feasts"][0]["when"].update(each_year=[{"from": "02-30"}]))) == ("feasts[0].when.each_year[0].from", "bad_value")
     assert refusal(edit(lambda d: d["feasts"][0]["when"].update(each_year=[{"from": "02-29"}]))) == ("feasts[0].when.each_year[0].from", "bad_value")
     assert refusal(edit(lambda d: d["feasts"][0]["when"].update(each_year=[{"from": "03-05", "to": "03-01"}]))) == ("feasts[0].when.each_year[0]", "bad_value")

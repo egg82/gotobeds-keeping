@@ -7,6 +7,7 @@
              "village_name": str,   # optional: shown beside the weekday on the days it holds
              "hour": int,           # optional: hour of day, 0-23
              "closes": [slot, ...]  # optional: "morning" | "afternoon" | "night", closed on the days it holds
+             "closes_in_ending": str  # optional, with `closes`: the closure holds only in the ending with this id
             }, ...],
  "moon": {"source": str,            # where the dates come from
           "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]},
@@ -103,12 +104,15 @@ def _feast(data: Any, where: str) -> Feast:
 
 
 def _event(data: Any, where: str) -> Event:
-    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes"))
+    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes", "closes_in_ending"))
     village = text(o["village_name"], f"{where}.village_name") if "village_name" in o else None
     hour = _hour(o["hour"], f"{where}.hour") if "hour" in o else None
     closes = _slots(o["closes"], f"{where}.closes") if "closes" in o else frozenset[Slot]()
+    ending = text(o["closes_in_ending"], f"{where}.closes_in_ending") if "closes_in_ending" in o else None
+    if ending is not None and not closes:
+        raise CalendarFormatError(f"{where}.closes_in_ending", "bad_value")
     return Event(text(o["id"], f"{where}.id"), text(o["name"], f"{where}.name"), _when(o["when"], f"{where}.when"),
-                 village, hour, closes)
+                 village, hour, closes, ending)
 
 
 def _spells(data: Any, where: str) -> tuple[Spell, ...]:

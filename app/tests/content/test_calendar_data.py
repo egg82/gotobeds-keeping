@@ -46,12 +46,19 @@ def test_the_weekly_events_and_village_names() -> None:
     assert week["monday"].village_names == week["wednesday"].village_names == ()
 
 
-def test_the_nine_nights_end_the_night_before_lady_day_and_close_the_night_slot() -> None:
-    closed = [d for d in range(1, 800) if CAL.facts(d).closed]
+def test_the_nine_nights_are_open_nights_until_the_ending_closes_them() -> None:
+    assert not [d for d in range(1, 800) if CAL.facts(d).closed]
+    ending = "nine_nights"
+    closed = [d for d in range(1, 800) if CAL.facts(d, ending).closed]
     for year in (2026, 2027):
         nights = [d for d in closed if CAL.date_of(d).year == year and CAL.date_of(d).month == 3]
-        assert nights == list(range(day_of(3, 16, year), day_of(3, 25, year)))
-    assert all(CAL.facts(d).closed == (engine.Slot.NIGHT,) for d in closed)
+        assert nights == list(range(day_of(3, 16, year), day_of(3, 25, year)))   # 16 to 24 March, before Lady Day
+    assert all(CAL.facts(d, ending).closed == (engine.Slot.NIGHT,) for d in closed)
+    assert not [d for d in range(1, 800) if CAL.facts(d, "another_ending").closed]
+
+
+def test_the_calendar_lists_the_ending_its_closures_are_keyed_to() -> None:
+    assert CAL.endings == (None, "nine_nights")
 
 
 def test_the_may_fair_is_on_may_day() -> None:
