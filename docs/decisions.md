@@ -919,9 +919,12 @@ since it was lit, so the glint survives a reload; opening the shelf marks only t
 ## Real art only
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
-In-game text uses the pixel font Pixelify Sans, frames are pixel-square, and keepings are drawn as charm rings on pegs.
-Ebba's hand is Pixelify Sans slanted, like the rest. A glyph that reads as another letter is a defect (design ruling on
-#103); the bundled face's B reads as G, which is fixed for all Pixelify text (#220). Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
+In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
+upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
+text). Ebba's hand is the same face slanted. A glyph that reads as another letter is a defect (design ruling on #103),
+and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
+Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
