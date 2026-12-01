@@ -67,8 +67,8 @@ assert.deepEqual(page(notes(watTold)!.pages.find((p) => p.id === 'bryony')).reac
 const watWays = notes(watTold)!.pages;
 assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat', 'blank_list'], 'in content order, each patron once met; her list loose at the back');
 const watWay = page(watWays.find((p) => p.id === 'wat'));
-assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Wed'], ['blank', null]]);
-assert.equal(watWay.reach, null, "Wat's way has no end in content yet: nothing said about it");
+assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Wed'], ['blank', null], ['blank', null]]);
+assert.deepEqual(watWay.reach, { state: 'open', text: 'Still open' }, 'his teaching finishes it, and no visit on the calendar yet closes it');
 
 // Ebba's list: loose at the back of her notes with every line blank, then pinned at the front once a name is written,
 // the name on the first line in the shopkeeper's hand with its day, and the shopkeeper's own line last.

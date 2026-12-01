@@ -533,11 +533,22 @@
      "text": null,
      "written": null,
      "finishes": false
+    },
+    {
+     "id": "wat_way_taught",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": true
     }
    ],
    "written": 1,
-   "total": 2,
-   "reach": null
+   "total": 3,
+   "reach": {
+    "status": "open",
+    "who": null,
+    "by": null
+   }
   }
  ],
  "blank_list": {

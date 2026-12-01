@@ -52,12 +52,12 @@ assert.equal(bookAwayText(sealed), "The county has Ebba's recipe book until Thur
 assert.equal(bookAwayText(climbing), null);
 
 const counted = countedJson as AssessorView;
-assert.ok(assessorTexts(counted, 89).includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'),
-  'with Nan dead the count is said as a change, on the first played day after he took it');
+assert.ok(assessorTexts(counted, 81).includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'),
+  'with Nan dead the count is said as a change, on his own day');
 const kept = { ...counted, count: { ...counted.count!, children: 41 } };
-assert.ok(assessorTexts(kept, 89).includes('Cobb counted the Saltcote children: forty-one, as it has always been'));
-assert.ok(assessorTexts({ ...counted, count: { ...counted.count!, news: false } }, 81)
-  .includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'), 'on his own day');
-assert.ok(!assessorTexts({ ...counted, count: { ...counted.count!, news: false } }, 90).some((t) => t.includes('Saltcote')),
-  'after the day it is first seen the plaque moves on');
+assert.ok(assessorTexts(kept, 81).includes('Cobb counted the Saltcote children: forty-one, as it has always been'));
+assert.ok(assessorTexts({ ...counted, count: { ...counted.count!, news: true } }, 89)
+  .includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'),
+  'counted on a day nobody plays, it is news on the first played day after');
+assert.ok(!assessorTexts(counted, 90).some((t) => t.includes('Saltcote')), 'after the day it is first seen the plaque moves on');
 assert.deepEqual([inWords(40), inWords(41), inWords(42), inWords(13), inWords(0)], ['forty', 'forty-one', 'forty-two', 'thirteen', 'none']);

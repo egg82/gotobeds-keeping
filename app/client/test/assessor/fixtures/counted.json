@@ -26,6 +26,32 @@
  ],
  "last_visit": {
   "on": {
+   "day": 81,
+   "month": 4,
+   "day_of_month": 23,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": "rain"
+  },
+  "stage": null,
+  "lines": [],
+  "news": false
+ },
+ "next_visit": {
+  "on": {
    "day": 88,
    "month": 4,
    "day_of_month": 30,
@@ -45,32 +71,6 @@
    "closed": [],
    "season": "green",
    "weather": "fog"
-  },
-  "stage": null,
-  "lines": [],
-  "news": true
- },
- "next_visit": {
-  "on": {
-   "day": 95,
-   "month": 5,
-   "day_of_month": 7,
-   "weekday": "thursday",
-   "feast": null,
-   "village_names": [
-    "Cobb"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "cobb",
-     "name": "Cobb",
-     "hour": 10
-    }
-   ],
-   "closed": [],
-   "season": "green",
-   "weather": "rain"
   },
   "known": false,
   "stage": null,
@@ -105,6 +105,6 @@
   },
   "children": 40,
   "always": 41,
-  "news": true
+  "news": false
  }
 }
