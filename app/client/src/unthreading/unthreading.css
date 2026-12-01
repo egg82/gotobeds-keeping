@@ -9,6 +9,13 @@
 .un .socket .nth { position: absolute; right: calc(var(--iu) * -3px); top: calc(var(--iu) * -3px); min-width: 1.2em; padding: 0 .2em;
   background: var(--g1); color: var(--g7); border: calc(var(--iu) * 1px) solid var(--g5); font-size: .7em; line-height: 1.2; text-align: center; }
 
+.un .th-ring.many .cap { white-space: normal; width: max-content; max-width: 8em; font-size: .68em; }
+/* A tall screen has no room for a larger ring at a whole scale, so a crowded one drops each charm's name from its caption:
+   the icon, the lit charm and the rules list still name it. */
+[data-layout="tall"] .un .th-ring.many .cap { max-width: 9em; font-size: .62em; line-height: 1.05; }
+[data-layout="tall"] .un .th-ring.many .cap b { display: none; }
+[data-layout="wide"] .un .th-ring.many { width: calc(150px * (var(--iu) + 1)); height: calc(150px * (var(--iu) + 1)); }
+
 .un-plan { --fr: var(--f-paper); display: grid; gap: .4em; padding: .5em .8em; color: var(--g1);
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; box-shadow: var(--lift); }
 .un-plan .daylist { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }

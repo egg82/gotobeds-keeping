@@ -59,9 +59,9 @@
       {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}
     ],
     "subjects": [
-      {"id": "nights", "name": "Her nights"},
-      {"id": "twelfth", "name": "The twelfth of October"},
-      {"id": "years", "name": "Her years"},
+      {"id": "nights", "name": "her nights"},
+      {"id": "twelfth", "name": "the twelfth"},
+      {"id": "years", "name": "her years"},
       {"id": "maud", "name": "Maud"}
     ],
     "frees": ["nights"],

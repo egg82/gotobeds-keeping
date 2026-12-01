@@ -10,8 +10,9 @@ function subjectName(table: UnthreadingView, id: string): string {
   return table.subjects.find((s) => s.id === id)?.name ?? id;
 }
 
-function lower(name: string): string {
-  return name.charAt(0).toLowerCase() + name.slice(1);
+/** A subject's name is authored as it reads inside a sentence ("her nights", "Maud"); a line that starts with one capitalises it. */
+function capital(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 /** What the charm at place `i` does now on the closed-up cord, or "off 2" for the second one pencilled off. */
@@ -21,10 +22,10 @@ export function captionOf(table: UnthreadingView, plan: Plan, reading: Reading, 
   const off = plan.indexOf(charm.id);
   if (off >= 0) return `off ${off + 1}`;
   if (reading.quiet.includes(i)) return 'quiet';
-  if (charm.kind === 'name') return charm.names === null ? '' : `names ${lower(subjectName(table, charm.names))}`;
+  if (charm.kind === 'name') return charm.names === null ? '' : `names ${subjectName(table, charm.names)}`;
   if (charm.kind === 'lead') return quietens(reading, i) ? 'quiets beside it' : 'quiets nothing';
   const verb = VERBS[charm.kind] ?? '';
-  const on = [...new Set(reading.acts.filter((a) => a.by === i).map((a) => lower(subjectName(table, a.subject))))];
+  const on = [...new Set(reading.acts.filter((a) => a.by === i).map((a) => subjectName(table, a.subject)))];
   return `${verb} ${on.length > 0 ? on.join(' and ') : 'nothing'}`;
 }
 
@@ -50,13 +51,13 @@ export function subjectLines(table: UnthreadingView, reading: Reading): SubjectL
   return table.subjects.map((s) => {
     const aim = table.frees.includes(s.id) ? 'free' : 'keep';
     const now = reading.fates[s.id] ?? 'held';
-    return { id: s.id, name: s.name, aim, now, fine: aim === 'free' ? now !== 'lost' : now === 'held' };
+    return { id: s.id, name: capital(s.name), aim, now, fine: aim === 'free' ? now !== 'lost' : now === 'held' };
   });
 }
 
 /** The goal line over the ring: "Free the harvest supper." or "Free the wedding morning. Keep the others." */
 export function goalOf(table: UnthreadingView): string {
-  const frees = table.frees.map((id) => lower(subjectName(table, id))).join(' and ');
+  const frees = table.frees.map((id) => subjectName(table, id)).join(' and ');
   return table.frees.length < table.subjects.length ? `Free ${frees}. Keep the others.` : `Free ${frees}.`;
 }
 

@@ -32,7 +32,7 @@ class Guide:
 @dataclass(frozen=True)
 class Case:
     """One keeping to release from, as it hangs. `charms` are round the cord in order, clockwise from the top, every
-    place filled. `frees` are the subjects the releasing is for; every other subject must stay held. `hours` is the
+    place filled. Each subject's `name` reads as it would inside a sentence ("her nights", "Maud"). `frees` are the subjects the releasing is for; every other subject must stay held. `hours` is the
     most charms that can come off: each costs an hour of the night's sleep. `outcome` is the authored id of the
     releasing done (the field a commission reads). Build with `case_from_data`."""
     id: str

@@ -54,6 +54,10 @@ assert.equal(captionOf(table, [], readingOf(table, []), 3), 'quiets beside it');
 assert.equal(goalOf(table), 'Free the harvest supper.');
 assert.deepEqual(subjectLines(table, r), [{ id: 'supper', name: 'The harvest supper', aim: 'free', now: 'freed', fine: true }]);
 assert.equal(subjectLines(table, readingOf(table, ['thread']))[0]?.fine, false);
+// A subject's name is shown as authored mid-line, so a name stays a name.
+const named = { ...table, subjects: [{ id: 'supper', name: 'Maud' }] };
+assert.equal(captionOf(named, ['lead'], r, 0), 'names Maud');
+assert.equal(goalOf(named), 'Free Maud.');
 assert.equal(statusOf(r), 'Unthreading this plan releases it.');
 assert.equal(laterText([]), '');
 assert.equal(laterText(['Reg', 'Bo', 'Ann']), 'Reg, Bo and Ann come back in the afternoon.');
