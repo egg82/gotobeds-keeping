@@ -1,5 +1,5 @@
 {
- "save_id": 46,
+ "save_id": 71,
  "commands": 44,
  "day": 13,
  "month": 2,
@@ -177,7 +177,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "renewal": null
   }

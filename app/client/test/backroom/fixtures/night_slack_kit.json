@@ -1,5 +1,5 @@
 {
- "save_id": 53,
+ "save_id": 78,
  "commands": 45,
  "day": 240,
  "month": 9,
@@ -14,6 +14,8 @@
   "Carter"
  ],
  "moon": "waning_gibbous",
+ "season": "harvest",
+ "weather": null,
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -73,7 +75,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "is_due": true,
    "holds_through": {
@@ -93,7 +97,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "renewal": {
     "threading": "kit_keeping",
