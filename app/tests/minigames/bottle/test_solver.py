@@ -69,3 +69,11 @@ def test_a_guide_whose_seal_does_not_call_fails() -> None:
     data = first_data()
     data["guide"]["steps"][0], data["guide"]["steps"][1] = data["guide"]["steps"][1], data["guide"]["steps"][0]
     assert failures(data) == ("guide_uncalled",)
+
+
+def test_fewest_layers_counts_a_one_layer_calling() -> None:
+    data = first_data()
+    data["goal"]["gentle"] = False
+    del data["guide"]
+    assert fewest_layers(case_from_data(data)) == 1
+    assert "layers_to_spare" in failures(data)
