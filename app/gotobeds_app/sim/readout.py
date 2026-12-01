@@ -4,7 +4,8 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, sealed_nights
+from gotobeds_app.engine import (Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, post_on,
+                                 sealed_nights)
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -14,6 +15,9 @@ MINUTES_SCENE = 2.0
 """Estimated minutes of one scene seen."""
 MINUTES_LEFT = 1.0
 """Estimated minutes of a visit let go: its opening, read."""
+
+MARTINMAS = "martinmas"
+"""The feast the first year's story runs to; where Ebba stands then is read out to tune her pace."""
 
 _MINUTES = {"traded": MINUTES_TRADE, "seen": MINUTES_SCENE, "left": MINUTES_LEFT}
 
@@ -41,10 +45,16 @@ class Readout:
     assessor_level: int = 0
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
+    martinmas_post: int | None = None
+    """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
+    the run never reached it."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
             self.played_days.add(state.day)
+        martinmas = world.calendar.next_start(0, MARTINMAS)
+        if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
+            self.martinmas_post = post_on(state, martinmas)
 
     def record(self, before: State, after: State, world: World, command: Command) -> None:
         kinds = {v.id: v.kind for v in world.content.visits}

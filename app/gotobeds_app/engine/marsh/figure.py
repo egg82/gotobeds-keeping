@@ -1,0 +1,78 @@
+"""Ebba's figure on the causeway (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"; story bible,
+Story tab, "What you see of it"): the post she stands at, derived from `State.workings`, never stored; whether the window
+shows her now; and the scenes that say where she is when it can't.
+
+Posts are counted from the shop outward: she stands at `FAR_POST`, the furthest the window draws, until the forbidden
+work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays. Every working but a releasing counts
+(a kind added later counts too), `WORKINGS_PER_POST` to a post, from the nights before the day, so she moves only
+overnight and is never seen moving. The window shows her on a clear day (the calendar lists no weather) in a daylight
+slot, unless she is at the back step, which the window cannot see.
+
+When she is at the back step, the content's `at_step` scene comes first each morning, so on a clear day the empty
+causeway is never seen without it. On a played day the content's report for her post rides along after the morning's
+beats, unless the window shows her there today or did on a played clear day since she reached it (it never shows the
+back step, so that post's report always rides). The scene's own `when` says whether Bryony gives it: once, and not
+while she is wary."""
+
+from ..day import Slot
+from ..state import State
+from ..world import World
+
+FAR_POST = 7
+BACK_STEP = 0
+WORKINGS_PER_POST = 2
+"""A placeholder under #64. The target: a player who says yes to every patron reaches the back step around when the
+years run out, while one patron's way (four to six keepings and callings back, their renewals and a forgetting) leaves
+her partway up the causeway."""
+STAYS_AWAY = frozenset({"releasing"})
+"""Kinds of working on `State.workings` that never bring her nearer; every other kind does."""
+
+
+def _nights(state: State, day: int) -> list[int]:
+    """The nights, before `day`, of every working that brings her nearer, in order."""
+    return [d for d, kind in state.workings if d < day and kind not in STAYS_AWAY]
+
+
+def post_on(state: State, day: int) -> int:
+    """The post she stands at on `day`, from the workings so far."""
+    return max(BACK_STEP, FAR_POST - len(_nights(state, day)) // WORKINGS_PER_POST)
+
+
+def _reached(state: State, day: int) -> int:
+    """The first day she stood where she stands on `day`; 1 while she is still at `FAR_POST`."""
+    needed = (FAR_POST - post_on(state, day)) * WORKINGS_PER_POST
+    return 1 if needed == 0 else _nights(state, day)[needed - 1] + 1
+
+
+def is_clear(world: World, day: int) -> bool:
+    return world.calendar.facts(day).weather is None
+
+
+def seen_post(state: State, world: World) -> int | None:
+    """The post the window shows her at now, or None when it shows her nowhere."""
+    if state.slot is Slot.NIGHT or not is_clear(world, state.day):
+        return None
+    at = post_on(state, state.day)
+    return None if at == BACK_STEP else at
+
+
+def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
+    """The scene that comes first on `day`'s morning: hers at the back step, while she stands there."""
+    figure = world.content.figure
+    if figure is None or post_on(state, day) != BACK_STEP:
+        return ()
+    return (figure.at_step,)
+
+
+def reports(state: State, world: World, day: int) -> tuple[str, ...]:
+    """The report riding along on played day `day`'s morning, after its beats."""
+    figure = world.content.figure
+    at = post_on(state, day)
+    scene = None if figure is None or at == FAR_POST else figure.report(at)
+    if scene is None:
+        return ()
+    if at == BACK_STEP:
+        return (scene,)
+    since = _reached(state, day)
+    shown = is_clear(world, day) or any(since <= d.day < day and is_clear(world, d.day) for d in world.content.days.played)
+    return () if shown else (scene,)

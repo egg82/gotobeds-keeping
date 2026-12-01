@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -17,9 +17,11 @@ from tests.sim_contract.lib import library
 
 
 def _riders() -> set[str]:
-    """The Assessor's scenes ride along with his visits instead of being placed; the branch check names them not checked."""
-    law = library().content.assessor
-    return set() if law is None else {*(s.scene for s in law.stages), *((law.warning,) if law.warning else ())}
+    """The Assessor's scenes ride along with his visits, and the reports of Ebba's post along any played day, instead of
+    being placed; the branch check names both not checked."""
+    law, figure = library().content.assessor, library().content.figure
+    out = set() if law is None else {*(s.scene for s in law.stages), *((law.warning,) if law.warning else ())}
+    return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step})
 
 
 def _named() -> set[tuple[str, str]]:
@@ -38,7 +40,7 @@ def test_every_shipped_when_is_on_a_placed_beat():
 def test_the_assessor_scenes_are_named_not_checked():
     assert _riders()
     check_branches(library(), frozenset())
-    assert ASSESSOR_UNSTEERED in NOT_CHECKED
+    assert ASSESSOR_UNSTEERED in NOT_CHECKED and FIGURE_UNSTEERED in NOT_CHECKED
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 

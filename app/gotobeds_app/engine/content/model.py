@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 from ..day import Slot
 from .assessor import Assessor
+from .figure import Figure
 from .model_saltcote import Saltcote
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
@@ -275,3 +276,5 @@ class Content:
     """Who reads the church door each week and what each stage does; None: nobody comes."""
     saltcote: Saltcote | None = None
     """The Saltcote children Cobb counts; None: nobody counts them."""
+    figure: Figure | None = None
+    """What is said of Ebba's figure on the causeway when the window can't show her; None: nothing is."""

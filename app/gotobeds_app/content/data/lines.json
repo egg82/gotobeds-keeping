@@ -351,5 +351,14 @@
   {"id": "agnes_mam_buried", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Her mam was Nan Teale, and the village buried her yesterday."},
   {"id": "bryony_scarf_at_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is at the back door with half a scarf of grey wool, still on Gran's needles."},
   {"id": "bryony_gran_was_knitting", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Gran was knitting this for you. She said this shop was colder than the church and somebody ought to do something about it."},
-  {"id": "bryony_cant_knit", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I can't knit, so you're having it as it is. Mind the needles."}
+  {"id": "bryony_cant_knit", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I can't knit, so you're having it as it is. Mind the needles."},
+  {"id": "ebba_post_6", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I came back along the causeway at first light. Ebba's standing at the sixth post now, one nearer than she was."},
+  {"id": "ebba_post_5", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She's at the fifth post. I walked right past her with my basket, and she never turned her head."},
+  {"id": "ebba_post_4", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Ebba's come in as far as the fourth post. If the fog ever lifted, you'd see her from your door."},
+  {"id": "ebba_post_3", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She's up out of the shallows at the third post now. I went the long way round by the dyke rather than pass her."},
+  {"id": "ebba_post_2", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Ebba's at the second post. That's no distance from your door at all."},
+  {"id": "ebba_post_1", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She's at the first post, just across your yard. I came round the back of the church so I wouldn't have to go near her."},
+  {"id": "ebba_post_0_gate", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Bryony stops at the gate and calls across the yard instead of coming in."},
+  {"id": "ebba_post_0", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "She's at your back step. I'll not cross the yard while she's standing there."},
+  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."}
 ]

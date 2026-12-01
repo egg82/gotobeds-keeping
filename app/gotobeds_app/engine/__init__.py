@@ -205,7 +205,8 @@ which event's days the post is read and how far a moving mark moves. `sticks_nex
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
 the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
-ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`).
+ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
+Ebba's figure stands at on the causeway and `seen_post(state, world)` the one the window shows her at now (`marsh/figure.py`).
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -217,7 +218,7 @@ from .commands import (
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Assessor, Book, Child, Opening, Page, Saltcote, Sign, Stage, book_from_data
+from .content import Assessor, Book, Child, Figure, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -248,6 +249,7 @@ from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spr
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
+from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post
 from .water import Water
 from .passing.beat_state import holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
@@ -290,5 +292,6 @@ __all__ = [
     "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
+    "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
 ]

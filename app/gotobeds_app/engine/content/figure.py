@@ -1,0 +1,55 @@
+"""Ebba's figure on the causeway as content (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"):
+the scenes that say where she stands when the window can't show her. Format, in `figure.json` (an optional content
+kind; without it nothing is said):
+
+```
+figure:  {"reports": [report, ...] (at least 1), "at_step": scene id (the line each morning while she stands at the
+          back step, ahead of the morning's beats), "source"}
+report:  {"post": int >= 0 (the post she has reached; 0 is the back step), "scene": scene id (rides along once on a
+          played day after she reaches it, unless a clear morning showed her there first), "source"}
+```
+
+A post repeated is `duplicate_id` at the repeat's `post`. What the ids name, and that every post is in the window's
+range, is checked across kinds (`content/checks.py`)."""
+
+from dataclasses import dataclass
+from typing import Any
+
+from ..fields import Fault, at, count, faults_as, listed, obj, text
+from .error import ContentFormatError, source
+
+
+@dataclass(frozen=True)
+class Report:
+    post: int
+    scene: str
+    source: str
+
+
+@dataclass(frozen=True)
+class Figure:
+    reports: tuple[Report, ...]
+    at_step: str
+    source: str
+
+    def report(self, post: int) -> str | None:
+        """The scene that reports `post`, or None when none does."""
+        return next((r.scene for r in self.reports if r.post == post), None)
+
+
+def _report(data: Any, where: str) -> Report:
+    o = obj(data, where, ("post", "scene", "source"))
+    return Report(count(o["post"], at(where, "post"), 0), text(o["scene"], at(where, "scene")), source(o, where))
+
+
+@faults_as(ContentFormatError)
+def figure_from_data(data: Any, where: str = "") -> Figure:
+    o = obj(data, where, ("reports", "at_step", "source"))
+    rw = at(where, "reports")
+    reports = tuple(_report(r, f"{rw}[{i}]") for i, r in enumerate(listed(o["reports"], rw, 1)))
+    seen: set[int] = set()
+    for i, r in enumerate(reports):
+        if r.post in seen:
+            raise Fault(f"{rw}[{i}].post", "duplicate_id")
+        seen.add(r.post)
+    return Figure(reports, text(o["at_step"], at(where, "at_step")), source(o, where))

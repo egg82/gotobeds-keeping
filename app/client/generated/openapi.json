@@ -4173,6 +4173,17 @@
               }
             ]
           },
+          "figure": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Figure"
+          },
           "assessor": {
             "anyOf": [
               {
@@ -4236,6 +4247,7 @@
           "trust",
           "costs",
           "chalk",
+          "figure",
           "assessor",
           "you",
           "opening",

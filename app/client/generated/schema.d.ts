@@ -1353,6 +1353,8 @@ export interface components {
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
             chalk: components["schemas"]["ChalkView"] | null;
+            /** Figure */
+            figure: number | null;
             assessor: components["schemas"]["AssessorView"] | null;
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;

@@ -33,6 +33,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("opening") is not None  # test_opening_http.py
     assert state.pop("offered_wait") is None  # the salt jar's wait for the cart: test_counter_day_one.py
     assert state.pop("chalk") is not None  # test_hold_http.py
+    assert state.pop("figure") is None  # day one is fog: test_figure_http.py
     assert state.pop("assessor") is not None  # tests/marsh_contract/test_assessor_views.py
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
                      "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
