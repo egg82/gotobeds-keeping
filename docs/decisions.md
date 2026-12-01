@@ -29,9 +29,10 @@ shown as absent, never guessed. A slot can be closed
 to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
 first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
 Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that
-ending (`closes_in_ending`), switched on by the ending being played and never by the date alone, and only after the
-feast it plays at has first come round (`closes_after`), so a check of a deadline never meets it in the year before (a sealed back room
-will close a slot from the story's state).
+ending (`closes_in_ending`), switched on by the ending fixed on the save (`State.ending`) and never by the date alone,
+and only after the feast it plays at has first come round (`closes_after`), so a check of a deadline never meets it in
+the year before. Every open-slot check and every day the page is shown reads the calendar keyed to the save's ending
+(`slots.py`, `is_shut` and `day_facts`), so a closed night shown is one the engine refuses.
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
@@ -367,8 +368,9 @@ there with one of their outcomes: few, some or many customers on the last mornin
 simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
-(`{"ending": "the_shop", "is": ["few"]}`), and a listed `when` adds the other conditions, so each thing the endings
-must react to is already readable:
+(`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
+(`{"door": "nine_nights", "is": ["wat"]}`, `"none"` for an ending nobody stands at). A listed `when` adds the other
+conditions, so each thing the endings must react to is already readable:
 
 - what was asked of each patron, through a `when` on `terms` (design ruling on #96);
 - Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
@@ -388,9 +390,23 @@ steered to an ending, so the scenes waiting on one are named as not checked.
 
 The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
 on time), its customers by colouring, Wat at the window if Kit went to Saltcote, and a new label in the shopkeeper's
-hand beside Ebba's. Each other ending fills the slot in its own issue. Not built yet: a `when` on the patron at the door
-(the ending carries `door`), the calendar closure keyed to an ending, which Nine nights switches on, and what follows
-the last scene.
+hand beside Ebba's.
+
+Nine nights is built, and plays at the next year's nine nights, since the water is lowest then. An ending leaves the
+ledger empty, so the chapter skip from the ending day lands on the first of them, Tuesday 16 March (day 408), unless a
+ring comes slack first. At dusk Bryony sets out along Ebba's way to the sundew, the route the bible gives her; the lamp
+goes in the window and the back room stays dark, because the calendar closes those nights in this ending. A ring
+falling due inside them gives way, as every job due in those nights goes unmet. The nights pass in one skip to Lady Day
+(day 417), the ninth morning: Bryony's reports at the back door, then Ebba in, muddy to the knee, then the colouring,
+then the patron at the door. What it reads, each through a `when`: Nan alive (her finished scarf at dusk, and in the
+light version Bryony's answer when Ebba asks after her), Bryony's terms for Gran's keeping (a sundew, from this same
+route, or nothing), and the patron at the door, a scene each for Wat, Abner and Lettice. Its two played days come in
+every save, but their beats wait on the ending, so another ending passes them with nothing shown. Smallest calls
+(draft): two played days rather than one per morning, with the reports gathered on the ninth; the dusk in the
+afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only job Bryony can have paid
+terms on (asking for the cottage ties her, which closes her way).
+
+Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
   already shown, the "Every shown number comes true" failure.

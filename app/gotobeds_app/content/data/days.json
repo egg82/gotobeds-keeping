@@ -26,7 +26,9 @@
     {"day": 215, "morning": ["echo_abner_maud_years", "echo_abner_maud_dropsy", "echo_wat_teaches_calling", "abner_offer", "hob_follows_abner", "amos_pear"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "summer_quiet", "source": "design"},
     {"day": 246, "morning": ["wat_kit_cough"], "afternoon": [], "night": [], "source": "design"},
     {"day": 276, "morning": ["abner_maud_changing", "abner_maud_water"], "afternoon": ["echo_wat_kit_cough", "bryony_brings_scarf"], "night": [], "source": "design"},
-    {"day": 284, "morning": ["echo_abner_maud_changing", "echo_abner_maud_water", "shop_last_morning", "shop_few", "shop_some", "shop_many", "shop_kit_saltcote", "shop_new_label"], "afternoon": [], "night": [], "source": "design"}
+    {"day": 284, "morning": ["echo_abner_maud_changing", "echo_abner_maud_water", "shop_last_morning", "shop_few", "shop_some", "shop_many", "shop_kit_saltcote", "shop_new_label"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 408, "morning": [], "afternoon": ["nine_dusk", "nine_scarf", "nine_sundew_paid", "nine_nothing_paid"], "night": [], "source": "design"},
+    {"day": 417, "morning": ["nine_mornings", "nine_ebba_in", "nine_memories", "nine_sleep", "nine_years", "nine_light", "nine_light_gran_alive", "nine_light_gran_gone", "nine_door_wat", "nine_door_abner", "nine_door_lettice"], "afternoon": [], "night": [], "source": "design"}
   ],
   "unplaced": []
 }
