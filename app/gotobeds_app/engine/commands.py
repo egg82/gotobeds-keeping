@@ -35,6 +35,7 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TypeGuard
 
@@ -220,79 +221,37 @@ def _strs(payload: Payload, key: str) -> tuple[str, ...]:
     return out
 
 
+_FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
+    "wait": (frozenset({"hours"}), lambda p: Wait(_int(p, "hours"))),
+    "end_slot": (frozenset(), lambda p: EndSlot()),
+    "wait_for": (frozenset({"target"}), lambda p: WaitFor(_str(p, "target"))),
+    "next": (frozenset(), lambda p: Next()),
+    "serve": (frozenset({"visit", "condition", "remedy"}),
+              lambda p: Serve(_str(p, "visit"), _str(p, "condition"), _str(p, "remedy"))),
+    "trade": (frozenset({"visit"}), lambda p: Trade(_str(p, "visit"))),
+    "make": (frozenset({"recipe"}), lambda p: Make(_str(p, "recipe"))),
+    "hand_over": (frozenset({"visit"}), lambda p: HandOver(_str(p, "visit"))),
+    "thread": (frozenset({"visit", "charms"}), lambda p: Thread(_str(p, "visit"), _strs(p, "charms"))),
+    "renew": (frozenset({"ring", "charms"}), lambda p: Renew(_str(p, "ring"), _strs(p, "charms"))),
+    "name": (frozenset({"name", "gender"}), lambda p: Name(_str(p, "name"), _str(p, "gender"))),
+    "choose": (frozenset({"visit", "pick"}), lambda p: Choose(_str(p, "visit"), _str(p, "pick"))),
+    "source": (frozenset({"sourcing"}), lambda p: Source(_str(p, "sourcing"))),
+    "unthread": (frozenset({"visit", "charms"}), lambda p: Unthread(_str(p, "visit"), _strs(p, "charms"))),
+    "call_back": (frozenset({"visit", "layers"}), lambda p: CallBack(_str(p, "visit"), _strs(p, "layers"))),
+    "stay_up": (frozenset(), lambda p: StayUp()),
+    "terms": (frozenset({"visit", "term"}), lambda p: Terms(_str(p, "visit"), _str(p, "term"))),
+    "burn": (frozenset({"visit", "light", "wet", "cut"}),
+             lambda p: Burn(_str(p, "visit"), _str(p, "light"), _maybe_str(p, "wet"), _maybe_str(p, "cut"))),
+}
+"""Each stored kind: the payload's exact keys, and how the command is built from them."""
+
+
 def from_wire(kind: str, payload: Payload) -> Command:
     """The command a stored (kind, payload) names. Refused("unknown_command") for an unknown kind;
     Refused("bad_payload") for missing, extra or mistyped fields (a bool is not an int)."""
-    if kind == "wait":
-        if set(payload) != {"hours"}:
-            raise Refused("bad_payload")
-        return Wait(_int(payload, "hours"))
-    if kind == "end_slot":
-        if payload:
-            raise Refused("bad_payload")
-        return EndSlot()
-    if kind == "wait_for":
-        if set(payload) != {"target"}:
-            raise Refused("bad_payload")
-        return WaitFor(_str(payload, "target"))
-    if kind == "next":
-        if payload:
-            raise Refused("bad_payload")
-        return Next()
-    if kind == "serve":
-        if set(payload) != {"visit", "condition", "remedy"}:
-            raise Refused("bad_payload")
-        return Serve(_str(payload, "visit"), _str(payload, "condition"), _str(payload, "remedy"))
-    if kind == "trade":
-        if set(payload) != {"visit"}:
-            raise Refused("bad_payload")
-        return Trade(_str(payload, "visit"))
-    if kind == "make":
-        if set(payload) != {"recipe"}:
-            raise Refused("bad_payload")
-        return Make(_str(payload, "recipe"))
-    if kind == "hand_over":
-        if set(payload) != {"visit"}:
-            raise Refused("bad_payload")
-        return HandOver(_str(payload, "visit"))
-    if kind == "thread":
-        if set(payload) != {"visit", "charms"}:
-            raise Refused("bad_payload")
-        return Thread(_str(payload, "visit"), _strs(payload, "charms"))
-    if kind == "renew":
-        if set(payload) != {"ring", "charms"}:
-            raise Refused("bad_payload")
-        return Renew(_str(payload, "ring"), _strs(payload, "charms"))
-    if kind == "name":
-        if set(payload) != {"name", "gender"}:
-            raise Refused("bad_payload")
-        return Name(_str(payload, "name"), _str(payload, "gender"))
-    if kind == "choose":
-        if set(payload) != {"visit", "pick"}:
-            raise Refused("bad_payload")
-        return Choose(_str(payload, "visit"), _str(payload, "pick"))
-    if kind == "source":
-        if set(payload) != {"sourcing"}:
-            raise Refused("bad_payload")
-        return Source(_str(payload, "sourcing"))
-    if kind == "unthread":
-        if set(payload) != {"visit", "charms"}:
-            raise Refused("bad_payload")
-        return Unthread(_str(payload, "visit"), _strs(payload, "charms"))
-    if kind == "call_back":
-        if set(payload) != {"visit", "layers"}:
-            raise Refused("bad_payload")
-        return CallBack(_str(payload, "visit"), _strs(payload, "layers"))
-    if kind == "stay_up":
-        if payload:
-            raise Refused("bad_payload")
-        return StayUp()
-    if kind == "terms":
-        if set(payload) != {"visit", "term"}:
-            raise Refused("bad_payload")
-        return Terms(_str(payload, "visit"), _str(payload, "term"))
-    if kind == "burn":
-        if set(payload) != {"visit", "light", "wet", "cut"}:
-            raise Refused("bad_payload")
-        return Burn(_str(payload, "visit"), _str(payload, "light"), _maybe_str(payload, "wet"), _maybe_str(payload, "cut"))
-    raise Refused("unknown_command")
+    if kind not in _FIELDS:
+        raise Refused("unknown_command")
+    keys, build = _FIELDS[kind]
+    if set(payload) != keys:
+        raise Refused("bad_payload")
+    return build(payload)
