@@ -76,7 +76,7 @@ save('counter/fixtures/wait_refused_played_day', s.do('wait_for', target='chalk'
 save('diagnosis/fixtures/serve_fizzled', s.do('serve', visit='bryony_gran_tired', condition='gran_tired', remedy='sleep_tea')[1])
 save('counter/fixtures/served_tonic', play(('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})).last)
 save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
-save('counter/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
+save('name/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
 save('counter/fixtures/wilf_after_next', play(NEXT).last)
 save('counter/fixtures/empty_counter', play(NEXT, NEXT).last)
 s = play(NEXT, NEXT, END)

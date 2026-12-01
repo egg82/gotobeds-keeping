@@ -1,9 +1,9 @@
 // The naming step: a fresh save asks for it, a named one does not, and the name command is sent as the save's first.
 import assert from 'node:assert/strict';
-import type { CommandResult, StateView } from '../../src/api';
+import type { StateView } from '../../src/api';
 import { counterFrom, needsName } from '../../src/counter/facts';
 import { play } from '../../src/counter/talk/play';
-import bryonyState from './fixtures/bryony_state.json';
+import bryonyState from '../counter/fixtures/bryony_state.json';
 import namedResult from './fixtures/named_result.json';
 
 const fresh = counterFrom(bryonyState as StateView);
@@ -24,7 +24,7 @@ if (step.kind === 'moved') {
   assert.equal(step.counter.you.gender, 'she');
   assert.equal(needsName(step.counter), false, 'a named save is not asked again');
 }
-assert.equal((namedResult as unknown as CommandResult).state.commands, 1);
+assert.equal(namedResult.state.commands, 1, 'naming is the first command');
 
 const refused = await play(fresh, 'name', { name: '', gender: 'she' }, async () => new Response(JSON.stringify({ error: 'bad_name' }), { status: 422 }));
 assert.deepEqual(refused, { kind: 'held', message: null }, 'a refused name changes nothing and says nothing');
