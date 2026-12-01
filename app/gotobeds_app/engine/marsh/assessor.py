@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from ..content import Assessor, Recipe, Stage
 from ..state import State
 from ..world import World
+from ..standing.blank_list import written_on
 from .hold import Reading, readings
 
 
@@ -52,7 +53,7 @@ class _Ladder:
 
 
 _EMPTY = _Ladder((), 0, (), frozenset())
-_MEMO: OrderedDict[tuple[int, tuple[tuple[int, str], ...], int], tuple[World, _Ladder]] = OrderedDict()
+_MEMO: OrderedDict[tuple[int, tuple[tuple[int, str], ...], frozenset[int], int], tuple[World, _Ladder]] = OrderedDict()
 """A memo of `_work_out`, a pure function of the world, the workings and the day: every shut-slot check asks for the
 ladder, and working it out each time tripled a simulated run. The world is kept beside its entry, so its id is not
 reused while the entry lives."""
@@ -69,7 +70,7 @@ def _could_act(state: State, world: World) -> bool:
 
 
 def _work_out(state: State, world: World, law: Assessor, read_on: str) -> _Ladder:
-    chalked = [r for r in readings(state, world.calendar) or () if r.day > 0]
+    chalked = [r for r in readings(state, world) or () if r.day > 0]
     top, upto = _top(world), world.calendar.next_start(state.day, read_on) or state.day
     out: list[Call] = []
     level, i = 0, 0
@@ -94,7 +95,7 @@ def _ladder(state: State, world: World) -> _Ladder:
     law, water = world.content.assessor, world.calendar.water
     if law is None or water is None:
         return _EMPTY
-    key = (id(world), state.workings, state.day)
+    key = (id(world), state.workings, written_on(state, world), state.day)
     hit = _MEMO.get(key)
     if hit is not None and hit[0] is world:
         _MEMO.move_to_end(key)

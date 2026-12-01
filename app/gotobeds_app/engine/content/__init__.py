@@ -92,7 +92,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
                       (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
-                      "spread" | "stuck", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
+                      "spread" | "stuck" | "names", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
                       promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while

@@ -134,7 +134,7 @@ def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:
     ring = next(r for r in world.content.rings if r.id == h.ring)
-    sticks = engine.sticks_next(state, world.calendar, 1)
+    sticks = engine.sticks_next(state, world, 1)
     renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
     through = engine.holds_through(h)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
@@ -149,7 +149,7 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(world.calendar.facts(w.due)),
                           hours=w.hours, years=w.years, workable=w.refused is None,
-                          sticks_mark=engine.sticks_next(state, world.calendar, 1))
+                          sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.night_work(state, world)]
 
 
@@ -162,7 +162,7 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
                             hours=w.hours, sleeps=day_view(world.calendar.facts(w.sleeps)),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
-                            sticks_mark=engine.sticks_next(state, world.calendar, -1))
+                            sticks_mark=engine.sticks_next(state, world, -1))
             for w in engine.release_work(state, world)]
 
 

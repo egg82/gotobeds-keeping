@@ -240,6 +240,8 @@
   {"id": "bryony_asks_keep_cottage", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Keep the cottage just as she left it, through the funeral. There. I've asked you properly."},
   {"id": "cottage_key_cold", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She puts the key to Gran's door in your hand, and her fingers are cold."},
   {"id": "cottage_ring_tied", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the cord and hang the cottage's ring on its own peg."},
+  {"id": "bryony_basket_on_counter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in with the week's basket and sets it down on the counter."},
+  {"id": "bryony_called_it_off", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I called the wedding off. On Lady Day I went round to Tom's before church and told him myself, and nobody had to give him a cough."},
   {"id": "bryony_after_funeral", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "We buried Gran yesterday. I sat in her kitchen after, and nothing in it would shift, not even the steam off her cup."},
   {"id": "bryony_lets_cottage_go", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "It isn't her kitchen if nothing in it moves. You can let it go now."},
   {"id": "cottage_ring_off", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "That night the cottage's ring is gone from its peg."},

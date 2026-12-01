@@ -30,7 +30,7 @@ def holds(state: State, world: World, when: When | None) -> bool:
 
 def _at(state: State, world: World, c: When) -> str:
     if c.hold is not None:
-        return hold_band(state, world.calendar, c.hold)
+        return hold_band(state, world, c.hold)
     if c.trust is not None:
         return band(state, c.trust)
     if c.terms is not None:

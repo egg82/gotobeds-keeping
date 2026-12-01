@@ -1,0 +1,49 @@
+"""Ebba's list headed "if nobody minded" (docs/systems.md, "Grimoire"; docs/decisions.md, "A name on Ebba's list is
+written once, and the water mark moves"): one blank line for each patron holding on too hard, then the shopkeeper's own.
+Derived from the save, never stored.
+
+A name is a grimoire entry `about` a patron's line (`{"list": patron}`), written once like any entry
+(`standing/known.py`) when its `learned` holds: the beat where that patron lets go without forgetting. A patron may have
+several such entries, one per way of letting go; the first written is their name. Names fill the lines in the order
+they were written, so whoever lets go first is on the first line. The last line is the shopkeeper's, written only by
+the hardest ending (none is built, so it is always blank)."""
+
+from dataclasses import dataclass
+
+from ..content import Entry
+from ..state import State
+from ..world import World
+
+
+@dataclass(frozen=True)
+class ListName:
+    patron: str
+    entry: str
+    """The entry that wrote it; its text is the name as the shopkeeper wrote it."""
+    day: int
+
+
+def list_lines(world: World) -> int:
+    """How many lines the list has: one per patron, and the shopkeeper's."""
+    return sum(1 for v in world.content.villagers if v.role == "patron") + 1
+
+
+def entries(world: World) -> tuple[Entry, ...]:
+    """Every entry that writes a name on the list, in data order."""
+    return tuple(e for e in world.content.grimoire.entries if e.about[0] == "list")
+
+
+def list_names(state: State, world: World) -> tuple[ListName, ...]:
+    """The names written, one per patron, in the order written."""
+    on_list = {e.id: e.about[1] for e in entries(world)}
+    out: dict[str, ListName] = {}
+    for entry, day in state.learned:
+        patron = on_list.get(entry)
+        if patron is not None and patron not in out:
+            out[patron] = ListName(patron, entry, day)
+    return tuple(out.values())
+
+
+def written_on(state: State, world: World) -> frozenset[int]:
+    """The days a name was written: the water mark's reading after each moves (`marsh/hold.py`)."""
+    return frozenset(n.day for n in list_names(state, world))

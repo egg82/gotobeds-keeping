@@ -5,7 +5,7 @@ Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Whic
 ```
 grimoire: {"tags": [tag, ...], "entries": [entry, ...]}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
-entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} (exactly one key),
+entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
            "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "source"}
 learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}
@@ -17,7 +17,8 @@ learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [ba
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
 never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. `finishes`: on a
-way's page, writing this entry finishes the way. A repeated tag or
+way's page, writing this entry finishes the way. An entry about `list` writes that patron's name on Ebba's list; its
+`text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. A repeated tag or
 entry id is `duplicate_id`; `about` with both or neither key is `conflicting_fields` or `missing_field`. References are
 checked by `gotobeds_app.content.check_content`. `text` and `name` are display words only."""
 

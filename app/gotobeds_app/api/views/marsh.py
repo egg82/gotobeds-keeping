@@ -22,7 +22,7 @@ class ChalkView(BaseModel):
 
 
 def chalk_view(state: engine.State, world: engine.World) -> ChalkView | None:
-    mark = engine.chalk(state, world.calendar)
+    mark = engine.chalk(state, world)
     if mark is None:
         return None
     return ChalkView(readings=[ChalkReadingView(inches=r.inches, stuck=r.stuck) for r in mark.shown],

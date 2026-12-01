@@ -7,7 +7,7 @@ import pytest
 
 from gotobeds_app.content import check_whens
 from gotobeds_app.engine import (CalendarFormatError, ContentFormatError, Hung, When, calendar_from_data, counter, hold_band,
-                                 scene_from_data, spread)
+                                 World, scene_from_data, spread)
 from tests.marsh_contract.build import calendar, calendar_data, on
 from tests.trust_contract.build import afternoon_beats, data, world
 from tests.visits_contract.build import place
@@ -16,7 +16,7 @@ from tests.visits_contract.build import place
 @pytest.mark.parametrize(("rings", "band"), [(0, "none"), (1, "near"), (2, "near"), (3, "wide"), (5, "wide")])
 def test_the_spread_is_the_rings_on_the_wall(rings: int, band: str) -> None:
     state = replace(on(1), wall=tuple(Hung(f"r{i}", 9) for i in range(rings)))
-    assert spread(state) == rings and hold_band(state, calendar(), "spread") == band
+    assert spread(state) == rings and hold_band(state, World(calendar()), "spread") == band
 
 
 @pytest.mark.parametrize(("water", "where", "reason"), [
@@ -81,4 +81,4 @@ def test_the_checks_refuse_an_unknown_reading_or_band_and_a_visit_waiting_on_one
 
 def test_a_ring_with_no_due_day_hangs_on_the_wall_and_counts_toward_the_spread() -> None:
     state = replace(on(1), wall=(Hung("called", None), Hung("kept", 9), Hung("kept2", 9)))
-    assert spread(state) == 3 and hold_band(state, calendar(), "spread") == "wide"
+    assert spread(state) == 3 and hold_band(state, World(calendar()), "spread") == "wide"

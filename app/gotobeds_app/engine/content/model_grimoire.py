@@ -6,7 +6,7 @@ from .model_when import When
 
 HANDS = ("mine", "ebba")
 ENTRY_KINDS = ("fact", "guess", "gap")
-ABOUT = ("ingredient", "villager", "way")
+ABOUT = ("ingredient", "villager", "way", "list")
 
 
 @dataclass(frozen=True)
@@ -38,8 +38,9 @@ class Paid:
 class Entry:
     id: str
     about: tuple[str, str]
-    """(`"ingredient"`, `"villager"` or `"way"`, its id): whose page the entry is on. A way's page is a patron's way back
-    to Ebba in her notes (`standing/ways.py`), keyed by the patron's id."""
+    """(`"ingredient"`, `"villager"`, `"way"` or `"list"`, its id): whose page the entry is on. A way's page is a patron's
+    way back to Ebba in her notes (`standing/ways.py`), keyed by the patron's id; `"list"` is that patron's name on
+    Ebba's list headed "if nobody minded" (`standing/blank_list.py`)."""
     hand: str
     """`"mine"` (the shopkeeper's) or `"ebba"` (her margins)."""
     kind: str
