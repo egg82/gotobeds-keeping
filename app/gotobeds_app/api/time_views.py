@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
+from .back_room_views import RingView, ring_view
 from .counter_views import LedgerView, PersonView, ledger_entry, person
 from .day_views import DayView, day_view
 from .line_views import LineView, line_view
@@ -38,6 +39,9 @@ class EndSlotPreviewView(BaseModel):
     lapses: list[LedgerView]
     """The commissions that resolve to nothing as each new day begins on the way, ledger ones and those `ahead` opens
     alike; empty when play lands today."""
+    gives_way: list[RingView]
+    """The rings on the wall that give way unrenewed as a new day begins on the way, as the wall shows them now; empty
+    when play lands today."""
     skipped: list[DayView]
     """The days passed without play, the day after today through the day before `arrives`; empty when play lands today
     or tomorrow. The game passes days only with nothing left open."""
@@ -79,12 +83,17 @@ def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerV
     return ledger_entry(state, world, due.ref, due.day)
 
 
+def _giving(due: engine.Due, state: engine.State, world: engine.World) -> RingView:
+    return ring_view(state, world, next(h for h in state.wall if h.ring == due.ref))
+
+
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
-                              lapses=[_lapse(d, state, world) for d in preview.lapses],
+                              lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
+                              gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
                               skipped=[day_view(d) for d in preview.skipped], skip_line=line)
 
 

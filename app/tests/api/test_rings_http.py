@@ -1,0 +1,59 @@
+"""Kit's ring over HTTP: tight until Michaelmas with no renewal offered, slack from it with its last day and a renewal
+priced on the wall, renewed at night by the `renew` command, and listed as giving way by a wait that would pass its
+last day."""
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+
+from tests.api.test_make_http import Save
+
+Maker = Callable[[int], TestClient]
+VISIT = "wat_kit_renewal"
+
+
+def at_michaelmas(make_client: Maker) -> Save:
+    """Wat told his boy's keeping isn't due, the story's days played out, then a wait to Michaelmas."""
+    save = Save(make_client)
+    while save.state()["counter"] is None or save.state()["counter"]["beat"] != VISIT:
+        assert save.send("end_slot").status_code == 200
+    assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
+    [ring] = save.state()["wall"]
+    assert (ring["is_due"], ring["renewal"]) == (False, None)
+    while save.state()["day"] <= 22:
+        assert save.send("end_slot").status_code == 200
+    assert save.send("wait_for", {"target": "michaelmas"}).status_code == 200
+    return save
+
+
+def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_only_at_night(make_client: Maker) -> None:
+    save = at_michaelmas(make_client)
+    [ring] = save.state()["wall"]
+    assert ring["is_due"] is True and ring["due"]["day"] == save.state()["day"]
+    assert ring["holds_through"]["day"] == ring["due"]["day"] + 6
+    assert ring["renewal"] == {"threading": "kit_keeping", "hours": 6, "years": 3, "workable": False}
+    refused = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "grass"]})
+    assert (refused.status_code, refused.json()) == (422, {"error": "not_night"})
+
+
+def test_renewing_kits_ring_at_night_pays_and_hangs_it_tight_a_year_on(make_client: Maker) -> None:
+    save = at_michaelmas(make_client)
+    while save.state()["slot"] != "night":
+        assert save.send("end_slot").status_code == 200
+    [ring] = save.state()["wall"]
+    assert ring["renewal"]["workable"] is True
+    slack = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "feather"]})
+    assert (slack.status_code, slack.json()) == (422, {"error": "slack"})
+    tied = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "grass"]}).json()
+    [after] = tied["state"]["wall"]
+    assert (after["is_due"], after["renewal"], after["due"]["day"]) == (False, None, ring["due"]["day"] + 365)
+    assert tied["state"]["costs"]["years_spent"] == 3 and tied["said"] == [] and tied["meets"] is None
+
+
+def test_ending_the_last_night_previews_the_ring_giving_way_and_it_does(make_client: Maker) -> None:
+    save = at_michaelmas(make_client)
+    last = save.state()["wall"][0]["holds_through"]["day"]
+    while not (save.state()["day"] == last and save.state()["slot"] == "night"):
+        assert save.send("end_slot").status_code == 200
+    preview = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
+    assert [r["ring"] for r in preview["gives_way"]] == ["kit"] and preview["lapses"] == []
+    assert save.send("end_slot").json()["state"]["wall"] == []

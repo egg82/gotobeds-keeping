@@ -2,7 +2,7 @@
 // days that pass, what lapses) before the button that commits it. A wait the rules refuse is never offered.
 import { dayText } from '../facts';
 import { el } from '../dom';
-import type { LedgerView } from '../../api';
+import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
 import { lapseText, passText, type Option } from './waits';
 
@@ -13,11 +13,13 @@ function list(doc: Document, heading: string, rows: string[]): HTMLElement {
 }
 
 /** One wait's preview (the days that pass, what lapses) and its button, with "Back" before it. */
-export function drawWaitDetail(doc: Document, option: Option, ledger: LedgerView[], send: Send, back: () => void): HTMLElement {
+export function drawWaitDetail(
+  doc: Document, option: Option, ledger: LedgerView[], wall: RingView[], send: Send, back: () => void,
+): HTMLElement {
   const preview = option.preview;
   const box = el(doc, 'div', 'wait-detail');
   box.append(el(doc, 'b', 'wait-title', `${option.label} · ${dayText(preview.arrives)}`), list(doc, 'Days that pass', passText(preview)));
-  const lapses = lapseText(preview, ledger);
+  const lapses = lapseText(preview, ledger, wall);
   box.append(lapses.length > 0 ? list(doc, 'Lapses', lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
   const go = el(doc, 'button', 'obj go-wait', 'Wait');
   go.type = 'button';
@@ -37,7 +39,7 @@ function row(doc: Document, option: Option, open: () => void): HTMLButtonElement
   return button;
 }
 
-export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[], send: Send): HTMLElement {
+export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[], wall: RingView[], send: Send): HTMLElement {
   const box = el(doc, 'section', 'waits');
   box.setAttribute('aria-label', 'Wait for');
   const showList = (): void => {
@@ -45,7 +47,7 @@ export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[]
     box.replaceChildren(el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows));
   };
   const showDetail = (option: Option): void => {
-    box.replaceChildren(drawWaitDetail(doc, option, ledger, send, showList));
+    box.replaceChildren(drawWaitDetail(doc, option, ledger, wall, send, showList));
     box.querySelector<HTMLElement>('.obj')?.focus();
   };
   showList();

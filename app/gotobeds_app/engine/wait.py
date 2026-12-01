@@ -2,6 +2,7 @@
 which days pass; `apply` of a `WaitFor` takes its landing day from it, so the committed wait is the previewed one."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from .calendar import DayFacts
 from .day import Slot
@@ -21,7 +22,7 @@ class Due:
     `"ring"` (`ref` the ring id, `day` the last day it holds slack; it gives way as the next day begins)."""
 
     day: int
-    kind: str
+    kind: Literal["commission", "ring"]
     ref: str
 
 

@@ -1,5 +1,5 @@
 {
- "save_id": 69,
+ "save_id": 21,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -130,7 +130,19 @@
     ],
     "closed": []
    },
-   "is_due": false
+   "is_due": false,
+   "holds_through": {
+    "day": 246,
+    "month": 10,
+    "day_of_month": 5,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": []
+   },
+   "renewal": null
   }
  ],
  "night_work": [

@@ -1,7 +1,23 @@
 // What the back room says, drawn from the API's fields: each ring on the wall, each piece of the night's work, and what
-// the workings have cost. Words here present explicit fields (`is_due`, `years`, a day's feast); nothing is decided.
+// the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
+// decided.
 import type { CostsView, LedgerView, NightWorkView, RingView, StateView } from '../api';
 import { dayText, takesText } from '../counter/facts';
+import type { Tie } from '../threading/state';
+
+/** Renewing a slack ring, as its frame offers it and the threading surface names it. */
+export interface RenewFacts {
+  tie: Tie;
+  threading: string;
+  title: string;
+  who: string;
+  /** "Gives way after Saturday 3 October": the ring's last day, from the API. */
+  due: string;
+  /** What tying it off costs, said before the player commits: the night's hours and the years. */
+  price: string;
+  workable: boolean;
+  guided: boolean;
+}
 
 export interface RingFacts {
   ring: string;
@@ -12,6 +28,8 @@ export interface RingFacts {
   /** The face drawn inside the ring, or null to leave the ring empty. */
   face: string | null;
   who: string;
+  /** The renewal its frame offers while it hangs slack; null while it is tight. */
+  renew: RenewFacts | null;
 }
 
 /** A day as the wall names it: its feast when it has one ("Michaelmas"), else its date. */
@@ -19,24 +37,42 @@ function dayName(day: RingView['due']): string {
   return day.feast?.name ?? dayText(day);
 }
 
-export function ringFacts(ring: RingView): RingFacts {
-  return {
-    ring: ring.ring,
-    name: ring.name,
-    slack: ring.is_due,
-    state: ring.is_due ? 'slack · renew' : `tight till ${dayName(ring.due)}`,
-    face: ring.asked_by.portrait,
-    who: ring.asked_by.name,
-  };
-}
-
 function plural(n: number, one: string): string {
   return `${n} ${n === 1 ? one : `${one}s`}`;
 }
 
+function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
+  const renewal = ring.renewal;
+  if (renewal === null) return null;
+  return {
+    tie: { kind: 'renew', ring: ring.ring },
+    threading: renewal.threading,
+    title: ring.name,
+    who: ring.asked_by.name,
+    due: `Gives way after ${dayText(ring.holds_through)}`,
+    price: `${takesText(renewal.hours)} · costs ${plural(renewal.years, 'year')}`,
+    workable: renewal.workable,
+    guided: costs.years_spent === 0,
+  };
+}
+
+export function ringFacts(ring: RingView, costs: CostsView): RingFacts {
+  return {
+    ring: ring.ring,
+    name: ring.name,
+    slack: ring.is_due,
+    state: ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`,
+    face: ring.asked_by.portrait,
+    who: ring.asked_by.name,
+    renew: renewFacts(ring, costs),
+  };
+}
+
 export interface WorkFacts {
   visit: string;
+  tie: Tie;
   threading: string;
+  guided: boolean;
   title: string;
   who: string;
   due: string;
@@ -49,7 +85,9 @@ export interface WorkFacts {
 export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerView[]): WorkFacts {
   return {
     visit: work.visit,
+    tie: { kind: 'thread', visit: work.visit },
     threading: work.threading,
+    guided: true,
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
@@ -74,7 +112,7 @@ export interface BackRoom {
 
 export function backRoomFrom(state: StateView): BackRoom {
   return {
-    rings: state.wall.map(ringFacts),
+    rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
     years: yearsText(state.costs),
     marsh: state.costs.walked_into_marsh,

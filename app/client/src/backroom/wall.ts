@@ -1,9 +1,13 @@
 // The back-room wall: every keeping in place hangs on its peg as a ring (docs/decisions.md, "Real art only"), tight
-// until its due day and slack from it, so upkeep reads off the wall. The ring sprites are the cut set's `rings` kind;
-// a face is drawn inside only when the person has a portrait, and the page never draws one itself.
+// until its due day and slack from it, so upkeep reads off the wall; a slack ring's frame offers its renewal with the
+// price. The ring sprites are the cut set's `rings` kind; a face is drawn inside only when the person has a portrait,
+// and the page never draws one itself.
 import { sprite } from '../counter/art';
-import { el } from '../counter/dom';
-import type { RingFacts } from './facts';
+import { el, inert } from '../counter/dom';
+import type { RenewFacts, RingFacts } from './facts';
+
+/** Lays the threading surface for renewing a slack ring over the room. */
+export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
 
 function face(doc: Document, ring: RingFacts): HTMLElement[] {
   if (ring.face === null) return [];
@@ -11,20 +15,33 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
   return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--iu)'), portrait)];
 }
 
-function hung(doc: Document, ring: RingFacts): HTMLElement {
+/** The frame's "Renew" with what it costs; it opens the threading while the rules allow, and pulses refused otherwise. */
+function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
+  const parts = [el(doc, 'b', '', 'Renew'), el(doc, 'span', 'price', renew.price)];
+  const button = renew.workable ? el(doc, 'button', 'obj renew', ...parts) : inert(doc, 'obj renew', ...parts);
+  button.setAttribute('aria-label', `Renew ${renew.title}: ${renew.price}. ${renew.due}.`);
+  if (renew.workable) {
+    button.type = 'button';
+    button.addEventListener('click', () => onRenew(renew, button));
+  }
+  return [button];
+}
+
+function hung(doc: Document, ring: RingFacts, onRenew: OnRenew): HTMLElement {
   const art = sprite(doc, 'rings', ring.slack ? 'slack' : 'tight', 'ring-art', 'var(--iu)');
   const li = el(doc, 'li', ring.slack ? 'keep slack' : 'keep', el(doc, 'span', 'hang', art, ...face(doc, ring)),
-    el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state));
+    el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state),
+    ...(ring.renew === null ? [] : renewButton(doc, ring.renew, onRenew)));
   li.dataset['ring'] = ring.ring;
   li.setAttribute('aria-label', `${ring.name}, for ${ring.who}: ${ring.state}`);
   return li;
 }
 
-export function drawWall(doc: Document, rings: RingFacts[]): HTMLElement {
+export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
   const wall = el(doc, 'ul', 'keepings', el(doc, 'li', 'rail'));
   wall.setAttribute('aria-label', 'Keepings');
   wall.firstElementChild?.setAttribute('aria-hidden', 'true');
   if (rings.length === 0) wall.append(el(doc, 'li', 'bare', 'Nothing hangs here yet.'));
-  for (const ring of rings) wall.append(hung(doc, ring));
+  for (const ring of rings) wall.append(hung(doc, ring, onRenew));
   return wall;
 }

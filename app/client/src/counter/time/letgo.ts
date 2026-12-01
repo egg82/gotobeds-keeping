@@ -22,7 +22,9 @@ export function letGoLines(preview: EndSlotPreviewView): string[] {
   return lines;
 }
 
-/** What lapses as the day turns: the villager and the day the commission was due. */
+/** What lapses as the day turns: the villager and the day the commission was due, then each ring that gives way and its
+ * last day. */
 export function lapseLines(preview: EndSlotPreviewView): string[] {
-  return preview.lapses.map((entry) => `${entry.villager.name} · due ${dayText(entry.due)}`);
+  return [...preview.lapses.map((entry) => `${entry.villager.name} · due ${dayText(entry.due)}`),
+    ...preview.gives_way.map((ring) => `${ring.name} · gives way after ${dayText(ring.holds_through)}`)];
 }

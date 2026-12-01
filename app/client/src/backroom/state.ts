@@ -1,5 +1,5 @@
 // The back room as a page state pushed over the counter at night: it takes the screen alone, drawn from the API's
-// state, and sends one command of its own (`thread`, from the threading surface laid over it). Anything that ends the
+// state, and sends the night's workings of its own (`thread` and `renew`, from the threading surface laid over it). Anything that ends the
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
 import './backroom.css';
 import '../counter/counter.css';
@@ -14,7 +14,7 @@ import { DOWN_LINE } from '../counter/talk/play';
 import { EndSheet } from '../counter/time/end';
 import type { PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
-import { backRoomFrom, type WorkFacts } from './facts';
+import { backRoomFrom, type RenewFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
 
 export interface Links {
@@ -88,7 +88,7 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  private openWork(view: StateView, work: WorkFacts, control: HTMLElement): void {
+  private openWork(view: StateView, work: WorkFacts | RenewFacts, control: HTMLElement): void {
     if (this.sending) return;
     this.sending = true;
     void openThreading(this.stack, { saveId: view.save_id, commands: view.commands, job: work }, (outcome) => this.settle(outcome))

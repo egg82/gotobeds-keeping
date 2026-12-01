@@ -1,7 +1,7 @@
 // The waits the calendar offers and what each would do. Which feasts and events can be waited for, their names, which days
 // pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
 // worded").
-import { getWaitable, type LedgerView, type WaitPreviewView } from '../../api';
+import { getWaitable, type LedgerView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
 
 export interface Option {
@@ -22,11 +22,13 @@ export function passText(preview: WaitPreviewView): string[] {
   return preview.days.map(dayText);
 }
 
-/** What lapses on the way: the villager and the day it was due, from the preview's `due` and the ledger it names. */
-export function lapseText(preview: WaitPreviewView, ledger: LedgerView[]): string[] {
+/** What lapses on the way, from the preview's `due`: a commission's villager and the day it was due, from the ledger it
+ * names; a ring's name and its last day, from the wall. */
+export function lapseText(preview: WaitPreviewView, ledger: LedgerView[], wall: RingView[] = []): string[] {
   return preview.due.map((due) => {
-    const entry = ledger.find((e) => e.visit === due.ref);
     const day = preview.days.find((d) => d.day === due.day);
-    return `${entry?.villager.name ?? 'A commission'} · due ${day === undefined ? 'then' : dayText(day)}`;
+    const when = day === undefined ? 'then' : dayText(day);
+    if (due.kind === 'ring') return `${wall.find((r) => r.ring === due.ref)?.name ?? 'A keeping'} · gives way after ${when}`;
+    return `${ledger.find((e) => e.visit === due.ref)?.villager.name ?? 'A commission'} · due ${when}`;
   });
 }
