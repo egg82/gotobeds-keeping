@@ -102,7 +102,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, sleep tea made to ease Kit and Wat letting go as it is handed over | 4 | counter | day | built |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. No visit of his follows the whole release, so its terms are answered by the endings (#107, #111). In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
-| 284 | Thu 12 Nov | The ending is decided (the endings content's day), the first morning after Abner's last visit is due. His last offers, if turned down, are echoed first (`echo_abner_maud_changing`, `echo_abner_maud_water`). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Honest prices" calls Ebba back that dusk: Wat brings the bottle and she comes up the causeway to the back step, still kept (`honest_calling`, afternoon). "Nine nights" instead plays at the next year's nine nights (days 408 and 417, below): an ending leaves the ledger empty, so the chapter skip to 16 March cheats nothing | | | day | The shop, Honest prices and Nine nights built; #107 to #111 |
+| 284 | Thu 12 Nov | The ending is decided (the endings content's day), the first morning after Abner's last visit is due. His last offers, if turned down, are echoed first (`echo_abner_maud_changing`, `echo_abner_maud_water`). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Honest prices" calls Ebba back that dusk: Wat brings the bottle and she comes up the causeway to the back step, still kept (`honest_calling`, afternoon). "Sent home" drinks the cups at closing the same afternoon: Lettice fills the two cups and drinks the first (`sent_cups`), says what became of her own forgetting (`sent_lettice_forgot` if she forgot her brother, `sent_lettice_remembers` if not), and you drink to Ebba from the second and forget her (`sent_drink`). "Nine nights" instead plays at the next year's nine nights (days 408 and 417, below): an ending leaves the ledger empty, so the chapter skip to 16 March cheats nothing | | | day | The shop, Honest prices, Sent home and Nine nights built; #107 to #111 |
 
 ### Christmas: day 327
 
@@ -112,6 +112,14 @@ on it, since an ending leaves the ledger empty.
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 327 | Fri 25 Dec | At dusk, tea over the back step and the jars Ebba says you mislabelled (`honest_dusk`); you and Wat keep for three parishes (`honest_parishes`), priced as you priced Wat's jobs (`honest_terms_chestnuts`, `honest_terms_spirits`, `honest_terms_nothing`); the colouring (`honest_memories`, `honest_years`, `honest_sleep`, or in the light version Kit in new boots if he was let grow, `honest_light_boots`, else Wat alone, `honest_light_alone`); the patron at the door (`honest_door_bryony`, `honest_door_abner`, `honest_door_lettice`); last, you step out and sit beside her (`honest_step`) | | | day | built |
+
+### A foggy morning after the new year: day 337
+
+Played only in the "Sent home" ending: every beat here waits on it, so another ending passes it with nothing shown.
+
+| Day | Date | Beat | Due | Night work | Placement | Fills it |
+|---|---|---|---|---|---|---|
+| 337 | Mon 4 Jan | In the sleep version you are at the counter at four in the morning (`sent_sleep`); a woman who knows every jar comes in out of the fog, calls you by name and asks why the sign is in your handwriting (`sent_stranger`); in the years version your face in the glass is older than hers (`sent_years`); she writes the blank labels back in (`sent_labels`) and you keep one you can't place (`sent_label_kept`), in the light version in your own hand with her name on it (`sent_light`); the patron at the door (`sent_door_bryony`, `sent_door_wat`, `sent_door_abner`); last, she has two cups down before the kettle boils (`sent_kettle`) | | | day | built |
 
 ### The next year's nine nights: days 408 to 417
 

@@ -421,6 +421,20 @@ comes to the step alone; and the patron at the door, a scene each for Bryony, Ab
 (draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
 bible gives no date and the years, sleep and three parishes all need time to pass.
 
+Sent home is built, on two played days. At closing on the ending day Lettice fills the two cups she left on day 120 and
+drinks the first; the shopkeeper drinks to Ebba from the second and forgets her, and by morning a row of labels has gone
+blank. The forgetting is told in the scene, not played as a working, as Honest prices tells its calling, and it is paid
+here rather than mid-year (design ruling on #101). On a foggy morning after the new year (day 337) a woman comes in the
+front door who knows every jar, calls the shopkeeper by name and asks why the sign is in their handwriting. Memories are
+always heavy here (story bible, Story tab, "Sent home"), so every version has her write the blank labels back in; the
+memories, years and sleep versions keep one label the shopkeeper can't place, years and sleep adding their own sign (the
+face in the glass, four in the morning), and the light version's kept label is in the shopkeeper's own hand with her
+name on it. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
+the kettle boils. What it reads, each through a `when`: Lettice's own forgetting, over the cups, in every version
+(`lettice_forget` standing `brother_burnt`, or not). Smallest calls (draft): the cups at the ending day's closing, and
+the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
+played day between 284 and 327 would stop Honest prices' skip short of Christmas.
+
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
