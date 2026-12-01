@@ -26,5 +26,5 @@ export function letGoLines(preview: EndSlotPreviewView): string[] {
  * last day. */
 export function lapseLines(preview: EndSlotPreviewView): string[] {
   return [...preview.lapses.map((entry) => `${entry.villager.name} · due ${dayText(entry.due)}`),
-    ...preview.gives_way.map((ring) => `${ring.name} · gives way after ${dayText(ring.holds_through)}`)];
+    ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [`${ring.name} · gives way after ${dayText(ring.holds_through)}`]))];
 }

@@ -28,12 +28,13 @@ class RingView(BaseModel):
     name: str
     asked_by: PersonView
     """The patron whose keeping it is (the wall says it is "for" them). Who asked for it outright is not shown."""
-    due: DayView
-    """The day it falls due: tight before it, needing renewal from it."""
+    due: DayView | None
+    """The day it falls due: tight before it, needing renewal from it. None for a calling back, which hangs with no due
+    date and never slackens or gives way."""
     is_due: bool
     """It is due today or was due before: the page draws it slack."""
-    holds_through: DayView
-    """The last day it holds unrenewed: it gives way as the next day begins. Slack from `due` until then."""
+    holds_through: DayView | None
+    """The last day it holds unrenewed: it gives way as the next day begins. Slack from `due` until then. None with `due`."""
     renewal: RenewalView | None
     """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
 
@@ -105,9 +106,10 @@ def _renewal(r: engine.Renewal) -> RenewalView:
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:
     ring = next(r for r in world.content.rings if r.id == h.ring)
     renewal = next((_renewal(r) for r in engine.renewals(state, world) if r.ring == h.ring), None)
+    through = engine.holds_through(h)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
-                    due=day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h),
-                    holds_through=day_view(world.calendar.facts(engine.holds_through(h))), renewal=renewal)
+                    due=None if h.due is None else day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h),
+                    holds_through=None if through is None else day_view(world.calendar.facts(through)), renewal=renewal)
 
 
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:

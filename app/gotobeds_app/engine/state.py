@@ -27,10 +27,10 @@ class Open:
 @dataclass(frozen=True)
 class Hung:
     """A ring on the back-room wall: content ring `ring`, paid until day `due`, when it falls due for renewal and hangs
-    slack until it gives way (`back_room/wall.py`). `holders` are the villagers who can't let go of the kept thing; the
-    keeping holds only while one is left."""
+    slack until it gives way (`back_room/wall.py`); None for a calling back, which never falls due. `holders` are the villagers who can't let go of
+    the kept thing; the keeping holds only while one is left."""
     ring: str
-    due: int
+    due: int | None
     holders: tuple[str, ...] = ()
 
 

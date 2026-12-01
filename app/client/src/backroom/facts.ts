@@ -35,7 +35,7 @@ export interface RingFacts {
 }
 
 /** A day as the wall names it: its feast when it has one ("Michaelmas"), else its date. */
-function dayName(day: RingView['due']): string {
+function dayName(day: NonNullable<RingView['due']>): string {
   return day.feast?.name ?? dayText(day);
 }
 
@@ -45,7 +45,7 @@ function plural(n: number, one: string): string {
 
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   const renewal = ring.renewal;
-  if (renewal === null) return null;
+  if (renewal === null || ring.holds_through === null) return null;
   return {
     tie: { kind: 'renew', ring: ring.ring },
     threading: renewal.threading,
@@ -58,12 +58,18 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   };
 }
 
+/** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
+function ringState(ring: RingView): string {
+  if (ring.due === null || ring.holds_through === null) return 'no due date';
+  return ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`;
+}
+
 export function ringFacts(ring: RingView, costs: CostsView): RingFacts {
   return {
     ring: ring.ring,
     name: ring.name,
     slack: ring.is_due,
-    state: ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`,
+    state: ringState(ring),
     face: ring.asked_by.portrait,
     who: ring.asked_by.name,
     renew: renewFacts(ring, costs),

@@ -60,6 +60,8 @@ def _problems(content: Content, calendar: Calendar) -> Iterator[Problem]:
             if not can_act(calendar, (day, slot), day + v.due_in_days, acting_slots(v)):
                 yield Problem(f"visits[{i}].due_in_days", "visit_due_closed", (str(day + v.due_in_days),))
     for i, r in enumerate(content.rings):
+        if r.due is None:
+            continue
         shut = next((d for d in ring_dues(calendar, r.due) if not can_act(calendar, *ring_window(d), (Slot.NIGHT,))), None)
         if shut is not None:
             yield Problem(f"rings[{i}].due", "ring_no_open_night", (str(shut),))

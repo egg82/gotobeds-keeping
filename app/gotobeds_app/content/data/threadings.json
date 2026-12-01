@@ -98,18 +98,5 @@
     "subjects": [{"id": "girl", "name": "The miller's girl"}],
     "goal": "girl",
     "holds": {"fast": "girl_kept"}
-  },
-  {
-    "id": "maud_keeping",
-    "places": 4,
-    "charms": [
-      {"id": "ribbon", "name": "Wedding ribbon", "kind": "name", "names": "maud", "rule": "Names Maud to the charms beside it."},
-      {"id": "ring_gold", "name": "Wedding ring", "kind": "hold", "rule": "Holds what the charms beside it name."},
-      {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
-      {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}
-    ],
-    "subjects": [{"id": "maud", "name": "Maud"}],
-    "goal": "maud",
-    "holds": {"fast": "maud_kept"}
   }
 ]

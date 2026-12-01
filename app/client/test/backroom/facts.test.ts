@@ -62,3 +62,10 @@ assert.equal(backRoomFrom(renewedState).years, '3 years spent');
 // The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.
 const notes = before.ledger.map(noteOf);
 assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['bryony_gran_tired', null], ['wat_kit_renewal', 'Keeping owed']]);
+
+// A calling back hangs with no due date (the API sends `due` and `holds_through` as null): the wall says so, it is never
+// slack and it offers no renewal. The captured ring with those fields nulled stands in for it.
+const [kit] = before.wall;
+assert.ok(kit !== undefined);
+const held = ringFacts({ ...kit, due: null, holds_through: null, is_due: false, renewal: null }, before.costs);
+assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, null]);

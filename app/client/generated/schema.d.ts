@@ -905,10 +905,10 @@ export interface components {
             /** Name */
             name: string;
             asked_by: components["schemas"]["PersonView"];
-            due: components["schemas"]["DayView"];
+            due: components["schemas"]["DayView"] | null;
             /** Is Due */
             is_due: boolean;
-            holds_through: components["schemas"]["DayView"];
+            holds_through: components["schemas"]["DayView"] | null;
             renewal: components["schemas"]["RenewalView"] | null;
         };
         /**

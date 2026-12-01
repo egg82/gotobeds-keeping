@@ -1,7 +1,7 @@
 """The content's ring threading cases: a list of entries in the case format (`minigames.ring.case_from_data`), and the
 check that every one passes the solver."""
 
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from typing import Any, TypeGuard
 
 from ..engine import Content, ContentFormatError
@@ -31,9 +31,32 @@ def threadings_from_data(data: Any) -> dict[str, ring.Case]:
 
 
 def check_rings(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:
-    """`unknown_id` at `rings[i].threading` for each ring whose threading case is not in `threadings`."""
-    return tuple(Problem(f"rings[{i}].threading", "unknown_id")
-                 for i, r in enumerate(content.rings) if r.threading not in threadings)
+    """`unknown_id` at `rings[i].threading` for each ring whose threading case is not in `threadings`. A `calling_back`
+    ring is held by the water: `calling_back_dated` at `rings[i].due` or `calling_back_threaded` at
+    `rings[i].threading` when it carries either, and `works_calling_back` at `visits[i].on_outcome.<k>.works` for a reply
+    working it. Any other ring needs both: `missing_due`, `missing_threading`."""
+    return tuple(_ring_problems(content, threadings))
+
+
+def _ring_problems(content: Content, threadings: Mapping[str, ring.Case]) -> Iterator[Problem]:
+    for i, r in enumerate(content.rings):
+        if r.threading is not None and r.threading not in threadings:
+            yield Problem(f"rings[{i}].threading", "unknown_id")
+        if r.calling_back:
+            if r.due is not None:
+                yield Problem(f"rings[{i}].due", "calling_back_dated")
+            if r.threading is not None:
+                yield Problem(f"rings[{i}].threading", "calling_back_threaded")
+        else:
+            if r.due is None:
+                yield Problem(f"rings[{i}].due", "missing_due")
+            if r.threading is None:
+                yield Problem(f"rings[{i}].threading", "missing_threading")
+    held = {r.id for r in content.rings if r.calling_back}
+    for i, v in enumerate(content.visits):
+        for k, reply in v.on_outcome.items():
+            if reply.works in held:
+                yield Problem(f"visits[{i}].on_outcome.{k}.works", "works_calling_back")
 
 
 def check_threadings(threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:
