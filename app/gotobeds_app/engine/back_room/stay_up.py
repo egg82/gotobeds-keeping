@@ -35,7 +35,7 @@ class StayUpOffer:
 def _refusal(state: State, world: World) -> str | None:
     if state.slot is not Slot.NIGHT:
         return "not_night"
-    if is_shut(state, world.calendar, state.day, state.slot):
+    if is_shut(state, world, state.day, state.slot):
         return "slot_closed"
     if state.day + 1 in state.slept:
         return "already_asleep"

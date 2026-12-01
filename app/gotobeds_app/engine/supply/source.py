@@ -81,7 +81,7 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("wrong_slot")
     if not _comes(state, world, sourcing):
         raise Refused("not_today")
-    after = spend(state, world.calendar, sourcing.hours)
+    after = spend(state, world, sourcing.hours)
     paid = price(state, sourcing)
     if sourcing.wants and paid is None:
         raise Refused("not_in_stock")

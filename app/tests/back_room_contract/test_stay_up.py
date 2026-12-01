@@ -29,7 +29,7 @@ def test_staying_up_buys_a_night_of_hours_and_sleeps_through_the_next_morning() 
     after = apply(s, StayUp(), w)
     assert after.hours_left == s.hours_left + NIGHT_WORK_HOURS
     assert after.slept == (2,) and mornings_slept(after) == 1
-    assert is_shut(after, w.calendar, 2, Slot.MORNING) and not is_shut(after, w.calendar, 2, Slot.AFTERNOON)
+    assert is_shut(after, w, 2, Slot.MORNING) and not is_shut(after, w, 2, Slot.AFTERNOON)
 
 
 def test_the_extra_hours_are_spent_one_working_at_a_time_and_the_visitor_comes_in_the_afternoon() -> None:

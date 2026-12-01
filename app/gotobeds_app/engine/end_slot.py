@@ -93,12 +93,12 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     gone = visits.let_go_slot(state, world)
     slot, day = _landing(state)
     if day == state.day:
-        return enter(gone, world.calendar, day, slot), (), None
+        return enter(gone, world, day, slot), (), None
     skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day), gone.wall)
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
     lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, arrives))
-    return dawn(enter(gone, world.calendar, arrives, slot), world), lapses, skip
+    return dawn(enter(gone, world, arrives, slot), world), lapses, skip
 
 
 def settle(state: State, world: World) -> State:

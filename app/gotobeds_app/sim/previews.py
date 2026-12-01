@@ -6,7 +6,7 @@ from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
 
 def _entered(before: State, after: State, world: World, day: int, slot: Slot, invariant: str) -> list[Violation]:
-    hours = 0 if is_shut(after, world.calendar, day, slot) else SLOT_HOURS[slot]
+    hours = 0 if is_shut(after, world, day, slot) else SLOT_HOURS[slot]
     found = [
         ("day", after.day, day), ("slot", after.slot, slot), ("hours_left", after.hours_left, hours),
         ("beat", after.beat, 0), ("turn", after.turn, before.turn + 1),

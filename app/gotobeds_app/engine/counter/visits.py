@@ -30,7 +30,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   (`back_room/release.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
-  nothing is given and the player may try again).
+  nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
+  Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
   commission from the ledger, records its `outcome` as the result and moves the patron's trust by that outcome's
   `meets`. Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
@@ -57,7 +58,8 @@ from dataclasses import replace
 from ..commands import HandOver, Serve, Trade
 from ..day import ORDER, Slot
 from ..errors import Refused
-from ..slots import spend
+from ..marsh.assessor import riders
+from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..passing.beat_state import comes
@@ -79,14 +81,22 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
     return ()
 
 
+def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The placed beats, and on a played day's morning the Assessor's scenes that ride along (`marsh/assessor.py`)."""
+    here = placed(world, day, slot)
+    if slot is not Slot.MORNING or not any(d.day == day for d in world.content.days.played):
+        return here
+    return here + riders(state, world, day)
+
+
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
-    afternoon's own."""
+    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats."""
     if state.asleep(day, slot):
         return ()
     if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
-        return placed(world, day, Slot.MORNING) + placed(world, day, slot)
-    return placed(world, day, slot)
+        return _with_riders(state, world, day, Slot.MORNING) + placed(world, day, slot)
+    return _with_riders(state, world, day, slot)
 
 
 def _at(state: State, world: World) -> tuple[int, str] | None:
@@ -190,11 +200,25 @@ def played_between(world: World, today: int, arrival: int) -> bool:
     return any(today < d.day < arrival for d in world.content.days.played)
 
 
-def owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
-    """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
-    from today; a keeping promised records who asked for it."""
+def night_open(state: State, world: World, due: int) -> bool:
+    """Some night from today's through `due`'s is open: work owed at night can still be done."""
+    return any(not is_shut(state, world, d, Slot.NIGHT) for d in range(state.day, due + 1))
+
+
+def due_of(state: State, visit: Visit) -> int:
+    """The day `visit`'s work falls due: its commission's, or `due_in_days` from today when it is not on the ledger."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
-    due = opened.due if opened is not None else state.day + (visit.due_in_days or 0)
+    return opened.due if opened is not None else state.day + (visit.due_in_days or 0)
+
+
+def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) -> State:
+    """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
+    from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
+    the Assessor's seal leaves no open night before it falls due: the shop never takes work it cannot do."""
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    due = due_of(state, visit)
+    if (reply.works is not None or reply.releases is not None) and not night_open(state, world, due):
+        raise Refused("back_room_sealed")
     owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases)
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
@@ -225,7 +249,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     reply = visit.on_outcome.get(outcome)
     after = hang(state, world, visit)
     if reply is not None and (reply.hands_over is not None or reply.works is not None or reply.releases is not None):
-        after = owe(after, visit, reply, outcome)
+        after = owe(after, world, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after
@@ -253,7 +277,7 @@ def trade(state: State, world: World, command: Trade) -> State:
     visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
         raise Refused("not_here")
-    after = spend(state, world.calendar, TRADE_HOURS)
+    after = spend(state, world, TRADE_HOURS)
     price = next((r for r in visit.wants if state.held(r) > 0), None)
     if price is None:
         raise Refused("not_in_stock")

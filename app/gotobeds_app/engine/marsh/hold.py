@@ -64,23 +64,34 @@ def _week(state: State, since: int, day: int, extra: int = 0) -> bool:
     return worked + max(extra, 0) > released + max(-extra, 0)
 
 
-def chalk(state: State, calendar: Calendar) -> Chalk | None:
-    """The water mark as it stands on `state.day`; None when the calendar has no water."""
+def readings(state: State, calendar: Calendar) -> tuple[Reading, ...] | None:
+    """Every reading up to `state.day`, oldest first, from the `SHOWN` before day one; None when the calendar has no
+    water."""
     water = calendar.water
     if water is None:
         return None
     before = _days(calendar, water.read_on, -7 * SHOWN, 0)
     inches = water.start_inches - sum(water.step(calendar.date_of(d).month) for d in before[1:])
-    readings = [Reading(before[0], inches, False)] if before else []
-    stuck, since = 0, 0
+    out = [Reading(before[0], inches, False)] if before else []
+    since = 0
     for day in [*before[1:], *_days(calendar, water.read_on, 0, state.day)]:
-        if day > 0 and _week(state, since, day):
-            stuck += 1
-        else:
-            inches, stuck = inches + water.step(calendar.date_of(day).month), 0
-        readings.append(Reading(day, inches, stuck > 0))
+        stuck = day > 0 and _week(state, since, day)
+        if not stuck:
+            inches += water.step(calendar.date_of(day).month)
+        out.append(Reading(day, inches, stuck))
         since = max(day, 0)
-    return Chalk(tuple(readings[-SHOWN:]), stuck)
+    return tuple(out)
+
+
+def chalk(state: State, calendar: Calendar) -> Chalk | None:
+    """The water mark as it stands on `state.day`; None when the calendar has no water."""
+    every = readings(state, calendar)
+    if every is None:
+        return None
+    stuck = 0
+    for reading in every:
+        stuck = stuck + 1 if reading.stuck else 0
+    return Chalk(every[-SHOWN:], stuck)
 
 
 def sticks_next(state: State, calendar: Calendar, working: int) -> bool | None:

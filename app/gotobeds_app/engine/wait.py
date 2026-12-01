@@ -62,7 +62,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     if visits.played_between(world, state.day, arrival):
         raise Refused("played_day_between")
     gone = visits.let_go_day(state, world)
-    if passes(dawn(enter(gone, calendar, arrival, Slot.MORNING), world), world):
+    if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
                        due_on(gone, state.day, arrival - 1))

@@ -1,0 +1,46 @@
+{
+  "visits_on": "cobb",
+  "stages": [
+    {
+      "id": "weighs",
+      "name": "weighs your rare stock against the ledger",
+      "level": 2,
+      "scene": "cobb_weighs",
+      "source": "bible"
+    },
+    {
+      "id": "notice",
+      "name": "serves a notice and takes Ebba's recipe book to the county",
+      "level": 3,
+      "scene": "cobb_notice",
+      "book_away_days": 14,
+      "source": "bible"
+    },
+    {
+      "id": "seal",
+      "name": "seals the back room",
+      "level": 4,
+      "scene": "cobb_seals",
+      "seal_nights": 5,
+      "source": "bible"
+    }
+  ],
+  "warning": "wat_warns_cobb",
+  "signs": [
+    {
+      "id": "no_tea",
+      "from": "weighs",
+      "line": "sign_no_tea",
+      "label": "Cobb takes no tea",
+      "source": "design"
+    },
+    {
+      "id": "child_dare",
+      "from": "notice",
+      "line": "sign_child_step",
+      "label": "A child dared your step",
+      "source": "design"
+    }
+  ],
+  "source": "bible"
+}

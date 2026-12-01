@@ -5,9 +5,7 @@ import type { LineView } from '../api';
 import { el, inert } from '../counter/dom';
 import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
-import { skyOf } from '../counter/room/season';
-import { candle, endButton, plaque, shelfButton } from '../counter/scene';
-import { drawWindow } from '../counter/window';
+import { candle, endButton, plaque, shelfButton, winSlot } from '../counter/scene';
 import type { BackRoom, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
@@ -27,7 +25,7 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   const years = el(doc, 'p', 'years', room.years);
   years.setAttribute('aria-label', `The workings so far: ${room.years}`);
   const wall = el(doc, 'div', 'band-top region wall');
-  wall.append(el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter.slot), skyOf(counter.day), counter.chalk)), plaque(doc, counter), years,
+  wall.append(winSlot(doc, counter), plaque(doc, counter), years,
     drawWall(doc, room.rings, (renew, control) => actions.openWork(renew, control)));
   return wall;
 }

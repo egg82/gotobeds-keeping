@@ -71,7 +71,7 @@ def test_a_whole_releasing_ends_the_keeping_and_sleeps_through_the_next_morning(
     assert after.wall == () and after.released == (("r", "released"),)
     assert after.slept == (2,) and mornings_slept(after) == 1
     assert trust(after, "pat") > trust(night, "pat")
-    assert is_shut(after, w.calendar, 2, Slot.MORNING) and not is_shut(after, w.calendar, 2, Slot.AFTERNOON)
+    assert is_shut(after, w, 2, Slot.MORNING) and not is_shut(after, w, 2, Slot.AFTERNOON)
 
 
 def test_the_slept_morning_passes_on_its_own_and_its_visitor_comes_in_the_afternoon() -> None:

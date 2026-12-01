@@ -127,7 +127,7 @@ A serve whose reply names `releases` leaves the visit owed a releasing of that u
 `Unthread(visit, charms)` does it at night, playing the case as the world's `Release` (`back_room/release.py`;
 `release_work(state, world)` lists what is owed, with the morning it sleeps through and the beats that come later). A
 releasing costs the next morning: `State.slept` records it, `State.asleep(day, slot)` reads it, and
-`is_shut(state, calendar, day, slot)` is whether any slot is open to the player, calendar and sleep together
+`is_shut(state, world, day, slot)` is whether any slot is open to the player, calendar and sleep together
 (`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/visits.py`);
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
 off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
@@ -200,7 +200,7 @@ from .commands import (
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Book, Opening, Page, book_from_data
+from .content import Assessor, Book, Opening, Page, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Tag, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -226,15 +226,17 @@ from .standing.met import met
 from .standing.known import tags_known
 from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
+from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
+                              sealed_until, stage_now)
 from .water import Water
-from .passing.beat_state import standing, when_of
-from .make import COUNTER_SLOTS, hours_now, known_recipes, makeable, stopped
+from .passing.beat_state import holds, standing, when_of
+from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
-from .counter.visits import TRADE_HOURS, counter, owed
-from .slots import is_shut
+from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
+from .slots import enter, is_shut
 from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
@@ -260,4 +262,7 @@ __all__ = [
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "can_finish", "on_calendar", "pieces", "progress", "reach", "way_patrons",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
+    "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
+    "Upcoming", "last_call", "next_call", "stage_now",
+    "night_open", "owe", "enter", "make", "holds", "due_of",
 ]

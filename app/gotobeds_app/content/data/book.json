@@ -33,6 +33,11 @@
      "trades": "He thatches roofs, and he pays whatever we ask and says sorry as he pays it.",
      "history": ["He is sixty-two, and he lives in the cottage by the dyke where Wilf sets his eel trap.",
                  "His wife Maud walked into the marsh with dropsy five winters ago, and came home the autumn after."],
-     "ebba": ["Abner, for his knees after a day up a ladder. Comfrey, warmed, and he is to sit down while it works."]}
+     "ebba": ["Abner, for his knees after a day up a ladder. Comfrey, warmed, and he is to sit down while it works."]},
+    {"villager": "cobb", "source": "bible",
+     "trades": "He buys nothing. He weighs what is on the shelves and writes it down.",
+     "history": ["Mr Pellam Cobb is the county's inspector of remedies. He comes on Thursdays at ten with brass scales and a satchel of forms.",
+                 "He is polite, punctual and ferocious about fines, and he has never laid a hand on anyone. He reads the church door on his way in."],
+     "ebba": []}
   ]
 }
