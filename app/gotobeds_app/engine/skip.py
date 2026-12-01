@@ -26,12 +26,17 @@ class ChapterSkip:
     None otherwise (the page then ends the pages on its own line for days passing)."""
 
 
-def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: tuple[Hung, ...]) -> ChapterSkip | None:
+def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: tuple[Hung, ...],
+                 stop: int | None = None) -> ChapterSkip | None:
     """The skip that ending the night of day `night` makes, or None; `open_at_dawn` is the ledger as the next day
-    begins and `wall` the rings hanging. Pure."""
+    begins and `wall` the rings hanging. `stop` is a day that is a beat though nothing is placed on it (Ebba's arrival at
+    the back step): a skip reaching it lands there. Pure."""
     played = world.content.days.played
     arc = next((d for d in reversed(played) if d.day <= night), None)
     ahead = next((d for d in played if d.day > night), None)
     if ahead is None or ahead.day == night + 1 or open_at_dawn or any(h.due is not None and h.due < ahead.day for h in wall):
         return None
-    return ChapterSkip(tuple(range(night + 1, ahead.day)), ahead.day, None if arc is None else arc.skip_line)
+    lands = stop if stop is not None and night < stop < ahead.day else ahead.day
+    if lands == night + 1:
+        return None
+    return ChapterSkip(tuple(range(night + 1, lands)), lands, None if arc is None else arc.skip_line)

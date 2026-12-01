@@ -8,8 +8,9 @@ work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays
 overnight and is never seen moving. The window shows her on a clear day (the calendar lists no weather) in a daylight
 slot, unless she is at the back step, which the window cannot see.
 
-When she is at the back step, the content's `at_step` scene comes first each morning, so on a clear day the empty
-causeway is never seen without it. On a played day the content's report for her post rides along after the morning's
+When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
+(`arrival_day`), which is a beat and so stops a skip or a wait, and then on every played day's morning after; on days
+that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). On a played day the content's report for her post rides along after the morning's
 beats, unless the window shows her there today or did on a played clear day since she reached it (it never shows the
 back step, so that post's report always rides). The scene's own `when` says whether Bryony gives it: once, and not
 while she is wary."""
@@ -31,6 +32,13 @@ STAYS_AWAY = frozenset({"releasing"})
 def _nights(state: State, day: int) -> list[int]:
     """The nights, before `day`, of every working that brings her nearer, in order."""
     return [d for d, kind in state.workings if d < day and kind not in STAYS_AWAY]
+
+
+def arrival_day(state: State) -> int | None:
+    """The first day she stands at the back step, once the workings so far bring her there; None before."""
+    needed = (FAR_POST - BACK_STEP) * WORKINGS_PER_POST
+    nights = [d for d, kind in state.workings if kind not in STAYS_AWAY]
+    return None if len(nights) < needed else nights[needed - 1] + 1
 
 
 def post_on(state: State, day: int) -> int:
@@ -57,11 +65,24 @@ def seen_post(state: State, world: World) -> int | None:
 
 
 def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The scene that comes first on `day`'s morning: hers at the back step, while she stands there."""
+    """The scene that comes first on `day`'s morning: hers at the back step, on the day she arrives there and on any
+    played day after."""
     figure = world.content.figure
     if figure is None or post_on(state, day) != BACK_STEP:
         return ()
-    return (figure.at_step,)
+    if day == arrival_day(state) or any(d.day == day for d in world.content.days.played):
+        return (figure.at_step,)
+    return ()
+
+
+def passed(state: State, world: World, days: range) -> tuple[str, ...]:
+    """The lines the previews list for what goes unseen as `days` pass: hers at the back step, when she stands there on
+    one of them (never on the day she arrives, which stops the days)."""
+    figure = world.content.figure
+    arrival = arrival_day(state)
+    if figure is None or not any(post_on(state, d) == BACK_STEP and d != arrival for d in days):
+        return ()
+    return (figure.passing,)
 
 
 def reports(state: State, world: World, day: int) -> tuple[str, ...]:

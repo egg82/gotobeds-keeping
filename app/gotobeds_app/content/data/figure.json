@@ -37,5 +37,6 @@
     }
   ],
   "at_step": "ebba_at_step",
+  "passing": "ebba_step_passing",
   "source": "bible"
 }

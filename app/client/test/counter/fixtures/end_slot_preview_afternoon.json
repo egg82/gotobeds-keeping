@@ -30,5 +30,6 @@
  "lapses": [],
  "gives_way": [],
  "skipped": [],
- "skip_line": null
+ "skip_line": null,
+ "passing": []
 }

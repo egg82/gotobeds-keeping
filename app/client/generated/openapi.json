@@ -2502,6 +2502,13 @@
                 "type": "null"
               }
             ]
+          },
+          "passing": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Passing"
           }
         },
         "type": "object",
@@ -2513,7 +2520,8 @@
           "lapses",
           "gives_way",
           "skipped",
-          "skip_line"
+          "skip_line",
+          "passing"
         ],
         "title": "EndSlotPreviewView",
         "description": "What an `end_slot` command would do, exactly."
@@ -5151,6 +5159,13 @@
             },
             "type": "array",
             "title": "Due"
+          },
+          "passing": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Passing"
           }
         },
         "type": "object",
@@ -5158,7 +5173,8 @@
           "target",
           "days",
           "arrives",
-          "due"
+          "due",
+          "passing"
         ],
         "title": "WaitPreviewView",
         "description": "What a `wait_for` command with this `target` would do, exactly."

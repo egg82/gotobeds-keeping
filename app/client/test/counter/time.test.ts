@@ -1,12 +1,12 @@
 // Passing time: what ending a slot lets go, which waits the calendar may offer, what each shows before it is committed,
 // and what days passing look like once it is. Every body is captured API output (test/counter/fixtures).
 import assert from 'node:assert/strict';
-import type { CommandResult, EndSlotPreviewView, StateView, WaitPreviewView } from '../../src/api';
+import type { CommandResult, EndSlotPreviewView, LineView, StateView, WaitPreviewView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { play } from '../../src/counter/talk/play';
 import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
 import { SHOP_LINES, shopLine } from '../../src/counter/time/passed';
-import { lapseText, loadOptions, passText } from '../../src/counter/time/waits';
+import { lapseText, loadOptions, passText, passingText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
 import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
@@ -115,3 +115,9 @@ assert.equal(shopLine(skipStep.passed, skipStep.passing), shopSaid.spans.map((s)
 // With no days passed, the same shop line is an ordinary reply (the kept eel at the mortar).
 const madeStep = await play(counterOf(bryonyState), 'make', { recipe: 'salt_eel' }, async () => json(keptEel, 200));
 assert.ok(madeStep.kind === 'moved' && madeStep.replies.length === 1 && madeStep.passing.length === 0);
+
+// What rides along unseen as days pass is listed in the line's own words.
+const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null }, mood: 'worried',
+  spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }] };
+assert.deepEqual(passingText([step] as LineView[]), ['Ebba is at the back step.']);
+assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'nothing passes unseen on a wait with no figure');

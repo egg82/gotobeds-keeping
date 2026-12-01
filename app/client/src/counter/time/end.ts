@@ -7,6 +7,7 @@ import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
 import { lapseLines, letGoLines } from './letgo';
+import { passingText } from './waits';
 
 function list(doc: Document, className: string, rows: string[], heading?: string): HTMLElement {
   const box = el(doc, 'div', className);
@@ -48,6 +49,8 @@ export class EndSheet implements PageState {
     const got = await getEndSlotPreview(this.counter.saveId, this.fetcher);
     if (!this.open || !got.ok) return;
     into.append(list(doc, 'let-go-ahead', letGoLines(got.value)));
+    const passing = passingText(got.value.passing);
+    if (passing.length > 0) into.append(list(doc, 'wait-list', passing, 'Passing'));
     const lapses = lapseLines(got.value);
     if (lapses.length > 0) into.append(list(doc, 'wait-list', lapses, 'Lapses'));
   }

@@ -25,7 +25,7 @@ The days fall on a dated calendar, with weekdays and feast days that carry the s
 story bible's nine nights before Lady Day fall on their dates). No date ends the game: the
 endings come from the story, so the calendar runs on, and the page never shows a year. The calendar is content data:
 feasts, the village's day names beside the weekday, the weekly and dated events, and the moon, which past the data is
-shown as absent, never guessed. A big job can run across slots and days, its hours carried over. A slot can be closed
+shown as absent, never guessed. A slot can be closed
 to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
 first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
 Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that
@@ -35,6 +35,8 @@ will close a slot from the story's state).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
+- **Rejected:** hours carried across slots. Nothing needs it: every working takes the whole night, counter jobs fit a
+  slot, and staying up already buys more night. A job longer than a slot is split into whole slots or nights instead.
 
 ## Every played day is worth playing
 
@@ -485,9 +487,12 @@ first. The window shows her in any daylight slot of one.
 Between clear mornings Bryony says which post Ebba has reached: once per post, riding along after the beats of any
 played day, unless the window has shown her there since she reached it, and never while Bryony is wary, since this is
 gossip and the gossip stops (design ruling on #102, 2026-12-01). At the back step the window can't see her, and an empty
-causeway is also the Released ending's picture, so a line saying she stands at the back step opens every morning, in
-the slot the window is first seen in, and Bryony says once that she won't cross the yard. The scenes are content
-(`figure.json`), one per post.
+causeway is also the Released ending's picture, so a line saying she stands at the back step opens the morning she
+arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
+dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
+only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
+(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The scenes are content (`figure.json`), one per
+post.
 
 - **Rejected:** a stored count of her post. The workings already record everything she answers to.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
