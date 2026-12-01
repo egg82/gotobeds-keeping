@@ -58,8 +58,8 @@ def _who(world: engine.World, beat: str) -> list[PersonView]:
     return [person(world.content, c) for c in cast]
 
 
-def _ahead(one: engine.Ahead, world: engine.World) -> AheadView:
-    due = None if one.due is None else day_view(world.calendar.facts(one.due))
+def _ahead(one: engine.Ahead, state: engine.State, world: engine.World) -> AheadView:
+    due = None if one.due is None else day_view(engine.day_facts(state, world, one.due))
     return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due)
 
 
@@ -79,7 +79,7 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
 def preview_of(preview: engine.EndSlotPreview, state: engine.State, world: engine.World) -> EndSlotPreviewView:
     """`preview` as the page reads it; `state` is the one it was previewed from, or the same but for the hours."""
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
-    return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
+    return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],

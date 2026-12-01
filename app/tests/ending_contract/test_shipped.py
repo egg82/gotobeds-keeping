@@ -2,46 +2,18 @@
 order, coloured by the promises kept at the counter; the ending stays fixed whatever is done after; Abner's last offers,
 turned down, are echoed that morning; and the simulator's ending check goes red on a moved ending or a broken rule."""
 from dataclasses import replace
-from functools import cache
 
-from gotobeds_app.services import shipped
-from gotobeds_app.engine import (Decline, EndSlot, Name, Next, Reached, State, World, apply, counter, ending, fix,
-                                 new_game)
+from gotobeds_app.engine import Reached, State, ending, fix
 from gotobeds_app.sim.story.endings import broken_rule, check_ending
 from tests.ending_contract.build import on, world
+from tests.ending_contract.shipped_walk import beats as _beats, shipped_world as _world, walk as _walk
 
 KEPT = ("bryony_gran_tired", "bryony_sleep_tea")
 """A promise kept at the counter."""
 
 
-@cache
-def _world() -> World:
-    return shipped().world()
-
-
-def _walk(decline: frozenset[str] = frozenset()) -> State:
-    """A save that never works a night, declining the offers in `decline` and letting every other visitor go, at the
-    ending day's first beat."""
-    w = _world()
-    assert w.content.endings is not None
-    state = apply(new_game(1, w), Name("Ann", "she"), w)
-    while state.day < w.content.endings.day:
-        beat = counter(state, w)
-        state = apply(state, EndSlot() if beat is None else Decline(beat) if beat in decline else Next(), w)
-    return state
-
-
-@cache
 def _martinmas() -> State:
     return _walk()
-
-
-def _beats(state: State) -> list[str]:
-    w, out = _world(), list[str]()
-    while (beat := counter(state, w)) is not None and len(out) < 20:
-        out.append(beat)
-        state = apply(state, Next(), w)
-    return out
 
 
 def _unfixed(state: State) -> State:

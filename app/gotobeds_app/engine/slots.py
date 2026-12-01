@@ -1,7 +1,9 @@
-"""Entering and spending a slot: the two moves every command that touches hours or slots shares."""
+"""Entering and spending a slot: the two moves every command that touches hours or slots shares, and the calendar as the
+save plays it."""
 
 from dataclasses import replace
 
+from .calendar import DayFacts
 from .day import SLOT_HOURS, Slot
 from .errors import Refused
 from .marsh.assessor import sealed_nights
@@ -9,11 +11,23 @@ from .state import State
 from .world import World
 
 
-def is_shut(state: State, world: World, day: int, slot: Slot, ending: str | None = None) -> bool:
-    """No hours can be spent in `slot` on `day`: the calendar closes it (in the `ending` being played, if any), the
-    shopkeeper sleeps through it (`State.asleep`), or it is a night the Assessor has sealed (`marsh/assessor.py`, as
-    known on `state.day`). Every check of whether a slot is open to the player asks this, never the calendar alone."""
-    return (world.calendar.is_closed(day, slot, ending) or state.asleep(day, slot)
+def played_ending(state: State) -> str | None:
+    """The id of the ending fixed on the save, which switches on the calendar's closures keyed to it; None before."""
+    return None if state.ending is None else state.ending.id
+
+
+def day_facts(state: State, world: World, day: int) -> DayFacts:
+    """The calendar's facts for `day` as this save plays it, with the closures keyed to its ending switched on. Every
+    day the page is shown comes through here, so a closed night it shows is one `is_shut` refuses."""
+    return world.calendar.facts(day, played_ending(state))
+
+
+def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
+    """No hours can be spent in `slot` on `day`: the calendar closes it (with the closures keyed to the ending fixed on
+    the save), the shopkeeper sleeps through it (`State.asleep`), or it is a night the Assessor has sealed
+    (`marsh/assessor.py`, as known on `state.day`). Every check of whether a slot is open to the player asks this, never
+    the calendar alone."""
+    return (world.calendar.is_closed(day, slot, played_ending(state)) or state.asleep(day, slot)
             or (slot is Slot.NIGHT and day in sealed_nights(state, world)))
 
 

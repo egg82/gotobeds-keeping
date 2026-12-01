@@ -14,7 +14,8 @@ ending day. The rule, first that applies:
 The ending is fixed on `State.ending` by the first command that reaches it (`fix`), so a working done after the ending
 day never changes an ending already shown.
 
-Content keys a scene on the ending through a `when` on `ending` (`ending_state`), naming colourings (`colour.py`)."""
+Content keys a scene on the ending through a `when` on `ending` (`ending_state`), naming colourings (`colour.py`), and
+on the patron at its door through a `when` on `door` (`door_state`)."""
 
 from dataclasses import replace
 
@@ -100,3 +101,17 @@ def ending_state(state: State, world: World, ending_id: str) -> str:
     """Where a `when` on ending `ending_id` stands: the colouring when it is the ending reached, else `UNREACHED`."""
     reached = ending(state, world)
     return reached.colouring if reached is not None and reached.id == ending_id else UNREACHED
+
+
+NO_DOOR = "none"
+"""Where a `when` on an ending's door stands when that ending is reached with nobody at the door (a mix, or a kind with no
+patrons)."""
+
+
+def door_state(state: State, world: World, ending_id: str) -> str:
+    """Where a `when` on the door of ending `ending_id` stands: the patron at the door when it is the ending reached (or
+    `NO_DOOR`), else `UNREACHED`."""
+    reached = ending(state, world)
+    if reached is None or reached.id != ending_id:
+        return UNREACHED
+    return reached.door or NO_DOOR

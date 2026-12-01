@@ -150,16 +150,19 @@ never arrives in its window, a case with no solution or with a shortcut, a calen
 softlock, a branch no player can reach (one run per state a `when` names, steered into it). Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
 invariant the engine can't express yet is printed as not checked, never passed.
 
+A seeded run plays to the day after the last played day, or until the shopkeeper walks into the marsh at 45 years: the
+game is over there, so a run that walks stops without failing, and its readout shows the day and years it reached.
+
 `python -m gotobeds_app.sim [--seeds N] [--days D]` runs it; `--seeds 0` runs only the cases, every steered branch and
 every name, the check to run before pushing content with a new `when`. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
-| seeded players over every played day | seeds 1 to 3 (`app/tests/sim_contract/test_shipped.py`) | seeds 1 to 300 |
+| seeded players | seeds 1 to 3, to the morning after the ending day (`app/tests/sim_contract/test_shipped.py`, `per_pr_day`) | seeds 1 to 300, over every played day, the year after the ending included |
 | steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
 | the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
-| the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending is not steered, and is named not checked | every step of seeds 1 to 3 | every step of seeds 1 to 300 |
+| the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending or its door is not steered, and is named not checked; the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.

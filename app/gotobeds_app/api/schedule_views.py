@@ -84,7 +84,8 @@ def _rumour(content: engine.Content, state: engine.State, rumour_id: str) -> Rum
 def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     plan = engine.schedule(state, world)
     content = world.content
-    facts = world.calendar.facts
+    def facts(day: int) -> engine.DayFacts:
+        return engine.day_facts(state, world, day)
     certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
                              expected=[person(content, v) for v in d.expected]) for d in plan.certain]
     rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, state, r) for r in d.rumours],

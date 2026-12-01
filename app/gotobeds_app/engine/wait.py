@@ -11,7 +11,7 @@ from .back_room.wall import holds_through
 from .marsh.figure import arrival_day, passed
 from .passing.dawn import dawn
 from .passing.empty import passes
-from .slots import enter
+from .slots import day_facts, enter
 from .state import State
 from .counter import visits
 from .world import World
@@ -68,5 +68,5 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     gone = visits.let_go_day(state, world)
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
-    return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
+    return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),
                        due_on(gone, state.day, arrival - 1), passed(state, world, range(state.day + 1, arrival)))

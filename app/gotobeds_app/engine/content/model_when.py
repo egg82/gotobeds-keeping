@@ -13,8 +13,9 @@ class When:
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
     With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
-    (`endings/pick.py`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms` and `ending` is set; `also` holds further conditions, all of which must hold
-    too."""
+    (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
+    with one of them at the door in its last scene. Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending` and
+    `door` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -29,8 +30,11 @@ class When:
     """More conditions, none with an `also` of its own; the `when` holds only while every one does."""
     ending: str | None = None
     """The ending whose colouring `states` names, or None."""
+    door: str | None = None
+    """The ending whose patron at the door `states` names, or None."""
 
     @property
     def conditions(self) -> tuple["When", ...]:
         """This condition without `also`, then each of `also`."""
-        return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending), *self.also)
+        return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
+                     door=self.door), *self.also)
