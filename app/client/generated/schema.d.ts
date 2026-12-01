@@ -615,11 +615,13 @@ export interface components {
             visit: string;
             /** Calling */
             calling: string;
+            villager: components["schemas"]["PersonView"];
             /** Ring */
             ring: string;
             /** Name */
             name: string;
-            due: components["schemas"]["DayView"];
+            due: components["schemas"]["DayView"] | null;
+            stays_until: components["schemas"]["DayView"] | null;
             /** Hours */
             hours: number;
             /** Years */

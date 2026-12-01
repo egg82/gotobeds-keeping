@@ -1,5 +1,5 @@
 {
- "save_id": 50,
+ "save_id": 1,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -69,6 +69,11 @@
   {
    "visit": "v_pat",
    "calling": "first",
+   "villager": {
+    "id": "pat",
+    "name": "Pat",
+    "portrait": null
+   },
    "ring": "band",
    "name": "Band",
    "due": {
@@ -97,6 +102,7 @@
     "season": null,
     "weather": null
    },
+   "stays_until": null,
    "hours": 6,
    "years": 3,
    "workable": true,

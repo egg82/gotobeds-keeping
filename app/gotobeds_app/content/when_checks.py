@@ -64,9 +64,13 @@ def placed_days(content: Content) -> dict[str, int]:
 
 
 def last_open(content: Content, beat: str, day: int) -> int:
-    """The last day `beat`, placed on `day`, can still stand unsettled: its due day, or the day itself."""
+    """The last day `beat`, placed on `day`, can still stand unsettled: its due day, or the day itself; a lapsed calling
+    that stays (`Reply.stays_until`) can still be called until that day."""
     visit = next((v for v in content.visits if v.id == beat), None)
-    return day + (visit.due_in_days or 0) if visit is not None else day
+    if visit is None:
+        return day
+    stays = (r.stays_until or 0 for r in visit.on_outcome.values())
+    return max(day + (visit.due_in_days or 0), *stays)
 
 
 def _visit_when(content: Content, where: str, beat: str, anchor: str, states: tuple[str, ...],
