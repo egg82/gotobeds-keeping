@@ -5,18 +5,18 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     EndSlot()    ("end_slot", {}): end this slot, leaving any hours unspent, and begin the next with its full hours.
     WaitFor(target)  ("wait_for", {"target": str}): give up the rest of today and pass days until the feast or event
                  with id `target` next begins; any string is a valid payload (`apply` refuses an unknown one).
-    Next()       ("next", {}): let the beat at the counter go without acting on it (`visits.py`).
+    Next()       ("next", {}): let the beat at the counter go without acting on it (`counter/visits.py`).
     Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
     Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
-    HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`visits.py`).
+    HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`counter/visits.py`).
     Name(name, gender)  ("name", {"name": str, "gender": str}): the player's own name and gender, the save's first
                  command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
     Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
-                 offers, by its `outcome` id (`ask.py`).
+                 offers, by its `outcome` id (`counter/ask.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 

@@ -49,17 +49,17 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from .commands import HandOver, Serve, Trade
-from .day import ORDER, Slot
-from .errors import Refused
-from .slots import spend
-from .back_room.wall import hang
-from .content import Reply, Visit
-from .standing.patrons import broken, kept, record_asker
-from .standing.you import earn_name
-from .state import Open, State
-from .stock import put, take
-from .world import World
+from ..commands import HandOver, Serve, Trade
+from ..day import ORDER, Slot
+from ..errors import Refused
+from ..slots import spend
+from ..back_room.wall import hang
+from ..content import Reply, Visit
+from ..standing.patrons import broken, kept, record_asker
+from ..standing.you import earn_name
+from ..state import Open, State
+from ..stock import put, take
+from ..world import World
 
 TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""

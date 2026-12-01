@@ -44,7 +44,7 @@ class State:
     is absent."""
 
     beat: int = 0
-    """How many of the current slot's beats are behind the player; the next is the one at the counter (`visits.py`)."""
+    """How many of the current slot's beats are behind the player; the next is the one at the counter (`counter/visits.py`)."""
     ledger: tuple["Open", ...] = ()
     """Open commissions, in the order they opened."""
     results: tuple[tuple[str, str], ...] = ()

@@ -23,7 +23,7 @@ from ..slots import spend
 from ..standing.costs import keeping_price, pay_keeping
 from ..standing.patrons import kept
 from ..state import Open, State
-from ..visits import visit_of
+from ..counter.visits import visit_of
 from ..world import World
 from .wall import renew, ring_of
 

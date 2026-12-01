@@ -1,13 +1,13 @@
 """Ending a slot, and what a wait could aim at. `preview_end_slot` is the one place that says what `EndSlot` does:
 which beats go and how, what is left unspent, what lapses on the way, whether a chapter skip follows the night
 (`skip.py`) and where play lands; `apply` of an `EndSlot` takes its landing slot and day from it and lets the beats go
-through the same steps (`visits.py`), so the committed command is the previewed one. `waitable` lists every feast and event a `WaitFor` could name, each with its `preview_wait` or the
+through the same steps (`counter/visits.py`), so the committed command is the previewed one. `waitable` lists every feast and event a `WaitFor` could name, each with its `preview_wait` or the
 engine's refusal."""
 
 from dataclasses import dataclass
 from typing import Literal
 
-from . import visits
+from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused

@@ -3,8 +3,8 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
-from . import visits
-from .ask import choose
+from .counter import visits
+from .counter.ask import choose
 from .back_room.night import thread
 from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot

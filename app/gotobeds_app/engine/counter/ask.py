@@ -10,12 +10,12 @@ Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promis
 
 from dataclasses import replace
 
-from .back_room.wall import hang
-from .commands import Choose
-from .errors import Refused
-from .state import State
+from ..back_room.wall import hang
+from ..commands import Choose
+from ..errors import Refused
+from ..state import State
 from .visits import counter, owe, visit_of
-from .world import World
+from ..world import World
 
 
 def choose(state: State, world: World, command: Choose) -> State:
