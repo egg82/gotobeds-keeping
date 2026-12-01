@@ -106,10 +106,8 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
-from .model import (
-    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Sourcing, Span,
-    Supply, Unplaced, Villager, Visit, When,
-)
+from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Unplaced, Villager, Visit, When
+from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
 from .parse_entries import (
