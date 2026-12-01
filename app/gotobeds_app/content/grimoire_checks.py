@@ -138,6 +138,7 @@ def _achievement(content: Content, where: str, a: Achievement) -> Iterator[Probl
     listed = {e.about[1] for e in content.grimoire.entries if e.about[0] == "list"}
     none: set[str] = set()
     known: dict[str, set[str]] = {"way": finishing, "named": listed | {"any"}, "saltcote": {"changed"} if content.saltcote else none,
-             "working": set(WORKING_KINDS), "met": set(TRUST_FOR)}
+             "working": set(WORKING_KINDS), "met": set(TRUST_FOR),
+             "ending": {e.id for e in content.endings.endings} if content.endings else none}
     if a.of not in known[a.by]:
         yield Problem(where, "unknown_id")

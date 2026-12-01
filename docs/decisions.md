@@ -864,13 +864,14 @@ They live on the account, in a table of their own beside the saves, never in a s
 earned one keeps it, a join gives the code's account every one the joining account held, and an account holding one
 is never pruned. The server decides: after every command it records each jar the save's state has earned, read from
 fields other systems already derive (a way's finishing piece written, a name on Ebba's list, the Saltcote count taken
-and not what it has always been, a kind of working done, a concluded reply's `meets`), never from text. The condition
+and not what it has always been, a kind of working done, a concluded reply's `meets`, the ending fixed on the save),
+never from text. The condition
 is content (`earned_by`) and is never served; the page gets each jar's title, and its label only once earned.
 
 The shelf holds one jar per step along each way that content can reach today: each way's page finished (Bryony, Wat,
-Abner, Lettice), a first name on Ebba's list, the Saltcote count moved, a first releasing, and a first real problem met.
-An ending's jar is one more `earned_by` kind keyed on the ending id, added with the endings. Titles and labels are
-drafts. A locked ending jar shows no title, only dust, since an ending's name is a spoiler and the other jars' titles
+Abner, Lettice), a first name on Ebba's list, the Saltcote count moved, a first releasing, and a first real problem met;
+and one per ending in `story/endings.json`, keyed on its id. Titles and labels are drafts; an ending jar's title is the
+ending's name and its label names only the patrons that ending is about. A locked ending jar shows no title, only dust, since an ending's name is a spoiler and the other jars' titles
 aren't (design ruling on #103): the jar's content says so with `spoiler: true`, never the kind of its condition.
 
 Shown as a sheet from the back room's edge shelf, and from the saves board on the front page, where a returning player

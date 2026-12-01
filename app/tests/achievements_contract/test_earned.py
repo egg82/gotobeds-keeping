@@ -4,6 +4,7 @@ shipped content, never retyped where the content can be asked."""
 from dataclasses import replace
 
 from gotobeds_app import engine
+from gotobeds_app.engine.endings.reached import Reached
 from gotobeds_app.engine.standing.achievements import has_earned
 from gotobeds_app.services import shipped
 
@@ -63,3 +64,19 @@ def test_the_real_trouble_jar_needs_a_concluded_reply_that_met_the_real_problem(
     assert "real_trouble" in engine.earned(replace(START, results=(_reply("request"), _reply("real_problem"))), WORLD)
     visit, _ = _reply("real_problem")
     assert "real_trouble" not in engine.earned(replace(START, results=((visit, "none"),)), WORLD)
+
+
+def test_an_ending_jar_is_earned_by_the_ending_reached_and_no_other():
+    jar = next(a for a in WORLD.content.achievements if a.by == "ending")
+    other = next(e.id for e in WORLD.content.endings.endings if e.id != jar.of) if WORLD.content.endings else ""
+    assert jar.spoiler
+    assert jar.id not in engine.earned(replace(START, ending=Reached(other, "patron", "light")), WORLD)
+    assert jar.id in engine.earned(replace(START, ending=Reached(jar.of, "patron", "light")), WORLD)
+
+
+def test_every_ending_has_its_jar_and_every_ending_jar_is_a_spoiler():
+    assert WORLD.content.endings is not None
+    jars = {a.of: a for a in WORLD.content.achievements if a.by == "ending"}
+    assert set(jars) == {e.id for e in WORLD.content.endings.endings}
+    assert all(a.spoiler for a in jars.values())
+    assert not any(a.spoiler for a in WORLD.content.achievements if a.by != "ending")

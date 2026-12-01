@@ -27,7 +27,7 @@ def test_a_jar_parses_its_one_condition():
 @pytest.mark.parametrize(("data", "where", "reason"), [
     ([_jar(working="releasing", met="request")], "achievements[0].earned_by", "bad_value"),
     ([_jar()], "achievements[0].earned_by", "bad_value"),
-    ([_jar(ending="drowned")], "achievements[0].earned_by.ending", "unknown_field"),
+    ([_jar(drowned="x")], "achievements[0].earned_by.drowned", "unknown_field"),
     ([_jar(way="")], "achievements[0].earned_by.way", "bad_type"),
     ([_jar(met="request"), _jar(met="request")], "achievements[1].id", "duplicate_id"),
     ([{**_jar(met="request"), "spoiler": "yes"}], "achievements[0].spoiler", "bad_type"),
@@ -40,7 +40,8 @@ def test_format_faults(data: list[dict[str, object]], where: str, reason: str):
 
 def test_the_shipped_shelf_checks_clean_and_each_unknown_value_is_caught():
     assert CONTENT.achievements and check_achievements(CONTENT) == ()
-    bad = (("way", "wilf"), ("named", "wilf"), ("saltcote", "rose"), ("working", "brewing"), ("met", "half"))
+    bad = (("way", "wilf"), ("named", "wilf"), ("saltcote", "rose"), ("working", "brewing"), ("met", "half"),
+           ("ending", "drowned"))
     jars = tuple(Achievement(f"j{i}", "T", "L", by, of, "draft") for i, (by, of) in enumerate(bad))
     found = check_achievements(replace(CONTENT, achievements=jars))
     assert [(p.where, p.reason) for p in found] == [

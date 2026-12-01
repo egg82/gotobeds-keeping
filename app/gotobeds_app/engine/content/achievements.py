@@ -12,8 +12,8 @@ achievement:  {"id", "title" (shown always, earned or not), "label" (Ebba's hand
 `earned_by` is the condition, read by `standing/achievements.py` and never served to the page: `way` a patron whose
 way's page is finished (its `finishes` piece written), `named` a patron whose name is on Ebba's list (`"any"`: anyone's),
 `saltcote` `"changed"` (the count Cobb took is not what it has always been), `working` a kind of `State.workings` done
-at least once, `met` a `Reply.meets` value some concluded visit's reply met. An ending's jar is one more kind keyed on
-the ending id, added with the endings. An id repeated is `duplicate_id` at the repeat's `id`; what each value names is
+at least once, `met` a `Reply.meets` value some concluded visit's reply met, `ending` the id of the ending the save
+reached (`State.ending`); an ending's jar is a spoiler. An id repeated is `duplicate_id` at the repeat's `id`; what each value names is
 checked across kinds (`content/grimoire_checks.py`, `check_achievements`)."""
 
 from dataclasses import dataclass
@@ -22,7 +22,7 @@ from typing import Any
 from ..fields import Fault, at, faults_as, flag, listed, mapping, obj, text, unique
 from .error import ContentFormatError, source
 
-EARNED_BY = ("way", "named", "saltcote", "working", "met")
+EARNED_BY = ("way", "named", "saltcote", "working", "met", "ending")
 
 
 @dataclass(frozen=True)

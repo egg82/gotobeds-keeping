@@ -6,5 +6,15 @@
   {"id": "first_name", "title": "If nobody minded", "label": "One name on my list", "earned_by": {"named": "any"}, "source": "draft"},
   {"id": "saltcote_moved", "title": "Forty-one, always", "label": "Cobb's count changed", "earned_by": {"saltcote": "changed"}, "source": "draft"},
   {"id": "first_release", "title": "Letting out a hem", "label": "First thread undone", "earned_by": {"working": "releasing"}, "source": "draft"},
-  {"id": "real_trouble", "title": "Not what they asked for", "label": "The real trouble", "earned_by": {"met": "real_problem"}, "source": "draft"}
+  {"id": "real_trouble", "title": "Not what they asked for", "label": "The real trouble", "earned_by": {"met": "real_problem"}, "source": "draft"},
+  {"id": "ending_nine_nights", "title": "Nine nights", "label": "Bryony's nine nights", "earned_by": {"ending": "nine_nights"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_honest_prices", "title": "Honest prices", "label": "Wat's honest prices", "earned_by": {"ending": "honest_prices"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_something_new", "title": "Something new", "label": "Abner, something new", "earned_by": {"ending": "something_new"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_sent_home", "title": "Sent home", "label": "Lettice, sent home", "earned_by": {"ending": "sent_home"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_the_broker", "title": "The broker", "label": "Wat and Abner", "earned_by": {"ending": "the_broker"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_led_home", "title": "Led home", "label": "Bryony and Lettice", "earned_by": {"ending": "led_home"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_boots_that_fit", "title": "Boots that fit", "label": "Bryony and Wat", "earned_by": {"ending": "boots_that_fit"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_the_shop", "title": "The shop", "label": "The shop, kept", "earned_by": {"ending": "the_shop"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_spread_thin", "title": "Spread thin", "label": "No page finished", "earned_by": {"ending": "spread_thin"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_everyone_else", "title": "Everyone else is all right", "label": "Everyone all right", "earned_by": {"ending": "everyone_else"}, "spoiler": true, "source": "draft"}
 ]

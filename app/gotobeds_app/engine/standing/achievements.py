@@ -8,12 +8,12 @@ from ..marsh.saltcote import saltcote_counted
 from ..state import State
 from ..world import World
 from .blank_list import list_names
-from .ways import pieces
+from .pages import finishing_piece
 
 
 def _way(state: State, world: World, patron: str) -> bool:
-    written = {x for x, _ in state.learned}
-    return any(e.finishes and e.id in written for e in pieces(world, patron))
+    end = finishing_piece(world, patron)
+    return end is not None and any(x == end.id for x, _ in state.learned)
 
 
 def _named(state: State, world: World, patron: str) -> bool:
@@ -38,7 +38,11 @@ def _met(state: State, world: World, meets: str) -> bool:
     return False
 
 
-_TESTS = {"way": _way, "named": _named, "saltcote": _saltcote, "working": _working, "met": _met}
+def _ending(state: State, world: World, ending: str) -> bool:
+    return state.ending is not None and state.ending.id == ending
+
+
+_TESTS = {"way": _way, "named": _named, "saltcote": _saltcote, "working": _working, "met": _met, "ending": _ending}
 
 
 def has_earned(state: State, world: World, achievement: Achievement) -> bool:
