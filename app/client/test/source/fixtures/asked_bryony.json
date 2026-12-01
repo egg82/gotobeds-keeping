@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 62,
-  "commands": 14,
+  "save_id": 90,
+  "commands": 16,
   "day": 4,
   "month": 2,
   "day_of_month": 5,
@@ -297,6 +297,14 @@
      "id": "lettice",
      "name": "Lettice Crane",
      "portrait": "lettice"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
     },
     "trust": 0
    }

@@ -55,7 +55,8 @@ assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable
 
 // Renewed: the ring hangs tight again a year on, the years are paid, and nothing is offered to renew.
 const renewedState = (renewed as CommandResult).state;
-assert.deepEqual(backRoomFrom(renewedState).rings.map((r) => [r.slack, r.state, r.renew]), [[false, 'tight till Michaelmas', null]]);
+assert.deepEqual(backRoomFrom(renewedState).rings.filter((r) => r.ring === 'kit').map((r) => [r.slack, r.state, r.renew]),
+  [[false, 'tight till Michaelmas', null]]);
 assert.equal(backRoomFrom(renewedState).years, '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.

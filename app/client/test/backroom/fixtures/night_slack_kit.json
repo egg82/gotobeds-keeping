@@ -1,6 +1,6 @@
 {
- "save_id": 56,
- "commands": 84,
+ "save_id": 87,
+ "commands": 96,
  "day": 240,
  "month": 9,
  "day_of_month": 29,
@@ -108,6 +108,51 @@
     "years": 3,
     "workable": true
    }
+  },
+  {
+   "ring": "maud",
+   "name": "Maud's keeping",
+   "asked_by": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "due": {
+    "day": 253,
+    "month": 10,
+    "day_of_month": 12,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 256,
+    "month": 10,
+    "day_of_month": 15,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "renewal": null
   }
  ],
  "night_work": [],
@@ -134,6 +179,14 @@
     "id": "lettice",
     "name": "Lettice Crane",
     "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
    },
    "trust": 0
   }

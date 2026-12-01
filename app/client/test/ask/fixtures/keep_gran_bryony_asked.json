@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 57,
+  "save_id": 85,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -82,7 +82,7 @@
       "count": 1
      }
     ],
-    "hours": 2
+    "hours": 1
    }
   ],
   "sourcing": [],
@@ -191,6 +191,14 @@
      "id": "lettice",
      "name": "Lettice Crane",
      "portrait": "lettice"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
     },
     "trust": 0
    }

@@ -1,6 +1,6 @@
 """Captures the API's real answers for the releasing tests: python client/test/unthreading/fixtures/capture.py <database
-url>, from app/. No shipped content owes a releasing yet, so this plays the back-room releasing fixture world
-(tests/back_room_contract/test_release.py) through the real app in process, over the given database, and writes each
+url>, from app/. It plays the back-room releasing fixture world (tests/back_room_contract/test_release.py), whose cases
+the surface tests name, through the real app in process, over the given database, and writes each
 answer as the bare response body. Run again after the contract changes."""
 import json
 import os

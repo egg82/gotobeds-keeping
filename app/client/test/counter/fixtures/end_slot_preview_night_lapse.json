@@ -25,20 +25,20 @@
  },
  "lapses": [
   {
-   "visit": "lettice_coat_held",
+   "visit": "abner_maud_sleep",
    "villager": {
-    "id": "lettice",
-    "name": "Lettice Crane",
-    "portrait": "lettice"
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
    },
    "due": {
-    "day": 29,
+    "day": 35,
     "month": 3,
-    "day_of_month": 2,
-    "weekday": "monday",
+    "day_of_month": 8,
+    "weekday": "sunday",
     "feast": null,
     "village_names": [],
-    "moon": "waxing_gibbous",
+    "moon": "waning_gibbous",
     "events": [],
     "closed": [],
     "season": "thaw",
@@ -52,116 +52,6 @@
  ],
  "gives_way": [],
  "skipped": [
-  {
-   "day": 30,
-   "month": 3,
-   "day_of_month": 3,
-   "weekday": "tuesday",
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "full",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  {
-   "day": 31,
-   "month": 3,
-   "day_of_month": 4,
-   "weekday": "wednesday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_gibbous",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  {
-   "day": 32,
-   "month": 3,
-   "day_of_month": 5,
-   "weekday": "thursday",
-   "feast": null,
-   "village_names": [
-    "Cobb"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "cobb",
-     "name": "Cobb",
-     "hour": 10
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  {
-   "day": 33,
-   "month": 3,
-   "day_of_month": 6,
-   "weekday": "friday",
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  {
-   "day": 34,
-   "month": 3,
-   "day_of_month": 7,
-   "weekday": "saturday",
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  {
-   "day": 35,
-   "month": 3,
-   "day_of_month": 8,
-   "weekday": "sunday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_gibbous",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
   {
    "day": 36,
    "month": 3,
