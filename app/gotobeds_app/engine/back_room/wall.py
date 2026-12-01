@@ -17,6 +17,7 @@ nothing on the wall (docs/decisions.md, "A keeping slackens, then gives way").""
 from dataclasses import replace
 
 from ..content import Ring, Visit
+from ..errors import Refused
 from ..state import Hung, State
 from ..world import World
 
@@ -33,19 +34,29 @@ def hung(state: State, ring_id: str) -> Hung | None:
     return next((h for h in state.wall if h.ring == ring_id), None)
 
 
+def threading_of(world: World, ring_id: str) -> str:
+    """The ring threading case that ties or renews the ring; Refused `no_renewal` for a calling back, which has none."""
+    threading = ring_of(world, ring_id).threading
+    if threading is None:
+        raise Refused("no_renewal")
+    return threading
+
+
 def is_due(state: State, ring: Hung) -> bool:
-    """From its due day the ring hangs slack and needs renewing; before it, it is tight."""
-    return state.day >= ring.due
+    """From its due day the ring hangs slack and needs renewing; before it, it is tight. A ring with no due date never is."""
+    return ring.due is not None and state.day >= ring.due
 
 
-def holds_through(ring: Hung) -> int:
-    """The last day the ring holds unrenewed: it gives way as the day after begins."""
-    return ring.due + SLACK_DAYS - 1
+def holds_through(ring: Hung) -> int | None:
+    """The last day the ring holds unrenewed: it gives way as the day after begins. None for a ring with no due date,
+    which holds for good."""
+    return None if ring.due is None else ring.due + SLACK_DAYS - 1
 
 
 def hang(state: State, world: World, visit: Visit) -> State:
     """`state` with each of `visit`'s rings not already on the wall hung on it."""
-    added = tuple(Hung(r, world.calendar.next_on(state.day, *ring_of(world, r).due), ring_of(world, r).holders)
+    added = tuple(Hung(r, None if (due := ring_of(world, r).due) is None else world.calendar.next_on(state.day, *due),
+                       ring_of(world, r).holders)
                   for r in visit.hangs if hung(state, r) is None)
     return replace(state, wall=(*state.wall, *added)) if added else state
 
@@ -54,6 +65,8 @@ def renew(state: State, world: World, ring_id: str) -> State:
     """`state` after the ring is tied again tonight: hung if it was not on the wall, due when its date next comes round.
     Its holders stay as they were; a ring tied fresh is held by its content `holders`."""
     ring = ring_of(world, ring_id)
+    if ring.due is None:
+        raise Refused("no_renewal")
     current = hung(state, ring_id)
     due = world.calendar.next_on(state.day + 1, *ring.due)
     if current is None:
@@ -61,15 +74,16 @@ def renew(state: State, world: World, ring_id: str) -> State:
     return replace(state, wall=tuple(replace(h, due=due) if h is current else h for h in state.wall))
 
 
-def giving_way(state: State, day: int) -> tuple[Hung, ...]:
-    """The rings that give way on entering `day`: those it finds past their last day, the earliest last day first, wall
-    order within a day."""
-    return tuple(sorted((h for h in state.wall if holds_through(h) < day), key=holds_through))
+def giving_way(state: State, day: int) -> tuple[tuple[int, Hung], ...]:
+    """The rings that give way on entering `day`, each with its last day: those it finds past it, the earliest last day
+    first, wall order within a day. A ring with no due date never does."""
+    return tuple(sorted(((last, h) for h in state.wall if (last := holds_through(h)) is not None and last < day),
+                        key=lambda pair: pair[0]))
 
 
 def give_way(state: State) -> State:
     """On entering a day: every ring past its last day leaves the wall, recorded `"lapsed"`."""
-    gone = giving_way(state, state.day)
+    gone = tuple(h for _, h in giving_way(state, state.day))
     if not gone:
         return state
     return replace(state, wall=tuple(h for h in state.wall if h not in gone),

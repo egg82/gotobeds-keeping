@@ -25,7 +25,7 @@ from ..standing.costs import keeping_price, pay_keeping
 from ..state import Open, State
 from ..counter.visits import concluded, visit_of
 from ..world import World
-from .wall import renew, ring_of
+from .wall import renew, ring_of, threading_of
 
 NIGHT_WORK_HOURS = SLOT_HOURS[Slot.NIGHT]
 """A threading takes the whole night: one working a night."""
@@ -61,7 +61,7 @@ def tie(state: State, world: World, ring_id: str, charms: tuple[str, ...]) -> tu
     """The ring's `outcome` id and `state` once the ring holds and is tied off: one keeping paid for and the ring renewed
     on the wall. Refused with the ring's own codes (`slack` when it does not hold) before anything is paid."""
     ring = ring_of(world, ring_id)
-    outcome = world.keepings[ring.threading].tie(charms)
+    outcome = world.keepings[threading_of(world, ring_id)].tie(charms)
     return outcome, renew(pay_keeping(state), world, ring.id)
 
 
@@ -82,7 +82,7 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 
 def night_work(state: State, world: World) -> tuple[NightWork, ...]:
-    return tuple(NightWork(o.visit, o.works, ring_of(world, o.works).threading, o.due, NIGHT_WORK_HOURS,
+    return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS,
                            keeping_price(state), _refusal(state, world, o.visit))
                  for o in state.ledger if o.works is not None)
 

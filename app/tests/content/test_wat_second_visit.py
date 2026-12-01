@@ -47,7 +47,7 @@ def test_wat_brings_three_rings_on_day_forty_that_give_way_on_days_46_to_50():
     [day] = [d.day for d in LIB.content.days.played if VISIT in d.beats[engine.Slot.MORNING]]
     assert (day, visit().hangs, visit().due_in_days) == (40, RINGS, 3)
     rings = {r.id: r for r in LIB.content.rings}
-    falls_due = [WORLD.calendar.next_on(day, *rings[r].due) for r in RINGS]
+    falls_due = [WORLD.calendar.next_on(day, *(rings[r].due or (0, 0))) for r in RINGS]
     assert falls_due == [42, 44, 46]
     assert [d + engine.SLACK_DAYS for d in falls_due] == [46, 48, 50]
 
