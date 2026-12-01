@@ -5,11 +5,11 @@ from collections.abc import Callable
 from functools import cache
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring import unthread
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 VISIT = "wat_sedge_rings"
 RINGS = ("sedge_ferry", "sedge_alms", "sedge_girl")

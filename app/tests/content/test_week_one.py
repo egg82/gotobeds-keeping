@@ -3,10 +3,10 @@ second visit on day four, after the scene that says what her first remedy came t
 from collections.abc import Callable
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 SLEEP_TEA = engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea")
 

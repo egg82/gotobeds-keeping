@@ -7,12 +7,13 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.content import check_whens, load_content
+from gotobeds_app.content import check_whens
+from gotobeds_app.services import shipped
 from gotobeds_app.content.load import DATA
 from gotobeds_app.content.checks import check_terms
 from gotobeds_app.engine import CONTENT_KINDS, OPTIONAL_CONTENT_KINDS, ContentFormatError, content_from_data
 
-LIB = load_content()
+LIB = shipped()
 
 
 @cache

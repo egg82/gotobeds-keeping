@@ -2,12 +2,12 @@
 the ring the guide threads; its result is the outcome id a commission reads; what it costs is the engine's, not the case's."""
 import json
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.load import DATA
 from gotobeds_app.minigames.ring import Case, Place, Plan, check_case, commit, rings, winners
 
 def kit() -> Case:
-    return load_content().threadings["kit_keeping"]
+    return shipped().threadings["kit_keeping"]
 
 
 def test_kit_keeping_is_tiny_guided_and_passes_the_solver() -> None:

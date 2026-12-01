@@ -1,7 +1,8 @@
 """The shipped day-one data (`gotobeds_app/content/data/`) loads and passes every check against the shipped calendar."""
 import pytest
 
-from gotobeds_app.content import Library, check_content, load_calendar, load_content
+from gotobeds_app.content import Library, check_content, load_calendar
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import Slot
 
 SOURCES = ("bible", "design", "draft")
@@ -9,7 +10,7 @@ SOURCES = ("bible", "design", "draft")
 
 @pytest.fixture(scope="module")
 def lib() -> Library:
-    return load_content()
+    return shipped()
 
 
 def test_the_shipped_data_loads_and_checks_against_the_shipped_calendar(lib: Library) -> None:

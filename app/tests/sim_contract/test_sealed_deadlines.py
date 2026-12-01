@@ -4,11 +4,11 @@ shipped one with keepings recorded on the first four weeks' nights, so Thursday 
 from dataclasses import replace
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.sim.deadlines import check_deadlines
 from gotobeds_app.sim.violation import SEALED_WORK_TAKEN
 
-WORLD = load_content().world()
+WORLD = shipped().world()
 SEALED = engine.State(seed=1, day=32, slot=engine.Slot.MORNING, hours_left=4, turn=0,
                       workings=tuple((d, "keeping") for d in (2, 8, 15, 22)))
 

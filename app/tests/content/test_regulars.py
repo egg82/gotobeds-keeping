@@ -5,9 +5,9 @@ pear comes whatever was done."""
 from dataclasses import replace
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 KIT = engine.Hung("kit", 240, ("wat",))
 

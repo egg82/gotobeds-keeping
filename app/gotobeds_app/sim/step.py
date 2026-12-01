@@ -16,6 +16,7 @@ from .skip import check_skip
 from .sourcing import attempt_source
 from .supply import check_supply
 from .story.ways import check_ways
+from .story.endings import check_ending
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
@@ -72,14 +73,15 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
     way's shown point of no return coming true (`story/ways.py`), for the Saltcote count coming true
-    (`story/saltcote.py`), for a calling back owed with its sundew out of reach, and for an offer at the counter that
-    could not be finished by its due day if taken alone (`deadlines.py`)."""
+    (`story/saltcote.py`), for the ending reached staying true to its rule (`story/endings.py`), for a calling back owed
+    with its sundew out of reach, and for an offer at the counter that could not be finished by its due day if taken
+    alone (`deadlines.py`)."""
     after, found = _checked(state, command, world)
     if after is None:
         return after, found
     found += check_supply(state, after, command, world) + check_deadlines(state, after, world)
     return (after, found + check_ways(state, after, world) + check_count(state, after, world)
-            + check_calling_stock(state, after, world) + check_offer(state, after, world))
+            + check_calling_stock(state, after, world) + check_offer(state, after, world) + check_ending(state, after, world))
 
 
 def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:

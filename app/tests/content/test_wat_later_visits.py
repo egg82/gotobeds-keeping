@@ -5,14 +5,14 @@ him go; and a Wat who trusts the shop teaches the calling back, its guided First
 Josiah. Each test starts from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, apply, counter,
     holds, when_of,
 )
 from gotobeds_app.engine.standing.ways import reach
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}

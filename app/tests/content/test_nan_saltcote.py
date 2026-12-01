@@ -6,13 +6,13 @@ content with the steered simulator player, every invariant checked on the way.""
 from dataclasses import replace
 from functools import cache
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import Slot, State, holds, saltcote_counted, when_of
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
 from gotobeds_app.sim.run import Run
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 COUNTED = LIB.content.saltcote.day if LIB.content.saltcote is not None else 0
 

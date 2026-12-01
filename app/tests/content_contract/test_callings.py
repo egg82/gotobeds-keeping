@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import ContentCheckError, Problem, load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.callings import callings_from_data, check_callings
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import bottle
@@ -93,7 +94,7 @@ def test_a_reply_calling_and_working_is_refused_as_conflicting() -> None:
 
 
 def test_the_shipped_first_is_a_two_layer_guided_calling_the_solver_passes() -> None:
-    lib = load_content()
+    lib = shipped()
     c = lib.callings["wat_browband"]
     assert c.ring in {r.id for r in lib.content.rings if r.calling_back}
     assert c.case.layers == 2 and c.case.guide is not None and not bottle.is_teach(c.case.guide)

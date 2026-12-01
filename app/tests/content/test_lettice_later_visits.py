@@ -3,12 +3,12 @@ is awake when he walks to the second post; the forgetting of her brother is the 
 shopkeeper's first memory; only then does Jory knock at the inn, a counter job; Ivy's fading face is its sign; a close
 Lettice offers the two cups, which finish her way; and a wary one passes on her gossip a visit late. Each test starts on
 the visit's day, since walking there costs the whole spring."""
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import Burn, Choose, EndSlot, HandOver, apply, band, forget_work, list_names, reach, trust
 from gotobeds_app.minigames.diagnosis import check_case
 from tests.content.test_wat_later_visits import beats_at_counter, morning, serve, to_night
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}

@@ -8,14 +8,14 @@ from functools import cache
 
 import pytest
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import TRUST_FOR, band, never_asked, trust
 from gotobeds_app.minigames.ring.unthread import check_case
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
 from gotobeds_app.sim.run import Run
 
-LIB = load_content()
+LIB = shipped()
 FAIR = next(d.day for d in LIB.content.days.played if any("bryony_offers_sundew" in b for b in d.beats.values()))
 BEST = (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"))
 """Bryony's first two visits served for the real problem: her trust reaches the bond before the fair."""

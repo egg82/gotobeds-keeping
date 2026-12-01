@@ -5,11 +5,11 @@ from collections.abc import Callable
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from tests.api.seeded import seed
 from tests.api.test_make_http import W, Save
 
-WORLD = load_content().world()
+WORLD = shipped().world()
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"

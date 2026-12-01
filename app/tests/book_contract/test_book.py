@@ -1,7 +1,7 @@
 """The account book as content: its format, its checks against the villagers and scenes, and who a save has met."""
 import pytest
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.book_checks import check_book
 from gotobeds_app.engine import ContentFormatError, Open, Slot, State, book_from_data, met
 from tests.content_contract.build import Data, content, data, listing
@@ -85,7 +85,7 @@ def test_a_villager_is_met_once_a_beat_with_them_has_gone_behind() -> None:
 
 
 def test_the_shipped_book_has_a_page_for_every_villager_and_an_opening_in_the_shops_voice() -> None:
-    lib = load_content()
+    lib = shipped()
     c = lib.content
     assert {p.villager for p in c.book.pages} == {v.id for v in c.villagers}
     assert c.book.opening is not None

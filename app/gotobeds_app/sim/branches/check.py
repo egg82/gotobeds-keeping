@@ -26,6 +26,9 @@ with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning 
 FIGURE_UNSTEERED = "branch_reachable_figure"
 """Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
 along (`marsh/figure.py`) are reached only as far as the seeded players' workings bring her."""
+ENDING_UNSTEERED = "branch_reachable_ending"
+"""Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
+skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
 
 
 @dataclass(frozen=True)
@@ -103,16 +106,19 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         if only is not None and beat not in only:
             continue
         conds = when.conditions
+        if any(c.ending is not None for c in conds):
+            NOT_CHECKED[ENDING_UNSTEERED] = "no steered run aims at an ending; its scenes are not checked as branches"
+            continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
                 aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
-                run = play(library, SEED, f"{_KIND[_kind(c)]}:{beat}:{state}", day + 1,
+                run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                            using=steered(_together(world, aimed, day)))
                 if c.beat is not None or c.hold is not None:
                     at = _anchor(world, c)
                     out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
                 else:
-                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[_kind(c)].format(c.trust or c.asked or c.terms)))
+                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms)))
     return tuple(out)
 
 
@@ -120,7 +126,8 @@ _KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms",
 _WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
 
 
-def _kind(c: When) -> str:
+def condition_kind(c: When) -> str:
+    """Which steering condition `c` takes: "terms", "trust", "asked", "hold" or "beat"."""
     if c.terms is not None:
         return "terms"
     return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else "beat"
