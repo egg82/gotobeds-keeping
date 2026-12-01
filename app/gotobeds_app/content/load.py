@@ -24,6 +24,7 @@ from .endings.checks import check_endings
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
+from .terms.readers import check_term_readers
 from .when_checks import check_echoes, check_saltcote, check_whens
 
 DATA = Path(__file__).with_name("data")
@@ -97,6 +98,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
+                + check_term_readers(content)
                 + check_endings(content, cal) + check_achievements(content))
     if problems:
         raise ContentCheckError(problems)
