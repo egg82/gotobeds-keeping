@@ -24,6 +24,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == []  # day one's counter: test_counter_http.py
     assert state.pop("recipes") == [] and state.pop("stock")  # day one's stock: test_make_http.py
+    assert state.pop("sourcing") == []  # the morning: sourcing is the afternoon's
     for back_room in ("wall", "night_work", "trust", "costs"):  # test_back_room_http.py
         assert state.pop(back_room) is not None
     assert state.pop("you") is not None  # test_you_http.py

@@ -346,6 +346,12 @@ export interface components {
             /** Wanted By */
             wanted_by: components["schemas"]["PersonView"][];
         };
+        /** BringView */
+        BringView: {
+            ingredient: components["schemas"]["IngredientView"];
+            /** Count */
+            count: number;
+        };
         /**
          * CaseView
          * @description One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so
@@ -871,6 +877,28 @@ export interface components {
             rumoured: components["schemas"]["RumourDayView"][];
         };
         /**
+         * SourcingView
+         * @description A way of bringing stock in without leaving the shop, open this afternoon.
+         */
+        SourcingView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Comes With */
+            comes_with: string | null;
+            /** Hours */
+            hours: number;
+            /** Brings */
+            brings: components["schemas"]["BringView"][];
+            /** Wants */
+            wants: components["schemas"]["CounterRemedyView"][];
+            /** Takeable */
+            takeable: boolean;
+            /** Holdings */
+            holdings: components["schemas"]["HoldingView"][];
+        };
+        /**
          * SpanView
          * @description A run of a line's text.
          */
@@ -933,6 +961,8 @@ export interface components {
             stock: components["schemas"]["StockView"][];
             /** Recipes */
             recipes: components["schemas"]["RecipeView"][];
+            /** Sourcing */
+            sourcing: components["schemas"]["SourcingView"][];
             /** Wall */
             wall: components["schemas"]["RingView"][];
             /** Night Work */

@@ -8,6 +8,7 @@ import { BackRoomState, type Links } from '../backroom/state';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { MakeSheet } from './make/sheet';
+import { SourceSheet } from './source/sheet';
 import { EndSheet } from './time/end';
 import { WaitOfferSheet } from './time/offer';
 import { makeGuide } from './make/guide';
@@ -88,6 +89,9 @@ export class CounterState implements PageState {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
       openMortar: () => {
         if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c), this.guide()));
+      },
+      openSupplies: () => {
+        if (this.counter !== null) this.stack.push(new SourceSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c)));
       },
       openWait: () => { if (this.counter !== null) this.stack.push(new WaitOfferSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       toTitle: () => this.stack.replace(this.home()),

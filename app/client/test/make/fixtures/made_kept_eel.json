@@ -90,6 +90,197 @@
     "hours": 1
    }
   ],
+  "sourcing": [
+   {
+    "id": "herb_bed",
+    "name": "Tend Ebba's herb bed",
+    "comes_with": null,
+    "hours": 2,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "sage",
+       "name": "Sage",
+       "icon": "sage"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "comfrey",
+       "name": "Comfrey",
+       "icon": "comfrey"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "bog_myrtle",
+       "name": "Bog myrtle",
+       "icon": "myrtle"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "angelica",
+       "name": "Angelica",
+       "icon": "angelica"
+      },
+      "count": 1
+     }
+    ],
+    "wants": [],
+    "takeable": true,
+    "holdings": [
+     {
+      "id": "valerian",
+      "name": "Valerian",
+      "kind": "ingredient",
+      "held_now": 1,
+      "held_after": 2,
+      "used_in": [
+       {
+        "id": "sleep_tea",
+        "name": "Sleep tea"
+       }
+      ],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "angelica",
+      "name": "Angelica",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     }
+    ]
+   },
+   {
+    "id": "carter_order",
+    "name": "Order from Josiah's cart",
+    "comes_with": "The carter",
+    "hours": 1,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "salt",
+       "name": "Salt",
+       "icon": "salt"
+      },
+      "count": 2
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": null
+      },
+      "count": 1
+     }
+    ],
+    "wants": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe"
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea"
+     }
+    ],
+    "takeable": false,
+    "holdings": [
+     {
+      "id": "salt",
+      "name": "Salt",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [
+       {
+        "id": "salted_eel",
+        "name": "Salted eel"
+       }
+      ],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "spirits",
+      "name": "Spirits",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+      "owed": []
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "owed": []
+     }
+    ]
+   }
+  ],
   "wall": [],
   "night_work": [],
   "trust": [

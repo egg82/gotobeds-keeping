@@ -6,6 +6,7 @@ import { el, inert } from './dom';
 import { hoursText, type Counter } from './facts';
 import { makeGuide, type MakeGuide } from './make/guide';
 import { drawStock } from './make/stock';
+import { hasSourcing } from './source/rows';
 import { drawLedger } from './talk/ledger';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
@@ -17,6 +18,8 @@ export interface Actions extends Hands {
   openCalendar(): void;
   /** Opens the mortar's sheet of what can be made now. */
   openMortar(): void;
+  /** Opens the afternoon's sheet of supplies that come today. */
+  openSupplies(): void;
   endSlot(): void;
   toTitle(): void;
   /** Goes through to the back room; offered at night only. */
@@ -74,11 +77,22 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions, guide:
   return button;
 }
 
+/** The herb basket opens the afternoon's supplies while anything comes today; otherwise, and while a guided First runs,
+ * it is inert. */
+function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
+  const parts = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Supplies')];
+  if (counter === null || guide !== null || !hasSourcing(counter.sourcing)) return inert(doc, 'obj tool', ...parts);
+  const button = el(doc, 'button', 'obj tool live', ...parts);
+  button.type = 'button';
+  button.addEventListener('click', () => actions.openSupplies());
+  return button;
+}
+
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
   if (counter !== null) top.append(drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
-  top.append(mortar(doc, counter, actions, guide), candle(doc, hourOf(counter?.slot ?? null)));
+  top.append(supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide), candle(doc, hourOf(counter?.slot ?? null)));
   return top;
 }
 

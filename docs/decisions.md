@@ -229,6 +229,24 @@ days over a ring that would hang slack on one of them.
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
+## Sourcing is an afternoon's commitment, paid in hours and in kind
+
+The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
+"Where your stock comes from"). Each way of doing it is a command that states its hours, what it brings and what it
+takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or ordering from
+Josiah's cart (only on the carter's days, paid with a bottled remedy for Coldhythe, since anything Mardle sends away
+leaves on his cart). A content check keeps the two in step: what the calendar says the herb bed or the carter brings is
+what sourcing can put in stock. The squeeze is the price and the hours: the shop's one bottle of stock pays either
+Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
+
+While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
+it comes with the carter, so a wait for the cart lands where the cart can be used. The herb bed alone never stops a
+day the story does not fill, and with nothing open nothing stops ("Every played day is worth playing").
+
+- **Rejected:** a delivery queue (order now, arrive on the next cart day). More state, and no decision it adds.
+- **Not built yet:** Bryony's foraging and a patron's favour. The bible gives neither an afternoon verb, a price nor
+  a rhythm; Bryony's basket on the step when her trust falls is #78.
+
 ## Trade is in kind; there is no coin
 
 Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities, favours or

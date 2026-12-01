@@ -59,11 +59,12 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   return box;
 }
 
-function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {
+export function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {
   return el(doc, 'div', 'pair', el(doc, 'span', 'k', key), el(doc, 'span', 'v', ...value));
 }
 
-function itemBlock(doc: Document, holding: HoldingView | undefined, icon: Node | null, name: string): HTMLElement {
+/** One thing a command moves: its name and icon, what the shop holds of it now and after, what it is for, and owed warnings. */
+export function itemBlock(doc: Document, holding: HoldingView | undefined, icon: Node | null, name: string): HTMLElement {
   const block = el(doc, 'span', 'item');
   block.append(el(doc, 'span', 'what', ...(icon === null ? [] : [icon]), name));
   if (holding === undefined) return block;

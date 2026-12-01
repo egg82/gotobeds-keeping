@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import Calendar, Content, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
+from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
 
@@ -185,7 +186,8 @@ def _placement(content: Content) -> Iterator[Problem]:
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
-    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply); empty
-    means sound."""
+    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply,
+    sourcing); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar))
+            *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar),
+            *check_sourcing(content, calendar))

@@ -25,6 +25,7 @@ export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
 export type WaitableView = components['schemas']['WaitableView'];
 export type StockView = components['schemas']['StockView'];
 export type RecipeView = components['schemas']['RecipeView'];
+export type SourcingView = components['schemas']['SourcingView'];
 export type RingView = components['schemas']['RingView'];
 export type NightWorkView = components['schemas']['NightWorkView'];
 export type CostsView = components['schemas']['CostsView'];

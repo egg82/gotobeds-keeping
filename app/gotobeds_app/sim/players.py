@@ -1,5 +1,6 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused);
-`diligent` threads the rings it owes and renews the slack ones on the wall, hands over what it owes, makes what it owes and lacks, serves every commission
+`diligent` threads the rings it owes and renews the slack ones on the wall, hands over what it owes, makes what it owes and lacks
+(sourcing an input it can't make it from), serves every commission
 with a winning answer, takes one of an ask visit's picks at random, then lets the day go; `obliging` does the same but serves what each villager asked for where a
 remedy meets the request, so it plays the back room's promised work."""
 
@@ -8,8 +9,8 @@ from collections.abc import Callable, Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, State, Thread, Trade, Visit, Wait, WaitFor,
-    World, counter, makeable, night_work, renewals, waitable,
+    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, Source, State, Thread, Trade, Visit, Wait,
+    WaitFor, World, counter, makeable, night_work, recipe_for, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.diagnosis import winners
@@ -68,6 +69,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield from (HandOver(o.visit) for o in state.ledger if o.owes is not None)
     yield from threads(state, library, world, holding_only=False)
     yield from (Make(r.id) for r in world.content.recipes)
+    yield from (Source(s.id) for s in world.content.sourcing)
     yield Wait(1)
     yield from (WaitFor(w.id) for w in waitable(state, world))
     yield EndSlot()
@@ -76,7 +78,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
 def random_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
     beat = counter(state, world)
     targets = serve_targets(state, library, world)
-    kinds: dict[str, int] = {"end_slot": 3, "wait": 1, "wait_for": 1, "make": 1}
+    kinds: dict[str, int] = {"end_slot": 3, "wait": 1, "wait_for": 1, "make": 1, "source": 1}
     if beat is not None:
         kinds |= {"next": 4, "trade": 2}
     if targets:
@@ -102,6 +104,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return Make(rng.choice(world.content.recipes).id) if world.content.recipes else EndSlot()
         case "hand_over":
             return HandOver(rng.choice(state.ledger).visit)
+        case "source":
+            return Source(rng.choice(world.content.sourcing).id) if world.content.sourcing else EndSlot()
         case "thread":
             return rng.choice(rings)
         case "wait":
@@ -127,7 +131,14 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
         return HandOver(handable.visit)
     lacking = {o.owes for o in owing if state.held(o.owes or "") == 0}
     recipe = next((r for r in makeable(state, world) if r.makes in lacking), None)
-    return Make(recipe.id) if recipe is not None else None
+    return Make(recipe.id) if recipe is not None else _source_for(state, world, lacking)
+
+
+def _source_for(state: State, world: World, lacking: set[str | None]) -> Source | None:
+    """A sourcing `source` would accept now that brings an input of a recipe making a remedy in `lacking`."""
+    wanted = {x for m in lacking if m is not None and (r := recipe_for(world, m)) is not None for x, _ in r.inputs}
+    found = next((s for s in sourceable(state, world) if any(x in wanted for x, _ in s.brings)), None)
+    return Source(found.id) if found is not None else None
 
 
 def _asked(library: Library, visit: Visit) -> Serve | None:

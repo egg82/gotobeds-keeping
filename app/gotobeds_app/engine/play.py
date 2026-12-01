@@ -7,7 +7,7 @@ from .counter import visits
 from .counter.ask import choose
 from .back_room.night import thread
 from .back_room.renewal import renew_ring
-from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Thread, Trade, Wait, WaitFor
+from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
@@ -17,6 +17,7 @@ from .slots import enter, spend
 from .standing.costs import walked_into_marsh
 from .standing.you import name_player
 from .state import State
+from .supply.source import source
 from .stock import opening
 from .wait import preview_wait
 from .world import World
@@ -64,6 +65,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = name_player(state, command)
         case Choose():
             after = choose(state, world, command)
+        case Source():
+            after = source(state, world, command)
     return replace(after, turn=state.turn + 1)
 
 

@@ -1,16 +1,18 @@
-"""Parsers for villagers, ingredients, counter remedies, recipes, lines and rumours: one JSON-shaped dict in, one
-frozen entry out."""
+"""Parsers for villagers, ingredients, counter remedies, recipes, sourcing, lines and rumours: one JSON-shaped dict in,
+one frozen entry out."""
 
 from typing import Any
 
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text
 from .error import ContentFormatError, source
-from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Rumour, Span, Supply, Villager
+from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Rumour, Sourcing, Span, Supply, Villager
 
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
 SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage": "villager"}
+SOURCING_KINDS = ("herb_bed", "event")
+"""The supply kinds an afternoon's sourcing may come from; trades come as visits, foraging is not built."""
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn",)
@@ -73,6 +75,19 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
         unchanged=text(o["unchanged"], at(where, "unchanged")) if "unchanged" in o else None,
         known_day=count(known["day"], at(kw, "day")), known_slot=Slot(slot), source=source(o, where),
     )
+
+
+@faults_as(ContentFormatError)
+def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
+    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants",))
+    supply = _supply(o["from"], at(where, "from"))
+    if supply.kind not in SOURCING_KINDS:
+        raise Fault(at(at(where, "from"), "kind"), "bad_value")
+    wants = tuple(text(x, f"{at(where, 'wants')}[{i}]") for i, x in enumerate(listed(o["wants"], at(where, "wants"), 1))) \
+        if "wants" in o else ()
+    return Sourcing(id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supply=supply,
+                    hours=count(o["hours"], at(where, "hours")), brings=_inputs(o["brings"], at(where, "brings")),
+                    wants=wants, source=source(o, where))
 
 
 def _piece(data: Any, where: str) -> Piece:

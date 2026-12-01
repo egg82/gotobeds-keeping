@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
+from .views.sourcing import SourcingView, sourcing_view
 from .back_room_views import CostsView, NightWorkView, RingView, TrustView, costs_view, night_work_view, trust_view, wall_view
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
@@ -96,6 +97,9 @@ class StateView(BaseModel):
     """What the shop holds, sorted by id."""
     recipes: list[RecipeView]
     """The recipes `make` accepts now, each with its hours, in content order; empty when none can be made."""
+    sourcing: list[SourcingView]
+    """The afternoon's ways of bringing stock in whose supply comes today, in content order, each with its hours, what it
+    brings and takes, and whether `source` accepts it now; empty outside the afternoon."""
     wall: list[RingView]
     """The rings on the back-room wall, in the order they were hung."""
     night_work: list[NightWorkView]
@@ -148,6 +152,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
                      counter=counter_view(state, world), ledger=ledger_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
+                     sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world), trust=trust_view(state, world),
                      costs=costs_view(state),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),

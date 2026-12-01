@@ -1128,6 +1128,23 @@
         "title": "ArrivalView",
         "description": "Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer."
       },
+      "BringView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "count"
+        ],
+        "title": "BringView"
+      },
       "CaseView": {
         "properties": {
           "id": {
@@ -2567,6 +2584,71 @@
         "title": "ScheduleView",
         "description": "The week from today: `certain` is today and the next two days, `rumoured` the four after, each in day order."
       },
+      "SourcingView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "comes_with": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comes With"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "brings": {
+            "items": {
+              "$ref": "#/components/schemas/BringView"
+            },
+            "type": "array",
+            "title": "Brings"
+          },
+          "wants": {
+            "items": {
+              "$ref": "#/components/schemas/CounterRemedyView"
+            },
+            "type": "array",
+            "title": "Wants"
+          },
+          "takeable": {
+            "type": "boolean",
+            "title": "Takeable"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingView"
+            },
+            "type": "array",
+            "title": "Holdings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "comes_with",
+          "hours",
+          "brings",
+          "wants",
+          "takeable",
+          "holdings"
+        ],
+        "title": "SourcingView",
+        "description": "A way of bringing stock in without leaving the shop, open this afternoon."
+      },
       "SpanView": {
         "properties": {
           "text": {
@@ -2762,6 +2844,13 @@
             "type": "array",
             "title": "Recipes"
           },
+          "sourcing": {
+            "items": {
+              "$ref": "#/components/schemas/SourcingView"
+            },
+            "type": "array",
+            "title": "Sourcing"
+          },
           "wall": {
             "items": {
               "$ref": "#/components/schemas/RingView"
@@ -2830,6 +2919,7 @@
           "ledger",
           "stock",
           "recipes",
+          "sourcing",
           "wall",
           "night_work",
           "trust",

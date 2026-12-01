@@ -6,57 +6,8 @@ from pydantic import BaseModel
 
 from .. import engine
 from .day_views import DayView, day_view
+from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
-
-
-class PersonView(BaseModel):
-    """A villager."""
-
-    id: str
-    name: str
-    portrait: str | None
-    """A sprite id among the cut faces, or None when no owned face fits yet."""
-
-
-class IngredientView(BaseModel):
-    id: str
-    name: str
-    icon: str | None
-    """A sprite id among the cut icons, or None when no owned icon fits yet."""
-
-
-class CounterRemedyView(BaseModel):
-    id: str
-    name: str
-
-
-class OwedView(BaseModel):
-    """A commission on the ledger that handing a remedy over would leave short."""
-
-    villager: PersonView
-    left_after: int
-    """What the shop would hold of the remedy after the trade, fewer than the commissions owed it need."""
-
-
-class HoldingView(BaseModel):
-    """What the shop holds of one thing a trade moves, now and once the trade is taken."""
-
-    id: str
-    """An ingredient id (an item the visitor offers) or a counter remedy id (one they want)."""
-    name: str
-    kind: Literal["ingredient", "remedy"]
-    held_now: int
-    held_after: int
-    """What `trade` would leave in stock; the same as `held_now` when `takeable` is false or this remedy is not the one
-    the trade takes (the first of `wants` the shop holds)."""
-    used_in: list[CounterRemedyView]
-    """The remedies the shopkeeper knows now that take this ingredient, in recipe order; empty when none is known yet,
-    and always empty for a counter remedy (no recipe takes one)."""
-    label: str | None
-    """Ebba's label for a counter remedy: what it treats and for whom; None for an ingredient or when she left none."""
-    owed: list[OwedView]
-    """For a counter remedy this trade takes: the owed commissions, in ledger order, that the shop could no longer all
-    hand over after it; empty for an ingredient, a remedy the trade leaves alone, or when stock still covers them."""
 
 
 class TradeView(BaseModel):
@@ -136,11 +87,6 @@ class LedgerView(BaseModel):
     """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
 
 
-def person(content: engine.Content, villager_id: str) -> PersonView:
-    v = next(v for v in content.villagers if v.id == villager_id)
-    return PersonView(id=v.id, name=v.name, portrait=v.portrait)
-
-
 def pages_view(state: engine.State, content: engine.Content, who: tuple[str, ...]) -> list[PageView]:
     met = engine.met(state, content)
     pages = {p.villager: p for p in content.book.pages}
@@ -161,27 +107,11 @@ def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) ->
     remedies = {r.id: r for r in world.content.remedies}
     takeable = _accepted(state, engine.Trade(visit.id), world)
     after = engine.apply(state, engine.Trade(visit.id), world) if takeable else state
-    known = engine.known_recipes(state, world)
-
-    def owed_short(item: str) -> list[OwedView]:
-        if after.held(item) >= state.held(item):
-            return []
-        owing = [o for o in state.ledger if o.owes == item]
-        return [OwedView(villager=person(world.content, next(v.villager for v in world.content.visits if v.id == o.visit)),
-                         left_after=after.held(item)) for n, o in enumerate(owing, 1) if after.held(item) < n]
-
-    def holding(item: str, name: str, kind: Literal["ingredient", "remedy"]) -> HoldingView:
-        makes = dict.fromkeys(r.makes for r in known if any(x == item for x, _ in r.inputs))
-        used = [CounterRemedyView(id=m, name=remedies[m].name) for m in makes]
-        label = remedies[item].label if kind == "remedy" else None
-        return HoldingView(id=item, name=name, kind=kind, held_now=state.held(item), held_after=after.held(item), used_in=used,
-                           label=label, owed=owed_short(item) if kind == "remedy" else [])
-
     return TradeView(offers=[IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in visit.offers],
                      wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants], hours=engine.TRADE_HOURS,
                      takeable=takeable,
-                     holdings=[*(holding(i, ingredients[i].name, "ingredient") for i in visit.offers),
-                               *(holding(r, remedies[r].name, "remedy") for r in visit.wants)])
+                     holdings=[*(holding_view(state, after, world, i, "ingredient") for i in visit.offers),
+                               *(holding_view(state, after, world, r, "remedy") for r in visit.wants)])
 
 
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:

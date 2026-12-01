@@ -3,14 +3,15 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
 
 - `play(library, seed, player, target_day) -> Run`: `player` is `"random"` (picks among the commands the state allows,
   refused ones too), `"diligent"` (threads an owed ring that holds when the night allows, hands over what is owed when
-  it can, makes an owed remedy it lacks, and serves every commission with a winning answer) or `"obliging"` (the same,
+  it can, makes an owed remedy it lacks, sourcing an input it cannot make it from, and serves every commission with a winning answer) or `"obliging"` (the same,
   but serves what was asked for where a remedy meets the request). A `Run` holds the command log, the
   final state, the `Readout` and its `Failure`s, each with the seed, player and log that reproduce it.
 - `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused), diagnosis and
   ring threading alike; a threading's guided First plays through one allowed action at a time.
 - Invariants checked while playing: a wait's and an end of slot's preview comes true; an accepted make spends the
   hours its listed recipe showed and leaves a kept input's stock as it was; a threading is accepted only when the night's
-  work listed it open, and spends the hours and years it showed; every calendar date shown holds; every certain supply
+  work listed it open, and spends the hours and years it showed; a sourcing is accepted exactly when `offers` listed it
+  with no refusal, and spends the hours, takes the remedy and brings the stock it showed; every calendar date shown holds; every certain supply
   day shown holds the same arrivals and visitors when it comes, and work accepted at the counter has every input
   offered before its due day;
   the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
