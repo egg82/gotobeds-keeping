@@ -2,6 +2,7 @@
 priced on the wall, renewed at night by the `renew` command, and listed as giving way by a wait that would pass its
 last day."""
 from collections.abc import Callable
+from typing import Any
 
 from fastapi.testclient import TestClient
 
@@ -12,16 +13,24 @@ Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
 
 
+def end_slots_until(save: Save, done: Callable[[dict[str, Any]], bool]) -> dict[str, Any]:
+    """End slots until `done` holds of the state the last command returned (read once to start)."""
+    state = save.state()
+    while not done(state):
+        sent = save.send("end_slot")
+        assert sent.status_code == 200
+        state = sent.json()["state"]
+    return state
+
+
 def at_michaelmas(make_client: Maker) -> Save:
     """Wat told his boy's keeping isn't due, the story's days played out, then a wait to Michaelmas."""
     save = Save(make_client)
-    while save.state()["counter"] is None or save.state()["counter"]["beat"] != VISIT:
-        assert save.send("end_slot").status_code == 200
+    end_slots_until(save, lambda s: s["counter"] is not None and s["counter"]["beat"] == VISIT)
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
-    while save.state()["day"] <= 22:
-        assert save.send("end_slot").status_code == 200
+    end_slots_until(save, lambda s: s["day"] > 22)
     assert save.send("wait_for", {"target": "michaelmas"}).status_code == 200
     return save
 
@@ -38,8 +47,7 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_only_at_night(ma
 
 def test_renewing_kits_ring_at_night_pays_and_hangs_it_tight_a_year_on(make_client: Maker) -> None:
     save = at_michaelmas(make_client)
-    while save.state()["slot"] != "night":
-        assert save.send("end_slot").status_code == 200
+    end_slots_until(save, lambda s: s["slot"] == "night")
     [ring] = save.state()["wall"]
     assert ring["renewal"]["workable"] is True
     slack = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "feather"]})
@@ -53,8 +61,7 @@ def test_renewing_kits_ring_at_night_pays_and_hangs_it_tight_a_year_on(make_clie
 def test_ending_the_last_night_previews_the_ring_giving_way_and_it_does(make_client: Maker) -> None:
     save = at_michaelmas(make_client)
     last = save.state()["wall"][0]["holds_through"]["day"]
-    while not (save.state()["day"] == last and save.state()["slot"] == "night"):
-        assert save.send("end_slot").status_code == 200
+    end_slots_until(save, lambda s: s["day"] == last and s["slot"] == "night")
     preview = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
     assert [r["ring"] for r in preview["gives_way"]] == ["kit"] and preview["lapses"] == []
     assert save.send("end_slot").json()["state"]["wall"] == []

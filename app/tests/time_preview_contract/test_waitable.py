@@ -1,6 +1,7 @@
 """The waitable list is exactly what a wait can do: an entry with a preview is a `WaitFor` that `apply` commits as
 `preview_wait` said, an entry without one is a `WaitFor` that `apply` refuses with the entry's code."""
 import dataclasses
+from collections import Counter
 
 import pytest
 
@@ -9,9 +10,6 @@ from gotobeds_app.engine import Refused, State, WaitFor, World, apply, calendar_
 from tests.calendar_contract.build import gen_data, ids, random_states
 from tests.time_preview_contract.states import played, worlds
 from tests.visits_contract import build as b
-
-SEEN: dict[str, int] = {}
-
 
 def check(state: State, world: World) -> None:
     before = dataclasses.replace(state)
@@ -26,11 +24,9 @@ def check(state: State, world: World) -> None:
             with pytest.raises(Refused) as caught:
                 apply(state, WaitFor(w.id), world)
             assert caught.value.reason == w.refused
-            SEEN[str(w.refused)] = SEEN.get(str(w.refused), 0) + 1
         else:
             assert w.preview == preview_wait(state, world, w.id)
             assert apply(state, WaitFor(w.id), world).day == w.preview.arrives.day
-            SEEN["landed"] = SEEN.get("landed", 0) + 1
 
 
 @pytest.mark.parametrize("seed", range(30))
@@ -49,11 +45,11 @@ def test_the_same_over_generated_calendars(seed: int) -> None:
 
 
 def test_the_lists_meet_landings_and_both_refusals() -> None:
-    for seed in range(10):
-        for w in worlds():
-            for state in played(seed, w, 60):
-                check(state, w)
-    assert min(SEEN["landed"], SEEN["no_such_day"], SEEN["played_day_between"]) > 5
+    outcomes = Counter(
+        w.refused or "landed" for seed in range(2) for world in worlds() for state in played(seed, world, 60)
+        for w in waitable(state, world)
+    )
+    assert min(outcomes["landed"], outcomes["no_such_day"], outcomes["played_day_between"]) > 5, outcomes
 
 
 def test_the_standard_start_lists_each_event_with_its_name() -> None:

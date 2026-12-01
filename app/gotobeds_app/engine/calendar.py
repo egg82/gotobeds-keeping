@@ -4,6 +4,7 @@ a day's facts, so none can reach the page."""
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import cached_property
 
 from .day import Slot
 from .moon import Moon, MoonTable
@@ -90,8 +91,25 @@ class Calendar:
         """The date of game day `day` (1 is `first_day`). Only used to lay out weekdays and months."""
         return self.first_day + timedelta(days=day - 1)
 
+    @cached_property
+    def _facts(self) -> dict[tuple[int, str | None], DayFacts]:
+        """Facts already worked out, by day and ending: the calendar never changes, and a sim asks for the same days
+        thousands of times."""
+        return {}
+
+    @cached_property
+    def _starts(self) -> dict[tuple[int, str], int | None]:
+        return {}
+
     def facts(self, day: int, ending: str | None = None) -> DayFacts:
         """The day's facts; `ending` is the id of the ending being played, which switches on the closures keyed to it."""
+        key = (day, ending)
+        known = self._facts.get(key)
+        if known is None:
+            known = self._facts[key] = self._work_out(day, ending)
+        return known
+
+    def _work_out(self, day: int, ending: str | None) -> DayFacts:
         on = self.date_of(day)
         held = [e for e in self.events if e.when.holds(on)]
         feast = next((Mark(f.id, f.name) for f in self.feasts if f.when.holds(on)), None)
@@ -128,7 +146,9 @@ class Calendar:
     def next_start(self, day: int, target: str) -> int | None:
         """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not
         hold the day before), looking `SEARCH_DAYS` ahead; None if there is none or `target` is not known."""
-        rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
-        if rule is None:
-            return None
-        return next((d for d in range(day + 1, day + 1 + SEARCH_DAYS) if rule.starts(self.date_of(d))), None)
+        key = (day, target)
+        if key not in self._starts:
+            rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
+            self._starts[key] = None if rule is None else next(
+                (d for d in range(day + 1, day + 1 + SEARCH_DAYS) if rule.starts(self.date_of(d))), None)
+        return self._starts[key]

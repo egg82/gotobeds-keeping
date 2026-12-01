@@ -22,7 +22,7 @@ Calls = list[str]
 
 @pytest.fixture
 def database(impl_url: str) -> Generator[Database]:
-    db = connect(impl_url, timeout_s=1)
+    db = connect(impl_url, timeout_s=0.3)
     yield db
     db.close()
 
@@ -92,7 +92,7 @@ def test_a_read_only_primary_answers_503_and_the_pool_recovers(impl_url: str, im
     name = admin.execute("SELECT current_database()").fetchone()
     assert name is not None
     admin.execute(sql.SQL("ALTER DATABASE {} SET default_transaction_read_only = on").format(sql.Identifier(name[0])))
-    db = connect(impl_url, timeout_s=1)
+    db = connect(impl_url, timeout_s=0.3)
     try:
         saves = PgSaves(db.engine, impl_clock, 0)
         calls: Calls = []
