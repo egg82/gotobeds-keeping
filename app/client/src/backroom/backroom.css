@@ -49,3 +49,7 @@
 [data-layout="tall"] .keepings { padding-top: calc(var(--iu) * 9px); }
 [data-layout="tall"] .back .surface { align-content: flex-start; }
 [data-layout="tall"] .work-slip, [data-layout="tall"] .back .said { flex: 1 1 100%; max-width: none; }
+
+/* A slack ring's renewal on its frame: the counter's .obj button, with the price under the word (new for #76). */
+.keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
+.keep .renew .price { font-size: .85em; color: var(--g7); }

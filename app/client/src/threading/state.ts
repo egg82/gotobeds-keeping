@@ -1,6 +1,6 @@
 // The threading surface as a page state pushed over the back room: it takes the screen alone (docs/decisions.md,
 // "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and read live; only tying off goes
-// to the server, as the `thread` command, and what it costs is shown beside the control before it is tapped.
+// to the server, as the `thread` or `renew` command, and what it costs is shown beside the control before it is tapped.
 import './threading.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
@@ -13,10 +13,15 @@ import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { emptyRing, readingOf, type Ring } from './reading';
 
+/** What tying off sends: a commission's owed threading, or renewing a slack ring on the wall. */
+export type Tie = { kind: 'thread'; visit: string } | { kind: 'renew'; ring: string };
+
 /** The night's work as the surface names it. */
 export interface Job {
-  visit: string;
+  tie: Tie;
   threading: string;
+  /** The case's guided First plays, when it has one: a keeping's lesson, not repeated for a renewal once one is paid. */
+  guided: boolean;
   title: string;
   who: string;
   due: string;
@@ -67,7 +72,7 @@ export class ThreadingState implements PageState {
   }
 
   private get guided(): boolean {
-    return this.work.table.guide.length > 0;
+    return this.work.job.guided && this.work.table.guide.length > 0;
   }
 
   private ui(): Ui {
@@ -121,7 +126,9 @@ export class ThreadingState implements PageState {
     if (charms.length !== this.ring.length) return;
     this.sending = true;
     const { saveId, commands, job } = this.work;
-    const outcome = await postCommand(saveId, commands, 'thread', { visit: job.visit, charms });
+    const payload: Record<string, string | readonly string[]> =
+      job.tie.kind === 'thread' ? { visit: job.tie.visit, charms } : { ring: job.tie.ring, charms };
+    const outcome = await postCommand(saveId, commands, job.tie.kind, payload);
     this.sending = false;
     if (outcome.kind === 'refused' || outcome.kind === 'down') {
       refuse(control); // a ring that does not hold, or a shop that cannot be reached: the ring stays for another try

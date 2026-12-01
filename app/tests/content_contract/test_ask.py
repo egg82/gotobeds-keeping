@@ -21,7 +21,7 @@ ASK: dict[str, Any] = {
 
 def with_ask() -> dict[str, Any]:
     d = data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "source": "draft"}]
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft"}]
     d["visits"].append(copy.deepcopy(ASK))
     d["days"]["played"].append({"day": 2, "morning": ["ann_asks"], "afternoon": [], "night": [], "source": "design"})
     return d

@@ -486,8 +486,11 @@ export interface components {
         DueView: {
             /** Day */
             day: number;
-            /** Kind */
-            kind: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "commission" | "ring";
             /** Ref */
             ref: string;
         };
@@ -508,6 +511,8 @@ export interface components {
             arrives: components["schemas"]["DayView"];
             /** Lapses */
             lapses: components["schemas"]["LedgerView"][];
+            /** Gives Way */
+            gives_way: components["schemas"]["RingView"][];
             /** Skipped */
             skipped: components["schemas"]["DayView"][];
             skip_line: components["schemas"]["LineView"] | null;
@@ -756,6 +761,20 @@ export interface components {
             treats: string[];
         };
         /**
+         * RenewalView
+         * @description Renewing a slack ring from the wall, done at night by the `renew` command.
+         */
+        RenewalView: {
+            /** Threading */
+            threading: string;
+            /** Hours */
+            hours: number;
+            /** Years */
+            years: number;
+            /** Workable */
+            workable: boolean;
+        };
+        /**
          * RingView
          * @description A keeping in place, hanging on the back-room wall.
          */
@@ -768,6 +787,8 @@ export interface components {
             due: components["schemas"]["DayView"];
             /** Is Due */
             is_due: boolean;
+            holds_through: components["schemas"]["DayView"];
+            renewal: components["schemas"]["RenewalView"] | null;
         };
         /**
          * RumourDayView

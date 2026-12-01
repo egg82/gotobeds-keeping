@@ -1,6 +1,8 @@
 """The response models of the play routes, built from the engine's values. The page never shows a year, so none is
 here. `feast`, `village_names` and `moon` mean the same on every model that has them."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from .. import engine
@@ -24,7 +26,10 @@ class YouView(BaseModel):
     """The most characters a name may have."""
 class DueView(BaseModel):
     day: int
-    kind: str
+    """A commission's due day, or the last day a ring holds."""
+    kind: Literal["commission", "ring"]
+    """"commission": `ref` is the visit id, and it lapses as the day after `day` begins; "ring": `ref` is a `wall` ring
+    id, and it gives way unrenewed as the day after `day` begins."""
     ref: str
 
 

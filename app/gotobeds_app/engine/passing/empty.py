@@ -1,12 +1,13 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
 is coming to the counter and the player could do nothing in it: no recipe `Make` would accept, no owed remedy held to
-hand over, no undiagnosed commission to serve, no night work `Thread` would start.
+hand over, no undiagnosed commission to serve, no night work `Thread` would start and no slack ring `Renew` would.
 
 `passes(state, world)`: the slot `state` has just entered is empty and is passed without play, unless it lies past the
 last played day (content has run out, so there is nothing to pass to) or it is a morning with anything on the ledger
 (while anything is open the game never passes a day; a wait stays the player's choice)."""
 
 from ..back_room.night import night_work
+from ..back_room.renewal import renewals
 from ..day import Slot
 from ..make import makeable
 from ..state import State
@@ -21,7 +22,7 @@ def is_empty(state: State, world: World) -> bool:
         return False
     if makeable(state, world):
         return False
-    return all(w.refused is not None for w in night_work(state, world))
+    return all(w.refused is not None for w in (*night_work(state, world), *renewals(state, world)))
 
 
 def passes(state: State, world: World) -> bool:

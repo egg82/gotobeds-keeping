@@ -75,6 +75,7 @@
    "handable": false
   }
  ],
+ "gives_way": [],
  "skipped": [
   {
    "day": 14,

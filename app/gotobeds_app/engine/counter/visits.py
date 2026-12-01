@@ -20,7 +20,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   the visit was at the counter its beat goes behind the player; its `hangs` rings go on the wall. When the returned
   `outcome` id's `on_outcome` entry names neither `hands_over` nor `works`, it records the outcome as the result (cured
   or worsened alike; the entry says what it means), removes the commission from the ledger and moves the patron's
-  trust by its `meets` (`standing/patrons.py`). When the entry names one, the visit is not concluded: it is owed, as
+  trust by its `meets` (`standing/patrons.py`); a `lets_go` there is the villager letting go of that keeping
+  (`back_room/wall.py`). When the entry names one, the visit is not concluded: it is owed, as
   `Open(visit, due, owes=hands_over, outcome, works)` in the commission's place on the ledger, or appended with `due`
   = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a due day). It
   lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its `asker` is recorded
@@ -55,7 +56,7 @@ from ..commands import HandOver, Serve, Trade
 from ..day import ORDER, Slot
 from ..errors import Refused
 from ..slots import spend
-from ..back_room.wall import hang
+from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..passing.beat_state import comes
 from ..standing.patrons import broken, kept, record_asker
@@ -179,6 +180,13 @@ def owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
     return replace(state, ledger=tuple(owed if o.visit == visit.id else o for o in state.ledger))
 
 
+def concluded(state: State, world: World, visit: Visit, reply: Reply) -> State:
+    """`state` once `visit` concludes with `reply`: the patron's trust moved by what it met, the name earned by an
+    off-book remedy, and the villager letting go of the keeping `reply.lets_go` names (`back_room/wall.py`)."""
+    after = earn_name(kept(state, world, visit, reply.meets), reply)
+    return after if reply.lets_go is None else let_go(after, reply.lets_go, visit.villager)
+
+
 def serve(state: State, world: World, command: Serve) -> State:
     visit = visit_of(world, command.visit)
     at_counter = counter(state, world) == command.visit
@@ -196,7 +204,7 @@ def serve(state: State, world: World, command: Serve) -> State:
         after = owe(after, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
-        after = earn_name(kept(after, world, visit, reply.meets), reply) if reply is not None else after
+        after = concluded(after, world, visit, reply) if reply is not None else after
     return replace(after, beat=behind(state, world)) if at_counter else after
 
 
@@ -214,8 +222,7 @@ def hand_over(state: State, world: World, command: HandOver) -> State:
     visit = visit_of(world, entry.visit)
     if visit is None:
         return after
-    reply = visit.on_outcome[entry.outcome]
-    return earn_name(kept(after, world, visit, reply.meets), reply)
+    return concluded(after, world, visit, visit.on_outcome[entry.outcome])
 
 
 def trade(state: State, world: World, command: Trade) -> State:

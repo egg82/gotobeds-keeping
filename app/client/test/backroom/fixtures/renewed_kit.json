@@ -1,0 +1,135 @@
+{
+ "state": {
+  "save_id": 53,
+  "commands": 46,
+  "day": 240,
+  "month": 9,
+  "day_of_month": 29,
+  "weekday": "tuesday",
+  "feast": {
+   "id": "michaelmas",
+   "name": "Michaelmas",
+   "hour": null
+  },
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "waning_gibbous",
+  "slot": "night",
+  "slot_closed": false,
+  "hours_left": 0,
+  "counter": null,
+  "ledger": [],
+  "stock": [
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
+   }
+  ],
+  "recipes": [],
+  "wall": [
+   {
+    "ring": "kit",
+    "name": "Kit's keeping",
+    "asked_by": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "due": {
+     "day": 605,
+     "month": 9,
+     "day_of_month": 29,
+     "weekday": "wednesday",
+     "feast": {
+      "id": "michaelmas",
+      "name": "Michaelmas",
+      "hour": null
+     },
+     "village_names": [],
+     "moon": "waning_crescent",
+     "events": [],
+     "closed": []
+    },
+    "is_due": false,
+    "holds_through": {
+     "day": 608,
+     "month": 10,
+     "day_of_month": 2,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "renewal": null
+   }
+  ],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 2
+   }
+  ],
+  "costs": {
+   "years_spent": 3,
+   "next_keeping_years": 4,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  },
+  "you": {
+   "name": null,
+   "gender": null,
+   "genders": [
+    "she",
+    "he",
+    "they"
+   ],
+   "name_max": 24
+  },
+  "opening": null,
+  "offered_wait": null
+ },
+ "passed": [],
+ "said": [],
+ "meets": null
+}

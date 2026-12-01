@@ -50,7 +50,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   (`played_day_between` included)
   and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
-  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`).
+  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`, and the rings giving way: `back_room/wall.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
   `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
@@ -105,14 +105,18 @@ whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes
 
 # The back room, costs and trust
 
-Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due)`),
-and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A serve whose reply names
+Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due,
+holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A ring left slack
+past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's
+`lets_go`) is released; `State.released` records both. `Renew(ring, charms)` renews a slack ring at night
+(`back_room/renewal.py`; `renewals(state, world)` lists them with price and refusal). A serve whose reply names
 `works` leaves the visit owed a threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing
 the ring's case as the world's `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its
 price and refusal). Each keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and
 `walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
-or a promise to them lapses (`standing/patrons.py`). Wire form: `("thread", {"visit": str, "charms": [str, ...]})`.
+or a promise to them lapses (`standing/patrons.py`). Wire forms: `("thread", {"visit": str, "charms": [str, ...]})`,
+`("renew", {"ring": str, "charms": [str, ...]})`.
 
 # The player's name
 
@@ -140,7 +144,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire,
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
@@ -156,7 +160,8 @@ from .supply.schedule import (
     short_between,
 )
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
-from .back_room.wall import is_due
+from .back_room.renewal import Renewal, renewals
+from .back_room.wall import SLACK_DAYS, holds_through, is_due
 from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
 from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
@@ -186,4 +191,5 @@ __all__ = [
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of",
+    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
 ]

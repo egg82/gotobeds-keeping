@@ -202,6 +202,29 @@ them through the game's own rules once the patron arcs exist.
 - **Rejected:** the village's signs of suspicion as the years cost's stages. Those belong to the Assessor and the
   water mark; years show on the body.
 
+## A keeping slackens, then gives way
+
+A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until
+the day its paid year ends, the ring's own date, then slack for four days, its due day first; renewed in those days, it
+is due when its date next comes round, and left unrenewed it gives way as the fifth day begins. A ring hung by a visit
+was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
+(Mother Sedge's). A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+"renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
+ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
+
+A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
+ends, whatever is paid. Letting go is authored on the reply where it happens, as a field. Both endings are recorded on
+the save, so later beats can key on them.
+
+Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
+days over a ring that would hang slack on one of them.
+
+- **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
+  a ring needs tending or it doesn't.
+- **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
+  what does something; a patron can still ask for it, as Wat does.
+
 ## Trade is in kind; there is no coin
 
 Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities, favours or

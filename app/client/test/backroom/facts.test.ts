@@ -1,20 +1,24 @@
 // What the back room says, from states captured off the running API (counter/fixtures/capture.py): Wat's night with
-// Kit's keeping owed, and the state after it is tied.
+// Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { backRoomFrom, ringFacts } from '../../src/backroom/facts';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
 import tied from './fixtures/thread_tied.json';
+import slackNight from './fixtures/night_slack_kit.json';
+import renewed from './fixtures/renewed_kit.json';
 
 const before = night as StateView;
 const after = (tied as CommandResult).state;
 
 const room = backRoomFrom(before);
-assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner' }]);
+assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner',
+  renew: null }]);
 assert.deepEqual(room.work, [{
-  visit: 'wat_kit_renewal', threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
-  price: 'Takes 6 hours · costs 3 years', years: 3, workable: true,
+  visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', guided: true,
+  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years', years: 3,
+  workable: true,
 }]);
 assert.equal(room.years, '0 years spent');
 assert.equal(room.marsh, false);
@@ -30,11 +34,29 @@ assert.equal(done.years, '3 years spent');
 assert.deepEqual(done.rings, room.rings);
 assert.equal(backRoomFrom({ ...after, costs: { ...after.costs, years_spent: 1 } }).years, '1 year spent');
 
-// From its due day a ring sags and asks for renewing; a face is drawn only for someone with a portrait.
-const [ring] = before.wall;
-assert.ok(ring !== undefined);
-const slack = ringFacts({ ...ring, is_due: true, asked_by: { ...ring.asked_by, portrait: 'kit' } });
-assert.deepEqual([slack.slack, slack.state, slack.face], [true, 'slack · renew', 'kit']);
+// From its due day a ring sags, says how long it holds, and its frame offers renewing at the API's price; a face is drawn
+// only for someone with a portrait.
+const slackState = slackNight as StateView;
+const [slack] = backRoomFrom(slackState).rings;
+assert.deepEqual(slack, {
+  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
+  renew: {
+    tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
+    due: 'Gives way after Friday 2 October', price: 'Takes 6 hours · costs 3 years', workable: true, guided: true,
+  },
+});
+const [slackRing] = slackState.wall;
+assert.ok(slackRing !== undefined && slackRing.renewal !== null);
+assert.equal(slackRing.renewal.years, slackState.costs.next_keeping_years, 'the price is the next keeping, from the API');
+assert.equal(ringFacts({ ...slackRing, asked_by: { ...slackRing.asked_by, portrait: 'kit' } }, slackState.costs).face, 'kit');
+const paid = ringFacts(slackRing, { ...slackState.costs, years_spent: 3 });
+assert.equal(paid.renew?.guided, false, 'once a keeping is paid, a renewal plays without the guided First');
+assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable: false } }, slackState.costs).renew?.workable, false);
+
+// Renewed: the ring hangs tight again a year on, the years are paid, and nothing is offered to renew.
+const renewedState = (renewed as CommandResult).state;
+assert.deepEqual(backRoomFrom(renewedState).rings.map((r) => [r.slack, r.state, r.renew]), [[false, 'tight till Michaelmas', null]]);
+assert.equal(backRoomFrom(renewedState).years, '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.
 const notes = before.ledger.map(noteOf);

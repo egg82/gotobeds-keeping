@@ -7,22 +7,23 @@ import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
 import { candle, endButton, plaque, shelfButton } from '../counter/scene';
 import { drawWindow } from '../counter/window';
-import type { BackRoom, WorkFacts } from './facts';
+import type { BackRoom, RenewFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
 export interface RoomActions {
-  /** Lays the threading surface for one piece of night work over the room. */
-  openWork(work: WorkFacts, control: HTMLElement): void;
+  /** Lays the threading surface for one piece of night work, or a slack ring's renewal, over the room. */
+  openWork(work: WorkFacts | RenewFacts, control: HTMLElement): void;
   openCalendar(): void;
   endSlot(): void;
   toCounter(): void;
 }
 
-function topBand(doc: Document, counter: Counter, room: BackRoom): HTMLElement {
+function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
   const years = el(doc, 'p', 'years', room.years);
   years.setAttribute('aria-label', `The workings so far: ${room.years}`);
   const wall = el(doc, 'div', 'band-top region wall');
-  wall.append(el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter.slot))), plaque(doc, counter), years, drawWall(doc, room.rings));
+  wall.append(el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter.slot))), plaque(doc, counter), years,
+    drawWall(doc, room.rings, (renew, control) => actions.openWork(renew, control)));
   return wall;
 }
 
@@ -74,6 +75,6 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
 
 export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
-  scene.append(topBand(doc, counter, room), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions));
+  scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions));
   return scene;
 }

@@ -6,10 +6,12 @@ from dataclasses import replace
 from .counter import visits
 from .counter.ask import choose
 from .back_room.night import thread
-from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
+from .back_room.renewal import renew_ring
+from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
+from .passing.dawn import dawn
 from .errors import Refused
 from .slots import enter, spend
 from .standing.costs import walked_into_marsh
@@ -29,7 +31,7 @@ def new_game(seed: int, world: World) -> State:
 
 def _wait_for(state: State, world: World, target: str) -> State:
     arrival = preview_wait(state, world, target).arrives.day
-    return visits.expire(enter(visits.let_go_day(state, world), world.calendar, arrival, Slot.MORNING), world)
+    return dawn(enter(visits.let_go_day(state, world), world.calendar, arrival, Slot.MORNING), world)
 
 
 def apply(state: State, command: Command, world: World) -> State:
@@ -56,6 +58,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = make(state, world, command)
         case Thread():
             after = thread(state, world, command)
+        case Renew():
+            after = renew_ring(state, world, command)
         case Name():
             after = name_player(state, command)
         case Choose():

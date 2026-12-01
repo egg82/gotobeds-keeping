@@ -3,14 +3,15 @@ ledger is empty the game passes days freely to the next played day; after an arc
 ending on that day's `skip_line`. It is part of ending a night: `preview_end_slot` asks `chapter_skip` and `EndSlot`
 lands where the preview says.
 
-A night's end skips when both hold: a later played day exists and is not tomorrow; and the ledger as tomorrow begins
-(after tonight's beats are let go and past-due commissions lapse) is empty. The skip passes every day from tomorrow
+A night's end skips when all hold: a later played day exists and is not tomorrow; the ledger as tomorrow begins
+(after tonight's beats are let go and past-due commissions lapse) is empty; and no ring on the wall would hang slack on
+a day the skip passes, since a slack ring is work open and one left past its last day gives way unseen. The skip passes every day from tomorrow
 through the day before that played day without play, and play lands on its morning. Otherwise there is no skip: with
 anything open, or with no later played day in content, the night ends on tomorrow as any night does."""
 
 from dataclasses import dataclass
 
-from .state import Open
+from .state import Hung, Open
 from .world import World
 
 
@@ -25,12 +26,12 @@ class ChapterSkip:
     None otherwise (the page then ends the pages on its own line for days passing)."""
 
 
-def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...]) -> ChapterSkip | None:
+def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: tuple[Hung, ...]) -> ChapterSkip | None:
     """The skip that ending the night of day `night` makes, or None; `open_at_dawn` is the ledger as the next day
-    begins. Pure."""
+    begins and `wall` the rings hanging. Pure."""
     played = world.content.days.played
     arc = next((d for d in reversed(played) if d.day <= night), None)
     ahead = next((d for d in played if d.day > night), None)
-    if ahead is None or ahead.day == night + 1 or open_at_dawn:
+    if ahead is None or ahead.day == night + 1 or open_at_dawn or any(h.due < ahead.day for h in wall):
         return None
     return ChapterSkip(tuple(range(night + 1, ahead.day)), ahead.day, None if arc is None else arc.skip_line)

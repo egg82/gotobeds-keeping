@@ -145,3 +145,28 @@ def at_keep_gran():
 save('ask/fixtures/keep_gran_ask', at_keep_gran().get('state'))
 save('ask/fixtures/keep_gran_bryony_asked', at_keep_gran().do('choose', visit='bryony_keep_gran', pick='bryony_asked')[1])
 save('ask/fixtures/keep_gran_you_asked', at_keep_gran().do('choose', visit='bryony_keep_gran', pick='you_asked')[1])
+
+
+def at_michaelmas_night():
+    """Wat told Kit's keeping isn't due, the story's days played out, a wait to Michaelmas, then on to its night."""
+    s = Save()
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
+        assert s.do('end_slot')[0] == 200
+    assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
+    while s.get('state')['day'] <= 22:
+        assert s.do('end_slot')[0] == 200
+    assert s.do('wait_for', target='michaelmas')[0] == 200
+    while s.get('state')['slot'] != 'night':
+        assert s.do('end_slot')[0] == 200
+    return s
+
+
+s = at_michaelmas_night()
+save('backroom/fixtures/night_slack_kit', s.get('state'))
+save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit', charms=['tooth', 'bit', 'grass'])[1])
+s = at_michaelmas_night()
+while s.get('state')['day'] < s.get('state')['wall'][0]['holds_through']['day']:
+    assert s.do('end_slot')[0] == 200
+while s.get('state')['slot'] != 'night':
+    assert s.do('end_slot')[0] == 200
+save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))

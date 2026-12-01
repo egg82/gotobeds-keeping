@@ -7,6 +7,19 @@ from .counter_views import PersonView, person
 from .day_views import DayView, day_view
 
 
+class RenewalView(BaseModel):
+    """Renewing a slack ring from the wall, done at night by the `renew` command."""
+
+    threading: str
+    """The ring threading case to play, for `GET /api/threadings/{case_id}`."""
+    hours: int
+    """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
+    years: int
+    """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
+    workable: bool
+    """`renew` would be accepted now with a ring that holds: it is night and the night has the hours."""
+
+
 class RingView(BaseModel):
     """A keeping in place, hanging on the back-room wall."""
 
@@ -19,6 +32,10 @@ class RingView(BaseModel):
     """The day it falls due: tight before it, needing renewal from it."""
     is_due: bool
     """It is due today or was due before: the page draws it slack."""
+    holds_through: DayView
+    """The last day it holds unrenewed: it gives way as the next day begins. Slack from `due` until then."""
+    renewal: RenewalView | None
+    """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
 
 
 class NightWorkView(BaseModel):
@@ -57,10 +74,20 @@ class CostsView(BaseModel):
     """The limit is reached: every command is refused (the ending is not built yet)."""
 
 
+def _renewal(r: engine.Renewal) -> RenewalView:
+    return RenewalView(threading=r.threading, hours=r.hours, years=r.years, workable=r.refused is None)
+
+
+def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:
+    ring = next(r for r in world.content.rings if r.id == h.ring)
+    renewal = next((_renewal(r) for r in engine.renewals(state, world) if r.ring == h.ring), None)
+    return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
+                    due=day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h),
+                    holds_through=day_view(world.calendar.facts(engine.holds_through(h))), renewal=renewal)
+
+
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
-    rings = {r.id: r for r in world.content.rings}
-    return [RingView(ring=h.ring, name=rings[h.ring].name, asked_by=person(world.content, rings[h.ring].villager),
-                     due=day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h)) for h in state.wall]
+    return [ring_view(state, world, h) for h in state.wall]
 
 
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:

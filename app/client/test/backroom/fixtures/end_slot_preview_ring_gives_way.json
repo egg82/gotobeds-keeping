@@ -1,0 +1,87 @@
+{
+ "ahead": [],
+ "hours_unspent": 6,
+ "next_slot": "morning",
+ "arrives": {
+  "day": 244,
+  "month": 10,
+  "day_of_month": 3,
+  "weekday": "saturday",
+  "feast": null,
+  "village_names": [
+   "Chalk"
+  ],
+  "moon": "last_quarter",
+  "events": [
+   {
+    "id": "chalk",
+    "name": "The chalk",
+    "hour": null
+   }
+  ],
+  "closed": []
+ },
+ "lapses": [],
+ "gives_way": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "due": {
+    "day": 240,
+    "month": 9,
+    "day_of_month": 29,
+    "weekday": "tuesday",
+    "feast": {
+     "id": "michaelmas",
+     "name": "Michaelmas",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "is_due": true,
+   "holds_through": {
+    "day": 243,
+    "month": 10,
+    "day_of_month": 2,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "renewal": {
+    "threading": "kit_keeping",
+    "hours": 6,
+    "years": 3,
+    "workable": true
+   }
+  }
+ ],
+ "skipped": [],
+ "skip_line": null
+}

@@ -42,7 +42,7 @@ export class CalendarSheet implements PageState {
     const [options, schedule] = await Promise.all([loadOptions(counter.saveId), getSchedule(counter.saveId)]);
     if (!this.open) return;
     week.replaceWith(drawCalendar(doc, counter, options, schedule.ok ? schedule.value : null));
-    sheet.append(drawWaits(doc, options, counter.ledger, this.send));
+    sheet.append(drawWaits(doc, options, counter.ledger, counter.wall, this.send));
   }
 
   exit(): void {
