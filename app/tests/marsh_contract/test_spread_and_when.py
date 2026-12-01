@@ -77,3 +77,8 @@ def test_the_checks_refuse_an_unknown_reading_or_band_and_a_visit_waiting_on_one
         when: dict[str, Any], where: str, found: list[tuple[str, str]]) -> None:
     problems = [(p.where, p.reason) for p in check_whens(world(_gated(when, where)).content, {})]
     assert problems == found
+
+
+def test_a_ring_with_no_due_day_hangs_on_the_wall_and_counts_toward_the_spread() -> None:
+    state = replace(on(1), wall=(Hung("called", None), Hung("kept", 9), Hung("kept2", 9)))
+    assert spread(state) == 3 and hold_band(state, calendar(), "spread") == "wide"

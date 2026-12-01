@@ -32,6 +32,6 @@ def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall:
     played = world.content.days.played
     arc = next((d for d in reversed(played) if d.day <= night), None)
     ahead = next((d for d in played if d.day > night), None)
-    if ahead is None or ahead.day == night + 1 or open_at_dawn or any(h.due < ahead.day for h in wall):
+    if ahead is None or ahead.day == night + 1 or open_at_dawn or any(h.due is not None and h.due < ahead.day for h in wall):
         return None
     return ChapterSkip(tuple(range(night + 1, ahead.day)), ahead.day, None if arc is None else arc.skip_line)

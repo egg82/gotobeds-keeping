@@ -2811,14 +2811,28 @@
             "$ref": "#/components/schemas/PersonView"
           },
           "due": {
-            "$ref": "#/components/schemas/DayView"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "is_due": {
             "type": "boolean",
             "title": "Is Due"
           },
           "holds_through": {
-            "$ref": "#/components/schemas/DayView"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "renewal": {
             "anyOf": [

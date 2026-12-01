@@ -24,7 +24,7 @@ def _rings_gave_way(before: State, after: State, shown: tuple[Due, ...], invaria
     want = [d.ref for d in shown if d.kind == "ring"]
     got = [ring for ring, how in after.released[len(before.released):] if how == "lapsed"]
     found = [] if got == want else [Violation(invariant, f"{len(want)} rings previewed to give way {want}, {got} did")]
-    if any(holds_through(h) < after.day for h in after.wall):
+    if any((last := holds_through(h)) is not None and last < after.day for h in after.wall):
         found.append(Violation(invariant, "a ring past its last day still hangs on the wall"))
     return found
 

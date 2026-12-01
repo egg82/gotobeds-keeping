@@ -105,41 +105,9 @@
      "name": "Abner Thew",
      "portrait": "abner"
     },
-    "due": {
-     "day": 253,
-     "month": 10,
-     "day_of_month": 12,
-     "weekday": "monday",
-     "feast": null,
-     "village_names": [],
-     "moon": "waxing_crescent",
-     "events": [],
-     "closed": [],
-     "season": "harvest",
-     "weather": "fog"
-    },
+    "due": null,
     "is_due": false,
-    "holds_through": {
-     "day": 256,
-     "month": 10,
-     "day_of_month": 15,
-     "weekday": "thursday",
-     "feast": null,
-     "village_names": [
-      "Cobb"
-     ],
-     "moon": "waxing_crescent",
-     "events": [
-      {
-       "id": "cobb",
-       "name": "Cobb",
-       "hour": 10
-      }
-     ],
-     "closed": [],
-     "season": "harvest",
-     "weather": "rain"
-    },
+    "holds_through": null,
     "renewal": null
    }
   ],

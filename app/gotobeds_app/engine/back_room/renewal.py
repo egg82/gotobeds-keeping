@@ -21,7 +21,7 @@ from ..standing.costs import keeping_price
 from ..state import State
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night, tie
-from .wall import hung, is_due, ring_of
+from .wall import hung, is_due, threading_of
 
 
 @dataclass(frozen=True)
@@ -53,7 +53,7 @@ def _refusal(state: State, world: World, ring_id: str) -> str | None:
 
 
 def renewals(state: State, world: World) -> tuple[Renewal, ...]:
-    return tuple(Renewal(h.ring, ring_of(world, h.ring).threading, NIGHT_WORK_HOURS, keeping_price(state),
+    return tuple(Renewal(h.ring, threading_of(world, h.ring), NIGHT_WORK_HOURS, keeping_price(state),
                          _refusal(state, world, h.ring))
                  for h in state.wall if is_due(state, h))
 

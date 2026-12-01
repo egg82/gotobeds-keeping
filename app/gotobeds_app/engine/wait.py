@@ -43,7 +43,7 @@ def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
     """The open commissions whose `due` is on days `first` to `last`, and the rings whose last day is, by day; within a
     day commissions in ledger order, then rings in wall order."""
     owed = [Due(o.due, "commission", o.visit) for o in state.ledger]
-    rings = [Due(holds_through(h), "ring", h.ring) for h in state.wall]
+    rings = [Due(through, "ring", h.ring) for h in state.wall if (through := holds_through(h)) is not None]
     return tuple(d for d in sorted(owed + rings, key=lambda d: (d.day, d.kind != "commission")) if first <= d.day <= last)
 
 

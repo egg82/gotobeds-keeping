@@ -7,7 +7,7 @@ engine's refusal."""
 from dataclasses import dataclass
 from typing import Literal
 
-from .back_room.wall import giving_way, holds_through
+from .back_room.wall import giving_way
 from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
@@ -97,7 +97,7 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day), gone.wall)
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
-    lapses += tuple(Due(holds_through(h), "ring", h.ring) for h in giving_way(gone, arrives))
+    lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, arrives))
     return dawn(enter(gone, world.calendar, arrives, slot), world), lapses, skip
 
 

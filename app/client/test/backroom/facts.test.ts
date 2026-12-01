@@ -75,3 +75,10 @@ assert.deepEqual(room.stayUp, { title: "Stay up: costs a night's sleep", price: 
   later: room.stayUp?.later ?? '', workable: true });
 assert.equal(backRoomFrom({ ...before, stay_up: null }).stayUp, null);
 assert.equal(backRoomFrom({ ...before, stay_up: { ...before.stay_up!, workable: false } }).stayUp?.workable, false);
+
+// A calling back hangs with no due date (the API sends `due` and `holds_through` as null): the wall says so, it is never
+// slack and it offers no renewal. The captured ring with those fields nulled stands in for it.
+const [kit] = before.wall;
+assert.ok(kit !== undefined);
+const held = ringFacts({ ...kit, due: null, holds_through: null, is_due: false, renewal: null }, before.costs);
+assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, null]);

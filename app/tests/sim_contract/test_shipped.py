@@ -43,7 +43,7 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert run.failures == () and 47 <= run.state.day <= 60
     assert dict(run.state.results)["wat_sedge_rings"] == "almswoman_freed"
     assert ("sedge_alms", "released") in run.state.released
-    assert {h.ring for h in run.state.wall if h.due > 60} >= {"sedge_ferry", "sedge_girl"}
+    assert {h.ring for h in run.state.wall if h.due is not None and h.due > 60} >= {"sedge_ferry", "sedge_girl"}
     assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
