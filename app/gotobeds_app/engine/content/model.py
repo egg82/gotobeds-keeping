@@ -99,6 +99,16 @@ class Reply:
     """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
     (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
 
+    @property
+    def at_night(self) -> bool:
+        """This outcome owes work done in the back room at night: a threading or a releasing."""
+        return self.works is not None or self.releases is not None
+
+    @property
+    def owes_work(self) -> bool:
+        """This outcome leaves the visit owed: a remedy to hand over, or night work."""
+        return self.hands_over is not None or self.at_night
+
 
 @dataclass(frozen=True)
 class Term:

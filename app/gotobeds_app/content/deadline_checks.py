@@ -16,7 +16,7 @@ YEARS = 3
 def acting_slots(visit: Visit) -> tuple[Slot, ...]:
     """The slots a commission of `visit` can be concluded in: serving and handing over are free in any slot, but a ring
     it owes is threaded, and a keeping it owes released, at night."""
-    night = any(r.works is not None or r.releases is not None for r in visit.on_outcome.values())
+    night = any(r.at_night for r in visit.on_outcome.values())
     return (Slot.NIGHT,) if night else tuple(Slot)
 
 

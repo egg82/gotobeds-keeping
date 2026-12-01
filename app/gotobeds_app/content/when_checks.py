@@ -41,7 +41,7 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
     results = _results(content, threadings, unthreadings, visit)
     if visit.kind == "ask":
         return {"unmet", "left", "none", "owed", *results}
-    owes = any(r.hands_over is not None or r.works is not None or r.releases is not None for r in visit.on_outcome.values())
+    owes = any(r.owes_work for r in visit.on_outcome.values())
     return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
             *(["left"] if visit.due_in_days is None else [])}
 

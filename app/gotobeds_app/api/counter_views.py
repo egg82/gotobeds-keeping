@@ -161,7 +161,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
 
 
 def _night(reply: engine.Reply | None) -> bool:
-    return reply is not None and (reply.works is not None or reply.releases is not None)
+    return reply is not None and reply.at_night
 
 
 def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit) -> DayView | None:

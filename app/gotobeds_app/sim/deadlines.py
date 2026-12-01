@@ -16,7 +16,7 @@ from .violation import DEADLINE_CLOSED, SEALED_WORK_TAKEN, Violation
 
 
 def _night_work(o: Open) -> bool:
-    return o.works is not None or o.releases is not None
+    return o.at_night
 
 
 def check_deadlines(state: State, after: State, world: World) -> list[Violation]:

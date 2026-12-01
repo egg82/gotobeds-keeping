@@ -136,7 +136,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
-                if r.works is None and r.releases is None)
+                if not r.at_night)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -155,7 +155,7 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
                 if owed is not None and v.due_in_days is None:
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
-            if r.promised is not None and r.hands_over is None and r.works is None and r.releases is None:
+            if r.promised is not None and not r.owes_work:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
             if (r.works is None) != (r.asker is None):
                 yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")
@@ -229,7 +229,7 @@ def check_terms(content: Content) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         for k, r in v.on_outcome.items():
             w = f"visits[{i}].on_outcome.{k}.terms"
-            if r.terms and r.works is None and r.releases is None:
+            if r.terms and not r.at_night:
                 yield Problem(w, "terms_without_night_work")
             if r.terms and v.villager not in patrons:
                 yield Problem(w, "not_patron")

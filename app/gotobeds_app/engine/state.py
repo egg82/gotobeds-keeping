@@ -22,9 +22,14 @@ class Open:
     the visit leaves the counter or the slot ends. What was taken is `State.terms`."""
 
     @property
+    def at_night(self) -> bool:
+        """The work owed is done at night: a ring to thread or a keeping to release."""
+        return self.works is not None or self.releases is not None
+
+    @property
     def promised(self) -> bool:
-        """Work was promised: a remedy to hand over, a ring to thread or a keeping to release."""
-        return self.owes is not None or self.works is not None or self.releases is not None
+        """Work was promised: a remedy to hand over, or night work."""
+        return self.owes is not None or self.at_night
 
 
 @dataclass(frozen=True)
