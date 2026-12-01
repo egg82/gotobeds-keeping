@@ -860,9 +860,9 @@ of these readers (`app/gotobeds_app/content/terms/readers.py`).
 
 Which patron offers what is content, from the rulings: Bryony a sundew or nothing (her routes are the May fair's
 offer), Wat a rarity from his horse-dealing, a secret, or nothing, Abner every kind, apologising whatever is asked, and
-Lettice, for her forgetting, her suppers at the inn, a secret (an innkeeper hears everything), or nothing (ruling on
-#101). Her suppers come with spirits sent up from the inn, so the pick brings something into stock; suppers alone
-would be a favour, which the ruling on #96 cut. A patron offers the same terms on every job, so a secret already paid
+Lettice, for her forgetting, two bottles of spirits from her cellar, a secret (an innkeeper hears everything), or
+nothing (ruling on #101). Spirits are cart stock, not rare, so her card says what they are and never calls them a
+rarity (ruling on #188); suppers alone would be a favour, which the ruling on #96 cut. A patron offers the same terms on every job, so a secret already paid
 is not offered again. Regulars trade in kind and offer no terms. Wat's last visit (`wat_kit_cough`) is counter work,
 and Kit's ring at Michaelmas is renewed from the wall with no commission, so neither asks terms.
 
