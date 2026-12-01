@@ -84,7 +84,9 @@ def test_what_cannot_be_checked_yet_is_named():
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
                                                            monkeypatch: pytest.MonkeyPatch):
-    """Branches are checked one per test in `branch_contract/test_sim.py`; here one stands in, to keep under the ceiling."""
+    """One branch stands in for the full sweep, to keep under the ceiling (`branch_contract/test_sim.py` checks one per
+    class). The stand-in takes the library alone, so a filter passed to `check_branches` here, which would drop branches
+    from the nightly simulator, goes red."""
     def one_branch(lib: Library) -> tuple[Branch, ...]:
         return check_branches(lib, frozenset({"bryony_slept"}))
 

@@ -127,6 +127,12 @@ a docs-only one about a minute; each job's `timeout-minutes` is its budget. A un
 and in every subagent, run the tests a change touches plus the gates; CI runs the rest, spread over the runner's
 cores (`-n auto`), so no test may depend on another's state or order.
 
+The `tests` job's limit is 3 minutes and it aims at about half that, setup included, so new content has room before
+the limit. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
+the shipped content once, through `gotobeds_app.services.shipped()`; a test calls `load_content` itself only to load
+data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
+representative of each class and nightly for all ("Simulator").
+
 Test depth follows risk:
 
 | Tier | Code | Tests |
@@ -143,8 +149,18 @@ never arrives in its window, a case with no solution or with a shortcut, a calen
 softlock, a branch no player can reach (one run per state a `when` names, steered into it). Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
 invariant the engine can't express yet is printed as not checked, never passed.
 
-`python -m gotobeds_app.sim [--seeds N] [--days D]` runs it. A pull request plays a few seeds over every played day
-(`app/tests/sim_contract/`); the nightly plays hundreds (`.github/workflows/nightly-sim.yml`).
+`python -m gotobeds_app.sim [--seeds N] [--days D]` runs it; `--seeds 0` runs only the cases, every steered branch and
+every name, the check to run before pushing content with a new `when`. What runs where:
+
+| Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
+|---|---|---|
+| seeded players over every played day | seeds 1 to 3 (`app/tests/sim_contract/test_shipped.py`) | seeds 1 to 300 |
+| steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
+| the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
+| band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
+
+A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
+class adds none.
 
 ## Rules from day one
 

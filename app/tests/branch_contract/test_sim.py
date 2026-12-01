@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, condition_kind
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -44,18 +44,41 @@ def test_the_assessor_scenes_are_named_not_checked():
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 
-ECHO = "echo_bryony_tom_cough"
-"""The one decline steered per PR, the cheapest: the loader already proves each offer has its echo
-(`check_echoes`), and the nightly simulator steers every `"declined"` branch (`sim/main.py`, `check_branches`)."""
+def _class(beat: str, state: str) -> tuple[str, ...]:
+    """Which steering a branch exercises. Every `"declined"` is one class: the loader already proves each offer has its
+    echo (`check_echoes`). Any other is the kind of condition steered (`condition_kind`), the patron it hangs on (the
+    visitor of the beat it waits on; the patron a trust, asking or terms `when` names; or the marsh), and whether other
+    conditions are steered beside it (`check._together`)."""
+    content = library().content
+    when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
+    assert when is not None
+    if state == "declined":
+        return ("declined",)
+    c = next(c for c in when.conditions if state in c.states)
+    visitor = {v.id: v.villager for v in content.visits}
+    patron = "marsh" if c.hold else visitor.get(c.beat or "", c.beat) or c.trust or c.asked or c.terms or beat
+    return (condition_kind(c), patron, "together" if len(when.conditions) > 1 else "alone")
 
 
 def _per_pr() -> list[tuple[str, str]]:
-    return sorted((b, x) for b, x in _named() if x != "declined" or b == ECHO)
+    """The branches a pull request steers: in each class, the one whose gated beat comes on the earliest day, the
+    cheapest run. The nightly simulator steers every branch: `sim/main.py` calls `check_branches(library)` unfiltered
+    (`sim_contract/test_shipped.py`'s stand-in takes the library alone, so a filter there goes red), and
+    `python -m gotobeds_app.sim --seeds 0` runs that whole sweep locally."""
+    day = {beat: d for beat, d, _ in gated(library().world())}
+    first: dict[tuple[str, ...], tuple[int, str, str]] = {}
+    for beat, state in _named():
+        k = _class(beat, state)
+        first[k] = min(first.get(k, (day[beat], beat, state)), (day[beat], beat, state))
+    return sorted((beat, state) for _, beat, state in first.values())
 
 
-def test_the_per_pr_sweep_keeps_one_decline():
-    assert [b for b, x in _per_pr() if x == "declined"] == [ECHO]
-    assert sum(x == "declined" for _, x in _named()) > 1
+def test_the_per_pr_sweep_keeps_one_branch_per_class_and_one_decline():
+    named, kept = _named(), _per_pr()
+    classes = {_class(*b) for b in named}
+    assert {_class(*b) for b in kept} == classes and len(kept) == len(classes) < len(named)
+    assert sum(x == "declined" for _, x in kept) == 1 < sum(x == "declined" for _, x in named)
+    assert {k[0] for k in classes} >= {"declined", "beat", "trust", "asked", "terms", "hold"}
 
 
 @pytest.mark.parametrize(("beat", "state"), _per_pr())
