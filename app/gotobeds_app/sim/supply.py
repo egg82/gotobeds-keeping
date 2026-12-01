@@ -5,7 +5,7 @@ itself ordered for it, and work accepted at the counter has its ingredients offe
 from dataclasses import replace
 
 from gotobeds_app.engine import (
-    Coming, Command, Serve, Source, State, SupplyDay, World, arrivals_on, coming_on, counter, expected_on, schedule,
+    Coming, Command, Serve, Source, State, SupplyDay, World, arrivals_for, coming_on, counter, expected_on, schedule,
     short_between,
 )
 
@@ -40,7 +40,7 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
             found.append(Violation(SUPPLY_DATES, f"day {shown.day} was shown certain and is no longer"))
             continue
         if now is None:
-            goods = tuple((a.by, a.ref, a.ingredients) for a in arrivals_on(world, shown.day))
+            goods = tuple((a.by, a.ref, a.ingredients) for a in arrivals_for(after, world, shown.day))
             wanted = tuple(g for g in _goods(shown) if g[0] != "forage")
             if any(c.day == shown.day and not c.arrived for c in after.coming):
                 found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what a forager was shown bringing never came"))

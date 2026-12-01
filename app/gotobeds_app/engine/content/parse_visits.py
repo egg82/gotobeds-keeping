@@ -83,7 +83,7 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs", "when")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ()),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when",)),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when")),
 }
 
