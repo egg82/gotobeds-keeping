@@ -24,3 +24,4 @@
 @media (prefers-reduced-motion: reduce) {
   .leaf.turning, .passed-sheet .shop-line { animation: none; }
 }
+.sheet .wait-row .when { color: var(--g4); }

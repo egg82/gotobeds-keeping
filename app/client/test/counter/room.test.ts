@@ -1,0 +1,36 @@
+// The room carries the hour: the stage each slot and hours-left pair reaches, and the window's depths in order. From the
+// API's captured states where a state is needed.
+import assert from 'node:assert/strict';
+import type { StateView } from '../../src/api';
+import { counterFrom } from '../../src/counter/facts';
+import { hourOf, stageOf } from '../../src/counter/room/hour';
+import { depths } from '../../src/counter/room/view';
+import bryonyState from './fixtures/bryony_state.json';
+import nightEmpty from './fixtures/night_empty_counter.json';
+
+const morning = counterFrom(bryonyState as StateView).slot;
+assert.equal(stageOf(morning), 0, 'a fresh morning is the early stage');
+assert.equal(stageOf({ ...morning, hoursLeft: 2 }), 1, 'later in the morning');
+assert.equal(stageOf({ ...morning, id: 'afternoon', hoursLeft: 4 }), 2);
+assert.equal(stageOf({ ...morning, id: 'afternoon', hoursLeft: 1 }), 3);
+assert.equal(stageOf({ ...morning, id: 'afternoon', hoursLeft: 4, closed: true }), 3, 'a closed slot reads late');
+const night = counterFrom(nightEmpty as StateView).slot;
+assert.equal(night.id, 'night');
+assert.equal(stageOf(night), 4);
+assert.equal(stageOf(null), 1, 'before a save, the late morning');
+
+const stages = [0, 1, 2, 3, 4].map((s) => hourOf(s === 4 ? night : { ...morning, id: s < 2 ? 'morning' : 'afternoon', hoursLeft: s % 2 === 0 ? 4 : 1 }));
+assert.deepEqual(stages.map((h) => h.stage), [0, 1, 2, 3, 4]);
+for (let i = 1; i < stages.length; i++) {
+  assert.ok(stages[i]!.fog > stages[i - 1]!.fog, 'the fog thickens through the day');
+  assert.ok(stages[i]!.light <= stages[i - 1]!.light, 'the light never comes back');
+}
+assert.deepEqual(stages.map((h) => h.candle), ['candle_0', 'candle_0', 'candle_1', 'candle_2', 'candle_3'], 'the candle burns down');
+
+const ds = depths();
+assert.deepEqual(ds.map((d) => d.post), [7, 6, 5, 4, 3, 2, 1], 'drawn back to front');
+for (let i = 1; i < ds.length; i++) {
+  assert.ok(ds[i]!.bottom < ds[i - 1]!.bottom, 'nearer posts stand lower in the view');
+  assert.ok(ds[i]!.edge > ds[i - 1]!.edge, 'the road widens towards the shop');
+  assert.ok(ds[i]!.scale >= ds[i - 1]!.scale, 'nearer posts are never smaller');
+}

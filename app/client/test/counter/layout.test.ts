@@ -6,7 +6,7 @@ import { scaleFor } from '../../src/counter/scale';
 
 for (const [w, h] of [[390, 844], [844, 390], [1440, 900], [1920, 1080], [3840, 2160], [320, 480], [300, 100]] as const) {
   const s = scaleFor(w, h);
-  for (const n of [s.u, s.wu, s.su]) assert.ok(Number.isInteger(n) && n >= 1, `${w}x${h}: scale ${n} is a whole number`);
+  for (const n of [s.u, s.wu, s.su, s.iu, s.vk]) assert.ok(Number.isInteger(n) && n >= 1, `${w}x${h}: scale ${n} is a whole number`);
 }
 assert.equal(scaleFor(390, 844).layout, 'tall');
 assert.equal(scaleFor(1440, 900).layout, 'wide');

@@ -132,7 +132,7 @@
 .enter .section-title { justify-self: start; padding: .2em .7em; color: var(--g8); background: rgba(17, 23, 21, .72); border-left: var(--px) solid var(--amb); }
 
 @media (prefers-reduced-motion: reduce) {
-  .win .fog, .candle, .glow { animation: none; }
+  .view .fog, .candle, .glow { animation: none; }
 }
 .ledger-row.add { grid-template-columns: minmax(0, 1fr); }
 .ledger-row.add .add-slot { width: 100%; min-height: 48px; justify-content: flex-start; }

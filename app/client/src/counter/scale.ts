@@ -7,6 +7,10 @@ export interface Scale {
   su: number;
   /** Three quarters of `u`, for the candle. */
   cu: number;
+  /** The window view's backdrop pixels per art pixel: enough that the 128 px backdrop covers the glass. */
+  vk: number;
+  /** Icons and the pixel frames around controls: one third of `u`, never under 2 so a frame line stays visible. */
+  iu: number;
   layout: 'wide' | 'tall';
 }
 
@@ -20,6 +24,8 @@ export function applyScale(layer: HTMLElement, scale: Scale): void {
   layer.style.setProperty('--wu', String(scale.wu));
   layer.style.setProperty('--su', String(scale.su));
   layer.style.setProperty('--cu', String(scale.cu));
+  layer.style.setProperty('--iu', String(scale.iu));
+  layer.style.setProperty('--vk', String(scale.vk));
   layer.dataset['layout'] = scale.layout;
 }
 
@@ -27,5 +33,7 @@ export function scaleFor(width: number, height: number): Scale {
   const wide = width >= WIDE_FROM && width / height >= 1.1;
   const across = wide ? Math.min(width, Math.floor(height * SCENE_RATIO)) : width;
   const u = Math.max(1, Math.floor(across / ART_PIXELS_ACROSS[wide ? 'wide' : 'tall']));
-  return { u, wu: wide ? Math.floor(u * 2.5) : u * 2, su: Math.max(1, Math.floor(u / 3)), cu: Math.max(1, Math.round(u * 0.75)), layout: wide ? 'wide' : 'tall' };
+  const su = Math.max(1, Math.floor(u / 3));
+  const wu = wide ? Math.floor(u * 2.5) : u * 2;
+  return { u, wu, vk: Math.max(1, Math.ceil((wu * 12) / 128)), su, cu: Math.max(1, Math.round(u * 0.75)), iu: Math.max(2, su), layout: wide ? 'wide' : 'tall' };
 }

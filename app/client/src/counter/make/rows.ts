@@ -41,3 +41,26 @@ export interface Held {
 export function heldOf(item: StockView): Held {
   return { id: item.id, name: item.name, icon: item.icon, count: `×${item.count}` };
 }
+
+/** One tray on the counter top: everything the shop holds of one kind (the stock's `kind` field). */
+export interface Tray {
+  kind: string;
+  label: string;
+  held: Held[];
+}
+
+const TRAY_LABELS: Record<string, string> = { ingredient: 'Ingredients', remedy: 'Remedies' };
+
+/** The stock as trays, one per kind in the order the kinds first appear, each item in the API's order. */
+export function traysOf(stock: StockView[]): Tray[] {
+  const trays: Tray[] = [];
+  for (const item of stock) {
+    let tray = trays.find((t) => t.kind === item.kind);
+    if (tray === undefined) {
+      tray = { kind: item.kind, label: TRAY_LABELS[item.kind] ?? item.kind.charAt(0).toUpperCase() + item.kind.slice(1), held: [] };
+      trays.push(tray);
+    }
+    tray.held.push(heldOf(item));
+  }
+  return trays;
+}

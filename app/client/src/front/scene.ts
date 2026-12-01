@@ -1,7 +1,8 @@
 // The shop front every front screen stands in: the counter's wall, edge and planks, with the bookcase, the hearth and
 // the window onto the fen as furniture, and a sign with its candle. Real art only; the art is the counter's.
-import { artVars, sprite, type Kind } from '../counter/art';
+import { sprite, type Kind } from '../counter/art';
 import { el } from '../counter/dom';
+import { hourOf } from '../counter/room/hour';
 import { drawWindow } from '../counter/window';
 
 /** Natural sizes in art pixels of the furniture drawn here (the counter's table has the rest). */
@@ -33,7 +34,7 @@ export function sign(doc: Document, name: string, small = false): HTMLElement {
 }
 
 function furniture(doc: Document, full: boolean): HTMLElement[] {
-  const win = el(doc, 'div', 'prop win', drawWindow(doc, 'night'));
+  const win = el(doc, 'div', 'prop win', drawWindow(doc, hourOf({ id: 'night', label: 'Night', closed: false, hoursLeft: 0 })));
   const parts = [
     el(doc, 'div', 'prop case', piece(doc, 'props', 'bookcase', 'var(--u)', 'grade')),
     el(doc, 'div', 'prop hearth', piece(doc, 'tiles', 'hearth', 'var(--u)', 'grade')),
@@ -47,7 +48,6 @@ export function scene(doc: Document, center: HTMLElement, props: 'full' | 'slim'
   wall.append(el(doc, 'div', 'front-center', center));
   const room = el(doc, 'div', 'front-scene', wall, el(doc, 'div', 'region front'), el(doc, 'div', 'region planks'));
   room.dataset['props'] = props;
-  for (const [name, value] of Object.entries(artVars())) room.style.setProperty(name, value);
   for (const prop of wall.querySelectorAll('.prop')) prop.setAttribute('aria-hidden', 'true');
   return room;
 }
