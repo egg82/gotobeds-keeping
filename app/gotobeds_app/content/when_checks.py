@@ -187,7 +187,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from asked_when(content, at, c, is_visit)
             if c.terms is not None:
                 yield from terms_when(content, at, c, is_visit)
-            if c.ending is not None:
+            if c.ending is not None or c.door is not None:
                 yield from ending_when(content, at, c, beat, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue

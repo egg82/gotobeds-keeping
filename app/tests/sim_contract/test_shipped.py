@@ -1,7 +1,7 @@
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import World, keepings_paid, when_of
+from gotobeds_app.engine import World, keepings_paid, walked_into_marsh, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -15,20 +15,28 @@ MAY_FAIR_ENDS = 90
 """The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 
 
+def per_pr_day(lib: Library) -> int:
+    """The morning after the ending day: where a pull request's seeded runs stop. The year after it (the next year's nine
+    nights, and the walk into the marsh it brings the players who renew every ring) is played by the nightly simulator,
+    to `target_day`, and the Nine nights scene by `tests/ending_contract/test_nine_nights.py`."""
+    endings = lib.content.endings
+    return target_day(lib) if endings is None else min(target_day(lib), endings.day + 1)
+
+
 @pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 @pytest.mark.parametrize("seed", SEEDS)
 def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: str):
-    run = play(library(), seed, player, target_day(library()))
+    run = play(library(), seed, player, per_pr_day(library()))
     assert run.failures == ()
-    assert run.state.day >= target_day(library())
-    days = library().content.days.played
+    assert run.state.day >= per_pr_day(library()) or walked_into_marsh(run.state), "only the walk ends a run early"
+    days = [d for d in library().content.days.played if d.day <= run.state.day]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
     assert run.readout.total() and run.readout.minutes > 0
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", target_day(library()))
+    run = play(library(), 1, "diligent", per_pr_day(library()))
     assert run.readout.diagnoses == 14 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Abner's five
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (3, 3)  # Bryony's and Jory's sleep tea and Maud's angelica

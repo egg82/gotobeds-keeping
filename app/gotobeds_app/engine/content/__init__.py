@@ -102,8 +102,11 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
                       promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
-                      the last terms that patron was paid on are of one of these kinds); exactly one of `beat`,
-                      `trust`, `hold`, `asked` and `terms`, else `conflicting_fields` at
+                      the last terms that patron was paid on are of one of these kinds), or {"ending": ending id,
+                      "is": [colouring, ...]} (only once that ending is reached, so coloured), or {"door": ending id,
+                      "is": [patron id | "none", ...]} (only once that ending is reached with one of them at its
+                      door); exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending` and `door`, else
+                      `conflicting_fields` at
                       `when`; or a list of these (at least 1), holding only while every one does, each reported at
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),

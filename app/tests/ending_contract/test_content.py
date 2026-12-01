@@ -79,3 +79,17 @@ def test_a_when_on_an_ending_names_a_real_ending_and_its_colourings_on_or_after_
     assert problems(When(None, ("few",), ending="shop"), True, replace(content, days=_placed(DAY))) == [
         ("w.is[0]", "unsettled_state")]
     assert problems(When(None, ("few",), ending="shop"), c=replace(content, endings=None)) == [("w.ending", "unknown_id")]
+
+
+def test_a_when_on_an_ending_s_door_names_someone_who_can_stand_there():
+    content = replace(CONTENT, days=_placed(DAY), scenes=(Scene("s", (), (), "draft"),))
+    def problems(when: When, is_visit: bool = False) -> list[tuple[str, str]]:
+        return [(p.where, p.reason) for p in ending_when(content, "w", when, "s", is_visit)]
+    assert problems(When(None, ("b", "d"), door="a_own")) == [] and problems(When(None, ("none",), door="ab_mix")) == []
+    assert problems(When(None, ("b",), door="nope")) == [("w.door", "unknown_id")]
+    assert problems(When(None, ("a", "r", "none"), door="a_own")) == [
+        ("w.is[0]", "unknown_state"), ("w.is[1]", "unknown_state"), ("w.is[2]", "unknown_state")]
+    assert problems(When(None, ("b",), door="shop")) == [("w.is[0]", "unknown_state")]
+    assert problems(When(None, ("b",), door="a_own"), True) == [("w.is[0]", "unsettled_state")]
+    scene = scene_from_data({"id": "s", "cast": [], "lines": [], "source": "draft", "when": {"door": "a_own", "is": ["b"]}})
+    assert scene.when is not None and (scene.when.door, scene.when.states) == ("a_own", ("b",))

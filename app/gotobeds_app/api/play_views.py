@@ -176,7 +176,7 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
 
 def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False) -> StateView:
     """`later_save`: the account made a save before this one (its number is above 1)."""
-    today = day_view(world.calendar.facts(state.day))
+    today = day_view(engine.day_facts(state, world, state.day))
     return StateView(save_id=save_id, commands=state.turn, day=state.day, month=today.month,
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,

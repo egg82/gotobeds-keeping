@@ -106,10 +106,13 @@ def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
 
 
 def _after_bryony() -> int:
-    """Ten days past Bryony's last beat: late enough for every band and ending of hers, without playing the whole year."""
+    """Ten days past Bryony's last beat before the endings: late enough for every band and ending of hers, without playing
+    the whole year."""
     content = library().content
     hers = {v.id for v in content.visits if v.villager == "bryony"} | {s.id for s in content.scenes if "bryony" in s.cast}
-    return max(d.day for d in content.days.played for beats in d.beats.values() if hers & set(beats)) + 10
+    last = content.endings.day if content.endings is not None else None
+    return max(d.day for d in content.days.played for beats in d.beats.values()
+               if hers & set(beats) and (last is None or d.day < last)) + 10
 
 
 @pytest.mark.parametrize("state", ["gran_kept", "none", "left"])

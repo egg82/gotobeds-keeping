@@ -25,8 +25,8 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer).
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
-  which plays at the next year's nine nights; the ending takes every deadline in its nights, so the loader's check of
-  deadlines leaves that closure out.
+  which plays at the next year's nine nights (the table's last section); the ending takes every deadline in its nights,
+  so the loader's check of deadlines leaves that closure out.
 - **Offers key on trust bands through `when`**, never on a trust number, and on whether the patron has asked for a keeping (a `when` on `asked`, listed beside the band).
 
 "Night work" says what a visit asks of the back room: a keeping, release, forgetting or calling back takes a night, and
@@ -102,7 +102,17 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, sleep tea made to ease Kit and Wat letting go as it is handed over | 4 | counter | day | built |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. No visit of his follows the whole release, so its terms are answered by the endings (#107, #111). In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
-| 284 | Thu 12 Nov | The ending is decided (the endings content's day), the first morning after Abner's last visit is due. His last offers, if turned down, are echoed first (`echo_abner_maud_changing`, `echo_abner_maud_water`). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip to 16 March cheats nothing | | | day | The shop built; #105 to #111 |
+| 284 | Thu 12 Nov | The ending is decided (the endings content's day), the first morning after Abner's last visit is due. His last offers, if turned down, are echoed first (`echo_abner_maud_changing`, `echo_abner_maud_water`). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Nine nights" instead plays at the next year's nine nights (days 408 and 417, below): an ending leaves the ledger empty, so the chapter skip to 16 March cheats nothing | | | day | The shop and Nine nights built; #106 to #111 |
+
+### The next year's nine nights: days 408 to 417
+
+Played only in the "Nine nights" ending: every beat here waits on it, so another ending passes these days with nothing
+shown. The calendar closes the nights from 16 to 24 March in this ending, and a ring falling due in them gives way.
+
+| Day | Date | Beat | Due | Night work | Placement | Fills it |
+|---|---|---|---|---|---|---|
+| 408 | Tue 16 Mar | At dusk Bryony sets out along Ebba's way to the sundew and the lamp goes in the window (`nine_dusk`). Nan's finished scarf, when she lives (`nine_scarf`); Bryony's terms for Gran's keeping, a sundew from this route (`nine_sundew_paid`) or nothing (`nine_nothing_paid`) | | night closed | day | built |
+| 417 | Thu 25 Mar, Lady Day | The ninth morning: Bryony's reports (`nine_mornings`), Ebba in (`nine_ebba_in`), the colouring (`nine_memories`, `nine_sleep`, `nine_years`, `nine_light`, with Bryony's answer about Nan, `nine_light_gran_alive` or `nine_light_gran_gone`), then the patron at the door (`nine_door_wat`, `nine_door_abner`, `nine_door_lettice`) | | | day | built |
 
 ## Where demand beats the nights
 

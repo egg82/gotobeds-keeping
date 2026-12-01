@@ -94,8 +94,8 @@ class AssessorView(BaseModel):
     """The Saltcote count once he has taken it; None before, or when nobody counts."""
 
 
-def _day(world: engine.World, day: int) -> DayView:
-    return day_view(world.calendar.facts(day))
+def _day(state: engine.State, world: engine.World, day: int) -> DayView:
+    return day_view(engine.day_facts(state, world, day))
 
 
 def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> list[LineView]:
@@ -119,24 +119,24 @@ def _last(state: engine.State, world: engine.World) -> VisitView | None:
         return None
     news = _news(world, call.day, state.day)
     lines = [] if call.stage is None else _scene_lines(state, world, call.stage.scene)
-    return VisitView(on=_day(world, call.day), stage=None if call.stage is None else call.stage.id, lines=lines,
+    return VisitView(on=_day(state, world, call.day), stage=None if call.stage is None else call.stage.id, lines=lines,
                      news=news)
 
 
-def _next(world: engine.World, nxt: engine.Upcoming | None) -> NextVisitView | None:
+def _next(state: engine.State, world: engine.World, nxt: engine.Upcoming | None) -> NextVisitView | None:
     if nxt is None:
         return None
 
     def sid(stage: engine.Stage | None) -> str | None:
         return None if stage is None else stage.id
-    return NextVisitView(on=_day(world, nxt.day), known=nxt.known, stage=sid(nxt.stage), if_stuck=sid(nxt.if_stuck),
+    return NextVisitView(on=_day(state, world, nxt.day), known=nxt.known, stage=sid(nxt.stage), if_stuck=sid(nxt.if_stuck),
                          if_moving=sid(nxt.if_moving))
 
 
 def _seal(state: engine.State, world: engine.World) -> SealView | None:
     first = min((d for d in engine.sealed_nights(state, world) if d >= state.day), default=None)
     until = None if first is None else engine.sealed_until(state, world, first)
-    return None if first is None or until is None else SealView(first=_day(world, first), until=_day(world, until))
+    return None if first is None or until is None else SealView(first=_day(state, world, first), until=_day(state, world, until))
 
 
 def _warning(state: engine.State, world: engine.World, law: engine.Assessor, nxt: engine.Upcoming | None) -> list[LineView]:
@@ -150,7 +150,7 @@ def _count(state: engine.State, world: engine.World) -> CountView | None:
     law, children = world.content.saltcote, engine.saltcote_counted(state, world)
     if law is None or children is None:
         return None
-    return CountView(on=_day(world, law.day), children=children, always=law.always, news=_news(world, law.day, state.day))
+    return CountView(on=_day(state, world, law.day), children=children, always=law.always, news=_news(world, law.day, state.day))
 
 
 def assessor_view(state: engine.State, world: engine.World) -> AssessorView | None:
@@ -165,8 +165,8 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
         level=level, stage=None if now is None else now.id,
         stages=[StageView(id=s.id, name=s.name, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
                 for s in law.stages],
-        last_visit=_last(state, world), next_visit=_next(world, nxt),
-        book_back=None if back is None else _day(world, back), sealed=_seal(state, world),
+        last_visit=_last(state, world), next_visit=_next(state, world, nxt),
+        book_back=None if back is None else _day(state, world, back), sealed=_seal(state, world),
         warning=_warning(state, world, law, nxt),
         signs=[SignView(id=g.id, label=g.label, line=line_view(world.content, g.line, state))
                for g in law.signs if g.start in reached],
