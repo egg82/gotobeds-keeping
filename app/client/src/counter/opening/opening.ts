@@ -16,7 +16,7 @@ import type { Talk } from '../talk/talk';
 import { drawBook } from './book';
 import { OPENING } from './text';
 
-type Step = 'sign' | 'book' | 'lines';
+type Step = 'sign' | 'ledger' | 'lines';
 
 export class OpeningState implements PageState {
   readonly covers = true;
@@ -47,13 +47,13 @@ export class OpeningState implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const doc = layer.ownerDocument;
     const scene = this.step === 'sign' ? this.signScene(doc) : this.bookScene(doc);
-    layer.replaceChildren(el(doc, 'div', `opening ${this.step}`, fog(doc), scene));
-    layer.querySelector<HTMLElement>('.field, .go, .open, .go-in')?.focus();
+    layer.replaceChildren(el(doc, 'div', `opening at-${this.step}`, fog(doc), scene));
+    layer.querySelector<HTMLElement>('.field, .go, .open, .go-in')?.focus({ preventScroll: true });
   }
 
   private signScene(doc: Document): HTMLElement {
     const board = el(doc, 'div', 'board', el(doc, 'h1', 'board-name', OPENING.sign));
-    const goIn = button(doc, 'obj go-in', OPENING.goIn, () => this.to('book'));
+    const goIn = button(doc, 'obj go-in', OPENING.goIn, () => this.to('ledger'));
     return el(doc, 'div', 'opening-stage', board, this.foot(doc, goIn));
   }
 
@@ -77,8 +77,8 @@ export class OpeningState implements PageState {
   /** Skip, when the API allows it and there is something left to skip; `main` is the step's own control. */
   private foot(doc: Document, main: HTMLElement | null): HTMLElement {
     const foot = el(doc, 'div', 'opening-foot');
-    if (this.opening.skippable && this.step !== 'book') {
-      foot.append(button(doc, 'obj skip', OPENING.skip, () => (this.step === 'sign' ? this.to('book') : this.finish())));
+    if (this.opening.skippable && this.step !== 'ledger') {
+      foot.append(button(doc, 'obj skip', OPENING.skip, () => (this.step === 'sign' ? this.to('ledger') : this.finish())));
     }
     if (main !== null) foot.append(main);
     return foot;

@@ -1,16 +1,16 @@
 /* The opening: the sign in the fog, then the account book on the counter. Tokens, frames and the talk slip are
    counter.css's, room/frames.css's and talk/talk.css's; the hands are book.css's; the field and the pronoun choices
    are carried over from the naming sheet this replaces. */
-.opening-layer { place-content: stretch; grid-template-columns: minmax(0, 1fr); background: var(--g1); overflow: auto; }
-.opening { position: relative; min-height: 100%; display: grid; place-items: center; padding: 1.2em 16px; box-sizing: border-box;
-  color: var(--g8); overflow: hidden; }
+.opening-layer { background: var(--g1); overflow: hidden; }
+.opening { position: absolute; inset: 0; display: grid; place-items: safe center; padding: 1.2em 16px; box-sizing: border-box;
+  color: var(--g8); overflow: auto; }
 .opening::before { content: ""; position: absolute; inset: 0; pointer-events: none; image-rendering: pixelated;
   background: var(--art-wall) 0 0 / calc(32px * var(--u)) calc(16px * var(--u)); filter: var(--grade) brightness(.55); }
 .opening-stage { position: relative; z-index: 2; width: min(100%, 46em); display: grid; gap: calc(var(--iu) * 4px); justify-items: stretch; }
 
 /* Fog: two drifting bands from the cut set's strips, the near one passing in front of the sign. */
 .opening-fog { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.opening.sign .opening-fog { z-index: 3; }
+.opening.at-sign .opening-fog { z-index: 3; }
 .opening-fog .band { position: absolute; left: 0; right: 0; height: 38%; image-rendering: pixelated;
   background: var(--art-fog1) 0 50% / calc(176px * var(--u)) auto repeat-x; opacity: .55;
   filter: grayscale(1) brightness(1.08) sepia(.12) hue-rotate(60deg); animation: opening-drift 80s linear infinite;
@@ -25,8 +25,10 @@
   border: calc(var(--iu) * 3px) solid transparent; border-image: var(--f-sheet_wood) 3 fill / calc(var(--iu) * 3px) / 0 repeat;
   image-rendering: pixelated; box-shadow: 0 calc(var(--iu) * 4px) 0 rgba(0, 0, 0, .45); }
 .board-name { margin: 0; font: 400 calc(var(--u) * 9px) / 1 var(--pixel); letter-spacing: .08em; }
-.opening-foot { display: flex; justify-content: flex-end; gap: calc(var(--iu) * 3px); }
+.opening-foot { display: flex; justify-content: flex-end; align-items: center; gap: calc(var(--iu) * 3px); }
 .opening-foot:empty { display: none; }
+.opening.at-sign .opening-foot { justify-content: center; }
+.opening.at-sign .skip { margin-right: 0; }
 .opening .obj { font-size: 1.05em; min-width: 7em; }
 .opening .skip { --fr: var(--f-idle); color: var(--g7); margin-right: auto; }
 
