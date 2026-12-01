@@ -1,5 +1,5 @@
 {
- "save_id": 30,
+ "save_id": 64,
  "commands": 15,
  "day": 4,
  "month": 2,
@@ -11,7 +11,7 @@
  ],
  "moon": "waning_gibbous",
  "season": "winter",
- "weather": "snow",
+ "weather": "fog",
  "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
@@ -244,7 +244,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": null
+    "weather": "fog"
    },
    "hours": 1,
    "brings": [
@@ -294,6 +294,14 @@
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "trust": 0
   }

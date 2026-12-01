@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 35,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -222,7 +222,7 @@
     "events": [],
     "closed": [],
     "season": "winter",
-    "weather": "snow"
+    "weather": "fog"
    },
    "hours": 1,
    "brings": [
