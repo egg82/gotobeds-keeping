@@ -48,7 +48,7 @@ class WaitPreviewView(BaseModel):
     due: list[DueView]
     """What falls due on `days`."""
     passing: list[LineView]
-    """The lines of the scenes that ride along on played days and go unseen as `days` pass (Ebba at the back step)."""
+    """The short lines for what rides along on played days and goes unseen as `days` pass (Ebba at the back step)."""
 
 
 class OfferedWaitView(BaseModel):

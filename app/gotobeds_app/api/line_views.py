@@ -62,6 +62,6 @@ def line_view(content: engine.Content, line_id: str, state: engine.State) -> Lin
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans)
 
 
-def passing_lines(content: engine.Content, scenes: tuple[str, ...], state: engine.State) -> list[LineView]:
-    """The lines of the scenes that go unseen as days pass, as a preview lists them."""
-    return [line_view(content, line, state) for scene in scenes for line in next(s.lines for s in content.scenes if s.id == scene)]
+def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:
+    """The lines a preview lists for what goes unseen as days pass."""
+    return [line_view(content, line, state) for line in lines]

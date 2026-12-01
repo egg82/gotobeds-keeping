@@ -10,7 +10,7 @@ slot, unless she is at the back step, which the window cannot see.
 
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
 (`arrival_day`), which is a beat and so stops a skip or a wait, and then on every played day's morning after; on days
-that pass unplayed it rides along unseen, and the skip and wait previews list it (`passed`). On a played day the content's report for her post rides along after the morning's
+that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). On a played day the content's report for her post rides along after the morning's
 beats, unless the window shows her there today or did on a played clear day since she reached it (it never shows the
 back step, so that post's report always rides). The scene's own `when` says whether Bryony gives it: once, and not
 while she is wary."""
@@ -76,13 +76,13 @@ def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
 
 
 def passed(state: State, world: World, days: range) -> tuple[str, ...]:
-    """The scenes that ride along on `days` and go unseen as they pass: hers at the back step, when she stands there
-    on one of them (never on the day she arrives, which stops the days)."""
+    """The lines the previews list for what goes unseen as `days` pass: hers at the back step, when she stands there on
+    one of them (never on the day she arrives, which stops the days)."""
     figure = world.content.figure
     arrival = arrival_day(state)
     if figure is None or not any(post_on(state, d) == BACK_STEP and d != arrival for d in days):
         return ()
-    return (figure.at_step,)
+    return (figure.passing,)
 
 
 def reports(state: State, world: World, day: int) -> tuple[str, ...]:

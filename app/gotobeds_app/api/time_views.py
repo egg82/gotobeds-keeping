@@ -50,7 +50,7 @@ class EndSlotPreviewView(BaseModel):
     """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the page then ends
     them on its own line)."""
     passing: list[LineView]
-    """The lines of the scenes that ride along on played days and go unseen as `skipped` passes (Ebba at the back step)."""
+    """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
 
 
 class WaitableView(BaseModel):

@@ -5,7 +5,7 @@ from gotobeds_app.api.play_views import preview_view
 from gotobeds_app.api.time_views import end_slot_view
 from gotobeds_app.content import load_content
 
-AT_STEP = "ebba_at_step"
+AT_STEP = "ebba_step_passing"
 
 
 def _world_and_night() -> tuple[engine.World, engine.State]:
@@ -25,7 +25,7 @@ def test_the_skip_preview_lists_her_among_what_passes() -> None:
     view = end_slot_view(state, world)
     assert view.skipped, "a skip: the days after the night pass"
     assert [line.id for line in view.passing] == [AT_STEP]
-    assert "back step" in "".join(s.text for s in view.passing[0].spans)
+    assert "".join(s.text for s in view.passing[0].spans) == "Ebba is at the back step."
 
 
 def test_the_skip_preview_lists_nothing_while_she_is_far() -> None:

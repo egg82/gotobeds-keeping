@@ -360,5 +360,6 @@
   {"id": "ebba_post_1", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She's at the first post, just across your yard. I came round the back of the church so I wouldn't have to go near her."},
   {"id": "ebba_post_0_gate", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Bryony stops at the gate and calls across the yard instead of coming in."},
   {"id": "ebba_post_0", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "She's at your back step. I'll not cross the yard while she's standing there."},
-  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."}
+  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."},
+  {"id": "ebba_step_passing", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is at the back step."}
 ]

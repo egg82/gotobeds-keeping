@@ -39,7 +39,7 @@ class WaitPreview:
     """What falls due on `days`, in day order: the ledger's commissions and the ones today's let-go beats open, then
     within a day the rings that give way after it."""
     passing: tuple[str, ...] = ()
-    """The scenes that ride along on played days and go unseen as `days` pass (`marsh/figure.py`: `passed`)."""
+    """The line ids for what rides along on played days and goes unseen as `days` pass (`marsh/figure.py`: `passed`)."""
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:

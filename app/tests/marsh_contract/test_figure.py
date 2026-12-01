@@ -15,7 +15,7 @@ from tests.marsh_contract.build import calendar_data
 FOG = {"id": "fog", "when": {"each_year": [{"from": "01-01", "to": "02-09"}, {"from": "02-11", "to": "02-19"},
                                           {"from": "02-21", "to": "12-31"}]}}
 REPORTS = tuple(Report(p, f"post_{p}", "draft") for p in range(FAR_POST))
-FIGURE = Figure(REPORTS, "at_step", "draft")
+FIGURE = Figure(REPORTS, "at_step", "passing", "draft")
 
 
 def played_day(day: int, *beats: str) -> PlayedDay:
@@ -111,10 +111,11 @@ def test_no_figure_content_says_nothing() -> None:
 def test_reports_are_checked_against_the_window_and_count_as_placed() -> None:
     with pytest.raises(ContentFormatError) as twice:
         figure_from_data({"reports": [{"post": 1, "scene": "a", "source": "draft"}, {"post": 1, "scene": "b", "source": "draft"}],
-                          "at_step": "c", "source": "draft"}, "figure")
+                          "at_step": "c", "passing": "d", "source": "draft"}, "figure")
     assert twice.value.where == "figure.reports[1].post" and twice.value.reason == "duplicate_id"
-    w = world(Figure((Report(FAR_POST, "post_0", "draft"),), "at_step", "draft"))
+    w = world(Figure((Report(FAR_POST, "post_0", "draft"),), "at_step", "passing", "draft"))
     problems = {(p.where, p.reason) for p in check_content(w.content, w.calendar, {})}
     assert ("figure.reports[0].post", "bad_value") in problems
+    assert ("figure.passing", "unknown_id") in problems, "the preview line is a line the content has"
     assert ("scenes[1]", "unplaced") not in problems, "at_step is placed by the figure"
     assert ("scenes[3]", "unplaced") in problems, "post_1 is no longer reported, so nothing places it"

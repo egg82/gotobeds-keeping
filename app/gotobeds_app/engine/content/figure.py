@@ -3,8 +3,9 @@ the scenes that say where she stands when the window can't show her. Format, in 
 kind; without it nothing is said):
 
 ```
-figure:  {"reports": [report, ...] (at least 1), "at_step": scene id (the line each morning while she stands at the
-          back step, ahead of the morning's beats), "source"}
+figure:  {"reports": [report, ...] (at least 1), "at_step": scene id (the morning she reaches the back step
+          and each played day's after, ahead of the beats), "passing": line id (the short line the skip and wait
+          previews list while she stands there on days that pass unplayed), "source"}
 report:  {"post": int >= 0 (the post she has reached; 0 is the back step), "scene": scene id (rides along once on a
           played day after she reaches it, unless a clear morning showed her there first), "source"}
 ```
@@ -30,6 +31,7 @@ class Report:
 class Figure:
     reports: tuple[Report, ...]
     at_step: str
+    passing: str
     source: str
 
     def report(self, post: int) -> str | None:
@@ -44,7 +46,7 @@ def _report(data: Any, where: str) -> Report:
 
 @faults_as(ContentFormatError)
 def figure_from_data(data: Any, where: str = "") -> Figure:
-    o = obj(data, where, ("reports", "at_step", "source"))
+    o = obj(data, where, ("reports", "at_step", "passing", "source"))
     rw = at(where, "reports")
     reports = tuple(_report(r, f"{rw}[{i}]") for i, r in enumerate(listed(o["reports"], rw, 1)))
     seen: set[int] = set()
@@ -52,4 +54,4 @@ def figure_from_data(data: Any, where: str = "") -> Figure:
         if r.post in seen:
             raise Fault(f"{rw}[{i}].post", "duplicate_id")
         seen.add(r.post)
-    return Figure(reports, text(o["at_step"], at(where, "at_step")), source(o, where))
+    return Figure(reports, text(o["at_step"], at(where, "at_step")), text(o["passing"], at(where, "passing")), source(o, where))

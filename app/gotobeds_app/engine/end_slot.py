@@ -61,8 +61,7 @@ class EndSlotPreview:
     """The line id, in the shop's voice, the days end on (an arc's `skip_line`); None when `skipped` is empty or the
     skip follows no arc's end."""
     passing: tuple[str, ...] = ()
-    """The scenes that ride along on played days and go unseen as `skipped` passes (`marsh/figure.py`: `passed`): scene
-    ids, never shown by the engine."""
+    """The line ids for what rides along on played days and goes unseen as `skipped` passes (`marsh/figure.py`: `passed`)."""
 
 
 @dataclass(frozen=True)

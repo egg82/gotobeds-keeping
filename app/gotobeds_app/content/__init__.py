@@ -35,7 +35,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
   Ebba's figure, after the Assessor: `bad_value` at `figure.reports[i].post` for a post at or past `engine.FAR_POST`,
-  where she starts. Each report's scene and `at_step` count as placed (`unknown_id` there for no scene).
+  where she starts. Each report's scene and `at_step` count as placed (`unknown_id` there for no scene); `unknown_id` at
+  `figure.passing` for no line.
   `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
   `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
   `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count
@@ -98,7 +99,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
      line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
-     `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`) or played day (its `skip_line`)
+     `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`), played day (its `skip_line`) or the figure (its `passing`, spoken by the shop only)
      says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day
      has none, so only the shop; a rumour, `rumours[i]:<line id>`, may be told by any villager or the shop); a visit
      naming an unknown villager so reports every line it says. Then, per line in

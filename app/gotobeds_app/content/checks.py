@@ -97,6 +97,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
+    speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     for where, ids, cast in speakers:
         for x in ids:
@@ -223,6 +224,8 @@ def _figure(content: Content) -> Iterator[Problem]:
     figure = content.figure
     if figure is not None:
         yield from (Problem(f"figure.reports[{i}].post", "bad_value") for i, r in enumerate(figure.reports) if r.post >= FAR_POST)
+        if figure.passing not in {x.id for x in content.lines}:
+            yield Problem("figure.passing", "unknown_id")
 
 
 def check_terms(content: Content) -> Iterator[Problem]:
