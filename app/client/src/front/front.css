@@ -100,6 +100,7 @@
 .slip .feast { border-left: var(--px) solid var(--amb); padding-left: .4em; }
 .row-actions { grid-column: 2; display: flex; gap: calc(var(--u) * 2px); }
 .row-actions .obj { flex: 1; min-height: 44px; }
+.row-actions .ask { box-shadow: inset 0 0 0 var(--px) var(--g4); } /* Remove is secondary: grey, like the menu's other buttons */
 .ledger-row.asking .slip { background: var(--g7); }
 .add-slot { background: rgba(17, 23, 21, .72); border-style: dashed; border-color: var(--g6); box-shadow: none; color: var(--g8); }
 .add-slot .plus { color: var(--g8); }
