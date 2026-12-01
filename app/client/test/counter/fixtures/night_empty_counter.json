@@ -1,5 +1,5 @@
 {
- "save_id": 59,
+ "save_id": 102,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -54,7 +54,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   }
  ],
  "stock": [

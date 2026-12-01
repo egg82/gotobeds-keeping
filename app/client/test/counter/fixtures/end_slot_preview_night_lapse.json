@@ -51,7 +51,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   },
   {
    "visit": "abner_maud_sleep",
@@ -80,7 +81,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   }
  ],
  "gives_way": [],

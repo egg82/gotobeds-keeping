@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 67,
+  "save_id": 110,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -56,7 +56,8 @@
     "forgets": null,
     "handable": false,
     "terms": [],
-    "taken": null
+    "taken": null,
+    "declinable": false
    }
   ],
   "stock": [

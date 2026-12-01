@@ -173,6 +173,11 @@ class Visit:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
 
     @property
+    def is_offer(self) -> bool:
+        """It offers work the player may turn down: a diagnosis visit with a due day, or an ask visit."""
+        return self.kind == "ask" or (self.kind == "diagnosis" and self.due_in_days is not None)
+
+    @property
     def lines(self) -> tuple[str, ...]:
         """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
         and terms' lines in data order."""

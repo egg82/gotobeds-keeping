@@ -1,5 +1,5 @@
 {
- "save_id": 72,
+ "save_id": 115,
  "commands": 108,
  "day": 35,
  "month": 3,
@@ -42,7 +42,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   },
   {
    "visit": "abner_maud_sleep",
@@ -71,7 +72,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   }
  ],
  "stock": [

@@ -725,6 +725,8 @@ export interface components {
             /** Terms */
             terms: components["schemas"]["TermView"][] | null;
             sealed_until: components["schemas"]["DayView"] | null;
+            /** Declinable */
+            declinable: boolean;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1038,6 +1040,8 @@ export interface components {
             /** Terms */
             terms: components["schemas"]["TermView"][];
             taken: components["schemas"]["TermView"] | null;
+            /** Declinable */
+            declinable: boolean;
         };
         /**
          * LineView

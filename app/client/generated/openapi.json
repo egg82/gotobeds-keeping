@@ -2269,6 +2269,10 @@
                 "type": "null"
               }
             ]
+          },
+          "declinable": {
+            "type": "boolean",
+            "title": "Declinable"
           }
         },
         "type": "object",
@@ -2284,7 +2288,8 @@
           "pages",
           "guides_make",
           "terms",
-          "sealed_until"
+          "sealed_until",
+          "declinable"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -3269,6 +3274,10 @@
                 "type": "null"
               }
             ]
+          },
+          "declinable": {
+            "type": "boolean",
+            "title": "Declinable"
           }
         },
         "type": "object",
@@ -3283,7 +3292,8 @@
           "forgets",
           "handable",
           "terms",
-          "taken"
+          "taken",
+          "declinable"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
