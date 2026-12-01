@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from .. import logs
 from gotobeds_app.content import Library, load_content
 
-from .branches import check_branches, check_names
+from .branches import check_branches, check_names, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import LOG, print_branch, print_failure, print_named, print_not_checked, print_run
@@ -32,7 +32,7 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
             run = play(library, seed, player, target)
             print_run(run)
             failures += run.failures
-    for branch in check_branches(library):
+    for branch in (*check_branches(library), *check_term_bands(library, library.world())):
         print_branch(branch)
         failures += branch.failures
     for named in check_names(library):

@@ -146,7 +146,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;
      `duplicate_id` at `.terms[j].id` for a term id used elsewhere for a different term (one term may be
      offered by several replies); `secret_without_entry` at `.terms[j]` for a
-     secret no single grimoire entry is `learned` `{"paid": id}` on. Then `unknown_id` (no term) or `not_secret` at
+     secret no single grimoire entry is `learned` `{"paid": id}` on; `unknown_state` at `.terms[j].trust[n]` for a band
+     not in `engine.BANDS`, and `bad_value` at `.terms[j].trust` on a "nothing" term (it is always offered). Then `unknown_id` (no term) or `not_secret` at
      `grimoire.entries[i].learned.paid`. A `when` on `terms` (with the `when` checks): `unknown_id` at `.terms` for no
      patron, `unknown_state` at `.is[j]` for no term kind, `unsettled_state` there for a visit.
   10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):

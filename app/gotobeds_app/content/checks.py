@@ -3,7 +3,7 @@
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
-from ..engine import FAR_POST, Calendar, Content, Paid, Term, Visit
+from ..engine import BANDS, FAR_POST, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .when_checks import conditions
@@ -253,6 +253,9 @@ def check_terms(content: Content) -> Iterator[Problem]:
                 yield from (Problem(f"{w}[{j}].brings.{x}", "unknown_id") for x, _ in t.brings if x not in ingredients)
                 if t.kind == "secret" and keyed[t.id] != 1:
                     yield Problem(f"{w}[{j}]", "secret_without_entry")
+                yield from (Problem(f"{w}[{j}].trust[{n}]", "unknown_state") for n, b in enumerate(t.trust) if b not in BANDS)
+                if t.trust and t.kind == "nothing":
+                    yield Problem(f"{w}[{j}].trust", "bad_value")
     for i, e in enumerate(content.grimoire.entries):
         if isinstance(e.learned, Paid) and kinds.get(e.learned.term) != "secret":
             yield Problem(f"grimoire.entries[{i}].learned.paid", "unknown_id" if e.learned.term not in kinds else "not_secret")

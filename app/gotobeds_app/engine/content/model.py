@@ -128,6 +128,8 @@ class Term:
     line: str
     brings: tuple[tuple[str, int], ...] = ()
     """A rarity's (ingredient id, count) pairs; empty for any other kind."""
+    trust: tuple[str, ...] = ()
+    """The bands of the paying patron's trust it is offered in (`standing/patrons.py`); empty for every band."""
 
 
 @dataclass(frozen=True)
