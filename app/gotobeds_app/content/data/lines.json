@@ -247,5 +247,8 @@
   {"id": "bryony_offers_sundew_way", "speaker": "bryony", "mood": "glad", "source": "bible", "text": "I've never asked it for anything. Ebba said that mattered. I know her way to the sundew."},
   {"id": "bryony_eighteen_soon", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I'll be eighteen in ten days. Everyone keeps telling me what a grown woman does."},
   {"id": "bryony_keep_me", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Keep me at seventeen, before my birthday. I know what it costs you. I'm asking anyway."},
-  {"id": "may_fair_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The fair packs up and goes. The ribbons stay on the maypole until the rain takes them."}
+  {"id": "may_fair_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The fair packs up and goes. The ribbons stay on the maypole until the rain takes them."},
+  {"id": "bryony_gran_on_the_stairs", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Gran came down the stairs this morning cursing her knees on every step. She told me what you did for her."},
+  {"id": "bryony_kept_her_for_me", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I'd have kept her in that chair for ever. It was me I was keeping her for, wasn't it?"},
+  {"id": "bryony_older_now", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "She'll get older now, and so will I. I'm glad it was you that did it."}
 ]

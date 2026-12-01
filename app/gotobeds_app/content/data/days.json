@@ -13,7 +13,7 @@
     {"day": 71, "morning": ["bryony_keep_cottage"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "bryony_keep_cottage", "days": 4}, "morning": ["bryony_lets_cottage_go"], "afternoon": [], "night": [], "source": "design"},
     {"day": 80, "morning": ["nan_undo_gran"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 89, "morning": ["bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"}
+    {"day": 89, "morning": ["bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"}
   ],
   "unplaced": []
 }

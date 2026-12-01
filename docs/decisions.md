@@ -318,7 +318,10 @@ instead, ahead of the afternoon's own, so nothing is lost unannounced. A releasi
 keeping and takes its ring off the wall; a partial one, "like letting out a hem" (story bible, Abner), leaves it hanging.
 The kept can ask for their own keeping undone (Gran, at the back step): an ask visit may owe a releasing, with one pick,
 since letting the visitor go is the other answer. A releasing ties no one (story bible, Magic rules, "Does releasing
-tie?"), so no asker is recorded, and a regular's ask moves no one's trust.
+tie?"), so no asker is recorded. Gran's releasing is Bryony's real problem met ("to keep Gran without having to grow
+up"), so it raises Bryony's trust by the real-problem amount, through the reply's `credits`, and she says she knows at
+the fair. Left undone, it moves nothing: Nan keeps no trust, and neglect never takes Bryony's away (owner,
+2026-12-01).
 For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
 does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
 
