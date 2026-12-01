@@ -359,6 +359,18 @@ leaves no night for: that work is refused, and the counter says why ("the back r
   worth playing").
 - **Left out:** "if your back room comes to serve three parishes" waits on the endings, in its own issue.
 
+## A regular's sign points at one patron's work, and only once the shop has done it
+
+A regular comes in for something ordinary and mentions a bit of luck that is really a sign of the magic (story bible,
+"The regulars"). A sign of the player's work keys on that working's result, through a `when` on the beat that owed it,
+so a save that never opened the back room never sees one; the spread alone keys only ambient flavour (design ruling on
+#97, 2026-12-01). Hob's sweet churn on day 15 waits on Kit's ring renewed (`kit_kept`) and the spread near: on that day
+the renewal is the only working there can have been, and Kit's ring the only ring. A regular who is not a sign, such as
+Amos with his pear, has no `when`. Every sign has its day in `year.md`, so Chance picks none of them.
+
+- **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
+  every save would see Hob's churn whatever the player did.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading

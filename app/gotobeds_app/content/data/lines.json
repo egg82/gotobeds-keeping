@@ -325,5 +325,14 @@
   {"id": "bryony_cottage_nothing", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "You wouldn't take anything for the cottage. Gran would have made you."},
   {"id": "abner_terms_sundew", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I hope that sundew was the right sort. I'd have brought a better one if I'd known where to look. I'm sorry."},
   {"id": "abner_terms_salt", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I've salted the soaking water all spring, the way I told you, and the reed's held. I'm sorry that was all you got from me."},
-  {"id": "abner_terms_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You wouldn't take a thing for Maud's nights. I've not stopped thinking about it. It doesn't sit right with me, I'm sorry."}
+  {"id": "abner_terms_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You wouldn't take a thing for Maud's nights. I've not stopped thinking about it. It doesn't sit right with me, I'm sorry."},
+  {"id": "hob_in_for_syrup", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage comes in for his chest syrup with two pats of butter wrapped in a cloth, the price he always paid Ebba."},
+  {"id": "hob_churn_sweet", "speaker": "hob", "mood": "glad", "source": "bible", "text": "I left a churn of milk standing in the dairy for a fortnight, and it's still as sweet as Sunday."},
+  {"id": "hob_wat_next_door", "speaker": "hob", "mood": "sheepish", "source": "bible", "text": "Wat Fenner's paddock is right next door to my dairy, mind. Not that I'm saying anything."},
+  {"id": "hob_after_milking", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage comes in for his chest syrup on his way back from the morning milking."},
+  {"id": "hob_sees_abner", "speaker": "hob", "mood": "worried", "source": "bible", "text": "Every morning when I bring the cows up, I see Maud Thew walking out into the marsh, and Abner a few steps behind her."},
+  {"id": "hob_never_asked", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I've never asked him where they're going. It isn't a thing you ask a man."},
+  {"id": "amos_brings_pear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Amos Rook comes across from the church with a pear in his coat pocket and sets it down by the scales."},
+  {"id": "amos_ebba_pears", "speaker": "amos", "mood": "neutral", "source": "bible", "text": "Ebba liked a pear at this time of year, so I brought her one every autumn. I don't see why I should stop now."},
+  {"id": "amos_back_to_church", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He leaves it there and goes back across the street to the church."}
 ]

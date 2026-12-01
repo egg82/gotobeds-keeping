@@ -49,7 +49,7 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night | 3 | keeping | day | built |
-| 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn | 6 | counter | day | built; Hob #97 |
+| 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn, `hob_sweet_churn`, when Kit's ring was renewed | 6 | counter | day | built |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
@@ -84,13 +84,13 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face | | | day | #101; Ivy #97 |
+| 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face, when Lettice 4 was forgotten | | | day | #101, Ivy's sign with it |
 | 125 | Sat 6 Jun | Abner 2: `abner_maud_yesterday`, let Maud remember one yesterday by their anniversary, Friday 12 June; sage fails, and Ebba's page on Maud says a keeping lets out like a hem: really a partial release, of the twelfth | 6 | release | day | built |
 | 150 | Wed 1 Jul | Wat's offer: how to call someone back, if he trusts you; otherwise Josiah's word that he teaches in Coldhythe | | calling back (its First) | day | #95, #99 |
 | 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #99 |
 | 176 | Mon 27 Jul | Abner 3: `abner_maud_years`, one grey hair, one new opinion: a partial release of her years. Due by Lammas. Before it, the sage did nothing (`abner_sage_failed`, when Abner 2 got the sage) or Maud asks how he got the gate's latch straight (`abner_maud_remembers`, when the twelfth was released) | 5 | release | day | built |
 | 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
-| 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (trust wary or even). Amos's pear, and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; Hob #97; #94, #99 |
+| 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (`hob_follows_abner`, trust wary or even). Amos's pear (`amos_pear`), and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; #94, #99 |
 
 ### Autumn: days 240 to 283
 

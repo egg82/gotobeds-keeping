@@ -5,7 +5,7 @@
     {"day": 4, "morning": ["bryony_slept", "gran_spurns_tonic", "gran_spills_cordial", "bryony_still_waiting", "bryony_tom_cough"], "afternoon": [], "night": [], "source": "design"},
     {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "source": "design"},
     {"day": 10, "morning": ["wat_kit_renewal"], "afternoon": ["bryony_jory_gossip"], "night": [], "source": "design"},
-    {"day": 15, "morning": ["lettice_dream"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 15, "morning": ["lettice_dream", "hob_sweet_churn"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "lettice_dream", "days": 10}, "morning": ["lettice_coat", "lettice_coat_held"], "afternoon": [], "night": [], "source": "design"},
     {"day": 31, "morning": ["abner_maud_sleep"], "afternoon": [], "night": [], "source": "design"},
@@ -17,7 +17,7 @@
     {"day": 125, "morning": ["abner_terms_sundew", "abner_terms_salt", "abner_terms_nothing", "abner_maud_yesterday"], "afternoon": [], "night": [], "source": "design"},
     {"day": 176, "morning": ["abner_sage_failed", "abner_maud_remembers", "abner_maud_years"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "abner_maud_years", "days": 9}, "morning": ["abner_maud_dropsy"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 215, "morning": ["abner_offer"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "summer_quiet", "source": "design"},
+    {"day": 215, "morning": ["abner_offer", "hob_follows_abner", "amos_pear"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "summer_quiet", "source": "design"},
     {"day": 276, "morning": ["abner_maud_changing", "abner_maud_water"], "afternoon": [], "night": [], "source": "design"}
   ],
   "unplaced": []
