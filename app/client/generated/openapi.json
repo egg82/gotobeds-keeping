@@ -1016,6 +1016,58 @@
           }
         }
       }
+    },
+    "/api/unthreadings/{case_id}": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Unthreading",
+        "operationId": "get_unthreading_api_unthreadings__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnthreadingView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1343,6 +1395,10 @@
           "walked_into_marsh": {
             "type": "boolean",
             "title": "Walked Into Marsh"
+          },
+          "mornings_slept": {
+            "type": "integer",
+            "title": "Mornings Slept"
           }
         },
         "type": "object",
@@ -1350,7 +1406,8 @@
           "years_spent",
           "next_keeping_years",
           "years_limit",
-          "walked_into_marsh"
+          "walked_into_marsh",
+          "mornings_slept"
         ],
         "title": "CostsView",
         "description": "What the workings have cost the shopkeeper."
@@ -1952,6 +2009,17 @@
             ],
             "title": "Works"
           },
+          "releases": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Releases"
+          },
           "handable": {
             "type": "boolean",
             "title": "Handable"
@@ -1964,6 +2032,7 @@
           "due",
           "owes",
           "works",
+          "releases",
           "handable"
         ],
         "title": "LedgerView",
@@ -2283,6 +2352,56 @@
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now."
+      },
+      "ReleaseWorkView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "release": {
+            "type": "string",
+            "title": "Release"
+          },
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "sleeps": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "later": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Later"
+          },
+          "workable": {
+            "type": "boolean",
+            "title": "Workable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "release",
+          "ring",
+          "due",
+          "hours",
+          "sleeps",
+          "later",
+          "workable"
+        ],
+        "title": "ReleaseWorkView",
+        "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
       },
       "RemedyView": {
         "properties": {
@@ -2889,6 +3008,13 @@
             "type": "array",
             "title": "Night Work"
           },
+          "release_work": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseWorkView"
+            },
+            "type": "array",
+            "title": "Release Work"
+          },
           "trust": {
             "items": {
               "$ref": "#/components/schemas/TrustView"
@@ -2946,6 +3072,7 @@
           "sourcing",
           "wall",
           "night_work",
+          "release_work",
           "trust",
           "costs",
           "you",
@@ -3235,6 +3362,65 @@
           "trust"
         ],
         "title": "TrustView"
+      },
+      "UnthreadingView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "charms": {
+            "items": {
+              "$ref": "#/components/schemas/CharmView"
+            },
+            "type": "array",
+            "title": "Charms"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/components/schemas/SubjectView"
+            },
+            "type": "array",
+            "title": "Subjects"
+          },
+          "frees": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Frees"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "guide": {
+            "items": {
+              "$ref": "#/components/schemas/StepView"
+            },
+            "type": "array",
+            "title": "Guide"
+          },
+          "walk": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Walk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "charms",
+          "subjects",
+          "frees",
+          "hours",
+          "guide",
+          "walk"
+        ],
+        "title": "UnthreadingView",
+        "description": "A keeping to release from, as it hangs: `charms` round the cord in order, clockwise from the top. Take charms off\none at a time (the cord closes up behind each) until every subject in `frees` is freed and every other is still\nheld, at most `hours` of them. The `unthread` command sends the charm ids in the order taken. It carries no answer:\nwhich plans release stays on the server."
       },
       "ValidationError": {
         "properties": {

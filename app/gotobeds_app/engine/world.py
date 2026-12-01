@@ -33,6 +33,25 @@ class Keeping(Protocol):
 
 
 @dataclass(frozen=True)
+class Released:
+    """A releasing done: the case's authored `outcome` id, and `partial` when the keeping still holds someone."""
+    outcome: str
+    partial: bool
+
+
+class Release(Protocol):
+    @property
+    def ring(self) -> str:
+        """The content ring the releasing is from: a releasing that leaves nothing held ends that keeping."""
+        ...
+
+    def unthread(self, charms: tuple[str, ...]) -> Released:
+        """Take `charms` off the ring in that order and unthread it. Raises `Refused` with the minigame's code for a bad step (`unknown_charm`, `charm_gone`,
+        `settled`, `out_of_hours`), or `unreleased` when the plan does not release. Pure."""
+        ...
+
+
+@dataclass(frozen=True)
 class World:
     calendar: Calendar
     content: Content = NO_CONTENT
@@ -40,7 +59,10 @@ class World:
     """Diagnosis case id to case; every `Visit.case` in `content` is a key (the content checks guarantee it)."""
     keepings: Mapping[str, Keeping] = field(default_factory=dict[str, Keeping])
     """Ring threading case id to case; every `Ring.threading` in `content` is a key (the content checks guarantee it)."""
+    releases: Mapping[str, Release] = field(default_factory=dict[str, Release])
+    """Unthreading case id to case; every `Reply.releases` in `content` is a key (the content checks guarantee it)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cases", MappingProxyType(dict(self.cases)))
         object.__setattr__(self, "keepings", MappingProxyType(dict(self.keepings)))
+        object.__setattr__(self, "releases", MappingProxyType(dict(self.releases)))

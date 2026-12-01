@@ -50,6 +50,7 @@
     "name": "Sleep tea"
    },
    "works": null,
+   "releases": null,
    "handable": false
   }
  ],
@@ -293,6 +294,7 @@
  ],
  "wall": [],
  "night_work": [],
+ "release_work": [],
  "trust": [
   {
    "patron": {
@@ -323,7 +325,8 @@
   "years_spent": 0,
   "next_keeping_years": 3,
   "years_limit": 45,
-  "walked_into_marsh": false
+  "walked_into_marsh": false,
+  "mornings_slept": 0
  },
  "you": {
   "name": null,

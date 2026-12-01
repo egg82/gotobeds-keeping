@@ -8,18 +8,20 @@ from .day import Slot
 @dataclass(frozen=True)
 class Open:
     """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
-    outcome that promises work, it is owed: `outcome` is the diagnosis's outcome id, and either `owes` names the counter
-    remedy to hand over or `works` the ring to thread at night (`back_room/night.py`); all None until then."""
+    outcome that promises work, it is owed: `outcome` is the diagnosis's outcome id, and one of `owes` names the counter
+    remedy to hand over, `works` the ring to thread at night (`back_room/night.py`) or `releases` the unthreading case to
+    release at night (`back_room/release.py`); all None until then."""
     visit: str
     due: int
     owes: str | None = None
     outcome: str | None = None
     works: str | None = None
+    releases: str | None = None
 
     @property
     def promised(self) -> bool:
-        """Work was promised: a remedy to hand over or a ring to thread."""
-        return self.owes is not None or self.works is not None
+        """Work was promised: a remedy to hand over, a ring to thread or a keeping to release."""
+        return self.owes is not None or self.works is not None or self.releases is not None
 
 
 @dataclass(frozen=True)
@@ -79,8 +81,12 @@ class State:
     coming: tuple[Coming, ...] = ()
     """What sourcings asked for bring on a later day, in the order asked (`supply/source.py`)."""
     released: tuple[tuple[str, str], ...] = ()
-    """(ring id, how) for every keeping that ended, in order: `"lapsed"` (left slack past its last day) or `"let_go"`
-    (its last holder let go); its ring is off the wall (`back_room/wall.py`)."""
+    """(ring id, how) for every keeping that ended, in order: `"lapsed"` (left slack past its last day), `"let_go"` (its
+    last holder let go) or `"released"` (unthreaded whole, `back_room/release.py`); its ring is off the wall
+    (`back_room/wall.py`)."""
+    slept: tuple[int, ...] = ()
+    """Each day whose morning the shopkeeper sleeps through, paid for a releasing the night before, in order: that
+    morning is shut, as a slot the calendar closes is (`slots.py`), and its beats come in the afternoon instead."""
 
     name: str | None = None
     """The player's own name, set once by the save's first command (`standing/you.py`); None until then."""
@@ -94,3 +100,7 @@ class State:
 
     def held(self, item: str) -> int:
         return dict(self.stock).get(item, 0)
+
+    def asleep(self, day: int, slot: Slot) -> bool:
+        """The shopkeeper sleeps through `slot` on `day`: a morning after a releasing."""
+        return slot is Slot.MORNING and day in self.slept

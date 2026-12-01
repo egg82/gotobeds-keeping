@@ -254,6 +254,25 @@ ring hung or renewed in the runs it plays.
 
 - **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
 
+## A releasing is paid in the morning it sleeps through
+
+A releasing (unthreading a keeping) takes the whole night, like a threading, and costs the next morning: the
+shopkeeper sleeps through the counter slot. That is fine only because it is foreseen (owner, 2026-12-01): the unthread's
+commit preview says so in those words, "You'll sleep through tomorrow morning", and names who that morning would have
+brought. A slept-through morning is shut the way a slot the calendar closes is, and every check of whether a slot is
+open asks both (`slots.is_shut`): it has no hours, it passes on its own, and its visitors come in the afternoon
+instead, ahead of the afternoon's own, so nothing is lost unannounced. A releasing that leaves nothing held ends the
+keeping and takes its ring off the wall; a partial one, "like letting out a hem" (story bible, Abner), leaves it hanging.
+
+The puzzle is the mock-up's: charms come off a ring one at a time, the cord closes up behind each so neighbours change,
+and each subject's fate settles for good the first time the cord stops holding it, freed or lost. Each charm off is an
+hour of the night's sleep, pencilled with the plan, up to the case's hours; the solver holds those hours to the fewest a
+releasing needs, so a wasted hour shows. Whatever the plan, what is paid is the morning.
+
+- **Not built yet:** a casual visitor "just comes another day" (the same ruling). Nothing moves a visit to another day,
+  and dropping a trade visitor could break the supply guarantee ("Every shown number comes true"), so every visitor of
+  a slept-through morning comes that afternoon.
+
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's

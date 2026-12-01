@@ -1,5 +1,5 @@
 """The minigames' cases, read-only: a diagnosis table as the grimoire shows it, never what is true of the customer, and a
-ring threading case as the page plays it, never which rings hold."""
+ring threading or releasing case as the page plays it, never which rings hold or which plans release."""
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -81,7 +81,8 @@ class StepView(BaseModel):
     """One guided step: only `act` is allowed while it is current."""
 
     act: str
-    """"place" (thread `charm` at place `at`) or "commit" (tie the cord off)."""
+    """"place" (thread `charm` at place `at`), "take" (take `charm` off the cord) or "commit" (tie the cord off, or
+    unthread it)."""
     charm: str | None
     at: int | None
     lights: list[PieceView]
@@ -114,6 +115,37 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
         raise NotFound()
     return ThreadingView(
         id=table.id, places=table.places, goal=table.goal, walk=list(table.walk),
+        charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
+        subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
+        guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
+                        why=s.why) for s in table.steps])
+
+
+class UnthreadingView(BaseModel):
+    """A keeping to release from, as it hangs: `charms` round the cord in order, clockwise from the top. Take charms off
+    one at a time (the cord closes up behind each) until every subject in `frees` is freed and every other is still
+    held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken. It carries no answer:
+    which plans release stays on the server."""
+
+    id: str
+    charms: list[CharmView]
+    subjects: list[SubjectView]
+    frees: list[str]
+    """The subject ids to free; every other subject must stay held."""
+    hours: int
+    """The most charms that can come off: each costs an hour of the night's sleep."""
+    guide: list[StepView]
+    """The guided First, in order (`act` "take" or "commit"); empty when the case is not guided."""
+    walk: list[str]
+
+
+@router.get("/unthreadings/{case_id}", response_model=UnthreadingView, responses={404: {"model": ErrorBody}})
+def get_unthreading(case_id: str, account: Account, svc: Svc) -> UnthreadingView:
+    table = svc.unthreads.get(case_id)
+    if account is None or table is None:
+        raise NotFound()
+    return UnthreadingView(
+        id=table.id, frees=list(table.frees), hours=table.hours, walk=list(table.walk),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,

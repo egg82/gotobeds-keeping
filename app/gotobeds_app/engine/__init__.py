@@ -120,6 +120,17 @@ or a promise to them lapses, never falling below `BOND` once it has reached it; 
 of `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
 "charms": [str, ...]})`, `("renew", {"ring": str, "charms": [str, ...]})`.
 
+# Releasing
+
+A serve whose reply names `releases` leaves the visit owed a releasing of that unthreading case (`Open.releases`);
+`Unthread(visit, charms)` does it at night, playing the case as the world's `Release` (`back_room/release.py`;
+`release_work(state, world)` lists what is owed, with the morning it sleeps through and the beats that come later). A
+releasing costs the next morning: `State.slept` records it, `State.asleep(day, slot)` reads it, and
+`is_shut(state, calendar, day, slot)` is whether any slot is open to the player, calendar and sleep together
+(`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/visits.py`);
+`mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
+off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
+
 # The player's name
 
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
@@ -155,8 +166,8 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Wait, WaitFor, from_wire,
-    to_wire,
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Unthread, Wait, WaitFor,
+    from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
@@ -174,9 +185,10 @@ from .supply.schedule import (
 )
 from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
+from .back_room.release import ReleaseWork, release_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
+from .standing.costs import YEARS_LIMIT, keeping_price, mornings_slept, walked_into_marsh, years_spent
 from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
@@ -187,7 +199,8 @@ from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, owed
-from .world import NO_CONTENT, Diagnosis, Keeping, World
+from .slots import is_shut
+from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
@@ -207,4 +220,5 @@ __all__ = [
     "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
+    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work",
 ]

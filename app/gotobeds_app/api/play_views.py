@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 from .. import engine
 from .views.sourcing import SourcingView, sourcing_view
-from .back_room_views import CostsView, NightWorkView, RingView, TrustView, costs_view, night_work_view, trust_view, wall_view
+from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, TrustView, costs_view, night_work_view,
+                              release_work_view, trust_view, wall_view)
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view
@@ -104,6 +105,9 @@ class StateView(BaseModel):
     """The rings on the back-room wall, in the order they were hung."""
     night_work: list[NightWorkView]
     """The commissions owed a threading, in ledger order, each with its hours and years and whether it can be done now."""
+    release_work: list[ReleaseWorkView]
+    """The commissions owed a releasing, in ledger order, each with its hours, the morning it sleeps through and who comes
+    later for it, and whether it can be done now."""
     trust: list[TrustView]
     """Each patron's trust, in content order."""
     costs: CostsView
@@ -122,12 +126,12 @@ class CommandResult(BaseModel):
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
     `end_slot` that skips days; empty otherwise."""
     said: list[LineView]
-    """What the command made someone say: a successful `serve`'s, `hand_over`'s or `thread`'s reply line, a `make`
+    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s or `unthread`'s reply line, a `make`
     stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
-    """What the work that concluded a visit met (a `serve`, `hand_over` or `thread`): "real_problem", "request" or
+    """What the work that concluded a visit met (a `serve`, `hand_over`, `thread` or `unthread`): "real_problem", "request" or
     "neither"; None for any other command."""
 
 
@@ -153,7 +157,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      counter=counter_view(state, world), ledger=ledger_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      sourcing=sourcing_view(state, world),
-                     wall=wall_view(state, world), night_work=night_work_view(state, world), trust=trust_view(state, world),
+                     wall=wall_view(state, world), night_work=night_work_view(state, world),
+                     release_work=release_work_view(state, world), trust=trust_view(state, world),
                      costs=costs_view(state),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),

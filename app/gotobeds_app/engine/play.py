@@ -6,8 +6,10 @@ from dataclasses import replace
 from .counter import visits
 from .counter.ask import choose
 from .back_room.night import thread
+from .back_room.release import unthread
 from .back_room.renewal import renew_ring
-from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Wait, WaitFor
+from .commands import (Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Unthread,
+                       Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
@@ -67,6 +69,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = choose(state, world, command)
         case Source():
             after = source(state, world, command)
+        case Unthread():
+            after = unthread(state, world, command)
     return replace(after, turn=state.turn + 1)
 
 

@@ -2,7 +2,8 @@
 worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
 
 The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
-played has no beats in any slot. `State.beat` counts the current slot's beats behind the player and is 0 on entering
+played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
+back later, ahead of the afternoon's own. `State.beat` counts the current slot's beats behind the player and is 0 on entering
 any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
 that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
 the counter is empty. A slot the calendar
@@ -22,10 +23,11 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   or worsened alike; the entry says what it means), removes the commission from the ledger and moves the patron's
   trust by its `meets` (`standing/patrons.py`); a `lets_go` there is the villager letting go of that keeping
   (`back_room/wall.py`). When the entry names one, the visit is not concluded: it is owed, as
-  `Open(visit, due, owes=hands_over, outcome, works)` in the commission's place on the ledger, or appended with `due`
-  = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a due day). It
-  lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its `asker` is recorded
-  as having asked for it (`standing/patrons.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
+  `Open(visit, due, owes=hands_over, outcome, works, releases)` in the commission's place on the ledger, or appended
+  with `due` = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a
+  due day). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
+  `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
+  (`back_room/release.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again).
@@ -69,16 +71,25 @@ TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""
 
 
-def _slot_beats(world: World, day: int, slot: Slot) -> tuple[str, ...]:
+def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The beats content places in `slot` on `day`."""
     for played in world.content.days.played:
         if played.day == day:
             return played.beats[slot]
     return ()
 
 
+def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    if state.asleep(day, slot):
+        return ()
+    if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
+        return placed(world, day, Slot.MORNING) + placed(world, day, slot)
+    return placed(world, day, slot)
+
+
 def _at(state: State, world: World) -> tuple[int, str] | None:
     """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now."""
-    beats = _slot_beats(world, state.day, state.slot)
+    beats = _slot_beats(state, world, state.day, state.slot)
     return next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
 
 
@@ -139,7 +150,7 @@ def let_go_day(state: State, world: World) -> State:
     """Every beat still to come today, this slot and the later ones, goes as by `Next()`, one at a time."""
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
-        for beat in _slot_beats(world, state.day, slot):
+        for beat in _slot_beats(state, world, state.day, slot):
             state = go(state, world, beat) if comes(state, world, beat) else state
     return state
 
@@ -172,7 +183,7 @@ def owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
     from today; a keeping promised records who asked for it."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = opened.due if opened is not None else state.day + (visit.due_in_days or 0)
-    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works)
+    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases)
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:
@@ -201,7 +212,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
     reply = visit.on_outcome.get(outcome)
     after = hang(state, world, visit)
-    if reply is not None and (reply.hands_over is not None or reply.works is not None):
+    if reply is not None and (reply.hands_over is not None or reply.works is not None or reply.releases is not None):
         after = owe(after, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))

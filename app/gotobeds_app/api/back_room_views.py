@@ -56,6 +56,28 @@ class NightWorkView(BaseModel):
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
 
 
+class ReleaseWorkView(BaseModel):
+    """A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit
+    preview."""
+
+    visit: str
+    """What `unthread` names as `visit`."""
+    release: str
+    """The releasing case to play, for `GET /api/unthreadings/{case_id}`."""
+    ring: str
+    """The wall ring it releases from; a releasing that leaves nothing held takes it off the wall."""
+    due: DayView
+    """The last day it may be done."""
+    hours: int
+    """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
+    sleeps: DayView
+    """The day whose morning the shopkeeper sleeps through, paid only by a plan that releases: always tomorrow."""
+    later: list[PersonView]
+    """Who that morning would bring, in order: they come in its afternoon instead, so nothing is lost unannounced."""
+    workable: bool
+    """`unthread` would be accepted now with a plan that releases: it is night and the night has the hours."""
+
+
 class TrustView(BaseModel):
     patron: PersonView
     trust: int
@@ -72,6 +94,8 @@ class CostsView(BaseModel):
     """At this many years spent the shopkeeper walks into the marsh."""
     walked_into_marsh: bool
     """The limit is reached: every command is refused (the ending is not built yet)."""
+    mornings_slept: int
+    """Mornings slept through, paid for releasings."""
 
 
 def _renewal(r: engine.Renewal) -> RenewalView:
@@ -96,6 +120,18 @@ def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkV
             for w in engine.night_work(state, world)]
 
 
+def _who(world: engine.World, beat: str) -> PersonView | None:
+    visit = next((v for v in world.content.visits if v.id == beat), None)
+    return None if visit is None else person(world.content, visit.villager)
+
+
+def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseWorkView]:
+    return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
+                            hours=w.hours, sleeps=day_view(world.calendar.facts(w.sleeps)),
+                            later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None)
+            for w in engine.release_work(state, world)]
+
+
 def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:
     """Every patron in content order, 0 for one never moved."""
     return [TrustView(patron=person(world.content, v.id), trust=engine.trust(state, v.id))
@@ -104,4 +140,5 @@ def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:
 
 def costs_view(state: engine.State) -> CostsView:
     return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
-                     years_limit=engine.YEARS_LIMIT, walked_into_marsh=engine.walked_into_marsh(state))
+                     years_limit=engine.YEARS_LIMIT, walked_into_marsh=engine.walked_into_marsh(state),
+                     mornings_slept=engine.mornings_slept(state))
