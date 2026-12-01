@@ -8,8 +8,11 @@ from ..sheets import HOMETOWN_TOWN, TF_HOUSE
 from ..source import Source, crop
 
 STRIP_Y, STRIP_H = 64, 32
-# Pieces of the plaster strip by x span, in the order they stand: corner post, window, door gap, panel, end post.
-CORNER, LIT, SHUT, DOOR_GAP, PANEL, END = (64, 68), (160, 196), (190, 226), (68, 100), (100, 120), (48, 62)
+# Pieces of the plaster strip by x span, in the order they stand: corner post, window, door gap, panel, end post. The
+# shuttered window is the shutters (193-226) closed off by the lit window's last three columns, so it stands exactly
+# where the lit one does and nothing moves when the shop lights up; 226-229 would take a sliver of the next post.
+CORNER, LIT, DOOR_GAP, PANEL, END = (64, 68), (160, 196), (68, 100), (100, 120), (48, 62)
+SHUT: list[tuple[int, int]] = [(193, 226), (193, 196)]
 
 TOWN: dict[str, tuple[int, int, int, int]] = {
     "sign_pouch": (80, 0, 16, 16),
@@ -27,9 +30,10 @@ def hstack(parts: list[Image.Image]) -> Image.Image:
     return out
 
 
-def wall(src: Source, sprite_id: str, window: tuple[int, int]) -> Image.Image:
+def wall(src: Source, sprite_id: str, window: list[tuple[int, int]]) -> Image.Image:
     house = src.load(sprite_id, TF_HOUSE)
-    return hstack([crop(house, a, STRIP_Y, b - a, STRIP_H) for a, b in (CORNER, window, DOOR_GAP, PANEL, END)])
+    spans = [CORNER, *window, DOOR_GAP, PANEL, END]
+    return hstack([crop(house, a, STRIP_Y, b - a, STRIP_H) for a, b in spans])
 
 
 def warm_panes(src: Source) -> Image.Image:
@@ -46,7 +50,7 @@ def warm_panes(src: Source) -> Image.Image:
 def cuts() -> list[Cut]:
     return [
         from_sheet("roof", "scenery", TF_HOUSE, (642, 140, 112, 85)),
-        Cut("wall_lit", "scenery", lambda src: wall(src, "wall_lit", LIT), trim=False),
+        Cut("wall_lit", "scenery", lambda src: wall(src, "wall_lit", [LIT]), trim=False),
         Cut("wall_shut", "scenery", lambda src: wall(src, "wall_shut", SHUT), trim=False),
         Cut("window_panes", "scenery", warm_panes, trim=False),
         from_sheet("chimney", "scenery", TF_HOUSE, (16, 354, 16, 18)),
