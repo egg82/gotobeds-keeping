@@ -169,5 +169,32 @@
   {"id": "lettice_carried_it", "speaker": "lettice", "mood": "cross", "source": "draft", "text": "Holding on? I carried the thing in here myself. Burn it, or give it back."},
   {"id": "lettice_nobody_bothers", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "Somebody holding on to him? There's nobody left in Mardle who'd bother with Jory."},
   {"id": "coat_wont_dry", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The coat won't come inside, so you build a fire in the yard and hang it over the flames. By noon the fire is ash, and the coat is as cold as when she brought it."},
-  {"id": "coat_wont_burn", "speaker": "shop", "mood": "worried", "source": "bible", "text": "Lettice lays the coat on a fire in your yard herself. The flames part around it, and when they die down it is lying there whole and cold."}
+  {"id": "coat_wont_burn", "speaker": "shop", "mood": "worried", "source": "bible", "text": "Lettice lays the coat on a fire in your yard herself. The flames part around it, and when they die down it is lying there whole and cold."},
+  {"id": "wat_sedge_gone", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Mother Sedge has gone into the fen. Josiah found her door standing open on Tuesday, with her shawl on its hook and the fire still in."},
+  {"id": "wat_sedge_three", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "She had three keepings in Coldhythe falling due between today and Sunday, and nobody there will go near them. I took the rings off her wall and brought them down on Josiah's cart."},
+  {"id": "wat_sedge_ferryman", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The first is the ferryman at Coldhythe staithe, and his fell due today. His heart is worn through, and "},
+    {"text": "he went to her himself and asked for it", "points_at": [{"kind": "feature", "id": "ferry_asked"}]},
+    {"text": ", so he could see his grandson learn the crossing."}
+  ]},
+  {"id": "wat_sedge_almswoman", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Tomorrow's is an old woman in the almshouse there. "},
+    {"text": "Her nephew paid for it every spring, and he collects her bread money from the parish every week", "points_at": [{"kind": "feature", "id": "alms_for_her"}]},
+    {"text": ". She hasn't known who he is for three winters."}
+  ]},
+  {"id": "wat_sedge_girl", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Sunday's is the miller's girl. "},
+    {"text": "She had the wasting fever at Martinmas, and it would be back in her inside a week", "points_at": [{"kind": "feature", "id": "girl_fever"}]},
+    {"text": "."}
+  ]},
+  {"id": "wat_sedge_pick", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "That's three nights' work, and I know what each one takes off you. I'll not ask you for all three. Tell me which one goes, and I'll be the one who tells their people."},
+  {"id": "wat_ferry_lapse", "speaker": "wat", "mood": "worried", "source": "draft", "text": "The ferryman, then. I'll go down to the staithe and tell his grandson to sit with him this week."},
+  {"id": "wat_ferry_release", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "You'll take it off him yourself, then. I'll tell his grandson to sit up with him this week."},
+  {"id": "ferry_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The ferryman's cord goes slack in your hands. You fold the whittled fish into a twist of paper for Wat to take back to the staithe."},
+  {"id": "wat_alms_lapse", "speaker": "wat", "mood": "cross", "source": "draft", "text": "He kept her for his own sake, then. I'll tell the almshouse her ring is coming down, and I'll tell her nephew to his face."},
+  {"id": "wat_alms_release", "speaker": "wat", "mood": "cross", "source": "draft", "text": "He kept her for his own sake, then. Do it gently, and I'll ask the almshouse to sit up with her this week. Her nephew can hear about it after."},
+  {"id": "alms_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When the almswoman's cord comes away from its peg, you unhook her locket and wrap it in a scrap of linen for the almshouse."},
+  {"id": "wat_girl_lapse", "speaker": "wat", "mood": "worried", "source": "draft", "text": "The miller's girl. I'll tell the miller myself. He shouldn't hear it from Josiah over a sack of salt."},
+  {"id": "wat_girl_release", "speaker": "wat", "mood": "worried", "source": "draft", "text": "The girl, then. I'll tell the miller it's coming this week, so he can be with her when it does."},
+  {"id": "girl_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You untie the hair ribbon from the slack cord and fold it flat for Wat to give back to the miller."}
 ]

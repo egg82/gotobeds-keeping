@@ -66,5 +66,17 @@
      "coat_wont_dry": {"meets": "neither", "line": "coat_wont_dry"},
      "coat_held": {"meets": "real_problem", "line": "lettice_nobody_bothers"},
      "coat_wont_burn": {"meets": "neither", "line": "coat_wont_burn"}
+   }},
+  {"id": "wat_sedge_rings", "villager": "wat", "kind": "diagnosis", "source": "bible",
+   "case": "wat_sedge_rings", "due_in_days": 3, "hangs": ["sedge_ferry", "sedge_alms", "sedge_girl"],
+   "opening": ["wat_sedge_gone"],
+   "request": ["wat_sedge_three", "wat_sedge_ferryman", "wat_sedge_almswoman", "wat_sedge_girl", "wat_sedge_pick"],
+   "on_outcome": {
+     "ferry_lapse": {"meets": "request", "line": "wat_ferry_lapse"},
+     "ferry_release": {"meets": "request", "line": "ferry_released", "releases": "sedge_ferry_release", "promised": "wat_ferry_release"},
+     "alms_lapse": {"meets": "real_problem", "line": "wat_alms_lapse"},
+     "alms_release": {"meets": "real_problem", "line": "alms_released", "releases": "sedge_alms_release", "promised": "wat_alms_release"},
+     "girl_lapse": {"meets": "request", "line": "wat_girl_lapse"},
+     "girl_release": {"meets": "request", "line": "girl_released", "releases": "sedge_girl_release", "promised": "wat_girl_release"}
    }}
 ]
