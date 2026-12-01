@@ -6,10 +6,12 @@ engine's refusal."""
 
 from dataclasses import dataclass
 
+from . import visits
 from .calendar import DayFacts
-from .day import Slot
+from .day import ORDER, Slot
+from .errors import Refused
 from .state import State
-from .wait import Due, WaitPreview
+from .wait import Due, WaitPreview, preview_wait
 from .world import World
 
 
@@ -57,13 +59,35 @@ class Waitable:
     """The refusal code of `preview_wait` when `preview` is None; None otherwise."""
 
 
+def _ahead(before: State, world: World, beat: str) -> tuple[Ahead, State]:
+    after = visits.go(before, world, beat)
+    visit = visits.visit_of(world, beat)
+    kind = "scene" if visit is None else visit.kind
+    if len(after.ledger) > len(before.ledger):
+        return Ahead(beat, kind, "commission", after.ledger[-1].due), after
+    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None), after
+
+
+def _landing(state: State) -> tuple[Slot, int]:
+    """The slot and day `EndSlot` enters: the next slot of the day, the morning of the next day after the night."""
+    i = ORDER.index(state.slot)
+    return (ORDER[i + 1], state.day) if i + 1 < len(ORDER) else (ORDER[0], state.day + 1)
+
+
 def preview_end_slot(state: State, world: World) -> EndSlotPreview:
     """What `EndSlot()` would do from `state`; it is never refused. Changes nothing.
     Invariant: `apply(state, EndSlot(), world)` enters `next_slot` of day `arrives.day` with its full hours (none in a
     slot the calendar closes) and no beat behind; each beat of `ahead` has gone as `effect` says, the `Open` entries
     appended to the ledger in order; and exactly the commissions of `lapses` are gone from the ledger, recording
     `"none"` in that order."""
-    raise NotImplementedError
+    ahead: list[Ahead] = []
+    gone = state
+    for beat in visits.beats_ahead(state, world):
+        one, gone = _ahead(gone, world, beat)
+        ahead.append(one)
+    slot, day = _landing(state)
+    lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day)) if day > state.day else ()
+    return EndSlotPreview(tuple(ahead), state.hours_left, slot, world.calendar.facts(day), lapses)
 
 
 def waitable(state: State, world: World) -> tuple[Waitable, ...]:
@@ -71,4 +95,12 @@ def waitable(state: State, world: World) -> tuple[Waitable, ...]:
     refusal code (`no_such_day`, `played_day_between`; `unknown_target` cannot happen). Changes nothing. Invariant: an
     entry with a preview is one `apply(state, WaitFor(id), world)` commits, landing on the preview's `arrives.day`; an
     entry without one is one `apply` refuses with `refused`."""
-    raise NotImplementedError
+    calendar = world.calendar
+    marks = [(f.id, f.name, "feast") for f in calendar.feasts] + [(e.id, e.name, "event") for e in calendar.events]
+    out: list[Waitable] = []
+    for ident, name, kind in marks:
+        try:
+            out.append(Waitable(ident, name, kind, preview_wait(state, world, ident), None))
+        except Refused as refused:
+            out.append(Waitable(ident, name, kind, None, refused.reason))
+    return tuple(out)

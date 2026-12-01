@@ -63,7 +63,8 @@ def counter(state: State, world: World) -> str | None:
     return beats[state.beat] if state.beat < len(beats) else None
 
 
-def _visit(world: World, beat: str) -> Visit | None:
+def visit_of(world: World, beat: str) -> Visit | None:
+    """The visit with id `beat`; None for a scene."""
     return next((v for v in world.content.visits if v.id == beat), None)
 
 
@@ -71,9 +72,9 @@ def _record(state: State, beat: str, result: str) -> State:
     return replace(state, results=(*state.results, (beat, result)))
 
 
-def _go(state: State, world: World, beat: str) -> State:
+def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says."""
-    visit = _visit(world, beat)
+    visit = visit_of(world, beat)
     if visit is None:
         return _record(state, beat, "seen")
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
@@ -85,13 +86,18 @@ def next_beat(state: State, world: World) -> State:
     beat = counter(state, world)
     if beat is None:
         raise Refused("nothing_here")
-    return replace(_go(state, world, beat), beat=state.beat + 1)
+    return replace(go(state, world, beat), beat=state.beat + 1)
+
+
+def beats_ahead(state: State, world: World) -> tuple[str, ...]:
+    """The beats still ahead in the current slot, in order."""
+    return _slot_beats(world, state.day, state.slot)[state.beat:]
 
 
 def let_go_slot(state: State, world: World) -> State:
     """Every beat still ahead in the current slot goes as by `Next()`."""
-    for beat in _slot_beats(world, state.day, state.slot)[state.beat:]:
-        state = _go(state, world, beat)
+    for beat in beats_ahead(state, world):
+        state = go(state, world, beat)
     return state
 
 
@@ -100,13 +106,18 @@ def let_go_day(state: State, world: World) -> State:
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
         for beat in _slot_beats(world, state.day, slot):
-            state = _go(state, world, beat)
+            state = go(state, world, beat)
     return state
+
+
+def lapsing(state: State, day: int) -> tuple[Open, ...]:
+    """The open commissions that resolve to `"none"` on entering `day`: those due before it, in ledger order."""
+    return tuple(o for o in state.ledger if o.due < day)
 
 
 def expire(state: State) -> State:
     """On entering a day: every commission due before it leaves the ledger, recording `"none"`."""
-    gone = tuple(o for o in state.ledger if o.due < state.day)
+    gone = lapsing(state, state.day)
     kept = tuple(o for o in state.ledger if o.due >= state.day)
     return replace(state, ledger=kept, results=(*state.results, *((o.visit, "none") for o in gone)))
 
@@ -117,7 +128,7 @@ def played_between(world: World, today: int, arrival: int) -> bool:
 
 
 def serve(state: State, world: World, command: Serve) -> State:
-    visit = _visit(world, command.visit)
+    visit = visit_of(world, command.visit)
     at_counter = counter(state, world) == command.visit
     if visit is None or visit.case is None or visit.kind != "diagnosis":
         raise Refused("not_here")
@@ -129,7 +140,7 @@ def serve(state: State, world: World, command: Serve) -> State:
 
 
 def trade(state: State, world: World, command: Trade) -> State:
-    visit = _visit(world, command.visit)
+    visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
         raise Refused("not_here")
     after = spend(state, world.calendar, TRADE_HOURS)

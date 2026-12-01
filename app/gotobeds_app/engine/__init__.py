@@ -105,10 +105,11 @@ from .play import Refused, apply, new_game, replay
 from .state import Open, State
 from .visits import TRADE_HOURS, counter
 from .world import NO_CONTENT, Diagnosis, World
+from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
