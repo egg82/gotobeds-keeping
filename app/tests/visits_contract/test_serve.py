@@ -32,8 +32,8 @@ def test_serving_with_no_hours_left_works() -> None:
 
 def test_serving_in_a_closed_slot_works() -> None:
     w = b.world([(3, b.day_of(["d_alt"]))])
-    closed = apply(b.start(w), WaitFor("wed"), w)
-    assert closed.hours_left == 0
+    closed = b.start(w)
+    assert (closed.day, closed.hours_left) == (3, 0)
     assert apply(closed, Serve("d_alt", "c1", "r1"), w).results == (("d_alt", "cured_b"),)
 
 

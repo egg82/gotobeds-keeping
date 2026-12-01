@@ -8,6 +8,7 @@ if (files.length === 0) throw new Error('no tests found in test/');
 for (const file of files) {
   const out = await build({
     entryPoints: [`test/${file}`], bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'warning',
+    loader: { '.css': 'empty' },  // a module's CSS import is the page's styling; node has no use for it
   });
   try {
     await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);

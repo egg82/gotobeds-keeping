@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 60,
-  "commands": 5,
+  "save_id": 57,
+  "commands": 4,
   "day": 2,
   "month": 2,
   "day_of_month": 3,
@@ -126,7 +126,8 @@
       "Josiah's back, after the salt sacks. Warm it in your hands first."
      ]
     }
-   ]
+   ],
+   "guides_make": null
   },
   "ledger": [
    {
@@ -239,7 +240,8 @@
    ],
    "name_max": 24
   },
-  "opening": null
+  "opening": null,
+  "offered_wait": null
  },
  "passed": [],
  "said": [],

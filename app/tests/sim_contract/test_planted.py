@@ -64,7 +64,8 @@ def test_an_end_slot_date_that_is_wrong_goes_red():
     before = new_game(1, world)
     preview = preview_end_slot(before, world)
     assert check_end_slot_date(before, preview, world) == []
-    assert check_end_slot_date(before, replace(preview, arrives=world.calendar.facts(before.day + 1)), world)
+    assert check_end_slot_date(before, replace(preview, arrives=world.calendar.facts(before.day + 2)), world)
+    assert check_end_slot_date(before, replace(preview, next_slot=before.slot), world)
 
 
 def test_a_log_that_does_not_replay_to_the_state_goes_red():
@@ -133,7 +134,7 @@ def test_a_make_that_spends_other_hours_than_shown_goes_red():
 
 
 def test_a_make_that_changes_a_kept_input_goes_red():
-    day_two = (Next(), Trade("wilf_eels"), EndSlot(), EndSlot(), EndSlot(), Trade("josiah_cart"), EndSlot())
+    day_two = (Next(), EndSlot(), EndSlot(), Trade("wilf_eels"), EndSlot(), Trade("josiah_cart"), EndSlot())
     before, after, shown, world = _made(day_two, "salt_eel")
     assert after.held("cold_eel") == 1 and check_make(before, after, shown, world) == []
     eaten = tuple((k, n) for k, n in after.stock if k != "cold_eel")

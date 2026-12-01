@@ -84,6 +84,9 @@ class CounterView(BaseModel):
     pages: list[PageView]
     """The account-book pages to open beside the visitor before the visit begins: one for each of `who` the save has
     not met at the counter before, in `who` order; empty once everyone here has been met."""
+    guides_make: str | None
+    """A scene's recipe id whose making the page guides while the scene is here and the recipe is in `recipes` (making's
+    guided First); None for any other beat."""
 
 
 class LedgerView(BaseModel):
@@ -140,7 +143,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None,
+                           picks=None, guides_make=scene.guides_make,
                            pages=pages_view(state, content, scene.cast))
     diagnosis = visit.kind == "diagnosis"
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
@@ -150,6 +153,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
+                       guides_make=None,
                        pages=pages_view(state, content, (visit.villager,)))
 
 

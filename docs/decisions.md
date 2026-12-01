@@ -41,16 +41,19 @@ own (a regular, a rumour, an errand) never earns a played day; it rides along on
 Days pass without play in two ways, both cheap, first-class engine paths, and neither may leave the player feeling
 cheated of time:
 
-- **A chapter skip**, made by the game: content places it between arcs, marking the played day that ends an arc, and
-  it runs only after that day and only when the ledger is empty, with no open commission, promise or deadline. While anything is open the game never skips a day.
-  The skip is part of ending a night: the first night at or after the arc-ending day whose dawn finds the ledger empty,
-  before any later played day, lands on the next played day's morning, and the end-slot preview shows it first. With no
-  later played day in content there is no skip. Its line is the arc-ending day's `skip_line`, in the shop's voice. The
-  engine never skips with anything open, and the simulator checks that as an invariant.
+- **A chapter skip**, made by the game: it runs only when the ledger is empty, with no open commission, promise or
+  deadline. While anything is open the game never skips a day.
+  The skip is part of ending a night: any night whose dawn finds the ledger empty lands on the next played day's
+  morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
+  last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
+  line. The engine never skips with anything open, and the simulator checks that as an invariant.
+- **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
+  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still offered.
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
-  played day: the engine refuses it, so the story's days are always played. Ending a slot shows the same way what it
+  played day: the engine refuses it, so the story's days are always played, and a wait that would land on a morning that
+  passes on its own is refused too. Ending a slot shows the same way what it
   lets go and what lapses, and the calendar offers only the waits the rules allow now; both come from engine previews
   that the committed command takes its result from.
 
@@ -75,6 +78,11 @@ villager comes in and what they say, through seeded shuffle bags drawn from one 
 whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
 player's commands, so any save can be replayed exactly.
 
+Before release, saves are test data (owner, 2026-11-30). A rule change that stops older saves replaying is allowed: the
+player tables are backed up and wiped when it deploys, and the tests that replayed logs stored under older rules are
+retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split
+test.
+
 The same goes for every working: the same ingredients and moves always give the same result. Chance appears only
 where the game says so, and then only as an upside (a chance of a bonus), never a chance of failing; the default is
 no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a missed roll feels like being cheated).
@@ -92,7 +100,7 @@ Diagnosing and handing over are separate. A diagnosis is committed at the counte
 chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
 its remedy too), and the villager answers what was promised. Handing it over later is free, takes the remedy from
 stock, and only then does the villager say what the remedy meant. Owed work lapses on its due day like any other
-commission. This kept every save recorded before the split replayable: a morning diagnosis that once handed over at
+commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
 once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
 when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
 that is said. This keys on the ingredient's `kept` field, never on words.
@@ -146,7 +154,8 @@ A solver checks every case: it has few winning answers, no shortcut, and the ans
 player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
-before the next one comes. Diagnosis is day one; the keeping is second, when Wat asks to renew Kit's. The witch
+before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) is day one's afternoon,
+placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its

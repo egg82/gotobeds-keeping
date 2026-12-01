@@ -1,6 +1,6 @@
 {
- "save_id": 72,
- "commands": 63,
+ "save_id": 70,
+ "commands": 39,
  "day": 22,
  "month": 2,
  "day_of_month": 23,
@@ -84,7 +84,8 @@
     "name": "Ask for it yourself"
    }
   ],
-  "pages": []
+  "pages": [],
+  "guides_make": null
  },
  "ledger": [],
  "stock": [
@@ -200,5 +201,6 @@
   ],
   "name_max": 24
  },
- "opening": null
+ "opening": null,
+ "offered_wait": null
 }

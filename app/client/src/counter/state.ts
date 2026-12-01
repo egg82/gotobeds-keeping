@@ -9,6 +9,8 @@ import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { MakeSheet } from './make/sheet';
 import { EndSheet } from './time/end';
+import { WaitOfferSheet } from './time/offer';
+import { makeGuide } from './make/guide';
 import { PassedSheet } from './time/passed';
 import { drawCounter } from './scene';
 import { el, refuse } from './dom';
@@ -18,7 +20,7 @@ import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
-import { talkFor, type Item } from './talk/talk';
+import { atEnd, talkFor, type Item } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 
 export class CounterState implements PageState {
@@ -84,7 +86,10 @@ export class CounterState implements PageState {
   private hands() {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
-      openMortar: () => { if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
+      openMortar: () => {
+        if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c), this.guide()));
+      },
+      openWait: () => { if (this.counter !== null) this.stack.push(new WaitOfferSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       toTitle: () => this.stack.replace(this.home()),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
@@ -181,9 +186,22 @@ export class CounterState implements PageState {
     });
   }
 
+  /** Making's guided First, when it runs now (`make/guide.ts`). */
+  private guide() {
+    const reading = this.reading();
+    return makeGuide(this.shown(), atEnd(reading.talk, reading.index));
+  }
+
+  /** The next line. Reaching the last one may start a guided First, which lights the room, so that redraws it whole. */
   private advance(): void {
     this.index = Math.min(this.index + 1, talkFor(this.shown()?.visit ?? null, this.replies).items.length - 1);
-    this.redrawVisitor();
+    const layer = this.layer;
+    if (this.guide() === null || layer === undefined) {
+      this.redrawVisitor();
+      return;
+    }
+    this.show(layer.ownerDocument, layer);
+    if (this.room !== undefined) refocus(this.room);
   }
 
   /** After a command: a moved counter is redrawn whole from the state that came back; a held one only gets its line. */

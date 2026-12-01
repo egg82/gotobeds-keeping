@@ -25,8 +25,7 @@ def test_a_trade_with_no_wanted_remedy_in_stock_is_not_in_stock_and_the_visitor_
 
 def test_a_made_remedy_pays_for_a_trade() -> None:
     w = s.world(((1, b.day_of([], [], [])), (2, b.day_of(["t_one"]))), tea=0)
-    state = apply(apply(new_game(1, w), EndSlot(), w), Make("brew"), w)
-    state = apply(apply(state, EndSlot(), w), EndSlot(), w)
+    state = apply(apply(new_game(1, w), Make("brew"), w), EndSlot(), w)
     assert (state.day, counter(state, w), state.held("tea")) == (2, "t_one", 1)
     assert apply(state, Trade("t_one"), w).held("tea") == 0
 

@@ -135,15 +135,14 @@ def test_the_played_day_you_wait_from_is_not_between() -> None:
 
 def test_only_a_day_strictly_between_today_and_arrival_blocks() -> None:
     w = b.world([(2, b.day_of(["s_one"]))])
-    assert b.refusal(b.start(w), WaitFor("thu"), w) == "played_day_between"
-    assert apply(b.start(w), WaitFor("tue"), w).day == 2
-    state = b.to_slot(b.start(w), w, 2, "night")
-    assert apply(state, WaitFor("thu"), w).day == 4
+    assert b.refusal(b.place(w, 1, "morning"), WaitFor("thu"), w) == "played_day_between"
+    assert apply(b.place(w, 1, "morning"), WaitFor("tue"), w).day == 2
+    assert apply(b.place(w, 2, "night"), WaitFor("thu"), w).day == 4
 
 
 def test_a_played_day_after_the_arrival_does_not_block() -> None:
-    w = b.world([(5, b.day_of(["s_one"]))])
-    assert apply(b.start(w), WaitFor("thu"), w).day == 4
+    w = b.world([(4, b.day_of(["s_two"])), (5, b.day_of(["s_one"]))])
+    assert apply(b.place(w, 1, "morning"), WaitFor("thu"), w).day == 4
 
 
 def test_the_calendars_refusals_come_before_played_day_between() -> None:

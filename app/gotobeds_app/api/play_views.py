@@ -22,6 +22,29 @@ class YouView(BaseModel):
     """Every gender a `name` command accepts, in the order to offer them."""
     name_max: int
     """The most characters a name may have."""
+class DueView(BaseModel):
+    day: int
+    kind: str
+    ref: str
+
+
+class WaitPreviewView(BaseModel):
+    """What a `wait_for` command with this `target` would do, exactly."""
+
+    target: str
+    days: list[DayView]
+    """Every day that passes, today through the day before `arrives`."""
+    arrives: DayView
+    due: list[DueView]
+    """What falls due on `days`."""
+
+
+class OfferedWaitView(BaseModel):
+    """A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do."""
+
+    id: str
+    name: str
+    preview: WaitPreviewView
 
 
 class OpeningView(BaseModel):
@@ -75,34 +98,20 @@ class StateView(BaseModel):
     """A save with no name and no commands yet is waiting for its `name` command."""
     opening: OpeningView | None
     """Present exactly while the save waits for its `name` command; None once the player has signed."""
-
-
-class DueView(BaseModel):
-    day: int
-    kind: str
-    ref: str
-
-
-class WaitPreviewView(BaseModel):
-    """What a `wait_for` command with this `target` would do, exactly."""
-
-    target: str
-    days: list[DayView]
-    """Every day that passes, today through the day before `arrives`."""
-    arrives: DayView
-    due: list[DueView]
-    """What falls due on `days`."""
+    offered_wait: OfferedWaitView | None
+    """The wait the scene at the counter offers (`wait_for` with this `id`), when the rules allow it now; None
+    otherwise."""
 
 
 class CommandResult(BaseModel):
     state: StateView
     passed: list[DayView]
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
-    `end_slot` that makes a chapter skip; empty otherwise."""
+    `end_slot` that skips days; empty otherwise."""
     said: list[LineView]
     """What the command made someone say: a successful `serve`'s, `hand_over`'s or `thread`'s reply line, a `make`
-    stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s chapter skip line in the shop's
-    voice; empty otherwise. The beat has left the counter by then, so this is
+    stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
+    shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
     """What the work that concluded a visit met (a `serve`, `hand_over` or `thread`): "real_problem", "request" or
@@ -132,7 +141,22 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      wall=wall_view(state, world), night_work=night_work_view(state, world), trust=trust_view(state, world),
                      costs=costs_view(state),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
-                     opening=opening_view(state, world.content, later_save))
+                     opening=opening_view(state, world.content, later_save),
+                     offered_wait=offered_wait(state, world))
+
+
+def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:
+    beat = engine.counter(state, world)
+    scene = next((s for s in world.content.scenes if s.id == beat), None)
+    if scene is None or scene.offers_wait is None:
+        return None
+    try:
+        preview = engine.preview_wait(state, world, scene.offers_wait)
+    except engine.Refused:
+        return None
+    marks = (*world.calendar.feasts, *world.calendar.events)
+    return OfferedWaitView(id=scene.offers_wait, name=next(m.name for m in marks if m.id == scene.offers_wait),
+                           preview=preview_view(preview))
 
 
 def preview_view(preview: engine.WaitPreview) -> WaitPreviewView:

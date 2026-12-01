@@ -32,16 +32,18 @@ class EndSlotPreviewView(BaseModel):
     """Every beat still ahead in the slot, in the order they go."""
     hours_unspent: int
     next_slot: Literal["morning", "afternoon", "night"]
+    """The slot play lands in: the next one, or a later one when the slots between are empty and pass on their own."""
     arrives: DayView
-    """The day entered: today, or the next day after the night, or the next played day when a chapter skip follows."""
+    """The day play lands on: today, or the next day after a night, or the next played day when a skip follows."""
     lapses: list[LedgerView]
-    """After the night only: the commissions that resolve to nothing as the day turns, ledger ones and those `ahead`
-    opens alike; empty in any other slot."""
+    """The commissions that resolve to nothing as each new day begins on the way, ledger ones and those `ahead` opens
+    alike; empty when play lands today."""
     skipped: list[DayView]
-    """The days a chapter skip passes without play, the day after the night through the day before `arrives`; empty
-    when no skip follows. The game makes a skip only from an arc's end with nothing left open."""
+    """The days passed without play, the day after today through the day before `arrives`; empty when play lands today
+    or tomorrow. The game passes days only with nothing left open."""
     skip_line: LineView | None
-    """The line in the shop's voice the skip ends on; None when `skipped` is empty."""
+    """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the page then ends
+    them on its own line)."""
 
 
 class WaitableView(BaseModel):
@@ -53,7 +55,7 @@ class WaitableView(BaseModel):
     preview: WaitPreviewView | None
     """What `wait_for` this id would do; None when the rules refuse it, and `refused` says why."""
     refused: str | None
-    """The refusal code (`no_such_day`, `played_day_between`); None when `preview` is there."""
+    """The refusal code (`no_such_day`, `played_day_between`, `lands_empty`); None when `preview` is there."""
 
 
 class WaitablesView(BaseModel):
@@ -88,7 +90,7 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
 
 def passing(before: engine.State, command: engine.Command, world: engine.World) -> tuple[list[DayView], list[LineView]]:
     """The days a command passes and the shop's line on them, from the preview it takes its result from: a `wait_for`'s
-    days, or an `end_slot`'s chapter skip and its line; nothing for any other command or an end of slot with no skip."""
+    days, or the days an `end_slot` skips and an arc's line; nothing for any other command or an end of slot with no skip."""
     if isinstance(command, engine.WaitFor):
         return [day_view(d) for d in engine.preview_wait(before, world, command.target).days], []
     if not isinstance(command, engine.EndSlot):

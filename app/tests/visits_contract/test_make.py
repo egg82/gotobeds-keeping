@@ -12,7 +12,7 @@ QUIET = ((1, b.day_of()),)
 
 def afternoon(salt: int = 3) -> tuple[World, State]:
     w = s.world(QUIET, salt=salt)
-    return w, apply(new_game(1, w), EndSlot(), w)
+    return w, b.place(w, 1, "afternoon")
 
 
 def test_new_game_stocks_every_on_hand_sorted_by_id_and_drops_zeroes() -> None:
@@ -49,23 +49,23 @@ def test_an_unknown_or_not_yet_known_recipe_is_unknown_recipe(recipe: str) -> No
 
 def test_a_recipe_is_not_known_before_its_slot_and_is_known_after() -> None:
     w = s.world(QUIET)
-    morning = new_game(1, w)
+    morning = b.place(w, 1, "morning")
     assert b.refusal(morning, Make("brew"), w) == "unknown_recipe"
-    later = apply(apply(apply(morning, EndSlot(), w), EndSlot(), w), EndSlot(), w)
+    later = b.place(w, 2, "morning")
     assert (later.day, later.slot.value) == (2, "morning")
     assert apply(later, Make("brew"), w).held("tea") == 10
 
 
 def test_the_night_is_wrong_slot_even_for_a_recipe_known_then() -> None:
-    w, state = afternoon()
-    night = apply(state, EndSlot(), w)
+    w = s.world(QUIET)
+    night = b.place(w, 1, "night")
     assert b.refusal(night, Make("late"), w) == "wrong_slot"
     assert b.refusal(night, Make("brew"), w) == "wrong_slot"
 
 
 def test_unknown_recipe_comes_before_wrong_slot() -> None:
-    w, state = afternoon()
-    assert b.refusal(apply(state, EndSlot(), w), Make("pickle"), w) == "unknown_recipe"
+    w = s.world(QUIET)
+    assert b.refusal(b.place(w, 1, "night"), Make("pickle"), w) == "unknown_recipe"
 
 
 def test_too_few_hours_is_not_enough_hours_and_comes_before_not_in_stock() -> None:
@@ -99,7 +99,7 @@ def test_makeable_lists_exactly_what_make_accepts_in_data_order() -> None:
     w, state = afternoon()
     assert [r.id for r in makeable(state, w)] == ["brew"]
     assert [r.id for r in makeable(apply(state, Make("brew"), w), w)] == []  # hours left 2, salt 1
-    assert makeable(new_game(1, w), w) == ()
+    assert makeable(b.place(w, 1, "morning"), w) == ()
     day_two = apply(new_game(1, w), WaitFor("tue"), w)
     assert [r.id for r in makeable(day_two, w)] == ["brew", "pickle", "late"]  # late: known since last night
 

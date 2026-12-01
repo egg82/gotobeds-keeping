@@ -7,6 +7,7 @@ import { atEnd, cueOf, personOf, pointsOf, talkFor, type Item } from '../../src/
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
+import handedOver from '../make/fixtures/handed_over.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
 const bryony = counterFrom(bryonyState as StateView);
@@ -44,7 +45,7 @@ const wilfTalk = talkFor(wilf.visit, []);
 assert.equal(personOf(wilfTalk.items[0] as Item)?.portrait ?? null, null);
 assert.equal(personOf(wilfTalk.items[0] as Item)?.name, 'Wilf Saberton');
 
-// A reply from the visitor who just left is read first, drawn with that visitor, and ends before the next visit's lines.
+// A reply from the visitor who just left is read first, drawn with that visitor, and ends before the next beat's lines.
 const served = servedTonic as CommandResult;
 const people = [...(bryony.visit?.who ?? [])];
 const replies = served.said.map((line): Item => ({ line, people }));
@@ -52,7 +53,11 @@ const afterServe = talkFor(counterFrom(served.state).visit, replies);
 assert.equal(afterServe.items.length, replies.length + (counterFrom(served.state).visit?.lines.length ?? 0));
 assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_tonic');
 assert.equal(personOf(afterServe.items[0] as Item)?.id, 'bryony');
-assert.equal(atEnd(afterServe, replies.length - 1), false, 'the next visit is not offered while the reply is read');
+const handed = handedOver as CommandResult;  // handed over from the wall while Ebba's label is still at the counter
+const handReplies = handed.said.map((line): Item => ({ line, people }));
+const afterHand = talkFor(counterFrom(handed.state).visit, handReplies);
+assert.ok(afterHand.items.length > handReplies.length, 'the beat at the counter still has lines to read');
+assert.equal(atEnd(afterHand, handReplies.length - 1), false, 'the beat is not offered while the reply is read');
 
 // A shop line keeps the beat's first person; a villager's own line is drawn with that villager.
 const walk = counterFrom(walkScene as StateView);

@@ -34,6 +34,6 @@ if (promisedStep.kind === 'moved') {
   const talk = talkFor(promisedStep.counter.visit, promisedStep.replies);
   assert.deepEqual(talk.items.slice(0, 1).map((i) => i.line.id), ['bryony_promised_sleep_tea']);
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
-  assert.equal(promisedStep.counter.visit?.beat, 'wilf_eels', 'the morning carries on to the next visitor');
+  assert.equal(promisedStep.counter.visit, null, 'Bryony was the morning\'s only visitor');
   assert.deepEqual(promisedStep.counter.ledger.map((e) => [e.visit, e.owes?.id, e.handable]), [['bryony_gran_tired', 'sleep_tea', false]]);
 }

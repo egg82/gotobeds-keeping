@@ -27,10 +27,11 @@ assert.deepEqual(ready, {
   hand: { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } },
 });
 
-// Handing over from the wall with no one at the counter: the hours stay, the note comes down, the tea leaves stock, and
-// Bryony's reply is read in the talk slot with her face, found on the ledger the command was sent from.
+// Handing over from the wall while Ebba's label (a scene with nobody in it) is at the counter: the hours stay, the note
+// comes down, the tea leaves stock, and Bryony's reply is read first in the talk slot with her face, found on the ledger
+// the command was sent from.
 const before = counterFrom((madeTea as CommandResult).state);
-assert.equal(before.visit, null);
+assert.deepEqual([before.visit?.beat, before.visit?.who], ['sleep_tea_label', []]);
 const step = await play(before, ready.hand!.kind, ready.hand!.payload, async () => new Response(JSON.stringify(handedOver)));
 assert.equal(step.kind, 'moved');
 if (step.kind === 'moved') {
@@ -38,6 +39,6 @@ if (step.kind === 'moved') {
   assert.deepEqual(step.counter.ledger, []);
   assert.equal(step.counter.stock.some((s) => s.id === 'sleep_tea'), false);
   const talk = talkFor(step.counter.visit, step.replies);
-  assert.deepEqual(talk.items.map((i) => i.line.id), ['bryony_takes_sleep_tea']);
+  assert.deepEqual(talk.items.map((i) => i.line.id), ['bryony_takes_sleep_tea', 'sleep_tea_label', 'sleep_tea_recipe']);
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
 }

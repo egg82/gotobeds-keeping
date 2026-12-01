@@ -32,3 +32,12 @@
 .note .hand { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
 [data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }
+
+/* Making's guided First: the one control that acts glows (the diagnosis guide's glow, copied); the step's words sit
+   where the choices would, or above the mortar's cards. */
+.obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: make-glow 1.8s ease-in-out infinite; }
+@keyframes make-glow { 50% { outline-color: var(--amb-glow); } }
+:root[data-motion="off"] .obj.target { animation: none; }
+.make-guide, .choices.make-guide { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .3em; }
+.make-guide .now { margin: 0; font-size: 1.05em; }
+.make-guide .reason { margin: 0; opacity: .8; line-height: 1.35; }

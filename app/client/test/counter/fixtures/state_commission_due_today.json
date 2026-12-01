@@ -1,6 +1,6 @@
 {
- "save_id": 17,
- "commands": 40,
+ "save_id": 66,
+ "commands": 42,
  "day": 13,
  "month": 2,
  "day_of_month": 14,
@@ -189,5 +189,6 @@
   ],
   "name_max": 24
  },
- "opening": null
+ "opening": null,
+ "offered_wait": null
 }

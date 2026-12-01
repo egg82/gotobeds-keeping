@@ -30,10 +30,12 @@ def check_wait_dates(before: State, preview: WaitPreview, world: World) -> list[
 
 
 def check_end_slot_date(before: State, preview: EndSlotPreview, world: World) -> list[Violation]:
-    """The day an end of slot enters is today, or tomorrow after the night, or the day after the days a chapter skip
-    shows, each as the calendar gives it."""
-    want = before.day + (1 if before.slot is Slot.NIGHT else 0) + len(preview.skipped)
+    """An end of slot lands later than where it starts: a later slot today, or a later day with every day between it
+    and today shown as passed, each as the calendar gives it."""
     found = [v for d in (*preview.skipped, preview.arrives) for v in _facts_hold(world, d)]
-    if preview.arrives.day != want:
-        found.append(Violation(CALENDAR_DATES, f"ending the {before.slot.value} shows day {preview.arrives.day}, not {want}"))
+    arrives, order = preview.arrives.day, list(Slot)
+    if arrives == before.day and order.index(preview.next_slot) <= order.index(before.slot):
+        found.append(Violation(CALENDAR_DATES, f"ending the {before.slot.value} lands on the {preview.next_slot.value} of the same day"))
+    if arrives < before.day or [d.day for d in preview.skipped] != list(range(before.day + 1, arrives)):
+        found.append(Violation(CALENDAR_DATES, f"ending the {before.slot.value} shows day {arrives} with {len(preview.skipped)} days between"))
     return found

@@ -1,6 +1,6 @@
 {
- "save_id": 67,
- "commands": 21,
+ "save_id": 65,
+ "commands": 22,
  "day": 7,
  "month": 2,
  "day_of_month": 8,
@@ -155,7 +155,8 @@
   "guided": null,
   "trade": null,
   "picks": null,
-  "pages": []
+  "pages": [],
+  "guides_make": null
  },
  "ledger": [
   {
@@ -268,5 +269,6 @@
   ],
   "name_max": 24
  },
- "opening": null
+ "opening": null,
+ "offered_wait": null
 }

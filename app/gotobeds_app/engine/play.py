@@ -8,7 +8,7 @@ from .counter.ask import choose
 from .back_room.night import thread
 from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot
-from .end_slot import preview_end_slot
+from .end_slot import run_end_slot, settle
 from .make import make
 from .errors import Refused
 from .slots import enter, spend
@@ -24,13 +24,7 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
-    return enter(start, world.calendar, 1, Slot.MORNING)
-
-
-def _end_slot(state: State, world: World) -> State:
-    preview = preview_end_slot(state, world)
-    entered = enter(visits.let_go_slot(state, world), world.calendar, preview.arrives.day, preview.next_slot)
-    return visits.expire(entered, world) if preview.arrives.day > state.day else entered
+    return settle(enter(start, world.calendar, 1, Slot.MORNING), world)
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
@@ -47,7 +41,7 @@ def apply(state: State, command: Command, world: World) -> State:
         case Wait(hours=hours):
             after = spend(state, world.calendar, hours)
         case EndSlot():
-            after = _end_slot(state, world)
+            after = run_end_slot(state, world)[1]
         case WaitFor(target=target):
             after = _wait_for(state, world, target)
         case Next():

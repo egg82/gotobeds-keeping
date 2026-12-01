@@ -22,7 +22,8 @@ def test_a_diagnosis_visit_with_a_due_opens_a_commission_due_in_days_after_today
 
 def test_the_due_is_counted_from_the_day_it_is_met_on_not_from_day_one() -> None:
     w = b.world([(3, b.day_of([], ["d_alt"]))])
-    state = b.to_slot(apply(b.start(w), WaitFor("wed"), w), w, 3, "afternoon")
+    state = b.start(w)
+    assert (state.day, state.slot.value) == (3, "afternoon")
     after = apply(state, Next(), w)
     assert after.ledger == (Open("d_alt", 3 + b.DUE_IN["d_alt"]),)
 
@@ -112,8 +113,7 @@ def test_next_after_the_last_beat_is_nothing_here() -> None:
 
 def test_next_in_a_slot_with_no_beats_of_a_played_day_is_nothing_here() -> None:
     w = b.world([(1, b.day_of(["s_one"]))])
-    afternoon = b.to_slot(b.start(w), w, 1, "afternoon")
-    assert b.refusal(afternoon, Next(), w) == "nothing_here"
+    assert b.refusal(b.place(w, 1, "afternoon"), Next(), w) == "nothing_here"
 
 
 def test_next_never_reads_the_cases() -> None:

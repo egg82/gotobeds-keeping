@@ -3,7 +3,9 @@ worth playing"): the beats a played day places in each slot come to the counter 
 
 The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
 played has no beats in any slot. `State.beat` counts the current slot's beats behind the player and is 0 on entering
-any slot. The beat at the counter is the next one; once all are behind, the counter is empty. A slot the calendar
+any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
+that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
+the counter is empty. A slot the calendar
 closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
@@ -55,6 +57,7 @@ from ..errors import Refused
 from ..slots import spend
 from ..back_room.wall import hang
 from ..content import Reply, Visit
+from ..passing.beat_state import comes
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State
@@ -72,10 +75,23 @@ def _slot_beats(world: World, day: int, slot: Slot) -> tuple[str, ...]:
     return ()
 
 
-def counter(state: State, world: World) -> str | None:
-    """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind."""
+def _at(state: State, world: World) -> tuple[int, str] | None:
+    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now."""
     beats = _slot_beats(world, state.day, state.slot)
-    return beats[state.beat] if state.beat < len(beats) else None
+    return next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+
+
+def counter(state: State, world: World) -> str | None:
+    """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind or none
+    still ahead comes now (a scene whose `when` does not hold is passed over, `passing/beat_state.py`)."""
+    at = _at(state, world)
+    return None if at is None else at[1]
+
+
+def behind(state: State, world: World) -> int:
+    """`State.beat` once the beat at the counter is behind the player."""
+    at = _at(state, world)
+    return state.beat if at is None else at[0] + 1
 
 
 def visit_of(world: World, beat: str) -> Visit | None:
@@ -98,31 +114,32 @@ def go(state: State, world: World, beat: str) -> State:
     return _record(state, beat, "left")
 
 
+def let_go_one(state: State, world: World) -> tuple[str, State] | None:
+    """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
+    at = _at(state, world)
+    return None if at is None else (at[1], replace(go(state, world, at[1]), beat=at[0] + 1))
+
+
 def next_beat(state: State, world: World) -> State:
-    beat = counter(state, world)
-    if beat is None:
+    gone = let_go_one(state, world)
+    if gone is None:
         raise Refused("nothing_here")
-    return replace(go(state, world, beat), beat=state.beat + 1)
-
-
-def beats_ahead(state: State, world: World) -> tuple[str, ...]:
-    """The beats still ahead in the current slot, in order."""
-    return _slot_beats(world, state.day, state.slot)[state.beat:]
+    return gone[1]
 
 
 def let_go_slot(state: State, world: World) -> State:
-    """Every beat still ahead in the current slot goes as by `Next()`."""
-    for beat in beats_ahead(state, world):
-        state = go(state, world, beat)
+    """Every beat still to come in the current slot goes as by `Next()`, one at a time."""
+    while (gone := let_go_one(state, world)) is not None:
+        state = gone[1]
     return state
 
 
 def let_go_day(state: State, world: World) -> State:
-    """Every beat still ahead today, this slot and the later ones, goes as by `Next()`."""
+    """Every beat still to come today, this slot and the later ones, goes as by `Next()`, one at a time."""
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
         for beat in _slot_beats(world, state.day, slot):
-            state = go(state, world, beat)
+            state = go(state, world, beat) if comes(state, world, beat) else state
     return state
 
 
@@ -180,7 +197,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = earn_name(kept(after, world, visit, reply.meets), reply) if reply is not None else after
-    return replace(after, beat=state.beat + 1) if at_counter else after
+    return replace(after, beat=behind(state, world)) if at_counter else after
 
 
 def owed(state: State, visit: str) -> Open | None:
@@ -210,4 +227,4 @@ def trade(state: State, world: World, command: Trade) -> State:
     if price is None:
         raise Refused("not_in_stock")
     after = put(take(after, ((price, 1),)), tuple((x, 1) for x in visit.offers))
-    return replace(_record(after, visit.id, "traded"), beat=state.beat + 1)
+    return replace(_record(after, visit.id, "traded"), beat=behind(state, world))

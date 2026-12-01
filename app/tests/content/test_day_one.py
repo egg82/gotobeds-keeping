@@ -33,11 +33,24 @@ def test_the_shipped_content_has_no_problems() -> None:
     assert LIB.content.visits and LIB.cases
 
 
-def test_day_one_morning_is_bryonys_guided_diagnosis_then_wilfs_eels() -> None:
+def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a_wait() -> None:
     day = LIB.content.days.played[0]
     assert day.day == 1
-    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired", "wilf_eels")
-    assert day.beats[engine.Slot.NIGHT] == ()       # the bible has no back-room job on day one
+    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired",)
+    assert day.beats[engine.Slot.AFTERNOON] == ("sleep_tea_label", "bryony_back_for_tea")
+    assert day.beats[engine.Slot.NIGHT] == ("wilf_eels", "salt_jar_empty")
+    scenes = {s.id: s for s in LIB.content.scenes}
+    assert scenes["sleep_tea_label"].guides_make == "sleep_tea"
+    assert scenes["bryony_back_for_tea"].when == engine.When("bryony_gran_tired", ("owed",))
+    assert (scenes["salt_jar_empty"].when, scenes["salt_jar_empty"].offers_wait) == (engine.When("wilf_eels", ("traded",)), "carter")
+
+
+def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to() -> None:
+    day = next(d for d in LIB.content.days.played if d.day == 4)
+    visit = next(v for v in LIB.content.visits if v.id == "bryony_gran_tired")
+    whens = [next(s for s in LIB.content.scenes if s.id == b).when for b in day.beats[engine.Slot.MORNING]]
+    assert sorted(o for w in whens if w is not None for o in w.states) == sorted(visit.on_outcome)
+    assert all(w is not None and w.beat == visit.id for w in whens)
 
 
 def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
@@ -127,7 +140,11 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("guided", plain(raw()), ("visits[0].request", "guided_without_links")),
     ("trade", herb_bed_eel(raw()), ("visits[1].offers[0]", "not_offered_by")),
     ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),
-    ("placed twice", plant(["days", "played", 0, "night"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
+    ("placed twice", plant(["days", "played", 0, "afternoon"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
+    ("when beat", plant(["scenes", 3, "when", "beat"], "nobody"), ("scenes[3].when.beat", "unknown_id")),
+    ("when state", plant(["scenes", 3, "when", "is"], ["traded"]), ("scenes[3].when.is[0]", "unknown_state")),
+    ("guides make", plant(["scenes", 2, "guides_make"], "nothing"), ("scenes[2].guides_make", "unknown_id")),
+    ("offers wait", plant(["scenes", 4, "offers_wait"], "nobody"), ("scenes[4].offers_wait", "unknown_id")),
     ("unplaced", plant(["days", "unplaced"], []), ("scenes[1]", "unplaced")),
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
 ]

@@ -8,6 +8,7 @@ const base: StateView = {
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [],
   wall: [], night_work: [], trust: [], costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, walked_into_marsh: false },
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
+  offered_wait: null,
 };
 
 const counter = counterFrom(base);

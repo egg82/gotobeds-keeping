@@ -204,6 +204,15 @@ class Rumour:
 
 
 @dataclass(frozen=True)
+class When:
+    """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
+    (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
+    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`)."""
+    beat: str
+    states: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Scene:
     """A story moment away from the counter, or one no customer brings."""
     id: str
@@ -211,20 +220,27 @@ class Scene:
     """The villager ids in the scene."""
     lines: tuple[str, ...]
     source: str
+    when: When | None = None
+    """The scene comes only while this holds; None: always."""
+    guides_make: str | None = None
+    """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
+    offers_wait: str | None = None
+    """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
 
 
 @dataclass(frozen=True)
 class PlayedDay:
     """`beats` maps every slot, each present, to its visit and scene ids in order (read-only). `ends_arc`: the day
-    closes an arc, so a chapter skip may follow it."""
+    closes an arc, so the skip after it ends on its `skip_line`."""
     day: int
     beats: Mapping[Slot, tuple[str, ...]]
     """Visit and scene ids in each slot, in order; every slot is present."""
     ends_arc: bool
-    """The day closes an arc: a chapter skip may follow it (docs/decisions.md, "Every played day is worth playing")."""
+    """The day closes an arc: the days skipped after it end on its `skip_line` (docs/decisions.md, "Every played day is
+    worth playing")."""
     source: str
     skip_line: str | None = None
-    """The line id, in the shop's voice, that a chapter skip after this day ends on; checked content gives one exactly
+    """The line id, in the shop's voice, that the days skipped after this day end on; checked content gives one exactly
     when `ends_arc` is true."""
 
     def __post_init__(self) -> None:

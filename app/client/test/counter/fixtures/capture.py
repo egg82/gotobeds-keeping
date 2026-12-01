@@ -56,7 +56,8 @@ def save(path, body):
 
 END, NEXT = ('end_slot',), ('next',)
 SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'})
-WEEK_TO_DAY_7 = (NEXT, NEXT, END, END, END, NEXT, END, END, END) + (END,) * 12
+WILF = ('trade', {'visit': 'wilf_eels'})
+TO_WILF = (NEXT, END, END)  # Bryony let go, day one's afternoon ended: Wilf is at the counter that night
 
 
 def play(*commands):
@@ -78,30 +79,44 @@ save('diagnosis/fixtures/serve_fizzled', s.do('serve', visit='bryony_gran_tired'
 save('counter/fixtures/served_tonic', play(('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})).last)
 save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
 save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
-save('counter/fixtures/wilf_after_next', play(NEXT).last)
-save('counter/fixtures/empty_counter', play(NEXT, NEXT).last)
-s = play(NEXT, NEXT, END)
+save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
+save('counter/fixtures/empty_counter', play(NEXT).last)
+s = play(NEXT, END)
 save('counter/fixtures/end_slot_result', s.last)
 save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))
-save('counter/fixtures/night_empty_counter', play(NEXT, NEXT, END, END).get('state'))
-save('counter/fixtures/josiah_day_two', play(NEXT, NEXT, END, END, END).last)
-save('counter/fixtures/wait_for_carter_result', play(NEXT, NEXT, END, END, ('wait_for', {'target': 'carter'})).last)
-tea = (SLEEP_TEA, ('trade', {'visit': 'wilf_eels'}), END)
+save('counter/fixtures/night_empty_counter', play(*TO_WILF, NEXT).get('state'))
+save('counter/fixtures/josiah_day_two', play(*TO_WILF, END).last)
+save('make/fixtures/salt_jar_offers_wait', play(*TO_WILF, WILF).last)
+save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, ('wait_for', {'target': 'carter'})).last)
+tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))
 save('make/fixtures/made_tea', play(*tea, ('make', {'recipe': 'sleep_tea'})).last)
 save('make/fixtures/handed_over', play(*tea, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
-eel = (*tea, END, END, ('trade', {'visit': 'josiah_cart'}), END)
+eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
-save('counter/fixtures/walk_scene', play(*WEEK_TO_DAY_7).get('state'))
-day_13 = (*WEEK_TO_DAY_7, NEXT, END, END, END) + (END,) * 15
-s = play(*day_13)
+
+
+def ended_until(s, done):
+    """`s` with the beat at the counter let go, or the slot ended, until `done(state)` holds."""
+    while not done(state := s.get('state')):
+        assert s.do('next' if state['counter'] else 'end_slot')[0] == 200
+    return s
+
+
+at_walk = lambda st: (st['counter'] or {}).get('beat') == 'walk_to_third_post'
+save('counter/fixtures/walk_scene', ended_until(play(), at_walk).get('state'))
+at_13 = lambda st: (st['day'], st['slot']) == (13, 'morning')
+s = ended_until(play(), at_13)
 save('counter/fixtures/state_commission_due_today', s.get('state'))
 save('counter/fixtures/waitable_day_thirteen', s.get('waitable'))
 save('counter/fixtures/schedule/day_thirteen', s.get('schedule'))
 save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=chalk'))
-save('counter/fixtures/wait_for_lapse_result', play(*day_13, ('wait_for', {'target': 'chalk'})).last)
-save('counter/fixtures/end_slot_preview_night_lapse', play(*day_13, END, END).get('end-slot-preview'))
+save('counter/fixtures/wait_for_lapse_result', ended_until(play(), at_13).do('wait_for', target='chalk')[1])
+s = ended_until(play(), at_13)
+s.do('end_slot')
+s.do('end_slot')
+save('counter/fixtures/end_slot_preview_night_lapse', s.get('end-slot-preview'))
 
 
 def at_wat_night():
