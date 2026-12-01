@@ -8,10 +8,13 @@ engine cannot list, so any state); trust can rise by at most each still-possible
 reached; asking cannot be unsaid; the marsh's hold may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
 
+A lapsed calling that stays (`back_room/call.py`) is still owed until its last day.
+
 `gone` names visits supposed to settle unserved: what `standing/ways.py` asks to find the last chance."""
 
 from collections.abc import Iterable
 
+from ..back_room.call import stayed
 from ..content import Visit, When
 from ..counter.visits import slot_beats
 from ..day import ORDER, Slot
@@ -90,6 +93,8 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
 def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
           path: tuple[str, ...]) -> bool:
     now = standing(state, beat)
+    if now == "none" and any(o.visit == beat for o in stayed(state, world)):
+        now = "owed"
     if now not in _UNSETTLED or now in states:
         return now in states
     if beat in gone:

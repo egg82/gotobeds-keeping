@@ -21,7 +21,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "off_book", "asker", "lets_go", "pays",
-                 "credits", "terms"))
+                 "credits", "terms", "stays_until"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -33,10 +33,13 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         night = (works, releases, calls, forgets)
         if sum(x is not None for x in (hands_over, *night)) > 1 or (lets_go is not None and any(night)):
             raise Fault(w, "conflicting_fields")
+        stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
+        if stays_until is not None and calls is None:
+            raise Fault(at(w, "stays_until"), "unknown_field")
         off_book = flag(r["off_book"], at(w, "off_book")) if "off_book" in r else False
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, off_book=off_book, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
     return out

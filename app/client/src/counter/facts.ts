@@ -144,6 +144,11 @@ export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>
   return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
 }
 
+/** "Until Friday night": the last night a lapsed working can be done, by the calendar's own weekday. */
+export function untilNightText(day: Pick<DayView, 'weekday'>): string {
+  return `Until ${capitalise(day.weekday)} night`;
+}
+
 /** "Tue 10 Mar": `dayText` short, for a line that must fit the plaque. */
 export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
   return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}`.trim();

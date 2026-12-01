@@ -1,0 +1,99 @@
+"""The browband First stays callable after its commission lapses (design ruling on #225): Wat leaves the band with the
+shop, so the guided First is on the night listing, with no due day, until day 159's night; calling it records the same
+result an on-time First does, which is what Hob's visit on day 162 waits on. The lapse still stands. Each test walks the
+real lapse from Wat's offer on day 150."""
+import random
+from dataclasses import replace
+
+from gotobeds_app.api.views.bottle import call_work_view
+from gotobeds_app.engine import (
+    SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, when_of,
+)
+from gotobeds_app.engine.passing.reach import possible
+from gotobeds_app.services import shipped
+from gotobeds_app.sim.players import diligent_player
+
+LIB = shipped()
+WORLD = LIB.world()
+BAND = ("water", "honey")
+
+
+def offered() -> State:
+    state = replace(State(seed=1, day=150, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0), trust=(("wat", 3),))
+    return apply(state, Choose("wat_teaches_calling", "wat_teaches"), WORLD)
+
+
+def walk(state: State, until: int) -> State:
+    while state.day < until:
+        state = apply(state, Next() if counter(state, WORLD) else EndSlot(), WORLD)
+    return state
+
+
+def lapsed() -> State:
+    return walk(offered(), 154)
+
+
+def at_night(state: State, day: int) -> State:
+    return replace(state, day=day, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], beat=0)
+
+
+def test_the_lapsed_first_is_listed_with_no_due_day_and_the_lapse_stands() -> None:
+    state = lapsed()
+    assert state.ledger == () and dict(state.results)["wat_teaches_calling"] == "none"
+    [work] = call_work(state, WORLD)
+    assert (work.visit, work.calling, work.due, work.refused) == ("wat_teaches_calling", "wat_browband", None, None)
+
+
+def test_calling_it_late_records_the_on_time_result_hangs_the_ring_and_moves_no_trust() -> None:
+    state = lapsed()
+    after = apply(state, CallBack("wat_teaches_calling", BAND), WORLD)
+    assert dict(after.results)["wat_teaches_calling"] == "browband_called" and call_work(after, WORLD) == ()
+    [band] = [h for h in after.wall if h.ring == "browband"]
+    assert band.due is None and band.called == ("wat_browband", 154) and (154, "calling_back") in after.workings
+    assert after.trust == state.trust and after.ledger == ()
+
+
+def test_the_dog_comes_to_a_player_who_called_late_and_not_to_one_who_never_did() -> None:
+    called = apply(lapsed(), CallBack("wat_teaches_calling", BAND), WORLD)
+    hob = when_of(WORLD, "hob_moss")
+    assert not holds(lapsed(), WORLD, hob) and holds(called, WORLD, hob)
+    assert counter(replace(called, day=162, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], beat=0), WORLD) == "hob_moss"
+
+
+def test_the_working_goes_after_day_159_and_is_refused_off_the_night() -> None:
+    state = lapsed()
+    assert [w.refused for w in call_work(at_night(state, 159), WORLD)] == [None]
+    assert call_work(at_night(state, 160), WORLD) == ()
+    assert [w.refused for w in call_work(replace(state, slot=Slot.MORNING), WORLD)] == ["not_night"]
+
+
+def test_a_visit_never_owed_or_let_go_has_nothing_to_call() -> None:
+    for results in ((), (("wat_teaches_calling", "left"),), (("wat_teaches_calling", "declined"),)):
+        assert call_work(replace(at_night(new_game(1, WORLD), 155), results=results), WORLD) == ()
+
+
+def test_the_night_ends_without_a_skip_while_the_working_stays_and_skips_after_it() -> None:
+    assert lapsed().day == 154 and counter(lapsed(), WORLD) is None
+    after = apply(at_night(lapsed(), 159), EndSlot(), WORLD)
+    assert after.day > 160
+
+
+def test_the_dog_stays_reachable_while_it_can_be_called_and_not_after() -> None:
+    state = lapsed()
+    hob = when_of(WORLD, "hob_moss")
+    assert possible(state, WORLD, hob) and possible(at_night(state, 159), WORLD, hob)
+    assert not possible(at_night(state, 160), WORLD, hob)
+
+
+def test_a_diligent_player_whose_first_lapsed_calls_it() -> None:
+    command = diligent_player(at_night(lapsed(), 156), LIB, WORLD, random.Random(1))
+    assert isinstance(command, CallBack) and command.visit == "wat_teaches_calling"
+
+
+def test_the_view_names_the_patron_and_no_due_day_for_the_lapsed_first() -> None:
+    [view] = call_work_view(lapsed(), WORLD)
+    assert (view.villager.id, view.due) == ("wat", None)
+    assert view.stays_until is not None and view.stays_until.day == 159
+    assert view.stays_until.weekday == "friday"  # day 150 is Wed 1 Jul (docs/year.md)
+    [owed] = call_work_view(offered(), WORLD)
+    assert owed.villager.id == "wat" and owed.due is not None and owed.stays_until is None

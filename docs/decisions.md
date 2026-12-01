@@ -765,10 +765,20 @@ because it was hers, since a calling back works only on what the asker loves. It
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
 case, as on every content entry).
 
+The First stays callable after its commission lapses (design ruling on #225: Wat leaves the band with you). The lapse
+costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
+due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
+the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
+(`back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
+stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
+shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
+and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
+the wall shows.
+
 The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, went into the fen after a strayed heifer.
 Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
 `when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
-used the bottle, and a minigame's first use is simple and fully guided). Hob is a regular, and regulars offer no terms
+used the bottle, and a minigame's first use is simple and fully guided; a lapsed First can still be called late, above). Hob is a regular, and regulars offer no terms
 ("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call, honey over
 it and salt as the distractor, as in the First, with sundew beneath and the one-step sundew teach. Narrowing waits for
 the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the

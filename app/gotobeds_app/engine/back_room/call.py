@@ -15,7 +15,12 @@ the visit concludes as a threading's does (`counter/visits.py`, `concluded`), it
 
 `call_work(state, world)` lists every commission owed a calling back, in ledger order, with what sealing it costs and
 why `CallBack` would be refused before the bottle is read. It is the listing the page offers and the bottle's seal
-preview: `years` is `keeping_price`, the same function `CallBack` pays by."""
+preview: `years` is `keeping_price`, the same function `CallBack` pays by.
+
+A reply with `stays_until` keeps its calling on the listing after the commission lapses (design ruling on #225: Wat
+leaves the band with you), through that day's night, with no due day (`CallWork.due` None). The lapse stands: the
+visit's result is `"none"` until the calling is made, the patron's promise stays broken, and a call made then moves no
+trust and pays nothing; it records the case's outcome as an on-time one does, which is what later visits key on."""
 
 from dataclasses import dataclass, replace
 
@@ -38,7 +43,10 @@ class CallWork:
     """The calling case to play."""
     ring: str
     """The ring a calling back hangs on the wall."""
-    due: int
+    due: int | None
+    """The last day it may be done; None for a lapsed commission that stays (`Reply.stays_until`)."""
+    stays_until: int | None
+    """For a lapsed commission that stays, the last day (its night) it can still be called; None otherwise."""
     hours: int
     years: int
     """What sealing it costs: the next keeping's price."""
@@ -46,12 +54,30 @@ class CallWork:
     """Why `CallBack` would be refused before the bottle is read, or None."""
 
 
-def _owed(state: State, visit: str) -> Open | None:
-    return next((o for o in state.ledger if o.visit == visit and o.calls is not None), None)
+def staying(state: State, world: World, day: int) -> tuple[Open, ...]:
+    """The lapsed commissions still callable on `day` (today, or the day about to be entered): the visit's last result
+    is `"none"`, or its commission falls due before `day`, and a reply of it has `stays_until` on or after `day`. None
+    is on the ledger as `day` begins; `due` is `day`."""
+    lapsing = {o.visit: o.outcome for o in state.ledger if o.due < day}
+    on = {o.visit for o in state.ledger if o.due >= day}
+    return tuple(Open(v.id, day, outcome=key, calls=r.calls)
+                 for v in world.content.visits if state.ending is None and v.id not in on
+                 for key, r in v.on_outcome.items()
+                 if r.stays_until is not None and day <= r.stays_until
+                 and (lapsing.get(v.id) == key or next((x for b, x in reversed(state.results) if b == v.id), "") == "none"))
+
+
+def stayed(state: State, world: World) -> tuple[Open, ...]:
+    return staying(state, world, state.day)
+
+
+def _owed(state: State, world: World, visit: str) -> Open | None:
+    both = (*(o for o in state.ledger if o.calls is not None), *stayed(state, world))
+    return next((o for o in both if o.visit == visit), None)
 
 
 def _start(state: State, world: World, visit: str) -> tuple[Open, State]:
-    entry = _owed(state, visit)
+    entry = _owed(state, world, visit)
     if entry is None:
         raise Refused("no_calling")
     return entry, spend_night(state, world)
@@ -65,10 +91,19 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
     return None
 
 
+def _listed(state: State, world: World, o: Open, calling: str, due: int | None, stays: int | None = None) -> CallWork:
+    return CallWork(o.visit, calling, world.callings[calling].ring, due, stays, NIGHT_WORK_HOURS, keeping_price(state),
+                    _refusal(state, world, o.visit))
+
+
+def _stays_until(world: World, o: Open) -> int | None:
+    visit = visit_of(world, o.visit)
+    return None if visit is None or o.outcome is None else visit.on_outcome[o.outcome].stays_until
+
+
 def call_work(state: State, world: World) -> tuple[CallWork, ...]:
-    return tuple(CallWork(o.visit, o.calls, world.callings[o.calls].ring, o.due, NIGHT_WORK_HOURS, keeping_price(state),
-                          _refusal(state, world, o.visit))
-                 for o in state.ledger if o.calls is not None)
+    return (*(_listed(state, world, o, o.calls, o.due) for o in state.ledger if o.calls is not None),
+            *(_listed(state, world, o, o.calls, None, _stays_until(world, o)) for o in stayed(state, world) if o.calls is not None))
 
 
 def _hang(state: State, world: World, ring_id: str, calling: str) -> State:
@@ -87,8 +122,9 @@ def call_back(state: State, world: World, command: CallBack) -> State:
     after = take(after, tuple((i, 1) for i in done.uses))
     after = _hang(pay_calling_back(after), world, case.ring, calling)
     visit = visit_of(world, entry.visit)
-    if visit is not None and entry.outcome is not None:
-        after = concluded(after, world, visit, visit.on_outcome[entry.outcome])
-    after = terms.pay(after, world, entry)
+    if entry in state.ledger:
+        if visit is not None and entry.outcome is not None:
+            after = concluded(after, world, visit, visit.on_outcome[entry.outcome])
+        after = terms.pay(after, world, entry)
     return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
                    results=(*after.results, (entry.visit, done.outcome)))
