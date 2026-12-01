@@ -9,7 +9,8 @@ entry:    {"id", "about": {"ingredient": id} | {"villager": id} (exactly one key
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
            "learned"?: learned, "closes"?: entry id, "source"}
 learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]}   (as a scene's `when`)
-        | {"used": ingredient id}   (the first time making something uses it up)
+        | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
+        | {"recipe": recipe id}      (the first time making it is committed, stopped or not: a fact about the recipe)
 ```
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
@@ -21,7 +22,7 @@ from typing import Any
 
 from ..fields import Fault, at, choice, faults_as, listed, obj, text, unique
 from .error import ContentFormatError, source
-from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Tag, Used
+from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Made, Tag, Used
 from .model_when import When
 from .parse_visits import when_from_data
 
@@ -34,12 +35,15 @@ def _about(data: Any, where: str) -> tuple[str, str]:
     return kind, text(o[kind], at(where, kind))
 
 
-def _learned(data: Any, where: str) -> When | Used:
-    head = obj(data, where, (), ("used", "beat", "trust", "is"))
-    if "used" not in head:
-        return when_from_data(data, where)
-    o = obj(data, where, ("used",))
-    return Used(text(o["used"], at(where, "used")))
+def _learned(data: Any, where: str) -> When | Used | Made:
+    head = obj(data, where, (), ("used", "recipe", "beat", "trust", "is"))
+    if "used" in head:
+        o = obj(data, where, ("used",))
+        return Used(text(o["used"], at(where, "used")))
+    if "recipe" in head:
+        o = obj(data, where, ("recipe",))
+        return Made(text(o["recipe"], at(where, "recipe")))
+    return when_from_data(data, where)
 
 
 def _entry(data: Any, where: str) -> Entry:

@@ -100,6 +100,9 @@ class State:
     (`standing/known.py`). Never removed. An entry with no `learned` is on the page from the start and is not listed."""
     used: tuple[tuple[str, int], ...] = ()
     """(ingredient id, day) for each ingredient the first time making something used it up, in that order."""
+    tried: tuple[tuple[str, int], ...] = ()
+    """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
+    input stopped it, in that order (`standing/known.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

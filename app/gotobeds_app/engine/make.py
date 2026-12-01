@@ -11,7 +11,7 @@ one counter remedy.
 - `not_in_stock`: some input is held fewer times than the recipe takes.
 
 Otherwise it spends `hours` and takes every input from stock, recording each input it uses up on `State.used` the
-first time (`standing/known.py`), then puts one `makes` remedy in stock, except when any
+first time and the recipe on `State.tried` (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
 says (`stopped` is true). Whether it is stopped keys on the `kept` field alone.
@@ -22,7 +22,7 @@ from .content import Recipe
 from .day import ORDER, Slot
 from .errors import Refused
 from .slots import spend
-from .standing.known import use
+from .standing.known import tried, use
 from .state import State
 from .stock import put, take
 from .world import World
@@ -53,7 +53,7 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("wrong_slot")
     after = take(spend(state, world.calendar, recipe.hours), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
-    after = use(after, tuple(x for x, _ in recipe.inputs if x not in kept))
+    after = tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id)
     if stopped(world, recipe):
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
     return put(after, ((recipe.makes, 1),))

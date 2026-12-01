@@ -29,7 +29,8 @@ class EntryView(BaseModel):
     written: DayView | None
     """The day it was written; None for an entry on the page from the start."""
     who: PersonView | None
-    """Whose visit or scene, or whose trust, wrote it; None when it was on the page from the start or learned by use."""
+    """Whose visit or scene, or whose trust, wrote it; None when it was on the page from the start, or learned by using an
+    ingredient or making a recipe."""
     closed_by: str | None
     """The id of a written entry on this page that crosses this guess out or answers this gap; None while it stands."""
 
@@ -59,7 +60,7 @@ class GrimoireView(BaseModel):
     """Every villager the save has met, by name."""
 
 
-def _who(world: engine.World, learned: engine.When | engine.Used | None) -> PersonView | None:
+def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | None) -> PersonView | None:
     if not isinstance(learned, engine.When):
         return None
     if learned.trust is not None:

@@ -92,3 +92,27 @@ def test_replay_writes_the_same_grimoire() -> None:
     state = vb.do(vb.start(w), w, *log)
     assert written(state) == ["salted", "cured"]
     assert replay(1, log, w).learned == state.learned
+
+
+def test_making_records_each_recipe_once_dated_stopped_or_not() -> None:
+    w = gb.world()
+    kept = apply(vb.start(w), Make("r_kept"), w)
+    assert kept.tried == (("r_kept", 1),)
+    both = apply(apply(kept, Make("r_tonic"), w), Make("r_kept"), w)
+    assert both.tried == (("r_kept", 1), ("r_tonic", 1))
+
+
+def test_a_recipe_entry_is_written_by_the_first_make_even_one_a_kept_input_stops() -> None:
+    w = gb.world(gb.entry("kept_fact", {"recipe": "r_kept"}, about="fern"), gb.entry("tonic_fact", {"recipe": "r_tonic"}))
+    start = vb.start(w)
+    assert written(start) == []
+    assert apply(start, Make("r_kept"), w).learned == (("kept_fact", 1),)
+
+
+def test_a_recipe_is_dated_the_day_it_is_first_made() -> None:
+    w = gb.world()
+    state = vb.start(w)
+    while state.day == 1:
+        state = apply(state, EndSlot(), w)
+    assert state.day > 1 and state.slot.value in ("morning", "afternoon")
+    assert apply(state, Make("r_tonic"), w).tried == (("r_tonic", state.day),)

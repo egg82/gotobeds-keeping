@@ -21,7 +21,9 @@ assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers']);
 const salt = salted[0]!.pages.find((p) => p.id === 'salt')!;
 assert.equal(salt.tags, 'binding (learned by use, Tue)');
 const eel = salted[0]!.pages.find((p) => p.id === 'cold_eel')!;
-assert.deepEqual(eel.lines.map((l) => [l.state, l.note]), [['held', 'Wilf, Mon'], ['open', 'open']]);
+assert.deepEqual(eel.lines.map((l) => [l.id, l.state, l.note]),
+  [['eel_step', 'held', 'Wilf, Mon'], ['eel_why', 'open', 'open'], ['eel_salted', 'held', 'Tue']],
+  'salting the eel writes its entry, dated, with nobody to name');
 const bryony = salted[1]!.pages.find((p) => p.id === 'bryony')!;
 assert.ok(bryony.book !== null && bryony.book.history.length > 0, 'the account-book page is on her grimoire page');
 assert.equal(bryony.art?.kind, 'faces');

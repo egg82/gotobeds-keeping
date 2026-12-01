@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, When, Used, content_from_data, grimoire_from_data
+from gotobeds_app.engine import ContentFormatError, Made, When, Used, content_from_data, grimoire_from_data
 
 from tests.grimoire_contract import build as gb
 
@@ -22,12 +22,13 @@ def one(**changes: Any) -> dict[str, Any]:
 def test_an_entry_parses_with_its_page_hand_kind_and_learned() -> None:
     g = grimoire_from_data({"tags": gb.TAGS, "entries": [
         gb.entry("a"), gb.entry("b", {"beat": "d_plain", "is": ["cured_a"]}, kind="guess"),
-        gb.entry("c", {"trust": "wilf", "is": ["close"]}, closes="b"), gb.entry("d", {"used": "salt"})]})
-    a, b, c, d = g.entries
+        gb.entry("c", {"trust": "wilf", "is": ["close"]}, closes="b"), gb.entry("d", {"used": "salt"}),
+        gb.entry("e", {"recipe": "r_tonic"})]})
+    a, b, c, d, e = g.entries
     assert (a.about, a.hand, a.kind, a.learned, a.closes) == (("ingredient", "salt"), "mine", "fact", None, None)
     assert b.learned == When("d_plain", ("cured_a",)) and b.kind == "guess"
     assert c.learned == When(None, ("close",), trust="wilf") and c.closes == "b"
-    assert d.learned == Used("salt")
+    assert d.learned == Used("salt") and e.learned == Made("r_tonic")
     assert [t.id for t in g.tags] == ["warming", "binding"]
 
 
@@ -39,6 +40,8 @@ def test_an_entry_parses_with_its_page_hand_kind_and_learned() -> None:
     ({"kind": "rumour"}, "grimoire.entries[0].kind", "bad_value"),
     ({"text": ""}, "grimoire.entries[0].text", "bad_type"),
     ({"learned": {"used": "salt", "is": ["x"]}}, "grimoire.entries[0].learned.is", "unknown_field"),
+    ({"learned": {"recipe": "r_tonic", "is": ["x"]}}, "grimoire.entries[0].learned.is", "unknown_field"),
+    ({"learned": {"recipe": ""}}, "grimoire.entries[0].learned.recipe", "bad_type"),
     ({"learned": {"beat": "d", "trust": "w", "is": ["x"]}}, "grimoire.entries[0].learned", "conflicting_fields"),
     ({"learned": {"beat": "d", "is": []}}, "grimoire.entries[0].learned.is", "bad_value"),
     ({"closes": 3}, "grimoire.entries[0].closes", "bad_type"),

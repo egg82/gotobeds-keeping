@@ -17,8 +17,15 @@ class Tag:
 
 @dataclass(frozen=True)
 class Used:
-    """Learned the first time making something uses up `ingredient`."""
+    """Learned the first time making something uses up `ingredient`: what an entry about the ingredient keys on."""
     ingredient: str
+
+
+@dataclass(frozen=True)
+class Made:
+    """Learned the first time making `recipe` is committed, whether or not it made anything: what an entry about the
+    recipe keys on (a kept input stops it, and that is worth writing down too)."""
+    recipe: str
 
 
 @dataclass(frozen=True)
@@ -31,7 +38,7 @@ class Entry:
     kind: str
     """`"fact"`, `"guess"` or `"gap"` (an open question)."""
     text: str
-    learned: When | Used | None
+    learned: When | Used | Made | None
     """When it is written; None: on the page from the start."""
     closes: str | None
     """An earlier guess this entry crosses out, or gap it answers."""

@@ -66,3 +66,8 @@ def test_closes_names_an_earlier_guess_or_gap_on_the_same_page_from_a_written_en
     ) == [("grimoire.entries[3].closes", "unknown_id"), ("grimoire.entries[4].closes", "cannot_close"),
           ("grimoire.entries[5].closes", "cannot_close"), ("grimoire.entries[6].closes", "cannot_close"),
           ("grimoire.entries[7].closes", "cannot_close")]
+
+
+def test_learned_on_a_recipe_names_a_recipe() -> None:
+    assert problems(gb.entry("a", {"recipe": "r_kept"}), gb.entry("b", {"recipe": "r_ghost"})) == [
+        ("grimoire.entries[1].learned.recipe", "unknown_id")]
