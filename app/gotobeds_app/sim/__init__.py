@@ -5,7 +5,8 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   refused ones too) or `"diligent"` (hands over what is owed when it can, makes an owed remedy it lacks, and serves
   every commission with a winning answer). A `Run` holds the command log, the
   final state, the `Readout` and its `Failure`s, each with the seed, player and log that reproduce it.
-- `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused).
+- `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused), diagnosis and
+  ring threading alike; a threading's guided First plays through one allowed action at a time.
 - Invariants checked while playing: a wait's and an end of slot's preview comes true; an accepted make spends the
   hours its listed recipe showed and leaves a kept input's stock as it was; every calendar date shown holds;
   the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
@@ -14,7 +15,7 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, both players, to day D (default: the day after
   the last played day), prints logfmt readouts and exits 1 on a violation.
 
-Imports the engine, the content loader and the diagnosis solver through their public entry points; nothing imports it.
+Imports the engine, the content loader and the minigame solvers through their public entry points; nothing imports it.
 """
 
 from .cases import check_cases

@@ -19,7 +19,7 @@ LIB = load_content()
 
 
 def raw() -> dict[str, Any]:
-    return {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in (*engine.CONTENT_KINDS, "cases")}
+    return {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in (*engine.CONTENT_KINDS, "cases", "threadings")}
 
 
 def problems(data: dict[str, Any]) -> list[tuple[str, str]]:

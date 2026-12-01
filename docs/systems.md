@@ -42,10 +42,10 @@ One pure rules module each, its solver beside it; each case is data (pieces, goa
 |---|---|---|---|
 | Diagnosis chart | reading a customer's symptoms off a feature table | `app/gotobeds_app/minigames/diagnosis/`; the public table the page gets, `app/gotobeds_app/content/tables.py`; the surface, `app/client/src/diagnosis/`, whose live reading mirrors the rules and is checked against readings the Python rules generate (`app/tests/minigames/diagnosis/test_client_readings.py`) | Rules + solver; conditions by features, each mark rules conditions out, one true condition per case; each remedy carries an authored `outcome` id content keys on, and winners must differ in it. No costs of its own |
 | Witch bottle | a calling back: layers acting on the layer beneath | | Rules + solver |
-| Ring threading | a keeping: charms acting on their neighbours | | Rules + solver |
-| Unthreading | a releasing: a cascade of removals from a ring | | Rules + solver |
+| Ring threading | a keeping: charms acting on their neighbours | `app/gotobeds_app/minigames/ring/`; cases in `app/gotobeds_app/content/data/threadings.json`, loaded as `Library.threadings` | Rules + solver; places filled from offered charms, the reading is who sits beside whom (rings counted once per turning and flipping), and each holding verdict carries an authored `outcome` id a commission reads; a cost in years, paid only by a ring that holds. Its guided First is data on the case, checked by the solver |
+| Unthreading | a releasing: a cascade of removals from a ring | | Rules + solver; extends `minigames/ring/`, sharing its reading |
 | Forgetting | fire spreading through a bound bundle | | Rules + solver |
-| Guided first puzzle | one allowed action per step, and why | `app/client/src/diagnosis/guide/` | Data. A lesson script per minigame over its real controls (`decisions.md`, "Minigames teach by trying, not by text") |
+| Guided first puzzle | one allowed action per step, and why | `app/client/src/diagnosis/guide/`; ring threading's on its case (`app/gotobeds_app/minigames/ring/guide.py`) | Data. A lesson script per minigame over its real controls (`decisions.md`, "Minigames teach by trying, not by text") |
 
 ## Content
 
