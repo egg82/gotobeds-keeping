@@ -54,9 +54,9 @@ def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
     return SpeakerView(kind="villager", id=villager.id, name=villager.name)
 
 
-def line_view(content: engine.Content, line_id: str) -> LineView:
-    """The line with this id; the content checks guarantee every id a beat names exists."""
+def line_view(content: engine.Content, line_id: str, state: engine.State) -> LineView:
+    """The line with this id, as it reads for the player of `state`; the content checks guarantee every id a beat names exists."""
     line = next(ln for ln in content.lines if ln.id == line_id)
-    spans = [SpanView(text=s.text, cue=s.cue, points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
+    spans = [SpanView(text=engine.said(state, s), cue=s.cue, points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
              for s in line.spans]
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans)

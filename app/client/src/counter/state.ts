@@ -14,7 +14,8 @@ import { drawCounter } from './scene';
 import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
-import { counterFrom, type Counter } from './facts';
+import { counterFrom, needsName, type Counter } from './facts';
+import { NameSheet } from './name/sheet';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { talkFor, type Item } from './talk/talk';
@@ -54,8 +55,13 @@ export class CounterState implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
   }
 
+  /** The counter as drawn: a save still waiting for its player's name shows an empty room, no visitor yet. */
+  private shown(): Counter | null {
+    return this.counter !== null && needsName(this.counter) ? null : this.counter;
+  }
+
   private reading(): Reading {
-    return { talk: talkFor(this.counter?.visit ?? null, this.replies), index: this.index, message: this.message };
+    return { talk: talkFor(this.shown()?.visit ?? null, this.replies), index: this.index, message: this.message };
   }
 
   private hands() {
@@ -100,11 +106,14 @@ export class CounterState implements PageState {
     const room = this.room;
     if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
     if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
+    if (loaded.kind === 'counter' && needsName(loaded.counter)) {
+      this.stack.push(new NameSheet(this.stack, loaded.counter, (k, p, c) => this.send(k, p, c)));
+    }
   }
 
   /** Draws the whole room from the current counter and reading. */
   private show(doc: Document, layer: HTMLElement): void {
-    this.room = drawCounter(doc, this.counter, this.reading(), this.hands());
+    this.room = drawCounter(doc, this.shown(), this.reading(), this.hands());
     layer.replaceChildren(this.room);
   }
 
@@ -112,7 +121,7 @@ export class CounterState implements PageState {
   private redrawVisitor(): void {
     const room = this.room;
     if (room === undefined) return;
-    refresh(room, drawParts(room.ownerDocument, this.counter, this.reading(), this.hands()));
+    refresh(room, drawParts(room.ownerDocument, this.shown(), this.reading(), this.hands()));
   }
 
   private send(kind: string, payload: Record<string, string>, control: HTMLElement): void {
@@ -145,7 +154,7 @@ export class CounterState implements PageState {
   }
 
   private advance(): void {
-    this.index = Math.min(this.index + 1, talkFor(this.counter?.visit ?? null, this.replies).items.length - 1);
+    this.index = Math.min(this.index + 1, talkFor(this.shown()?.visit ?? null, this.replies).items.length - 1);
     this.redrawVisitor();
   }
 

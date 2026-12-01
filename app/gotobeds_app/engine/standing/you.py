@@ -1,0 +1,55 @@
+"""The player's own name and how lines refer to them (docs/systems.md, "Commands"; the story bible's "You and Ebba").
+
+`Name(name, gender)` is the save's first command: the player is at turn 0 and has no name yet, or it is refused
+`not_at_start`. The name is 1 to `NAME_MAX` characters, letters of any script with the marks that go on them, and
+single spaces, apostrophes, hyphens and full stops between them: `bad_name` otherwise. `gender` is one of `GENDERS`,
+else `bad_gender`.
+
+Until the first off-book remedy is sold (a concluding reply with `off_book`), the regulars call the player by what a
+span's authored `text` says ("Ebba's one"); from then on a span with `you` says the player's own name, or a pronoun
+by their gender. A span with no `you` is never touched."""
+
+import unicodedata
+from dataclasses import replace
+
+from ..commands import Name
+from ..content import Reply, Span
+from ..errors import Refused
+from ..state import State
+
+NAME_MAX = 24
+GENDERS = ("she", "he", "they")
+PRONOUNS = {"she": ("she", "her", "her"), "he": ("he", "him", "his"), "they": ("they", "them", "their")}
+_JOINERS = " '’-."
+
+
+def valid_name(name: str) -> bool:
+    if not 0 < len(name) <= NAME_MAX or not unicodedata.category(name[0]).startswith("L"):
+        return False
+    if "  " in name or name[-1] == " ":
+        return False
+    return all(ch in _JOINERS or unicodedata.category(ch)[0] in "LM" for ch in name)
+
+
+def name_player(state: State, command: Name) -> State:
+    if state.turn != 0 or state.name is not None:
+        raise Refused("not_at_start")
+    if not valid_name(command.name):
+        raise Refused("bad_name")
+    if command.gender not in GENDERS:
+        raise Refused("bad_gender")
+    return replace(state, name=command.name, gender=command.gender)
+
+
+def earn_name(state: State, reply: Reply) -> State:
+    """`state` after a reply concluded: the first off-book one earns the player their name."""
+    return replace(state, earned_name=True) if reply.off_book and not state.earned_name else state
+
+
+def said(state: State, span: Span) -> str:
+    """What `span` says for this player."""
+    if span.you is None or state.name is None or state.gender is None:
+        return span.text
+    if span.you == "address":
+        return state.name if state.earned_name else span.text
+    return PRONOUNS[state.gender][("subject", "object", "possessive").index(span.you)]

@@ -748,6 +748,7 @@ export interface components {
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
+            you: components["schemas"]["YouView"];
         };
         /**
          * StepView
@@ -890,6 +891,20 @@ export interface components {
         WaitablesView: {
             /** Items */
             items: components["schemas"]["WaitableView"][];
+        };
+        /**
+         * YouView
+         * @description The player as the save knows them, and what a `name` command accepts.
+         */
+        YouView: {
+            /** Name */
+            name: string | null;
+            /** Gender */
+            gender: string | null;
+            /** Genders */
+            genders: string[];
+            /** Name Max */
+            name_max: number;
         };
         /** PieceView */
         gotobeds_app__api__case_routes__PieceView: {

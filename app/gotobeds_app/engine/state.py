@@ -62,6 +62,13 @@ class State:
     wall: tuple[Hung, ...] = ()
     """The rings on the back-room wall, in the order they were hung (`back_room/wall.py`)."""
 
+    name: str | None = None
+    """The player's own name, set once by the save's first command (`standing/you.py`); None until then."""
+    gender: str | None = None
+    """`"she"`, `"he"` or `"they"`: how lines refer to the player; set with `name`."""
+    earned_name: bool = False
+    """The first off-book remedy has been sold: from here lines may call the player by `name`."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

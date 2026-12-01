@@ -37,13 +37,18 @@ recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours
              "source"}   unchanged: the shop's line when an input is kept, so nothing is made
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
-  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn"}   cue: a portrait beat at this span
+  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn",
+             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat at this span; you: the
+             span refers to the player, and says `text` until the player has earned their name ("address") or has a
+             gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
 visit:      {"id", "villager", "kind", "source", ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
-                                                         "promised"?: line id, "works"?: ring id}}
+                                                         "promised"?: line id, "works"?: ring id,
+                                                         "off_book"?: bool (default false; the remedy is not in
+                                                         Ebba's book: the first one sold earns the player's name)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
                                     that ring at night, when `line` is said; promised: said at that serve),

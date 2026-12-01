@@ -79,7 +79,7 @@ def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerV
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
-    line = None if preview.skip_line is None else line_view(world.content, preview.skip_line)
+    line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses],
@@ -94,7 +94,7 @@ def passing(before: engine.State, command: engine.Command, world: engine.World) 
     if not isinstance(command, engine.EndSlot):
         return [], []
     preview = engine.preview_end_slot(before, world)
-    line = [] if preview.skip_line is None else [line_view(world.content, preview.skip_line)]
+    line = [] if preview.skip_line is None else [line_view(world.content, preview.skip_line, before)]
     return [day_view(d) for d in preview.skipped], line
 
 

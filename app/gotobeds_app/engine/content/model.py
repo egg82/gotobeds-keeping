@@ -84,6 +84,9 @@ class Span:
     points_at: tuple[Piece, ...]
     cue: str | None
     """A portrait beat shown as this span is read (`"yawn"`), or None."""
+    you: str | None = None
+    """How this span refers to the player (`"address"`, `"subject"`, `"object"` or `"possessive"`), or None for plain
+    text; `text` is what it says until the player has a name and gender to say instead (`standing/you.py`)."""
 
 
 @dataclass(frozen=True)
@@ -120,6 +123,9 @@ class Reply:
     works: str | None = None
     """The ring this diagnosis owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
     `hands_over` and `works` is set."""
+    off_book: bool = False
+    """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
+    own name (`standing/you.py`)."""
 
 
 @dataclass(frozen=True)

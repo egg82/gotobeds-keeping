@@ -55,6 +55,7 @@ from .slots import spend
 from .back_room.wall import hang
 from .content import Reply, Visit
 from .standing.patrons import broken, kept
+from .standing.you import earn_name
 from .state import Open, State
 from .stock import put, take
 from .world import World
@@ -173,7 +174,7 @@ def serve(state: State, world: World, command: Serve) -> State:
         after = _owe(after, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
-        after = kept(after, world, visit, reply.meets) if reply is not None else after
+        after = earn_name(kept(after, world, visit, reply.meets), reply) if reply is not None else after
     return replace(after, beat=state.beat + 1) if at_counter else after
 
 
@@ -189,7 +190,10 @@ def hand_over(state: State, world: World, command: HandOver) -> State:
     after = take(state, ((entry.owes, 1),))
     after = replace(_record(after, entry.visit, entry.outcome), ledger=tuple(o for o in state.ledger if o is not entry))
     visit = visit_of(world, entry.visit)
-    return kept(after, world, visit, visit.on_outcome[entry.outcome].meets) if visit is not None else after
+    if visit is None:
+        return after
+    reply = visit.on_outcome[entry.outcome]
+    return earn_name(kept(after, world, visit, reply.meets), reply)
 
 
 def trade(state: State, world: World, command: Trade) -> State:

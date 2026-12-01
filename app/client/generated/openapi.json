@@ -2243,6 +2243,9 @@
           },
           "costs": {
             "$ref": "#/components/schemas/CostsView"
+          },
+          "you": {
+            "$ref": "#/components/schemas/YouView"
           }
         },
         "type": "object",
@@ -2266,7 +2269,8 @@
           "wall",
           "night_work",
           "trust",
-          "costs"
+          "costs",
+          "you"
         ],
         "title": "StateView"
       },
@@ -2655,6 +2659,52 @@
           "items"
         ],
         "title": "WaitablesView"
+      },
+      "YouView": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender"
+          },
+          "genders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genders"
+          },
+          "name_max": {
+            "type": "integer",
+            "title": "Name Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "gender",
+          "genders",
+          "name_max"
+        ],
+        "title": "YouView",
+        "description": "The player as the save knows them, and what a `name` command accepts."
       },
       "gotobeds_app__api__case_routes__PieceView": {
         "properties": {

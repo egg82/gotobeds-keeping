@@ -11,6 +11,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
     Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
     HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`visits.py`).
+    Name(name, gender)  ("name", {"name": str, "gender": str}): the player's own name and gender, the save's first
+                 command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
@@ -70,7 +72,13 @@ class Thread:
     charms: tuple[str, ...]
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread
+@dataclass(frozen=True)
+class Name:
+    name: str
+    gender: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Name
 type Payload = dict[str, object]
 
 
@@ -94,6 +102,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "hand_over", {"visit": visit}
         case Thread(visit=visit, charms=charms):
             return "thread", {"visit": visit, "charms": list(charms)}
+        case Name(name=name, gender=gender):
+            return "name", {"name": name, "gender": gender}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -163,4 +173,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "charms"}:
             raise Refused("bad_payload")
         return Thread(_str(payload, "visit"), _strs(payload, "charms"))
+    if kind == "name":
+        if set(payload) != {"name", "gender"}:
+            raise Refused("bad_payload")
+        return Name(_str(payload, "name"), _str(payload, "gender"))
     raise Refused("unknown_command")
