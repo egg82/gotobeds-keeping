@@ -6,7 +6,7 @@ content loader refuses the same placement before play (`content/deadline_checks.
 from gotobeds_app.content.deadline_checks import acting_slots, closed_through
 from gotobeds_app.engine import Slot, State, World, holds_through
 
-from .violation import DEADLINE_CLOSED, Violation
+from ..violation import DEADLINE_CLOSED, Violation
 
 
 def check_deadlines(state: State, world: World) -> list[Violation]:
