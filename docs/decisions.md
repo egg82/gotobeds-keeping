@@ -205,11 +205,13 @@ them through the game's own rules once the patron arcs exist.
 ## A keeping slackens, then gives way
 
 A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until
-the day its paid year ends, the ring's own date, then slack for seven days, its due day first; renewed in that week, it
-is due when its date next comes round, and left unrenewed it gives way as the eighth day begins. A ring hung by a visit
+the day its paid year ends, the ring's own date, then slack for four days, its due day first; renewed in those days, it
+is due when its date next comes round, and left unrenewed it gives way as the fifth day begins. A ring hung by a visit
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
 (Mother Sedge's). A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. The seven days are a starting number, tuned by play.
+tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+"renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
+ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply where it happens, as a field. Both endings are recorded on

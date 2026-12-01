@@ -20,8 +20,9 @@ from ..content import Ring, Visit
 from ..state import Hung, State
 from ..world import World
 
-SLACK_DAYS = 7
-"""Days a ring hangs slack, its due day first, before it gives way: a tuning placeholder, not yet playtested."""
+SLACK_DAYS = 4
+"""Days a ring hangs slack, its due day first, before it gives way: a tuning number under #64, not yet playtested. Any
+four days hold one of Josiah's cart days, so a renewal's ingredient can always arrive in time."""
 
 
 def ring_of(world: World, ring_id: str) -> Ring:
