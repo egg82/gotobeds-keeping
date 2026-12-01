@@ -8,8 +8,7 @@ decides flavour only" and "Time is spent, never raced"). Callers import from `go
 `CalendarFormatError(where, reason)`: `calendar_parse.py`; the app's data file and loader: `gotobeds_app.content`).
 It is passed to `new_game`, `apply` and `replay` explicitly; the engine holds no calendar of its own, and replaying a log
 under a different calendar may give a different state or a refusal. Game day 1 is `calendar.first_day`; later days are
-consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day
-reports.
+consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day reports.
 
 `calendar.facts(day) -> DayFacts` is a pure function of the calendar and the day number (>= 1). Its fields: `day`,
 `month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
@@ -48,15 +47,13 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   on its own: `wait.py`). Nothing but the day, slot, hours and turn changes, except
   what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
-  (`played_day_between` included)
-  and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
+  (`played_day_between` included) and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
   for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`, and the rings giving way: `back_room/wall.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
   `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
-  gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same
-  code.
+  gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same code.
 - `preview_end_slot(state, world) -> EndSlotPreview` says what `EndSlot()` would do and changes nothing (`end_slot.py`):
   `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a
   deadline opens a commission due on `due`; any other visit leaves; a scene goes unseen), `hours_unspent` the hours
@@ -66,8 +63,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   step, `marsh/figure.py`; `WaitPreview.passing` too). `apply` of `EndSlot` commits the state it previews (`end_slot.run_end_slot`).
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
-- `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
-  raise it.
+- `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire` raise it.
 - `replay(seed, commands, calendar) -> State`: `new_game` then `apply` of each, in order; `Refused` if any is refused.
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a
   JSON-shaped dict): `("wait", {"hours": int})`, `("end_slot", {})`, `("wait_for", {"target": str})`. `from_wire`
@@ -180,8 +176,7 @@ from (`supply/schedule.py`).
 comes, or while its forager's visit is at the counter, for its stated hours, paid in kind with one of its `wants`
 (`supply/source.py`: its refusals, `offers(state, world)` with each one's price and refusal, `sourceable(state,
 world)`, and `stops`, which keeps a slot from passing). What a forager brings is `State.coming` until it arrives at
-dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing":
-str})`.
+dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing": str})`.
 
 # The grimoire
 
@@ -207,6 +202,10 @@ the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band 
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
 ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
 Ebba's figure stands at on the causeway and `seen_post(state, world)` the one the window shows her at now (`marsh/figure.py`).
+
+# Endings
+`ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
+ending day on; a `when` on `ending` keys on `ending_state`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -217,7 +216,7 @@ from .commands import (
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
+from .content import Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import Entry, Found, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -243,12 +242,15 @@ from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_F
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
-from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
+from .standing.pages import finishing_piece, pieces, progress, way_patrons
+from .standing.ways import Reach, can_finish, on_calendar, reach
 from .standing.blank_list import ListName, list_lines, list_names
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
+from .endings.pick import UNREACHED, Reached, ending, ending_state, fix
+from .endings.colour import COST_COLOURS, LIGHT_MOST, SHOP_COLOURS, colours_of, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post
 from .water import Water
 from .passing.beat_state import holds, standing, when_of
@@ -258,12 +260,10 @@ from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
-from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms
+from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
 from .counter.decline import DECLINED, is_offer
-from .counter.terms import offered as terms_offered
-from .counter.terms import taken as term_taken
 from .slots import enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
@@ -288,12 +288,12 @@ __all__ = [
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Found", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
-    "Reach", "can_finish", "on_calendar", "pieces", "progress", "reach", "way_patrons",
+    "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
     "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
-    "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
+    "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "fix", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",

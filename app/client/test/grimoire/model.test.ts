@@ -16,7 +16,8 @@ const page = (l: Leaf | undefined): PageLeaf => {
 };
 
 const one = sectionsOf(dayOne as GrimoireView);
-assert.deepEqual(one.map((s) => s.id), ['ingredients'], 'nobody met yet: no customers section');
+assert.deepEqual(one.map((s) => s.id), ['ingredients', 'customers'], 'nobody met yet: only the keeper is among the customers');
+assert.deepEqual(one[1]!.pages.map((p) => p.title), ['Ebba']);
 const pages = one[0]!.pages;
 assert.deepEqual(pages.map((p) => p.title), ['Angelica', 'Bog myrtle', 'Comfrey', 'Sage', 'Salt', 'Valerian']);
 const valerian = page(pages.find((p) => p.id === 'valerian'));

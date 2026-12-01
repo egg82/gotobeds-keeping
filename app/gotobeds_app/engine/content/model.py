@@ -11,6 +11,7 @@ from .figure import Figure
 from .idle import Idle
 from .shelves import Shelf
 from .model_saltcote import Saltcote
+from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
@@ -19,12 +20,11 @@ from .model_when import When
 
 @dataclass(frozen=True)
 class Villager:
-    """`role` is `"patron"` (keeps trust in the shopkeeper), `"regular"`, or `"keeper"` (whose shop this was: Ebba, whose grimoire page is
-    open from the start); `portrait` a cut face's sprite id or None."""
+    """`role` is `"patron"` (keeps trust in the shopkeeper) or `"regular"`; `portrait` a cut face's sprite id or None."""
     id: str
     name: str
     role: str
-    """`"patron"` (keeps trust in the shopkeeper) or `"regular"`."""
+    """`"patron"` (keeps trust in the shopkeeper), `"regular"`, or `"keeper"` (Ebba, whose page is open from the start)."""
     portrait: str | None
     """A sprite id among the cut faces, or None when no owned face fits yet."""
     source: str
@@ -296,3 +296,5 @@ class Content:
     """What a wait in the front room says; None: it says nothing."""
     shelves: tuple[Shelf, ...] = ()
     """The front room's arranging shelves; empty: there are none."""
+    endings: Endings | None = None
+    """Which ending each patron, pair or kind has, and the day one is decided; None: no ending is reached."""

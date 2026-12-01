@@ -26,6 +26,9 @@ with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning 
 FIGURE_UNSTEERED = "branch_reachable_figure"
 """Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
 along (`marsh/figure.py`) are reached only as far as the seeded players' workings bring her."""
+ENDING_UNSTEERED = "branch_reachable_ending"
+"""Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
+skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
 
 
 @dataclass(frozen=True)
@@ -103,6 +106,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         if only is not None and beat not in only:
             continue
         conds = when.conditions
+        if any(c.ending is not None for c in conds):
+            NOT_CHECKED[ENDING_UNSTEERED] = "no steered run aims at an ending; its scenes are not checked as branches"
+            continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
                 aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
