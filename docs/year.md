@@ -158,5 +158,6 @@ day (`content/when_checks.py`, `check_echoes`). Echoes ride on days that are alr
 | `wat_teaches_calling` | `echo_wat_teaches_calling`, Josiah | 215 |
 | `wat_kit_cough` | `echo_wat_kit_cough`, Bryony | 276 |
 
-Abner's last visit (`abner_maud_changing` or `abner_maud_water`, due Martinmas) has no played day after it; the endings
-read its decline (#104).
+Abner's last visit (`abner_maud_changing` or `abner_maud_water`, due Martinmas) is echoed on day 284, the ending
+morning, before the ending's own scenes (`echo_abner_maud_changing`, `echo_abner_maud_water`). Martinmas stays an
+ordinary played day with its night open.
