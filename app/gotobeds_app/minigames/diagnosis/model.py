@@ -44,6 +44,9 @@ class Remedy:
     id: str
     name: str
     outcome: str
+    did: str | None = None
+    """What the shopkeeper writes they did, past tense ("Asked her about the door."), for the case's record in the
+    grimoire; display words only, never read by the rules."""
 
 
 @dataclass(frozen=True)

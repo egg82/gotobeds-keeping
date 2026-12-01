@@ -41,6 +41,17 @@ class Found:
 
 
 @dataclass(frozen=True)
+class Concluded:
+    """Learned once diagnosis visit `visit` has a result, served or let go unserved (`State.results`): the entry is that
+    case's record on the villager's page, and what it says is read from the result and `Entry.went`."""
+    visit: str
+
+
+Learned = When | Used | Made | Paid | Found | Concluded
+"""What writes an entry."""
+
+
+@dataclass(frozen=True)
 class Entry:
     id: str
     about: tuple[str, str]
@@ -52,19 +63,33 @@ class Entry:
     kind: str
     """`"fact"`, `"guess"` or `"gap"` (an open question)."""
     text: str
-    learned: When | Used | Made | Paid | Found | None
+    learned: Learned | None
     """When it is written; None: on the page from the start."""
     closes: str | None
     """An earlier guess this entry crosses out, or gap it answers."""
     source: str
     finishes: bool = False
     """On a way's page: writing this entry finishes the way."""
+    went: tuple[tuple[str, str], ...] = ()
+    """A case record's (outcome id, how it went) for each outcome its visit can conclude with, in data order; empty on
+    any other entry. A case record's `text` is what was asked."""
+
+
+@dataclass(frozen=True)
+class RecordWords:
+    """The words every case record shares, in the shopkeeper's hand: `found` set before the condition named,
+    `real_trouble` for a case that met the real problem, `not_seen_to` for one never seen to."""
+    found: str
+    real_trouble: str
+    not_seen_to: str
 
 
 @dataclass(frozen=True)
 class Grimoire:
     tags: tuple[Tag, ...] = ()
     entries: tuple[Entry, ...] = ()
+    record: RecordWords | None = None
+    """None when the grimoire has no case records."""
 
 
 EMPTY_GRIMOIRE = Grimoire()

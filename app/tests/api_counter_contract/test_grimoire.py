@@ -1,5 +1,7 @@
 """The grimoire over HTTP: herb-bed pages and their tags from the start, a page appearing as its villager is met, the
 entry the diagnosis writes, dated and attributed, and nothing to see in another account's save."""
+from gotobeds_app.services import shipped
+
 from .play import CASE, Maker, start
 
 SLEEP_TEA = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
@@ -29,6 +31,22 @@ def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
     assert bryony["villager"]["id"] == "bryony" and bryony["book"]["villager"]["id"] == "bryony"
     [entry] = bryony["entries"]
     assert entry["id"] == "bryony_yawn" and entry["written"]["day"] == 1 and entry["who"]["id"] == "bryony"
+
+
+def test_a_concluded_diagnosis_writes_its_record_with_the_names_from_its_table(make_client: Maker):
+    play = start(make_client)
+    assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200
+    book = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()
+    [bryony] = [c for c in book["customers"] if c["villager"]["id"] == "bryony"]
+    [entry] = [e for e in bryony["entries"] if e["record"] is not None]
+    assert entry["id"] == f"case_{CASE}" and entry["written"]["day"] == 1 and entry["text"]
+    lib = shipped()
+    case = lib.cases["bryony_gran_tired"]
+    [kept] = [e for e in lib.content.grimoire.entries if e.id == entry["id"]]
+    words = lib.content.grimoire.record
+    assert words is not None
+    assert entry["record"]["lines"] == [f"{words.found} {case.condition('gran_tired').name}", case.remedy("tonic").did,
+                                        dict(kept.went)["gran_tonic"]], "met the request, so no real-trouble line"
 
 
 def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_be_finished(make_client: Maker):

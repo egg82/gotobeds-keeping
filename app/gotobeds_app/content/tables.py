@@ -31,6 +31,8 @@ class TableRemedy:
     name: str
     treats: tuple[str, ...]
     """Condition ids the grimoire lists this remedy for."""
+    did: str | None = None
+    """What the shopkeeper writes they did, for a case record; None when the case has no record."""
 
 
 @dataclass(frozen=True)
@@ -47,7 +49,7 @@ def table_of(case: Case) -> CaseTable:
         id=case.id,
         features=tuple(TableFeature(f.id, f.name) for f in case.features),
         conditions=tuple(TableCondition(c.id, c.name, c.ends, MappingProxyType(dict(c.has))) for c in case.conditions),
-        remedies=tuple(TableRemedy(r.id, r.name, tuple(c for c in case.treats if r.id in case.treats[c]))
+        remedies=tuple(TableRemedy(r.id, r.name, tuple(c for c in case.treats if r.id in case.treats[c]), r.did)
                        for r in case.remedies))
 
 

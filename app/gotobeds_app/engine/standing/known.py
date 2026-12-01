@@ -5,14 +5,14 @@ An entry with no `learned` is on its page from the start. Any other is written, 
 the first command (or the new game) that leaves its `learned` holding: a `when` on a beat, a trust band or the hold, read as a
 scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making something has used that ingredient up
 (`State.used`); or `Made(recipe)`, true once a `Make` of that recipe has been committed, stopped by a kept input or not
-(`State.tried`), `make.py` recording both; or `Paid(term)`, true once that secret term is paid (`counter/terms.py`); or `Found(shelf)`, true once the shelf's clue is seen (`counter/clue.py`). A written entry is never removed, whatever happens after.
+(`State.tried`), `make.py` recording both; or `Paid(term)`, true once that secret term is paid (`counter/terms.py`); or `Found(shelf)`, true once the shelf's clue is seen (`counter/clue.py`); or `Concluded(visit)`, true once that diagnosis visit has a result (`State.results`), served or let go. A written entry is never removed, whatever happens after.
 
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
 from dataclasses import replace
 
-from ..content import Found, Ingredient, Made, Paid, Used, When
+from ..content import Concluded, Found, Ingredient, Learned, Made, Paid, Used
 from ..counter.clue import seen
 from ..counter.terms import paid
 from ..passing.beat_state import holds
@@ -20,7 +20,9 @@ from ..state import State
 from ..world import World
 
 
-def _holds(state: State, world: World, learned: When | Used | Made | Paid | Found) -> bool:
+def _holds(state: State, world: World, learned: Learned) -> bool:
+    if isinstance(learned, Concluded):
+        return any(b == learned.visit for b, _ in state.results)
     if isinstance(learned, Used):
         return any(x == learned.ingredient for x, _ in state.used)
     if isinstance(learned, Made):

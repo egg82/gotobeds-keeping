@@ -139,6 +139,9 @@ class State:
     input stopped it, in that order (`standing/known.py`)."""
     clues: tuple[tuple[str, int], ...] = ()
     """(shelf id, day) for each shelf's clue the first time the player saw it, in that order (`counter/clue.py`)."""
+    diagnosed: tuple[tuple[str, str, str], ...] = ()
+    """(visit id, condition id, remedy id) for each diagnosis served, in order: what the player named and gave, which
+    the result's `outcome` id alone cannot say (a case's remedies may share one). Its case record reads it."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

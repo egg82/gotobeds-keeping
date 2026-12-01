@@ -3,7 +3,7 @@ import pytest
 
 from gotobeds_app.content import Library, check_content, load_calendar
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import Slot
+from gotobeds_app.engine import Concluded, Slot
 
 SOURCES = ("bible", "design", "draft")
 
@@ -75,3 +75,10 @@ def test_every_trade_offer_is_something_that_villager_trades(lib: Library) -> No
     for visit in c.visits:
         for offered in visit.offers:
             assert any(s.kind == "trade" and s.ref == visit.villager for s in ingredients[offered].supplies)
+
+
+def test_every_shipped_diagnosis_visit_has_exactly_one_case_record(lib: Library) -> None:
+    """Counted here rather than left to `missing_record`, which only fires once some record exists."""
+    diagnoses = sorted(v.id for v in lib.content.visits if v.kind == "diagnosis")
+    recorded = sorted(e.learned.visit for e in lib.content.grimoire.entries if isinstance(e.learned, Concluded))
+    assert diagnoses and recorded == diagnoses

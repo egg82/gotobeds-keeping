@@ -49,3 +49,5 @@
 .list-lines .is-blank { height: auto; min-height: 1.25em; }
 .list-lines .st { grid-column: 2; grid-row: 2; padding-bottom: .2em; }
 .g-list.is-pinned { transform: rotate(-1deg); }
+/* A case record (new): what a diagnosis came to, set under what was asked in the same upright hand, a line each. */
+.hyp .record { display: grid; color: var(--g2); font-size: .9em; padding-left: .6em; border-left: 1px solid var(--g6); }

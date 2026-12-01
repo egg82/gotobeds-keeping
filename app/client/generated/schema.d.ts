@@ -632,6 +632,14 @@ export interface components {
             sticks_mark: boolean | null;
         };
         /**
+         * CaseRecordView
+         * @description What a diagnosis came to, under the entry's `text` (what was asked).
+         */
+        CaseRecordView: {
+            /** Lines */
+            lines: string[];
+        };
+        /**
          * CaseView
          * @description One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so
          *     which condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading.
@@ -882,6 +890,7 @@ export interface components {
             who: components["schemas"]["PersonView"] | null;
             /** Closed By */
             closed_by: string | null;
+            record: components["schemas"]["CaseRecordView"] | null;
         };
         /** ErrorBody */
         ErrorBody: {

@@ -17,6 +17,8 @@ export interface Line {
   state: LineState;
   /** The small note under it: who wrote it in and when, or how it stands; null for none. */
   note: string | null;
+  /** A case record's lines under what was asked, in the shopkeeper's hand; absent on any other entry. */
+  record?: string[];
 }
 
 export interface PageLeaf {
@@ -69,7 +71,7 @@ export interface At {
 const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
 
 function lineOf(entry: EntryView): Line {
-  const base = { id: entry.id, text: entry.text };
+  const base = { id: entry.id, text: entry.text, ...(entry.record === null ? {} : { record: entry.record.lines }) };
   if (entry.hand === 'ebba') return { ...base, state: 'margin', note: null };
   if (entry.kind === 'guess') return entry.closed_by === null ? { ...base, state: 'guess', note: 'a guess' } : { ...base, state: 'struck', note: 'struck' };
   if (entry.kind === 'gap') return entry.closed_by === null ? { ...base, state: 'open', note: 'open' } : { ...base, state: 'answered', note: 'answered' };

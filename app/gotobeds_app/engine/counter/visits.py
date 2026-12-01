@@ -18,7 +18,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
-  the visit was at the counter its beat goes behind the player; its `hangs` rings go on the wall. When the returned
+  the visit was at the counter its beat goes behind the player; its `hangs` rings go on the wall; the condition and
+  remedy go on `State.diagnosed`, for its case record. When the returned
   `outcome` id's `on_outcome` entry names neither `hands_over` nor `works`, it records the outcome as the result (cured
   or worsened alike; the entry says what it means), removes the commission from the ledger and moves the patron's
   trust by its `meets` (`standing/patrons.py`); a `lets_go` there is the villager letting go of that keeping
@@ -257,7 +258,7 @@ def serve(state: State, world: World, command: Serve) -> State:
         raise Refused("already_owed")
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
     reply = visit.on_outcome.get(outcome)
-    after = hang(state, world, visit)
+    after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))
     if reply is not None and reply.owes_work:
         after = owe(after, world, visit, reply, outcome)
     else:
