@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 74,
-  "commands": 64,
+  "save_id": 72,
+  "commands": 40,
   "day": 22,
   "month": 2,
   "day_of_month": 23,
@@ -170,7 +170,8 @@
    ],
    "name_max": 24
   },
-  "opening": null
+  "opening": null,
+  "offered_wait": null
  },
  "passed": [],
  "said": [

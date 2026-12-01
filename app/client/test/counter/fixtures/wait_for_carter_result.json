@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 61,
+  "save_id": 59,
   "commands": 5,
   "day": 2,
   "month": 2,
@@ -126,7 +126,8 @@
       "Josiah's back, after the salt sacks. Warm it in your hands first."
      ]
     }
-   ]
+   ],
+   "guides_make": null
   },
   "ledger": [
    {
@@ -169,10 +170,10 @@
     "count": 1
    },
    {
-    "id": "reed_salve",
-    "kind": "remedy",
-    "name": "Salve for reed cuts",
-    "icon": "honey",
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel",
+    "icon": "fish",
     "count": 1
    },
    {
@@ -239,7 +240,8 @@
    ],
    "name_max": 24
   },
-  "opening": null
+  "opening": null,
+  "offered_wait": null
  },
  "passed": [
   {

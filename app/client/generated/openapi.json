@@ -1437,6 +1437,17 @@
             },
             "type": "array",
             "title": "Pages"
+          },
+          "guides_make": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guides Make"
           }
         },
         "type": "object",
@@ -1449,7 +1460,8 @@
           "guided",
           "trade",
           "picks",
-          "pages"
+          "pages",
+          "guides_make"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -1953,6 +1965,29 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "OfferedWaitView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/WaitPreviewView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "preview"
+        ],
+        "title": "OfferedWaitView",
+        "description": "A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do."
       },
       "OpeningView": {
         "properties": {
@@ -2577,6 +2612,16 @@
                 "type": "null"
               }
             ]
+          },
+          "offered_wait": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfferedWaitView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2602,7 +2647,8 @@
           "trust",
           "costs",
           "you",
-          "opening"
+          "opening",
+          "offered_wait"
         ],
         "title": "StateView"
       },

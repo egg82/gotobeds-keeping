@@ -1,5 +1,5 @@
 {
- "save_id": 52,
+ "save_id": 49,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -175,7 +175,8 @@
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
     ]
    }
-  ]
+  ],
+  "guides_make": null
  },
  "ledger": [],
  "stock": [
@@ -311,5 +312,6 @@
   ],
   "label": "Hob. Not more than two spoons, he will try.",
   "skippable": false
- }
+ },
+ "offered_wait": null
 }

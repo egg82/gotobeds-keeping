@@ -456,6 +456,8 @@ export interface components {
             picks: components["schemas"]["PickView"][] | null;
             /** Pages */
             pages: components["schemas"]["PageView"][];
+            /** Guides Make */
+            guides_make: string | null;
         };
         /**
          * DayView
@@ -634,6 +636,17 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+        };
+        /**
+         * OfferedWaitView
+         * @description A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do.
+         */
+        OfferedWaitView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            preview: components["schemas"]["WaitPreviewView"];
         };
         /**
          * OpeningView
@@ -866,6 +879,7 @@ export interface components {
             costs: components["schemas"]["CostsView"];
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
+            offered_wait: components["schemas"]["OfferedWaitView"] | null;
         };
         /**
          * StepView

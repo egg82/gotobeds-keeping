@@ -1,5 +1,5 @@
 {
- "save_id": 20,
+ "save_id": 69,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -196,5 +196,6 @@
   ],
   "name_max": 24
  },
- "opening": null
+ "opening": null,
+ "offered_wait": null
 }

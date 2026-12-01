@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 56,
-  "commands": 1,
+  "save_id": 53,
+  "commands": 3,
   "day": 1,
   "month": 2,
   "day_of_month": 2,
@@ -13,9 +13,9 @@
   },
   "village_names": [],
   "moon": "waning_gibbous",
-  "slot": "morning",
+  "slot": "night",
   "slot_closed": false,
-  "hours_left": 4,
+  "hours_left": 6,
   "counter": {
    "beat": "wilf_eels",
    "kind": "trade",
@@ -111,7 +111,8 @@
       "Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."
      ]
     }
-   ]
+   ],
+   "guides_make": null
   },
   "ledger": [
    {
@@ -205,7 +206,8 @@
    ],
    "name_max": 24
   },
-  "opening": null
+  "opening": null,
+  "offered_wait": null
  },
  "passed": [],
  "said": [],

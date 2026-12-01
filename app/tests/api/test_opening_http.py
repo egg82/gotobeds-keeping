@@ -44,11 +44,13 @@ def test_each_villager_s_page_opens_on_their_first_visit_only(make_client: Maker
     assert counter["beat"] == "bryony_gran_tired"
     [bryony] = counter["pages"]
     assert bryony["villager"]["id"] == "bryony" and bryony["trades"] and bryony["history"] and bryony["ebba"]
-    moved = send(client, save_id, 1, "next", {}).json()["state"]
+    send(client, save_id, 1, "next", {})
+    send(client, save_id, 2, "end_slot", {})
+    moved = send(client, save_id, 3, "end_slot", {}).json()["state"]  # Wilf comes on day one's night
     assert moved["counter"]["beat"] == "wilf_eels"
     assert [p["villager"]["id"] for p in moved["counter"]["pages"]] == ["wilf"]
     reloaded = client.get(f"/api/saves/{save_id}/state").json()["counter"]
     assert [p["villager"]["id"] for p in reloaded["pages"]] == ["wilf"], "reloading mid-visit shows it again"
-    served = send(client, save_id, 2, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
+    served = send(client, save_id, 4, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
     assert served.status_code == 200
     assert [p["villager"]["id"] for p in served.json()["state"]["counter"]["pages"]] == ["wilf"]

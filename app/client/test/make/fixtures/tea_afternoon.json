@@ -1,6 +1,6 @@
 {
- "save_id": 11,
- "commands": 3,
+ "save_id": 60,
+ "commands": 2,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -15,7 +15,51 @@
  "slot": "afternoon",
  "slot_closed": false,
  "hours_left": 4,
- "counter": null,
+ "counter": {
+  "beat": "sleep_tea_label",
+  "kind": "scene",
+  "who": [],
+  "lines": [
+   {
+    "id": "sleep_tea_label",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Ebba wrote the label on the valerian jar, back when she kept this shop with you.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "sleep_tea_recipe",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "It says one root, steeped for an hour, for anyone who can't sleep.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "case": null,
+  "guided": null,
+  "trade": null,
+  "picks": null,
+  "pages": [],
+  "guides_make": "sleep_tea"
+ },
  "ledger": [
   {
    "visit": "bryony_gran_tired",
@@ -60,10 +104,10 @@
    "count": 1
   },
   {
-   "id": "cold_eel",
-   "kind": "ingredient",
-   "name": "Eel",
-   "icon": "fish",
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
    "count": 1
   },
   {
@@ -130,5 +174,6 @@
   ],
   "name_max": 24
  },
- "opening": null
+ "opening": null,
+ "offered_wait": null
 }
