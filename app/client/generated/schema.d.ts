@@ -250,6 +250,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/grimoire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Grimoire
+         * @description The grimoire from the save's current state: its ingredient and customer pages and what is written on them.
+         *     Reading it is free and changes nothing.
+         */
+        get: operations["get_grimoire_api_saves__save_id__grimoire_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -485,6 +506,13 @@ export interface components {
             /** Guides Make */
             guides_make: string | null;
         };
+        /** CustomerPageView */
+        CustomerPageView: {
+            villager: components["schemas"]["PersonView"];
+            book: components["schemas"]["PageView"] | null;
+            /** Entries */
+            entries: components["schemas"]["EntryView"][];
+        };
         /**
          * DayView
          * @description One day of the calendar, as a wait shows the days it passes.
@@ -547,6 +575,30 @@ export interface components {
             skipped: components["schemas"]["DayView"][];
             skip_line: components["schemas"]["LineView"] | null;
         };
+        /**
+         * EntryView
+         * @description One entry on a page. Nothing on it changes once written; a later entry can only cross it out (`closed_by`).
+         */
+        EntryView: {
+            /** Id */
+            id: string;
+            /**
+             * Hand
+             * @enum {string}
+             */
+            hand: "mine" | "ebba";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "fact" | "guess" | "gap";
+            /** Text */
+            text: string;
+            written: components["schemas"]["DayView"] | null;
+            who: components["schemas"]["PersonView"] | null;
+            /** Closed By */
+            closed_by: string | null;
+        };
         /** ErrorBody */
         ErrorBody: {
             /** Error */
@@ -558,6 +610,13 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** GrimoireView */
+        GrimoireView: {
+            /** Ingredients */
+            ingredients: components["schemas"]["IngredientPageView"][];
+            /** Customers */
+            customers: components["schemas"]["CustomerPageView"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -595,6 +654,15 @@ export interface components {
             label: string | null;
             /** Owed */
             owed: components["schemas"]["OwedView"][];
+        };
+        /** IngredientPageView */
+        IngredientPageView: {
+            ingredient: components["schemas"]["IngredientView"];
+            /** Tags */
+            tags: components["schemas"]["TagView"][] | null;
+            tags_learned: components["schemas"]["DayView"] | null;
+            /** Entries */
+            entries: components["schemas"]["EntryView"][];
         };
         /** IngredientView */
         IngredientView: {
@@ -1076,6 +1144,13 @@ export interface components {
             arrivals: components["schemas"]["ArrivalView"][];
             /** Expected */
             expected: components["schemas"]["PersonView"][];
+        };
+        /** TagView */
+        TagView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /**
          * ThreadingView
@@ -1870,6 +1945,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScheduleView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_grimoire_api_saves__save_id__grimoire_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrimoireView"];
                 };
             };
             /** @description Not Found */

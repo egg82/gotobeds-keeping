@@ -1,0 +1,43 @@
+// The grimoire's pages from captured API output: sections in order, entries in the API's order with their state and note,
+// tags unknown until the API knows them, and the spread turning two pages at a time on a wide screen and one on a phone.
+import assert from 'node:assert/strict';
+import type { GrimoireView } from '../../src/api';
+import { pagesLabel, sectionsOf, spreadAt, turned } from '../../src/grimoire/model';
+import dayOne from './fixtures/day_one.json';
+import saltedEel from './fixtures/salted_eel.json';
+import watTold from './fixtures/wat_told.json';
+
+const one = sectionsOf(dayOne as GrimoireView);
+assert.deepEqual(one.map((s) => s.id), ['ingredients'], 'nobody met yet: no customers section');
+const pages = one[0]!.pages;
+assert.deepEqual(pages.map((p) => p.title), ['Angelica', 'Bog myrtle', 'Comfrey', 'Sage', 'Salt', 'Valerian']);
+const valerian = pages.find((p) => p.id === 'valerian')!;
+assert.equal(valerian.tags, 'sleep');
+assert.deepEqual(valerian.lines.map((l) => [l.state, l.note]), [['margin', null], ['open', 'open']], 'Ebba in the margin, then the gap');
+assert.equal(pages.find((p) => p.id === 'salt')!.tags, 'not known yet', 'unknown, never guessed');
+
+const salted = sectionsOf(saltedEel as GrimoireView);
+assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers']);
+const salt = salted[0]!.pages.find((p) => p.id === 'salt')!;
+assert.equal(salt.tags, 'binding (learned by use, Tue)');
+const eel = salted[0]!.pages.find((p) => p.id === 'cold_eel')!;
+assert.deepEqual(eel.lines.map((l) => [l.state, l.note]), [['held', 'Wilf, Mon'], ['open', 'open']]);
+const bryony = salted[1]!.pages.find((p) => p.id === 'bryony')!;
+assert.ok(bryony.book !== null && bryony.book.history.length > 0, 'the account-book page is on her grimoire page');
+assert.equal(bryony.art?.kind, 'faces');
+
+const wat = sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat')!;
+assert.deepEqual(wat.lines.map((l) => [l.id, l.state]),
+  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held']], 'the gap stays, answered below it');
+
+// Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.
+const at = { section: 0, page: 0 };
+assert.deepEqual(spreadAt(one, at, true).map((l) => l.id), ['angelica', 'bog_myrtle']);
+assert.deepEqual(spreadAt(one, at, false).map((l) => l.id), ['angelica']);
+assert.equal(turned(one, at, -1, true), null);
+assert.deepEqual(turned(one, at, 1, true), { section: 0, page: 2 });
+assert.deepEqual(turned(one, at, 1, false), { section: 0, page: 1 });
+assert.equal(turned(one, { section: 0, page: 4 }, 1, true), null, 'the last spread');
+assert.deepEqual(spreadAt(one, { section: 0, page: 3 }, true).map((l) => l.id), ['comfrey', 'sage'], 'a wide spread starts on an even page');
+assert.equal(pagesLabel(one, at, true), 'pp. 1–2 of 6');
+assert.equal(pagesLabel(one, { section: 0, page: 5 }, false), 'p. 6 of 6');

@@ -189,3 +189,18 @@ s = at_bryony_with_tea()
 save('source/fixtures/asked_bryony', s.do('source', sourcing='bryony_sundew')[1])
 save('source/fixtures/asked_bryony_schedule', s.get('schedule'))
 save('source/fixtures/sundew_arrived', ended_until(s, lambda st: (st['day'], st['slot']) == (6, 'morning')).get('state'))
+
+
+save('grimoire/fixtures/day_one', play().get('grimoire'))
+save('grimoire/fixtures/salted_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).get('grimoire'))
+
+
+def wat_told():
+    s = Save()
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
+        assert s.do('end_slot')[0] == 200
+    assert s.do('serve', visit='wat_kit_renewal', condition='kit_asking', remedy='tell_kit')[0] == 200
+    return s
+
+
+save('grimoire/fixtures/wat_told', wat_told().get('grimoire'))

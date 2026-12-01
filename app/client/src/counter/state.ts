@@ -7,6 +7,7 @@ import type { Outcome, PageView, StateView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
+import { GrimoireSheet } from '../grimoire/sheet';
 import { MakeSheet } from './make/sheet';
 import { SourceSheet } from './source/sheet';
 import { EndSheet } from './time/end';
@@ -87,6 +88,7 @@ export class CounterState implements PageState {
   private hands() {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
+      openGrimoire: () => { if (this.counter !== null) this.stack.push(new GrimoireSheet(this.stack, this.counter.saveId)); },
       openMortar: () => {
         if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c), this.guide()));
       },

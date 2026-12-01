@@ -28,6 +28,9 @@ class Ingredient:
     icon: str | None
     """A sprite id among the cut icons, or None when no owned icon fits yet."""
     source: str
+    tags: tuple[str, ...] = ()
+    """Its properties, as grimoire tag ids (`grimoire.py`): known from the start for a herb-bed plant, otherwise once
+    making something has used it up (`standing/known.py`)."""
 
 
 @dataclass(frozen=True)

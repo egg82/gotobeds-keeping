@@ -5,6 +5,8 @@ from typing import Any
 from ..fields import Fault, faults_as, listed, obj, unique
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
+from .model_grimoire import EMPTY_GRIMOIRE
+from .parse_grimoire import grimoire_from_data
 from .model import Content
 from .parse_entries import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
@@ -14,7 +16,7 @@ from .parse_rings import ring_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing")
+OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -34,6 +36,7 @@ def content_from_data(data: Any) -> Content:
     rumours = tuple(rumour_from_data(v, f"rumours[{i}]") for i, v in enumerate(listed(o.get("rumours", []), "rumours")))
     book = book_from_data(o["book"], "book") if "book" in o else EMPTY_BOOK
     sourcing = tuple(sourcing_from_data(v, f"sourcing[{i}]") for i, v in enumerate(listed(o.get("sourcing", []), "sourcing")))
+    grimoire = grimoire_from_data(o["grimoire"], "grimoire") if "grimoire" in o else EMPTY_GRIMOIRE
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -49,4 +52,5 @@ def content_from_data(data: Any) -> Content:
         if s.id in seen:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
-    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing)
+    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
+                   grimoire)

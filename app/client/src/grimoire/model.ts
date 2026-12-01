@@ -1,0 +1,113 @@
+// The grimoire as pages to lay out: the API's pages grouped into sections, each entry with the state and short note the
+// page writes beside it, and which leaves a spread shows. Pure, so the tests read it from captured API output. Nothing
+// here decides what is known; the API does.
+import type { EntryView, GrimoireView } from '../api';
+
+export type SectionId = 'ingredients' | 'customers';
+
+/** How an entry stands: `known` on the page from the start, `held` written since, `guess` and `open` (a gap) standing,
+ * `struck` a guess crossed out, `answered` a gap a later entry answers, `margin` Ebba's hand. */
+export type LineState = 'known' | 'held' | 'guess' | 'open' | 'struck' | 'answered' | 'margin';
+
+export interface Line {
+  id: string;
+  text: string;
+  state: LineState;
+  /** The small note under it: who wrote it in and when, or how it stands; null for none. */
+  note: string | null;
+}
+
+export interface PageLeaf {
+  kind: 'page';
+  section: SectionId;
+  id: string;
+  title: string;
+  /** The page's picture: an ingredient's icon or a villager's face, or null. */
+  art: { kind: 'icons' | 'faces'; id: string } | null;
+  /** An ingredient's tags as written, or "not known yet"; null on a villager's page. */
+  tags: string | null;
+  /** A villager's account-book page, copied in. */
+  book: { trades: string; history: string[]; ebba: string[] } | null;
+  lines: Line[];
+}
+
+/** What a spread can hold. Ebba's loose sheet (#94) joins this as a second kind of leaf. */
+export type Leaf = PageLeaf;
+
+export interface Section {
+  id: SectionId;
+  label: string;
+  pages: PageLeaf[];
+}
+
+/** Where the reader is: a section, and the first page shown. */
+export interface At {
+  section: number;
+  page: number;
+}
+
+const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
+
+function lineOf(entry: EntryView): Line {
+  const base = { id: entry.id, text: entry.text };
+  if (entry.hand === 'ebba') return { ...base, state: 'margin', note: null };
+  if (entry.kind === 'guess') return entry.closed_by === null ? { ...base, state: 'guess', note: 'a guess' } : { ...base, state: 'struck', note: 'struck' };
+  if (entry.kind === 'gap') return entry.closed_by === null ? { ...base, state: 'open', note: 'open' } : { ...base, state: 'answered', note: 'answered' };
+  if (entry.written === null) return { ...base, state: 'known', note: null };
+  const day = SHORT_DAY(entry.written.weekday);
+  return { ...base, state: 'held', note: entry.who === null ? day : `${entry.who.name.split(' ')[0] ?? entry.who.name}, ${day}` };
+}
+
+function tagsText(tags: { name: string }[] | null, learned: { weekday: string } | null): string {
+  if (tags === null) return 'not known yet';
+  const names = tags.length === 0 ? 'none' : tags.map((t) => t.name).join(' · ');
+  return learned === null ? names : `${names} (learned by use, ${SHORT_DAY(learned.weekday)})`;
+}
+
+/** The sections that have any page, ingredients first. */
+export function sectionsOf(view: GrimoireView): Section[] {
+  const ingredients: PageLeaf[] = view.ingredients.map((p) => ({
+    kind: 'page', section: 'ingredients', id: p.ingredient.id, title: p.ingredient.name,
+    art: p.ingredient.icon === null ? null : { kind: 'icons', id: p.ingredient.icon },
+    tags: tagsText(p.tags, p.tags_learned), book: null, lines: p.entries.map(lineOf),
+  }));
+  const customers: PageLeaf[] = view.customers.map((p) => ({
+    kind: 'page', section: 'customers', id: p.villager.id, title: p.villager.name,
+    art: p.villager.portrait === null ? null : { kind: 'faces', id: p.villager.portrait }, tags: null,
+    book: p.book === null ? null : { trades: p.book.trades, history: p.book.history, ebba: p.book.ebba },
+    lines: p.entries.map(lineOf),
+  }));
+  const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers }];
+  return all.filter((s) => s.pages.length > 0);
+}
+
+/** `at` brought inside the sections: on a wide screen a spread starts on an even page. */
+export function settle(sections: Section[], at: At, wide: boolean): At {
+  const section = Math.min(Math.max(at.section, 0), Math.max(sections.length - 1, 0));
+  const count = sections[section]?.pages.length ?? 0;
+  const page = Math.min(Math.max(at.page, 0), Math.max(count - 1, 0));
+  return { section, page: wide ? page - (page % 2) : page };
+}
+
+/** The leaves shown at `at`: two facing pages on a wide screen, one on a phone. */
+export function spreadAt(sections: Section[], at: At, wide: boolean): Leaf[] {
+  const { section, page } = settle(sections, at, wide);
+  const pages = sections[section]?.pages ?? [];
+  return pages.slice(page, page + (wide ? 2 : 1));
+}
+
+/** A spread (or page) forward or back, within the section; null when there is none that way. */
+export function turned(sections: Section[], at: At, step: 1 | -1, wide: boolean): At | null {
+  const here = settle(sections, at, wide);
+  const next = { section: here.section, page: here.page + step * (wide ? 2 : 1) };
+  const count = sections[here.section]?.pages.length ?? 0;
+  return next.page < 0 || next.page >= count ? null : next;
+}
+
+/** "pp. 3–4 of 7", or "p. 3 of 7" for a single page. */
+export function pagesLabel(sections: Section[], at: At, wide: boolean): string {
+  const here = settle(sections, at, wide);
+  const count = sections[here.section]?.pages.length ?? 0;
+  const shown = spreadAt(sections, here, wide).length;
+  return shown > 1 ? `pp. ${here.page + 1}–${here.page + shown} of ${count}` : `p. ${here.page + 1} of ${count}`;
+}

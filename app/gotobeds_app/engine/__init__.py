@@ -160,6 +160,13 @@ comes, or while its forager's visit is at the counter, for its stated hours, pai
 world)`, and `stops`, which keeps a slot from passing). What a forager brings is `State.coming` until it arrives at
 dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing":
 str})`.
+
+# The grimoire
+
+The content's `grimoire` holds the tags ingredients carry and the entries written about ingredients and villagers
+(`content/parse_grimoire.py`). After the new game and every command, each entry whose `learned` holds is written onto
+`State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used`, and
+`tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`).
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -172,6 +179,7 @@ from .commands import (
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
+from .content import Entry, Grimoire, Tag, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -192,6 +200,7 @@ from .standing.costs import YEARS_LIMIT, keeping_price, mornings_slept, walked_i
 from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
+from .standing.known import tags_known
 from .passing.beat_state import standing, when_of
 from .make import COUNTER_SLOTS, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
@@ -221,4 +230,5 @@ __all__ = [
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work",
+    "Entry", "Grimoire", "Tag", "Used", "grimoire_from_data", "tags_known",
 ]

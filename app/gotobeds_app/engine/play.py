@@ -17,6 +17,7 @@ from .passing.dawn import dawn
 from .errors import Refused
 from .slots import enter, spend
 from .standing.costs import walked_into_marsh
+from .standing.known import write
 from .standing.you import name_player
 from .state import State
 from .supply.source import source
@@ -29,7 +30,7 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
-    return settle(enter(start, world.calendar, 1, Slot.MORNING), world)
+    return write(settle(enter(start, world.calendar, 1, Slot.MORNING), world), world)
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
@@ -38,8 +39,9 @@ def _wait_for(state: State, world: World, target: str) -> State:
 
 
 def apply(state: State, command: Command, world: World) -> State:
-    """The state after `command`, its turn advanced by one; Refused leaves `state` as it was. Once the shopkeeper has
-    walked into the marsh every command is refused (`walked_into_marsh`)."""
+    """The state after `command`, its turn advanced by one and any grimoire entry it makes true written
+    (`standing/known.py`); Refused leaves `state` as it was. Once the shopkeeper has walked into the marsh every command
+    is refused (`walked_into_marsh`)."""
     if walked_into_marsh(state):
         raise Refused("walked_into_marsh")
     match command:
@@ -71,7 +73,7 @@ def apply(state: State, command: Command, world: World) -> State:
             after = source(state, world, command)
         case Unthread():
             after = unthread(state, world, command)
-    return replace(after, turn=state.turn + 1)
+    return write(replace(after, turn=state.turn + 1), world)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World) -> State:

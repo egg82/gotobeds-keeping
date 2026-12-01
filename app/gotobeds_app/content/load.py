@@ -17,6 +17,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
+from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthreadings import Unthreading, check_unthreadings, unthreadings_from_data
 from .when_checks import check_whens
@@ -70,7 +71,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_book(content)
-                + check_whens(content, threadings, unthreadings) + check_deadlines(content, cal))
+                + check_whens(content, threadings, unthreadings) + check_deadlines(content, cal)
+                + check_grimoire(content, threadings, unthreadings))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings))

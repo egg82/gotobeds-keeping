@@ -19,6 +19,7 @@ from .schedule_views import ScheduleView, schedule_view
 from .save_views import replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, Svc
+from .views.grimoire import GrimoireView, grimoire_view
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
@@ -74,6 +75,16 @@ def get_schedule(save_id: int, account: Account, svc: Svc) -> ScheduleView:
     if account is None:
         raise NotFound()
     return schedule_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+
+
+@router.get("/saves/{save_id}/grimoire", response_model=GrimoireView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
+    """The grimoire from the save's current state: its ingredient and customer pages and what is written on them.
+    Reading it is free and changes nothing."""
+    if account is None:
+        raise NotFound()
+    return grimoire_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

@@ -3,7 +3,7 @@
 // its own size, so the room keeps its shape and shows no broken-image icons.
 import { el } from './dom';
 
-export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'props' | 'rings' | 'scenery' | 'tiles';
+export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'paper' | 'props' | 'rings' | 'scenery' | 'tiles';
 
 export function artUrl(kind: Kind, id: string): string {
   return `/assets/${kind}/${id}.png`;
@@ -61,6 +61,7 @@ export function artVars(): Record<string, string> {
     '--art-view_day': css('scenery', 'view_day'),
     '--art-view_dusk': css('scenery', 'view_dusk'),
     '--art-pin_head': css('frames', 'pin_head'),
+    '--art-stain_a': css('paper', 'stain_a'),
   };
   for (const n of [0, 1, 2, 3]) vars[`--art-candle_${n}`] = css('anim', `candle_${n}`);
   for (const name of FRAMES) vars[`--f-${name}`] = css('frames', name);

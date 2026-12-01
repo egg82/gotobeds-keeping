@@ -316,6 +316,14 @@ secrets, as the story bible has it (owner, 2026-11-30).
 - **Rejected:** a coin purse. It would be a second currency with no job the trades don't already do, and money is
   never the threat (the design doc cut bills).
 
+## What the shopkeeper knows is written once
+
+The grimoire records a fact the first time it becomes true, with the day, and nothing removes it; a later entry may
+cross out a guess or answer a gap, but the earlier entry stays on the page. An ingredient's tags are known from the
+start for the herb bed's plants, which is all the shopkeeper knows on arrival (the story bible), and otherwise learned
+the first time a making uses the ingredient up; a kept input is never "used". A tag not yet known shows as unknown,
+never guessed.
+
 ## The account is the browser
 
 No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,

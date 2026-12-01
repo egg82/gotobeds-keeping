@@ -33,6 +33,8 @@ export type ThreadingView = components['schemas']['ThreadingView'];
 export type ReleaseWorkView = components['schemas']['ReleaseWorkView'];
 export type UnthreadingView = components['schemas']['UnthreadingView'];
 export type ScheduleView = components['schemas']['ScheduleView'];
+export type GrimoireView = components['schemas']['GrimoireView'];
+export type EntryView = components['schemas']['EntryView'];
 export type SupplyDayView = components['schemas']['SupplyDayView'];
 export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];
@@ -124,6 +126,10 @@ export function getEndSlotPreview(saveId: number, fetcher: typeof fetch = fetch)
 /** The wall calendar's week: certain supply for today and the next two days, rumours beyond, who is expected. */
 export function getSchedule(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<ScheduleView>> {
   return call(fetcher, `/api/saves/${saveId}/schedule`);
+}
+
+export function getGrimoire(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<GrimoireView>> {
+  return call(fetcher, `/api/saves/${saveId}/grimoire`);
 }
 
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {

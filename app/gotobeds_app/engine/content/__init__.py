@@ -3,8 +3,9 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
 "lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`, plus optionally
-`"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]` and `"book": {...}`, each empty when absent; the book's format is in `book.py`). Each entry kind also has its own parser,
-`<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
+`"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
+absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`). Each entry kind also has its own
+parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
 
@@ -29,7 +30,8 @@ Keys, with optional ones marked `?`:
 ```
 villager:   {"id", "name", "role": "patron" | "regular", "portrait"?: sprite id, "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
-             "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id, "source"}
+             "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
+             "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`), "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
 remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
@@ -109,6 +111,8 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
+from .model_grimoire import Entry, Grimoire, Tag, Used
+from .parse_grimoire import grimoire_from_data
 from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
@@ -120,7 +124,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "Entry", "Grimoire", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
