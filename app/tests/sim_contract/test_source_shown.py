@@ -10,7 +10,7 @@ from gotobeds_app.engine import (
 )
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
-from gotobeds_app.sim.supply import check_supply_dates
+from gotobeds_app.sim.supply import check_supply, check_supply_dates
 from tests.sim_contract.lib import library
 from tests.source_contract import build as sb
 
@@ -105,3 +105,11 @@ def test_a_forager_day_passed_by_a_wait_holds_only_if_it_came() -> None:
     after = apply(state, WaitFor("fri"), w)
     assert check_supply_dates(shown, after, w) == []
     assert check_supply_dates(shown, replace(after, coming=(Coming(3, "ask"),)), w)
+
+
+def test_a_forager_asked_today_adds_her_basket_to_a_certain_day_without_breaking_what_was_shown() -> None:
+    state, world = _bryony_here()
+    after = apply(state, Source("bryony_sundew"), world)
+    assert check_supply(state, after, Source("bryony_sundew"), world) == []
+    lost = replace(after, coming=())
+    assert check_supply_dates(schedule(after, world).certain, lost, world, frozenset({after.coming[0].day}))
