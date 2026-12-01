@@ -21,8 +21,7 @@ from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
-from .saltcote_checks import check_saltcote
-from .when_checks import check_whens
+from .when_checks import check_saltcote, check_whens
 
 DATA = Path(__file__).with_name("data")
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})

@@ -9,7 +9,7 @@ settles a visit unserved, the one case its check needs."""
 
 from gotobeds_app.engine import Content, State, World, can_finish, on_calendar, reach, standing, way_patrons
 
-from .violation import WAY_CLOSED, Violation
+from ..violation import WAY_CLOSED, Violation
 
 _UNSETTLED = ("open", "owed", "unmet")
 _last: tuple[State, Content, dict[str, bool | None]] | None = None

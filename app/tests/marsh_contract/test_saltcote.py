@@ -1,5 +1,5 @@
-"""The Saltcote count (`engine/marsh/saltcote.py`), its content checks (`content/saltcote_checks.py`) and the simulator's
-check that it comes true (`sim/saltcote.py`). The calendar is build.py's with Cobb on Thursdays (days 4, 11, 18, 25)."""
+"""The Saltcote count (`engine/marsh/saltcote.py`), its content checks (`content/when_checks.py`) and the simulator's
+check that it comes true (`sim/story/saltcote.py`). The calendar is build.py's with Cobb on Thursdays (days 4, 11, 18, 25)."""
 from dataclasses import replace
 
 import pytest
@@ -7,7 +7,7 @@ import pytest
 from gotobeds_app.content import check_saltcote
 from gotobeds_app.engine import (NO_CONTENT, Assessor, Child, Days, PlayedDay, Saltcote, Scene, Slot, Stage, State, When,
                                  World, calendar_from_data, children_standing, saltcote_count, saltcote_counted)
-from gotobeds_app.sim.saltcote import check_count
+from gotobeds_app.sim.story.saltcote import check_count
 from tests.marsh_contract.build import calendar_data
 
 LAW = Assessor("cobb", (Stage("weighs", "weighs", 2, "weighs", "draft"),), (), "draft")

@@ -11,11 +11,11 @@ from .landing import check_landing
 from .making import check_make
 from .night import attempt_thread
 from .previews import check_end_slot, check_wait
-from .saltcote import check_count
+from .story.saltcote import check_count
 from .skip import check_skip
 from .sourcing import attempt_source
 from .supply import check_supply
-from .ways import check_ways
+from .story.ways import check_ways
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
@@ -70,7 +70,7 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     against what `offers` listed (`sourcing.py`); an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
-    way's shown point of no return coming true (`ways.py`), and for the Saltcote count coming true (`saltcote.py`)."""
+    way's shown point of no return coming true (`story/ways.py`), and for the Saltcote count coming true (`story/saltcote.py`)."""
     after, found = _checked(state, command, world)
     if after is None:
         return after, found

@@ -4,7 +4,7 @@ exactly when the scene that shows it walking home never came."""
 
 from gotobeds_app.engine import State, World, children_standing, saltcote_counted, standing
 
-from .violation import SALTCOTE_COUNT, Violation
+from ..violation import SALTCOTE_COUNT, Violation
 
 
 def check_count(state: State, after: State, world: World) -> list[Violation]:
