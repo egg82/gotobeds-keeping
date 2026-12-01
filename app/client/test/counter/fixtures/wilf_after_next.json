@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 53,
+  "save_id": 5,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -37,7 +37,7 @@
      "mood": "glad",
      "spans": [
       {
-       "text": "Got you eels. Pail's on the step.",
+       "text": "I've got you some eels. The pail's out on the step.",
        "points_at": [],
        "cue": null
       }
@@ -53,7 +53,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "From my trap by Thew's. They come up cold. Won't die, neither.",
+       "text": "They're from my trap behind Abner Thew's. They come up cold, and they won't die, neither.",
        "points_at": [],
        "cue": null
       }
@@ -105,7 +105,8 @@
      },
      "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
      "history": [
-      "He is twelve, and he will bet you on anything."
+      "He is twelve, and he will bet you on anything.",
+      "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
      ],
      "ebba": [
       "Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."
