@@ -11,6 +11,7 @@ import { drawWindow } from './window';
 export interface Actions extends Hands {
   openCalendar(): void;
   endSlot(): void;
+  toTitle(): void;
 }
 
 const CANDLE: Record<string, string> = { morning: 'candle_0', afternoon: 'candle_1', night: 'candle_3' };
@@ -93,6 +94,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLEl
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
     endButton(doc, counter, actions),
+    shelfButton(doc, 'icons', 'lantern', 'Saves', () => actions.toTitle()),
     shelfButton(doc, 'props', 'door', 'Back room', null),
   );
   return bar;

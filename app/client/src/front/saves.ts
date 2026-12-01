@@ -1,8 +1,6 @@
 // The saves shelf: every save by its number and in-game date, with open, new and remove. A rate limit or being
 // offline leaves one plain line; a save with no readable summary shows its number alone.
 import type { SaveInfo, SaveList } from '../api';
-import { chooseSave } from '../counter/load';
-import { CounterState } from '../counter/state';
 import { el } from '../counter/dom';
 import type { StateStack } from '../shell/stack';
 import { begin, remove, saves } from './calls';
@@ -18,7 +16,8 @@ export class SavesScreen extends Screen {
   private line: string | null = null;
   private asking: number | null = null;
 
-  constructor(private readonly stack: StateStack, private readonly onLeave: () => void) {
+  /** `open` enters the counter on a save; the title owns that, so this screen never builds the counter itself. */
+  constructor(private readonly stack: StateStack, private readonly onLeave: () => void, private readonly open: (saveId: number) => void) {
     super();
   }
 
@@ -56,7 +55,7 @@ export class SavesScreen extends Screen {
 
   private board(doc: Document, list: SaveList): HTMLElement {
     const hands = {
-      open: (save: SaveInfo) => this.enterCounter(save.save_id),
+      open: (save: SaveInfo) => this.open(save.save_id),
       ask: (save: SaveInfo) => this.ask(save.save_id),
       keep: () => this.ask(null),
       remove: (save: SaveInfo) => void this.removeSave(save),
@@ -82,14 +81,9 @@ export class SavesScreen extends Screen {
     this.draw();
   }
 
-  private enterCounter(saveId: number): void {
-    chooseSave(saveId);
-    this.stack.replace(new CounterState(this.stack));
-  }
-
   private async add(): Promise<void> {
     const made = await begin();
-    if (made.ok) return this.enterCounter(made.value.save_id);
+    if (made.ok) return this.open(made.value.save_id);
     if (made.why === 'over') return this.reload(); // another tab filled the shelf: show it as it is
     this.line = failLine(made.why);
     this.draw();

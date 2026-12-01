@@ -85,7 +85,7 @@ export class TitleScreen extends Screen {
       const sub = [slip.date ?? slip.number, slip.place].filter((p) => p !== null).join(' · ');
       const label = el(doc, 'span', 'label', TITLE.continue, el(doc, 'span', 'sub', sub));
       nav.append(button(doc, 'first', () => this.enterCounter(menu.newest.save_id), door(), label));
-      const shelf = button(doc, '', () => this.stack.push(new SavesScreen(this.stack, () => void this.load())), piece(doc, 'icons', 'book', 'var(--su)', 'icon grade'), el(doc, 'span', 'label', TITLE.saves), el(doc, 'span', 'count', String(menu.count)));
+      const shelf = button(doc, '', () => this.stack.push(new SavesScreen(this.stack, () => void this.load(), (id) => this.enterCounter(id))), piece(doc, 'icons', 'book', 'var(--su)', 'icon grade'), el(doc, 'span', 'label', TITLE.saves), el(doc, 'span', 'count', String(menu.count)));
       shelf.setAttribute('aria-label', `${TITLE.saves}, ${menu.count}`);
       nav.append(shelf);
     }
@@ -95,7 +95,7 @@ export class TitleScreen extends Screen {
 
   private enterCounter(saveId: number): void {
     chooseSave(saveId);
-    this.stack.replace(new CounterState(this.stack));
+    this.stack.replace(new CounterState(this.stack, () => new TitleScreen(this.stack)));
   }
 
   private async beginShop(): Promise<void> {

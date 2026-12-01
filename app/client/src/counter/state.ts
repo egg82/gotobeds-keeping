@@ -29,7 +29,8 @@ export class CounterState implements PageState {
   /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
   private sending = false;
 
-  constructor(private readonly stack: StateStack) {}
+  /** `home` makes the title, for the edge shelf's way back to it. */
+  constructor(private readonly stack: StateStack, private readonly home: () => PageState) {}
 
   enter(layer: HTMLElement): void {
     this.layer = layer;
@@ -57,6 +58,7 @@ export class CounterState implements PageState {
   private hands() {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
+      toTitle: () => this.stack.replace(this.home()),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       advance: () => this.advance(),
       openCase: (control: HTMLElement) => this.openCase(control),
