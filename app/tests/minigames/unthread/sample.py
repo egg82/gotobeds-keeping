@@ -1,6 +1,6 @@
 """Releasing cases for the tests, ported from the minigame mock-up's rings. `first_data()` is its guided First (one hour,
 the lead silencing the feather); `practice_data()` its two-hour practice ring; `maud()` its nine-charm Maud's keeping,
-built directly because the case format stops at seven places (the cord art is cut for two to seven)."""
+built directly."""
 import copy
 from typing import Any
 
@@ -20,7 +20,7 @@ FIRST: dict[str, Any] = {
     "id": "first",
     "charms": [charm("thread", "name", names="supper"), charm("brass", "hold"), SHARED["grass"], SHARED["lead"],
                SHARED["feather"]],
-    "subjects": [{"id": "supper", "name": "The harvest supper"}],
+    "subjects": [{"id": "supper", "name": "the harvest supper"}],
     "frees": ["supper"],
     "hours": 1,
     "outcome": "supper_freed",
@@ -39,7 +39,7 @@ PRACTICE: dict[str, Any] = {
     "id": "practice",
     "charms": [charm("thread", "name", names="day"), charm("brass", "hold"), SHARED["feather"], SHARED["lead"],
                SHARED["grass"]],
-    "subjects": [{"id": "day", "name": "The practice day"}],
+    "subjects": [{"id": "day", "name": "the practice day"}],
     "frees": ["day"],
     "hours": 2,
     "outcome": "day_freed",

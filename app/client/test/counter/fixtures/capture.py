@@ -110,14 +110,14 @@ def ended_until(s, done):
 
 at_walk = lambda st: (st['counter'] or {}).get('beat') == 'walk_to_third_post'
 save('counter/fixtures/walk_scene', ended_until(play(), at_walk).get('state'))
-at_29 = lambda st: (st['day'], st['slot']) == (29, 'morning')
-s = ended_until(play(), at_29)
+at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Abner's commission, let go on day 31, is due today
+s = ended_until(play(), at_35)
 save('counter/fixtures/state_commission_due_today', s.get('state'))
-save('counter/fixtures/waitable_day_twenty_nine', s.get('waitable'))
-save('counter/fixtures/schedule/day_twenty_nine', s.get('schedule'))
-save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=chalk'))
-save('counter/fixtures/wait_for_lapse_result', ended_until(play(), at_29).do('wait_for', target='chalk')[1])
-s = ended_until(play(), at_29)
+save('counter/fixtures/waitable_day_thirty_five', s.get('waitable'))
+save('counter/fixtures/schedule/day_thirty_five', s.get('schedule'))
+save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=carter'))
+save('counter/fixtures/wait_for_lapse_result', ended_until(play(), at_35).do('wait_for', target='carter')[1])
+s = ended_until(play(), at_35)
 s.do('end_slot')
 s.do('end_slot')
 save('counter/fixtures/end_slot_preview_night_lapse', s.get('end-slot-preview'))
@@ -152,12 +152,14 @@ save('ask/fixtures/keep_gran_you_asked', at_keep_gran().do('choose', visit='bryo
 
 
 def at_michaelmas_night():
-    """Wat told Kit's keeping isn't due, the story's days played out, a wait to Michaelmas, then on to its night."""
+    """Wat told Kit's keeping isn't due, the story's played days let go, a wait to Michaelmas, then on to its night."""
     s = Save()
     while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
         assert s.do('end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
-    while s.get('state')['day'] <= 40:  # past Wat's second visit, whose rings give way on the wait
+    def michaelmas_open():
+        return any(w['id'] == 'michaelmas' and w['refused'] is None for w in s.get('waitable')['items'])
+    while not michaelmas_open():
         assert s.do('end_slot')[0] == 200
     assert s.do('wait_for', target='michaelmas')[0] == 200
     while s.get('state')['slot'] != 'night':
@@ -169,7 +171,8 @@ s = at_michaelmas_night()
 save('backroom/fixtures/night_slack_kit', s.get('state'))
 save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit', charms=['tooth', 'bit', 'grass'])[1])
 s = at_michaelmas_night()
-while s.get('state')['day'] < s.get('state')['wall'][0]['holds_through']['day']:
+kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
+while s.get('state')['day'] < kit['holds_through']['day']:
     assert s.do('end_slot')[0] == 200
 while s.get('state')['slot'] != 'night':
     assert s.do('end_slot')[0] == 200

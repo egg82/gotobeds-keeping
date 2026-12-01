@@ -7,6 +7,9 @@ import { el } from '../../counter/dom';
 import { captionOf } from '../words';
 import { control, type Ui } from './control';
 
+/** Past this many places the captions crowd each other, so the ring is drawn larger and they wrap (unthreading.css). */
+const MANY = 7;
+
 /** specs/rings.py's RADIUS over its CORD, as a share of the cord sprite's width. */
 const RADIUS_SHARE = 54 / 150;
 
@@ -57,7 +60,7 @@ function place(doc: Document, ui: Ui, at: number): HTMLElement {
 }
 
 export function drawRing(doc: Document, ui: Ui): HTMLElement {
-  const ring = el(doc, 'div', 'th-ring', art(doc, 'cord'), ...stretches(doc, ui));
+  const ring = el(doc, 'div', ui.table.charms.length > MANY ? 'th-ring many' : 'th-ring', art(doc, 'cord'), ...stretches(doc, ui));
   for (let at = 0; at < ui.table.charms.length; at++) ring.append(place(doc, ui, at));
   ring.setAttribute('role', 'group');
   ring.setAttribute('aria-label', 'The cord');

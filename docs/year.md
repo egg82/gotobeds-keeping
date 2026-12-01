@@ -52,8 +52,8 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
-| 31 | Wed 4 Mar | Abner 1: make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | #80, #79 |
-| 40 | Fri 13 Mar | Wat 2: `wat_sedge_rings`, Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. They fall due on days 40, 41 and 42 and give way on 44, 45 and 46: a slack window inside the nine nights would have no open night in the Nine nights ending. Wilf's eels dead, the week after the first release (when Abner 1 released) | 3 (a release); rings 44, 45, 46 | up to three keepings | day | #83; eels #80 |
+| 31 | Wed 4 Mar | Abner 1: `abner_maud_sleep`, make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | built |
+| 40 | Fri 13 Mar | Wat 2: `wat_sedge_rings`, Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. They fall due on days 40, 41 and 42 and give way on 44, 45 and 46: a slack window inside the nine nights would have no open night in the Nine nights ending. Wilf's eels dead, the week after the first release (`wilf_eels_dead`, when Abner 1 released; else `wilf_eels_still`) | 3 (a release); rings 44, 45, 46 | up to three keepings | day | built |
 | 41 | Sat 14 Mar | Lettice 4: make her forget her brother before her son's birthday at Lady Day | 10 | forgetting | day | #101, #100 |
 
 ### Lady Day: days 43 to 54

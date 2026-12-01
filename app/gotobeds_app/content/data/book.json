@@ -24,6 +24,11 @@
     {"villager": "lettice", "source": "draft",
      "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
      "history": ["She keeps the Five Bells, the inn at the end of the street.", "Her boy is named Jory, after her brother."],
-     "ebba": ["Lettice, bitters for the Bells. Her ale needs them more than she will admit."]}
+     "ebba": ["Lettice, bitters for the Bells. Her ale needs them more than she will admit."]},
+    {"villager": "abner", "source": "draft",
+     "trades": "He thatches roofs, and he pays whatever we ask and says sorry as he pays it.",
+     "history": ["He is sixty-two, and he lives in the cottage by the dyke where Wilf sets his eel trap.",
+                 "His wife Maud walked into the marsh with dropsy five winters ago, and came home the autumn after."],
+     "ebba": ["Abner, for his knees after a day up a ladder. Comfrey, warmed, and he is to sit down while it works."]}
   ]
 }

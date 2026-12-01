@@ -8,7 +8,8 @@
     {"day": 15, "morning": ["lettice_dream"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "lettice_dream", "days": 10}, "morning": ["lettice_coat", "lettice_coat_held"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 40, "morning": ["wat_sedge_rings"], "afternoon": [], "night": [], "source": "design"}
+    {"day": 31, "morning": ["abner_maud_sleep"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 40, "morning": ["wat_sedge_rings"], "afternoon": ["wilf_eels_dead", "wilf_eels_still"], "night": [], "source": "design"}
   ],
   "unplaced": []
 }

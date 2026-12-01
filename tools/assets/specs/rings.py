@@ -20,7 +20,7 @@ from .frames import drawn
 WALL_W, WALL_H = 56, 72
 CORD = 150
 RADIUS = 54  # 36% of CORD, the mock-up's proportion; the page places sockets on the same circle
-PLACES = range(2, 8)  # ring threading's MAX_PLACES is 7
+PLACES = range(2, 10)  # up to the releasing's MAX_PLACES, 9; the threading's is 7
 GREY_CORD = (OUTL, G["g7"], G["g6"], G["g8"])
 AMBER_CORD = (OUTL, AMB, AMB_D, AMB_L)
 

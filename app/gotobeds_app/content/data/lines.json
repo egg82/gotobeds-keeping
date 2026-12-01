@@ -196,5 +196,35 @@
   {"id": "alms_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When the almswoman's cord comes away from its peg, you unhook her locket and wrap it in a scrap of linen for the almshouse."},
   {"id": "wat_girl_lapse", "speaker": "wat", "mood": "worried", "source": "draft", "text": "The miller's girl. I'll tell the miller myself. He shouldn't hear it from Josiah over a sack of salt."},
   {"id": "wat_girl_release", "speaker": "wat", "mood": "worried", "source": "draft", "text": "The girl, then. I'll tell the miller it's coming this week, so he can be with her when it does."},
-  {"id": "girl_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You untie the hair ribbon from the slack cord and fold it flat for Wat to give back to the miller."}
+  {"id": "girl_released", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You untie the hair ribbon from the slack cord and fold it flat for Wat to give back to the miller."},
+  {"id": "abner_maud_on_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew comes in on his own. His wife Maud waits out on the step with her hands folded, as she does every time he shops here."},
+  {"id": "abner_asks_sleep", "speaker": "abner", "mood": "sheepish", "source": "bible", "spans": [
+    {"text": "I'm sorry to bother you with it. I've a roof to thatch in Coldhythe, four days' work, and I can't go off and leave her the way she is. Have you got "},
+    {"text": "something to make Maud sleep", "points_at": [{"kind": "condition", "id": "maud_restless"}]},
+    {"text": "?"}
+  ]},
+  {"id": "abner_wont_come_in", "speaker": "abner", "mood": "sheepish", "source": "bible", "spans": [
+    {"text": "She "},
+    {"text": "won't come in", "points_at": [{"kind": "feature", "id": "maud_outside"}]},
+    {"text": ", I'm afraid. She says it's the smell of the place."}
+  ]},
+  {"id": "abner_sleeps_fine", "speaker": "abner", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "I "},
+    {"text": "sleep like a stone", "points_at": [{"kind": "feature", "id": "abner_sleeps"}]},
+    {"text": " myself. It's Maud who sits up by the window all night."}
+  ]},
+  {"id": "abner_gate", "speaker": "abner", "mood": "worried", "source": "bible", "spans": [
+    {"text": "And every evening she asks me "},
+    {"text": "whether I've mended the gate", "points_at": [{"kind": "condition", "id": "maud_held"}]},
+    {"text": ". I mended it four years ago, the week before she came home."}
+  ]},
+  {"id": "abner_takes_sleep_tea", "speaker": "abner", "mood": "glad", "source": "draft", "text": "Thank you. I'll put it in her cup tonight. Tell me what I owe, and don't go easy on me."},
+  {"id": "abner_takes_tonic", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "For me? I sleep like a stone, I told you. But I'll take it if you think I should, and I'm sorry to have taken up your time."},
+  {"id": "abner_promised_release", "speaker": "abner", "mood": "worried", "source": "draft", "text": "Ebba never told me any of it could be let go. If it means she sleeps, then do it. I'm not due in Coldhythe till Sunday."},
+  {"id": "maud_sleeps", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The cord closes up where the lead token was. Up the street, the candle in the Thews' window goes out, and you sleep until noon."},
+  {"id": "wilf_pail_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf comes up the step with his pail and sets it down without a word, which isn't like him."},
+  {"id": "wilf_eels_died", "speaker": "wilf", "mood": "worried", "source": "bible", "text": "The eels from my trap behind Abner Thew's have died. Every one of them was floating when I went out this morning."},
+  {"id": "wilf_sorry_eels", "speaker": "wilf", "mood": "sheepish", "source": "bible", "text": "I'm sorry. I'd got used to them looking at me, and now they're just dead eels, the same as anyone's."},
+  {"id": "wilf_pail_lid", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf sets his pail down on the step and lifts the lid to show you what's in it."},
+  {"id": "wilf_eels_going", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "They're still going, the eels from behind Abner Thew's. They're as cold as the day I caught them, and they're still looking at me."}
 ]

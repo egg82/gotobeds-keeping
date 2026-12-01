@@ -14,10 +14,13 @@ level; charms and subjects are written as the ring threading's (`..parse`).
 from typing import Any
 
 from ..fields import CaseFormatError, count, obj, rows, text, unique
-from ..parse import MAX_PLACES, charm_from, subjects_from
+from ..parse import charm_from, subjects_from
 from .guide import guide_from_data
 from .model import Case
 
+# Higher than the threading's: a releasing's solver grows with its hours, a threading's with every order of its places.
+# The cord art is cut for every count up to it (tools/assets/specs/rings.py).
+MAX_PLACES = 9
 TOP = ("id", "charms", "subjects", "frees", "hours", "outcome")
 
 

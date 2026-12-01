@@ -78,5 +78,14 @@
      "alms_release": {"meets": "real_problem", "line": "alms_released", "releases": "sedge_alms_release", "promised": "wat_alms_release"},
      "girl_lapse": {"meets": "request", "line": "wat_girl_lapse"},
      "girl_release": {"meets": "request", "line": "girl_released", "releases": "sedge_girl_release", "promised": "wat_girl_release"}
+   }},
+  {"id": "abner_maud_sleep", "villager": "abner", "kind": "diagnosis", "source": "bible",
+   "case": "abner_maud_sleep", "due_in_days": 4, "hangs": ["maud"],
+   "opening": ["abner_maud_on_step"],
+   "request": ["abner_asks_sleep", "abner_wont_come_in", "abner_sleeps_fine", "abner_gate"],
+   "on_outcome": {
+     "abner_sleep_tea": {"meets": "request", "line": "abner_takes_sleep_tea"},
+     "abner_tonic": {"meets": "neither", "line": "abner_takes_tonic"},
+     "abner_release": {"meets": "real_problem", "line": "maud_sleeps", "releases": "maud_nights", "promised": "abner_promised_release"}
    }}
 ]

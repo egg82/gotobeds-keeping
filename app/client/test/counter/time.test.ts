@@ -20,7 +20,7 @@ import refusedPlayed from './fixtures/wait_refused_played_day.json';
 import waitCarter from './fixtures/wait_for_carter_result.json';
 import waitLapse from './fixtures/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
-import waitableTwentyNine from './fixtures/waitable_day_twenty_nine.json';
+import waitableThirtyFive from './fixtures/waitable_day_thirty_five.json';
 import keptEel from '../make/fixtures/made_kept_eel.json';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
@@ -38,7 +38,7 @@ assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['The scene goe
   "Ebba's label is a scene with nobody in it");
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
-assert.deepEqual(lapseLines(night), ['Lettice Crane · due Monday 2 March']);
+assert.deepEqual(lapseLines(night), ['Abner Thew · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
 const bryonyAhead = morning.ahead[0];
@@ -61,7 +61,7 @@ const fetcher: typeof fetch = async (input) => {
 const options = await loadOptions(7, fetcher);
 assert.deepEqual(asked, ['/api/saves/7/waitable']);
 assert.deepEqual(options.map((o) => [o.id, o.label]), [['carter', 'The carter']], 'on day one only the carter can be waited for; refused waits are not offered');
-const later = await loadOptions(7, async () => json(waitableTwentyNine));
+const later = await loadOptions(7, async () => json(waitableThirtyFive));
 assert.ok(later.some((o) => o.preview.due.length > 0), 'a wait that lets a commission lapse is offered with it');
 const unreachable: typeof fetch = async () => { throw new TypeError('offline'); };
 assert.deepEqual(await loadOptions(7, unreachable), [], 'a list that cannot be had offers nothing');
@@ -70,17 +70,16 @@ assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailabl
 // The preview is drawn as it came: the days that pass by their dates, and what lapses with who and when.
 assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February']);
 const lapse = previewLapse as WaitPreviewView;
-assert.deepEqual(passText(lapse).slice(0, 2), ['Monday 2 March', 'Tuesday 3 March']);
-assert.equal(passText(lapse).length, 5);
-assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger), ['Lettice Crane · due Monday 2 March']);
+assert.deepEqual(passText(lapse), ['Sunday 8 March', 'Monday 9 March']);
+assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger), ['Abner Thew · due Sunday 8 March']);
 assert.deepEqual(lapseText(previewCarter as WaitPreviewView, []), [], 'nothing falls due, nothing is listed');
-assert.deepEqual(lapseText(lapse, []), ['A commission · due Monday 2 March'],
+assert.deepEqual(lapseText(lapse, []), ['A commission · due Sunday 8 March'],
   'a commission the ledger lost is still said to lapse');
 const [firstDay] = lapse.days;
 assert.ok(firstDay !== undefined);
 const ringDue = { ...lapse, due: [{ day: firstDay.day, kind: 'ring' as const, ref: 'kit' }] };
-assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall), ["Kit's keeping · gives way after Monday 2 March"]);
-assert.deepEqual(lapseText(ringDue, []), ['A keeping · gives way after Monday 2 March'], 'a ring the wall lost is still said to go');
+assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall), ["Kit's keeping · gives way after Sunday 8 March"]);
+assert.deepEqual(lapseText(ringDue, []), ['A keeping · gives way after Sunday 8 March'], 'a ring the wall lost is still said to go');
 
 // Committing a wait: the days it passed come back, to be shown; ending a slot passes none.
 const sentWait = { calls: [] as string[] };
@@ -92,8 +91,8 @@ assert.equal(sentWait.calls[0], `/api/saves/${(bryonyState as StateView).save_id
 assert.ok(waited.kind === 'moved' && waited.passed.length === 1 && waited.counter.day.weekday === 'Tuesday');
 const ended = await play(counterOf(bryonyState), 'end_slot', {}, async () => json(endSlot));
 assert.ok(ended.kind === 'moved' && ended.passed.length === 0 && ended.counter.slot.id === 'afternoon');
-const lapsed = await play(counterOf(dueToday), 'wait_for', { target: 'chalk' }, async () => json(waitLapse));
-assert.ok(lapsed.kind === 'moved' && lapsed.passed.length === 5 && lapsed.counter.ledger.length === 0);
+const lapsed = await play(counterOf(dueToday), 'wait_for', { target: 'carter' }, async () => json(waitLapse));
+assert.ok(lapsed.kind === 'moved' && lapsed.passed.length === 2 && lapsed.counter.ledger.length === 0);
 const stale = await play(counterOf(bryonyState), 'wait_for', { target: 'carter' }, async (_input, init) => (init?.method === 'POST' ? json({ error: 'stale' }, 409) : json((waitCarter as CommandResult).state)));
 assert.ok(stale.kind === 'moved' && stale.passed.length === 0, 'a reload after a stale answer turns no pages');
 

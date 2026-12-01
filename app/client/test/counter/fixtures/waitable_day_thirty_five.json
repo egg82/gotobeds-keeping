@@ -57,29 +57,42 @@
     "target": "carter",
     "days": [
      {
-      "day": 29,
+      "day": 35,
       "month": 3,
-      "day_of_month": 2,
-      "weekday": "monday",
+      "day_of_month": 8,
+      "weekday": "sunday",
       "feast": null,
       "village_names": [],
-      "moon": "waxing_gibbous",
+      "moon": "waning_gibbous",
       "events": [],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
+     },
+     {
+      "day": 36,
+      "month": 3,
+      "day_of_month": 9,
+      "weekday": "monday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": null
      }
     ],
     "arrives": {
-     "day": 30,
+     "day": 37,
      "month": 3,
-     "day_of_month": 3,
+     "day_of_month": 10,
      "weekday": "tuesday",
      "feast": null,
      "village_names": [
       "Carter"
      ],
-     "moon": "full",
+     "moon": "waning_gibbous",
      "events": [
       {
        "id": "carter",
@@ -89,13 +102,13 @@
      ],
      "closed": [],
      "season": "thaw",
-     "weather": "rain"
+     "weather": "fog"
     },
     "due": [
      {
-      "day": 29,
+      "day": 35,
       "kind": "commission",
-      "ref": "lettice_coat_held"
+      "ref": "abner_maud_sleep"
      }
     ]
    },
@@ -109,28 +122,41 @@
     "target": "cobb",
     "days": [
      {
-      "day": 29,
+      "day": 35,
       "month": 3,
-      "day_of_month": 2,
-      "weekday": "monday",
+      "day_of_month": 8,
+      "weekday": "sunday",
       "feast": null,
       "village_names": [],
-      "moon": "waxing_gibbous",
+      "moon": "waning_gibbous",
       "events": [],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
      },
      {
-      "day": 30,
+      "day": 36,
       "month": 3,
-      "day_of_month": 3,
+      "day_of_month": 9,
+      "weekday": "monday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": null
+     },
+     {
+      "day": 37,
+      "month": 3,
+      "day_of_month": 10,
       "weekday": "tuesday",
       "feast": null,
       "village_names": [
        "Carter"
       ],
-      "moon": "full",
+      "moon": "waning_gibbous",
       "events": [
        {
         "id": "carter",
@@ -140,32 +166,32 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": "rain"
+      "weather": "fog"
      },
      {
-      "day": 31,
+      "day": 38,
       "month": 3,
-      "day_of_month": 4,
+      "day_of_month": 11,
       "weekday": "wednesday",
       "feast": null,
       "village_names": [],
-      "moon": "waning_gibbous",
+      "moon": "last_quarter",
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": "rain"
+      "weather": "fog"
      }
     ],
     "arrives": {
-     "day": 32,
+     "day": 39,
      "month": 3,
-     "day_of_month": 5,
+     "day_of_month": 12,
      "weekday": "thursday",
      "feast": null,
      "village_names": [
       "Cobb"
      ],
-     "moon": "waning_gibbous",
+     "moon": "waning_crescent",
      "events": [
       {
        "id": "cobb",
@@ -175,13 +201,13 @@
      ],
      "closed": [],
      "season": "thaw",
-     "weather": "rain"
+     "weather": "fog"
     },
     "due": [
      {
-      "day": 29,
+      "day": 35,
       "kind": "commission",
-      "ref": "lettice_coat_held"
+      "ref": "abner_maud_sleep"
      }
     ]
    },
@@ -191,129 +217,8 @@
    "id": "chalk",
    "name": "The chalk",
    "kind": "event",
-   "preview": {
-    "target": "chalk",
-    "days": [
-     {
-      "day": 29,
-      "month": 3,
-      "day_of_month": 2,
-      "weekday": "monday",
-      "feast": null,
-      "village_names": [],
-      "moon": "waxing_gibbous",
-      "events": [],
-      "closed": [],
-      "season": "thaw",
-      "weather": "fog"
-     },
-     {
-      "day": 30,
-      "month": 3,
-      "day_of_month": 3,
-      "weekday": "tuesday",
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "full",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "thaw",
-      "weather": "rain"
-     },
-     {
-      "day": 31,
-      "month": 3,
-      "day_of_month": 4,
-      "weekday": "wednesday",
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_gibbous",
-      "events": [],
-      "closed": [],
-      "season": "thaw",
-      "weather": "rain"
-     },
-     {
-      "day": 32,
-      "month": 3,
-      "day_of_month": 5,
-      "weekday": "thursday",
-      "feast": null,
-      "village_names": [
-       "Cobb"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
-       }
-      ],
-      "closed": [],
-      "season": "thaw",
-      "weather": "rain"
-     },
-     {
-      "day": 33,
-      "month": 3,
-      "day_of_month": 6,
-      "weekday": "friday",
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "thaw",
-      "weather": "rain"
-     }
-    ],
-    "arrives": {
-     "day": 34,
-     "month": 3,
-     "day_of_month": 7,
-     "weekday": "saturday",
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "rain"
-    },
-    "due": [
-     {
-      "day": 29,
-      "kind": "commission",
-      "ref": "lettice_coat_held"
-     }
-    ]
-   },
-   "refused": null
+   "preview": null,
+   "refused": "played_day_between"
   },
   {
    "id": "nine_nights",

@@ -58,6 +58,7 @@ visit:      {"id", "villager", "kind", "source", ...}
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: line id, "works"?: ring id,
+                                                         "releases"?: releasing case id,
                                                          "off_book"?: bool (default false; the remedy is not in
                                                          Ebba's book: the first one sold earns the player's name),
                                                          "asker"?: villager id | "shop",
@@ -65,7 +66,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "pays"?: {ingredient id: int >= 1, ...} (at least 1)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
-                                    that ring at night, when `line` is said; promised: said at that serve; asker:
+                                    that ring at night, when `line` is said; releases: the serve leaves it owed
+                                    that releasing at night, when `line` is said; promised: said at that serve; asker:
                                     who asked outright for that keeping, "shop" being the shopkeeper themself;
                                     lets_go: the visit's villager lets go of that keeping when the visit concludes;
                                     pays: put in stock when the visit concludes with that outcome),
