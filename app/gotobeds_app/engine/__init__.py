@@ -216,7 +216,7 @@ from .commands import (
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
-from .content import Entry, Found, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
+from .content import Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -287,7 +287,7 @@ __all__ = [
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
-    "Entry", "Found", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",

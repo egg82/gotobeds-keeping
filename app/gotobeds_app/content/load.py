@@ -96,7 +96,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_unthreadings(content, unthreadings) + check_book(content)
                 + check_callings(content, callings) + check_forgettings(content, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
-                + check_grimoire(content, threadings, unthreadings, callings, forgettings)
+                + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content)
                 + check_endings(content, cal) + check_achievements(content))

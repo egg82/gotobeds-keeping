@@ -94,6 +94,14 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   condition, `holds_at_start` at `.learned.is[j]` for `unmet`, `never` asked, or
   the band trust or the hold starts in (its reading's first band), since that entry would be on the page from the start; `unknown_id` at `.closes` for no
   entry, `cannot_close` there unless the entry has a `learned` and closes an earlier guess or gap on the same page.
+  Then case records, per entry learned on `case`: `unknown_id` or `not_diagnosis` at
+  `.learned.case` for no visit or one that is not a diagnosis, `duplicate_record` there for a second record of a visit,
+  `wrong_page` at `.about` unless it is on that visit's villager's page, `bad_value` at `.hand` or `.kind` unless it is
+  the shopkeeper's fact, `missing_outcome` at `.went` (detail the outcome id) and `unknown_outcome` at `.went.<k>`
+  unless `went` names exactly the visit's `on_outcome` keys; `went_without_case` at `.went` on any other entry; and,
+  once the grimoire has any record, `missing_field` at `grimoire.record` when the words records share are absent,
+  `missing_record` at `visits[i]` for a diagnosis visit with no record, and `missing_phrase` at
+  `cases.<case id>.remedies[j]` for an answer of a recorded visit's case with no `did`.
   The loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each

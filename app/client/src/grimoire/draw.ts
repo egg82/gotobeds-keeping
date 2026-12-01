@@ -59,6 +59,7 @@ function line(doc: Document, l: Line): HTMLElement {
     return blank;
   }
   const item = el(doc, 'li', `is-${l.state}`, el(doc, 'span', 'words', l.text));
+  if (l.record !== undefined) item.append(el(doc, 'span', 'record', ...l.record.map((r) => el(doc, 'span', '', r))));
   if (l.note !== null) item.append(el(doc, 'span', 'st', l.note));
   item.dataset['entry'] = l.id;
   return item;

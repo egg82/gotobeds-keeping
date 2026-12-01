@@ -39,7 +39,17 @@ assert.equal(bryony.art?.kind, 'faces');
 
 const wat = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat'));
 assert.deepEqual(wat.lines.map((l) => [l.id, l.state]),
-  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held']], 'the gap stays, answered below it');
+  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held'], ['case_wat_kit_renewal', 'held']],
+  'the gap stays, answered below it, and the case is recorded last');
+assert.ok(wat.lines.slice(0, 3).every((l) => l.record === undefined), 'only a case record carries record lines');
+const sent = (villager: string, id: string): string[] | undefined =>
+  (watTold as GrimoireView).customers.find((p) => p.villager.id === villager)?.entries.find((e) => e.id === id)?.record?.lines;
+const watSent = sent('wat', 'case_wat_kit_renewal');
+assert.ok(watSent !== undefined && watSent.length === 4, 'found, what was done, how it went, the real trouble');
+assert.deepEqual(wat.lines[3]!.record, watSent, 'the record draws the lines the API sends, in order');
+const toms = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'bryony'));
+assert.deepEqual(toms.lines.map((l) => [l.id, l.record]), [['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]]);
+assert.equal(toms.lines[0]!.record?.length, 1, 'lapsed: one line, and nothing more');
 
 // Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.
 const at = { section: 0, page: 0 };

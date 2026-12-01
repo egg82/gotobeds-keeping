@@ -138,7 +138,7 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .book import Book, Opening, Page, book_from_data
 from .error import SOURCES, ContentFormatError
-from .model_grimoire import Entry, Found, Grimoire, Made, Paid, Tag, Used
+from .model_grimoire import Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
 from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
@@ -160,7 +160,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "Figure", "Report", "figure_from_data", "Idle", "Vignette", "idle_from_data", "Entry", "Found", "Grimoire", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "Figure", "Report", "figure_from_data", "Idle", "Vignette", "idle_from_data", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",

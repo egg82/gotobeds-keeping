@@ -205,3 +205,12 @@ def test_a_case_and_its_parts_are_immutable() -> None:
         case.conditions[0].has["f0"] = "no"  # type: ignore[index] -- the test asserts the runtime refusal
     with pytest.raises(TypeError):
         case.treats["c0"] = ()  # type: ignore[index] -- the test asserts the runtime refusal
+
+
+def test_a_remedy_may_say_what_was_done_and_says_it_in_words() -> None:
+    data = base()
+    data["remedies"][0]["did"] = "Gave her the tonic."
+    assert [r.did for r in case_from_data(data).remedies] == ["Gave her the tonic.", None]
+    data["remedies"][0]["did"] = ""
+    e = reason_of(data)
+    assert (e.where, e.reason) == ("remedies[0].did", "bad_type")

@@ -912,6 +912,28 @@ up, a fact about a recipe when that recipe is first made, a stopped make include
 misspells lightly, in a few ordinary words alike across her labels and margins, never in a name, a number or
 anything a diagnosis or puzzle reads.
 
+## A case is recorded on its villager's page
+
+When a diagnosis visit has a result, its villager's grimoire page gets one entry in the shopkeeper's hand: the day,
+what was asked, the condition named, what was done, how it went, and, when the outcome's reply `meets` the real
+problem, "Not what was asked. What was wrong." A case that lapsed, was let go or turned down, or whose owed work
+lapsed, keeps what was asked and says "Not seen to." and nothing more. It is a notebook, not a form: what was done is
+each answer's own past-tense phrase ("Asked her about the door."), so the verb fits every kind of answer with no
+per-kind logic. There is no separate Cases section, page kind or view (owner on #85, the same call as #214).
+
+The record is an ordinary entry, `learned` `{"case": visit}`, written once and dated like every other; its `text` is
+what was asked and its `went` says how each outcome went, one short line per outcome. The rest is read from fields:
+the condition and remedy from `State.diagnosed`, recorded at the serve because a case's remedies may share an
+`outcome` id and the result alone cannot name them; the condition's name from the case's public table and the
+answer's phrase from its remedy's `did`; the real-trouble line from the reply's `meets`. Every word the record shows
+is content (the shared ones in the grimoire's `record`); the server composes the lines and the page only draws them.
+Once any record exists, every diagnosis visit must have exactly one, and every answer of a recorded case a phrase.
+
+- **Rejected:** one hand-written entry per outcome keyed on the beat's result. It would repeat the condition and
+  remedy names already authored in the case, and drift from them; composing keeps the names in one place.
+- **Rejected:** deriving what was named and given from the outcome id. The case format lets remedies share an outcome,
+  and a remedy listed under two conditions gives the same outcome for both.
+
 ## The account is the browser
 
 No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,

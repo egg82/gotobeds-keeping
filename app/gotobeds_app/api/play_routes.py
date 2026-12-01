@@ -86,7 +86,7 @@ def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
     Reading it is free and changes nothing."""
     if account is None:
         raise NotFound()
-    return grimoire_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+    return grimoire_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world, svc.named)
 
 
 @router.get("/saves/{save_id}/unthreadings/{case_id}", response_model=UnthreadingView,
