@@ -1,4 +1,4 @@
-// Snow and rain in the window, after ha-habits' weather: snow as three layers of flakes falling at their own pace and
+// Snow and rain in the window: snow as three layers of flakes falling at their own pace and
 // swaying east, rain as slanting streaks. Positions are a pure function of the look, the view's size in backdrop pixels
 // and a tick (milliseconds of page time), so a frame can be redrawn from nothing and nothing in the game follows it.
 
