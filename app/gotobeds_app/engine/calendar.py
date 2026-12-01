@@ -146,12 +146,6 @@ class Calendar:
     def is_closed(self, day: int, slot: Slot, ending: str | None = None) -> bool:
         return slot in self.facts(day, ending).closed
 
-    @property
-    def endings(self) -> tuple[str | None, ...]:
-        """Each way the calendar can run: the ordinary one (None) and every ending a closure is keyed to, so a check
-        over closed slots covers them all."""
-        return (None, *sorted({e.closes_in_ending for e in self.events if e.closes_in_ending}))
-
     def knows(self, target: str) -> bool:
         return any(x.id == target for x in (*self.feasts, *self.events))
 

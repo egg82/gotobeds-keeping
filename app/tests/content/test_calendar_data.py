@@ -57,10 +57,6 @@ def test_the_nine_nights_are_open_nights_until_the_ending_closes_them() -> None:
     assert not [d for d in range(1, 800) if CAL.facts(d, "another_ending").closed]
 
 
-def test_the_calendar_lists_the_ending_its_closures_are_keyed_to() -> None:
-    assert CAL.endings == (None, "nine_nights")
-
-
 def test_the_may_fair_is_on_may_day() -> None:
     assert "may_fair" in {e.id for e in CAL.facts(day_of(5, 1)).events}
 
