@@ -54,5 +54,5 @@ assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named',
 
 // A deadline inside the week is pinned on its square.
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
-assert.deepEqual(thirtyFive[0]?.pins, ['Abner Thew']);
+assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane', 'Abner Thew']);
 assert.equal(thirtyFive.length, 7);

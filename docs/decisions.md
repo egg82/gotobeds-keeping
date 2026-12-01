@@ -193,8 +193,9 @@ bottle, unthreading and forgetting each first appear at the patron beat that fir
 
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
-comes back most often: the patrons' callings-back (Lettice's Jory, the drowned on flood night) and small ones regulars
-bring (a dog gone into the fen, a lost ring, a voice). Each commission authors its own items and goal. The simulator
+comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (a dog
+gone into the fen, a lost ring, a voice). Lettice's brother Jory is not one: in the story bible he walks back up out of
+the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).
 
@@ -239,8 +240,10 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
   or hangs about outside first (day 176).
 - **Lettice.** Close, she passes on gossip (Abner sat in her snug while Maud stood outside, the morning he first comes
   in, day 31) and tells you to put your money away at the Bells. There is no tab to wipe, since nothing counts coin, so
-  that is a line, not a mechanic (design ruling on #78). Her built visits owe no work, so nothing can make her wary
-  yet; "you hear everything late" waits on her later visits (#101).
+  that is a line, not a mechanic (design ruling on #78). Wary, she hears everything late: her son's sleep tea (day 30)
+  is the first promise of hers that can lapse, and the news she passes on while even or close (Cobb's April count, day
+  41) comes a visit later instead (day 54), keyed on her band and on the first telling unseen, or not at all if she is
+  no longer wary by then. Her offer of the two cups (day 120) waits on close.
 
 An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
 on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list
@@ -266,7 +269,8 @@ Each patron's way back to Ebba is one page of her notes, a section of the grimoi
 design doc, "Paths, scarcity and switching"). The page is grimoire entries about that way: Ebba's own lines are on it
 from the start (half a calling-back on Wat's, Maud on Abner's, a line on Bryony's), and each other piece is written in,
 once, as the patron is served. One piece finishes the way: the patron's offer of it, so Bryony's way is finished when
-she offers Ebba's way to the sundew, and Wat's when he teaches the calling back. A page shows once its patron is met or a piece is written; pieces not yet written
+she offers Ebba's way to the sundew, Wat's when he teaches the calling back, and Lettice's when she offers the two
+cups, where the shopkeeper is the one who forgets. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
@@ -448,11 +452,15 @@ A regular comes in for something ordinary and mentions a bit of luck that is rea
 "The regulars"). A sign of the player's work keys on that working's result, through a `when` on the beat that owed it,
 so a save that never opened the back room never sees one; the spread alone keys only ambient flavour (design ruling on
 #97, 2026-12-01). Hob's sweet churn on day 15 waits on Kit's ring renewed (`kit_kept`) and the spread near: on that day
-the renewal is the only working there can have been, and Kit's ring the only ring. A regular who is not a sign, such as
-Amos with his pear, has no `when`. Every sign has its day in `year.md`, so Chance picks none of them.
+the renewal is the only working there can have been, and Kit's ring the only ring. Ivy Pask, who can't picture her
+husband's face on day 120, waits on Lettice's brother burnt (`brother_burnt`), the forgetting spreading through the inn.
+A regular who is not a sign, such as Amos with his pear, has no `when`. Every sign has its day in `year.md`, so Chance
+picks none of them.
 
 - **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
   every save would see Hob's churn whatever the player did.
+- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
+  stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
 
 ## Cobb counts the Saltcote children
 
@@ -469,8 +477,8 @@ The count is derived, never stored: a base, plus each listed child whose `stands
 read. It is shown from the count day on and must not change after it, so each child's `stands` may name only beats in
 settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
 The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
-counted standing whose walk home did. Cobb counts on Thursday 23 April, a day nobody plays yet, so the count lands on
-the next played day's plaque, the way his other unplayed visits do.
+counted standing whose walk home did. Cobb counts on Thursday 23 April, the day of Wat's third visit, so the count is on
+that day's plaque; were the day unplayed, it would land on the next played day's, the way his other unplayed visits do.
 
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
 sent to Saltcote adds one to the count the endings read (#104): that is Wat's fourth visit's result, `kit_to_saltcote`,
@@ -623,9 +631,10 @@ guided First to the fewest memories the case allows.
 A forgetting is not letting go, so it never writes a name on Ebba's list ("A name on Ebba's list is written once, and
 the water mark moves"); the content checks refuse a list entry keyed on a forgetting's outcome.
 
-The guided First is Lettice's, her fourth ask on day 41 (#101 places the visit; the case is `lettice_brother`):
-three herbs, light the door, cut its thread to her boy, and the wedding, in moss, stops the fire. It costs one memory,
-named on the step before it is lit.
+The guided First is Lettice's, her fourth ask on day 41 (`lettice_forget`, an ask visit whose one pick owes the case
+`lettice_brother`, due in ten days): three herbs, light the door, cut its thread to her boy, and the wedding, in moss,
+stops the fire. It costs one memory, the first the shopkeeper spends (design ruling on #82), named on the step before
+it is lit.
 
 - **Rejected:** the prototype's spoilt bundles, a count of retries a smouldering plan used up. A plan that does not
   forget is refused at no cost, as a slack ring and an unreleased plan are.

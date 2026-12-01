@@ -53,6 +53,11 @@
   {
    "day": 35,
    "kind": "commission",
+   "ref": "lettice_son_walks"
+  },
+  {
+   "day": 35,
+   "kind": "commission",
    "ref": "abner_maud_sleep"
   }
  ],

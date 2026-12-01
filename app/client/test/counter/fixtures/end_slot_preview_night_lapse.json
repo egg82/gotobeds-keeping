@@ -25,6 +25,35 @@
  },
  "lapses": [
   {
+   "visit": "lettice_son_walks",
+   "villager": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "due": {
+    "day": 35,
+    "month": 3,
+    "day_of_month": 8,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "owes": null,
+   "works": null,
+   "releases": null,
+   "calls": null,
+   "forgets": null,
+   "handable": false,
+   "terms": [],
+   "taken": null
+  },
+  {
    "visit": "abner_maud_sleep",
    "villager": {
     "id": "abner",

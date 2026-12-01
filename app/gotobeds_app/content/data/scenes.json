@@ -59,5 +59,9 @@
   {"id": "ebba_at_step", "cast": [], "lines": ["ebba_at_step"], "source": "design"},
   {"id": "kit_fair_growing", "cast": [], "lines": ["kit_fair_new_boots"], "when": {"beat": "wat_kit_grow", "is": ["kit_grows"]}, "source": "bible"},
   {"id": "kit_fair_as_was", "cast": [], "lines": ["kit_fair_old_boots"], "when": {"beat": "wat_kit_grow", "is": ["none", "wat_tonic", "wat_settled"]}, "source": "bible"},
-  {"id": "josiah_wat_coldhythe", "cast": ["josiah"], "lines": ["josiah_wat_teaching"], "when": {"trust": "wat", "is": ["wary", "even"]}, "source": "bible"}
+  {"id": "josiah_wat_coldhythe", "cast": ["josiah"], "lines": ["josiah_wat_teaching"], "when": {"trust": "wat", "is": ["wary", "even"]}, "source": "bible"},
+  {"id": "lettice_cobb_gossip", "cast": ["lettice"], "lines": ["lettice_cobb_dinner", "cobb_count_recalled", "lettice_cobb_never"], "when": {"trust": "lettice", "is": ["even", "close"]}, "source": "design"},
+  {"id": "lettice_cobb_late", "cast": ["lettice"], "lines": ["lettice_cobb_late", "cobb_count_recalled"], "when": [{"trust": "lettice", "is": ["wary"]}, {"beat": "lettice_cobb_gossip", "is": ["unmet"]}], "source": "design"},
+  {"id": "ivy_cant_picture", "cast": ["ivy"], "lines": ["ivy_in_with_eggs", "ivy_cant_picture", "ivy_mornings_easier"], "when": {"beat": "lettice_forget", "is": ["brother_burnt"]}, "source": "bible"},
+  {"id": "lettice_offers_cups", "cast": ["lettice"], "lines": ["lettice_brings_cups", "lettice_two_cups", "lettice_cups_price"], "when": {"trust": "lettice", "is": ["close"]}, "source": "bible"}
 ]

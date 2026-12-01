@@ -38,7 +38,7 @@ assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['The scene goe
   "Ebba's label is a scene with nobody in it");
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
-assert.deepEqual(lapseLines(night), ['Abner Thew · due Sunday 8 March']);
+assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
 const bryonyAhead = morning.ahead[0];
@@ -71,9 +71,10 @@ assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailabl
 assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February']);
 const lapse = previewLapse as WaitPreviewView;
 assert.deepEqual(passText(lapse), ['Sunday 8 March', 'Monday 9 March']);
-assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger), ['Abner Thew · due Sunday 8 March']);
+assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger),
+  ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
 assert.deepEqual(lapseText(previewCarter as WaitPreviewView, []), [], 'nothing falls due, nothing is listed');
-assert.deepEqual(lapseText(lapse, []), ['A commission · due Sunday 8 March'],
+assert.deepEqual(lapseText(lapse, []), ['A commission · due Sunday 8 March', 'A commission · due Sunday 8 March'],
   'a commission the ledger lost is still said to lapse');
 const [firstDay] = lapse.days;
 assert.ok(firstDay !== undefined);

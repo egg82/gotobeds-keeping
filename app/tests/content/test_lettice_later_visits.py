@@ -1,0 +1,86 @@
+"""Lettice's later visits as shipped (story bible, "Lettice Crane", visits 3 and 4, her offer and Jory's return): her boy
+is awake when he walks to the second post; the forgetting of her brother is the forgetting's guided First and spends the
+shopkeeper's first memory; only then does Jory knock at the inn, a counter job; Ivy's fading face is its sign; a close
+Lettice offers the two cups, which finish her way; and a wary one passes on her gossip a visit late. Each test starts on
+the visit's day, since walking there costs the whole spring."""
+from gotobeds_app.content import load_content
+from gotobeds_app.engine import Burn, Choose, EndSlot, HandOver, apply, band, forget_work, list_names, reach, trust
+from gotobeds_app.minigames.diagnosis import check_case
+from tests.content.test_wat_later_visits import beats_at_counter, morning, serve, to_night
+
+LIB = load_content()
+WORLD = LIB.world()
+DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
+VISITS = {v.id: v for v in LIB.content.visits}
+BURNT = (("lettice_forget", "brother_burnt"),)
+MADE = (("sleep_tea", 3), ("salt_eel", 1))
+
+
+def test_the_visits_fall_on_the_year_plans_days_with_the_bibles_deadlines() -> None:
+    assert [DAYS[b] for b in ("lettice_son_walks", "lettice_forget", "lettice_cobb_gossip", "jory_knocks",
+                              "lettice_cobb_late", "ivy_cant_picture", "lettice_offers_cups")] == [30, 41, 41, 54, 54, 120, 120]
+    assert [VISITS[v].due_in_days for v in ("lettice_son_walks", "lettice_forget", "jory_knocks")] == [5, 10, 2]
+    assert [check_case(LIB.cases[c]).ok for c in ("lettice_son_walks", "jory_sober")] == [True, True]
+
+
+def test_her_boy_is_awake_and_saying_so_meets_the_real_problem() -> None:
+    [win] = check_case(LIB.cases["lettice_son_walks"]).winners
+    state = serve(morning(30), "lettice_son_walks", win.remedy)
+    assert dict(state.results)["lettice_son_walks"] == "boy_awake" and trust(state, "lettice") == 2
+    assert "lettice_boy_reeds" in dict(state.learned)
+
+
+def test_sleep_tea_for_the_boy_is_owed_and_a_lapse_leaves_an_even_lettice_wary() -> None:
+    owed = serve(morning(30), "lettice_son_walks", "bedtime_tea")
+    assert [o.owes for o in owed.ledger] == ["sleep_tea"]
+    handed = apply(serve(morning(30, stock=(("sleep_tea", 1),)), "lettice_son_walks", "bedtime_tea"), HandOver("lettice_son_walks"), WORLD)
+    assert dict(handed.results)["lettice_son_walks"] == "boy_sleep_tea" and trust(handed, "lettice") == 1
+    lapsed = apply(to_night(morning(35, ledger=owed.ledger)), EndSlot(), WORLD)
+    assert lapsed.day > 35 and dict(lapsed.results)["lettice_son_walks"] == "none"
+    assert (trust(lapsed, "lettice"), band(lapsed, "lettice")) == (-1, "wary")
+
+
+def test_a_wary_lettice_tells_cobbs_news_only_a_visit_later() -> None:
+    assert beats_at_counter(morning(41, trust=(("lettice", 0),))) == ["lettice_forget", "lettice_cobb_gossip"]
+    assert beats_at_counter(morning(41, trust=(("lettice", -1),))) == ["lettice_forget"]
+    told = (("lettice_cobb_gossip", "seen"),)
+    assert "lettice_cobb_late" in beats_at_counter(morning(54, trust=(("lettice", -1),)))
+    assert "lettice_cobb_late" not in beats_at_counter(morning(54, trust=(("lettice", -1),), results=told))
+    assert "lettice_cobb_late" not in beats_at_counter(morning(54, trust=(("lettice", 0),)))
+
+
+def test_forgetting_her_brother_is_the_guided_first_and_spends_the_named_memory() -> None:
+    state = apply(morning(41, made=MADE), Choose("lettice_forget", "lettice_forget_owed"), WORLD)
+    night = to_night(state)
+    [work] = forget_work(night, WORLD)
+    assert (work.forgetting, work.fewest, work.blanks[0], work.refused) == ("lettice_brother", 1, "sleep_tea", None)
+    assert LIB.forgettings["lettice_brother"].guide is not None
+    burnt = apply(night, Burn("lettice_forget", "door", None, "door_son"), WORLD)
+    assert dict(burnt.results)["lettice_forget"] == "brother_burnt" and burnt.forgotten == ("sleep_tea",)
+    assert trust(burnt, "lettice") == 1 and "lettice_forgot" in dict(burnt.learned)
+    assert list_names(burnt, WORLD) == (), "a forgetting is not letting go, so it writes no name on Ebba's list"
+
+
+def test_jory_knocks_only_once_she_has_forgotten_him_and_sleeping_it_off_sobers_him() -> None:
+    assert "jory_knocks" not in beats_at_counter(morning(54))
+    assert "jory_knocks" in beats_at_counter(morning(54, results=BURNT))
+    [win] = check_case(LIB.cases["jory_sober"]).winners
+    owed = serve(morning(54, results=BURNT, stock=(("sleep_tea", 1),)), "jory_knocks", win.remedy)
+    assert [o.owes for o in owed.ledger] == ["sleep_tea"] and owed.wall == ()
+    done = apply(owed, HandOver("jory_knocks"), WORLD)
+    assert dict(done.results)["jory_knocks"] == "jory_sleeps" and "lettice_stranger" in dict(done.learned)
+
+
+def test_ivys_fading_face_is_a_sign_of_the_forgetting_alone() -> None:
+    assert beats_at_counter(morning(120, results=BURNT)) == ["ivy_cant_picture"]
+    assert beats_at_counter(morning(120)) == []
+
+
+def test_a_close_lettice_offers_the_two_cups_and_that_finishes_her_way() -> None:
+    before = reach(morning(41, made=MADE, trust=(("lettice", 2),)), WORLD, "lettice")
+    assert before is not None and (before.open, before.risk, before.by) == (True, "lettice_forget", 51)
+    state = to_night(morning(120, trust=(("lettice", 3),)))
+    assert "lettice_offers_cups" in dict(state.results) and "lettice_way_cups" in dict(state.learned)
+    done = reach(state, WORLD, "lettice")
+    assert done is not None and done.finished
+    assert "lettice_offers_cups" not in dict(to_night(morning(120, trust=(("lettice", 2),))).results)

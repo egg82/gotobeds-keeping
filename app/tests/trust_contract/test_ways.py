@@ -97,7 +97,11 @@ def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
 
 def test_a_way_with_no_finishing_piece_says_nothing() -> None:
     w = _world()
-    assert reach(new_game(1, w), w, "lettice") is None
+    g = w.content.grimoire
+    unfinished = replace(g, entries=tuple(replace(e, finishes=False) if e.id == "lettice_way_cups" else e for e in g.entries))
+    bare = replace(w, content=replace(w.content, grimoire=unfinished))
+    assert reach(new_game(1, w), w, "lettice") is not None
+    assert reach(new_game(1, bare), bare, "lettice") is None
 
 
 def test_a_beat_settled_elsewhere_can_no_longer_stand_where_a_when_wants_it() -> None:

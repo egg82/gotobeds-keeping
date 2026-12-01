@@ -54,10 +54,10 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 | 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn, `hob_sweet_churn`, when Kit's ring was renewed. If Bryony is wary, her basket is left on the step and she doesn't come in (`bryony_basket_on_step`) | 6 | counter | day | built |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
-| 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
+| 30 | Tue 3 Mar | Lettice 3: `lettice_son_walks`, her son sleepwalking toward the causeway; really he is awake and going to the man in the reeds by the second post. Due by Sunday. Sleep tea, the request, owes a hand-over, so its lapse is the first that can leave her wary | 5 | counter | day | built |
 | 31 | Wed 4 Mar | If Lettice is close, she passes on the gossip that Abner sat in her snug while Maud stood outside, and asks you to supper on the house (`lettice_passes_gossip`). Abner 1: `abner_maud_sleep`, make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning. Nan for her linctus: at the back step with her knees quiet (`nan_back_step_knees`, when Bryony 3 kept), or in at the counter, sitting down first (`nan_in_sitting`, otherwise) | 4 | release | day | built |
 | 40 | Fri 13 Mar | Wat 2: `wat_sedge_rings`, Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. They fall due on days 42, 44 and 46 (Sun 15, Tue 17, Thu 19 Mar) and give way on 46, 48 and 50; the last two windows reach into the nine nights, which are open in this year, and the Nine nights ending takes whatever is still hanging. Wilf's eels dead, the week after the first release (`wilf_eels_dead`, when Abner 1 released; else `wilf_eels_still`). A wary Wat offers one horse chestnut for his terms, not two; a wary Bryony leaves her basket and goes (`bryony_basket_left`) | 3 (a release); rings 46, 48, 50 | up to three keepings | day | built |
-| 41 | Sat 14 Mar | Lettice 4: make her forget her brother before her son's birthday at Lady Day | 10 | forgetting | day | #101, #100 |
+| 41 | Sat 14 Mar | Lettice 4: `lettice_forget`, make her forget her brother before her son's birthday at Lady Day: the forgetting's guided First, whose burn is her visit's result. Her gossip about Cobb's April count, `lettice_cobb_gossip`, unless she is wary | 10 | forgetting | day | built |
 
 ### Lady Day: days 43 to 54
 
@@ -66,7 +66,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday | | | day | #91, #76 |
-| 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`). Ends the arc | 2 | counter | day | #101, #91; Bryony's name built |
+| 54 | Fri 27 Mar | `jory_knocks`: Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday so Josiah can take him to Coldhythe (when Lettice 4 was forgotten). It is counter work, not a calling back: the forgetting let him go. A wary Lettice tells of Cobb's count only now (`lettice_cobb_late`). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`). Ends the arc | 2 | counter | day | built; Bryony's basket #91 |
 
 ### Easter to the May fair: days 71 to 89
 
@@ -77,7 +77,7 @@ Gran's fork, Wat's question about Kit, and the fair.
 | 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built |
 | 75 | Fri 17 Apr | Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept). In the afternoon Agnes, Nan's daughter, walks up the causeway the day after the funeral, `agnes_walks_home` (when Bryony 3 not kept) | | | after Bryony 4, 4 | built |
 | 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Done, it meets Bryony's real problem and raises her trust | 9 | release | day | built |
-| 81 | Thu 23 Apr | Wat 3: `wat_kit_grow`, something to let Kit grow while kept; really only a release of Kit's whole keeping, once Wat has asked him. Cobb's April count of the Saltcote children: forty-one if Bryony 3 kept Gran, else forty, on day 89's plaque while this day is unplayed | 5 | release | day | built |
+| 81 | Thu 23 Apr | Wat 3: `wat_kit_grow`, something to let Kit grow while kept; really only a release of Kit's whole keeping, once Wat has asked him. Cobb's April count of the Saltcote children: forty-one if Bryony 3 kept Gran, else forty, on this day's plaque | 5 | release | day | built |
 | 89 | Fri 1 May, May Day | The May fair: Kit growing, in new boots too big for him (`kit_fair_growing`, when Wat 3 released him), or as he was (`kit_fair_as_was`, otherwise), Gran there or not. If Gran was released, Bryony says she knows (`bryony_knows_gran_freed`). Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers and Kit built; #176 |
 
 ### Summer: days 120 to 215
@@ -86,7 +86,7 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face, when Lettice 4 was forgotten | | | day | #101, Ivy's sign with it |
+| 120 | Mon 1 Jun | Lettice's offer, `lettice_offers_cups`, if she is close: the two cups, where you are the one who forgets. It finishes her way's page. Ivy Pask can't picture her husband's face, `ivy_cant_picture`, when Lettice 4 was forgotten | | | day | built |
 | 125 | Sat 6 Jun | A wary Abner knocks and waits on the step to be called in (`abner_knocks_first`). Abner 2: `abner_maud_yesterday`, let Maud remember one yesterday by their anniversary, Friday 12 June; sage fails, and Ebba's page on Maud says a keeping lets out like a hem: really a partial release, of the twelfth | 6 | release | day | built |
 | 150 | Wed 1 Jul | Wat's offer, if he trusts you (`wat_teaches_calling`, trust close): he teaches the calling back, its guided First on his drowned mare's browband. Otherwise Josiah says Wat is teaching someone in Coldhythe (`josiah_wat_coldhythe`, trust wary or even) | 3 | calling back | day | built |
 | 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #195 |
