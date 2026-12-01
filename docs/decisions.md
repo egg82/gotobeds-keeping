@@ -47,7 +47,9 @@ cheated of time:
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
-  played day: the engine refuses it, so the story's days are always played.
+  played day: the engine refuses it, so the story's days are always played. Ending a slot shows the same way what it
+  lets go and what lapses, and the calendar offers only the waits the rules allow now; both come from engine previews
+  that the committed command takes its result from.
 
 On a played day the story's visits come to the counter one at a time. Letting a visitor go costs nothing and hides
 nothing: a commission stays on the ledger until its due day, shown with that date, and only then lapses; a trade

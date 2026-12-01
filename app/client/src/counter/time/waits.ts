@@ -1,21 +1,20 @@
 // The waits the calendar offers and what each would do. Which feasts and events can be waited for, their names, which days
-// pass and what lapses are the API's; the page draws them as they came and keeps a wait it was refused out of reach.
+// pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
+// worded").
 import { getWaitable, type LedgerView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
 
-/** `preview` is null when the rules refuse the wait now: it cannot be offered. */
 export interface Option {
   id: string;
   label: string;
-  preview: WaitPreviewView | null;
+  preview: WaitPreviewView;
 }
 
-/** The feasts and events as the API lists them, the waits that can be had first; none when the api cannot be reached. */
+/** The waits that can be had now, in the API's order; none when the api cannot be reached. */
 export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch): Promise<Option[]> {
   const got = await getWaitable(saveId, fetcher);
   if (!got.ok) return [];
-  const options = got.value.map((w): Option => ({ id: w.id, label: w.name, preview: w.preview }));
-  return [...options.filter((o) => o.preview !== null), ...options.filter((o) => o.preview === null)];
+  return got.value.flatMap((w): Option[] => (w.preview === null ? [] : [{ id: w.id, label: w.name, preview: w.preview }]));
 }
 
 /** The days a wait passes, as the calendar names them. */

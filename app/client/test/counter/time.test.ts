@@ -45,8 +45,8 @@ const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }
 assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
 assert.deepEqual(letGoLines({ ...morning, hours_unspent: 0 }).slice(-1), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
 
-// The calendar lists the waits the API names, the ones that can be had first; a refused one is out of reach, and nothing
-// is asked of the api per target.
+// The calendar offers only the waits the rules allow now (decisions.md, "Every option works as worded"), and nothing is
+// asked of the api per target.
 const asked: string[] = [];
 const fetcher: typeof fetch = async (input) => {
   asked.push(String(input));
@@ -54,12 +54,9 @@ const fetcher: typeof fetch = async (input) => {
 };
 const options = await loadOptions(7, fetcher);
 assert.deepEqual(asked, ['/api/saves/7/waitable']);
-assert.equal(options.length, (waitableOne as { items: unknown[] }).items.length);
-assert.deepEqual(options[0] && [options[0].id, options[0].label, options[0].preview !== null], ['carter', 'The carter', true]);
-assert.deepEqual(options.slice(1).map((o) => o.preview), options.slice(1).map(() => null), 'every other wait is refused on day one');
-assert.deepEqual(options.slice(1, 3).map((o) => o.label), ['Candlemas', 'Plough Monday'], 'the rest keep the calendar order, names from the data');
+assert.deepEqual(options.map((o) => [o.id, o.label]), [['carter', 'The carter']], 'on day one only the carter can be waited for; refused waits are not offered');
 const later = await loadOptions(7, async () => json(waitableThirteen));
-assert.ok(later.some((o) => o.preview !== null && o.preview.due.length > 0), 'a wait that lets a commission lapse is offered with it');
+assert.ok(later.some((o) => o.preview.due.length > 0), 'a wait that lets a commission lapse is offered with it');
 const unreachable: typeof fetch = async () => { throw new TypeError('offline'); };
 assert.deepEqual(await loadOptions(7, unreachable), [], 'a list that cannot be had offers nothing');
 assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailable' }, 503)), []);
