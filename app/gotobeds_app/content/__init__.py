@@ -154,6 +154,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   11. Calling cases (`callings/`, read from `callings.json` when present; checked by `callings/checks.py`): a ring
      unknown or not `calling_back`, an unknown ingredient, a case the solver fails, and a reply naming an unknown
      calling case or owing one with no due day.
+  12. Forgetting cases (`forgettings/`, read from `workings/forgettings.json` when present): a case the solver fails, a reply
+     naming an unknown forgetting case or owing one with no due day; and (`grimoire_checks.py`) `forgetting_lets_go` at
+     `grimoire.entries[i].learned.is[j]` for a list entry keyed on a forgetting's outcome.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's
@@ -166,6 +169,7 @@ from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
 from .ring_tables import RingTable, UnthreadTable, ring_table_of, ring_tables_of, unthread_table_hanging, unthread_table_of
 from .unthreadings import Unthreading
+from .forgettings import ForgetTable, forget_tables_of
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
 from .grimoire_checks import check_grimoire
@@ -175,4 +179,5 @@ from .threadings import check_rings, check_threadings, threadings_from_data
 
 __all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_saltcote", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
-           "threadings_from_data", "UnthreadTable", "Unthreading", "unthread_table_hanging", "unthread_table_of"]
+           "threadings_from_data", "UnthreadTable", "Unthreading", "unthread_table_hanging", "unthread_table_of",
+           "ForgetTable", "forget_tables_of"]

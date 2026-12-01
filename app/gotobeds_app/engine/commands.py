@@ -29,6 +29,9 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  asked (`counter/ask.py`).
     StayUp()     ("stay_up", {}): stay up the night for another night's hours, paid by tomorrow's morning
                  (`back_room/stay_up.py`).
+    Burn(visit, light, wet, cut)  ("burn", {"visit": str, "light": str, "wet": str | null, "cut": str | null}): burn the
+                 bundle a commission owes at night, lit at `light`, with `wet` wetted and `cut` cut (null: none)
+                 (`back_room/forgetting.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -127,13 +130,21 @@ class StayUp:
 
 
 @dataclass(frozen=True)
+class Burn:
+    visit: str
+    light: str
+    wet: str | None
+    cut: str | None
+
+
+@dataclass(frozen=True)
 class Terms:
     visit: str
     term: str
 
 
 type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms | CallBack)
+                | Unthread | StayUp | Terms | CallBack | Burn)
 type Payload = dict[str, object]
 
 
@@ -173,6 +184,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "stay_up", {}
         case Terms(visit=visit, term=term):
             return "terms", {"visit": visit, "term": term}
+        case Burn(visit=visit, light=light, wet=wet, cut=cut):
+            return "burn", {"visit": visit, "light": light, "wet": wet, "cut": cut}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -187,6 +200,10 @@ def _str(payload: Payload, key: str) -> str:
     if type(value) is not str:
         raise Refused("bad_payload")
     return value
+
+
+def _maybe_str(payload: Payload, key: str) -> str | None:
+    return None if key in payload and payload[key] is None else _str(payload, key)
 
 
 def _is_list(x: object) -> TypeGuard[list[object]]:
@@ -274,4 +291,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "term"}:
             raise Refused("bad_payload")
         return Terms(_str(payload, "visit"), _str(payload, "term"))
+    if kind == "burn":
+        if set(payload) != {"visit", "light", "wet", "cut"}:
+            raise Refused("bad_payload")
+        return Burn(_str(payload, "visit"), _str(payload, "light"), _maybe_str(payload, "wet"), _maybe_str(payload, "cut"))
     raise Refused("unknown_command")

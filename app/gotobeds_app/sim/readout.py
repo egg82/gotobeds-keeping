@@ -4,7 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, post_on,
+from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, post_on,
                                  sealed_nights)
 
 MINUTES_DIAGNOSIS = 6.0
@@ -38,6 +38,8 @@ class Readout:
     """Rings threaded at night."""
     releasings: int = 0
     """Keepings released at night."""
+    forgettings: int = 0
+    """Bundles burnt at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
     missed_in_seal: int = 0
@@ -71,6 +73,7 @@ class Readout:
         self.hand_overs += isinstance(command, HandOver)
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
+        self.forgettings += isinstance(command, Burn)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
 

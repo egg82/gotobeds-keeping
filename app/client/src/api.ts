@@ -38,6 +38,8 @@ export type ReleaseWorkView = components['schemas']['ReleaseWorkView'];
 export type UnthreadingView = components['schemas']['UnthreadingView'];
 export type BottleView = components['schemas']['BottleView'];
 export type CallWorkView = components['schemas']['CallWorkView'];
+export type ForgetWorkView = components['schemas']['ForgetWorkView'];
+export type ForgettingView = components['schemas']['ForgettingView'];
 export type ScheduleView = components['schemas']['ScheduleView'];
 export type GrimoireView = components['schemas']['GrimoireView'];
 export type EntryView = components['schemas']['EntryView'];
@@ -98,6 +100,11 @@ export function getCalling(caseId: string, fetcher: typeof fetch = fetch): Promi
   return call(fetcher, `/api/callings/${encodeURIComponent(caseId)}`);
 }
 
+/** One forgetting case as the page plays it: the bundle and its guided First, never which plans forget. */
+export function getForgetting(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<ForgettingView>> {
+  return call(fetcher, `/api/forgettings/${encodeURIComponent(caseId)}`);
+}
+
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
@@ -115,7 +122,7 @@ async function errorCode(response: Response): Promise<string> {
 }
 
 export async function postCommand(
-  saveId: number, after: number, kind: string, payload: Record<string, string | readonly string[]>, fetcher: typeof fetch = fetch,
+  saveId: number, after: number, kind: string, payload: Record<string, string | readonly string[] | null>, fetcher: typeof fetch = fetch,
 ): Promise<Outcome> {
   try {
     const response = await fetcher(`/api/saves/${saveId}/commands`, {

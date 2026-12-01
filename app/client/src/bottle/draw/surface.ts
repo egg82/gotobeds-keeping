@@ -1,20 +1,13 @@
 // The bottle surface, drawn whole from the hand: the calling's name and the goal, the bottle as pencilled with the items
 // beside it, the guide or the rules, the live reading of who would come, and at the foot what sealing costs (the night
 // and the years) beside the control that does it. The mock-up's "A layered witch bottle".
+import type { Leave } from '../../backroom/working';
 import { el, inert } from '../../counter/dom';
 import type { Job } from '../state';
 import { comesOf, goalOf, statusOf } from '../words';
 import { drawBottle, drawTray } from './bottle';
 import { control, type Ui } from './control';
 
-export interface Leave {
-  /** Leave without sealing (the pencilled bottle is dropped). */
-  back(): void;
-  /** Back to the room after a calling back walked through. */
-  done(): void;
-  /** A guided First runs: there is no leaving it half done. */
-  firstRuns: boolean;
-}
 
 function pips(doc: Document, total: number, on: number): HTMLElement {
   const row = el(doc, 'span', 'pips steps');
