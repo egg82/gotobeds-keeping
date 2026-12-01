@@ -3,15 +3,15 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 30,
+  "day": 40,
   "month": 3,
-  "day_of_month": 3,
-  "weekday": "tuesday",
+  "day_of_month": 13,
+  "weekday": "friday",
   "feast": null,
   "village_names": [
    "Carter"
   ],
-  "moon": "full",
+  "moon": "waning_crescent",
   "events": [
    {
     "id": "carter",
@@ -21,7 +21,7 @@
   ],
   "closed": [],
   "season": "thaw",
-  "weather": "rain"
+  "weather": "fog"
  },
  "lapses": [
   {
@@ -51,6 +51,185 @@
   }
  ],
  "gives_way": [],
- "skipped": [],
+ "skipped": [
+  {
+   "day": 30,
+   "month": 3,
+   "day_of_month": 3,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "full",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  {
+   "day": 31,
+   "month": 3,
+   "day_of_month": 4,
+   "weekday": "wednesday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  {
+   "day": 32,
+   "month": 3,
+   "day_of_month": 5,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  {
+   "day": 33,
+   "month": 3,
+   "day_of_month": 6,
+   "weekday": "friday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  {
+   "day": 34,
+   "month": 3,
+   "day_of_month": 7,
+   "weekday": "saturday",
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  {
+   "day": 35,
+   "month": 3,
+   "day_of_month": 8,
+   "weekday": "sunday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  {
+   "day": 36,
+   "month": 3,
+   "day_of_month": 9,
+   "weekday": "monday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": null
+  },
+  {
+   "day": 37,
+   "month": 3,
+   "day_of_month": 10,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  {
+   "day": 38,
+   "month": 3,
+   "day_of_month": 11,
+   "weekday": "wednesday",
+   "feast": null,
+   "village_names": [],
+   "moon": "last_quarter",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  {
+   "day": 39,
+   "month": 3,
+   "day_of_month": 12,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  }
+ ],
  "skip_line": null
 }

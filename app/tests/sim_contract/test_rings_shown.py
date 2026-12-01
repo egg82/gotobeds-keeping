@@ -7,6 +7,7 @@ import pytest
 from gotobeds_app.engine import (
     SLACK_DAYS, Due, EndSlot, Renew, Renewal, State, WaitFor, World, apply, preview_end_slot, preview_wait, renewals,
 )
+from gotobeds_app.sim.landing import check_landing
 from gotobeds_app.sim.night import attempt_thread
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from tests.back_room_contract.build import RING_DUE_DAY
@@ -75,3 +76,11 @@ def test_a_refused_renewal_listed_as_open_goes_red(monkeypatch: pytest.MonkeyPat
     morning = replace(night_of(hung_and_clear(w), RING_DUE_DAY), slot=hung_and_clear(w).slot)
     _, found = attempt_thread(morning, Renew("r", RING), w)
     assert [v.invariant for v in found] == ["night_work_shown"]
+
+
+def test_a_night_whose_only_work_is_a_slack_ring_is_not_an_empty_slot() -> None:
+    w = world()
+    night = night_of(hung_and_clear(w), RING_DUE_DAY)
+    assert not night.ledger and [r.ring for r in renewals(night, w) if r.refused is None] == ["r"]
+    assert check_landing(night, w) == []
+    assert [v.invariant for v in check_landing(night_of(hung_and_clear(w), RING_DUE_DAY - 1), w)] == ["empty_slot"]

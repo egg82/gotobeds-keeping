@@ -157,7 +157,7 @@ def at_michaelmas_night():
     while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
         assert s.do('end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
-    while s.get('state')['day'] <= 22:
+    while s.get('state')['day'] <= 40:  # past Wat's second visit, whose rings give way on the wait
         assert s.do('end_slot')[0] == 200
     assert s.do('wait_for', target='michaelmas')[0] == 200
     while s.get('state')['slot'] != 'night':

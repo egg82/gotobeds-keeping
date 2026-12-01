@@ -24,13 +24,14 @@ def end_slots_until(save: Save, done: Callable[[dict[str, Any]], bool]) -> dict[
 
 
 def at_michaelmas(make_client: Maker) -> Save:
-    """Wat told his boy's keeping isn't due, the story's days played out, then a wait to Michaelmas."""
+    """Wat told his boy's keeping isn't due, the story's days played out and Mother Sedge's rings let give way, then a
+    wait to Michaelmas."""
     save = Save(make_client)
     end_slots_until(save, lambda s: s["counter"] is not None and s["counter"]["beat"] == VISIT)
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
-    end_slots_until(save, lambda s: s["day"] > 22)
+    end_slots_until(save, lambda s: s["day"] > 40)  # past Wat's second visit, whose rings give way on the wait
     assert save.send("wait_for", {"target": "michaelmas"}).status_code == 200
     return save
 

@@ -133,5 +133,32 @@
     ],
     "treats": {"damp": ["dry_burn"], "held": ["tell_held"], "let_go": ["burn_with_her"]},
     "truth": {"no_moth": "yes", "fire_refused": "yes", "came_in": "no"}
+  },
+  {
+    "id": "wat_sedge_rings",
+    "features": [
+      {"id": "ferry_asked", "name": "The ferryman asked for his"},
+      {"id": "alms_for_her", "name": "The almswoman's kept for her own sake"},
+      {"id": "girl_fever", "name": "The fever would come back for the girl"}
+    ],
+    "conditions": [
+      {"id": "ferry_wrong", "name": "The ferryman's kept against his will", "ends": "Let his ring give way, or release him.",
+       "has": {"ferry_asked": "no", "alms_for_her": "either", "girl_fever": "either"}},
+      {"id": "alms_wrong", "name": "The almswoman's kept for someone else", "ends": "Let her ring give way, or release her.",
+       "has": {"ferry_asked": "either", "alms_for_her": "no", "girl_fever": "either"}},
+      {"id": "girl_wrong", "name": "The girl's well again", "ends": "Let her ring give way, or release her.",
+       "has": {"ferry_asked": "either", "alms_for_her": "either", "girl_fever": "no"}}
+    ],
+    "remedies": [
+      {"id": "ferry_lapse", "name": "Let the ferryman's ring give way", "outcome": "ferry_lapse"},
+      {"id": "ferry_release", "name": "Release the ferryman", "outcome": "ferry_release"},
+      {"id": "alms_lapse", "name": "Let the almswoman's ring give way", "outcome": "alms_lapse"},
+      {"id": "alms_release", "name": "Release the almswoman", "outcome": "alms_release"},
+      {"id": "girl_lapse", "name": "Let the girl's ring give way", "outcome": "girl_lapse"},
+      {"id": "girl_release", "name": "Release the girl", "outcome": "girl_release"}
+    ],
+    "treats": {"ferry_wrong": ["ferry_lapse", "ferry_release"], "alms_wrong": ["alms_lapse", "alms_release"],
+               "girl_wrong": ["girl_lapse", "girl_release"]},
+    "truth": {"ferry_asked": "yes", "alms_for_her": "no", "girl_fever": "yes"}
   }
 ]

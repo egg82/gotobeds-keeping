@@ -56,5 +56,47 @@
     "subjects": [{"id": "gran", "name": "Gran"}],
     "goal": "gran",
     "holds": {"fast": "gran_kept"}
+  },
+  {
+    "id": "ferry_keeping",
+    "places": 4,
+    "charms": [
+      {"id": "fish", "name": "Whittled fish", "kind": "name", "names": "ferryman", "rule": "Names the ferryman to the charms beside it."},
+      {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."},
+      {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
+      {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."},
+      {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."}
+    ],
+    "subjects": [{"id": "ferryman", "name": "The ferryman"}],
+    "goal": "ferryman",
+    "holds": {"fast": "ferryman_kept"}
+  },
+  {
+    "id": "alms_keeping",
+    "places": 5,
+    "charms": [
+      {"id": "locket", "name": "Her locket", "kind": "name", "names": "almswoman", "rule": "Names the almswoman to the charms beside it."},
+      {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."},
+      {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
+      {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."},
+      {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."}
+    ],
+    "subjects": [{"id": "almswoman", "name": "The almswoman"}],
+    "goal": "almswoman",
+    "holds": {"fast": "almswoman_kept"}
+  },
+  {
+    "id": "girl_keeping",
+    "places": 4,
+    "charms": [
+      {"id": "ribbon", "name": "Hair ribbon", "kind": "name", "names": "girl", "rule": "Names the miller's girl to the charms beside it."},
+      {"id": "stone", "name": "Millstone chip", "kind": "hold", "rule": "Holds what the charms beside it name."},
+      {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
+      {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."},
+      {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."}
+    ],
+    "subjects": [{"id": "girl", "name": "The miller's girl"}],
+    "goal": "girl",
+    "holds": {"fast": "girl_kept"}
   }
 ]

@@ -53,7 +53,7 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
 | 31 | Wed 4 Mar | Abner 1: make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | #80, #79 |
-| 40 | Fri 13 Mar | Wat 2: Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. Wilf's eels dead, the week after the first release (when Abner 1 released) | 2, 4, 6 | up to three keepings | day | #83; eels #80 |
+| 40 | Fri 13 Mar | Wat 2: `wat_sedge_rings`, Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. They fall due on days 40, 41 and 42 and give way on 44, 45 and 46: a slack window inside the nine nights would have no open night in the Nine nights ending. Wilf's eels dead, the week after the first release (when Abner 1 released) | 3 (a release); rings 44, 45, 46 | up to three keepings | day | #83; eels #80 |
 | 41 | Sat 14 Mar | Lettice 4: make her forget her brother before her son's birthday at Lady Day | 10 | forgetting | day | #101, #100 |
 
 ### Lady Day: days 43 to 54
@@ -106,11 +106,11 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 The design doc's "Commissions" wants more work offered than there are nights. The table puts the bible's crunch in March
 and a second in autumn, and eases off in April on purpose.
 
-- **Up to Lady Day (days 40 to 51).** Mother Sedge's three rings fall due on days 42, 44 and 46, Lettice's forgetting
-  on day 51, and Gran's ring, if she was kept, on day 51 too. Three of the five want the seven nights from Wat's visit,
-  and each keeping costs years, so Wat's diagnosis, which finds the ring kept for the wrong reason, is what makes room.
+- **Up to Lady Day (days 40 to 51).** Mother Sedge's three rings give way on days 44, 45 and 46, Lettice's forgetting
+  is due on day 51, and Gran's ring, if she was kept, falls due on day 51 too. Three of the five want the six nights
+  from Wat's visit, and each keeping costs years, so Wat's diagnosis, which finds the ring kept for the wrong reason, is
+  what makes room.
 - **Michaelmas to Martinmas (days 240 to 283).** Kit's ring falls due on day 240, Wat's last visit wants an answer by
-  day 250, and a player on Abner's way spends autumn nights on Ebba's release. Mother Sedge's two kept rings fall due
-  each year on the dates #83 gives them; set in early October, their renewals land in this window too.
+  day 250, and a player on Abner's way spends autumn nights on Ebba's release.
 - **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each costs the next
   morning, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
