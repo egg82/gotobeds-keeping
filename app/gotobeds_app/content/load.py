@@ -15,7 +15,6 @@ from .cases import cases_from_data
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingRelease
-from .assessor_checks import check_assessor
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .grimoire_checks import check_grimoire
@@ -72,7 +71,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     unthreadings_file = data_dir / "unthreadings.json"
     unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_unthreadings(content, unthreadings) + check_book(content) + check_assessor(content, cal)
+                + check_unthreadings(content, unthreadings) + check_book(content)
                 + check_whens(content, threadings, unthreadings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings))
     if problems:

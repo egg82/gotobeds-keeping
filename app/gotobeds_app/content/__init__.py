@@ -30,7 +30,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   shop's own threading dates it).
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
-  `check_assessor(content, calendar)` (`assessor_checks.py`): `unknown_id` at `assessor.visits_on` for no calendar event,
+  The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).

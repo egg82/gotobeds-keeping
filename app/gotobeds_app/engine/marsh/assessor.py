@@ -9,9 +9,10 @@ county from the visit's day (a visit while it is away does not extend it), `seal
 from the visit's own. A visit is known once every reading before it is chalked, so its stage, the book's absence and the
 sealed nights are certain from the Saturday before, and a deadline check meets them as it meets any closure."""
 
+from collections import OrderedDict
 from dataclasses import dataclass
 
-from ..content import Recipe, Stage
+from ..content import Assessor, Recipe, Stage
 from ..state import State
 from ..world import World
 from .hold import Reading, readings
@@ -42,16 +43,24 @@ def _climb(level: int, reading: Reading, top: int) -> int:
     return min(level + 1, top) if reading.stuck else max(level - 1, 0)
 
 
-def level_now(state: State, world: World) -> int:
-    """Steps up the ladder as the door stands on `state.day`."""
-    level, top = 0, _top(world)
-    for r in readings(state, world.calendar) or ():
-        level = _climb(level, r, top) if r.day > 0 else level
-    return level
+@dataclass(frozen=True)
+class _Ladder:
+    calls: tuple[Call, ...]
+    level: int
+    absences: tuple[tuple[int, int], ...]
+    sealed: frozenset[int]
+
+
+_EMPTY = _Ladder((), 0, (), frozenset())
+_MEMO: OrderedDict[tuple[int, tuple[tuple[int, str], ...], int], tuple[World, _Ladder]] = OrderedDict()
+"""A memo of `_work_out`, a pure function of the world, the workings and the day: every shut-slot check asks for the
+ladder, and working it out each time tripled a simulated run. The world is kept beside its entry, so its id is not
+reused while the entry lives."""
+_MEMO_SIZE = 256
 
 
 def _could_act(state: State, world: World) -> bool:
-    """Enough workings exist to have climbed to the first stage: a cheap answer for the many shut-slot checks."""
+    """Enough workings exist to have climbed to the first stage: a cheap answer before any ladder is worked out."""
     law = world.content.assessor
     if law is None or world.calendar.water is None:
         return False
@@ -59,35 +68,59 @@ def _could_act(state: State, world: World) -> bool:
     return worked >= law.stages[0].level
 
 
+def _work_out(state: State, world: World, law: Assessor, read_on: str) -> _Ladder:
+    chalked = [r for r in readings(state, world.calendar) or () if r.day > 0]
+    top, upto = _top(world), world.calendar.next_start(state.day, read_on) or state.day
+    out: list[Call] = []
+    level, i = 0, 0
+    day = world.calendar.next_start(0, law.visits_on)
+    while day is not None and day <= upto:
+        while i < len(chalked) and chalked[i].day < day:
+            level, i = _climb(level, chalked[i], top), i + 1
+        out.append(Call(day, level, _stage(world, level)))
+        day = world.calendar.next_start(day, law.visits_on)
+    now = 0
+    for r in chalked:
+        now = _climb(now, r, top)
+    away: list[tuple[int, int]] = []
+    for c in out:
+        if c.stage is not None and c.stage.book_away_days and (not away or c.day >= away[-1][1]):
+            away.append((c.day, c.day + c.stage.book_away_days))
+    sealed = frozenset(d for c in out if c.stage is not None for d in range(c.day, c.day + c.stage.seal_nights))
+    return _Ladder(tuple(out), now, tuple(away), sealed)
+
+
+def _ladder(state: State, world: World) -> _Ladder:
+    law, water = world.content.assessor, world.calendar.water
+    if law is None or water is None:
+        return _EMPTY
+    key = (id(world), state.workings, state.day)
+    hit = _MEMO.get(key)
+    if hit is not None and hit[0] is world:
+        _MEMO.move_to_end(key)
+        return hit[1]
+    ladder = _work_out(state, world, law, water.read_on)
+    _MEMO[key] = (world, ladder)
+    if len(_MEMO) > _MEMO_SIZE:
+        _MEMO.popitem(last=False)
+    return ladder
+
+
+def level_now(state: State, world: World) -> int:
+    """Steps up the ladder as the door stands on `state.day`."""
+    return _ladder(state, world).level
+
+
 def calls(state: State, world: World) -> tuple[Call, ...]:
     """Every visit from day one that is known on `state.day`: the past ones, and the next while every reading before it
     is chalked."""
-    law, water = world.content.assessor, world.calendar.water
-    if law is None or water is None:
-        return ()
-    chalked = [r for r in readings(state, world.calendar) or () if r.day > 0]
-    upto = world.calendar.next_start(state.day, water.read_on) or state.day
-    out: list[Call] = []
-    day = world.calendar.next_start(0, law.visits_on)
-    while day is not None and day <= upto:
-        level = 0
-        for r in chalked:
-            level = _climb(level, r, _top(world)) if r.day < day else level
-        out.append(Call(day, level, _stage(world, level)))
-        day = world.calendar.next_start(day, law.visits_on)
-    return tuple(out)
+    return _ladder(state, world).calls
 
 
 def book_absences(state: State, world: World) -> tuple[tuple[int, int], ...]:
     """(first day away, day it comes back) for each time the book went to the county, in order; one visit while it is
     away does not extend it."""
-    out: list[tuple[int, int]] = []
-    if not _could_act(state, world):
-        return ()
-    for c in calls(state, world):
-        if c.stage is not None and c.stage.book_away_days and (not out or c.day >= out[-1][1]):
-            out.append((c.day, c.day + c.stage.book_away_days))
-    return tuple(out)
+    return _ladder(state, world).absences if _could_act(state, world) else ()
 
 
 def book_back(state: State, world: World, day: int) -> int | None:
@@ -103,10 +136,7 @@ def by_heart(state: State, recipe: Recipe) -> bool:
 
 def sealed_nights(state: State, world: World) -> frozenset[int]:
     """The days whose night the back room is sealed, as known on `state.day`."""
-    if not _could_act(state, world):
-        return frozenset()
-    return frozenset(d for c in calls(state, world) if c.stage is not None
-                     for d in range(c.day, c.day + c.stage.seal_nights))
+    return _ladder(state, world).sealed if _could_act(state, world) else frozenset()
 
 
 def sealed_until(state: State, world: World, day: int) -> int | None:

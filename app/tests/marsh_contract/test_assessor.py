@@ -8,6 +8,7 @@ import pytest
 from gotobeds_app.engine import (NO_CONTENT, Assessor, Days, Make, PlayedDay, Recipe, Refused, Reply, Scene, Sign, Slot,
                                  Stage, State, Visit, World, by_heart, book_back, calendar_from_data, calls, counter,
                                  enter, is_shut, level_now, make, owe, sealed_until)
+from gotobeds_app.content import check_content
 from tests.marsh_contract.build import calendar_data, on
 
 LAW = Assessor("cobb", (Stage("weighs", "weighs", 2, "weighs", "draft"), Stage("notice", "notice", 3, "notice", "draft", book_away_days=14),
@@ -111,3 +112,13 @@ def test_on_a_played_day_his_scene_rides_along_and_wat_warns_the_day_before() ->
         return out
     assert beats(17) == ["pat_visit", "warn"] and beats(18) == ["pat_visit", "weighs"]
     assert beats(25) == ["pat_visit"], "two weeks stuck then a moving one: he stands below the first stage"
+
+
+def test_the_content_checks_name_what_the_assessor_points_at_that_is_not_there() -> None:
+    w = world()
+    found = {(p.where, p.reason) for p in check_content(w.content, w.calendar, {}) if p.where.startswith("assessor")}
+    assert found == {("assessor.stages[0].scene", "unknown_id"), ("assessor.stages[1].scene", "unknown_id"),
+                     ("assessor.stages[2].scene", "unknown_id"), ("assessor.warning", "unknown_id"),
+                     ("assessor.signs[0].line", "unknown_id")}
+    lost = World(w.calendar, replace(w.content, assessor=replace(LAW, visits_on="nobody", signs=(replace(LAW.signs[0], start="x"),))))
+    assert {"assessor.visits_on", "assessor.signs[0].from"} <= {p.where for p in check_content(lost.content, lost.calendar, {})}

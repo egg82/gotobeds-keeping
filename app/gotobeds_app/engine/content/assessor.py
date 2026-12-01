@@ -16,7 +16,7 @@ sign:     {"id", "from": stage id (shown while he stands at that stage or higher
 ```
 
 Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`. What the ids name is
-checked across kinds (`content/assessor_checks.py`). The numbers are placeholders under #64."""
+checked across kinds (`content/checks.py`). The numbers are placeholders under #64."""
 
 from dataclasses import dataclass
 from typing import Any
