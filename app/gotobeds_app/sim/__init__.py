@@ -1,0 +1,23 @@
+"""The simulator (docs/systems.md, "Simulator"; docs/engineering.md, "Simulator"): seeded players play the real content
+through the engine and it fails only on invariants. Rhythm and pacing are printed, never thresholds.
+
+- `play(library, seed, player, target_day) -> Run`: `player` is `"random"` (picks among the commands the state allows,
+  refused ones too) or `"diligent"` (serves every commission with a winning answer). A `Run` holds the command log, the
+  final state, the `Readout` and its `Failure`s, each with the seed, player and log that reproduce it.
+- `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused).
+- Invariants checked while playing: a wait's and an end of slot's preview comes true; every calendar date shown holds;
+  the engine's waitable listing matches what it accepts; no softlock, the target day is reached; the log replays to the
+  state. `NOT_CHECKED` names what cannot be checked yet and why.
+- `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, both players, to day D (default: the day after
+  the last played day), prints logfmt readouts and exits 1 on a violation.
+
+Imports the engine, the content loader and the diagnosis solver through their public entry points; nothing imports it.
+"""
+
+from .cases import check_cases
+from .readout import MINUTES_DIAGNOSIS, MINUTES_LEFT, MINUTES_SCENE, MINUTES_TRADE, Readout
+from .run import Failure, Run, play
+from .violation import NOT_CHECKED, Violation
+
+__all__ = ["MINUTES_DIAGNOSIS", "MINUTES_LEFT", "MINUTES_SCENE", "MINUTES_TRADE", "NOT_CHECKED", "Failure", "Readout", "Run",
+           "Violation", "check_cases", "play"]

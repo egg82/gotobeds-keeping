@@ -1,0 +1,39 @@
+"""The simulator's printed output: logfmt lines through the app's one logging setup, ids and counts only."""
+
+import logging
+
+from .. import logs
+from gotobeds_app.engine import Command, to_wire
+
+from .run import Failure, Run
+from .violation import NOT_CHECKED
+
+LOG = logging.getLogger("gotobeds.sim")
+
+
+def command_text(command: Command) -> str:
+    kind, payload = to_wire(command)
+    return " ".join([kind, *(f"{k}={v}" for k, v in payload.items())])
+
+
+def print_not_checked() -> None:
+    for invariant, reason in NOT_CHECKED.items():
+        logs.info(LOG, "sim.not_checked", invariant=invariant, reason=reason)
+
+
+def print_failure(failure: Failure) -> None:
+    logs.error(LOG, "sim.violation", seed=failure.seed, player=failure.player, invariant=failure.violation.invariant,
+               detail=failure.violation.detail, commands=len(failure.log))
+    for i, command in enumerate(failure.log):
+        logs.error(LOG, "sim.log", seed=failure.seed, player=failure.player, step=i, command=command_text(command))
+
+
+def print_run(run: Run) -> None:
+    out = run.readout
+    for day in sorted(out.beats):
+        logs.info(LOG, "sim.day", seed=run.seed, player=run.player, day=day, **{k: v for k, v in sorted(out.beats[day].items())})
+    logs.info(LOG, "sim.run", seed=run.seed, player=run.player, target_day=run.target_day, final_day=run.state.day,
+              commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
+              lapsed=out.lapsed, minutes=out.minutes, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
+    for failure in run.failures:
+        print_failure(failure)

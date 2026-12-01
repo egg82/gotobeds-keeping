@@ -1,0 +1,44 @@
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D]`."""
+
+import argparse
+import logging
+from collections.abc import Sequence
+
+from .. import logs
+from gotobeds_app.content import Library, load_content
+
+from .cases import check_cases
+from .players import PLAYERS
+from .report import LOG, print_failure, print_not_checked, print_run
+from .run import Failure, play
+
+
+def target_day(library: Library) -> int:
+    """The day after the last played day: every day the story fills is reached and left."""
+    return max((d.day for d in library.content.days.played), default=1) + 1
+
+
+def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
+    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing as it goes."""
+    target = days if days is not None else target_day(library)
+    print_not_checked()
+    failures = [Failure(0, "cases", v, ()) for v in check_cases(library)]
+    for failure in failures:
+        print_failure(failure)
+    for seed in range(1, seeds + 1):
+        for player in PLAYERS:
+            run = play(library, seed, player, target)
+            print_run(run)
+            failures += run.failures
+    return failures
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m gotobeds_app.sim")
+    parser.add_argument("--seeds", type=int, default=3, help="seeds 1..N, each played by every player")
+    parser.add_argument("--days", type=int, default=None, help="play until this day (default: past the last played day)")
+    args = parser.parse_args(argv)
+    logs.setup()
+    failures = simulate(load_content(), args.seeds, args.days)
+    logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=args.seeds, violations=len(failures))
+    return 1 if failures else 0
