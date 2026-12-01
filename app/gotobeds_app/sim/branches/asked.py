@@ -6,7 +6,7 @@ shopkeeper cutting in), or lets the visit go when none does."""
 from gotobeds_app.engine import Visit, World
 
 from .steer import Aim
-from .trust import LET_GO, placed_before
+from .placed import LET_GO, placed_before
 
 
 def _aim(visit: Visit, villager: str, state: str) -> Aim | None:
