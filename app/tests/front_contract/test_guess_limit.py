@@ -2,7 +2,7 @@
 
 The security property of the preview: it must not be a free way to test codes. Every browser here shares one test
 address, so they share one count."""
-from tests.front_contract.browsers import Maker, code_of, join, preview, with_saves
+from tests.front_contract.browsers import Maker, at_address, code_of, join, preview, with_saves
 from gotobeds_app.accounts.interface import GUESS_WINDOW_S, GUESSES_PER_CLIENT
 
 BAD = "AAAA-BBBB"
@@ -119,3 +119,44 @@ def test_the_count_belongs_to_the_client_not_the_browser_or_the_code(make_client
 def test_the_published_numbers_are_ten_guesses_an_hour():
     """docs/decisions.md, "The account is the browser": ten code guesses an hour and ten codes an hour."""
     assert (GUESSES_PER_CLIENT, GUESS_WINDOW_S) == (10, 3600)
+
+
+def test_a_malformed_code_is_a_guess_too_for_a_preview_and_for_a_join(make_client: Maker):
+    browser = with_saves(make_client, 1)
+    for n in range(GUESSES_PER_CLIENT):
+        answer = preview(browser, ("", "x", "AAAA", "AAAA-BBBB-CCCC", "AAAA-BBB!")[n % 5])
+        assert (answer.status_code, answer.json()) == (400, {"error": "bad_code"}), n
+    assert preview(browser, "").status_code == 429
+    assert join(browser, "").status_code == 429
+
+
+def test_malformed_previews_use_up_the_joins_allowance(make_client: Maker):
+    there = with_saves(make_client, 1)
+    here = with_saves(make_client, 1)
+    code = code_of(there)
+    for _ in range(GUESSES_PER_CLIENT):
+        assert preview(here, "").status_code == 400
+    assert join(here, code).status_code == 429
+
+
+def test_another_address_has_its_own_guesses(make_client: Maker):
+    with_saves(make_client, 1)
+    with at_address("198.51.100.7") as first, at_address("198.51.100.8") as second:
+        for _ in range(GUESSES_PER_CLIENT):
+            assert preview(first, BAD).status_code == 400
+        assert preview(first, BAD).status_code == 429
+        assert preview(second, BAD).status_code == 400
+
+
+def test_one_ipv6_prefix_is_one_client_and_a_mapped_ipv4_is_that_ipv4(make_client: Maker):
+    with_saves(make_client, 1)
+    with (at_address("2001:db8:0:1::1") as a, at_address("2001:db8:0:1:ffff::2") as same_prefix,
+          at_address("2001:db8:0:2::1") as other_prefix, at_address("203.0.113.5") as v4,
+          at_address("::ffff:203.0.113.5") as mapped):
+        for _ in range(GUESSES_PER_CLIENT):
+            assert preview(a, BAD).status_code == 400
+        assert preview(same_prefix, BAD).status_code == 429
+        assert preview(other_prefix, BAD).status_code == 400
+        for _ in range(GUESSES_PER_CLIENT):
+            assert preview(v4, BAD).status_code == 400
+        assert preview(mapped, BAD).status_code == 429

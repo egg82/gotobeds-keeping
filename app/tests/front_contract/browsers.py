@@ -2,10 +2,13 @@
 
 Every client in a test comes from the same test address, so they share one code-guess count, as two browsers in one
 household would."""
-from collections.abc import Callable
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
 
 from fastapi.testclient import TestClient
 from httpx2 import Response
+
+from gotobeds_app.api.app import create_app
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -59,3 +62,10 @@ def end_slot(browser: TestClient, save_id: object, after: int) -> None:
     done = browser.post(f"/api/saves/{save_id}/commands", headers=W,
                         json={"after": after, "kind": "end_slot", "payload": {}})
     assert done.status_code == 200, done.text
+
+
+@contextmanager
+def at_address(address: str) -> Generator[TestClient]:
+    """A browser that reaches the app from `address`. Call it after a `make_client` in the test: that sets the database."""
+    with TestClient(create_app(), base_url="https://testserver", client=(address, 50000)) as browser:
+        yield browser
