@@ -78,12 +78,20 @@ player's commands, so any save can be replayed exactly.
 
 A known recipe is made at the front counter (morning or afternoon) as one commitment: its hours are stated before the
 player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
-brings in what it offers, and handing over a diagnosis remedy that names a counter remedy needs that remedy in stock.
-A recipe is known from the day and slot the content places it. Front-counter work does nothing to a kept ingredient:
+brings in what it offers. A recipe is known from the day and slot the content places it.
+
+Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
+chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
+its remedy too), and the villager answers what was promised. Handing it over later is free, takes the remedy from
+stock, and only then does the villager say what the remedy meant. Owed work lapses on its due day like any other
+commission. This kept every save recorded before the split replayable: a morning diagnosis that once handed over at
+once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
 when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
 that is said. This keys on the ingredient's `kept` field, never on words.
 
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
+- **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
+  every saved log that had already served it.
 
 ## Every shown number comes true
 
