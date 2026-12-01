@@ -2,12 +2,13 @@
 // the talk slot), the counter top as the work surface, and the drawer front as the edge shelf. `counter` is null before
 // there is a save to draw from: the same room, with no facts.
 import { artVars, sprite, type Kind } from './art';
-import { el } from './dom';
+import { el, inert } from './dom';
 import { hoursText, type Counter } from './facts';
-import { drawPortrait } from './portrait';
+import { drawLedger } from './talk/ledger';
+import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { drawWindow } from './window';
 
-export interface Actions {
+export interface Actions extends Hands {
   openCalendar(): void;
 }
 
@@ -26,13 +27,21 @@ function plaque(doc: Document, counter: Counter | null): HTMLElement {
   return box;
 }
 
-function topBand(doc: Document, counter: Counter | null): HTMLElement {
+/** The talk area is a polite live region, so a screen reader hears each line as the slip swaps it in. */
+function talk(doc: Document, slip: HTMLElement): HTMLElement {
+  const area = el(doc, 'div', 'talk', slip);
+  area.setAttribute('aria-live', 'polite');
+  return area;
+}
+
+function topBand(doc: Document, counter: Counter | null, parts: Parts): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
     el(doc, 'div', 'win-slot', drawWindow(doc, counter?.slot.id ?? null)),
     plaque(doc, counter),
-    drawPortrait(doc, counter?.visitor ?? null),
-    el(doc, 'div', 'talk', el(doc, 'div', 'slip empty')),
+    drawLedger(doc, counter?.ledger ?? []),
+    parts.portrait,
+    talk(doc, parts.slip),
   );
   return wall;
 }
@@ -44,27 +53,13 @@ function candle(doc: Document, slotId: string | null): HTMLElement {
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
 }
 
-/** A tap on something the shop cannot do yet: it shakes, and says nothing. */
-function refuse(button: HTMLElement): void {
-  button.classList.remove('refused');
-  void button.offsetWidth;
-  button.classList.add('refused');
-}
-
-function inert(doc: Document, className: string, ...children: Node[]): HTMLButtonElement {
-  const button = el(doc, 'button', className, ...children);
-  button.type = 'button';
-  button.setAttribute('aria-disabled', 'true');
-  button.addEventListener('click', () => refuse(button));
-  return button;
-}
-
-function surface(doc: Document, counter: Counter | null): HTMLElement {
+function surface(doc: Document, counter: Counter | null, parts: Parts): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
   const mortar = inert(doc, 'obj tool', sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar'));
   top.append(
+    parts.choices,
+    parts.work,
     el(doc, 'span', 'spacer'),
-    el(doc, 'div', 'case-slot'),
     mortar,
     candle(doc, counter?.slot.id ?? null),
   );
@@ -95,9 +90,10 @@ function shelf(doc: Document, actions: Actions): HTMLElement {
   return bar;
 }
 
-export function drawCounter(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+export function drawCounter(doc: Document, counter: Counter | null, reading: Reading, actions: Actions): HTMLElement {
+  const parts = drawParts(doc, counter, reading, actions);
   const room = el(doc, 'div', 'counter');
   for (const [name, value] of Object.entries(artVars())) room.style.setProperty(name, value);
-  room.append(topBand(doc, counter), surface(doc, counter), shelf(doc, actions));
+  room.append(topBand(doc, counter, parts), surface(doc, counter, parts), shelf(doc, actions));
   return room;
 }

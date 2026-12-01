@@ -1,18 +1,28 @@
 // The counter as the first page state: draws the room from the API, scaled by whole numbers to its layer.
 import './counter.css';
+import './talk/talk.css';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { drawCounter } from './scene';
-import { el } from './dom';
+import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import type { Counter } from './facts';
+import { DOWN_LINE, play, type Step } from './talk/play';
+import { talkFor, type Item } from './talk/talk';
+import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 
 export class CounterState implements PageState {
   readonly covers = true;
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private counter: Counter | null = null;
+  private room: HTMLElement | undefined;
+  private replies: Item[] = [];
+  private index = 0;
+  private message: string | null = null;
+  /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
+  private sending = false;
 
   constructor(private readonly stack: StateStack) {}
 
@@ -35,15 +45,75 @@ export class CounterState implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
   }
 
+  private reading(): Reading {
+    return { talk: talkFor(this.counter?.visit ?? null, this.replies), index: this.index, message: this.message };
+  }
+
+  private hands() {
+    return {
+      openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter)),
+      advance: () => this.advance(),
+      send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
+    };
+  }
+
   private draw(loaded: Loaded): void {
     const layer = this.layer;
     if (layer === undefined) return;
     const doc = layer.ownerDocument;
     this.counter = loaded.kind === 'counter' ? loaded.counter : null;
-    const room = drawCounter(doc, this.counter, { openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter)) });
-    if (loaded.kind === 'closed') room.querySelector('.surface')?.append(notice(doc, 'The shop is closed for now.'));
-    if (loaded.kind === 'no-save') room.querySelector('.surface')?.append(this.openButton(doc));
-    layer.replaceChildren(room);
+    this.replies = [];
+    this.index = 0;
+    this.message = null;
+    this.show(doc, layer);
+    const room = this.room;
+    if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
+    if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
+  }
+
+  /** Draws the whole room from the current counter and reading. */
+  private show(doc: Document, layer: HTMLElement): void {
+    this.room = drawCounter(doc, this.counter, this.reading(), this.hands());
+    layer.replaceChildren(this.room);
+  }
+
+  /** Swaps only the visitor's parts: the room around them is left running. */
+  private redrawVisitor(): void {
+    const room = this.room;
+    if (room === undefined) return;
+    refresh(room, drawParts(room.ownerDocument, this.counter, this.reading(), this.hands()));
+  }
+
+  private send(kind: string, payload: Record<string, string>, control: HTMLElement): void {
+    if (this.counter === null || this.sending) return;
+    this.sending = true;
+    void play(this.counter, kind, payload).then((step) => this.apply(step, control));
+  }
+
+  private advance(): void {
+    this.index = Math.min(this.index + 1, talkFor(this.counter?.visit ?? null, this.replies).items.length - 1);
+    this.redrawVisitor();
+  }
+
+  /** After a command: a moved counter is redrawn whole from the state that came back; a held one only gets its line. */
+  private apply(step: Step, control: HTMLElement): void {
+    this.sending = false;
+    const layer = this.layer;
+    if (layer === undefined) return;
+    if (step.kind === 'moved') {
+      this.message = null;
+      this.counter = step.counter;
+      this.replies = step.replies;
+      this.index = 0;
+      const focused = layer.contains(layer.ownerDocument.activeElement);
+      this.show(layer.ownerDocument, layer);
+      if (focused && this.room !== undefined) refocus(this.room);
+    } else if (step.message === null) {
+      refuse(control);
+    } else {
+      this.message = step.message;
+      this.redrawVisitor();
+    }
   }
 
   private openButton(doc: Document): HTMLElement {

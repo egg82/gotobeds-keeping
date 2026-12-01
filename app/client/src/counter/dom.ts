@@ -1,5 +1,5 @@
 // Tiny element builder so the drawing modules read as structure.
-type Child = Node | string;
+export type Child = Node | string;
 
 export function el<K extends keyof HTMLElementTagNameMap>(
   doc: Document, tag: K, className = '', ...children: Child[]
@@ -12,4 +12,20 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 
 export function text(doc: Document, tag: 'span' | 'b' | 'p', className: string, content: string): HTMLElement {
   return el(doc, tag, className, content);
+}
+
+/** A tap on something that cannot act: it shakes, and says nothing. */
+export function refuse(button: HTMLElement): void {
+  button.classList.remove('refused');
+  void button.offsetWidth;
+  button.classList.add('refused');
+}
+
+/** A button the rules cannot honour now: it stays on screen, marked disabled, and answers a tap with a shake. */
+export function inert(doc: Document, className: string, ...children: Child[]): HTMLButtonElement {
+  const button = el(doc, 'button', className, ...children);
+  button.type = 'button';
+  button.setAttribute('aria-disabled', 'true');
+  button.addEventListener('click', () => refuse(button));
+  return button;
 }

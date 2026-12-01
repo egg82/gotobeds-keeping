@@ -1,0 +1,57 @@
+// The slip's reading, from real API output (test/counter/fixtures: captured from the running api, not written by hand).
+import assert from 'node:assert/strict';
+import type { CommandResult, StateView } from '../../src/api';
+import { counterFrom } from '../../src/counter/facts';
+import { cueClass } from '../../src/counter/portrait';
+import { atEnd, cueOf, personOf, pointsOf, talkFor, type Item } from '../../src/counter/talk/talk';
+import bryonyState from './fixtures/bryony_state.json';
+import sleepTea from './fixtures/served_sleep_tea.json';
+import walkScene from './fixtures/walk_scene.json';
+import wilfAfterNext from './fixtures/wilf_after_next.json';
+
+const bryony = counterFrom(bryonyState as StateView);
+const talk = talkFor(bryony.visit, []);
+assert.deepEqual(talk.items.map((i) => i.line.id), bryony.visit?.lines.map((l) => l.id), 'a visit with no reply reads its own lines');
+assert.ok(talk.items.length >= 2, 'Bryony has several lines to read one at a time');
+assert.equal(atEnd(talk, 0), false);
+assert.equal(atEnd(talk, talk.items.length - 1), true, 'choices come up on the last line');
+
+const first = talk.items[0] as Item;
+assert.equal(personOf(first)?.portrait, 'bryony');
+assert.equal(cueOf(first.line), 'yawn', 'the first line carries the yawn cue');
+const linked = first.line.spans.filter((s) => pointsOf(s) !== null);
+assert.ok(linked.length >= 2 && linked.every((s) => s.points_at.length > 0), 'linked spans are the ones with points_at');
+assert.deepEqual(first.line.spans.filter((s) => pointsOf(s) === null).every((s) => s.points_at.length === 0), true);
+assert.equal(pointsOf({ text: 'tired', points_at: [], cue: null }), null, 'the words alone link nothing');
+assert.equal(pointsOf({ text: 'x', points_at: [{ kind: 'feature', id: 'a' }, { kind: 'condition', id: 'b' }], cue: null }), 'feature:a condition:b');
+const second = talk.items[1] as Item;
+assert.equal(cueOf(second.line), null);
+
+assert.equal(cueClass('yawn'), 'cue-yawn');
+assert.equal(cueClass('levitate'), null, 'a cue the page has no beat for shows nothing');
+assert.equal(cueClass(null), null);
+
+// A trade visitor with no portrait on file is drawn as an empty box, never another person's face.
+const wilf = counterFrom((wilfAfterNext as CommandResult).state);
+const wilfTalk = talkFor(wilf.visit, []);
+assert.equal(personOf(wilfTalk.items[0] as Item)?.portrait ?? null, null);
+assert.equal(personOf(wilfTalk.items[0] as Item)?.name, 'Wilf Saberton');
+
+// A reply from the visitor who just left is read first, drawn with that visitor, and ends before the next visit's lines.
+const served = sleepTea as CommandResult;
+const people = [...(bryony.visit?.who ?? [])];
+const replies = served.said.map((line): Item => ({ line, people }));
+const afterServe = talkFor(counterFrom(served.state).visit, replies);
+assert.equal(afterServe.items.length, replies.length + (counterFrom(served.state).visit?.lines.length ?? 0));
+assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_sleep_tea');
+assert.equal(personOf(afterServe.items[0] as Item)?.id, 'bryony');
+assert.equal(atEnd(afterServe, replies.length - 1), false, 'the next visit is not offered while the reply is read');
+
+// A shop line keeps the beat's first person; a villager's own line is drawn with that villager.
+const walk = counterFrom(walkScene as StateView);
+const walkTalk = talkFor(walk.visit, []);
+const narration = walkTalk.items.find((i) => i.line.speaker.kind === 'shop') as Item;
+assert.equal(personOf(narration)?.id, walk.visit?.who[0]?.id);
+const spoken = walkTalk.items.find((i) => i.line.speaker.kind === 'villager') as Item;
+assert.equal(personOf(spoken)?.id, spoken.line.speaker.id);
+assert.equal(talkFor(null, []).items.length, 0, 'an empty counter has nothing to read');

@@ -1,0 +1,44 @@
+// What the talk slip reads: the reply to the last command (if any), then the lines of the beat now at the counter, one
+// at a time. Who is drawn and which cue plays come from fields on the lines, never from their words.
+import type { CounterView, LineView, PersonView } from '../../api';
+
+type Span = LineView['spans'][number];
+
+/** One thing the slip says, with the people the page may draw for it. */
+export interface Item {
+  line: LineView;
+  people: PersonView[];
+}
+
+export interface Talk {
+  items: Item[];
+}
+
+/** `replies` (the lines a command answered with) come first, then the beat's own lines. */
+export function talkFor(visit: CounterView | null, replies: Item[]): Talk {
+  const own = (visit?.lines ?? []).map((line): Item => ({ line, people: visit?.who ?? [] }));
+  return { items: [...replies, ...own] };
+}
+
+/** The person drawn while an item is read: the speaker's own entry; a shop line keeps the beat's first person. */
+export function personOf(item: Item): PersonView | null {
+  const speaker = item.line.speaker;
+  if (speaker.kind === 'shop') return item.people[0] ?? null;
+  return item.people.find((p) => p.id === speaker.id) ?? null;
+}
+
+/** The first cue a line carries, or null. */
+export function cueOf(line: LineView): string | null {
+  for (const span of line.spans) if (span.cue !== null) return span.cue;
+  return null;
+}
+
+/** True once the slip has shown its last item: the beat's choices come up then, and not before. */
+export function atEnd(talk: Talk, index: number): boolean {
+  return index >= talk.items.length - 1;
+}
+
+/** What a span links to as `kind:id` pairs, or null for plain text. Keyed on the span's `points_at` field alone. */
+export function pointsOf(span: Span): string | null {
+  return span.points_at.length === 0 ? null : span.points_at.map((p) => `${p.kind}:${p.id}`).join(' ');
+}
