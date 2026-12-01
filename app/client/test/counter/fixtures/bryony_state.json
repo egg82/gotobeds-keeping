@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 52,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -158,7 +158,24 @@
   "case": "bryony_gran_tired",
   "guided": true,
   "trade": null,
-  "picks": null
+  "picks": null,
+  "pages": [
+   {
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+    "history": [
+     "She is seventeen and lives with her gran, Nan Teale.",
+     "She is to marry Tom at Lady Day."
+    ],
+    "ebba": [
+     "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
+    ]
+   }
+  ]
  },
  "ledger": [],
  "stock": [
@@ -220,5 +237,79 @@
    "they"
   ],
   "name_max": 24
+ },
+ "opening": {
+  "ebba": [
+   "9 March. Hob Dunnage, chest syrup. Two pats of butter for it.",
+   "11 March. Bryony brought the first nettles. I owe her honey."
+  ],
+  "lines": [
+   {
+    "id": "opening_upriver",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You came upriver for one summer to keep Ebba Gotobed's books, and stayed nine years.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "opening_ague",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Three winters ago you nearly died of the fen ague. In the spring it lifted.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "opening_third_post",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "One foggy morning in March, Ebba walked out past the third causeway post and didn't come back.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "opening_labels",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You never made a remedy yourself. You have her herb bed and her jars, and on every jar a label in her hand saying what it's for and who it's for.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "label": "Hob. Not more than two spoons, he will try.",
+  "skippable": false
  }
 }

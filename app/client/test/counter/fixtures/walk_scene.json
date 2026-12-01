@@ -1,5 +1,5 @@
 {
- "save_id": 16,
+ "save_id": 67,
  "commands": 21,
  "day": 7,
  "month": 2,
@@ -154,7 +154,8 @@
   "case": null,
   "guided": null,
   "trade": null,
-  "picks": null
+  "picks": null,
+  "pages": []
  },
  "ledger": [
   {
@@ -266,5 +267,6 @@
    "they"
   ],
   "name_max": 24
- }
+ },
+ "opening": null
 }

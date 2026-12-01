@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 4,
+  "save_id": 55,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -159,7 +159,24 @@
    "case": "bryony_gran_tired",
    "guided": true,
    "trade": null,
-   "picks": null
+   "picks": null,
+   "pages": [
+    {
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+     "history": [
+      "She is seventeen and lives with her gran, Nan Teale.",
+      "She is to marry Tom at Lady Day."
+     ],
+     "ebba": [
+      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
+     ]
+    }
+   ]
   },
   "ledger": [],
   "stock": [
@@ -221,7 +238,8 @@
     "they"
    ],
    "name_max": 24
-  }
+  },
+  "opening": null
  },
  "passed": [],
  "said": [],

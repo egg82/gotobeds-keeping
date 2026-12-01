@@ -1,5 +1,5 @@
 {
- "save_id": 21,
+ "save_id": 72,
  "commands": 63,
  "day": 22,
  "month": 2,
@@ -83,7 +83,8 @@
     "pick": "you_asked",
     "name": "Ask for it yourself"
    }
-  ]
+  ],
+  "pages": []
  },
  "ledger": [],
  "stock": [
@@ -198,5 +199,6 @@
    "they"
   ],
   "name_max": 24
- }
+ },
+ "opening": null
 }
