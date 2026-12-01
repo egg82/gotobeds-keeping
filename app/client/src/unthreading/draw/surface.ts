@@ -44,7 +44,7 @@ function guideBox(doc: Document, ui: Ui, walking: boolean, done: () => void): HT
 
 function planBox(doc: Document, ui: Ui): HTMLElement {
   const days = subjectLines(ui.table, ui.hand.reading).map((s) =>
-    el(doc, 'li', s.fine ? '' : 'wrong', el(doc, 'b', '', s.name), ` · ${s.aim} · ${s.now}`));
+    el(doc, 'li', s.fine ? '' : 'wrong', el(doc, 'b', '', s.name), ` · ${s.aim} · ${s.before ? 'freed before' : s.now}`));
   const sleep = el(doc, 'p', 'sleep', 'Sleep ', pips(doc, ui.hand.hours, ui.hand.plan.length, 'pencil'));
   sleep.setAttribute('aria-label', `Pencilled: ${ui.hand.plan.length} of ${ui.hand.hours} hours of sleep`);
   const status = el(doc, 'p', 'th-reading', statusOf(ui.hand.reading));

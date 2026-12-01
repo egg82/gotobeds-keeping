@@ -2,5 +2,6 @@
   {"id": "reed_salve", "name": "Salve for reed cuts", "on_hand": 1, "icon": "honey", "label": "For reed cuts on the hands.", "source": "design"},
   {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "icon": "water", "label": "Whatever is bottled, for Josiah's cart to Coldhythe.", "source": "design"},
   {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "label": "For anyone who can't sleep.", "source": "draft"},
-  {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"}
+  {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"},
+  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, and go easy on the salt.", "source": "draft"}
 ]

@@ -6,8 +6,7 @@ from dataclasses import replace
 
 from fastapi import FastAPI
 
-from gotobeds_app.content import unthread_tables_of
-from gotobeds_app.content.unthreadings import Unthreading
+from gotobeds_app.content import Unthreading
 from tests.api.test_make_http import Maker, Save
 from tests.back_room_contract.test_release import world
 from tests.minigames.unthread.sample import first, maud
@@ -18,8 +17,8 @@ def _fixture(make_client: Maker) -> Save:
     app = save.client.app
     assert isinstance(app, FastAPI)
     w = world()
-    tables = unthread_tables_of({"first": Unthreading("r", first()), "maud": Unthreading("r", maud())})
-    app.state.services = replace(app.state.services, world=w, unthreads=tables)
+    unthreads = {"first": Unthreading("r", first()), "maud": Unthreading("r", maud())}
+    app.state.services = replace(app.state.services, world=w, unthreads=unthreads)
     return save
 
 
@@ -42,13 +41,13 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
 
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = _fixture(make_client)
-    table = save.client.get("/api/unthreadings/first").json()
-    assert set(table) == {"id", "charms", "subjects", "frees", "hours", "guide", "walk"}
+    table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
+    assert set(table) == {"id", "charms", "subjects", "frees", "settled", "hours", "guide", "walk"}
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
-    assert (table["frees"], table["hours"]) == (["supper"], 1)
+    assert (table["frees"], table["settled"], table["hours"]) == (["supper"], [], 1)
     assert [s["act"] for s in table["guide"]] == ["take", "commit"] and table["guide"][0]["charm"] == "lead"
     assert "supper_freed" not in str(table)
-    assert save.client.get("/api/unthreadings/nope").status_code == 404
+    assert save.client.get(f"/api/saves/{save.id}/unthreadings/nope").status_code == 404
 
 
 def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_client: Maker) -> None:
@@ -61,3 +60,16 @@ def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_cl
     assert done["state"]["wall"] == [] and done["state"]["costs"]["mornings_slept"] == 1
     morning = save.send("end_slot").json()["state"]
     assert morning["slot"] == "afternoon" and morning["counter"]["beat"] == "v_reg"
+
+
+def test_a_case_opens_on_its_ring_as_the_save_left_it(make_client: Maker) -> None:
+    """The fixture's two cases share ring `r`: once Maud's releasing lets it out (lead, button and Abner's charm off), the
+    First's table opens without the lead."""
+    save = _fixture(make_client)
+    assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "real"}).status_code == 200
+    while save.state()["slot"] != "night":
+        assert save.send("end_slot").status_code == 200
+    assert save.send("unthread", {"visit": "v_pat", "charms": ["lead", "button", "abner"]}).status_code == 200
+    table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
+    assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "feather"]
+    assert table["settled"] == []

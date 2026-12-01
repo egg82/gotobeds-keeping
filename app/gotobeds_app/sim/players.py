@@ -6,10 +6,13 @@ remedy meets the request, so it plays the back room's promised work."""
 
 import random
 from collections.abc import Callable, Iterator
+from functools import cache
 
 from gotobeds_app.content import Library
+from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, Source, State, Thread, Trade, Unthread, Visit,
+    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State, Thread, Trade,
+    Unthread, Visit,
     Wait, WaitFor, World, counter, holds_through, makeable, night_work, offers, recipe_for, release_work, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import ring
@@ -47,9 +50,17 @@ def _tried(library: Library, threading: str, holding_only: bool) -> list[tuple[s
     return [r.charms for r in dict.fromkeys((*ring.winners(case), *extra))]
 
 
-def _plans(library: Library, release: str, winning_only: bool) -> list[tuple[str, ...]]:
-    case = library.unthreadings[release].case
-    return list(dict.fromkeys((*unthread.winners(case), *(() if winning_only else unthread.plans(case)))))
+def _plans(library: Library, work: ReleaseWork, winning_only: bool) -> list[tuple[str, ...]]:
+    return list(_ordered_plans(hanging(library.unthreadings[work.release].case, work.off, work.settled), winning_only))
+
+
+@cache
+def _ordered_plans(case: unthread.Case, winning_only: bool) -> tuple[tuple[str, ...], ...]:
+    """The winning plans first, then (unless `winning_only`) every other: a releasing's plans are asked for at every
+    step of a night it is owed, and a nine-charm ring has thousands."""
+    every = unthread.plans(case)
+    won = tuple(p for p in every if unthread.reading(case, unthread.Plan(p)).status == "released")
+    return tuple(dict.fromkeys((*won, *(() if winning_only else every))))
 
 
 type Working = Thread | Renew | Unthread
@@ -62,7 +73,7 @@ def threads(state: State, library: Library, world: World, holding_only: bool) ->
     for work in night_work(state, world):
         out += [Thread(work.visit, c) for c in _tried(library, work.threading, holding_only)]
     for release in release_work(state, world):
-        out += [Unthread(release.visit, p) for p in _plans(library, release.release, holding_only)]
+        out += [Unthread(release.visit, p) for p in _plans(library, release, holding_only)]
     for renewal in renewals(state, world):
         out += [Renew(renewal.ring, c) for c in _tried(library, renewal.threading, holding_only)]
     return out

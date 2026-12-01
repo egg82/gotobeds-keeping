@@ -361,6 +361,14 @@ and each subject's fate settles for good the first time the cord stops holding i
 hour of the night's sleep, pencilled with the plan, up to the case's hours; the solver holds those hours to the fewest a
 releasing needs, so a wasted hour shows. Whatever the plan, what is paid is the morning.
 
+A keeping released a little at a time is one ring across every visit that lets it out (owner, 2026-12-01, on Maud's).
+Its whole cord is written once in content, and each releasing opens it as the save left it: the charms taken off earlier
+are gone, and the subjects freed earlier start settled and count as met. So each case's goal frees every subject the
+earlier ones did, and its hours are never authored: they are the fewest charms a winning plan takes off from the cord as
+it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
+cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
+leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable.
+
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
   shown number comes true").

@@ -1,5 +1,5 @@
 // The page's releasing reading against the Python rules: readings.json is generated from the rules over every plan of up
-// to three charms of the mock-up's First, practice ring and Maud's keeping
+// to three charms of the mock-up's First, practice ring and Maud's keeping, and that keeping let out by an earlier releasing
 // (tests/minigames/unthread/test_client_readings.py keeps it true), never written by hand.
 import assert from 'node:assert/strict';
 import type { UnthreadingView } from '../../src/api';
@@ -16,7 +16,7 @@ for (const { table, readings } of cases) {
     checked++;
   }
 }
-assert.equal(checked, 86 + 86 + 586, 'every plan of the three rings was compared');
+assert.equal(checked, 86 + 86 + 586 + 401, 'every plan of the four rings was compared');
 
 // The control: a mirror that numbered places on the closed-up cord, not the whole one, would not match.
 assert.ok(cases.some(({ readings }) => readings.some((r) => r.plan.length > 0 && r.quiet.some((q) => q >= r.left.length))),
@@ -25,3 +25,8 @@ const [first] = cases;
 assert.ok(first !== undefined);
 assert.equal(readingOf(first.table, ['lead']).status, 'released', "the First's lead off frees the supper");
 assert.equal(readingOf(first.table, ['thread']).fates['supper'], 'lost', 'its own name off loses it for good');
+const letOut = cases.find(({ table }) => table.settled.length > 0);
+assert.ok(letOut !== undefined, 'the fixture has a keeping let out by an earlier releasing');
+assert.equal(readingOf(letOut.table, []).fates['wed'], 'freed', 'a settled subject starts freed');
+assert.equal(readingOf({ ...letOut.table, settled: [] }, []).fates['wed'], undefined,
+  'the control: without settled the same cord holds it');

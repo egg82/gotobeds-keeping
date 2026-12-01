@@ -7,14 +7,18 @@ reading is settled, or the hours are spent). A plan *wins* when it releases.
 else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading the
 cord solves and taking charms off blindly does not, and an hour wasted shows.
 
-1. Every subject starts held: the keeping as it hangs holds all of them. Failure: `start_unheld`.
+1. Every subject starts held, but those `settled` before: the keeping as it hangs holds all the others. Failure:
+   `start_unheld`.
 2. Solvable: at least one plan wins. Failure: `no_winner`.
 3. No shortcut: the winning share of plans is at most `MAX_WIN_SHARE` (the ring threading's). Failure: `shortcut_guess`.
 4. No hour to spare: `hours` is the fewest charms any winning plan takes off, so a wasted hour leaves the plan short.
    Failure: `hours_to_spare`.
 5. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
+
+`fewest_hours(case)` is the fewest charms any winning plan takes off, whatever `case.hours` says: the hours a case
+starting from that cord can be given without one to spare.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..solver import MAX_WIN_SHARE
 from .guide import check_guide
@@ -68,10 +72,23 @@ def check_case(case: Case) -> Check:
     won = tuple(p for p in every if reading(case, Plan(p)).status == "released")
     share = len(won) / len(every)
     failures = tuple(code for code, bad in (
-        (START_UNHELD, bool(reading(case, start(case)).fates)),
+        (START_UNHELD, any(s not in case.settled for s in reading(case, start(case)).fates)),
         (NO_WINNER, not won),
         (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
         (HOURS_TO_SPARE, bool(won) and case.hours > min(len(p) for p in won)),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)
+
+
+def fewest_hours(case: Case) -> int | None:
+    """The fewest charms any plan that releases `case` takes off, at any number of hours; None when none releases."""
+    unbounded = replace(case, hours=len(case.charms))
+
+    def wins_within(plan: Plan, hours: int) -> bool:
+        status = reading(unbounded, plan).status
+        if status != "open" or len(plan.taken) >= hours:
+            return status == "released"
+        return any(wins_within(take(unbounded, plan, c.id), hours) for c in case.charms if c.id not in plan.taken)
+
+    return next((h for h in range(1, len(case.charms) + 1) if wins_within(start(case), h)), None)

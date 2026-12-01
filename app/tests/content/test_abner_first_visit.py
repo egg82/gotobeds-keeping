@@ -1,12 +1,11 @@
 """Abner's first visit as shipped (story bible, "Abner Thew", visit 1, and "The regulars", Wilf): he asks for something
 to make Maud sleep; the chart shows she is kept, so the real answer is a releasing, the first, worked at night through
 its guided First and paid in the next morning's sleep. Wilf's eels die the week after, only if she was released."""
-from dataclasses import replace
 
 from gotobeds_app.content import load_content
 from gotobeds_app.engine import EndSlot, Next, Serve, State, Unthread, World, apply, counter, new_game, release_work, trust
 from gotobeds_app.minigames.diagnosis import check_case, winners
-from gotobeds_app.minigames.ring.unthread import Plan, Take, reading
+from gotobeds_app.minigames.ring.unthread import Take
 
 LIB = load_content()
 VISIT = "abner_maud_sleep"
@@ -63,25 +62,6 @@ def test_the_guided_release_frees_her_nights_sleeps_through_the_morning_and_leav
     assert dict(after.results)[VISIT] == "maud_sleeps"
     assert after.slept == (state.day + 1,) and trust(after, "abner") > 0
     assert [h.ring for h in after.wall] == [h.ring for h in state.wall] and "maud" in [h.ring for h in after.wall]
-
-
-def test_mauds_ring_carries_abners_later_releasings_in_the_bibles_order() -> None:
-    """Each later releasing starts from the ring as the one before left it, and frees the next of her subjects while
-    the rest stay held: her days (visit 2), her years (visit 3), then Maud herself (visit 4, the whole releasing).
-    Four subjects that all start held is why her ring has nine places."""
-    case = LIB.unthreadings[RELEASE].case
-    taken = guided_plan()
-    later = [(("taper", "ring_gold"), "twelfth"), (("nail",), "years"), (("grass",), "maud")]
-    freed = ["nights"]
-    for plan, subject in later:
-        left = tuple(c for c in case.charms if c.id not in taken)
-        named = {c.names for c in left}
-        freed.append(subject)
-        step = replace(case, charms=left, subjects=tuple(s for s in case.subjects if s.id in named),
-                       frees=tuple(f for f in freed if f in named), hours=len(plan), guide=None)
-        assert reading(step, Plan(plan)).status == "released", subject
-        taken = (*taken, *plan)
-    assert len(case.charms) == 9 and {s.id for s in case.subjects} == set(freed)
 
 
 def _wilf_on_day_40(state: State, world: World) -> str:

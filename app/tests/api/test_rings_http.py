@@ -14,7 +14,9 @@ from tests.api.test_make_http import Save
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
 WORLD = load_content().world()
-LAST_PLAYED = max(d.day for d in WORLD.content.days.played)
+MICHAELMAS = WORLD.calendar.next_start(1, "michaelmas") or 0
+LAST_PLAYED = max(d.day for d in WORLD.content.days.played if d.day < MICHAELMAS)
+"""The last played day before Michaelmas: a wait never passes one."""
 
 
 def kit(wall: list[dict[str, Any]]) -> dict[str, Any]:
@@ -40,7 +42,7 @@ def at_michaelmas(make_client: Maker) -> Save:
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
-    seed(save, lambda s: None if s.day > LAST_PLAYED else engine.EndSlot())  # past the last played day, whose rings give way on the wait
+    seed(save, lambda s: None if s.day > LAST_PLAYED else engine.EndSlot())  # past the last played day before Michaelmas
     assert save.send("wait_for", {"target": "michaelmas"}).status_code == 200
     return save
 

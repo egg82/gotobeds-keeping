@@ -8,8 +8,9 @@ from dataclasses import dataclass, field
 from functools import cache
 
 from .accounts.interface import Accounts, NullAccounts
-from .content import CaseTable, Library, RingTable, UnthreadTable, load_content, ring_tables_of, tables_of, unthread_tables_of
-from .engine import World
+from .content import (CaseTable, Library, RingTable, UnthreadTable, Unthreading, load_content, ring_tables_of, tables_of,
+                      unthread_table_hanging)
+from .engine import Hung, World
 from .saves.interface import NullSaves, Saves
 
 
@@ -29,5 +30,14 @@ class Services:
     """Each case's public table by case id: what the page may know of a case before it commits."""
     rings: Mapping[str, RingTable] = field(default_factory=lambda: ring_tables_of(shipped().threadings))
     """Each ring threading case's public table by case id: what the page may know of it before it ties off."""
-    unthreads: Mapping[str, UnthreadTable] = field(default_factory=lambda: unthread_tables_of(shipped().unthreadings))
-    """Each releasing case's public table by case id: what the page may know of it before it unthreads."""
+    unthreads: Mapping[str, Unthreading] = field(default_factory=lambda: shipped().unthreadings)
+    """Each releasing case by case id, as its ring first hangs."""
+
+    def unthread_table(self, case_id: str, wall: tuple[Hung, ...]) -> UnthreadTable | None:
+        """Releasing case `case_id`'s public table, opened on its ring as `wall` holds it (without the charms earlier
+        releasings took off, with the subjects they freed settled); None for no such case."""
+        unthreading = self.unthreads.get(case_id)
+        if unthreading is None:
+            return None
+        ring = next((h for h in wall if h.ring == unthreading.ring), None)
+        return unthread_table_hanging(unthreading, *((ring.off, ring.settled) if ring else ((), ())))

@@ -894,6 +894,78 @@
         }
       }
     },
+    "/api/saves/{save_id}/unthreadings/{case_id}": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Unthreading",
+        "description": "A releasing case opened on its keeping as the save's wall holds it: without the charms earlier releasings took\noff, with the subjects they freed settled, and with the hours a releasing from there needs.",
+        "operationId": "get_unthreading_api_saves__save_id__unthreadings__case_id__get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          },
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnthreadingView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -1053,58 +1125,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ThreadingView"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/unthreadings/{case_id}": {
-      "get": {
-        "tags": [
-          "play"
-        ],
-        "summary": "Get Unthreading",
-        "operationId": "get_unthreading_api_unthreadings__case_id__get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnthreadingView"
                 }
               }
             }
@@ -4055,6 +4075,13 @@
             "type": "array",
             "title": "Frees"
           },
+          "settled": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Settled"
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -4080,12 +4107,13 @@
           "charms",
           "subjects",
           "frees",
+          "settled",
           "hours",
           "guide",
           "walk"
         ],
         "title": "UnthreadingView",
-        "description": "A keeping to release from, as it hangs: `charms` round the cord in order, clockwise from the top. Take charms off\none at a time (the cord closes up behind each) until every subject in `frees` is freed and every other is still\nheld, at most `hours` of them. The `unthread` command sends the charm ids in the order taken. It carries no answer:\nwhich plans release stays on the server."
+        "description": "A keeping to release from, as it hangs in the save now: `charms` round the cord in order, clockwise from the top,\nwithout those earlier releasings took off. Take charms off one at a time (the cord closes up behind each) until every\nsubject in `frees` is freed and every other is still held, at most `hours` of them. The `unthread` command sends the\ncharm ids in the order taken. It carries no answer: which plans release stays on the server."
       },
       "ValidationError": {
         "properties": {

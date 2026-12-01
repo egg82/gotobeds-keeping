@@ -271,6 +271,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/unthreadings/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Unthreading
+         * @description A releasing case opened on its keeping as the save's wall holds it: without the charms earlier releasings took
+         *     off, with the subjects they freed settled, and with the hours a releasing from there needs.
+         */
+        get: operations["get_unthreading_api_saves__save_id__unthreadings__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -314,23 +335,6 @@ export interface paths {
         };
         /** Get Threading */
         get: operations["get_threading_api_threadings__case_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/unthreadings/{case_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Unthreading */
-        get: operations["get_unthreading_api_unthreadings__case_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1314,10 +1318,10 @@ export interface components {
         };
         /**
          * UnthreadingView
-         * @description A keeping to release from, as it hangs: `charms` round the cord in order, clockwise from the top. Take charms off
-         *     one at a time (the cord closes up behind each) until every subject in `frees` is freed and every other is still
-         *     held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken. It carries no answer:
-         *     which plans release stays on the server.
+         * @description A keeping to release from, as it hangs in the save now: `charms` round the cord in order, clockwise from the top,
+         *     without those earlier releasings took off. Take charms off one at a time (the cord closes up behind each) until every
+         *     subject in `frees` is freed and every other is still held, at most `hours` of them. The `unthread` command sends the
+         *     charm ids in the order taken. It carries no answer: which plans release stays on the server.
          */
         UnthreadingView: {
             /** Id */
@@ -1328,6 +1332,8 @@ export interface components {
             subjects: components["schemas"]["SubjectView"][];
             /** Frees */
             frees: string[];
+            /** Settled */
+            settled: string[];
             /** Hours */
             hours: number;
             /** Guide */
@@ -2144,6 +2150,56 @@ export interface operations {
             };
         };
     };
+    get_unthreading_api_saves__save_id__unthreadings__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnthreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     post_command_api_saves__save_id__commands_post: {
         parameters: {
             query?: never;
@@ -2264,46 +2320,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ThreadingView"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_unthreading_api_unthreadings__case_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                case_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnthreadingView"];
                 };
             };
             /** @description Not Found */

@@ -20,7 +20,8 @@ from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
-from .unthreadings import Unthreading, check_unthreadings, unthreadings_from_data
+from .unthread_checks import check_unthreadings
+from .unthreadings import Unthreading, unthreadings_from_data
 from .when_checks import check_whens
 
 DATA = Path(__file__).with_name("data")
