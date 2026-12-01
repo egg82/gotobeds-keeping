@@ -229,7 +229,7 @@ def concluded(state: State, world: World, visit: Visit, reply: Reply) -> State:
     """`state` once `visit` concludes with `reply`: the patron's trust moved by what it met, the name earned by an
     off-book remedy, what the villager `pays` put in stock, and the villager letting go of the keeping `reply.lets_go`
     names (`back_room/wall.py`)."""
-    after = put(earn_name(kept(state, world, visit, reply.meets), reply), reply.pays)
+    after = put(earn_name(kept(state, world, visit, reply), reply), reply.pays)
     return after if reply.lets_go is None else let_go(after, reply.lets_go, visit.villager)
 
 

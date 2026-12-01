@@ -259,5 +259,8 @@
   {"id": "wat_drops_voice", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat stops at the counter on his way to the paddock and drops his voice, as if Mr Cobb, the county's inspector of remedies, might be listening at the door."},
   {"id": "wat_cobb_tomorrow", "speaker": "wat", "mood": "worried", "source": "draft", "text": "He's been stood at the church door with his notebook. He'll be in here tomorrow at ten, so mind what's on your shelves."},
   {"id": "sign_no_tea", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Mr Cobb no longer takes a cup of tea when you offer one."},
-  {"id": "sign_child_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "A child ran up and touched your step for a dare, then ran off shrieking."}
+  {"id": "sign_child_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "A child ran up and touched your step for a dare, then ran off shrieking."},
+  {"id": "bryony_gran_on_the_stairs", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Gran came down the stairs this morning cursing her knees on every step. She told me what you did for her."},
+  {"id": "bryony_kept_her_for_me", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I'd have kept her in that chair for ever. It was me I was keeping her for, wasn't it?"},
+  {"id": "bryony_older_now", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "She'll get older now, and so will I. I'm glad it was you that did it."}
 ]

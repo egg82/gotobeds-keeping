@@ -1,5 +1,6 @@
 """Bryony's fourth visit and her offer, as shipped (story bible, "Bryony Teale", visit 4 and her last paragraph): kept,
-Gran comes to the back step and asks for her own keeping undone, a releasing that moves no one's trust; not kept, Bryony
+Gran comes to the back step and asks for her own keeping undone, a releasing that meets Bryony's real problem, and at
+the fair Bryony says she knows; not kept, Bryony
 asks for the cottage kept through the funeral, which ties her, and lets it go the day after. At the May fair she offers
 Ebba's way to the sundew while she is close and never asked, or asks to be kept at seventeen while close and asked.
 Each run plays the shipped content with the steered simulator player, every invariant checked on the way."""
@@ -8,7 +9,7 @@ from functools import cache
 import pytest
 
 from gotobeds_app.content import load_content
-from gotobeds_app.engine import band, never_asked, trust
+from gotobeds_app.engine import TRUST_FOR, band, never_asked, trust
 from gotobeds_app.minigames.ring.unthread import check_case
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
@@ -31,6 +32,20 @@ def test_gran_asks_for_her_own_keeping_undone_and_it_comes_off_the_wall() -> Non
     assert done.failures == () and results["nan_undo_gran"] == "gran_freed"
     assert ("gran", "released") in done.state.released and all(h.ring != "gran" for h in done.state.wall)
     assert "bryony_keep_cottage" not in results and trust(done.state, "nan") == 0
+    assert results["bryony_knows_gran_freed"] == "seen"
+
+
+MIDDLING = (("bryony_gran_tired", "gran_tonic"), ("bryony_tom_cough", "bryony_settled"), ("bryony_keep_gran", "you_asked"))
+"""Bryony's first three visits served for no more than she asked: her trust stands short of the bond before visit 4."""
+
+
+@pytest.mark.parametrize(("nan", "close"), [("nan_undone", True), ("left", False)])
+def test_releasing_gran_is_bryonys_real_problem_met_and_can_carry_her_to_the_offer(nan: str, close: bool) -> None:
+    done = run((*MIDDLING, ("nan_undo_gran", nan)))
+    results = dict(done.state.results)
+    assert done.failures == () and (band(done.state, "bryony") == "close") is close
+    assert ("bryony_offers_sundew" in results) is close and ("bryony_knows_gran_freed" in results) is close
+    assert trust(done.state, "bryony") == TRUST_FOR["request"] * 2 + (TRUST_FOR["real_problem"] if close else 0)
 
 
 def test_not_kept_bryony_asks_for_the_cottage_is_tied_and_lets_it_go_after_the_funeral() -> None:

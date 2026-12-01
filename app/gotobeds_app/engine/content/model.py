@@ -88,6 +88,9 @@ class Reply:
     lets_go: str | None = None
     """A ring the visit's villager lets go of as the visit concludes (story bible, "It holds only while someone can't
     let go"), or None. Never set beside `works` or `hands_over`."""
+    credits: str | None = None
+    """The patron whose trust this reply's work moves when it concludes, in place of the visit's villager (Gran's
+    releasing is Bryony's real problem met), or None. A promise broken still falls on the visit's villager."""
     pays: tuple[tuple[str, int], ...] = ()
     """What the villager pays as the visit concludes with this reply, as (ingredient id, count) pairs put in stock: a
     patron's rarity (story bible, "Where your stock comes from"). Empty: nothing."""

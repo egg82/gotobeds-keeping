@@ -62,7 +62,7 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "off_book"?: bool (default false; the remedy is not in
                                                          Ebba's book: the first one sold earns the player's name),
                                                          "asker"?: villager id | "shop",
-                                                         "lets_go"?: ring id,
+                                                         "lets_go"?: ring id, "credits"?: patron id,
                                                          "pays"?: {ingredient id: int >= 1, ...} (at least 1)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
@@ -70,6 +70,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     that releasing at night, when `line` is said; promised: said at that serve; asker:
                                     who asked outright for that keeping, "shop" being the shopkeeper themself;
                                     lets_go: the visit's villager lets go of that keeping when the visit concludes;
+                                    credits: the patron whose trust the work moves when it concludes, in place of
+                                    the visit's villager;
                                     pays: put in stock when the visit concludes with that outcome),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
