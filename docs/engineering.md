@@ -61,7 +61,8 @@ the mock-up's cutting scripts), never its output. A cut set is `<kind>/<id>.png`
 file's sha256 and a digest of the source packs. It also holds what the tooling draws in code from the packs' palette:
 the 9-slice UI frames (`frames/`) and the window backdrops (`scenery/view_*`). One run of `tools/assets/seed.sh` copies it to every site in `SITES`,
 checks file counts and bytes per kind, and refuses a volume that holds more files of a kind than the set unless
-given `--force`. Small UI files (favicon, icons, the web font) stay in git. Before any art work, load
+given `--force`. Small UI files (favicon, icons, the web font) stay in git, and so do the README's screenshots of
+the game (`docs/screenshots/`, owner, 2026-11-30). Before any art work, load
 the `sprite-catalog`<!--external--> skill. Intake of new packs follows the game-assets README on the NAS.
 
 ## Patterns

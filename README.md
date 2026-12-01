@@ -7,6 +7,10 @@ each one a glimpse of how far you might go to bring your partner back.
 The first few days are playable at https://gotobeds.yggdrasil.pub, in a phone or desktop browser. There's no
 sign-up: your saves stay in the browser, and a short code moves them to another device.
 
+![Bryony at the counter on the first morning](docs/screenshots/counter-desktop.png)
+
+<img src="docs/screenshots/counter-phone.png" alt="The same morning on a phone" width="260">
+
 It's a one-person project, made mostly with Claude Code and published as it stands.
 
 ---
