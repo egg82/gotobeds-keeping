@@ -4,7 +4,10 @@ A single-player game for the browser. You keep your missing partner's charm shop
 villagers bring small troubles to the counter; by night, desperate patrons ask for forbidden things in the back room,
 each one a glimpse of how far you might go to bring your partner back.
 
-Nothing is playable yet. It's a one-person project, made mostly with Claude Code and published as it stands.
+The first few days are playable at https://gotobeds.yggdrasil.pub, in a phone or desktop browser. There's no
+sign-up: your saves stay in the browser, and a short code moves them to another device.
+
+It's a one-person project, made mostly with Claude Code and published as it stands.
 
 ---
 
@@ -12,7 +15,7 @@ Nothing is playable yet. It's a one-person project, made mostly with Claude Code
 
 - `docs/decisions.md`: the rules the game keeps, and where the full design lives.
 - `docs/engineering.md`: how the code is built, split into pods, and deployed to two sites.
-- `docs/systems.md`: the planned systems.
+- `docs/systems.md`: the systems, built and planned.
 - Work is tracked on the project board: https://github.com/users/egg82/projects/4
 
 The art comes from bought asset packs and is not in this repository; the game serves it from a separate volume.
