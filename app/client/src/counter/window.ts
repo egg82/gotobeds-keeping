@@ -6,6 +6,8 @@ import { sprite } from './art';
 import type { Hour } from './room/hour';
 import { propId, sillOf, weathered, type Sky } from './room/season';
 import { depths, type Depth } from './room/view';
+import { lookOf } from './room/falling';
+import { fall } from './room/weatherdraw';
 
 function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
   for (const [name, value] of Object.entries(vars)) node.style.setProperty(`--${name}`, value.toFixed(2));
@@ -31,6 +33,12 @@ export function drawWindow(doc: Document, hour: Hour, sky: Sky): HTMLElement {
   view.style.setProperty('--fog', String(air.fog));
   view.style.setProperty('--light', String(air.light));
   for (const depth of depths()) view.append(...layer(doc, depth, sky));
+  const look = lookOf(sky.weather);
+  if (look !== null) {
+    const canvas = el(doc, 'canvas', `fall ${look.kind}`);
+    view.append(canvas);
+    fall(canvas, view, look);
+  }
   const win = el(doc, 'div', 'win', view, sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
   const sill = sillOf(sky);
   if (sill !== null) win.append(sprite(doc, 'scenery', sill, 'sill grade', 'var(--vk)'));

@@ -32,3 +32,8 @@
 .win[data-season="harvest"] .bd { filter: sepia(.5) saturate(1.4) hue-rotate(-12deg); }
 .win[data-weather="snow"] .view .fog { filter: grayscale(1) brightness(1.3); }
 .win[data-weather="rain"] .view .fog { filter: grayscale(1) brightness(.78) hue-rotate(60deg); }
+
+/* Falling snow and rain (room/weatherdraw.ts): a canvas in the view's backdrop pixels, in the fog palette. */
+.view .fall { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
+.view .fall.snow { color: var(--g8); }
+.view .fall.rain { color: var(--g6); }
