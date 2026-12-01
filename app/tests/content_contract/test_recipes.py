@@ -41,6 +41,11 @@ def test_a_remedys_on_hand_defaults_to_zero_and_reads_when_given() -> None:
     assert content(put(data(), ("remedies", 0, "on_hand"), 3)).remedies[0].on_hand == 3
 
 
+def test_a_remedys_label_defaults_to_none_and_reads_when_given() -> None:
+    assert content(data()).remedies[0].label is None
+    assert content(put(data(), ("remedies", 0, "label"), "For reed cuts.")).remedies[0].label == "For reed cuts."
+
+
 def test_a_replys_hands_over_defaults_to_none_and_reads_when_given() -> None:
     assert content(data()).visits[0].on_outcome["o_tea"].hands_over is None
     d = put(data(), ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")

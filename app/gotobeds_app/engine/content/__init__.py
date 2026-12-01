@@ -31,7 +31,8 @@ ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (de
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id, "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
-remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id, "source"}
+remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
+             "label"?: str (Ebba's label: what it treats and for whom), "source"}
             a counter remedy: a trade's price, or what a diagnosis remedy's serve hands over
 recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1, "makes": remedy id,
              "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,

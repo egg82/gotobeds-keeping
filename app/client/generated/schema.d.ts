@@ -556,6 +556,10 @@ export interface components {
             held_after: number;
             /** Used In */
             used_in: components["schemas"]["CounterRemedyView"][];
+            /** Label */
+            label: string | null;
+            /** Owed */
+            owed: components["schemas"]["OwedView"][];
         };
         /** IngredientView */
         IngredientView: {
@@ -684,6 +688,15 @@ export interface components {
             label: string | null;
             /** Skippable */
             skippable: boolean;
+        };
+        /**
+         * OwedView
+         * @description A commission on the ledger that handing a remedy over would leave short.
+         */
+        OwedView: {
+            villager: components["schemas"]["PersonView"];
+            /** Left After */
+            left_after: number;
         };
         /**
          * PageView

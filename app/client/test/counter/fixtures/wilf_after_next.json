@@ -101,7 +101,9 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 1,
-      "used_in": []
+      "used_in": [],
+      "label": null,
+      "owed": []
      },
      {
       "id": "reed_salve",
@@ -109,7 +111,9 @@
       "kind": "remedy",
       "held_now": 1,
       "held_after": 0,
-      "used_in": []
+      "used_in": [],
+      "label": "For reed cuts on the hands.",
+      "owed": []
      }
     ]
    },

@@ -115,7 +115,9 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 1,
-      "used_in": []
+      "used_in": [],
+      "label": null,
+      "owed": []
      },
      {
       "id": "bottled_stock",
@@ -123,7 +125,9 @@
       "kind": "remedy",
       "held_now": 1,
       "held_after": 0,
-      "used_in": []
+      "used_in": [],
+      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+      "owed": []
      }
     ]
    },

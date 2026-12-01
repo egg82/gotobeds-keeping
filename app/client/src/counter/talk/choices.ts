@@ -6,7 +6,7 @@ import type { CounterView, HoldingView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
-import { holdsText, usedText } from './holdings';
+import { holdsText, labelText, owedTexts, usedText } from './holdings';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
@@ -70,6 +70,9 @@ function itemBlock(doc: Document, holding: HoldingView | undefined, icon: Node |
   block.append(el(doc, 'span', 'hold', holdsText(holding)));
   const used = usedText(holding);
   if (used !== null) block.append(el(doc, 'span', 'used', used));
+  const label = labelText(holding);
+  if (label !== null) block.append(el(doc, 'span', 'used', label));
+  block.append(...owedTexts(holding).map((t) => el(doc, 'span', 'owed', t)));
   return block;
 }
 
