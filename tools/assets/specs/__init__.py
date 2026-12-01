@@ -1,10 +1,10 @@
 """What gets cut: one module per kind of sprite, each exposing `cuts()`."""
 from ..model import Cut
-from . import anim, exterior, faces, frames, icons, paper, props, rings, scenery, seasons, tiles
+from . import anim, exterior, faces, frames, icons, paper, props, rings, scenery, seasons, shelf, tiles
 
 
 def all_cuts() -> list[Cut]:
-    found = [c for m in (tiles, props, anim, scenery, seasons, exterior, faces, icons, paper, frames, rings) for c in m.cuts()]
+    found = [c for m in (tiles, props, anim, scenery, seasons, exterior, faces, icons, shelf, paper, frames, rings) for c in m.cuts()]
     ids = [(c.kind, c.id) for c in found]
     assert len(ids) == len(set(ids)), "two cuts share a kind and id"
     return found
