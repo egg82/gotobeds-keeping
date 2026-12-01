@@ -5,6 +5,7 @@ import type { components } from '../generated/schema';
 export type Health = components['schemas']['Health'];
 export type SaveInfo = components['schemas']['SaveInfo'];
 export type SaveList = components['schemas']['SaveList'];
+export type HoldingView = components['schemas']['HoldingView'];
 export type StateView = components['schemas']['StateView'];
 export type YouView = components['schemas']['YouView'];
 export type OpeningView = components['schemas']['OpeningView'];

@@ -32,6 +32,11 @@ def _known(state: State, recipe: Recipe) -> bool:
     return (state.day, ORDER.index(state.slot)) >= (recipe.known_day, ORDER.index(recipe.known_slot))
 
 
+def known_recipes(state: State, world: World) -> tuple[Recipe, ...]:
+    """The recipes the shopkeeper knows at `state`'s day and slot, in data order, makeable now or not."""
+    return tuple(r for r in world.content.recipes if _known(state, r))
+
+
 def stopped(world: World, recipe: Recipe) -> bool:
     """An input is a kept ingredient, so making it leaves the kept inputs unchanged and makes nothing."""
     kept = {x.id for x in world.content.ingredients if x.kept}

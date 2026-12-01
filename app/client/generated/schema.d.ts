@@ -536,6 +536,27 @@ export interface components {
             /** Version */
             version: string;
         };
+        /**
+         * HoldingView
+         * @description What the shop holds of one thing a trade moves, now and once the trade is taken.
+         */
+        HoldingView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ingredient" | "remedy";
+            /** Held Now */
+            held_now: number;
+            /** Held After */
+            held_after: number;
+            /** Used In */
+            used_in: components["schemas"]["CounterRemedyView"][];
+        };
         /** IngredientView */
         IngredientView: {
             /** Id */
@@ -971,6 +992,8 @@ export interface components {
             hours: number;
             /** Takeable */
             takeable: boolean;
+            /** Holdings */
+            holdings: components["schemas"]["HoldingView"][];
         };
         /** TransferCode */
         TransferCode: {

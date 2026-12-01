@@ -93,7 +93,25 @@
      }
     ],
     "hours": 1,
-    "takeable": true
+    "takeable": true,
+    "holdings": [
+     {
+      "id": "cold_eel",
+      "name": "Eel",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": []
+     },
+     {
+      "id": "reed_salve",
+      "name": "Salve for reed cuts",
+      "kind": "remedy",
+      "held_now": 1,
+      "held_after": 0,
+      "used_in": []
+     }
+    ]
    },
    "picks": null,
    "pages": [
