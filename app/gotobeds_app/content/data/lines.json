@@ -91,5 +91,27 @@
   {"id": "opening_upriver", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You came upriver to Mardle for one summer to keep Ebba Gotobed's books, and stayed nine years."},
   {"id": "opening_ague", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Three winters ago you nearly died of the fen ague. In the spring it lifted."},
   {"id": "opening_third_post", "speaker": "shop", "mood": "worried", "source": "draft", "text": "One foggy morning in March, Ebba walked out past the third causeway post and didn't come back."},
-  {"id": "opening_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You never made a remedy yourself. You have her herb bed and her jars, and on every jar a label in her hand saying what it's for and who it's for."}
+  {"id": "opening_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You never made a remedy yourself. You have her herb bed and her jars, and on every jar a label in her hand saying what it's for and who it's for."},
+  {"id": "wilf_dare_bottle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf is back on the step after dark with his pail and a little brown bottle. You know the bottle: Ebba made up those sleeping drops for his mother the winter before she went."},
+  {"id": "wilf_dare_drops", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He holds an eel up by the tail and shakes three drops into its mouth. The two of you watch it while the candle burns down a finger's width."},
+  {"id": "bryony_asks_tom_cough", "speaker": "bryony", "mood": "sheepish", "source": "draft", "spans": [
+    {"text": "Can you make up a draught to give Tom "},
+    {"text": "a cough", "points_at": [{"kind": "condition", "id": "tom_chesty"}]},
+    {"text": "? A bad one, bad enough to put the wedding off."}
+  ]},
+  {"id": "tom_reeder_recalled", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tom Reeder is the man she is to marry at Lady Day, in the last week of March."},
+  {"id": "bryony_tom_never_ill", "speaker": "bryony", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Mind, he's "},
+    {"text": "never had so much as a sniffle", "points_at": [{"kind": "feature", "id": "tom_coughing"}]},
+    {"text": ", so it'll want to be a strong one."}
+  ]},
+  {"id": "bryony_who_wants_it", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Gran wants this wedding, and so does his mam, and so does half the village."},
+  {"id": "bryony_counts_them", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "She counts them off on her fingers, and "},
+    {"text": "she never once counts herself", "points_at": [{"kind": "feature", "id": "bryony_wants_it"}]},
+    {"text": "."}
+  ]},
+  {"id": "bryony_takes_cough_draught", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "That'll do it. He'll be coughing in a day or two, and I'll not have to say a word to anyone."},
+  {"id": "bryony_takes_drops", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'll take them. It isn't nerves, though."},
+  {"id": "bryony_hears_tell_him", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tell him myself. I knew you'd say that, and I came in hoping you wouldn't."}
 ]

@@ -175,7 +175,13 @@
      "icon": "fish"
     }
    ],
-   "expected": []
+   "expected": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ]
   },
   {
    "day": {

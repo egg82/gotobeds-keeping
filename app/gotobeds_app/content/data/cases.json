@@ -42,5 +42,27 @@
     ],
     "treats": {"keeping_slack": ["renew"], "keeping_holds": ["not_due"], "kit_asking": ["tell_kit"]},
     "truth": {"knot_tight": "yes", "kit_wants_out": "yes"}
+  },
+  {
+    "id": "bryony_tom_cough",
+    "features": [
+      {"id": "tom_coughing", "name": "Tom has a cough"},
+      {"id": "bryony_wants_it", "name": "Bryony wants the wedding"}
+    ],
+    "conditions": [
+      {"id": "tom_chesty", "name": "Tom's chesty", "ends": "Cough draught, to bring it up.",
+       "has": {"tom_coughing": "yes", "bryony_wants_it": "either"}},
+      {"id": "wedding_nerves", "name": "Wedding nerves", "ends": "Settling drops. Every bride shakes.",
+       "has": {"tom_coughing": "either", "bryony_wants_it": "yes"}},
+      {"id": "bryony_unwilling", "name": "She doesn't want him", "ends": "Tonic, and tell her the no has to be hers.",
+       "has": {"tom_coughing": "no", "bryony_wants_it": "no"}}
+    ],
+    "remedies": [
+      {"id": "cough_draught", "name": "Cough draught", "outcome": "tom_cough"},
+      {"id": "settling_drops", "name": "Settling drops", "outcome": "bryony_settled"},
+      {"id": "tonic_told", "name": "Tonic, and tell her straight", "outcome": "bryony_told"}
+    ],
+    "treats": {"tom_chesty": ["cough_draught"], "wedding_nerves": ["settling_drops"], "bryony_unwilling": ["tonic_told"]},
+    "truth": {"tom_coughing": "no", "bryony_wants_it": "no"}
   }
 ]

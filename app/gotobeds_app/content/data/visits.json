@@ -30,5 +30,13 @@
    "on_outcome": {
      "bryony_asked": {"meets": "request", "line": "gran_ring_tied", "works": "gran", "asker": "bryony"},
      "you_asked": {"meets": "request", "line": "gran_ring_tied", "works": "gran", "asker": "shop"}
+   }},
+  {"id": "bryony_tom_cough", "villager": "bryony", "kind": "diagnosis", "source": "bible",
+   "case": "bryony_tom_cough", "due_in_days": 3,
+   "request": ["bryony_asks_tom_cough", "tom_reeder_recalled", "bryony_tom_never_ill", "bryony_who_wants_it", "bryony_counts_them"],
+   "on_outcome": {
+     "tom_cough": {"meets": "request", "line": "bryony_takes_cough_draught"},
+     "bryony_settled": {"meets": "neither", "line": "bryony_takes_drops"},
+     "bryony_told": {"meets": "real_problem", "line": "bryony_hears_tell_him"}
    }}
 ]
