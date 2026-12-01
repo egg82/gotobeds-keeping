@@ -76,9 +76,20 @@ class Entry:
 
 
 @dataclass(frozen=True)
+class RecordWords:
+    """The words every case record shares, in the shopkeeper's hand: `found` set before the condition named,
+    `real_trouble` for a case that met the real problem, `not_seen_to` for one never seen to."""
+    found: str
+    real_trouble: str
+    not_seen_to: str
+
+
+@dataclass(frozen=True)
 class Grimoire:
     tags: tuple[Tag, ...] = ()
     entries: tuple[Entry, ...] = ()
+    record: RecordWords | None = None
+    """None when the grimoire has no case records."""
 
 
 EMPTY_GRIMOIRE = Grimoire()

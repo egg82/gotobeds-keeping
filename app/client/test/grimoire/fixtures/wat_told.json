@@ -277,11 +277,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     }
    ]
@@ -490,11 +488,12 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": true,
-      "found": "Kit's asking to grow",
-      "gave": "Tell him what Kit wants",
-      "went": "He'll wait for Michaelmas. He didn't hear the rest.",
-      "real_trouble": true
+      "lines": [
+       "Found: Kit's asking to grow",
+       "Told him what Kit wants.",
+       "He'll wait for Michaelmas. He didn't hear the rest.",
+       "Not what was asked. What was wrong."
+      ]
      }
     }
    ]

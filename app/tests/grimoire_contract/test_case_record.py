@@ -7,15 +7,28 @@ import pytest
 from gotobeds_app.api.views.grimoire import grimoire_view
 from gotobeds_app.content import check_grimoire
 from gotobeds_app.engine import Concluded, ContentFormatError, EndSlot, HandOver, Serve, State, World, apply, content_from_data
+from gotobeds_app.minigames.diagnosis import case_from_data
 
 from tests.grimoire_contract import build as gb
 from tests.visits_contract import build as vb
 
-NAMES = {"c1": "Chill", "c2": "Nerves", "r1": "Rub", "r2": "Tonic"}
+NAMES = {"c1": "Chill", "c2": "Nerves", "r1": "Rubbed it in.", "r2": "Gave a tonic."}
+WORDS = {"found": "Found:", "real_trouble": "What was wrong.", "not_seen_to": "Not seen to."}
 
 
 def named(case: str, condition: str, remedy: str) -> tuple[str | None, str | None]:
     return NAMES.get(condition), NAMES.get(remedy)
+
+
+def data(*entries: dict[str, Any], words: bool = True) -> dict[str, Any]:
+    d = gb.content_data(list(entries))
+    if words:
+        d["grimoire"]["record"] = WORDS
+    return d
+
+
+def world(*entries: dict[str, Any]) -> World:
+    return World(vb.calendar(), content_from_data(data(*entries)), vb.cases())
 
 
 def record(visit: str, went: Any = None, **change: Any) -> dict[str, Any]:
@@ -30,56 +43,63 @@ def records(w: World, state: State) -> list[tuple[str, Any]]:
 
 
 def test_the_format_reads_a_case_learned_and_how_each_outcome_went() -> None:
-    [e] = gb.world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"})).content.grimoire.entries
+    [e] = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"})).content.grimoire.entries
     assert (e.learned, e.went) == (Concluded("d_owe"), (("cured_a", "handed over"), ("worse_a", "worse")))
     for bad in ({}, {"cured_a": ""}, ["cured_a"]):
         with pytest.raises(ContentFormatError):
-            gb.world(record("d_owe", bad))
+            world(record("d_owe", bad))
 
 
 def test_a_record_is_written_once_dated_by_the_command_that_concludes_its_visit() -> None:
-    w = gb.world(record("d_plain"))
+    w = world(record("d_plain"))
     before = vb.to_counter(vb.start(w), w, "d_plain")
     after = apply(before, Serve("d_plain", "c1", "r1"), w)
     assert after.diagnosed == (("d_plain", "c1", "r1"),)
     assert after.learned == (("case_d_plain", before.day),)
-    assert records(w, after) == [("asked at d_plain", {"seen_to": True, "found": "Chill", "gave": "Rub",
-                                                      "went": "went well", "real_trouble": True})]
+    assert records(w, after) == [("asked at d_plain", {"lines": ["Found: Chill", "Rubbed it in.", "went well", "What was wrong."]})]
 
 
 def test_an_owed_visit_is_recorded_at_the_hand_over_not_the_serve() -> None:
-    w = gb.world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
+    w = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
     owed = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
     assert "case_d_owe" not in [x for x, _ in owed.learned]
     handed = apply(owed, HandOver("d_owe"), w)
-    assert records(w, handed) == [("asked at d_owe", {"seen_to": True, "found": "Chill", "gave": "Rub",
-                                                     "went": "handed over", "real_trouble": True})]
+    assert records(w, handed) == [("asked at d_owe", {"lines": ["Found: Chill", "Rubbed it in.", "handed over", "What was wrong."]})]
 
 
 def test_the_record_names_what_was_named_and_given_even_when_it_was_wrong() -> None:
-    w = gb.world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
+    w = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
     worse = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r2"), w)
     [(_, rec)] = records(w, worse)
-    assert (rec["found"], rec["gave"], rec["went"]) == ("Chill", "Tonic", "worse")
+    assert rec == {"lines": ["Found: Chill", "Gave a tonic.", "worse", "What was wrong."]}
 
 
 def test_a_lapsed_case_and_lapsed_owed_work_say_not_seen_to_and_nothing_more() -> None:
-    w = gb.world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
+    w = world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
     state = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
     while len(state.learned) < 2:
         state = apply(state, EndSlot(), w)
-    nothing = {"seen_to": False, "found": None, "gave": None, "went": None, "real_trouble": False}
+    nothing = {"lines": ["Not seen to."]}
     assert sorted(records(w, state)) == [("asked at d_owe", nothing), ("asked at d_plain", nothing)]
 
 
 def test_an_entry_learned_any_other_way_has_no_record() -> None:
-    w = gb.world(record("d_plain"), {**gb.entry("plain", {"beat": "d_plain", "is": ["cured_a"]}), "about": {"villager": "wilf"}})
+    w = world(record("d_plain"), {**gb.entry("plain", {"beat": "d_plain", "is": ["cured_a"]}), "about": {"villager": "wilf"}})
     after = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
     assert [(t, r is None) for t, r in records(w, after)] == [("asked at d_plain", False), ("plain", True)]
 
 
-def problems(*entries: dict[str, Any]) -> list[tuple[str, str]]:
-    return [(p.where, p.reason) for p in check_grimoire(content_from_data(gb.content_data(list(entries))), {}, {})]
+def case(did: tuple[str | None, ...] = ("Rubbed it in.", "Gave a tonic.")) -> dict[str, Any]:
+    remedies = [{"id": f"r{i + 1}", "name": f"r{i + 1}", "outcome": f"o{i + 1}", **({"did": d} if d else {})}
+                for i, d in enumerate(did)]
+    return {"id": "case_a", "features": [{"id": "f", "name": "f"}],
+            "conditions": [{"id": c, "name": c, "ends": c, "has": {"f": "either"}} for c in ("c1", "c2")],
+            "remedies": remedies, "treats": {"c1": ["r1"], "c2": []}, "truth": {"f": "yes"}}
+
+
+def problems(*entries: dict[str, Any], words: bool = True, did: tuple[str | None, ...] = ("a.", "b.")) -> list[tuple[str, str]]:
+    found = check_grimoire(content_from_data(data(*entries, words=words)), {}, {}, diagnoses={"case_a": case_from_data(case(did))})
+    return [(p.where, p.reason) for p in found]
 
 
 def _all(**change: Any) -> list[dict[str, Any]]:
@@ -110,6 +130,13 @@ def test_a_record_names_a_diagnosis_visit_and_says_how_each_of_its_outcomes_went
     assert problems(*_all(learned={"case": "t_a"}))[0] == ("grimoire.entries[0].learned.case", "not_diagnosis")
     assert problems(*_all(went={"worse_a": "x"})) == [("grimoire.entries[0].went", "missing_outcome"),
                                                        ("grimoire.entries[0].went.worse_a", "unknown_outcome")]
+
+
+def test_records_need_their_shared_words_and_a_phrase_for_every_answer_of_their_case() -> None:
+    assert problems(*_all(), words=False) == [("grimoire.record", "missing_field")]
+    assert problems(*_all(), did=("a.", None, "c.", None)) == [("cases.case_a.remedies[1]", "missing_phrase"),
+                                                              ("cases.case_a.remedies[3]", "missing_phrase")]
+    assert problems(gb.entry("x"), words=False, did=(None,)) == [], "no record: neither is needed"
 
 
 def test_went_belongs_only_on_a_record() -> None:

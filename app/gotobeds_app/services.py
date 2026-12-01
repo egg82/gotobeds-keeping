@@ -51,9 +51,10 @@ class Services:
         return unthread_table_hanging(unthreading, *((ring.off, ring.settled) if ring else ((), ())))
 
     def named(self, case_id: str, condition: str, remedy: str) -> tuple[str | None, str | None]:
-        """The names diagnosis case `case_id`'s table gives `condition` and `remedy`; None for any it lacks."""
+        """For diagnosis case `case_id`'s table: `condition`'s name, and what the shopkeeper writes they did in giving
+        `remedy` (its `did`); None for any it lacks."""
         table = self.tables.get(case_id)
         if table is None:
             return None, None
         return (next((c.name for c in table.conditions if c.id == condition), None),
-                next((r.name for r in table.remedies if r.id == remedy), None))
+                next((r.did for r in table.remedies if r.id == remedy), None))

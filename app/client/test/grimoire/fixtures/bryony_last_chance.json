@@ -289,11 +289,11 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": true,
-      "found": "Gran's low",
-      "gave": "Cordial",
-      "went": "Gran gave the sexton a piece of her mind on Saturday. She isn't low.",
-      "real_trouble": false
+      "lines": [
+       "Found: Gran's low",
+       "Gave her a cordial for Gran.",
+       "Gran gave the sexton a piece of her mind on Saturday. She isn't low."
+      ]
      }
     },
     {
@@ -363,11 +363,11 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": true,
-      "found": "Tom's chesty",
-      "gave": "Cough draught",
-      "went": "Tom will cough, and she won't have to say a word to anyone.",
-      "real_trouble": false
+      "lines": [
+       "Found: Tom's chesty",
+       "Gave her a cough draught for Tom.",
+       "Tom will cough, and she won't have to say a word to anyone."
+      ]
      }
     }
    ]
@@ -497,11 +497,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     }
    ]
@@ -576,11 +574,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     }
    ]

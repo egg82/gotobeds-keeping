@@ -4,7 +4,7 @@ reasons and their `where` paths: `content/__init__.py`)."""
 from collections.abc import Iterator, Mapping
 
 from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Slot, State, Used, When, band
-from ..minigames import forget, ring
+from ..minigames import diagnosis, forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 from .problem import Problem
@@ -18,12 +18,14 @@ _START = State(seed=0, day=1, slot=Slot.MORNING, hours_left=0, turn=0)
 def check_grimoire(content: Content, threadings: Mapping[str, ring.Case],
                    unthreadings: Mapping[str, Unthreading],
                    callings: Mapping[str, BottleCalling] | None = None,
-                   forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> tuple[Problem, ...]:
-    """Every problem with the grimoire: ingredients' tags first, then each entry in data order."""
+                   forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS,
+                   diagnoses: Mapping[str, diagnosis.Case] | None = None) -> tuple[Problem, ...]:
+    """Every problem with the grimoire: ingredients' tags first, then each entry in data order, then case records
+    (`diagnoses`, the diagnosis cases, give each answer's phrase)."""
     cases = (threadings, unthreadings, callings or {}, forgettings)
     return (*_tags(content), *(p for i, e in enumerate(content.grimoire.entries)
                                for p in _entry(content, cases, f"grimoire.entries[{i}]", i, e)),
-            *_case_records(content))
+            *_case_records(content, diagnoses or {}))
 
 
 def _tags(content: Content) -> Iterator[Problem]:
@@ -132,8 +134,9 @@ def _closes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]
         yield Problem(where, "cannot_close")
 
 
-def _case_records(content: Content) -> Iterator[Problem]:
-    """Each entry's record, in data order; then, once the grimoire has any record, each diagnosis visit with none."""
+def _case_records(content: Content, diagnoses: Mapping[str, diagnosis.Case]) -> Iterator[Problem]:
+    """Each entry's record, in data order; then, once the grimoire has any record, the words they share, each diagnosis
+    visit with none, and each answer of a recorded visit's case with no phrase saying what was done."""
     recorded: set[str] = set()
     for i, e in enumerate(content.grimoire.entries):
         where = f"grimoire.entries[{i}]"
@@ -142,9 +145,15 @@ def _case_records(content: Content) -> Iterator[Problem]:
             recorded.add(e.learned.visit)
         elif e.went:
             yield Problem(f"{where}.went", "went_without_case")
-    if recorded:
-        yield from (Problem(f"visits[{i}]", "missing_record") for i, v in enumerate(content.visits)
-                    if v.kind == "diagnosis" and v.id not in recorded)
+    if not recorded:
+        return
+    if content.grimoire.record is None:
+        yield Problem("grimoire.record", "missing_field")
+    yield from (Problem(f"visits[{i}]", "missing_record") for i, v in enumerate(content.visits)
+                if v.kind == "diagnosis" and v.id not in recorded)
+    cases = dict.fromkeys(v.case for v in content.visits if v.id in recorded and v.case in diagnoses)
+    yield from (Problem(f"cases.{c}.remedies[{j}]", "missing_phrase") for c in cases if c is not None
+                for j, r in enumerate(diagnoses[c].remedies) if r.did is None)
 
 
 def _record(content: Content, where: str, e: Entry, again: bool) -> Iterator[Problem]:

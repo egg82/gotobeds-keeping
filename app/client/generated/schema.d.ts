@@ -631,19 +631,11 @@ export interface components {
         };
         /**
          * CaseRecordView
-         * @description What a diagnosis came to. The entry's `text` is what was asked; this is the rest.
+         * @description What a diagnosis came to, under the entry's `text` (what was asked).
          */
         CaseRecordView: {
-            /** Seen To */
-            seen_to: boolean;
-            /** Found */
-            found: string | null;
-            /** Gave */
-            gave: string | null;
-            /** Went */
-            went: string | null;
-            /** Real Trouble */
-            real_trouble: boolean;
+            /** Lines */
+            lines: string[];
         };
         /**
          * CaseView

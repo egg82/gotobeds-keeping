@@ -1972,58 +1972,20 @@
       },
       "CaseRecordView": {
         "properties": {
-          "seen_to": {
-            "type": "boolean",
-            "title": "Seen To"
-          },
-          "found": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Found"
-          },
-          "gave": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gave"
-          },
-          "went": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Went"
-          },
-          "real_trouble": {
-            "type": "boolean",
-            "title": "Real Trouble"
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lines"
           }
         },
         "type": "object",
         "required": [
-          "seen_to",
-          "found",
-          "gave",
-          "went",
-          "real_trouble"
+          "lines"
         ],
         "title": "CaseRecordView",
-        "description": "What a diagnosis came to. The entry's `text` is what was asked; this is the rest."
+        "description": "What a diagnosis came to, under the entry's `text` (what was asked)."
       },
       "CaseView": {
         "properties": {

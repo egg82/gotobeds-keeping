@@ -4,7 +4,7 @@
 {"id": str,
  "features":   [{"id": str, "name": str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
- "remedies":   [{"id": str, "name": str, "outcome": str}, ...],
+ "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str}, ...],
  "treats":     {condition id: [remedy id, ...]},
  "truth":      {feature id: "yes" | "no"}}
 ```
@@ -123,8 +123,9 @@ def _remedies(data: Any) -> tuple[Remedy, ...]:
     out: list[Any] = []
     for i, row in enumerate(_list(data, "remedies")):
         w = f"remedies[{i}]"
-        r = _obj(row, w, ("id", "name", "outcome"))
-        out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["outcome"], w + ".outcome")))
+        r = _obj(row, w, ("id", "name", "outcome", *(("did",) if _is_map(row) and "did" in row else ())))
+        out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["outcome"], w + ".outcome"),
+                          _text(r["did"], w + ".did") if "did" in r else None))
     _unique([r.id for r in out], "remedies")
     return tuple(out)
 

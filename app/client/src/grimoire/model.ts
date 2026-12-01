@@ -70,19 +70,8 @@ export interface At {
 
 const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
 
-/** What a diagnosis came to, as the shopkeeper writes it under what was asked. */
-export const REAL_TROUBLE = 'It wasn\'t what I was asked for. It was what was wrong.';
-export const NOT_SEEN_TO = 'Not seen to.';
-
-function recordLines(r: NonNullable<EntryView['record']>): string[] {
-  if (!r.seen_to) return [NOT_SEEN_TO];
-  const lines = [r.found === null ? null : `Found: ${r.found}`, r.gave === null ? null : `Gave: ${r.gave}`, r.went,
-    r.real_trouble ? REAL_TROUBLE : null];
-  return lines.filter((x) => x !== null);
-}
-
 function lineOf(entry: EntryView): Line {
-  const base = { id: entry.id, text: entry.text, ...(entry.record === null ? {} : { record: recordLines(entry.record) }) };
+  const base = { id: entry.id, text: entry.text, ...(entry.record === null ? {} : { record: entry.record.lines }) };
   if (entry.hand === 'ebba') return { ...base, state: 'margin', note: null };
   if (entry.kind === 'guess') return entry.closed_by === null ? { ...base, state: 'guess', note: 'a guess' } : { ...base, state: 'struck', note: 'struck' };
   if (entry.kind === 'gap') return entry.closed_by === null ? { ...base, state: 'open', note: 'open' } : { ...base, state: 'answered', note: 'answered' };

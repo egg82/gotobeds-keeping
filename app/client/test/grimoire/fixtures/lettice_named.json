@@ -311,11 +311,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     },
     {
@@ -343,11 +341,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     }
    ]
@@ -503,11 +499,12 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": true,
-      "found": "Something she did",
-      "gave": "Ask her about the door",
-      "went": "She told me what she did.",
-      "real_trouble": true
+      "lines": [
+       "Found: Something she did",
+       "Asked her about the door.",
+       "She told me what she did.",
+       "Not what was asked. What was wrong."
+      ]
      }
     },
     {
@@ -577,11 +574,12 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": true,
-      "found": "Nobody's holding on now",
-      "gave": "Burn it with her",
-      "went": "She laid it on the coals herself and stayed until there was nothing left but the buttons.",
-      "real_trouble": true
+      "lines": [
+       "Found: Nobody's holding on now",
+       "Put it on the fire with her.",
+       "She laid it on the coals herself and stayed until there was nothing left but the buttons.",
+       "Not what was asked. What was wrong."
+      ]
      }
     }
    ]
@@ -656,11 +654,9 @@
      },
      "closed_by": null,
      "record": {
-      "seen_to": false,
-      "found": null,
-      "gave": null,
-      "went": null,
-      "real_trouble": false
+      "lines": [
+       "Not seen to."
+      ]
      }
     }
    ]
