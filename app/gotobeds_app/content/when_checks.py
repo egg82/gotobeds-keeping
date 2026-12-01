@@ -45,11 +45,11 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
             *(["left"] if visit.due_in_days is None else [])}
 
 
-def _days(content: Content) -> dict[str, int]:
+def placed_days(content: Content) -> dict[str, int]:
     return {b: d.day for d in content.days.played for beats in d.beats.values() for b in beats}
 
 
-def _last_open(content: Content, beat: str, day: int) -> int:
+def last_open(content: Content, beat: str, day: int) -> int:
     """The last day `beat`, placed on `day`, can still stand unsettled: its due day, or the day itself."""
     visit = next((v for v in content.visits if v.id == beat), None)
     return day + (visit.due_in_days or 0) if visit is not None else day
@@ -59,8 +59,8 @@ def _visit_when(content: Content, where: str, beat: str, anchor: str, states: tu
                 can: set[str]) -> Iterator[Problem]:
     """A visit's `when` on the beat `anchor`."""
     yield from (Problem(f"{where}.is[{j}]", "unsettled_state") for j, x in enumerate(states) if x in UNSETTLED & can)
-    days = _days(content)
-    if beat in days and anchor in days and days[beat] <= _last_open(content, anchor, days[anchor]) + CERTAIN_DAYS:
+    days = placed_days(content)
+    if beat in days and anchor in days and days[beat] <= last_open(content, anchor, days[anchor]) + CERTAIN_DAYS:
         yield Problem(where, "when_too_soon")
 
 
