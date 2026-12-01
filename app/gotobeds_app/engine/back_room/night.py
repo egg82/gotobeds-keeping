@@ -7,8 +7,9 @@ the whole night and costs the next keeping's price in years.
 `not_enough_hours`), then the ring's own codes (`world.World`'s `Keeping.tie`; `slack` when the ring does not hold, so
 the player tries again for nothing). When the ring holds: the night's hours are spent, one keeping is paid for at
 `keeping_price` (`standing/costs.py`), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
-recording the ring's `outcome` id as the visit's result, and the patron's trust moves by what the promise met
-(`standing/patrons.py`).
+recording the ring's `outcome` id as the visit's result, and the visit concludes as a hand-over does
+(`counter/visits.py`, `concluded`: the patron's trust moves by what the promise met, and they pay what the reply
+`pays`).
 
 `night_work(state, world)` lists every commission owed a threading, in ledger order, with what threading it would
 cost and why `Thread` would be refused before the ring is read (None when it would be accepted given a ring that
@@ -21,9 +22,8 @@ from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
 from ..slots import spend
 from ..standing.costs import keeping_price, pay_keeping
-from ..standing.patrons import kept
 from ..state import Open, State
-from ..counter.visits import visit_of
+from ..counter.visits import concluded, visit_of
 from ..world import World
 from .wall import renew, ring_of
 
@@ -92,6 +92,6 @@ def thread(state: State, world: World, command: Thread) -> State:
     outcome, after = tie(after, world, entry.works or "", command.charms)
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
-        after = kept(after, world, visit, visit.on_outcome[entry.outcome].meets)
+        after = concluded(after, world, visit, visit.on_outcome[entry.outcome])
     return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
                    results=(*after.results, (entry.visit, outcome)))
