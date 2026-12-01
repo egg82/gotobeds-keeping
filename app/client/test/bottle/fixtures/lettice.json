@@ -1,0 +1,104 @@
+{
+ "id": "lettice",
+ "items": [
+  {
+   "id": "water",
+   "name": "Water",
+   "kind": "call",
+   "calls": [
+    "drowned"
+   ],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "braid",
+   "name": "Braid",
+   "kind": "narrow",
+   "calls": [
+    "jory",
+    "lettice"
+   ],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror",
+   "kind": "turn_back",
+   "calls": [],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "kind": "gentle",
+   "calls": [],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "kind": "block",
+   "calls": [],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "sundew",
+   "name": "Sundew",
+   "kind": "reach",
+   "calls": [],
+   "ingredient": "sundew",
+   "rule": "r"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "drowned",
+   "name": "drowned",
+   "living": false,
+   "fen": true
+  },
+  {
+   "id": "jory",
+   "name": "jory",
+   "living": false,
+   "fen": true
+  },
+  {
+   "id": "lettice",
+   "name": "lettice",
+   "living": true,
+   "fen": false
+  }
+ ],
+ "comes": [
+  "jory"
+ ],
+ "gentle": true,
+ "layers": 5,
+ "guide": [
+  {
+   "act": "add",
+   "item": "sundew",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "sundew"
+    },
+    {
+     "kind": "subject",
+     "id": "jory"
+    }
+   ],
+   "do": "Put the sundew in first.",
+   "why": "The taken in the fen answer only with sundew beneath."
+  }
+ ],
+ "walk": [
+  "The sundew lay under the call, so the call reached into the fen."
+ ]
+}

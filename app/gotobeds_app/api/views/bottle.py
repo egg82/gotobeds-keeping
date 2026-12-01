@@ -4,7 +4,7 @@ commission owed a calling back with its seal preview."""
 from pydantic import BaseModel
 
 from ... import engine
-from ...content.callings import BottleTable
+from ...services import BottleTable
 from ..day_views import DayView, day_view
 
 
@@ -84,6 +84,8 @@ class CallWorkView(BaseModel):
     """The calling case to play, for `GET /api/callings/{case_id}`."""
     ring: str
     """The ring a calling back hangs on the wall, with no due date: the water holds it."""
+    name: str
+    """That ring's name: what the calling is called on its slip and on the wall."""
     due: DayView
     """The last day it may be done."""
     hours: int
@@ -98,7 +100,8 @@ class CallWorkView(BaseModel):
 
 
 def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
-    return [CallWorkView(visit=w.visit, calling=w.calling, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
-                         hours=w.hours, years=w.years, workable=w.refused is None,
+    names = {r.id: r.name for r in world.content.rings}
+    return [CallWorkView(visit=w.visit, calling=w.calling, ring=w.ring, name=names[w.ring],
+                         due=day_view(world.calendar.facts(w.due)), hours=w.hours, years=w.years, workable=w.refused is None,
                          sticks_mark=engine.sticks_next(state, world.calendar, 1))
             for w in engine.call_work(state, world)]

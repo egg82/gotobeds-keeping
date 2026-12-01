@@ -524,6 +524,8 @@ export interface components {
             calling: string;
             /** Ring */
             ring: string;
+            /** Name */
+            name: string;
             due: components["schemas"]["DayView"];
             /** Hours */
             hours: number;

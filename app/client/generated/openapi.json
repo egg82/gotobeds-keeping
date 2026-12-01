@@ -1676,6 +1676,10 @@
             "type": "string",
             "title": "Ring"
           },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
           "due": {
             "$ref": "#/components/schemas/DayView"
           },
@@ -1708,6 +1712,7 @@
           "visit",
           "calling",
           "ring",
+          "name",
           "due",
           "hours",
           "years",

@@ -1,0 +1,89 @@
+{
+ "id": "first",
+ "items": [
+  {
+   "id": "water",
+   "name": "Water",
+   "kind": "call",
+   "calls": [
+    "band"
+   ],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "kind": "gentle",
+   "calls": [],
+   "ingredient": null,
+   "rule": "r"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "kind": "block",
+   "calls": [],
+   "ingredient": null,
+   "rule": "r"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "band",
+   "name": "band",
+   "living": false,
+   "fen": false
+  }
+ ],
+ "comes": [
+  "band"
+ ],
+ "gentle": true,
+ "layers": 2,
+ "guide": [
+  {
+   "act": "add",
+   "item": "water",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "water"
+    },
+    {
+     "kind": "subject",
+     "id": "band"
+    }
+   ],
+   "do": "Put the water in.",
+   "why": "It calls the band. The call goes in first, at the bottom."
+  },
+  {
+   "act": "add",
+   "item": "honey",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "honey"
+    }
+   ],
+   "do": "Put the honey in.",
+   "why": "Honey makes the call beneath it gentle, so it goes on top."
+  },
+  {
+   "act": "seal",
+   "item": null,
+   "lights": [
+    {
+     "kind": "subject",
+     "id": "band"
+    }
+   ],
+   "do": "Seal it.",
+   "why": "Each layer acts on the one beneath it."
+  }
+ ],
+ "walk": [
+  "The honey sat on the water's call, so the band came up gentle."
+ ]
+}

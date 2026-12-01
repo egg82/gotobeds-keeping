@@ -36,6 +36,8 @@ export type CostsView = components['schemas']['CostsView'];
 export type ThreadingView = components['schemas']['ThreadingView'];
 export type ReleaseWorkView = components['schemas']['ReleaseWorkView'];
 export type UnthreadingView = components['schemas']['UnthreadingView'];
+export type BottleView = components['schemas']['BottleView'];
+export type CallWorkView = components['schemas']['CallWorkView'];
 export type ScheduleView = components['schemas']['ScheduleView'];
 export type GrimoireView = components['schemas']['GrimoireView'];
 export type EntryView = components['schemas']['EntryView'];
@@ -89,6 +91,11 @@ export function getThreading(caseId: string, fetcher: typeof fetch = fetch): Pro
  * plans release. */
 export function getUnthreading(saveId: number, caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
   return call(fetcher, `/api/saves/${saveId}/unthreadings/${encodeURIComponent(caseId)}`);
+}
+
+/** One calling case as the page plays it: its items, subjects, goal and guide, never which bottles call. */
+export function getCalling(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<BottleView>> {
+  return call(fetcher, `/api/callings/${encodeURIComponent(caseId)}`);
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */
