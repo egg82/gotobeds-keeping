@@ -222,15 +222,16 @@ from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
-from .marsh.assessor import Call, book_back, by_heart, calls, level_now, sealed_nights, sealed_until
+from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
+                              sealed_until, stage_now)
 from .water import Water
-from .passing.beat_state import standing, when_of
+from .passing.beat_state import holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
-from .counter.visits import TRADE_HOURS, counter, night_open, owe, owed
+from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
 from .slots import enter, is_shut
 from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
@@ -257,5 +258,6 @@ __all__ = [
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
     "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
-    "night_open", "owe", "enter", "make",
+    "Upcoming", "last_call", "next_call", "stage_now",
+    "night_open", "owe", "enter", "make", "holds", "due_of",
 ]

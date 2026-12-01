@@ -6,7 +6,8 @@ Format, in `assessor.json` (an optional content kind; without it nobody comes):
 assessor: {"visits_on": calendar event id, "stages": [stage, ...] (at least 1, `level` rising),
            "warning"?: scene id (the day before a visit that acts; the scene's own `when` decides who warns),
            "signs": [sign, ...], "source"}
-stage:    {"id", "level": int >= 1 (the fewest stages up the ladder he must stand), "scene": scene id (his visit,
+stage:    {"id", "name": str (what a visit at this stage does, as the page says it after "Cobb"),
+           "level": int >= 1 (the fewest stages up the ladder he must stand), "scene": scene id (his visit,
            riding along on a played visit day; its lines are what the state's block quotes),
            "book_away_days"?: int (Ebba's recipe book goes to the county for this many days),
            "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own), "source"}
@@ -26,6 +27,8 @@ from .error import ContentFormatError, source
 @dataclass(frozen=True)
 class Stage:
     id: str
+    name: str
+    """Display text only."""
     level: int
     """The fewest steps up the ladder (`marsh/assessor.py`) this stage needs."""
     scene: str
@@ -55,8 +58,9 @@ class Assessor:
 
 
 def _stage(data: Any, where: str) -> Stage:
-    o = obj(data, where, ("id", "level", "scene", "source"), ("book_away_days", "seal_nights"))
-    return Stage(text(o["id"], at(where, "id")), count(o["level"], at(where, "level")), text(o["scene"], at(where, "scene")),
+    o = obj(data, where, ("id", "name", "level", "scene", "source"), ("book_away_days", "seal_nights"))
+    return Stage(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), count(o["level"], at(where, "level")),
+                 text(o["scene"], at(where, "scene")),
                  source(o, where), count(o.get("book_away_days", 0), at(where, "book_away_days"), 0),
                  count(o.get("seal_nights", 0), at(where, "seal_nights"), 0))
 

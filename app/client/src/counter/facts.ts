@@ -1,7 +1,7 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
-  ChalkView, CounterView, DayView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, SourcingView, StateView, StockView,
+  AssessorView, ChalkView, CounterView, DayView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, SourcingView, StateView, StockView,
   YouView,
 } from '../api';
 
@@ -76,6 +76,8 @@ export interface Counter {
   offeredWait: OfferedWaitView | null;
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
   chalk: ChalkView | null;
+  /** Cobb, who reads that door each Thursday, and what his visits do; null when nobody comes. */
+  assessor: AssessorView | null;
 }
 
 /** A save with no name and no commands yet: the first thing it needs is the player's name. */
@@ -124,12 +126,18 @@ export function counterFrom(state: StateView): Counter {
     opening: state.opening,
     offeredWait: state.offered_wait,
     chalk: state.chalk,
+    assessor: state.assessor,
   };
 }
 
 /** "Saturday 14 February": a day's weekday, date and month, never a year or a count of days. */
 export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
   return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
+}
+
+/** "Tue 10 Mar": `dayText` short, for a line that must fit the plaque. */
+export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
+  return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}`.trim();
 }
 
 /** "Takes 1 hour": what a commitment costs, said on its card before the button that spends it. */

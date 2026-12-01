@@ -385,6 +385,26 @@ export interface components {
             /** Wanted By */
             wanted_by: components["schemas"]["PersonView"][];
         };
+        /**
+         * AssessorView
+         * @description Cobb, the county's inspector of remedies, who reads the church door each week.
+         */
+        AssessorView: {
+            /** Level */
+            level: number;
+            /** Stage */
+            stage: string | null;
+            /** Stages */
+            stages: components["schemas"]["StageView"][];
+            last_visit: components["schemas"]["VisitView"] | null;
+            next_visit: components["schemas"]["NextVisitView"] | null;
+            book_back: components["schemas"]["DayView"] | null;
+            sealed: components["schemas"]["SealView"] | null;
+            /** Warning */
+            warning: components["schemas"]["LineView"][];
+            /** Signs */
+            signs: components["schemas"]["LineView"][];
+        };
         /** BringView */
         BringView: {
             ingredient: components["schemas"]["IngredientView"];
@@ -528,6 +548,7 @@ export interface components {
             pages: components["schemas"]["PageView"][];
             /** Guides Make */
             guides_make: string | null;
+            sealed_until: components["schemas"]["DayView"] | null;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -770,6 +791,18 @@ export interface components {
         Me: {
             /** Account */
             account: boolean;
+        };
+        /** NextVisitView */
+        NextVisitView: {
+            on: components["schemas"]["DayView"];
+            /** Known */
+            known: boolean;
+            /** Stage */
+            stage: string | null;
+            /** If Stuck */
+            if_stuck: string | null;
+            /** If Moving */
+            if_moving: string | null;
         };
         /**
          * NightWorkView
@@ -1018,6 +1051,11 @@ export interface components {
             /** Rumoured */
             rumoured: components["schemas"]["RumourDayView"][];
         };
+        /** SealView */
+        SealView: {
+            first: components["schemas"]["DayView"];
+            until: components["schemas"]["DayView"];
+        };
         /**
          * SourcingView
          * @description A way of bringing stock in without leaving the shop, open now.
@@ -1070,6 +1108,19 @@ export interface components {
             /** Name */
             name: string | null;
         };
+        /** StageView */
+        StageView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Level */
+            level: number;
+            /** Book Away Days */
+            book_away_days: number;
+            /** Seal Nights */
+            seal_nights: number;
+        };
         /** StateView */
         StateView: {
             /** Save Id */
@@ -1119,6 +1170,7 @@ export interface components {
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
             chalk: components["schemas"]["ChalkView"] | null;
+            assessor: components["schemas"]["AssessorView"] | null;
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
@@ -1284,6 +1336,16 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VisitView */
+        VisitView: {
+            on: components["schemas"]["DayView"];
+            /** Stage */
+            stage: string | null;
+            /** Lines */
+            lines: components["schemas"]["LineView"][];
+            /** News */
+            news: boolean;
         };
         /**
          * WaitPreviewView

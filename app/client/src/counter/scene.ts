@@ -15,6 +15,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
+import { assessorTexts } from './room/assessor';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -30,7 +31,8 @@ export interface Actions extends Hands {
   openBackRoom(): void;
 }
 
-/** The label under the window: the day (weekday, the village's name, the feast, the moon) and the slot with its hours. */
+/** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, and
+ * the Assessor's news (room/assessor.ts). */
 export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   const box = el(doc, 'div', 'plaque');
   if (counter === null) return box;
@@ -42,6 +44,7 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
   const water = counter.chalk === null ? null : waterText(counter.chalk);
   if (water !== null) box.append(el(doc, 'span', 'water', water));
+  if (counter.assessor !== null) box.append(...assessorTexts(counter.assessor, day.number).map((t) => el(doc, 'span', 'law', t)));
   return box;
 }
 

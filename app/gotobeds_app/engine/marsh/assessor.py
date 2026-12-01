@@ -129,3 +129,36 @@ def riders(state: State, world: World, day: int) -> tuple[str, ...]:
     warn = (law.warning,) if law.warning is not None and day + 1 in acting else ()
     here = acting.get(day)
     return (*warn, *((here.scene,) if here is not None else ()))
+
+
+@dataclass(frozen=True)
+class Upcoming:
+    """The Assessor's next visit after today: its stage when every reading before it is chalked (`known`), otherwise
+    the stage the next reading would bring, stuck or moving."""
+    day: int
+    known: bool
+    stage: Stage | None
+    if_stuck: Stage | None
+    if_moving: Stage | None
+
+
+def last_call(state: State, world: World) -> Call | None:
+    """His latest visit on or before `state.day` (today's counts from the morning: he comes at ten)."""
+    return next((c for c in reversed(calls(state, world)) if c.day <= state.day), None)
+
+
+def next_call(state: State, world: World) -> Upcoming | None:
+    law = world.content.assessor
+    day = None if law is None else world.calendar.next_start(state.day, law.visits_on)
+    if day is None:
+        return None
+    known = next((c for c in calls(state, world) if c.day == day), None)
+    if known is not None:
+        return Upcoming(day, True, known.stage, known.stage, known.stage)
+    level, top = level_now(state, world), _top(world)
+    return Upcoming(day, False, None, _stage(world, min(level + 1, top)), _stage(world, max(level - 1, 0)))
+
+
+def stage_now(state: State, world: World) -> Stage | None:
+    """The stage the door stands at today, for the signs."""
+    return _stage(world, level_now(state, world))

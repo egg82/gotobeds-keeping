@@ -69,6 +69,10 @@ class CounterView(BaseModel):
     guides_make: str | None
     """A scene's recipe id whose making the page guides while the scene is here and the recipe is in `recipes` (making's
     guided First); None for any other beat."""
+    sealed_until: DayView | None
+    """Set when this visit's work can be a night's and the Assessor's seal leaves no open night before it falls due:
+    the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
+    out every pick that owes it. None otherwise."""
 
 
 class LedgerView(BaseModel):
@@ -126,18 +130,31 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make,
+                           picks=None, guides_make=scene.guides_make, sealed_until=None,
                            pages=pages_view(state, content, scene.cast))
     diagnosis = visit.kind == "diagnosis"
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
-    picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks] if visit.kind == "ask" else None
+    shut = _sealed_until(state, world, visit)
+    picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks
+             if shut is None or not _night(visit.on_outcome.get(p.outcome))] if visit.kind == "ask" else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
-                       guides_make=None,
+                       guides_make=None, sealed_until=shut,
                        pages=pages_view(state, content, (visit.villager,)))
+
+
+def _night(reply: engine.Reply | None) -> bool:
+    return reply is not None and (reply.works is not None or reply.releases is not None)
+
+
+def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit) -> DayView | None:
+    if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, visit)):
+        return None
+    until = engine.sealed_until(state, world, state.day) or state.day
+    return day_view(world.calendar.facts(until))
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:

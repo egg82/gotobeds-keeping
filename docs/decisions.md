@@ -296,6 +296,36 @@ placeholders under #64.
   who took it on, and a mark that stays stuck after the player stops working gives them nothing to act on.
 - **Rejected:** inherited rings sticking the mark. Cobb's ladder would run from the first week.
 
+## The Assessor reads the chalk
+
+Cobb, the county's inspector of remedies, comes on Thursdays at ten and reads the church door (story bible, Story tab,
+"The law"). His stage is derived from the readings, never stored: each stuck reading takes him up one, to the top
+stage, and each moving reading takes him down one, never below none. A quiet week moves the mark, so it counts too, and
+a releasing turns a worked week into a moving one. That is how releases "move him back a stage" (design ruling on #92,
+2026-12-01). The stages are content: two, he weighs your rare stock against the ledger, a warning with no effect;
+three, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
+not extend; four, the back room is sealed for five nights from his visit's own, again each Thursday he reads four.
+While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
+list. The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
+
+Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
+stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
+book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
+village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
+suspicion follows the chalk the village can see. His visits earn no played day: on a Thursday already played his scene
+rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
+played day's plaque.
+
+The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
+says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
+leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
+
+- **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
+  moves him back a stage.
+- **Rejected:** a recurring Thursday played day for him. A visit alone never earns a played day ("Every played day is
+  worth playing").
+- **Left out:** "if your back room comes to serve three parishes" waits on the endings, in its own issue.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading

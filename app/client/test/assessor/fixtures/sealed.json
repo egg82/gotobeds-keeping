@@ -1,0 +1,229 @@
+{
+ "level": 4,
+ "stage": "seal",
+ "stages": [
+  {
+   "id": "weighs",
+   "name": "weighs your rare stock against the ledger",
+   "level": 2,
+   "book_away_days": 0,
+   "seal_nights": 0
+  },
+  {
+   "id": "notice",
+   "name": "serves a notice and takes Ebba's recipe book to the county",
+   "level": 3,
+   "book_away_days": 14,
+   "seal_nights": 0
+  },
+  {
+   "id": "seal",
+   "name": "seals the back room",
+   "level": 4,
+   "book_away_days": 0,
+   "seal_nights": 5
+  }
+ ],
+ "last_visit": {
+  "on": {
+   "day": 32,
+   "month": 3,
+   "day_of_month": 5,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  "stage": "seal",
+  "lines": [
+   {
+    "id": "cobb_in_at_ten",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Mr Cobb comes in as the church clock strikes ten, with his brass scales under one arm and his satchel of county forms under the other.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "cobb_seals_door",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "He presses a wax seal across the back-room door and its frame, and pencils the date beside it.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "cobb_sealed_order",
+    "speaker": {
+     "kind": "villager",
+     "id": "cobb",
+     "name": "Pellam Cobb"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Your back room is sealed by the county's order from tonight. Whatever you promised for those nights will go unmet, and I'm sorry for whoever was waiting on it.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "news": false
+ },
+ "next_visit": {
+  "on": {
+   "day": 39,
+   "month": 3,
+   "day_of_month": 12,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  "known": false,
+  "stage": null,
+  "if_stuck": "seal",
+  "if_moving": "notice"
+ },
+ "book_back": {
+  "day": 39,
+  "month": 3,
+  "day_of_month": 12,
+  "weekday": "thursday",
+  "feast": null,
+  "village_names": [
+   "Cobb"
+  ],
+  "moon": "waning_crescent",
+  "events": [
+   {
+    "id": "cobb",
+    "name": "Cobb",
+    "hour": 10
+   }
+  ],
+  "closed": [],
+  "season": "thaw",
+  "weather": "fog"
+ },
+ "sealed": {
+  "first": {
+   "day": 33,
+   "month": 3,
+   "day_of_month": 6,
+   "weekday": "friday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  "until": {
+   "day": 37,
+   "month": 3,
+   "day_of_month": 10,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  }
+ },
+ "warning": [],
+ "signs": [
+  {
+   "id": "sign_no_tea",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "worried",
+   "spans": [
+    {
+     "text": "Mr Cobb no longer takes a cup of tea when you offer one.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "sign_child_step",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "worried",
+   "spans": [
+    {
+     "text": "A child ran up and touched your step for a dare, then ran off shrieking.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ]
+}

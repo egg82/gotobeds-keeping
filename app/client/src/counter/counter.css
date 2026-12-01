@@ -76,6 +76,8 @@
 /* The water mark in words, on narrow screens only, where the church door in the window is too small to read. */
 .plaque .water { display: none; color: var(--g7); font-size: .85em; }
 [data-layout="tall"] .plaque .water { display: inline; }
+/* The Assessor's news (room/assessor.ts): what the law does next, said in words on every screen. */
+.plaque .law { color: var(--g7); font-size: .8em; }
 
 
 .portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--fw);

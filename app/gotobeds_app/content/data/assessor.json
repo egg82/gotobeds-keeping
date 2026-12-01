@@ -3,12 +3,14 @@
   "stages": [
     {
       "id": "weighs",
+      "name": "weighs your rare stock against the ledger",
       "level": 2,
       "scene": "cobb_weighs",
       "source": "bible"
     },
     {
       "id": "notice",
+      "name": "serves a notice and takes Ebba's recipe book to the county",
       "level": 3,
       "scene": "cobb_notice",
       "book_away_days": 14,
@@ -16,6 +18,7 @@
     },
     {
       "id": "seal",
+      "name": "seals the back room",
       "level": 4,
       "scene": "cobb_seals",
       "seal_nights": 5,

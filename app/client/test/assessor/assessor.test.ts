@@ -1,0 +1,42 @@
+// What the plaque says about Cobb, from Assessor views the real API code produced (fixtures/capture.py), and the
+// counter's line when the seal leaves a visit's night work no night.
+import assert from 'node:assert/strict';
+import type { AssessorView, CounterView } from '../../src/api';
+import { assessorTexts, sealedText } from '../../src/counter/room/assessor';
+import { choiceSpecs } from '../../src/counter/talk/choices';
+import climbingJson from './fixtures/climbing.json';
+import sealedJson from './fixtures/sealed.json';
+import warnedJson from './fixtures/warned.json';
+
+const sealed = sealedJson as AssessorView;
+assert.deepEqual(assessorTexts(sealed, 33), [
+  'Back room sealed until Tue 10 Mar',
+  'Recipe book away until Thu 12 Mar',
+  "Cobb, Thu 12 Mar: seals the back room if Saturday's mark sticks",
+], 'the most pressing three: the signs wait');
+assert.deepEqual(assessorTexts({ ...sealed, sealed: null, book_back: null, next_visit: null }, 33), [
+  'Mr Cobb no longer takes a cup of tea when you offer one.',
+  'A child ran up and touched your step for a dare, then ran off shrieking.',
+]);
+
+const warned = warnedJson as AssessorView;
+const said = assessorTexts(warned, 31);
+assert.deepEqual(said, ['Back room sealed Thu 5 Mar to Tue 10 Mar', 'Recipe book away until Thu 12 Mar',
+  'Wat warned you: Cobb comes tomorrow at ten'], 'a seal still to come says when it starts');
+assert.ok(assessorTexts({ ...warned, sealed: null, book_back: null }, 31).includes('Cobb, Thu 5 Mar: seals the back room'),
+  'a known visit says what it will do');
+
+const climbing = climbingJson as AssessorView;
+assert.deepEqual(assessorTexts(climbing, 12), [
+  "Cobb, Thu 19 Feb: weighs your rare stock against the ledger if Saturday's mark sticks",
+]);
+assert.deepEqual(assessorTexts({ ...climbing, next_visit: null }, 12), [], 'nothing to say while nothing is coming');
+
+const news = { ...sealed, last_visit: { ...sealed.last_visit!, news: true } };
+assert.equal(assessorTexts({ ...news, sealed: null }, 33)[1], 'Cobb came Thu 5 Mar: he seals the back room',
+  'a visit nobody saw lands on the plaque');
+
+const until = sealed.sealed!.until;
+assert.equal(sealedText(until), 'The back room is sealed until Tuesday 10 March. Nothing that needs a night can be taken on.');
+const ask = { kind: 'ask', beat: 'bryony_keep_gran', picks: [], sealed_until: until } as unknown as CounterView;
+assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next'], 'an ask with every pick sealed out can still be let go');
