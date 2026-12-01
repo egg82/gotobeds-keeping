@@ -18,7 +18,7 @@ export interface Actions extends Hands {
   openCalendar(): void;
   /** Opens the mortar's sheet of what can be made now. */
   openMortar(): void;
-  /** Opens the afternoon's sheet of supplies that come today. */
+  /** Opens the sheet of supplies that come now. */
   openSupplies(): void;
   endSlot(): void;
   toTitle(): void;
@@ -77,8 +77,8 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions, guide:
   return button;
 }
 
-/** The herb basket opens the afternoon's supplies while anything comes today; otherwise, and while a guided First runs,
- * it is inert. */
+/** The herb basket opens the supplies sheet while anything comes now (the afternoon's, or a forager at the counter);
+ * otherwise, and while a guided First runs, it is inert. */
 function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const parts = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Supplies')];
   if (counter === null || guide !== null || !hasSourcing(counter.sourcing)) return inert(doc, 'obj tool', ...parts);

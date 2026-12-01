@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 35,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -205,7 +205,57 @@
   }
  ],
  "recipes": [],
- "sourcing": [],
+ "sourcing": [
+  {
+   "id": "bryony_sundew",
+   "name": "Ask Bryony for sundew",
+   "comes_with": null,
+   "brought_by": "Bryony Teale",
+   "arrives": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "sundew",
+      "name": "Sundew",
+      "icon": null
+     },
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    }
+   ],
+   "takeable": false,
+   "holdings": [
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "owed": []
+    }
+   ]
+  }
+ ],
  "wall": [],
  "night_work": [],
  "trust": [

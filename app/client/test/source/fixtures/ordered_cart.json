@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 78,
+  "save_id": 18,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -135,6 +135,8 @@
     "id": "herb_bed",
     "name": "Tend Ebba's herb bed",
     "comes_with": null,
+    "brought_by": null,
+    "arrives": null,
     "hours": 2,
     "brings": [
      {
@@ -242,6 +244,8 @@
     "id": "carter_order",
     "name": "Order from Josiah's cart",
     "comes_with": "The carter",
+    "brought_by": null,
+    "arrives": null,
     "hours": 1,
     "brings": [
      {

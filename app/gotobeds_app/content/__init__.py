@@ -55,7 +55,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
      counter remedy, an `on_outcome.<k>.promised` naming no line, an `on_outcome.<k>.works` naming no ring, an
      `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, an `on_outcome.<k>.lets_go` naming no ring (or
-     `not_a_holder` there when the ring's `holders` leave out the visit's villager), a `picks[j].lines[m]` naming no
+     `not_a_holder` there when the ring's `holders` leave out the visit's villager), an `on_outcome.<k>.pays.<id>` naming
+     no ingredient, a `picks[j].lines[m]` naming no
      line, or a `when.beat` naming no visit or scene; a
      scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe) or `offers_wait` (no
      feast or event) (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
@@ -98,10 +99,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy is offered (`engine.offered`) on no day from that played day through its due day: work accepted at the
      counter always has its ingredients offered in time.
   8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
-     calendar event has, at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter
+     calendar event has or a forager no villager is; `not_forage` at `sourcing[i].arrives_in_days` when a herb-bed or
+     event sourcing brings later, `past_certain_days` there when a forager brings later than `CERTAIN_DAYS`; at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter
      remedy; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
-     supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed` or `event`
-     supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
+     supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
+     or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

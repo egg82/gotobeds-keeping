@@ -78,6 +78,13 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": null,
+    "count": 1
    }
   ],
   "recipes": [],
@@ -86,6 +93,8 @@
     "id": "herb_bed",
     "name": "Tend Ebba's herb bed",
     "comes_with": null,
+    "brought_by": null,
+    "arrives": null,
     "hours": 2,
     "brings": [
      {
@@ -249,7 +258,7 @@
    "mood": "sheepish",
    "spans": [
     {
-     "text": "For me? Oh. Don't tell Gran I've not been sleeping.",
+     "text": "For me? Oh. Don't tell Gran I've not been sleeping. Here, have this sundew for it. It only grows out past the second post.",
      "points_at": [],
      "cue": null
     }

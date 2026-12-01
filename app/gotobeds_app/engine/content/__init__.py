@@ -38,10 +38,11 @@ remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day 
 recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1, "makes": remedy id,
              "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,
              "source"}   unchanged: the shop's line when an input is kept, so nothing is made
-sourcing:   {"id", "name", "from": supply ("herb_bed" or "event" only), "hours": int >= 1,
-             "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1), "source"}
-            an afternoon's way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the
-            shop holds
+sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "hours": int >= 1,
+             "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
+             "arrives_in_days"?: int >= 0 (default 0), "source"}
+            a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
+            arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn",
@@ -57,12 +58,14 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "off_book"?: bool (default false; the remedy is not in
                                                          Ebba's book: the first one sold earns the player's name),
                                                          "asker"?: villager id | "shop",
-                                                         "lets_go"?: ring id}}
+                                                         "lets_go"?: ring id,
+                                                         "pays"?: {ingredient id: int >= 1, ...} (at least 1)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
                                     that ring at night, when `line` is said; promised: said at that serve; asker:
                                     who asked outright for that keeping, "shop" being the shopkeeper themself;
-                                    lets_go: the visit's villager lets go of that keeping when the visit concludes),
+                                    lets_go: the visit's villager lets go of that keeping when the visit concludes;
+                                    pays: put in stock when the visit concludes with that outcome),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)

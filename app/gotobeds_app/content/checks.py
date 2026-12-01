@@ -45,6 +45,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.asker is not None and r.asker != "shop" and r.asker not in villagers)
         yield from (Problem(f"{w}.on_outcome.{k}.lets_go", "unknown_id" if r.lets_go not in holders else "not_a_holder")
                     for k, r in v.on_outcome.items() if r.lets_go is not None and v.villager not in holders.get(r.lets_go, ()))
+        yield from (Problem(f"{w}.on_outcome.{k}.pays.{x}", "unknown_id") for k, r in v.on_outcome.items()
+                    for x, _ in r.pays if x not in ingredients)
         yield from (Problem(f"{w}.picks[{j}].lines[{m}]", "unknown_id") for j, p in enumerate(v.picks)
                     for m, x in enumerate(p.lines) if x not in lines)
         yield from (Problem(f"{w}.hangs[{j}]", "unknown_id") for j, x in enumerate(v.hangs) if x not in rings)

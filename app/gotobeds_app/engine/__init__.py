@@ -141,12 +141,14 @@ is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`stan
 `expected_on` and `short_between` (a remedy's recipe inputs with no offering between two days) are the rules it is built
 from (`supply/schedule.py`).
 
-# Sourcing in the afternoon
+# Sourcing
 
-`Source(sourcing)` brings stock in by one of the content's `sourcing` entries: in the afternoon, on a day its supply
-comes, for its stated hours, paid in kind with one of its `wants` (`supply/source.py`: its refusals, `offers(state,
-world)` with each one's price and refusal, `sourceable(state, world)`, and `stops`, which keeps a slot from passing).
-Wire form: `("source", {"sourcing": str})`.
+`Source(sourcing)` brings stock in by one of the content's `sourcing` entries: in the afternoon on a day its supply
+comes, or while its forager's visit is at the counter, for its stated hours, paid in kind with one of its `wants`
+(`supply/source.py`: its refusals, `offers(state, world)` with each one's price and refusal, `sourceable(state,
+world)`, and `stops`, which keeps a slot from passing). What a forager brings is `State.coming` until it arrives at
+dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing":
+str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -167,8 +169,8 @@ from .content import (
     visit_from_data,
 )
 from .supply.schedule import (
-    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_on, expected_on, offered, recipe_for, schedule,
-    short_between,
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_on, coming_on, expected_on, offered, recipe_for,
+    schedule, short_between,
 )
 from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
@@ -183,7 +185,7 @@ from .make import COUNTER_SLOTS, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
-from .state import Hung, Open, State
+from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, owed
 from .world import NO_CONTENT, Diagnosis, Keeping, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
@@ -204,5 +206,5 @@ __all__ = [
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
-    "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable",
+    "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
 ]

@@ -6,12 +6,14 @@ rolled.
   some ingredient names as an `event` supply, with those ingredients in content order (events in calendar order); then
   each trade visit placed on that day, with its `offers`, in slot then beat order. A pure function of the world and the
   day, so a date once shown holds whatever the player does.
+- `coming_on(state, world, day)`: what sourcings the player asked for bring on `day` (`State.coming`, in the order
+  asked), each by its forager (`"forage"`, `ref` the villager). Fixed once asked, so a date once shown holds.
 - `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`.
 - `expected_on(state, world, day)`: the villager of each visit placed on `day` whose `when` holds in `state`, in slot
   then beat order, each once. Checked content lets a visit's `when` name only results, and places it at least
   `CERTAIN_DAYS` after its beat can last be open (`content/when_checks.py`), so on a certain day it is already decided.
 - `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
-  arrivals and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
+  arrivals (`arrivals_on`, then `coming_on`) and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
   today, each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
   carries arrivals: past the certain days nothing is promised.
@@ -36,7 +38,8 @@ WEEK_DAYS = 7
 @dataclass(frozen=True)
 class Arrival:
     by: str
-    """`"event"` (a calendar event, `ref` its id) or `"visit"` (a trade visit placed that day, `ref` its id)."""
+    """`"event"` (a calendar event, `ref` its id), `"visit"` (a trade visit placed that day, `ref` its id) or
+    `"forage"` (what the player asked a forager for, `ref` the forager's villager id)."""
     ref: str
     ingredients: tuple[str, ...]
     wanted_by: tuple[str, ...] = ()
@@ -88,6 +91,13 @@ def arrivals_on(world: World, day: int) -> tuple[Arrival, ...]:
     return tuple(out)
 
 
+def coming_on(state: State, world: World, day: int) -> tuple[Arrival, ...]:
+    sourcing = {s.id: s for s in world.content.sourcing}
+    return tuple(Arrival(sourcing[c.sourcing].supply.kind, sourcing[c.sourcing].supply.ref or "",
+                         tuple(x for x, _ in sourcing[c.sourcing].brings))
+                 for c in state.coming if c.day == day)
+
+
 def offered(world: World, ingredient: str, day: int) -> bool:
     item = next((i for i in world.content.ingredients if i.id == ingredient), None)
     if item is not None and any(s.kind == "herb_bed" for s in item.supplies):
@@ -114,7 +124,7 @@ def _wants(world: World, entry: Open) -> frozenset[str]:
 def _supply_day(state: State, world: World, day: int) -> SupplyDay:
     owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
     arrivals = tuple(Arrival(a.by, a.ref, a.ingredients, tuple(o.visit for o, wants in owed if wants & set(a.ingredients)))
-                     for a in arrivals_on(world, day))
+                     for a in (*arrivals_on(world, day), *coming_on(state, world, day)))
     return SupplyDay(day, arrivals, expected_on(state, world, day))
 
 

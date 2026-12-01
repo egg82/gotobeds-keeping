@@ -83,6 +83,9 @@ class Reply:
     lets_go: str | None = None
     """A ring the visit's villager lets go of as the visit concludes (story bible, "It holds only while someone can't
     let go"), or None. Never set beside `works` or `hands_over`."""
+    pays: tuple[tuple[str, int], ...] = ()
+    """What the villager pays as the visit concludes with this reply, as (ingredient id, count) pairs put in stock: a
+    patron's rarity (story bible, "Where your stock comes from"). Empty: nothing."""
 
 
 @dataclass(frozen=True)

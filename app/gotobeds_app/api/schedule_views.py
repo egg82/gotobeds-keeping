@@ -12,15 +12,16 @@ from .line_views import LineView, line_view
 
 
 class ArrivalView(BaseModel):
-    """Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer."""
+    """Something that comes to the shop on a certain day: a calendar event's goods, a placed trade visitor's offer, or
+    what the player asked a forager for."""
 
-    by: Literal["event", "visit"]
+    by: Literal["event", "visit", "forage"]
     ref: str
-    """The calendar event id, or the trade visit id."""
+    """The calendar event id, the trade visit id, or the forager's villager id."""
     name: str
-    """The event's name, or the visitor's name."""
+    """The event's name, or the visitor's or forager's name."""
     who: PersonView | None
-    """The trade visitor; None for an event."""
+    """The trade visitor or the forager; None for an event."""
     ingredients: list[IngredientView]
     wanted_by: list[PersonView]
     """Whose owed commissions, due that day or later, this can supply: their villagers, in ledger order."""
@@ -64,13 +65,14 @@ def _arrival(world: engine.World, state: engine.State, a: engine.Arrival) -> Arr
     content = world.content
     ingredients = {i.id: i for i in content.ingredients}
     villager_of = {o.visit: next(v.villager for v in content.visits if v.id == o.visit) for o in state.ledger}
-    if a.by == "event":
+    by: Literal["event", "visit", "forage"] = "event" if a.by == "event" else "forage" if a.by == "forage" else "visit"
+    if by == "event":
         name, who = next(e.name for e in world.calendar.events if e.id == a.ref), None
     else:
-        who = person(content, next(v.villager for v in content.visits if v.id == a.ref))
+        who = person(content, a.ref if by == "forage" else next(v.villager for v in content.visits if v.id == a.ref))
         name = who.name
     goods = [IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in a.ingredients]
-    return ArrivalView(by="event" if a.by == "event" else "visit", ref=a.ref, name=name, who=who, ingredients=goods,
+    return ArrivalView(by=by, ref=a.ref, name=name, who=who, ingredients=goods,
                        wanted_by=[person(content, villager_of[v]) for v in a.wanted_by])
 
 

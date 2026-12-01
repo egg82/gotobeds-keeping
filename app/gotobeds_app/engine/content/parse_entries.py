@@ -12,8 +12,8 @@ from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
 SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage": "villager"}
-SOURCING_KINDS = ("herb_bed", "event")
-"""The supply kinds an afternoon's sourcing may come from; trades come as visits, foraging is not built."""
+SOURCING_KINDS = ("herb_bed", "event", "forage")
+"""The supply kinds a sourcing may come from; trades come as visits."""
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn",)
@@ -80,7 +80,7 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
 
 @faults_as(ContentFormatError)
 def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
-    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants",))
+    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days"))
     supply = _supply(o["from"], at(where, "from"))
     if supply.kind not in SOURCING_KINDS:
         raise Fault(at(at(where, "from"), "kind"), "bad_value")
@@ -88,7 +88,9 @@ def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
         if "wants" in o else ()
     return Sourcing(id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supply=supply,
                     hours=count(o["hours"], at(where, "hours")), brings=_inputs(o["brings"], at(where, "brings")),
-                    wants=wants, source=source(o, where))
+                    wants=wants, source=source(o, where),
+                    arrives_in_days=count(o["arrives_in_days"], at(where, "arrives_in_days"), 0)
+                    if "arrives_in_days" in o else 0)
 
 
 def _piece(data: Any, where: str) -> Piece:

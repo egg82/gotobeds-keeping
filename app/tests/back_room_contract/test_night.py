@@ -7,7 +7,9 @@ from gotobeds_app.engine import (
     NIGHT_WORK_HOURS, Command, Refused, Serve, State, Thread, Wait, World, apply, from_wire, keeping_price, new_game,
     night_work, to_wire, years_spent,
 )
-from tests.back_room_contract.build import world
+from gotobeds_app.engine import content_from_data
+from tests.back_room_contract.build import Case, Keeping, content_data, world
+from tests.visits_contract.build import calendar
 from tests.visits_contract.build import refusal, to_slot
 
 RING = ("a", "b", "c")
@@ -79,3 +81,13 @@ def test_a_bad_thread_payload_is_refused(payload: dict[str, object]) -> None:
     with pytest.raises(Refused) as e:
         from_wire("thread", payload)
     assert e.value.reason == "bad_payload"
+
+
+def test_a_threading_concludes_as_a_hand_over_does_and_pays_what_its_reply_pays() -> None:
+    data = content_data()
+    data["ingredients"] = [{"id": "herb", "name": "Herb", "from": [{"kind": "herb_bed"}], "source": "draft"}]
+    data["visits"][0]["on_outcome"]["o_renew"]["pays"] = {"herb": 2}
+    w = World(calendar(), content_from_data(data), {"case": Case()}, {"k": Keeping()})
+    night = to_slot(renewing(w), w, 1, "night")
+    assert night.held("herb") == 0
+    assert apply(night, Thread("v_pat", RING), w).held("herb") == 2

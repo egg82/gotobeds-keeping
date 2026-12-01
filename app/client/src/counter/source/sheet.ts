@@ -1,6 +1,6 @@
-// The afternoon's sheet, laid over the counter: a card per way of bringing stock in that comes today, each stating
-// what it brings, what it takes in kind and what the shop holds of each now and after, then its hours, before the one
-// button that does it. One the rules refuse now keeps its card, and its button shakes. Closed by its button or Escape.
+// The supplies sheet, laid over the counter: a card per way of bringing stock in that comes now, each stating what it
+// brings (and when, for a forager's basket), what it takes in kind and what the shop holds of each now and after, then
+// its hours, before the one button that does it. One the rules refuse now keeps its card, and its button shakes. Closed by its button or Escape.
 import './source.css';
 import type { HoldingView, SourcingView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';

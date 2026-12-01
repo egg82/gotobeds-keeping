@@ -5,10 +5,12 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Offer, Slot, Source, State, World, new_game, offers
+from gotobeds_app.engine import Coming, Offer, Slot, Source, State, WaitFor, World, apply, new_game, offers, schedule
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
+from gotobeds_app.sim.supply import check_supply_dates
 from tests.sim_contract.lib import library
+from tests.source_contract import build as sb
 
 
 def _cart_day() -> tuple[State, World]:
@@ -69,3 +71,33 @@ def test_a_lying_listing_fails_a_seeded_run(monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setattr("gotobeds_app.sim.sourcing.offers", lying)
     found = [f for seed in range(1, 6) for f in play(library(), seed, "random", 5).failures]
     assert found and {f.violation.invariant for f in found} == {"source_shown"}
+
+
+def _bryony_here() -> tuple[State, World]:
+    world = library().world()
+    start = new_game(1, world)
+    return replace(start, stock=tuple(sorted((*start.stock, ("sleep_tea", 1))))), world  # day 1: Bryony at the counter
+
+
+def test_a_forager_bringing_later_as_shown_is_quiet() -> None:
+    state, world = _bryony_here()
+    after, found = attempt_source(state, Source("bryony_sundew"), world)
+    assert after is not None and found == [] and after.held("sundew") == 0 and len(after.coming) == 1
+
+
+def test_a_forager_shown_bringing_on_another_day_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
+    state, world = _bryony_here()
+    ask = next(o.sourcing for o in offers(state, world) if o.sourcing.id == "bryony_sundew")
+    def lying(s: State, w: World) -> tuple[Offer, ...]:
+        return tuple(replace(o, sourcing=replace(ask, arrives_in_days=1)) for o in offers(s, w))
+    monkeypatch.setattr("gotobeds_app.sim.sourcing.offers", lying)
+    assert attempt_source(state, Source("bryony_sundew"), world)[1]
+
+
+def test_a_forager_day_passed_by_a_wait_holds_only_if_it_came() -> None:
+    w = sb.forage_world()
+    state = sb.until(sb.asked(w), w, 2)
+    shown = schedule(state, w).certain
+    after = apply(state, WaitFor("fri"), w)
+    assert check_supply_dates(shown, after, w) == []
+    assert check_supply_dates(shown, replace(after, coming=(Coming(3, "ask"),)), w)
