@@ -22,12 +22,15 @@ fast clicking, minigames included. Game time follows the story, never the wall c
 offline progress to compute.
 
 The days fall on a dated calendar, with weekdays and feast days that carry the story's visits and deadlines (the
-story bible's nine nights before Lady Day fall on their dates whatever else is promised). No date ends the game: the
+story bible's nine nights before Lady Day fall on their dates). No date ends the game: the
 endings come from the story, so the calendar runs on, and the page never shows a year. The calendar is content data:
 feasts, the village's day names beside the weekday, the weekly and dated events, and the moon, which past the data is
 shown as absent, never guessed. A big job can run across slots and days, its hours carried over. A slot can be closed
-to the player: the calendar closes the night during the nine nights, and a closed slot has no hours and is passed by
-ending it (a sealed back room will close one from the story's state).
+to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
+first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
+Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that
+ending (`closes_in_ending`), switched on by the ending being played and never by the date alone (a sealed back room
+will close a slot from the story's state).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.

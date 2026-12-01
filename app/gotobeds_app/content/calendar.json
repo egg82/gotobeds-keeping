@@ -13,7 +13,7 @@
     {"id": "carter", "name": "The carter", "village_name": "Carter", "when": {"weekdays": ["tuesday", "friday"]}},
     {"id": "cobb", "name": "Cobb", "village_name": "Cobb", "hour": 10, "when": {"weekdays": ["thursday"]}},
     {"id": "chalk", "name": "The chalk", "village_name": "Chalk", "when": {"weekdays": ["saturday"]}},
-    {"id": "nine_nights", "name": "The nine nights", "closes": ["night"], "when": {"each_year": [{"from": "03-16", "to": "03-24"}]}},
+    {"id": "nine_nights", "name": "The nine nights", "closes": ["night"], "closes_in_ending": "nine_nights", "when": {"each_year": [{"from": "03-16", "to": "03-24"}]}},
     {"id": "may_fair", "name": "The May fair", "when": {"each_year": [{"from": "05-01"}]}}
   ],
   "seasons": [

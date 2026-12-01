@@ -71,6 +71,14 @@ def test_the_moon_is_unknown_past_the_data_and_before_it() -> None:
     assert calendar(moon={"source": "x", "phases": []}).facts(1).moon is None
 
 
+def test_a_closure_keyed_to_an_ending_holds_only_in_that_ending() -> None:
+    keyed = calendar(events=[{"id": "vigil", "name": "Vigil", "closes": ["night"], "closes_in_ending": "vigil_end",
+                              "when": {"weekdays": ["monday"]}}])
+    assert keyed.facts(1).closed == () and keyed.facts(1, "other").closed == ()
+    assert keyed.facts(1, "vigil_end").closed == (Slot.NIGHT,)
+    assert keyed.is_closed(1, Slot.NIGHT, "vigil_end") and not keyed.is_closed(1, Slot.NIGHT)
+
+
 def test_the_calendar_closes_a_slot_by_data() -> None:
     nights = [d for d in range(1, 120) if CAL.facts(d).closed]
     assert nights == list(range(DAY_OF["mar16"], DAY_OF["mar16"] + 9))   # 16 to 24 March: nine nights

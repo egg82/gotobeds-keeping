@@ -60,7 +60,7 @@ def test_wait_refusals_are_422_with_their_codes_and_write_nothing(make_client: M
     assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
 
 
-def test_a_closed_night_shows_in_the_state_and_refuses_wait(make_client: Maker):
+def test_the_nine_nights_are_open_nights_in_year_one(make_client: Maker):
     client, save_id = start(make_client)
     refused_wait = send(client, save_id, 0, "wait_for", {"target": "nine_nights"})
     assert (refused_wait.status_code, refused_wait.json()) == (422, {"error": "played_day_between"})
@@ -70,8 +70,5 @@ def test_a_closed_night_shows_in_the_state_and_refuses_wait(make_client: Maker):
         assert ended.status_code == 200 and n < 400
         night, n = ended.json()["state"], n + 1
     assert night["day"] == 43  # past the last played day every slot is entered, closed or not
-    assert (night["slot"], night["slot_closed"], night["hours_left"]) == ("night", True, 0)
-    refused = send(client, save_id, n, "wait", {"hours": 1})
-    assert (refused.status_code, refused.json()) == (422, {"error": "slot_closed"})
-    passed = send(client, save_id, n, "end_slot", {})
-    assert passed.status_code == 200 and passed.json()["state"]["slot"] == "morning"
+    assert (night["slot"], night["slot_closed"]) == ("night", False) and night["hours_left"] > 0
+    assert send(client, save_id, n, "wait", {"hours": 1}).status_code == 200

@@ -8,10 +8,11 @@ from .errors import Refused
 from .state import State
 
 
-def is_shut(state: State, calendar: Calendar, day: int, slot: Slot) -> bool:
-    """No hours can be spent in `slot` on `day`: the calendar closes it, or the shopkeeper sleeps through it
-    (`State.asleep`). Every check of whether a slot is open to the player asks this, never the calendar alone."""
-    return calendar.is_closed(day, slot) or state.asleep(day, slot)
+def is_shut(state: State, calendar: Calendar, day: int, slot: Slot, ending: str | None = None) -> bool:
+    """No hours can be spent in `slot` on `day`: the calendar closes it (in the `ending` being played, if any), or the
+    shopkeeper sleeps through it (`State.asleep`). Every check of whether a slot is open to the player asks this, never
+    the calendar alone."""
+    return calendar.is_closed(day, slot, ending) or state.asleep(day, slot)
 
 
 def enter(state: State, calendar: Calendar, day: int, slot: Slot) -> State:

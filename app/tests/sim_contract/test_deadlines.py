@@ -16,8 +16,9 @@ from gotobeds_app.sim.deadlines import check_deadlines as check_state
 from tests.sim_contract.lib import library
 
 WORLD = library().world()
-CLOSED = next(d for d in range(1, 400) if WORLD.calendar.is_closed(d, Slot.NIGHT))
-"""The first closed night; the closing runs on from it."""
+ENDING = "nine_nights"
+CLOSED = next(d for d in range(1, 400) if WORLD.calendar.is_closed(d, Slot.NIGHT, ENDING))
+"""The first night the Nine nights ending closes; the closing runs on from it. In year one it is an open night."""
 RING_VISIT = "wat_kit_renewal"
 RING = WORLD.content.rings[0]
 BEFORE = new_game(1, WORLD)
@@ -44,7 +45,8 @@ def _ring_dated(content: Content, day: int) -> Content:
 
 
 def test_the_shipped_content_leaves_a_slot_to_act_in():
-    assert CLOSED > 1 and not WORLD.calendar.is_closed(CLOSED - 1, Slot.NIGHT)
+    assert CLOSED > 1 and not WORLD.calendar.is_closed(CLOSED - 1, Slot.NIGHT, ENDING)
+    assert not WORLD.calendar.is_closed(CLOSED, Slot.NIGHT) and WORLD.calendar.endings == (None, ENDING)
     assert check_deadlines(library().content, library().calendar) == ()
 
 
@@ -55,6 +57,14 @@ def test_a_commission_with_every_night_closed_goes_red_and_an_earlier_open_night
     [problem] = check_deadlines(_moved(content, CLOSED + 1, 3), calendar)
     assert (problem.reason, problem.where) == ("visit_due_closed", f"visits[{[v.id for v in content.visits].index(RING_VISIT)}].due_in_days")
     assert check_deadlines(_moved(content, CLOSED - 2, 5), calendar) == ()
+
+
+def test_a_deadline_inside_the_ending_years_closed_nights_goes_red_though_year_one_leaves_them_open():
+    ordinary = replace(library().calendar, events=tuple(replace(e, closes_in_ending=None, closes=frozenset()) for e in library().calendar.events))
+    assert ordinary.endings == (None,) and not ordinary.is_closed(CLOSED, Slot.NIGHT)
+    content = _ring_dated(library().content, CLOSED)
+    assert check_deadlines(content, ordinary) == ()   # the control: with no closure at all, the same night is open
+    assert [p.reason for p in check_deadlines(content, library().calendar)] == ["ring_no_open_night"]
 
 
 def test_a_commission_owing_no_ring_needs_any_open_slot_and_a_commission_already_on_the_ledger_is_not_rechecked():

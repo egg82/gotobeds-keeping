@@ -42,6 +42,8 @@ class Event:
     hour: int | None = None
     closes: frozenset[Slot] = frozenset()
     """Slots that are closed on the days it holds."""
+    closes_in_ending: str | None = None
+    """When set, `closes` applies only in the ending with this id (`Calendar.facts(day, ending=...)`); otherwise every year."""
 
 
 @dataclass(frozen=True)
@@ -88,11 +90,12 @@ class Calendar:
         """The date of game day `day` (1 is `first_day`). Only used to lay out weekdays and months."""
         return self.first_day + timedelta(days=day - 1)
 
-    def facts(self, day: int) -> DayFacts:
+    def facts(self, day: int, ending: str | None = None) -> DayFacts:
+        """The day's facts; `ending` is the id of the ending being played, which switches on the closures keyed to it."""
         on = self.date_of(day)
         held = [e for e in self.events if e.when.holds(on)]
         feast = next((Mark(f.id, f.name) for f in self.feasts if f.when.holds(on)), None)
-        closed = frozenset(s for e in held for s in e.closes)
+        closed = frozenset(s for e in held if e.closes_in_ending in (None, ending) for s in e.closes)
         return DayFacts(
             day=day, month=on.month, day_of_month=on.day, weekday=WEEKDAYS[on.weekday()], feast=feast,
             village_names=tuple(e.village_name for e in held if e.village_name is not None), moon=self.moon.on(on),
@@ -110,8 +113,14 @@ class Calendar:
             target = date(on.year + 1, month, day_of_month)
         return day + (target - on).days
 
-    def is_closed(self, day: int, slot: Slot) -> bool:
-        return slot in self.facts(day).closed
+    def is_closed(self, day: int, slot: Slot, ending: str | None = None) -> bool:
+        return slot in self.facts(day, ending).closed
+
+    @property
+    def endings(self) -> tuple[str | None, ...]:
+        """Each way the calendar can run: the ordinary one (None) and every ending a closure is keyed to, so a check
+        over closed slots covers them all."""
+        return (None, *sorted({e.closes_in_ending for e in self.events if e.closes_in_ending}))
 
     def knows(self, target: str) -> bool:
         return any(x.id == target for x in (*self.feasts, *self.events))
