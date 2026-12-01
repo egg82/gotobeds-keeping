@@ -1203,6 +1203,58 @@
           }
         }
       }
+    },
+    "/api/forgettings/{case_id}": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Forgetting",
+        "operationId": "get_forgetting_api_forgettings__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgettingView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1661,6 +1713,62 @@
           "count"
         ],
         "title": "BringView"
+      },
+      "BurnStepView": {
+        "properties": {
+          "act": {
+            "type": "string",
+            "title": "Act"
+          },
+          "herb": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Herb"
+          },
+          "tie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tie"
+          },
+          "lights": {
+            "items": {
+              "$ref": "#/components/schemas/gotobeds_app__api__views__forgetting__PieceView"
+            },
+            "type": "array",
+            "title": "Lights"
+          },
+          "do": {
+            "type": "string",
+            "title": "Do"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "act",
+          "herb",
+          "tie",
+          "lights",
+          "do",
+          "why"
+        ],
+        "title": "BurnStepView",
+        "description": "One guided step: only `act` is allowed while it is current."
       },
       "CallWorkView": {
         "properties": {
@@ -2513,6 +2621,143 @@
         ],
         "title": "FeatureView"
       },
+      "ForgetWorkView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "forgetting": {
+            "type": "string",
+            "title": "Forgetting"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "fewest": {
+            "type": "integer",
+            "title": "Fewest"
+          },
+          "blanks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blanks"
+          },
+          "workable": {
+            "type": "boolean",
+            "title": "Workable"
+          },
+          "short_of_memories": {
+            "type": "boolean",
+            "title": "Short Of Memories"
+          },
+          "sticks_mark": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sticks Mark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "forgetting",
+          "due",
+          "hours",
+          "fewest",
+          "blanks",
+          "workable",
+          "short_of_memories",
+          "sticks_mark"
+        ],
+        "title": "ForgetWorkView",
+        "description": "A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview."
+      },
+      "ForgettingView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "herbs": {
+            "items": {
+              "$ref": "#/components/schemas/HerbView"
+            },
+            "type": "array",
+            "title": "Herbs"
+          },
+          "ties": {
+            "items": {
+              "$ref": "#/components/schemas/TieView"
+            },
+            "type": "array",
+            "title": "Ties"
+          },
+          "burn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Burn"
+          },
+          "spare": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Spare"
+          },
+          "wish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wish"
+          },
+          "guide": {
+            "items": {
+              "$ref": "#/components/schemas/BurnStepView"
+            },
+            "type": "array",
+            "title": "Guide"
+          },
+          "walk": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Walk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "herbs",
+          "ties",
+          "burn",
+          "spare",
+          "wish",
+          "guide",
+          "walk"
+        ],
+        "title": "ForgettingView",
+        "description": "A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot\ncross it, so that every herb in `burn` burns and none in `spare` does. The `burn` command sends the plan. It carries\nno answer: which plans forget, and what each would lead to, stay on the server."
+      },
       "GrimoireView": {
         "properties": {
           "ingredients": {
@@ -2586,6 +2831,70 @@
           "version"
         ],
         "title": "Health"
+      },
+      "HerbView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "short": {
+            "type": "string",
+            "title": "Short"
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "catches_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catches From"
+          },
+          "passes_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passes To"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "short",
+          "memory",
+          "kind",
+          "catches_from",
+          "passes_to",
+          "rule"
+        ],
+        "title": "HerbView"
       },
       "HoldingView": {
         "properties": {
@@ -2863,6 +3172,17 @@
             ],
             "title": "Calls"
           },
+          "forgets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forgets"
+          },
           "handable": {
             "type": "boolean",
             "title": "Handable"
@@ -2894,6 +3214,7 @@
           "works",
           "releases",
           "calls",
+          "forgets",
           "handable",
           "terms",
           "taken"
@@ -4143,6 +4464,13 @@
             "type": "array",
             "title": "Call Work"
           },
+          "forget_work": {
+            "items": {
+              "$ref": "#/components/schemas/ForgetWorkView"
+            },
+            "type": "array",
+            "title": "Forget Work"
+          },
           "stay_up": {
             "anyOf": [
               {
@@ -4243,6 +4571,7 @@
           "night_work",
           "release_work",
           "call_work",
+          "forget_work",
           "stay_up",
           "trust",
           "costs",
@@ -4556,6 +4885,27 @@
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and\nwhat each would lead to, stay on the server."
+      },
+      "TieView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "herbs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Herbs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "herbs"
+        ],
+        "title": "TieView"
       },
       "TradeView": {
         "properties": {
@@ -5003,6 +5353,24 @@
         ],
         "title": "PieceView",
         "description": "A diagnosis piece a phrase points at."
+      },
+      "gotobeds_app__api__views__forgetting__PieceView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "PieceView"
       },
       "gotobeds_app__api__views__ways__PieceView": {
         "properties": {

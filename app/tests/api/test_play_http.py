@@ -28,6 +28,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     for back_room in ("wall", "night_work", "release_work", "call_work", "trust", "costs"):  # test_back_room_http.py, test_release_http.py,
         # bottle/test_call_http.py
         assert state.pop(back_room) is not None
+    assert state.pop("forget_work") == []  # test_forget_http.py
     assert state.pop("stay_up") is None  # test_back_room_http.py
     assert state.pop("you") is not None  # test_you_http.py
     assert state.pop("opening") is not None  # test_opening_http.py

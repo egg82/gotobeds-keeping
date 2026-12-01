@@ -1,0 +1,43 @@
+[
+  {
+    "id": "lettice_brother",
+    "herbs": [
+      {"id": "wed", "short": "Wedding", "kind": "moss", "memory": "her wedding day", "rule": "Damp moss. It never burns, so fire stops at it."},
+      {"id": "door", "short": "Door", "kind": "reed", "memory": "barring the door against him", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "son", "short": "Her boy", "kind": "myrtle", "memory": "her boy's name", "catches_from": "door", "rule": "Bog myrtle. It burns one way: it catches only from the door, and passes fire to nothing."}
+    ],
+    "ties": [
+      {"id": "door_son", "herbs": ["door", "son"]},
+      {"id": "door_wed", "herbs": ["door", "wed"]}
+    ],
+    "burn": ["door"],
+    "spare": ["son"],
+    "outcomes": {"done": "brother_burnt"},
+    "guide": {
+      "steps": [
+        {
+          "act": {"kind": "light", "herb": "door"},
+          "lights": [{"kind": "herb", "id": "door"}],
+          "do": "Light the door.",
+          "why": "She asked to lose the night she barred the door, and the fire starts where you light it."
+        },
+        {
+          "act": {"kind": "cut", "tie": "door_son"},
+          "lights": [{"kind": "tie", "id": "door_son"}, {"kind": "herb", "id": "son"}],
+          "do": "Cut the tie between the door and her boy.",
+          "why": "Dry reed passes fire to every herb tied to it, and her boy is tied to the door."
+        },
+        {
+          "act": {"kind": "commit"},
+          "lights": [{"kind": "herb", "id": "wed"}],
+          "do": "Light the bundle.",
+          "why": "The wedding is damp moss and never burns, so only the door will go. Lighting it is when you pay."
+        }
+      ],
+      "walk": [
+        "The door burned, and the fire stopped at the wedding, which is damp moss.",
+        "Her boy's tie was cut, so the fire never reached his name."
+      ]
+    }
+  }
+]

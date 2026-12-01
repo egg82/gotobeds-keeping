@@ -4,23 +4,25 @@
 from collections.abc import Iterator, Mapping
 
 from ..engine import HOLD_BANDS, Content, Entry, Made, Slot, State, Used, When, band
-from ..minigames import ring
+from ..minigames import forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 from .problem import Problem
-from .when_checks import asked_when, beat_states, conditions, hold_when, trust_when
+from .when_checks import NO_FORGETTINGS, asked_when, beat_states, conditions, hold_when, trust_when
 
-_Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading], Mapping[str, BottleCalling]]
-"""The threading, unthreading and calling cases a beat's outcomes come from (`when_checks.beat_states`)."""
+_Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading], Mapping[str, BottleCalling], Mapping[str, forget.Case]]
+"""The threading, unthreading, calling and forgetting cases a beat's outcomes come from (`when_checks.beat_states`)."""
 _START = State(seed=0, day=1, slot=Slot.MORNING, hours_left=0, turn=0)
 
 
 def check_grimoire(content: Content, threadings: Mapping[str, ring.Case],
                    unthreadings: Mapping[str, Unthreading],
-                   callings: Mapping[str, BottleCalling] | None = None) -> tuple[Problem, ...]:
+                   callings: Mapping[str, BottleCalling] | None = None,
+                   forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> tuple[Problem, ...]:
     """Every problem with the grimoire: ingredients' tags first, then each entry in data order."""
+    cases = (threadings, unthreadings, callings or {}, forgettings)
     return (*_tags(content), *(p for i, e in enumerate(content.grimoire.entries)
-                               for p in _entry(content, (threadings, unthreadings, callings or {}), f"grimoire.entries[{i}]", i, e)))
+                               for p in _entry(content, cases, f"grimoire.entries[{i}]", i, e)))
 
 
 def _tags(content: Content) -> Iterator[Problem]:
@@ -38,6 +40,8 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
         yield Problem(f"{where}.about.{kind}", "not_patron")
     if kind == "list" and e.learned is None:
         yield Problem(f"{where}.learned", "missing_field")
+    if kind == "list" and isinstance(e.learned, When):
+        yield from _not_forgotten(content, cases[3], f"{where}.learned", e.learned)
     if e.finishes:
         yield from _finishes(content, f"{where}.finishes", i, e)
     if isinstance(e.learned, Used):
@@ -49,6 +53,15 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
         yield from _when(content, cases, f"{where}.learned", e.learned)
     if e.closes is not None:
         yield from _closes(content, f"{where}.closes", i, e)
+
+
+def _not_forgotten(content: Content, forgettings: Mapping[str, forget.Case], where: str, when: When) -> Iterator[Problem]:
+    """A name goes on Ebba's list when a patron lets go without forgetting, so no list entry keys on a forgetting's
+    outcome (docs/decisions.md, "A name on Ebba's list is written once, and the water mark moves")."""
+    visit = next((v for v in content.visits if v.id == when.beat), None)
+    forgotten = {o for r in (visit.on_outcome.values() if visit else ()) if r.forgets in forgettings
+                 for o in forgettings[r.forgets or ""].outcomes.values()}
+    yield from (Problem(f"{where}.is[{j}]", "forgetting_lets_go") for j, x in enumerate(when.states) if x in forgotten)
 
 
 def _used(content: Content, where: str, ingredient: str) -> Iterator[Problem]:
@@ -95,7 +108,7 @@ def _condition(content: Content, cases: _Cases, where: str, when: When, alone: b
     if when.beat not in beats:
         yield Problem(f"{where}.beat", "unknown_id")
         return
-    can = beat_states(content, cases[0], cases[1], when.beat, cases[2])
+    can = beat_states(content, cases[0], cases[1], when.beat, cases[2], cases[3])
     for j, x in enumerate(when.states):
         if x not in can:
             yield Problem(f"{where}.is[{j}]", "unknown_state")

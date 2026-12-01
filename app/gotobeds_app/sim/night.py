@@ -1,18 +1,21 @@
 """The night's work comes true as listed (docs/decisions.md, "Every shown number comes true"): a `Thread` is accepted
 only when `night_work` listed it as open, an `Unthread` only when `release_work` did, a `CallBack` only when
-`call_work` did, and a `Renew` only when `renewals` did; a listed refusal is the one the engine gives, and an accepted working spends exactly the hours and years
-the listing showed. An accepted `Unthread` also sleeps through exactly the morning it showed."""
+`call_work` did, a `Burn` only when `forget_work` did, and a `Renew` only when `renewals` did; a listed refusal is the
+one the engine gives, and an accepted working spends exactly the hours and years the listing showed. An accepted
+`Unthread` also sleeps through exactly the morning it showed, and an accepted `Burn` blanks the first of the labels it
+showed, in order."""
 
-from gotobeds_app.engine import (CallBack, Refused, Renew, State, Thread, Unthread, World, apply, call_work, night_work,
+from gotobeds_app.engine import (Burn, CallBack, Refused, Renew, State, Thread, Unthread, World, apply, call_work,
+                                 forget_work, night_work,
                                  release_work, renewals, years_spent)
 
 from .violation import NIGHT_WORK_SHOWN, Violation
 
-BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "no_calling", "not_night", "slot_closed", "not_enough_hours",
-                             "walked_into_marsh"})
+BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "no_calling", "no_forgetting", "not_night",
+                             "slot_closed", "not_enough_hours", "walked_into_marsh"})
 """The refusals a working gives before reading the ring: a listing that shows the work open has promised none of them."""
 
-type Working = Thread | Renew | Unthread | CallBack
+type Working = Thread | Renew | Unthread | CallBack | Burn
 
 
 def _shown(state: State, command: Working, world: World) -> tuple[str, bool, str | None, int, int, tuple[int, ...]]:
@@ -33,6 +36,11 @@ def _shown(state: State, command: Working, world: World) -> tuple[str, bool, str
         if c is None:
             return command.visit, False, "no_calling", 0, 0, ()
         return command.visit, True, c.refused, c.hours, c.years, ()
+    if isinstance(command, Burn):
+        b = next((b for b in forget_work(state, world) if b.visit == command.visit), None)
+        if b is None:
+            return command.visit, False, "no_forgetting", 0, 0, ()
+        return command.visit, True, b.refused, b.hours, 0, ()
     r = next((r for r in renewals(state, world) if r.ring == command.ring), None)
     if r is None:
         return command.ring, False, "no_renewal", 0, 0, ()
@@ -53,4 +61,15 @@ def attempt_thread(state: State, command: Working, world: World) -> tuple[State 
     slept = after.slept[len(state.slept):]
     if (spent, paid, slept) != (hours, years, sleeps):
         return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: {hours}h {years}y {sleeps} shown, {spent}h {paid}y {slept} spent")]
-    return after, []
+    return after, _blanked(state, after, command, world)
+
+
+def _blanked(state: State, after: State, command: Working, world: World) -> list[Violation]:
+    """An accepted `Burn` blanks the first of the labels its listing showed, as many as it spent."""
+    if not isinstance(command, Burn):
+        return []
+    shown = next(b.blanks for b in forget_work(state, world) if b.visit == command.visit)
+    spent = after.forgotten[len(state.forgotten):]
+    if not spent or spent != shown[:len(spent)]:
+        return [Violation(NIGHT_WORK_SHOWN, f"{command.visit}: blanks {shown} shown, {spent} spent")]
+    return []

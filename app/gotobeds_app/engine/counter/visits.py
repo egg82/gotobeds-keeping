@@ -23,11 +23,11 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   or worsened alike; the entry says what it means), removes the commission from the ledger and moves the patron's
   trust by its `meets` (`standing/patrons.py`); a `lets_go` there is the villager letting go of that keeping
   (`back_room/wall.py`). When the entry names one, the visit is not concluded: it is owed, as
-  `Open(visit, due, owes=hands_over, outcome, works, releases)` in the commission's place on the ledger, or appended
+  `Open(visit, due, owes=hands_over, outcome, works, releases, forgets)` in the commission's place on the ledger, or appended
   with `due` = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a
   due day). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
   `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
-  (`back_room/release.py`). Stock is untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
+  (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Stock is untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
   served at the counter stays there until a term is taken or it is let go (`Next` closes the asking on nothing). Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
@@ -228,7 +228,8 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     due = due_of(state, visit)
     if reply.at_night and not night_open(state, world, due):
         raise Refused("back_room_sealed")
-    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, asking=bool(reply.terms))
+    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, reply.forgets,
+                asking=bool(reply.terms))
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:
