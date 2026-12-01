@@ -7,10 +7,12 @@ engine's refusal."""
 from dataclasses import dataclass
 from typing import Literal
 
+from .back_room.wall import giving_way, holds_through
 from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
+from .passing.dawn import dawn
 from .passing.empty import passes
 from .skip import ChapterSkip, chapter_skip
 from .slots import enter
@@ -46,8 +48,9 @@ class EndSlotPreview:
     arrives: DayFacts
     """The day play lands on: today; after a night the next day, or the next played day when a skip follows."""
     lapses: tuple[Due, ...]
-    """The commissions, the ones `ahead` opens included, that resolve to `"none"` as each new day is entered on the way
-    (their `due` is before it), in order. Empty when play lands on the same day."""
+    """What goes as each new day is entered on the way, in order: the commissions, the ones `ahead` opens included,
+    that resolve to `"none"` (their `due` is before it), then the rings that give way (their last day is before it),
+    each new day's in turn. Empty when play lands on the same day."""
     skipped: tuple[DayFacts, ...] = ()
     """The days passed without play, from the day after this one through the day before `arrives`, in order; empty when
     play lands today or tomorrow."""
@@ -91,10 +94,11 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     slot, day = _landing(state)
     if day == state.day:
         return enter(gone, world.calendar, day, slot), (), None
-    lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
-    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day))
+    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day), gone.wall)
     arrives = day if skip is None else skip.arrives
-    return visits.expire(enter(gone, world.calendar, arrives, slot), world), lapses, skip
+    lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
+    lapses += tuple(Due(holds_through(h), "ring", h.ring) for h in giving_way(gone, arrives))
+    return dawn(enter(gone, world.calendar, arrives, slot), world), lapses, skip
 
 
 def settle(state: State, world: World) -> State:

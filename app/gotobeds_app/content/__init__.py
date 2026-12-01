@@ -46,12 +46,13 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
      counter remedy, an `on_outcome.<k>.promised` naming no line, an `on_outcome.<k>.works` naming no ring, an
-     `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, a `picks[j].lines[m]` naming no line, or a
-     `when.beat` naming no visit or scene; a
+     `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, an `on_outcome.<k>.lets_go` naming no ring (or
+     `not_a_holder` there when the ring's `holders` leave out the visit's villager), a `picks[j].lines[m]` naming no
+     line, or a `when.beat` naming no visit or scene; a
      scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe) or `offers_wait` (no
      feast or event) (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
-     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`); a rumour's `line` (`rumours[i].line`).
+     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
      `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`) or played day (its `skip_line`)
      says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day

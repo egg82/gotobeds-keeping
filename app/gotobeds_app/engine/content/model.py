@@ -132,6 +132,9 @@ class Reply:
     asker: str | None = None
     """Who asked outright for the keeping `works` promises (story bible, "Never asked, never owed"): a villager id, or
     `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""
+    lets_go: str | None = None
+    """A ring the visit's villager lets go of as the visit concludes (story bible, "It holds only while someone can't
+    let go"), or None. Never set beside `works` or `hands_over`."""
 
 
 @dataclass(frozen=True)
@@ -199,6 +202,8 @@ class Ring:
     """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
     threading: str
     due: tuple[int, int]
+    holders: tuple[str, ...]
+    """Villager ids of everyone who can't let go of the kept thing when the ring is hung; never empty."""
     source: str
 
 

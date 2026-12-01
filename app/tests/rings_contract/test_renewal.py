@@ -1,0 +1,77 @@
+"""Renewing from the wall (`back_room/renewal.py`): a slack ring is threaded again at night, taking the night's hours and
+the next keeping's price, and is due a year on; a tight ring offers nothing; refusals come in the documented order and
+change nothing; the listing the wall offers is what `Renew` does."""
+from dataclasses import replace
+
+from gotobeds_app.engine import (
+    NIGHT_WORK_HOURS, SLACK_DAYS, Hung, Refused, Renew, Slot, apply, from_wire, keeping_price, renewals,
+    to_wire, years_spent,
+)
+from tests.back_room_contract.build import RING_DUE_DAY
+from tests.rings_contract.build import HOLDERS, RING, end_night, hung_and_clear, night_of, world
+from tests.visits_contract.build import refusal
+
+NEXT_YEAR = RING_DUE_DAY + 365
+
+
+def test_renewing_a_slack_ring_pays_a_keeping_spends_the_night_and_moves_it_a_year_on() -> None:
+    w = world()
+    for day in (RING_DUE_DAY, RING_DUE_DAY + SLACK_DAYS - 1):
+        night = night_of(hung_and_clear(w), day)
+        after = apply(night, Renew("r", RING), w)
+        assert after.wall == (Hung("r", NEXT_YEAR, HOLDERS),) and after.keepings == night.keepings + 1
+        assert years_spent(after) - years_spent(night) == keeping_price(night)
+        assert after.hours_left == night.hours_left - NIGHT_WORK_HOURS and after.ledger == night.ledger
+
+
+def test_a_renewed_ring_does_not_give_way_at_its_old_last_day() -> None:
+    w = world()
+    renewed = apply(night_of(hung_and_clear(w), RING_DUE_DAY + SLACK_DAYS - 1), Renew("r", RING), w)
+    after = end_night(renewed, w)
+    assert after.wall == (Hung("r", NEXT_YEAR, HOLDERS),) and after.released == ()
+
+
+def test_renew_refusals_come_in_order_and_change_nothing() -> None:
+    w = world()
+    s = hung_and_clear(w)
+    assert refusal(night_of(s, RING_DUE_DAY - 1), Renew("r", RING), w) == "no_renewal"
+    assert refusal(night_of(s, RING_DUE_DAY), Renew("x", RING), w) == "no_renewal"
+    morning = night_of(s, RING_DUE_DAY)
+    assert refusal(replace(morning, slot=Slot.MORNING), Renew("r", RING), w) == "not_night"
+    assert refusal(replace(morning, hours_left=NIGHT_WORK_HOURS - 1), Renew("r", RING), w) == "not_enough_hours"
+    assert refusal(morning, Renew("r", ("b", "a", "c")), w) == "slack"
+    assert refusal(morning, Renew("r", ("a", "z", "c")), w) == "unknown_charm"
+
+
+def test_the_wall_lists_slack_rings_only_with_the_price_and_refusal_renew_gives() -> None:
+    w = world()
+    s = hung_and_clear(w)
+    assert renewals(night_of(s, RING_DUE_DAY - 1), w) == ()
+    night = night_of(s, RING_DUE_DAY)
+    [listed] = renewals(night, w)
+    assert (listed.ring, listed.threading, listed.hours, listed.years, listed.refused) == (
+        "r", "k", NIGHT_WORK_HOURS, keeping_price(night), None)
+    [morning] = renewals(replace(night, slot=Slot.MORNING), w)
+    assert morning.refused == "not_night"
+    assert refusal(replace(night, slot=Slot.MORNING), Renew("r", RING), w) == morning.refused
+
+
+def test_a_slack_ring_keeps_the_night_from_passing_on_its_own() -> None:
+    w = world()
+    lands = end_night(night_of(hung_and_clear(w), RING_DUE_DAY - 1), w)
+    assert (lands.day, lands.slot) == (RING_DUE_DAY, Slot.NIGHT)
+
+
+def test_renew_round_trips_on_the_wire() -> None:
+    command = Renew("r", RING)
+    assert to_wire(command) == ("renew", {"ring": "r", "charms": list(RING)})
+    assert from_wire(*to_wire(command)) == command
+    payloads: list[dict[str, object]] = [{"ring": "r"}, {"ring": 1, "charms": []}, {"ring": "r", "charms": [1]},
+                                         {"ring": "r", "charms": [], "x": 1}]
+    for payload in payloads:
+        try:
+            from_wire("renew", payload)
+        except Refused as refused:
+            assert refused.reason == "bad_payload"
+        else:
+            raise AssertionError(payload)

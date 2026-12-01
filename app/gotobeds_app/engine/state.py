@@ -24,9 +24,12 @@ class Open:
 
 @dataclass(frozen=True)
 class Hung:
-    """A ring on the back-room wall: content ring `ring`, tight until day `due`, when it falls due for renewal."""
+    """A ring on the back-room wall: content ring `ring`, paid until day `due`, when it falls due for renewal and hangs
+    slack until it gives way (`back_room/wall.py`). `holders` are the villagers who can't let go of the kept thing; the
+    keeping holds only while one is left."""
     ring: str
     due: int
+    holders: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,6 +67,9 @@ class State:
     asked: tuple[tuple[str, str], ...] = ()
     """(ring id, asker) for every keeping the shop promised, in the order promised: who asked for it outright, a
     villager id or `"shop"` (`standing/patrons.py`). Never removed: undoing a keeping does not unsay the asking."""
+    released: tuple[tuple[str, str], ...] = ()
+    """(ring id, how) for every keeping that ended, in order: `"lapsed"` (left slack past its last day) or `"let_go"`
+    (its last holder let go); its ring is off the wall (`back_room/wall.py`)."""
 
     name: str | None = None
     """The player's own name, set once by the save's first command (`standing/you.py`); None until then."""

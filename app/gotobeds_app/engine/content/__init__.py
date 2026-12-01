@@ -52,11 +52,13 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "promised"?: line id, "works"?: ring id,
                                                          "off_book"?: bool (default false; the remedy is not in
                                                          Ebba's book: the first one sold earns the player's name),
-                                                         "asker"?: villager id | "shop"}}
+                                                         "asker"?: villager id | "shop",
+                                                         "lets_go"?: ring id}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
                                     that ring at night, when `line` is said; promised: said at that serve; asker:
-                                    who asked outright for that keeping, "shop" being the shopkeeper themself),
+                                    who asked outright for that keeping, "shop" being the shopkeeper themself;
+                                    lets_go: the visit's villager lets go of that keeping when the visit concludes),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)
@@ -73,7 +75,8 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
              "offers_wait"?: feast or event id (the scene offers waiting for it)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
-             it falls due each year; no 02-29), "source"}
+             it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
+             the kept thing as it is hung), "source"}
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
              "icon"?: sprite id, "source"}   shown only while its day lies beyond the certain days, never as a promise
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}

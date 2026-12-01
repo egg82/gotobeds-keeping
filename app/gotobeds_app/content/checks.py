@@ -15,6 +15,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     ingredients = {x.id for x in content.ingredients}
     remedies = {x.id for x in content.remedies}
     rings = {x.id for x in content.rings}
+    holders = {x.id: x.holders for x in content.rings}
     events = {e.id for e in calendar.events}
     for i, line in enumerate(content.lines):
         if line.speaker != "shop" and line.speaker not in villagers:
@@ -41,6 +42,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
                     if r.asker is not None and r.asker != "shop" and r.asker not in villagers)
+        yield from (Problem(f"{w}.on_outcome.{k}.lets_go", "unknown_id" if r.lets_go not in holders else "not_a_holder")
+                    for k, r in v.on_outcome.items() if r.lets_go is not None and v.villager not in holders.get(r.lets_go, ()))
         yield from (Problem(f"{w}.picks[{j}].lines[{m}]", "unknown_id") for j, p in enumerate(v.picks)
                     for m, x in enumerate(p.lines) if x not in lines)
         yield from (Problem(f"{w}.hangs[{j}]", "unknown_id") for j, x in enumerate(v.hangs) if x not in rings)
@@ -67,6 +70,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         if r.unchanged is not None and r.unchanged not in lines:
             yield Problem(f"{w}.unchanged", "unknown_id")
     yield from (Problem(f"rings[{i}].villager", "unknown_id") for i, r in enumerate(content.rings) if r.villager not in villagers)
+    yield from (Problem(f"rings[{i}].holders[{j}]", "unknown_id") for i, r in enumerate(content.rings)
+                for j, x in enumerate(r.holders) if x not in villagers)
     for i, d in enumerate(content.days.played):
         if d.skip_line is not None and d.skip_line not in lines:
             yield Problem(f"days.played[{i}].skip_line", "unknown_id")

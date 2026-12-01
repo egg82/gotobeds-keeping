@@ -49,14 +49,28 @@ def _owed_threading(state: State, visit: str) -> Open | None:
     return next((o for o in state.ledger if o.visit == visit and o.works is not None), None)
 
 
+def spend_night(state: State, world: World) -> State:
+    """`state` with the night's hours spent on one working: Refused `not_night` outside the night slot, then as a `Wait`
+    of `NIGHT_WORK_HOURS` would be."""
+    if state.slot is not Slot.NIGHT:
+        raise Refused("not_night")
+    return spend(state, world.calendar, NIGHT_WORK_HOURS)
+
+
+def tie(state: State, world: World, ring_id: str, charms: tuple[str, ...]) -> tuple[str, State]:
+    """The ring's `outcome` id and `state` once the ring holds and is tied off: one keeping paid for and the ring renewed
+    on the wall. Refused with the ring's own codes (`slack` when it does not hold) before anything is paid."""
+    ring = ring_of(world, ring_id)
+    outcome = world.keepings[ring.threading].tie(charms)
+    return outcome, renew(pay_keeping(state), world, ring.id)
+
+
 def _start(state: State, world: World, visit: str) -> tuple[Open, State]:
     """The commission and `state` with the night's hours spent, or Refused before the ring is read."""
     entry = _owed_threading(state, visit)
     if entry is None:
         raise Refused("no_night_work")
-    if state.slot is not Slot.NIGHT:
-        raise Refused("not_night")
-    return entry, spend(state, world.calendar, NIGHT_WORK_HOURS)
+    return entry, spend_night(state, world)
 
 
 def _refusal(state: State, world: World, visit: str) -> str | None:
@@ -75,9 +89,7 @@ def night_work(state: State, world: World) -> tuple[NightWork, ...]:
 
 def thread(state: State, world: World, command: Thread) -> State:
     entry, after = _start(state, world, command.visit)
-    ring = ring_of(world, entry.works or "")
-    outcome = world.keepings[ring.threading].tie(command.charms)
-    after = renew(pay_keeping(after), world, ring.id)
+    outcome, after = tie(after, world, entry.works or "", command.charms)
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
         after = kept(after, world, visit, visit.on_outcome[entry.outcome].meets)

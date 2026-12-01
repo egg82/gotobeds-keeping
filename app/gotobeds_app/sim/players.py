@@ -1,5 +1,5 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused);
-`diligent` threads the rings it owes, hands over what it owes, makes what it owes and lacks, serves every commission
+`diligent` threads the rings it owes and renews the slack ones on the wall, hands over what it owes, makes what it owes and lacks, serves every commission
 with a winning answer, takes one of an ask visit's picks at random, then lets the day go; `obliging` does the same but serves what each villager asked for where a
 remedy meets the request, so it plays the back room's promised work."""
 
@@ -8,8 +8,8 @@ from collections.abc import Callable, Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Serve, State, Thread, Trade, Visit, Wait, WaitFor, World,
-    counter, makeable, night_work, waitable,
+    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, State, Thread, Trade, Visit, Wait, WaitFor,
+    World, counter, makeable, night_work, renewals, waitable,
 )
 from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.diagnosis import winners
@@ -39,14 +39,20 @@ def _answers(library: Library, visit: Visit) -> Iterator[Serve]:
     return (Serve(visit.id, c.id, r.id) for c in case.conditions for r in case.remedies)
 
 
-def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Thread]:
-    """A `Thread` per ring of each night's work listed, the holding rings first, or only those."""
-    out: list[Thread] = []
+def _tried(library: Library, threading: str, holding_only: bool) -> list[tuple[str, ...]]:
+    case = library.threadings[threading]
+    extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
+    return [r.charms for r in dict.fromkeys((*ring.winners(case), *extra))]
+
+
+def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Thread | Renew]:
+    """A `Thread` per ring of each night's work listed, then a `Renew` per ring of each slack ring listed, the holding
+    rings first, or only those."""
+    out: list[Thread | Renew] = []
     for work in night_work(state, world):
-        case = library.threadings[work.threading]
-        extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
-        tried = (*ring.winners(case), *extra)
-        out += [Thread(work.visit, r.charms) for r in dict.fromkeys(tried)]
+        out += [Thread(work.visit, c) for c in _tried(library, work.threading, holding_only)]
+    for renewal in renewals(state, world):
+        out += [Renew(renewal.ring, c) for c in _tried(library, renewal.threading, holding_only)]
     return out
 
 
@@ -107,10 +113,12 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
 
 
 def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
-    """A holding threading the night allows now, else a hand-over the shop can make now, else a make of a remedy owed
-    and not held that `make` would accept now; none of them for a visit in `avoid`."""
+    """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make of a
+    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`."""
     ready = {w.visit for w in night_work(state, world) if w.refused is None} - avoid
-    thread = next((t for t in threads(state, library, world, holding_only=True) if t.visit in ready), None)
+    ready |= {r.ring for r in renewals(state, world) if r.refused is None}
+    thread = next((t for t in threads(state, library, world, holding_only=True)
+                   if (t.visit if isinstance(t, Thread) else t.ring) in ready), None)
     if thread is not None:
         return thread
     owing = [o for o in state.ledger if o.owes is not None and o.visit not in avoid]
@@ -154,8 +162,8 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     if beat is not None:
         visit = _visit(world, beat)
         return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
-    if any(w.visit not in avoid for w in night_work(state, world)):
-        return EndSlot()  # a wait would give up the nights the owed threading needs
+    if any(w.visit not in avoid for w in night_work(state, world)) or renewals(state, world):
+        return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
     waits = [w for w in waitable(state, world) if w.preview is not None]
     return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
 

@@ -12,7 +12,7 @@ from tests.content_contract.build import calendar, content, data, entry, listing
 
 
 def ring(**extra: Any) -> dict[str, Any]:
-    return {"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "source": "draft",
+    return {"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft",
             **extra}
 
 

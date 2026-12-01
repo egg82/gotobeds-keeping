@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from .calendar import DayFacts
 from .day import Slot
 from .errors import Refused
+from .back_room.wall import holds_through
+from .passing.dawn import dawn
 from .passing.empty import passes
 from .slots import enter
 from .state import State
@@ -15,7 +17,8 @@ from .world import World
 
 @dataclass(frozen=True)
 class Due:
-    """Something that falls due on a passing day: `kind` is `"commission"`, `ref` the visit id."""
+    """Something that falls due on a passing day: `kind` is `"commission"` (`ref` the visit id, `day` its due day) or
+    `"ring"` (`ref` the ring id, `day` the last day it holds slack; it gives way as the next day begins)."""
 
     day: int
     kind: str
@@ -31,12 +34,16 @@ class WaitPreview:
     arrives: DayFacts
     """The day the wait ends on, at its morning."""
     due: tuple[Due, ...]
-    """What falls due on `days`, in day order: the ledger's commissions and the ones today's let-go beats open."""
+    """What falls due on `days`, in day order: the ledger's commissions and the ones today's let-go beats open, then
+    within a day the rings that give way after it."""
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
-    """The open commissions whose `due` is on days `first` to `last`, by day, ledger order within a day."""
-    return tuple(Due(o.due, "commission", o.visit) for o in sorted(state.ledger, key=lambda o: o.due) if first <= o.due <= last)
+    """The open commissions whose `due` is on days `first` to `last`, and the rings whose last day is, by day; within a
+    day commissions in ledger order, then rings in wall order."""
+    owed = [Due(o.due, "commission", o.visit) for o in state.ledger]
+    rings = [Due(holds_through(h), "ring", h.ring) for h in state.wall]
+    return tuple(d for d in sorted(owed + rings, key=lambda d: (d.day, d.kind != "commission")) if first <= d.day <= last)
 
 
 def preview_wait(state: State, world: World, target: str) -> WaitPreview:
@@ -54,7 +61,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     if visits.played_between(world, state.day, arrival):
         raise Refused("played_day_between")
     gone = visits.let_go_day(state, world)
-    if passes(visits.expire(enter(gone, calendar, arrival, Slot.MORNING), world), world):
+    if passes(dawn(enter(gone, calendar, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
                        due_on(gone, state.day, arrival - 1))

@@ -15,6 +15,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
+    Renew(ring, charms)  ("renew", {"ring": str, "charms": [str, ...]}): renew a slack ring on the back-room wall at
+                 night, `charms[i]` at place i, and tie it off (`back_room/renewal.py`).
     Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
                  offers, by its `outcome` id (`counter/ask.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
@@ -75,6 +77,12 @@ class Thread:
 
 
 @dataclass(frozen=True)
+class Renew:
+    ring: str
+    charms: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Name:
     name: str
     gender: str
@@ -86,7 +94,7 @@ class Choose:
     pick: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Name | Choose
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose
 type Payload = dict[str, object]
 
 
@@ -110,6 +118,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "hand_over", {"visit": visit}
         case Thread(visit=visit, charms=charms):
             return "thread", {"visit": visit, "charms": list(charms)}
+        case Renew(ring=ring, charms=charms):
+            return "renew", {"ring": ring, "charms": list(charms)}
         case Name(name=name, gender=gender):
             return "name", {"name": name, "gender": gender}
         case Choose(visit=visit, pick=pick):
@@ -183,6 +193,10 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "charms"}:
             raise Refused("bad_payload")
         return Thread(_str(payload, "visit"), _strs(payload, "charms"))
+    if kind == "renew":
+        if set(payload) != {"ring", "charms"}:
+            raise Refused("bad_payload")
+        return Renew(_str(payload, "ring"), _strs(payload, "charms"))
     if kind == "name":
         if set(payload) != {"name", "gender"}:
             raise Refused("bad_payload")

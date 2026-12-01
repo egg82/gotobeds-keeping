@@ -1,7 +1,7 @@
 """One command attempted, with every invariant its preview carries checked against what the engine then did."""
 
 from gotobeds_app.engine import (
-    Command, EndSlot, Make, Refused, State, Thread, WaitFor, World, apply, makeable, preview_end_slot, waitable,
+    Command, EndSlot, Make, Refused, Renew, State, Thread, WaitFor, World, apply, makeable, preview_end_slot, waitable,
 )
 
 from .dates import check_end_slot_date, check_wait_dates
@@ -61,7 +61,7 @@ def _make(state: State, command: Make, world: World) -> tuple[State | None, list
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
-    the recipe `makeable` listed; a `Thread` against the night's work `night_work` listed; an `EndSlot` that skips days
+    the recipe `makeable` listed; a `Thread` or `Renew` against the night's work `night_work` or `renewals` listed; an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`)."""
     after, found = _checked(state, command, world)
@@ -76,7 +76,7 @@ def _checked(state: State, command: Command, world: World) -> tuple[State | None
             return _wait_for(state, command, world)
         case Make():
             return _make(state, command, world)
-        case Thread():
+        case Thread() | Renew():
             return attempt_thread(state, command, world)
         case _:
             return _plain(state, command, world)

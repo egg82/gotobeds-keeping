@@ -1,6 +1,6 @@
 """The previews come true: the state after a committed wait or end of slot is the one the preview described."""
 
-from gotobeds_app.engine import SLOT_HOURS, EndSlotPreview, Open, Slot, State, WaitPreview, World
+from gotobeds_app.engine import SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
@@ -19,6 +19,16 @@ def _lapsed(before: State, after: State) -> list[str]:
     return [beat for beat, result in after.results[len(before.results):] if result == "none"]
 
 
+def _rings_gave_way(before: State, after: State, shown: tuple[Due, ...], invariant: str) -> list[Violation]:
+    """Exactly the rings `shown` to give way left the wall as lapsed, in order, and none still hangs past its last day."""
+    want = [d.ref for d in shown if d.kind == "ring"]
+    got = [ring for ring, how in after.released[len(before.released):] if how == "lapsed"]
+    found = [] if got == want else [Violation(invariant, f"{len(want)} rings previewed to give way {want}, {got} did")]
+    if any(holds_through(h) < after.day for h in after.wall):
+        found.append(Violation(invariant, "a ring past its last day still hangs on the wall"))
+    return found
+
+
 def check_wait(before: State, after: State, preview: WaitPreview, world: World) -> list[Violation]:
     """`after` is what `preview` said `WaitFor` would do from `before`: the arrival morning entered, and exactly the
     commissions the preview said fall due have lapsed and left the ledger."""
@@ -28,7 +38,7 @@ def check_wait(before: State, after: State, preview: WaitPreview, world: World) 
         found.append(Violation(WAIT_PREVIEW, f"{len(due)} previewed to fall due {due}, lapsed {sorted(_lapsed(before, after))}"))
     if any(o.due < after.day for o in after.ledger):
         found.append(Violation(WAIT_PREVIEW, "a commission past its day is still on the ledger"))
-    return found
+    return found + _rings_gave_way(before, after, preview.due, WAIT_PREVIEW)
 
 
 def _expected_results(preview: EndSlotPreview) -> list[tuple[str, str]]:
@@ -44,11 +54,12 @@ def check_end_slot(before: State, after: State, preview: EndSlotPreview, world: 
     new = after.results[len(before.results):]
     if [r for r in new if r[1] != "none"] != _expected_results(preview):
         found.append(Violation(END_SLOT_PREVIEW, "the beats let go are not the previewed ones, in order"))
-    if [b for b, r in new if r == "none"] != [d.ref for d in preview.lapses]:
-        found.append(Violation(END_SLOT_PREVIEW, f"{len(preview.lapses)} commissions previewed to lapse, others did"))
+    lapses = [d.ref for d in preview.lapses if d.kind == "commission"]
+    if [b for b, r in new if r == "none"] != lapses:
+        found.append(Violation(END_SLOT_PREVIEW, f"{len(lapses)} commissions previewed to lapse, others did"))
     opened = [Open(a.beat, a.due) for a in preview.ahead if a.effect == "commission" and a.due is not None]
-    gone = {d.ref for d in preview.lapses}
+    gone = set(lapses)
     want = tuple(o for o in (*before.ledger, *opened) if o.visit not in gone)
     if after.ledger != want:
         found.append(Violation(END_SLOT_PREVIEW, "the ledger is not the previewed one"))
-    return found
+    return found + _rings_gave_way(before, after, preview.lapses, END_SLOT_PREVIEW)
