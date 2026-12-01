@@ -401,7 +401,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "diagnosis" | "trade" | "scene";
+            kind: "diagnosis" | "trade" | "ask" | "scene";
             /** Who */
             who: components["schemas"]["PersonView"][];
             /** Lines */
@@ -411,6 +411,8 @@ export interface components {
             /** Guided */
             guided: boolean | null;
             trade: components["schemas"]["TradeView"] | null;
+            /** Picks */
+            picks: components["schemas"]["PickView"][] | null;
         };
         /**
          * DayView
@@ -601,6 +603,16 @@ export interface components {
             name: string;
             /** Portrait */
             portrait: string | null;
+        };
+        /**
+         * PickView
+         * @description One of an ask visit's picks, offered before the asking is finished.
+         */
+        PickView: {
+            /** Pick */
+            pick: string;
+            /** Name */
+            name: string;
         };
         /**
          * RecipeView

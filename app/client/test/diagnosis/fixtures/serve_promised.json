@@ -94,7 +94,8 @@
     ],
     "hours": 1,
     "takeable": true
-   }
+   },
+   "picks": null
   },
   "ledger": [
    {

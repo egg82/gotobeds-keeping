@@ -1,5 +1,5 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
-// let go a trade, put a diagnosis off, carry on from a scene. A trade shows its hours before the button that spends them,
+// let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
 import type { CounterView } from '../../api';
@@ -13,12 +13,16 @@ export type Send = (kind: string, payload: Record<string, string>, control: HTML
 /** One choice: what it says, and what it does. */
 export type Spec = { label: string; command: { kind: string; payload: Record<string, string> } };
 
-/** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go. */
+/** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go; an
+ * ask offers its picks alone, in order, as the API lists them. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
   if (visit.kind === 'trade') {
     const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
     return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
+  }
+  if (visit.kind === 'ask') {
+    return (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
   }
   return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue')];
 }

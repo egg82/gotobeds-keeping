@@ -1,0 +1,192 @@
+{
+ "save_id": 20,
+ "commands": 63,
+ "day": 22,
+ "month": 2,
+ "day_of_month": 23,
+ "weekday": "monday",
+ "feast": null,
+ "village_names": [],
+ "moon": "waxing_crescent",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "bryony_keep_gran",
+  "kind": "ask",
+  "who": [
+   {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  ],
+  "lines": [
+   {
+    "id": "bryony_gran_dress",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "glad",
+    "spans": [
+     {
+      "text": "Gran's had her dress let out for the wedding. Stood on a chair an hour telling them where to pin.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "bryony_gran_church",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "I want her like that at the church. Not a day older.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "bryony_starts_asking",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "sheepish",
+    "spans": [
+     {
+      "text": "So I'm asking. Out loud, like you have to. Will you keep...",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "case": null,
+  "guided": null,
+  "trade": null,
+  "picks": [
+   {
+    "pick": "bryony_asked",
+    "name": "Let her finish"
+   },
+   {
+    "pick": "you_asked",
+    "name": "Ask for it yourself"
+   }
+  ]
+ },
+ "ledger": [],
+ "stock": [
+  {
+   "id": "bottled_stock",
+   "kind": "remedy",
+   "name": "Bottled remedies for Coldhythe",
+   "icon": "water",
+   "count": 1
+  },
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "hours": 1
+  }
+ ],
+ "wall": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "due": {
+    "day": 240,
+    "month": 9,
+    "day_of_month": 29,
+    "weekday": "tuesday",
+    "feast": {
+     "id": "michaelmas",
+     "name": "Michaelmas",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "is_due": false
+  }
+ ],
+ "night_work": [],
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "walked_into_marsh": false
+ }
+}

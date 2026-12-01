@@ -1,0 +1,200 @@
+{
+ "state": {
+  "save_id": 21,
+  "commands": 64,
+  "day": 22,
+  "month": 2,
+  "day_of_month": 23,
+  "weekday": "monday",
+  "feast": null,
+  "village_names": [],
+  "moon": "waxing_crescent",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 4,
+  "counter": null,
+  "ledger": [
+   {
+    "visit": "bryony_keep_gran",
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "due": {
+     "day": 29,
+     "month": 3,
+     "day_of_month": 2,
+     "weekday": "monday",
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_gibbous",
+     "events": [],
+     "closed": []
+    },
+    "owes": null,
+    "works": "gran",
+    "handable": false
+   }
+  ],
+  "stock": [
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
+   }
+  ],
+  "recipes": [
+   {
+    "id": "sleep_tea",
+    "makes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "hours": 1
+   }
+  ],
+  "wall": [
+   {
+    "ring": "kit",
+    "name": "Kit's keeping",
+    "asked_by": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "due": {
+     "day": 240,
+     "month": 9,
+     "day_of_month": 29,
+     "weekday": "tuesday",
+     "feast": {
+      "id": "michaelmas",
+      "name": "Michaelmas",
+      "hour": null
+     },
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "is_due": false
+   }
+  ],
+  "night_work": [
+   {
+    "visit": "bryony_keep_gran",
+    "ring": "gran",
+    "threading": "gran_keeping",
+    "due": {
+     "day": 29,
+     "month": 3,
+     "day_of_month": 2,
+     "weekday": "monday",
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_gibbous",
+     "events": [],
+     "closed": []
+    },
+    "hours": 6,
+    "years": 3,
+    "workable": false
+   }
+  ],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "bryony_asks_keep_gran",
+   "speaker": {
+    "kind": "villager",
+    "id": "bryony",
+    "name": "Bryony Teale"
+   },
+   "mood": "worried",
+   "spans": [
+    {
+     "text": "Keep Gran as she is till the wedding. There. I've said it.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "gran_button_cold",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "She gives you a button off Gran's coat. Her fingers are cold.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "meets": null
+}

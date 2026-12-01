@@ -116,3 +116,15 @@ s = at_wat_night()
 save('backroom/fixtures/night_at_wat', s.get('state'))
 save('threading/fixtures/kit_keeping', B.call('GET', '/api/threadings/kit_keeping')[1])
 save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'grass'])[1])
+
+
+def at_keep_gran():
+    s = Save()
+    while (s.get('state')['counter'] or {}).get('beat') != 'bryony_keep_gran':
+        assert s.do('end_slot')[0] == 200
+    return s
+
+
+save('ask/fixtures/keep_gran_ask', at_keep_gran().get('state'))
+save('ask/fixtures/keep_gran_bryony_asked', at_keep_gran().do('choose', visit='bryony_keep_gran', pick='bryony_asked')[1])
+save('ask/fixtures/keep_gran_you_asked', at_keep_gran().do('choose', visit='bryony_keep_gran', pick='you_asked')[1])

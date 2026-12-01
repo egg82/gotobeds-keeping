@@ -42,22 +42,33 @@ class TradeView(BaseModel):
     """A `trade` command would be accepted now: the shop holds one of `wants` and the slot has the hours."""
 
 
+class PickView(BaseModel):
+    """One of an ask visit's picks, offered before the asking is finished."""
+
+    pick: str
+    """What a `choose` command names as `pick`."""
+    name: str
+
+
 class CounterView(BaseModel):
     """The beat at the counter: a visit or a scene, and what to show of it now."""
 
     beat: str
     """The visit or scene id: what `serve` and `trade` name as `visit` for a visit."""
-    kind: Literal["diagnosis", "trade", "scene"]
+    kind: Literal["diagnosis", "trade", "ask", "scene"]
     who: list[PersonView]
     """Who is there: the visit's villager, or a scene's cast."""
     lines: list[LineView]
-    """The lines to show now, in order: a diagnosis visit's opening then request, a trade's opening, a scene's lines."""
+    """The lines to show now, in order: a diagnosis visit's opening then request, a trade's or ask's opening, a scene's
+    lines."""
     case: str | None
     """A diagnosis visit's case id, for `GET /api/cases/{case_id}`; None for any other beat."""
     guided: bool | None
     """A diagnosis visit's `guided` flag (its request links to the table); None for any other beat."""
     trade: TradeView | None
     """A trade visit's offer; None for any other beat."""
+    picks: list[PickView] | None
+    """An ask visit's picks, in order, each taken by a `choose` command; None for any other beat."""
 
 
 class LedgerView(BaseModel):
@@ -106,12 +117,16 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None)
+                           lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
+                           picks=None)
     diagnosis = visit.kind == "diagnosis"
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
-    return CounterView(beat=beat, kind="diagnosis" if diagnosis else "trade", who=[person(content, visit.villager)],
+    picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks] if visit.kind == "ask" else None
+    trade = trade_view(state, world, visit) if visit.kind == "trade" else None
+    kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
+    return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
-                       guided=visit.guided if diagnosis else None, trade=None if diagnosis else trade_view(state, world, visit))
+                       guided=visit.guided if diagnosis else None, trade=trade, picks=picks)
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
@@ -135,11 +150,15 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
     the visit or of a `hand_over`, or of the diagnosis whose promised threading a `thread` did; a `serve` that leaves
     the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
-    unchanged line (meeting nothing); any other says nothing."""
+    unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; any other says nothing."""
     if isinstance(command, engine.Thread):
         entry = next(o for o in before.ledger if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
         return [line_view(world.content, reply.line, after)], reply.meets
+    if isinstance(command, engine.Choose):
+        visit = next(v for v in world.content.visits if v.id == command.visit)
+        pick = next(p for p in visit.picks if p.outcome == command.pick)
+        return [line_view(world.content, ln, after) for ln in pick.lines], None
     if isinstance(command, engine.Make):
         recipe = next(r for r in world.content.recipes if r.id == command.recipe)
         line = recipe.unchanged if engine.stopped(world, recipe) else None
