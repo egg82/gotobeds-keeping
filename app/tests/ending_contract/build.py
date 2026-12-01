@@ -1,0 +1,79 @@
+"""A small world for the ending rule: four patrons `a`, `b`, `c`, `d` (and a regular `r`), each with a way's page whose
+finishing piece `<p>_end` is written once beat `<p>_offer` is seen, and the endings: one per patron, the mixes `a`+`b`
+and `a`+`c`, The shop, Spread thin and Everyone else is all right, decided on day 10. A state is built directly by
+`on`: the engine derives every ending fact from it."""
+from dataclasses import replace
+from typing import Any
+
+from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Slot, State, Visit, World, calendar_from_data,
+                                 endings_from_data, grimoire_from_data, villager_from_data)
+
+PATRONS = ("a", "b", "c", "d")
+DAY = 10
+ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [
+    *({"id": f"{p}_own", "kind": "patron", "patrons": [p], "source": "draft"} for p in PATRONS),
+    {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "source": "draft"},
+    {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "source": "draft"},
+    {"id": "shop", "kind": "shop", "patrons": [], "source": "draft"},
+    {"id": "thin", "kind": "spread_thin", "patrons": [], "source": "draft"},
+    {"id": "all_right", "kind": "everyone_else", "patrons": [], "source": "draft"},
+]}
+
+
+def _entry(p: str, piece: str, finishes: bool = False) -> dict[str, object]:
+    out: dict[str, object] = {"id": f"{p}_{piece}", "about": {"way": p}, "hand": "mine", "kind": "fact", "text": "t",
+                              "learned": {"beat": f"{p}_{piece}_beat", "is": ["seen"]}, "source": "draft"}
+    return {**out, "finishes": True} if finishes else out
+
+
+GRIMOIRE = {"tags": [], "entries": [e for p in PATRONS for e in (_entry(p, "start"), _entry(p, "end", True))]}
+
+
+def _reply(meets: str, releases: str | None = None, credits: str | None = None) -> Reply:
+    return Reply(meets, "l", releases=releases, credits=credits)
+
+
+def _visit(id: str, villager: str, **replies: Reply) -> Visit:
+    return Visit(id, villager, "diagnosis", (), "case", ("q",), replies, False, 3, (), (), "draft")
+
+
+VISITS = (
+    _visit("a_ill", "a", cured=_reply("real_problem"), asked=_reply("request"), freed=_reply("real_problem", releases="rel")),
+    _visit("r_gran", "r", undone=_reply("real_problem", credits="b", releases="gran_rel")),
+    _visit("r_cold", "r", cured=_reply("real_problem")),
+)
+
+
+class Rel:
+    """A releasing whose every unthreading records `outcome`."""
+
+    def __init__(self, outcome: str) -> None:
+        self.outcome = outcome
+        self.ring = "ring"
+
+    def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
+        return Released(self.outcome, False)
+
+
+def calendar_data() -> dict[str, object]:
+    return {"first_day": "2026-02-02", "feasts": [], "events": [], "moon": {"source": "test almanac", "phases": []}}
+
+
+def world(endings: dict[str, Any] | None = ENDINGS) -> World:
+    villagers = tuple(villager_from_data({"id": p, "name": p, "role": "patron", "source": "draft"}) for p in PATRONS)
+    content = replace(NO_CONTENT, villagers=(*villagers, villager_from_data({"id": "r", "name": "r", "role": "regular",
+                                                                            "source": "draft"})),
+                      visits=VISITS, grimoire=grimoire_from_data(GRIMOIRE),
+                      endings=None if endings is None else endings_from_data(endings))
+    return World(calendar_from_data(calendar_data()), content, releases={"rel": Rel("let_out"), "gran_rel": Rel("gran_free")})
+
+
+def on(day: int = DAY, trust: dict[str, int] | None = None, finished: dict[str, int] | None = None,
+       started: tuple[str, ...] = (), workings: tuple[str, ...] = ("keeping",), slept: int = 0,
+       results: tuple[tuple[str, str], ...] = ()) -> State:
+    """A state on `day`: `trust` per patron, each way in `finished` finished on that day, each in `started` with its
+    first piece written, one working of each kind in `workings` (night 1), `slept` mornings slept through."""
+    learned = (*((f"{p}_start", 1) for p in started), *((f"{p}_end", d) for p, d in (finished or {}).items()))
+    return State(seed=0, day=day, slot=Slot.MORNING, hours_left=4, turn=0, trust=tuple(sorted((trust or {}).items())),
+                 learned=learned, workings=tuple((1, k) for k in workings), slept=tuple(range(2, 2 + slept)),
+                 results=results)

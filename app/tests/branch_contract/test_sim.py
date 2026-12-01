@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -24,9 +24,14 @@ def _riders() -> set[str]:
     return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step})
 
 
+def _on_ending() -> set[str]:
+    """Beats waiting on an ending: no run is steered toward one, so the branch check names them not checked."""
+    return {s.id for s in library().content.scenes if s.when is not None and any(c.ending for c in s.when.conditions)}
+
+
 def _named() -> set[tuple[str, str]]:
     beats = (*library().content.scenes, *library().content.visits)
-    return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders()
+    return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders() | _on_ending()
             for c in b.when.conditions for x in c.states}
 
 
@@ -34,7 +39,13 @@ GATED = sorted({beat for beat, _, _ in gated(library().world())})
 
 
 def test_every_shipped_when_is_on_a_placed_beat():
-    assert GATED and set(GATED) == {beat for beat, _ in _named()}
+    assert GATED and set(GATED) == {beat for beat, _ in _named()} | _on_ending()
+
+
+def test_the_beats_on_an_ending_are_named_not_checked():
+    assert _on_ending()
+    assert check_branches(library(), frozenset(_on_ending())) == ()
+    assert ENDING_UNSTEERED in NOT_CHECKED
 
 
 def test_the_assessor_scenes_are_named_not_checked():

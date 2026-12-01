@@ -11,6 +11,7 @@ from .figure import Figure
 from .idle import Idle
 from .shelves import Shelf
 from .model_saltcote import Saltcote
+from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
@@ -290,3 +291,5 @@ class Content:
     """What a wait in the front room says; None: it says nothing."""
     shelves: tuple[Shelf, ...] = ()
     """The front room's arranging shelves; empty: there are none."""
+    endings: Endings | None = None
+    """Which ending each patron, pair or kind has, and the day one is decided; None: no ending is reached."""

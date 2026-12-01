@@ -1,0 +1,16 @@
+{
+  "day": 283,
+  "endings": [
+    {"id": "nine_nights", "kind": "patron", "patrons": ["bryony"], "source": "bible"},
+    {"id": "honest_prices", "kind": "patron", "patrons": ["wat"], "source": "bible"},
+    {"id": "something_new", "kind": "patron", "patrons": ["abner"], "source": "bible"},
+    {"id": "sent_home", "kind": "patron", "patrons": ["lettice"], "source": "bible"},
+    {"id": "the_broker", "kind": "mix", "patrons": ["wat", "abner"], "source": "bible"},
+    {"id": "led_home", "kind": "mix", "patrons": ["bryony", "lettice"], "source": "bible"},
+    {"id": "boots_that_fit", "kind": "mix", "patrons": ["bryony", "wat"], "source": "bible"},
+    {"id": "the_shop", "kind": "shop", "patrons": [], "source": "bible"},
+    {"id": "spread_thin", "kind": "spread_thin", "patrons": [], "source": "bible"},
+    {"id": "everyone_else", "kind": "everyone_else", "patrons": [], "source": "bible"}
+  ],
+  "source": "bible"
+}

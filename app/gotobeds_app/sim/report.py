@@ -62,6 +62,6 @@ def print_run(run: Run) -> None:
               years=years_spent(run.state),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
               minutes=out.minutes, ebba_post=post_on(run.state, run.state.day),
-              ebba_post_martinmas="-" if out.martinmas_post is None else out.martinmas_post, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
+              ebba_post_martinmas="-" if out.martinmas_post is None else out.martinmas_post, ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:
         print_failure(failure)

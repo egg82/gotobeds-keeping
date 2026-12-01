@@ -63,5 +63,11 @@
   {"id": "lettice_cobb_gossip", "cast": ["lettice"], "lines": ["lettice_cobb_dinner", "cobb_count_recalled", "lettice_cobb_never"], "when": {"trust": "lettice", "is": ["even", "close"]}, "source": "design"},
   {"id": "lettice_cobb_late", "cast": ["lettice"], "lines": ["lettice_cobb_late", "cobb_count_recalled"], "when": [{"trust": "lettice", "is": ["wary"]}, {"beat": "lettice_cobb_gossip", "is": ["unmet"]}], "source": "design"},
   {"id": "ivy_cant_picture", "cast": ["ivy"], "lines": ["ivy_in_with_eggs", "ivy_cant_picture", "ivy_mornings_easier"], "when": {"beat": "lettice_forget", "is": ["brother_burnt"]}, "source": "bible"},
-  {"id": "lettice_offers_cups", "cast": ["lettice"], "lines": ["lettice_brings_cups", "lettice_two_cups", "lettice_cups_price"], "when": {"trust": "lettice", "is": ["close"]}, "source": "bible"}
+  {"id": "lettice_offers_cups", "cast": ["lettice"], "lines": ["lettice_brings_cups", "lettice_two_cups", "lettice_cups_price"], "when": {"trust": "lettice", "is": ["close"]}, "source": "bible"},
+  {"id": "shop_last_morning", "cast": [], "lines": ["shop_linctus", "shop_clean_report", "shop_milk_sours"], "when": {"ending": "the_shop", "is": ["few", "some", "many"]}, "source": "bible"},
+  {"id": "shop_few", "cast": [], "lines": ["shop_few_in"], "when": {"ending": "the_shop", "is": ["few"]}, "source": "bible"},
+  {"id": "shop_some", "cast": [], "lines": ["shop_some_in"], "when": {"ending": "the_shop", "is": ["some"]}, "source": "bible"},
+  {"id": "shop_many", "cast": [], "lines": ["shop_many_in"], "when": {"ending": "the_shop", "is": ["many"]}, "source": "bible"},
+  {"id": "shop_kit_saltcote", "cast": ["wat"], "lines": ["shop_wat_window"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "wat_kit_cough", "is": ["kit_to_saltcote"]}], "source": "draft"},
+  {"id": "shop_new_label", "cast": [], "lines": ["shop_ebba_held", "shop_whole", "shop_new_label"], "when": {"ending": "the_shop", "is": ["few", "some", "many"]}, "source": "bible"}
 ]

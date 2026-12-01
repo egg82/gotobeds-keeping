@@ -4,8 +4,8 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, Wait, World, level_now,
-                                 post_on, sealed_nights, vignette)
+from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, Wait, World, ending,
+                                 level_now, post_on, promises_kept, sealed_nights, vignette)
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -52,6 +52,9 @@ class Readout:
     martinmas_post: int | None = None
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
+    ending: str | None = None
+    """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`ending/`); None
+    when it never reached one."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -59,6 +62,9 @@ class Readout:
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
+        reached = ending(state, world) if self.ending is None else None
+        if reached is not None:
+            self.ending = f"{reached.id}:{reached.colouring}:kept={promises_kept(state, world)}"
 
     def record(self, before: State, after: State, world: World, command: Command) -> None:
         kinds = {v.id: v.kind for v in world.content.visits}

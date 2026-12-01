@@ -230,9 +230,8 @@ reports, per working, how often it is used and the longest gap between uses, as 
 ## Per-patron trust, no global meter
 
 Each of the four patrons keeps their own trust in the shopkeeper. Whoever trusts the shopkeeper most at the end decides
-the ending; what else the ending reads (each patron's progress through Ebba's notes, the kinds of working used, when a
-mixed ending plays) is the story bible's, and is carried here when the ending is built. Neglect changes what a patron
-says but never takes earned trust away.
+the ending, among the patrons whose way is finished; the rest of the rule is "The patron who trusts you most picks the
+ending". Neglect changes what a patron says but never takes earned trust away.
 
 Superseded 2026-11-30: this section said "count" and "the patron served most"; the story bible names it trust and
 gives the ending more to read.
@@ -318,6 +317,58 @@ about reach, never a guess.
   and a missed visit has a later one that makes up for it; a finished page can keep a blank line.
 - **Rejected:** working out whether every way can be finished together. Which ways to give up is the player's choice;
   each page tells the truth about its own way.
+
+## The patron who trusts you most picks the ending
+
+The ending is decided on Martinmas, day 283, where `docs/year.md` puts "The ending", and is derived from the save, never
+stored (`app/gotobeds_app/engine/ending/`). The bible does not say what ends the year; Martinmas is the smallest call, since
+no patron visit is placed after it (design call on #104). Before that day no ending is reached. The rule, first that
+applies (story bible, Story tab, "Endings"):
+
+1. **The shop**: the back room was never opened, so the save has no working.
+2. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
+   problem concluded meeting it. A regular's visit whose real-problem reply credits a patron counts as that patron's
+   (Gran's releasing is Bryony's), and a releasing counts by its case's outcome. A visit that never came asks nothing.
+3. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
+   "started ways" asks nothing more.
+4. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
+   content order), and the second the most trusted of the others (ties to content order). When the second's trust is at
+   least three-quarters of the top's and the pair has a mixed ending, the mix plays; otherwise the top patron's ending
+   plays with the second at the door. The second's way need not be finished, since the bible's rule names only trust.
+
+**Colouring.** Every ending but The shop is coloured by the cost paid most often: years (each keeping or calling back
+paid, renewals included), sleep (each morning slept through) or memories (each forgetting), ties in that order. It
+counts payments, not units, because a forgetting burns several memories at once. At most `LIGHT_MOST` payments in all
+gives the light version. The shop is coloured by promises kept at the counter, the diagnosis and ask visits concluded
+there with one of their outcomes: few, some or many customers on the last morning. Every threshold is a placeholder the
+simulator reads out.
+
+**One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
+(`{"ending": "the_shop", "is": ["few"]}`), and a listed `when` adds the other conditions, so each thing the endings
+must react to is already readable:
+
+- what was asked of each patron, through a `when` on `terms` (design ruling on #96);
+- Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
+  #98). No ending plays after the next April's count, so none shows the number;
+- Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
+  count's `agnes` child stands;
+- Abner's day-276 offers turned down, through that visit standing `declined` once declining is on main (#87).
+
+A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
+`story/endings.json` names each patron's ending, each pair's mix and the three other kinds once each. The simulator
+reads out each run's ending and fails one that changes once reached or breaks the rule (The shop with a working done,
+Spread thin with a way finished, a patron's ending with no finished way, or its own patron at the door). No run is
+steered to an ending, so the scenes waiting on one are named as not checked.
+
+The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
+on time), its customers by colouring, Wat at the window if Kit went to Saltcote, and a new label in the shopkeeper's
+hand beside Ebba's. Each other ending fills the slot in its own issue. Not built yet: a `when` on the patron at the door
+(the ending carries `door`), the calendar closure keyed to an ending, which Nine nights switches on, and what follows
+the last scene.
+
+- **Rejected:** a stored ending. It follows from the save, as a way's reach does.
+- **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
+  condition a `when` can name.
 
 ## A name on Ebba's list is written once, and the water mark moves
 
@@ -506,9 +557,10 @@ counted standing whose walk home did. Cobb counts on Thursday 23 April, the day 
 that day's plaque; were the day unplayed, it would land on the next played day's, the way his other unplayed visits do.
 
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
-sent to Saltcote adds one to the count the endings read (#104): that is Wat's fourth visit's result, `kit_to_saltcote`,
-which leaves this year's count alone. If she lives to the second winter, which falls after
-Martinmas, she knits the shopkeeper a scarf and the endings show it (#104; Nine nights is the ending that plays after
+sent to Saltcote adds one to next April's count: that is Wat's fourth visit's result, `kit_to_saltcote`,
+which leaves this year's count alone, and an ending's scene reads it through a `when` ("The patron who trusts you most
+picks the ending"). If she lives to the second winter, which falls after
+Martinmas, she knits the shopkeeper a scarf and the endings show it (Nine nights is the ending that plays after
 that winter). If she died, Bryony brings the scarf half-finished in the autumn, riding along on a played day. Both key
 on the count's `agnes` child, who stands exactly while Nan lives.
 
