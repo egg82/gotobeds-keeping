@@ -15,7 +15,8 @@ Otherwise it spends those hours and takes every input from stock, recording each
 first time and the recipe on `State.tried` (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
-says (`stopped` is true). A make that makes a remedy counts in `State.made`. Whether it is stopped keys on the `kept` field alone.
+says (`stopped` is true). A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
+the first-make hours, since forgetting reset the count. Whether it is stopped keys on the `kept` field alone.
 """
 
 from dataclasses import replace
@@ -48,9 +49,12 @@ def hours_now(state: State, recipe: Recipe) -> int:
 
 
 def _mastered(state: State, recipe: Recipe) -> State:
+    """`state` with the recipe made once more and the latest make; a forgotten recipe made again is relearned."""
     counts = dict(state.made)
     counts[recipe.id] = counts.get(recipe.id, 0) + 1
-    return replace(state, made=tuple(sorted(counts.items())))
+    return replace(state, made=tuple(sorted(counts.items())),
+                   last_made=(*(r for r in state.last_made if r != recipe.id), recipe.id),
+                   forgotten=tuple(r for r in state.forgotten if r != recipe.id))
 
 
 def stopped(world: World, recipe: Recipe) -> bool:

@@ -76,6 +76,8 @@ class State:
     made: tuple[tuple[str, int], ...] = ()
     """How many times each recipe has been made, as (recipe id, count) pairs sorted by id; never made is absent
     (`make.py`). A make that stops on a kept input does not count."""
+    last_made: tuple[str, ...] = ()
+    """The recipes made, oldest make first: a recipe sits at its latest make (`make.py`); forgetting takes it out."""
     wall: tuple[Hung, ...] = ()
     """The rings on the back-room wall, in the order they were hung (`back_room/wall.py`)."""
     asked: tuple[tuple[str, str], ...] = ()
@@ -90,6 +92,9 @@ class State:
     slept: tuple[int, ...] = ()
     """Each day whose morning the shopkeeper sleeps through, paid for a releasing the night before, in order: that
     morning is shut, as a slot the calendar closes is (`slots.py`), and its beats come in the afternoon instead."""
+    forgotten: tuple[str, ...] = ()
+    """The recipes whose memory the shopkeeper has spent, in order: each one a blank jar label until it is made again,
+    at its first-make hours (`standing/costs.py`, `make.py`)."""
 
     name: str | None = None
     """The player's own name, set once by the save's first command (`standing/you.py`); None until then."""

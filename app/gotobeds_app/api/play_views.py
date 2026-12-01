@@ -7,8 +7,8 @@ from pydantic import BaseModel
 
 from .. import engine
 from .views.sourcing import SourcingView, sourcing_view
-from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, TrustView, costs_view, night_work_view,
-                              release_work_view, trust_view, wall_view)
+from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, StayUpView, TrustView, costs_view,
+                              night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view
@@ -108,6 +108,8 @@ class StateView(BaseModel):
     release_work: list[ReleaseWorkView]
     """The commissions owed a releasing, in ledger order, each with its hours, the morning it sleeps through and who comes
     later for it, and whether it can be done now."""
+    stay_up: StayUpView | None
+    """Staying up the night, with what it buys and costs; present at night only."""
     trust: list[TrustView]
     """Each patron's trust, in content order."""
     costs: CostsView
@@ -158,8 +160,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
-                     release_work=release_work_view(state, world), trust=trust_view(state, world),
-                     costs=costs_view(state),
+                     release_work=release_work_view(state, world), stay_up=stay_up_view(state, world), trust=trust_view(state, world),
+                     costs=costs_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      offered_wait=offered_wait(state, world))

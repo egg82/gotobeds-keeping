@@ -8,8 +8,9 @@ from .counter.ask import choose
 from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
-from .commands import (Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Unthread,
-                       Wait, WaitFor)
+from .back_room.stay_up import stay_up
+from .commands import (Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
+                       Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
@@ -73,6 +74,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = source(state, world, command)
         case Unthread():
             after = unthread(state, world, command)
+        case StayUp():
+            after = stay_up(state, world)
     return write(replace(after, turn=state.turn + 1), world)
 
 

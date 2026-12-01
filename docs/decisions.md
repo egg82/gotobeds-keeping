@@ -216,8 +216,18 @@ Nights are the scarce thing; each working's price lands where the player can't i
   and the mirror, and buying the same tonic as Bryony.
 - **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
   works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
-  player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30).
-- **Memories** (a forgetting): each one blanks a jar label, and that remedy can't be made until it is relearned.
+  player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30). A stay-up is offered at night, once a night, buying a
+  night slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
+  morning would pay twice. The morning then passes as a releasing's does.
+- **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
+  and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
+  forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
+  the real bite. It is relearned by making it again, at its first-make hours and with its inputs; no timer, no visit
+  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
+- **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's blank labels along the back of the counter,
+  always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
+  later at every hour: candle lit earlier and burnt lower, the window darker. The scene clock never shifts and visits
+  keep their slots; "four in the morning" is the ending's last scene.
 
 A single patron's way asks for about four to six keepings and callings back; saying yes to every patron asks for about
 nine to eleven, and reaches the limit around the seventh or eighth. These are starting numbers: the simulator tunes

@@ -23,6 +23,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  (`supply/source.py`).
     Unthread(visit, charms)  ("unthread", {"visit": str, "charms": [str, ...]}): release the keeping a commission owes
                  at night, taking `charms` off in that order, and unthread it (`back_room/release.py`).
+    StayUp()     ("stay_up", {}): stay up the night for another night's hours, paid by tomorrow's morning
+                 (`back_room/stay_up.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -109,8 +111,13 @@ class Unthread:
     charms: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class StayUp:
+    pass
+
+
 type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread)
+                | Unthread | StayUp)
 type Payload = dict[str, object]
 
 
@@ -144,6 +151,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "source", {"sourcing": sourcing}
         case Unthread(visit=visit, charms=charms):
             return "unthread", {"visit": visit, "charms": list(charms)}
+        case StayUp():
+            return "stay_up", {}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -233,4 +242,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "charms"}:
             raise Refused("bad_payload")
         return Unthread(_str(payload, "visit"), _strs(payload, "charms"))
+    if kind == "stay_up":
+        if payload:
+            raise Refused("bad_payload")
+        return StayUp()
     raise Refused("unknown_command")

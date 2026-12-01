@@ -35,6 +35,8 @@ class RecipeView(BaseModel):
     makes: CounterRemedyView
     inputs: list[InputView]
     """In the recipe's order."""
+    forgotten: bool
+    """Its memory is spent: its label on Ebba's jar is blank until it is made again, which costs `hours` as at the first make."""
     hours: int
     """Hours of the slot `make` spends: stated before the player commits, and exactly what it costs now (it falls as the
     recipe is made more often)."""
@@ -56,7 +58,7 @@ def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
 def recipes_view(state: engine.State, world: engine.World) -> list[RecipeView]:
     ingredients = {i.id: i for i in world.content.ingredients}
     remedies = {r.id: r for r in world.content.remedies}
-    return [RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r),
+    return [RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r), forgotten=r.id in state.forgotten,
                        inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
                                          count=n) for x, n in r.inputs])
             for r in engine.makeable(state, world)]
