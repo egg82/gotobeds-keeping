@@ -1,0 +1,178 @@
+{
+ "meets": null,
+ "passed": [],
+ "said": [
+  {
+   "id": "bryony_promised_sleep_tea",
+   "mood": "sheepish",
+   "spans": [
+    {
+     "cue": null,
+     "points_at": [],
+     "text": "Sleep tea? It was Gran I came about."
+    }
+   ],
+   "speaker": {
+    "id": "bryony",
+    "kind": "villager",
+    "name": "Bryony Teale"
+   }
+  }
+ ],
+ "state": {
+  "commands": 1,
+  "counter": {
+   "beat": "wilf_eels",
+   "case": null,
+   "guided": null,
+   "kind": "trade",
+   "lines": [
+    {
+     "id": "wilf_eels_on_step",
+     "mood": "glad",
+     "spans": [
+      {
+       "cue": null,
+       "points_at": [],
+       "text": "Got you eels. Pail's on the step."
+      }
+     ],
+     "speaker": {
+      "id": "wilf",
+      "kind": "villager",
+      "name": "Wilf Saberton"
+     }
+    },
+    {
+     "id": "wilf_eels_cold",
+     "mood": "neutral",
+     "spans": [
+      {
+       "cue": null,
+       "points_at": [],
+       "text": "From my trap by Thew's. They come up cold. Won't die, neither."
+      }
+     ],
+     "speaker": {
+      "id": "wilf",
+      "kind": "villager",
+      "name": "Wilf Saberton"
+     }
+    },
+    {
+     "id": "wilf_wants_salve",
+     "mood": "sheepish",
+     "spans": [
+      {
+       "cue": null,
+       "points_at": [],
+       "text": "Swap you for some salve? The reeds have cut me up."
+      }
+     ],
+     "speaker": {
+      "id": "wilf",
+      "kind": "villager",
+      "name": "Wilf Saberton"
+     }
+    }
+   ],
+   "trade": {
+    "hours": 1,
+    "offers": [
+     {
+      "icon": "fish",
+      "id": "cold_eel",
+      "name": "Eel"
+     }
+    ],
+    "takeable": true,
+    "wants": [
+     {
+      "id": "reed_salve",
+      "name": "Salve for reed cuts"
+     }
+    ]
+   },
+   "who": [
+    {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    }
+   ]
+  },
+  "day": 1,
+  "day_of_month": 2,
+  "feast": {
+   "hour": null,
+   "id": "candlemas",
+   "name": "Candlemas"
+  },
+  "hours_left": 4,
+  "ledger": [
+   {
+    "due": {
+     "closed": [],
+     "day": 13,
+     "day_of_month": 14,
+     "events": [
+      {
+       "hour": null,
+       "id": "chalk",
+       "name": "The chalk"
+      }
+     ],
+     "feast": null,
+     "month": 2,
+     "moon": "waning_crescent",
+     "village_names": [
+      "Chalk"
+     ],
+     "weekday": "saturday"
+    },
+    "handable": false,
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "visit": "bryony_gran_tired"
+   }
+  ],
+  "month": 2,
+  "moon": "waning_gibbous",
+  "recipes": [],
+  "save_id": 2,
+  "slot": "morning",
+  "slot_closed": false,
+  "stock": [
+   {
+    "count": 1,
+    "icon": null,
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   {
+    "count": 1,
+    "icon": null,
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts"
+   },
+   {
+    "count": 1,
+    "icon": "valerian",
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian"
+   }
+  ],
+  "village_names": [],
+  "weekday": "monday"
+ }
+}

@@ -6,11 +6,12 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Due, EndSlot, EndSlotPreview, Open, Slot, State, Wait, WaitFor, Waitable, World, apply, new_game, preview_end_slot,
-    preview_wait, waitable,
+    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Slot, State, Trade, Wait, WaitFor, Waitable, World, apply,
+    makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
 )
 from gotobeds_app.sim import Failure, Violation, check_cases, play
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
+from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from gotobeds_app.sim.replay import check_replay
 from tests.sim_contract.lib import day_one_world, library
@@ -115,3 +116,34 @@ def test_a_waitable_listing_that_disagrees_with_the_engine_fails_a_run(monkeypat
     monkeypatch.setattr("gotobeds_app.sim.step.waitable", lying)
     found = [f for seed in range(1, 12) for f in play(library(), seed, "diligent", 8).failures]
     assert found and {f.violation.invariant for f in found} == {"waitable_listing"}
+
+
+def _made(log: tuple[Command, ...], recipe: str) -> tuple[State, State, Recipe, World]:
+    world = library().world()
+    before = replay(1, log, world)
+    shown = next(r for r in makeable(before, world) if r.id == recipe)
+    return before, apply(before, Make(recipe), world), shown, world
+
+
+def test_a_make_that_spends_other_hours_than_shown_goes_red():
+    before, after, shown, world = _made((EndSlot(),), "sleep_tea")
+    assert check_make(before, after, shown, world) == []
+    assert check_make(before, after, replace(shown, hours=shown.hours + 1), world)
+    assert check_make(before, replace(after, stock=before.stock), shown, world)
+
+
+def test_a_make_that_changes_a_kept_input_goes_red():
+    day_two = (Next(), Trade("wilf_eels"), EndSlot(), EndSlot(), EndSlot(), Trade("josiah_cart"), EndSlot())
+    before, after, shown, world = _made(day_two, "salt_eel")
+    assert after.held("cold_eel") == 1 and check_make(before, after, shown, world) == []
+    eaten = tuple((k, n) for k, n in after.stock if k != "cold_eel")
+    assert check_make(before, replace(after, stock=eaten), shown, world)
+
+
+def test_a_make_listed_with_the_wrong_hours_fails_a_run(monkeypatch: pytest.MonkeyPatch):
+    def wrong(state: State, world: World) -> tuple[Recipe, ...]:
+        return tuple(replace(r, hours=r.hours + 1) for r in makeable(state, world))
+    monkeypatch.setattr("gotobeds_app.sim.step.makeable", wrong)
+    run = play(library(), 1, "diligent", 8)
+    assert [f.violation.invariant for f in run.failures] == ["make_shown"]
+    assert isinstance(run.failures[0].log[-1], Make)

@@ -4,7 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import State, World
+from gotobeds_app.engine import Command, HandOver, Make, Serve, State, World
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -26,6 +26,10 @@ class Readout:
     """Per day, the beats concluded by kind (`diagnosis`, `trade`, `scene`), the day they concluded on."""
     diagnoses: int = 0
     """Minigames played: diagnoses served."""
+    makes: int = 0
+    """Remedies made (or tried on a kept input) at the counter."""
+    hand_overs: int = 0
+    """Owed remedies handed over."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
     minutes: float = 0.0
@@ -34,7 +38,7 @@ class Readout:
         if any(d.day == state.day for d in world.content.days.played):
             self.played_days.add(state.day)
 
-    def record(self, before: State, after: State, world: World, served: bool) -> None:
+    def record(self, before: State, after: State, world: World, command: Command) -> None:
         kinds = {v.id: v.kind for v in world.content.visits}
         for beat, result in after.results[len(before.results):]:
             if result == "none":
@@ -42,7 +46,9 @@ class Readout:
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
             self.minutes += _MINUTES.get(result, MINUTES_DIAGNOSIS)
-        self.diagnoses += served
+        self.diagnoses += isinstance(command, Serve)
+        self.makes += isinstance(command, Make)
+        self.hand_overs += isinstance(command, HandOver)
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()

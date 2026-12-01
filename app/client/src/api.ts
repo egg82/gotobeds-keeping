@@ -18,6 +18,8 @@ export type CaseView = components['schemas']['CaseView'];
 export type AheadView = components['schemas']['AheadView'];
 export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
 export type WaitableView = components['schemas']['WaitableView'];
+export type StockView = components['schemas']['StockView'];
+export type RecipeView = components['schemas']['RecipeView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
 export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };

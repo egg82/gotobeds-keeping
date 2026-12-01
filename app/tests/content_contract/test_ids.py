@@ -61,6 +61,13 @@ def test_a_scene_listed_before_the_visit_it_shares_an_id_with_is_still_the_dupli
     assert (error.where, error.reason) == ("scenes[0].id", "duplicate_id")
 
 
+def test_a_remedy_sharing_an_ingredients_id_is_a_duplicate_at_the_remedy() -> None:
+    d = data()
+    d["remedies"][0]["id"] = d["ingredients"][1]["id"]
+    error = refused(d)
+    assert (error.where, error.reason) == ("remedies[0].id", "duplicate_id")
+
+
 def test_a_scene_sharing_an_earlier_scenes_id_is_a_duplicate() -> None:
     d = data()
     clone(d, "scenes", 0, id="other")
@@ -71,7 +78,7 @@ def test_a_scene_sharing_an_earlier_scenes_id_is_a_duplicate() -> None:
 @pytest.mark.parametrize("pair", [
     ("villagers", 0, "lines", 0),
     ("villagers", 0, "ingredients", 0),
-    ("ingredients", 0, "remedies", 0),
+    ("lines", 0, "remedies", 0),
     ("lines", 0, "visits", 0),
     ("remedies", 0, "scenes", 0),
     ("villagers", 0, "visits", 0),

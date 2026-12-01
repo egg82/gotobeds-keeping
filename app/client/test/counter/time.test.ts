@@ -76,7 +76,7 @@ const waited = await play(counterOf(bryonyState), 'wait_for', { target: 'carter'
   sentWait.calls.push(`${String(input)} ${String(init?.body)}`);
   return json(waitCarter);
 });
-assert.equal(sentWait.calls[0], '/api/saves/4/commands {"after":0,"kind":"wait_for","payload":{"target":"carter"}}');
+assert.equal(sentWait.calls[0], `/api/saves/${(bryonyState as StateView).save_id}/commands {"after":0,"kind":"wait_for","payload":{"target":"carter"}}`);
 assert.ok(waited.kind === 'moved' && waited.passed.length === 1 && waited.counter.day.weekday === 'Tuesday');
 const ended = await play(counterOf(bryonyState), 'end_slot', {}, async () => json(endSlot));
 assert.ok(ended.kind === 'moved' && ended.passed.length === 0 && ended.counter.slot.id === 'afternoon');

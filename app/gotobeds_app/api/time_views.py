@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .counter_views import LedgerView, PersonView, person
+from .counter_views import LedgerView, PersonView, ledger_entry, person
 from .day_views import DayView, day_view
 from .play_views import WaitPreviewView, preview_view
 
@@ -66,17 +66,16 @@ def _ahead(one: engine.Ahead, world: engine.World) -> AheadView:
     return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due)
 
 
-def _lapse(due: engine.Due, world: engine.World) -> LedgerView:
+def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerView:
     """A commission that resolves to nothing, as the ledger shows an open one; it may be one the slot's beats open."""
-    visit = next(v for v in world.content.visits if v.id == due.ref)
-    return LedgerView(visit=visit.id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due.day)))
+    return ledger_entry(state, world, due.ref, due.day)
 
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
-                              lapses=[_lapse(d, world) for d in preview.lapses])
+                              lapses=[_lapse(d, state, world) for d in preview.lapses])
 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:

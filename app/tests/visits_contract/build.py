@@ -97,7 +97,8 @@ def content_data(played: Sequence[tuple[int, dict[str, list[str]]]]) -> dict[str
     return {
         "villagers": [{"id": "wilf", "name": "Wilf", "role": "patron", "source": "draft"}],
         "ingredients": [{"id": "salt", "name": "Salt", "from": [{"kind": "herb_bed"}], "source": "draft"}],
-        "remedies": [{"id": "tea", "name": "Tea", "source": "draft"}],
+        "remedies": [{"id": "tea", "name": "Tea", "on_hand": 9, "source": "draft"}],
+        "recipes": [],
         "lines": [_line("l_req"), _line("l_out")],
         "visits": visits,
         "scenes": scenes,

@@ -2,9 +2,11 @@
 import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
+import './make/make.css';
 import type { Outcome } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
+import { MakeSheet } from './make/sheet';
 import { EndSheet } from './time/end';
 import { PassedSheet } from './time/passed';
 import { drawCounter } from './scene';
@@ -58,6 +60,7 @@ export class CounterState implements PageState {
   private hands() {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
+      openMortar: () => { if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       toTitle: () => this.stack.replace(this.home()),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       advance: () => this.advance(),

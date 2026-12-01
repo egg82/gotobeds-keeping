@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from .play import CASE, VISIT_REAL, Maker, another_save, keys_anywhere, outcome_ids, start
+from .play import CASE, SERVE, Maker, another_save, keys_anywhere, outcome_ids, start
 
 READINGS = {"yes", "no", "either"}
 TRUTH_WORDS = {"truth", "real", "true", "answer", "correct", "cause", "outcome", "outcomes"}
@@ -65,7 +65,7 @@ def test_the_table_is_the_same_whoever_asks_and_whatever_has_been_served(make_cl
     first = play.client.get(path).content
     assert start(make_client).client.get(path).content == first
     other = another_save(play)
-    play.send("serve", VISIT_REAL)
+    play.send("serve", SERVE)
     other.send("next")
     assert play.client.get(path).content == first == other.client.get(path).content
 

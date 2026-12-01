@@ -38,6 +38,8 @@ class TradeView(BaseModel):
     """Counter remedies the villager takes for what they offer."""
     hours: int
     """Hours of the slot a `trade` command spends."""
+    takeable: bool
+    """A `trade` command would be accepted now: the shop holds one of `wants` and the slot has the hours."""
 
 
 class CounterView(BaseModel):
@@ -59,12 +61,16 @@ class CounterView(BaseModel):
 
 
 class LedgerView(BaseModel):
-    """An open commission: a diagnosis visit left unserved, servable through the end of `due`."""
+    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."""
 
     visit: str
     villager: PersonView
     due: DayView
-    """The last day it may be served, with that day's date fields."""
+    """The last day it may be served or handed over, with that day's date fields."""
+    owes: CounterRemedyView | None
+    """The remedy promised at its diagnosis, still to be handed over; None while it is undiagnosed (servable)."""
+    handable: bool
+    """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
 
 
 def person(content: engine.Content, villager_id: str) -> PersonView:
@@ -72,11 +78,20 @@ def person(content: engine.Content, villager_id: str) -> PersonView:
     return PersonView(id=v.id, name=v.name, portrait=v.portrait)
 
 
-def trade_view(content: engine.Content, visit: engine.Visit) -> TradeView:
-    ingredients = {i.id: i for i in content.ingredients}
-    remedies = {r.id: r for r in content.remedies}
+def _accepted(state: engine.State, command: engine.Command, world: engine.World) -> bool:
+    try:
+        engine.apply(state, command, world)
+    except engine.Refused:
+        return False
+    return True
+
+
+def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) -> TradeView:
+    ingredients = {i.id: i for i in world.content.ingredients}
+    remedies = {r.id: r for r in world.content.remedies}
     return TradeView(offers=[IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in visit.offers],
-                     wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants], hours=engine.TRADE_HOURS)
+                     wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants], hours=engine.TRADE_HOURS,
+                     takeable=_accepted(state, engine.Trade(visit.id), world))
 
 
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
@@ -93,20 +108,39 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     return CounterView(beat=beat, kind="diagnosis" if diagnosis else "trade", who=[person(content, visit.villager)],
                        lines=[line_view(content, ln) for ln in ids], case=visit.case if diagnosis else None,
-                       guided=visit.guided if diagnosis else None, trade=None if diagnosis else trade_view(content, visit))
+                       guided=visit.guided if diagnosis else None, trade=None if diagnosis else trade_view(state, world, visit))
+
+
+def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
+    """The commission for `visit_id` due on `due`, with what `state` owes it, if anything."""
+    visit = next(v for v in world.content.visits if v.id == visit_id)
+    owed = engine.owed(state, visit_id)
+    owes = None
+    if owed is not None and owed.owes is not None:
+        owes = CounterRemedyView(id=owed.owes, name=next(r.name for r in world.content.remedies if r.id == owed.owes))
+    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due)),
+                      owes=owes, handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world))
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
-    visits = {v.id: v for v in world.content.visits}
-    return [LedgerView(visit=o.visit, villager=person(world.content, visits[o.visit].villager),
-                       due=day_view(world.calendar.facts(o.due))) for o in state.ledger]
+    return [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
 def said_lines(after: engine.State, command: engine.Command, world: engine.World) -> tuple[list[LineView], str | None]:
-    """What a successful command makes the villager say, and what it meets: a `serve`'s reply, nothing for any other."""
-    if not isinstance(command, engine.Serve):
+    """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
+    the visit or of a `hand_over`; a `serve` that leaves the visit owed says its `promised` line, if any, meeting
+    nothing yet; a `make` stopped by a kept input says its unchanged line (meeting nothing); any other says nothing."""
+    if isinstance(command, engine.Make):
+        recipe = next(r for r in world.content.recipes if r.id == command.recipe)
+        line = recipe.unchanged if engine.stopped(world, recipe) else None
+        return ([line_view(world.content, line)] if line is not None else []), None
+    if not isinstance(command, engine.Serve | engine.HandOver):
         return [], None
     visit = next(v for v in world.content.visits if v.id == command.visit)
-    outcome = dict(after.results)[visit.id]
-    reply = visit.on_outcome[outcome]
-    return [line_view(world.content, reply.line)], reply.meets
+    concluded = dict(after.results).get(visit.id)
+    if concluded is not None:
+        reply = visit.on_outcome[concluded]
+        return [line_view(world.content, reply.line)], reply.meets
+    owed = engine.owed(after, visit.id)
+    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
+    return ([line_view(world.content, promised)] if promised is not None else []), None

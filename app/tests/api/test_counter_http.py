@@ -33,9 +33,9 @@ def test_day_one_opens_on_bryonys_guided_diagnosis(make_client: Maker):
 
 def test_serving_gives_the_reply_and_leaves_the_counter_to_wilfs_trade(make_client: Maker):
     client, save_id = start(make_client)
-    served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"})
+    served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
     body = served.json()
-    assert [ln["id"] for ln in body["said"]] == ["bryony_takes_sleep_tea"] and body["meets"] == "real_problem"
+    assert [ln["id"] for ln in body["said"]] == ["bryony_takes_tonic"] and body["meets"] == "request"
     counter = body["state"]["counter"]
     assert (counter["beat"], counter["kind"], counter["case"], counter["guided"]) == ("wilf_eels", "trade", None, None)
     trade = counter["trade"]

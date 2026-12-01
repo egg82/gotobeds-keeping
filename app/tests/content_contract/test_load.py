@@ -36,7 +36,7 @@ def test_the_loaded_cases_are_read_only(tmp_path: Path) -> None:
 
 
 def test_each_kind_is_read_from_its_own_file(tmp_path: Path) -> None:
-    assert set(CONTENT_KINDS) == {"villagers", "ingredients", "remedies", "lines", "visits", "scenes", "days"}
+    assert set(CONTENT_KINDS) == {"villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days"}
     d = data()
     write(d, tmp_path)
     (tmp_path / "remedies.json").write_text(json.dumps([{"id": "salve", "name": "Salve", "source": "draft"}]))

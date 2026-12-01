@@ -1,13 +1,15 @@
 // A commit that fizzles comes back as a refusal the surface answers with a shake and no words, and a played one is read
-// at the counter: from the api's captured bodies (fixtures; the played reply is the counter's served_sleep_tea).
+// at the counter: from the api's captured bodies (fixtures; the played reply is the counter's served_tonic).
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { postCommand } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { settle } from '../../src/counter/talk/play';
+import { personOf, talkFor } from '../../src/counter/talk/talk';
 import bryonyState from '../counter/fixtures/bryony_state.json';
-import sleepTea from '../counter/fixtures/served_sleep_tea.json';
+import servedTonic from '../counter/fixtures/served_tonic.json';
 import fizzled from './fixtures/serve_fizzled.json';
+import promised from './fixtures/serve_promised.json';
 
 const bryony = counterFrom(bryonyState as StateView);
 const answering = (body: unknown, status: number): typeof fetch => async () => new Response(JSON.stringify(body), { status });
@@ -18,6 +20,20 @@ assert.deepEqual(refused, { kind: 'refused', code: 'fizzled' });
 const held = await settle(bryony, refused);
 assert.deepEqual(held, { kind: 'held', message: null }, 'a fizzle changes nothing and says nothing');
 
-const played = await settle(bryony, { kind: 'played', result: sleepTea as CommandResult });
+const played = await settle(bryony, { kind: 'played', result: servedTonic as CommandResult });
 assert.equal(played.kind, 'moved');
-if (played.kind === 'moved') assert.equal(played.replies[0]?.line.id, 'bryony_takes_sleep_tea', 'her reply is read first at the counter');
+if (played.kind === 'moved') assert.equal(played.replies[0]?.line.id, 'bryony_takes_tonic', 'her reply is read first at the counter');
+
+// The guided puzzle's sleep tea is promised, not given: the serve comes back meeting nothing, with Bryony's short
+// promised line, which is read first at the counter, drawn with her, before Wilf's lines; the tea stays owed on the wall.
+const tea = promised as CommandResult;
+assert.equal(tea.meets, null);
+const promisedStep = await settle(bryony, { kind: 'played', result: tea });
+assert.equal(promisedStep.kind, 'moved');
+if (promisedStep.kind === 'moved') {
+  const talk = talkFor(promisedStep.counter.visit, promisedStep.replies);
+  assert.deepEqual(talk.items.slice(0, 1).map((i) => i.line.id), ['bryony_promised_sleep_tea']);
+  assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
+  assert.equal(promisedStep.counter.visit?.beat, 'wilf_eels', 'the morning carries on to the next visitor');
+  assert.deepEqual(promisedStep.counter.ledger.map((e) => [e.visit, e.owes?.id, e.handable]), [['bryony_gran_tired', 'sleep_tea', false]]);
+}

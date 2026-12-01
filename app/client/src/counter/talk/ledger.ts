@@ -1,16 +1,48 @@
-// The ledger on the wall: each open commission pinned as a note with the villager and the day it is servable through.
-// A date, never a countdown.
+// The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
+// diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
+// handed over in one tap: it costs no hours, so nothing asks first.
 import type { LedgerView } from '../../api';
 import { el } from '../dom';
 import { dayText } from '../facts';
+import type { Send } from './choices';
 
-export function drawLedger(doc: Document, entries: LedgerView[]): HTMLElement {
+/** What one note says and offers: `owes` is null for an undiagnosed visit, `hand` null unless it can be handed over now. */
+export interface Note {
+  visit: string;
+  who: string;
+  owes: string | null;
+  due: string;
+  hand: { kind: 'hand_over'; payload: { visit: string } } | null;
+}
+
+export function noteOf(entry: LedgerView): Note {
+  return {
+    visit: entry.visit,
+    who: entry.villager.name,
+    owes: entry.owes === null ? null : `${entry.owes.name} owed`,
+    due: `By ${dayText(entry.due)}`,
+    hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
+  };
+}
+
+function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
+  const li = el(doc, 'li', 'note', el(doc, 'b', 'who', note.who));
+  li.dataset['visit'] = note.visit;
+  if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
+  li.append(el(doc, 'span', 'due', note.due));
+  const hand = note.hand;
+  if (hand !== null) {
+    const button = el(doc, 'button', 'obj hand', 'Hand over');
+    button.type = 'button';
+    button.addEventListener('click', () => send(hand.kind, hand.payload, button));
+    li.append(button);
+  }
+  return li;
+}
+
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send): HTMLElement {
   const wall = el(doc, 'ul', 'ledger');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) {
-    const note = el(doc, 'li', 'note', el(doc, 'b', 'who', entry.villager.name), el(doc, 'span', 'due', `By ${dayText(entry.due)}`));
-    note.dataset['visit'] = entry.visit;
-    wall.append(note);
-  }
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send));
   return wall;
 }

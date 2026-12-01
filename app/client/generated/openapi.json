@@ -1421,6 +1421,23 @@
         ],
         "title": "IngredientView"
       },
+      "InputView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "count"
+        ],
+        "title": "InputView"
+      },
       "JoinBody": {
         "properties": {
           "code": {
@@ -1494,16 +1511,32 @@
           },
           "due": {
             "$ref": "#/components/schemas/DayView"
+          },
+          "owes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CounterRemedyView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handable": {
+            "type": "boolean",
+            "title": "Handable"
           }
         },
         "type": "object",
         "required": [
           "visit",
           "villager",
-          "due"
+          "due",
+          "owes",
+          "handable"
         ],
         "title": "LedgerView",
-        "description": "An open commission: a diagnosis visit left unserved, servable through the end of `due`."
+        "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
       },
       "LineView": {
         "properties": {
@@ -1628,6 +1661,37 @@
         ],
         "title": "PieceView",
         "description": "A diagnosis piece a phrase points at."
+      },
+      "RecipeView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "makes": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          },
+          "inputs": {
+            "items": {
+              "$ref": "#/components/schemas/InputView"
+            },
+            "type": "array",
+            "title": "Inputs"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "makes",
+          "inputs",
+          "hours"
+        ],
+        "title": "RecipeView",
+        "description": "A recipe the `make` command accepts now."
       },
       "RemedyView": {
         "properties": {
@@ -1928,6 +1992,20 @@
             },
             "type": "array",
             "title": "Ledger"
+          },
+          "stock": {
+            "items": {
+              "$ref": "#/components/schemas/StockView"
+            },
+            "type": "array",
+            "title": "Stock"
+          },
+          "recipes": {
+            "items": {
+              "$ref": "#/components/schemas/RecipeView"
+            },
+            "type": "array",
+            "title": "Recipes"
           }
         },
         "type": "object",
@@ -1945,9 +2023,56 @@
           "slot_closed",
           "hours_left",
           "counter",
-          "ledger"
+          "ledger",
+          "stock",
+          "recipes"
         ],
         "title": "StateView"
+      },
+      "StockView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "icon",
+          "count"
+        ],
+        "title": "StockView",
+        "description": "Something the shop holds."
       },
       "TradeView": {
         "properties": {
@@ -1968,13 +2093,18 @@
           "hours": {
             "type": "integer",
             "title": "Hours"
+          },
+          "takeable": {
+            "type": "boolean",
+            "title": "Takeable"
           }
         },
         "type": "object",
         "required": [
           "offers",
           "wants",
-          "hours"
+          "hours",
+          "takeable"
         ],
         "title": "TradeView",
         "description": "What a trade visit offers and asks."

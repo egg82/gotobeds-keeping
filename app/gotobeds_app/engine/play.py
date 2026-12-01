@@ -4,12 +4,14 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from . import visits
-from .commands import Command, EndSlot, Next, Serve, Trade, Wait, WaitFor
+from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import preview_end_slot
+from .make import make
 from .errors import Refused
 from .slots import enter, spend
 from .state import State
+from .stock import opening
 from .wait import preview_wait
 from .world import World
 
@@ -17,7 +19,8 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 
 def new_game(seed: int, world: World) -> State:
-    return enter(State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0), world.calendar, 1, Slot.MORNING)
+    start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
+    return enter(start, world.calendar, 1, Slot.MORNING)
 
 
 def _end_slot(state: State, world: World) -> State:
@@ -46,6 +49,10 @@ def apply(state: State, command: Command, world: World) -> State:
             after = visits.serve(state, world, command)
         case Trade():
             after = visits.trade(state, world, command)
+        case HandOver():
+            after = visits.hand_over(state, command)
+        case Make():
+            after = make(state, world, command)
     return replace(after, turn=state.turn + 1)
 
 

@@ -4,7 +4,7 @@ import random
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, Serve, State, new_game
+from gotobeds_app.engine import Command, State, new_game
 
 from .players import PLAYERS, every_command
 from .readout import Readout
@@ -69,8 +69,8 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)
-        if after is not None:
-            readout.record(state, after, world, isinstance(command, Serve))
+        if after is not None and command is not None:
+            readout.record(state, after, world, command)
             state = after
             readout.reach(state, world)
     if not found and state.day < target_day:

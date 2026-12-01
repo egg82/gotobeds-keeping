@@ -15,6 +15,8 @@
   ]},
   {"id": "bryony_takes_sleep_tea", "speaker": "bryony", "mood": "sheepish", "source": "draft",
    "text": "Me? Oh. Don't tell Gran."},
+  {"id": "bryony_promised_sleep_tea", "speaker": "bryony", "mood": "sheepish", "source": "draft",
+   "text": "Sleep tea? It was Gran I came about."},
   {"id": "bryony_takes_tonic", "speaker": "bryony", "mood": "glad", "source": "draft",
    "text": "Ta. She'll pull a face, but she'll take it."},
   {"id": "bryony_takes_cordial", "speaker": "bryony", "mood": "neutral", "source": "draft",
@@ -41,5 +43,6 @@
   {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Salt, like you asked. Two sacks, dry, which is more than I am."},
   {"id": "josiah_sedge_door", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Knocked at Mother Sedge's on my way out. Smoke from her chimney. She wouldn't come to the door."},
   {"id": "josiah_sedge_age", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Forty-four, she is. My sister was at school with her. You'd say a hundred and four."},
+  {"id": "eel_salt_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A full jar of salt over it. It's as wet and cold as when Wilf brought it."},
   {"id": "josiah_wants_bottles", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Anything bottled, I'll take. Coldhythe's had nobody to go to since she shut her door."}
 ]

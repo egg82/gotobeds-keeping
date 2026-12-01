@@ -13,16 +13,24 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade visit
   records `"left"`; a scene records `"seen"`. Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
-  `visit`, which is the diagnosis visit at the counter or an open commission. Records the returned `outcome` id as
-  the result (cured or worsened alike; the visit's `on_outcome` says what it means),
-  removes the commission from the ledger, and, if it was at the counter, puts the beat behind the player (both, when
-  it is in both places). Free:
-  handing over costs no hours. Refused: `not_here` (the visit is neither at the counter as a diagnosis visit nor open
-  on the ledger), the minigame's own code for a bad step (`unknown_condition`, `unknown_remedy`), `fizzled` (the
-  grimoire does not list that remedy for that condition: nothing is given and the player may try again).
+  `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
+  the visit was at the counter its beat goes behind the player. When the returned `outcome` id's `on_outcome` entry
+  names no `hands_over`, it records the outcome as the result (cured or worsened alike; the entry says what it means)
+  and removes the commission from the ledger. When the entry names one, the visit is not concluded: it is owed, as
+  `Open(visit, due, owes=hands_over, outcome)` in the commission's place on the ledger, or appended with `due` =
+  today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a due day). It
+  lapses as any commission does. Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
+  diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
+  (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
+  nothing is given and the player may try again).
+- `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
+  commission from the ledger and records its `outcome` as the result. Refused `not_owed` (no owed commission for
+  `visit`), then `not_in_stock` (the shop holds none of it).
 - `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
-  `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); records `"traded"` and puts the beat behind
-  the player. Refused `not_here` first when `visit` is not the trade visit at the counter.
+  `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
+  holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of
+  each `offers` ingredient in stock, records `"traded"` and puts the beat behind the player. Refused `not_here` first
+  when `visit` is not the trade visit at the counter.
 - `EndSlot()`: every beat still ahead in the slot goes as by `Next()`, in order, then the next slot is entered.
 - `WaitFor(target)`: the beats ahead today go as by `Next()`. Refused `played_day_between` (after the calendar's own
   refusals) when a played day falls after today and before the arrival day: a wait never passes a day the story fills.
@@ -38,12 +46,13 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from .commands import Serve, Trade
+from .commands import HandOver, Serve, Trade
 from .day import ORDER, Slot
 from .errors import Refused
 from .slots import spend
 from .content import Visit
 from .state import Open, State
+from .stock import put, take
 from .world import World
 
 TRADE_HOURS = 1
@@ -127,16 +136,45 @@ def played_between(world: World, today: int, arrival: int) -> bool:
     return any(today < d.day < arrival for d in world.content.days.played)
 
 
+def _owe(state: State, visit: Visit, owes: str, outcome: str) -> State:
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    due = opened.due if opened is not None else state.day + (visit.due_in_days or 0)
+    owed = Open(visit.id, due, owes, outcome)
+    if opened is None:
+        return replace(state, ledger=(*state.ledger, owed))
+    return replace(state, ledger=tuple(owed if o.visit == visit.id else o for o in state.ledger))
+
+
 def serve(state: State, world: World, command: Serve) -> State:
     visit = visit_of(world, command.visit)
     at_counter = counter(state, world) == command.visit
     if visit is None or visit.case is None or visit.kind != "diagnosis":
         raise Refused("not_here")
-    if not at_counter and not any(o.visit == visit.id for o in state.ledger):
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    if not at_counter and opened is None:
         raise Refused("not_here")
+    if opened is not None and opened.owes is not None:
+        raise Refused("already_owed")
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
-    after = replace(_record(state, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
+    reply = visit.on_outcome.get(outcome)
+    if reply is not None and reply.hands_over is not None:
+        after = _owe(state, visit, reply.hands_over, outcome)
+    else:
+        after = replace(_record(state, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
     return replace(after, beat=state.beat + 1) if at_counter else after
+
+
+def owed(state: State, visit: str) -> Open | None:
+    """The owed commission for `visit`, or None."""
+    return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
+
+
+def hand_over(state: State, command: HandOver) -> State:
+    entry = owed(state, command.visit)
+    if entry is None or entry.owes is None or entry.outcome is None:
+        raise Refused("not_owed")
+    after = take(state, ((entry.owes, 1),))
+    return replace(_record(after, entry.visit, entry.outcome), ledger=tuple(o for o in state.ledger if o is not entry))
 
 
 def trade(state: State, world: World, command: Trade) -> State:
@@ -144,4 +182,8 @@ def trade(state: State, world: World, command: Trade) -> State:
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
         raise Refused("not_here")
     after = spend(state, world.calendar, TRADE_HOURS)
+    price = next((r for r in visit.wants if state.held(r) > 0), None)
+    if price is None:
+        raise Refused("not_in_stock")
+    after = put(take(after, ((price, 1),)), tuple((x, 1) for x in visit.offers))
     return replace(_record(after, visit.id, "traded"), beat=state.beat + 1)

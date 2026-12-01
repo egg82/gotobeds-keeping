@@ -2,10 +2,12 @@
 through the engine and it fails only on invariants. Rhythm and pacing are printed, never thresholds.
 
 - `play(library, seed, player, target_day) -> Run`: `player` is `"random"` (picks among the commands the state allows,
-  refused ones too) or `"diligent"` (serves every commission with a winning answer). A `Run` holds the command log, the
+  refused ones too) or `"diligent"` (hands over what is owed when it can, makes an owed remedy it lacks, and serves
+  every commission with a winning answer). A `Run` holds the command log, the
   final state, the `Readout` and its `Failure`s, each with the seed, player and log that reproduce it.
 - `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused).
-- Invariants checked while playing: a wait's and an end of slot's preview comes true; every calendar date shown holds;
+- Invariants checked while playing: a wait's and an end of slot's preview comes true; an accepted make spends the
+  hours its listed recipe showed and leaves a kept input's stock as it was; every calendar date shown holds;
   the engine's waitable listing matches what it accepts; no softlock, the target day is reached; the log replays to the
   state. `NOT_CHECKED` names what cannot be checked yet and why.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, both players, to day D (default: the day after

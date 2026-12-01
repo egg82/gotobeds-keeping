@@ -12,7 +12,7 @@ from typing import Protocol
 from .calendar import Calendar
 from .content import Content, Days
 
-NO_CONTENT = Content((), (), (), (), (), (), Days((), ()))
+NO_CONTENT = Content((), (), (), (), (), (), Days((), ()), ())
 """Content with nothing in it: no played days, so every slot holds no beats."""
 
 

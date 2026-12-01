@@ -7,9 +7,13 @@ from .day import Slot
 
 @dataclass(frozen=True)
 class Open:
-    """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`."""
+    """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
+    outcome that hands over a counter remedy, it is owed: `owes` names that remedy and `outcome` the diagnosis's
+    outcome id, both None until then."""
     visit: str
     due: int
+    owes: str | None = None
+    outcome: str | None = None
 
 
 @dataclass(frozen=True)
@@ -33,6 +37,12 @@ class State:
     results: tuple[tuple[str, str], ...] = ()
     """(beat id, result) for every beat concluded, in order: a remedy's `outcome` id, `"traded"`, `"left"`, `"seen"`,
     or `"none"` for a commission whose deadline passed unserved."""
+    stock: tuple[tuple[str, int], ...] = ()
+    """What the shop holds, as (ingredient or counter remedy id, count) pairs sorted by id; an id held 0 times is
+    absent (`stock.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
+
+    def held(self, item: str) -> int:
+        return dict(self.stock).get(item, 0)

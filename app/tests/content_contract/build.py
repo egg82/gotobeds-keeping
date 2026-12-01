@@ -13,7 +13,7 @@ from gotobeds_app.engine import Content, content_from_data
 from tests.calendar_contract.build import cal, event, feast
 
 Data = dict[str, Any]
-WHAT = ("villagers", "ingredients", "remedies", "lines", "visits", "scenes", "days", "cases")
+WHAT = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days", "cases")
 
 
 def case() -> Data:
@@ -71,6 +71,7 @@ def data() -> Data:
              "kept": True, "on_hand": 2, "icon": "fern", "source": "design"},
         ],
         "remedies": [{"id": "balm", "name": "Balm", "source": "draft"}],
+        "recipes": [],
         "lines": [
             line("ann_ask", "ann", spans=[
                 span("Something "), span("for her", ("condition", "c_tired"), ("condition", "c_low")),

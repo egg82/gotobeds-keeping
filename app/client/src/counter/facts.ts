@@ -1,6 +1,6 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
-import type { CounterView, DayView, LedgerView, StateView } from '../api';
+import type { CounterView, DayView, LedgerView, RecipeView, StateView, StockView } from '../api';
 
 const SLOTS: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
 
@@ -50,6 +50,10 @@ export interface Counter {
   visit: CounterView | null;
   /** Open commissions, in the API's order. */
   ledger: LedgerView[];
+  /** What the shop holds, in the API's order. */
+  stock: StockView[];
+  /** The recipes `make` accepts now; empty when nothing can be made. */
+  recipes: RecipeView[];
   supply: SupplyDay[];
 }
 
@@ -75,6 +79,8 @@ export function counterFrom(state: StateView): Counter {
     },
     visit: state.counter,
     ledger: state.ledger,
+    stock: state.stock,
+    recipes: state.recipes,
     supply: [],
   };
 }
@@ -82,6 +88,11 @@ export function counterFrom(state: StateView): Counter {
 /** "Saturday 14 February": a day's weekday, date and month, never a year or a count of days. */
 export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
   return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
+}
+
+/** "Takes 1 hour": what a commitment costs, said on its card before the button that spends it. */
+export function takesText(hours: number): string {
+  return `Takes ${hours} ${hours === 1 ? 'hour' : 'hours'}`;
 }
 
 /** "4 hours left", or "Closed" for a slot the calendar closes (it has no hours). */

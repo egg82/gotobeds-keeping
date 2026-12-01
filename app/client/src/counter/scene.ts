@@ -4,12 +4,15 @@
 import { artVars, sprite, type Kind } from './art';
 import { el, inert } from './dom';
 import { hoursText, type Counter } from './facts';
+import { drawStock } from './make/stock';
 import { drawLedger } from './talk/ledger';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { drawWindow } from './window';
 
 export interface Actions extends Hands {
   openCalendar(): void;
+  /** Opens the mortar's sheet of what can be made now. */
+  openMortar(): void;
   endSlot(): void;
   toTitle(): void;
 }
@@ -36,12 +39,12 @@ function talk(doc: Document, slip: HTMLElement): HTMLElement {
   return area;
 }
 
-function topBand(doc: Document, counter: Counter | null, parts: Parts): HTMLElement {
+function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
     el(doc, 'div', 'win-slot', drawWindow(doc, counter?.slot.id ?? null)),
     plaque(doc, counter),
-    drawLedger(doc, counter?.ledger ?? []),
+    drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,
     talk(doc, parts.slip),
   );
@@ -55,16 +58,21 @@ function candle(doc: Document, slotId: string | null): HTMLElement {
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
 }
 
-function surface(doc: Document, counter: Counter | null, parts: Parts): HTMLElement {
+/** The mortar opens its sheet while something can be made; otherwise it is inert and says nothing. */
+function mortar(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+  const parts = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar')];
+  if (counter === null || counter.recipes.length === 0) return inert(doc, 'obj tool', ...parts);
+  const button = el(doc, 'button', 'obj tool live', ...parts);
+  button.type = 'button';
+  button.addEventListener('click', () => actions.openMortar());
+  return button;
+}
+
+function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
-  const mortar = inert(doc, 'obj tool', sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar'));
-  top.append(
-    parts.choices,
-    parts.work,
-    el(doc, 'span', 'spacer'),
-    mortar,
-    candle(doc, counter?.slot.id ?? null),
-  );
+  top.append(parts.choices, parts.work, el(doc, 'span', 'spacer'));
+  if (counter !== null) top.append(drawStock(doc, counter.stock));
+  top.append(mortar(doc, counter, actions), candle(doc, counter?.slot.id ?? null));
   return top;
 }
 
@@ -104,6 +112,6 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const parts = drawParts(doc, counter, reading, actions);
   const room = el(doc, 'div', 'counter');
   for (const [name, value] of Object.entries(artVars())) room.style.setProperty(name, value);
-  room.append(topBand(doc, counter, parts), surface(doc, counter, parts), shelf(doc, counter, actions));
+  room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions), shelf(doc, counter, actions));
   return room;
 }

@@ -1,10 +1,12 @@
-"""Parsers for villagers, ingredients and lines: one JSON-shaped dict in, one frozen entry out."""
+"""Parsers for villagers, ingredients, counter remedies, recipes and lines: one JSON-shaped dict in, one frozen entry
+out."""
 
 from typing import Any
 
-from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text
+from ..day import ORDER, Slot
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text
 from .error import ContentFormatError, source
-from .model import CounterRemedy, Ingredient, Line, Piece, Span, Supply, Villager
+from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Span, Supply, Villager
 
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
@@ -44,8 +46,30 @@ def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
 
 @faults_as(ContentFormatError)
 def remedy_from_data(data: Any, where: str = "") -> CounterRemedy:
-    o = obj(data, where, ("id", "name", "source"))
-    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), source(o, where))
+    o = obj(data, where, ("id", "name", "source"), ("on_hand",))
+    on_hand = count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0
+    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), on_hand, source(o, where))
+
+
+def _inputs(data: Any, where: str) -> tuple[tuple[str, int], ...]:
+    o = mapping(data, where)
+    if not o:
+        raise Fault(where, "bad_value")
+    return tuple((text(k, at(where, str(k))), count(v, at(where, str(k)))) for k, v in o.items())
+
+
+@faults_as(ContentFormatError)
+def recipe_from_data(data: Any, where: str = "") -> Recipe:
+    o = obj(data, where, ("id", "inputs", "hours", "makes", "known_from", "source"), ("unchanged",))
+    kw = at(where, "known_from")
+    known = obj(o["known_from"], kw, ("day", "slot"))
+    slot = choice(known["slot"], at(kw, "slot"), tuple(s.value for s in ORDER))
+    return Recipe(
+        id=text(o["id"], at(where, "id")), inputs=_inputs(o["inputs"], at(where, "inputs")),
+        hours=count(o["hours"], at(where, "hours")), makes=text(o["makes"], at(where, "makes")),
+        unchanged=text(o["unchanged"], at(where, "unchanged")) if "unchanged" in o else None,
+        known_day=count(known["day"], at(kw, "day")), known_slot=Slot(slot), source=source(o, where),
+    )
 
 
 def _piece(data: Any, where: str) -> Piece:

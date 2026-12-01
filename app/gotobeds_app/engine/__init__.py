@@ -73,7 +73,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
 
 # Content
 
-Villagers, ingredients, counter remedies, lines, visits, scenes and the played days are immutable values built by `content_from_data`
+Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the played days are immutable values built by `content_from_data`
 (format, `ContentFormatError(where, reason)` and every key: `content/__init__.py`).
 
 # The world, and visits
@@ -87,23 +87,33 @@ deadlines are in `visits.py`. `counter(state, world)` is the beat at the counter
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
 `("next", {})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
 `from_wire` refusing them as it refuses the others.
+
+# Stock, and making
+
+`State.stock` is what the shop holds, ingredients and counter remedies counted by id (`stock.py`); `new_game` starts
+it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it and adds what is offered; a serve
+whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`), and
+`HandOver(visit)` later takes that remedy from stock and concludes it (`visits.py`; `owed(state, visit)`).
+`Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
+`makeable(state, world)`). Wire forms: `("make", {"recipe": str})`, `("hand_over", {"visit": str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, Next, Serve, Trade, Wait, WaitFor, from_wire, to_wire
+from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Trade, Wait, WaitFor, from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit,
-    content_from_data, days_from_data, ingredient_from_data, line_from_data, remedy_from_data, scene_from_data,
-    villager_from_data, visit_from_data,
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Scene, Span, Supply,
+    Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data, recipe_from_data,
+    remedy_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
+from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Open, State
-from .visits import TRADE_HOURS, counter
+from .visits import TRADE_HOURS, counter, owed
 from .world import NO_CONTENT, Diagnosis, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .wait import Due, WaitPreview, preview_wait
@@ -114,5 +124,5 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped",
 ]

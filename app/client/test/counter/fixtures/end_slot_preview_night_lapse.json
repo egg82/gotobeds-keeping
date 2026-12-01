@@ -39,7 +39,9 @@
      }
     ],
     "closed": []
-   }
+   },
+   "owes": null,
+   "handable": false
   }
  ]
 }

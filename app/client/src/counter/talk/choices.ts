@@ -1,35 +1,29 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
 // let go a trade, put a diagnosis off, carry on from a scene. A trade shows its hours before the button that spends them,
-// and the button is dead while the slot cannot pay them, so the rules' refusals are not reachable by a tap. A refusal that does come back shakes the control and says nothing.
+// and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
+// control and says nothing.
 import type { CounterView } from '../../api';
 import { sprite } from '../art';
-import { el, inert } from '../dom';
-import type { Counter } from '../facts';
+import { el } from '../dom';
+import { takesText } from '../facts';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
 
-/** True when the trade's hours can be paid from this slot. The server checks the same two rules. */
-export function canTrade(counter: Counter, visit: CounterView): boolean {
-  const trade = visit.trade;
-  return trade !== null && !counter.slot.closed && counter.slot.hoursLeft >= trade.hours;
-}
+/** One choice: what it says, and what it does. */
+export type Spec = { label: string; command: { kind: string; payload: Record<string, string> } };
 
-/** One choice: what it says, and what it does. A `dead` choice is drawn but answers a tap with a shake only. */
-export type Spec = { label: string; dead: boolean; command: { kind: string; payload: Record<string, string> } };
-
-/** The choices for the beat at the counter, by its kind. */
-export function choiceSpecs(counter: Counter, visit: CounterView): Spec[] {
-  const next = (label: string): Spec => ({ label, dead: false, command: { kind: 'next', payload: {} } });
+/** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go. */
+export function choiceSpecs(visit: CounterView): Spec[] {
+  const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
   if (visit.kind === 'trade') {
-    const take: Spec = { label: 'Take the trade', dead: !canTrade(counter, visit), command: { kind: 'trade', payload: { visit: visit.beat } } };
-    return [take, next('Let them go')];
+    const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
+    return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
   }
   return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue')];
 }
 
 function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
-  if (spec.dead) return inert(doc, 'obj choice', spec.label);
   const b = el(doc, 'button', 'obj choice', spec.label);
   b.type = 'button';
   b.addEventListener('click', () => send(spec.command.kind, spec.command.payload, b));
@@ -37,14 +31,14 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
 }
 
 /** The choice buttons, and the shop's one plain line when something was refused. Empty until the lines are read. */
-export function drawChoices(doc: Document, counter: Counter, ready: boolean, message: string | null, send: Send): HTMLElement {
+export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send): HTMLElement {
   const box = el(doc, 'div', 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');
     box.append(line);
   }
-  if (ready && counter.visit !== null) box.append(...choiceSpecs(counter, counter.visit).map((spec) => drawChoice(doc, spec, send)));
+  if (ready && visit !== null) box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }
 
@@ -58,7 +52,7 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   const wants = trade.wants.map((w) => el(doc, 'span', 'item', w.name));
   card.append(
     pair(doc, 'Offers', ...gives), pair(doc, 'Wants', ...wants),
-    el(doc, 'b', 'cost', `Takes ${trade.hours} ${trade.hours === 1 ? 'hour' : 'hours'}`),
+    el(doc, 'b', 'cost', takesText(trade.hours)),
   );
   return card;
 }

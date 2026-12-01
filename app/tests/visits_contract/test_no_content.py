@@ -1,6 +1,7 @@
 """`World(calendar)` has no content, so no slot holds a beat and every calendar rule holds unchanged."""
 import random
 from collections.abc import Callable
+from dataclasses import replace
 
 import pytest
 
@@ -64,7 +65,11 @@ def test_play_is_the_same_with_content_that_places_no_day(seed: int) -> None:
     bare = World(b.calendar())
     unplaced = b.world([])
     log = commands(seed, 40)
-    assert run(seed, bare, log) == run(seed, unplaced, log)
+
+    def unstocked(seen: list[State | str]) -> list[State | str]:
+        return [s if isinstance(s, str) else replace(s, stock=()) for s in seen]
+    # The content's `on_hand` stocks the shop on day one; nothing these commands do touches it.
+    assert unstocked(run(seed, bare, log)) == unstocked(run(seed, unplaced, log))
 
 
 @pytest.mark.parametrize("seed", range(10))

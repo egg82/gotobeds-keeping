@@ -46,9 +46,26 @@ class Ingredient:
 
 @dataclass(frozen=True)
 class CounterRemedy:
-    """Something the front counter makes and hands over, as a trade's price."""
+    """Something the front counter makes and hands over, as a trade's price or a diagnosis remedy's hand-over."""
     id: str
     name: str
+    on_hand: int
+    """How many the shop holds on day one."""
+    source: str
+
+
+@dataclass(frozen=True)
+class Recipe:
+    """A known remedy the front counter makes: `inputs` (ingredient id, count) pairs in data order, taken from stock,
+    for `hours` of the slot, giving one `makes` counter remedy. `unchanged` is the shop's line when an input is kept
+    (and nothing is made), or None. Makeable from `known_day`'s `known_slot` onward."""
+    id: str
+    inputs: tuple[tuple[str, int], ...]
+    hours: int
+    makes: str
+    unchanged: str | None
+    known_day: int
+    known_slot: Slot
     source: str
 
 
@@ -94,6 +111,10 @@ class Reply:
     `"neither"`; `line` is what the villager says."""
     meets: str
     line: str
+    hands_over: str | None = None
+    """The counter remedy this diagnosis owes, handed over later from stock, or None when the serve concludes it."""
+    promised: str | None = None
+    """What the villager says when the remedy is promised (at the serve that makes it owed), or None."""
 
 
 @dataclass(frozen=True)
@@ -120,8 +141,9 @@ class Visit:
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, then replies in data order."""
-        return (*self.opening, *self.request, *(r.line for r in self.on_outcome.values()))
+        """Every line id the visit can say: opening, request, then each reply's line and promised line in data order."""
+        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised) if x is not None)
+        return (*self.opening, *self.request, *replies)
 
 
 @dataclass(frozen=True)
@@ -172,3 +194,4 @@ class Content:
     visits: tuple[Visit, ...]
     scenes: tuple[Scene, ...]
     days: Days
+    recipes: tuple[Recipe, ...] = ()
