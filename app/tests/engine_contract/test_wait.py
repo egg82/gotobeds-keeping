@@ -36,19 +36,23 @@ def reason(state: State, command: WaitFor, cal: Calendar = CAL) -> str:
 
 def states(n: int) -> list[State]:
     """Many states: random play from several seeds, taking every state seen."""
+    return [state for seed in range(n) for state in states_of(seed)]
+
+
+def states_of(seed: int) -> list[State]:
+    """The states one seed's random play passes through, about a third of them."""
     out: list[State] = []
-    for seed in range(n):
-        rng = random.Random(seed)
-        state = new_game(seed, World(CAL))
-        for _ in range(rng.randint(0, 150)):
-            roll = rng.random()
-            command = EndSlot() if roll < 0.7 else Wait(1) if roll < 0.9 else WaitFor(rng.choice(TARGETS))
-            try:
-                state = apply(state, command, World(CAL))
-            except Refused:
-                continue
-            if rng.random() < 0.3:
-                out.append(state)
+    rng = random.Random(seed)
+    state = new_game(seed, World(CAL))
+    for _ in range(rng.randint(0, 150)):
+        roll = rng.random()
+        command = EndSlot() if roll < 0.7 else Wait(1) if roll < 0.9 else WaitFor(rng.choice(TARGETS))
+        try:
+            state = apply(state, command, World(CAL))
+        except Refused:
+            continue
+        if rng.random() < 0.3:
+            out.append(state)
     return out
 
 
@@ -127,9 +131,10 @@ def test_the_preview_changes_nothing() -> None:
     assert state == new_game(1, World(CAL))
 
 
-def test_the_commit_matches_the_preview_over_many_states() -> None:
+@pytest.mark.parametrize("seed", range(12))
+def test_the_commit_matches_the_preview_over_many_states(seed: int) -> None:
     seen = 0
-    for i, state in enumerate(states(12)):
+    for i, state in enumerate(states_of(seed)):
         for target in TARGETS if i % 6 == 0 else SHORT:   # a long wait builds hundreds of days: fewer of those
             if reason_of(lambda: preview_wait(state, World(CAL), target)) is not None:
                 continue   # a dated feast already behind us: refused alike by both (the next test)
@@ -147,7 +152,7 @@ def test_the_commit_matches_the_preview_over_many_states() -> None:
                 begins = [holds[k] and not holds[k - 1] for k in range(1, len(holds))]   # days first .. last
                 assert begins[-1] and not any(begins[1:-1])
             seen += 1
-    assert seen > 100
+    assert seen > 0
 
 
 def reason_of(call: Callable[[], object]) -> str | None:
