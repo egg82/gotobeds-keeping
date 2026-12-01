@@ -1,6 +1,6 @@
 """`callings.json`: the loader reads the calling cases when the file is there, refuses malformed ones at their path, and
 reports a ring that is unknown or not held by the water, an unknown ingredient, a case the solver fails, and a reply
-naming an unknown case or owing a calling back with no due day. The shipped First passes."""
+naming an unknown case or owing a calling back with no due day. The shipped First passes, marked a draft."""
 import json
 from pathlib import Path
 from typing import Any
@@ -19,7 +19,7 @@ SUNDEW = {"id": "sundew", "name": "Sundew", "from": [{"kind": "forage", "village
 
 
 def entry(**extra: Any) -> dict[str, Any]:
-    return {"ring": "r", **first_data(), **extra}
+    return {"ring": "r", "source": "draft", **first_data(), **extra}
 
 
 def calling(d: dict[str, Any], key: str = "o_tea", case: str = "first") -> dict[str, Any]:
@@ -42,6 +42,8 @@ def test_the_loader_reads_calling_cases_only_when_the_file_is_there(tmp_path: Pa
     (["not a case"], "callings[0]", "bad_type"),
     ([{k: v for k, v in entry().items() if k != "ring"}], "callings[0].ring", "missing_field"),
     ([entry(ring=3)], "callings[0].ring", "bad_type"),
+    ([{k: v for k, v in entry().items() if k != "source"}], "callings[0].source", "missing_field"),
+    ([entry(source="guess")], "callings[0].source", "bad_value"),
     ([entry(layers=9)], "callings[0].layers", "too_many"),
     ([entry(), entry()], "callings[1].id", "duplicate_id"),
 ])
@@ -58,7 +60,7 @@ def test_each_problem_is_reported_where_it_is() -> None:
         Problem("callings[0].ring", "unknown_id"),)
     kept = {**sound, "rings": [RING | {"calling_back": False, "threading": "ring_a"}]}
     assert Problem("callings[0].ring", "not_calling_back") in check_callings(content(kept), callings_from_data([entry()]))
-    jory = {"ring": "r", **lettice_data(), "id": "first"}
+    jory = {"ring": "r", "source": "draft", **lettice_data(), "id": "first"}
     assert check_callings(content(sound), callings_from_data([jory])) == (
         Problem("callings[0].items[5].ingredient", "unknown_id"),)
     stocked = {**sound, "ingredients": [*sound["ingredients"], SUNDEW]}
@@ -95,4 +97,4 @@ def test_the_shipped_first_is_a_two_layer_guided_calling_the_solver_passes() -> 
     c = lib.callings["wat_browband"]
     assert c.ring in {r.id for r in lib.content.rings if r.calling_back}
     assert c.case.layers == 2 and c.case.guide is not None and not bottle.is_teach(c.case.guide)
-    assert bottle.check_case(c.case).ok
+    assert bottle.check_case(c.case).ok and c.source == "draft"

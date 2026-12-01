@@ -14,11 +14,14 @@
     {"day": 71, "morning": ["bryony_terms_sundew", "bryony_terms_nothing", "bryony_keep_cottage"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "bryony_keep_cottage", "days": 4}, "morning": ["bryony_cottage_sundew", "bryony_cottage_nothing", "bryony_lets_cottage_go"], "afternoon": ["agnes_walks_home"], "night": [], "source": "design"},
     {"day": 80, "morning": ["nan_undo_gran"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 89, "morning": ["bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"},
+    {"day": 81, "morning": ["wat_kit_grow"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 89, "morning": ["kit_fair_growing", "kit_fair_as_was", "bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"},
     {"day": 125, "morning": ["abner_knocks_first", "abner_terms_sundew", "abner_terms_salt", "abner_terms_nothing", "abner_maud_yesterday"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 150, "morning": ["wat_teaches_calling", "josiah_wat_coldhythe"], "afternoon": [], "night": [], "source": "design"},
     {"day": 176, "morning": ["abner_lingers_outside", "abner_sage_failed", "abner_maud_remembers", "abner_maud_years"], "afternoon": ["abner_rethatches"], "night": [], "source": "design"},
     {"after": {"beat": "abner_maud_years", "days": 9}, "morning": ["abner_maud_dropsy"], "afternoon": [], "night": [], "source": "design"},
     {"day": 215, "morning": ["abner_offer", "hob_follows_abner", "amos_pear"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "summer_quiet", "source": "design"},
+    {"day": 246, "morning": ["wat_kit_cough"], "afternoon": [], "night": [], "source": "design"},
     {"day": 276, "morning": ["abner_maud_changing", "abner_maud_water"], "afternoon": ["bryony_brings_scarf"], "night": [], "source": "design"}
   ],
   "unplaced": []

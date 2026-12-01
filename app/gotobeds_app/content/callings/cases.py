@@ -2,19 +2,20 @@
 and the engine meet.
 
 ```
-[{"ring": ring id, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
+[{"ring": ring id, "source": source, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
 ```
 
 `ring` is the `calling_back` content ring a calling back hangs on the wall (design ruling on #99: what is called back is
-still kept, so it is a ring, held by the water, with no due date). `ContentFormatError` at `callings`, or at
-`callings[i]` plus the case format's own path: `missing_field` or `bad_type` at `.ring`, `duplicate_id` at
+still kept, so it is a ring, held by the water, with no due date). `source` is every content entry's (`"draft"` for
+lines still to review). `ContentFormatError` at `callings`, or at `callings[i]` plus the case format's own path:
+`missing_field` or `bad_type` at `.ring`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at
 `callings[i].id`. The checks across kinds are `checks.py`."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, TypeGuard
 
-from ...engine import Called, ContentFormatError, Refused
+from ...engine import SOURCES, Called, ContentFormatError, Refused
 from ...minigames import bottle
 
 
@@ -23,6 +24,7 @@ class BottleCalling:
     """Calling case `case`, hanging content ring `ring` when it calls."""
     ring: str
     case: bottle.Case
+    source: str = "draft"
 
     def seal(self, layers: tuple[str, ...]) -> Called:
         """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
@@ -54,11 +56,14 @@ def _calling(entry: Any, w: str) -> BottleCalling:
     ring = entry.get("ring")
     if not isinstance(ring, str) or not ring:
         raise ContentFormatError(f"{w}.ring", "missing_field" if ring is None else "bad_type")
+    origin = entry.get("source")
+    if origin not in SOURCES:
+        raise ContentFormatError(f"{w}.source", "missing_field" if origin is None else "bad_value")
     try:
-        case = bottle.case_from_data({k: v for k, v in entry.items() if k != "ring"})
+        case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "source")})
     except bottle.CaseFormatError as e:
         raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
-    return BottleCalling(ring, case)
+    return BottleCalling(ring, case, origin)
 
 
 def callings_from_data(data: Any) -> dict[str, BottleCalling]:

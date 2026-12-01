@@ -56,5 +56,8 @@
   {"id": "ebba_post_2", "cast": ["bryony"], "lines": ["ebba_post_2"], "when": [{"trust": "bryony", "is": ["even", "close"]}, {"beat": "ebba_post_2", "is": ["unmet"]}], "source": "design"},
   {"id": "ebba_post_1", "cast": ["bryony"], "lines": ["ebba_post_1"], "when": [{"trust": "bryony", "is": ["even", "close"]}, {"beat": "ebba_post_1", "is": ["unmet"]}], "source": "design"},
   {"id": "ebba_post_0", "cast": ["bryony"], "lines": ["ebba_post_0_gate", "ebba_post_0"], "when": [{"trust": "bryony", "is": ["even", "close"]}, {"beat": "ebba_post_0", "is": ["unmet"]}], "source": "design"},
-  {"id": "ebba_at_step", "cast": [], "lines": ["ebba_at_step"], "source": "design"}
+  {"id": "ebba_at_step", "cast": [], "lines": ["ebba_at_step"], "source": "design"},
+  {"id": "kit_fair_growing", "cast": [], "lines": ["kit_fair_new_boots"], "when": {"beat": "wat_kit_grow", "is": ["kit_grows"]}, "source": "bible"},
+  {"id": "kit_fair_as_was", "cast": [], "lines": ["kit_fair_old_boots"], "when": {"beat": "wat_kit_grow", "is": ["none", "wat_tonic", "wat_settled"]}, "source": "bible"},
+  {"id": "josiah_wat_coldhythe", "cast": ["josiah"], "lines": ["josiah_wat_teaching"], "when": {"trust": "wat", "is": ["wary", "even"]}, "source": "bible"}
 ]

@@ -1,5 +1,5 @@
 """Rings and holders in content: a ring names who holds it, at least one villager; a reply's `lets_go` names a ring its
-visit's villager holds, and never sits beside `works` or `hands_over`."""
+visit's villager holds, and never sits beside night work; beside `hands_over` the let-go comes at the hand-over."""
 from typing import Any
 
 import pytest
@@ -35,13 +35,16 @@ def test_a_ring_without_holders_is_refused(holders: Any) -> None:
     assert error.value.where.startswith("rings[0]")
 
 
-def test_lets_go_beside_works_or_hands_over_is_refused() -> None:
-    for extra in ({"works": "rg", "asker": "ann"}, {"hands_over": "tonic"}):
+def test_lets_go_beside_night_work_is_refused_and_beside_a_hand_over_parses() -> None:
+    for extra in ({"works": "rg", "asker": "ann"}, {"releases": "x"}, {"calls": "x"}, {"forgets": "x"}):
         d = with_ring(lets_go="rg")
         entry(d, "visits", "ann_visit")["on_outcome"]["o_tonic"] |= extra
         with pytest.raises(ContentFormatError) as error:
             content(d)
         assert error.value.reason == "conflicting_fields"
+    visits = content(with_ring(lets_go="rg", hands_over="tonic")).visits
+    reply = next(v for v in visits if v.id == "ann_visit").on_outcome["o_tonic"]
+    assert (reply.hands_over, reply.lets_go) == ("tonic", "rg")
 
 
 def test_holders_and_lets_go_must_resolve() -> None:

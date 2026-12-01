@@ -95,7 +95,7 @@ def _condition(content: Content, cases: _Cases, where: str, when: When, alone: b
         yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if alone and x == "never")
         return
     if when.trust is not None:
-        yield from trust_when(content, where, when, False)
+        yield from trust_when(content, where, when, None)
         start = band(_START, when.trust)
         yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if alone and x == start)
         return

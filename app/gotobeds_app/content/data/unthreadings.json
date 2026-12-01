@@ -37,7 +37,8 @@
       {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
       {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Silences every charm beside it."},
       {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}
-     ], "subjects": [{"id": "nights", "name": "her nights"}, {"id": "twelfth", "name": "the twelfth"}, {"id": "years", "name": "her years"}, {"id": "maud", "name": "Maud"}]}
+     ], "subjects": [{"id": "nights", "name": "her nights"}, {"id": "twelfth", "name": "the twelfth"}, {"id": "years", "name": "her years"}, {"id": "maud", "name": "Maud"}]},
+    {"ring": "kit", "charms": [{"id": "tooth", "name": "Milk tooth", "kind": "name", "names": "kit", "rule": "Names Kit to the charms beside it."}, {"id": "bit", "name": "Bridle bit", "kind": "hold", "rule": "Holds what the charms beside it name."}, {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}, {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."}, {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."}], "subjects": [{"id": "kit", "name": "Kit"}]}
   ],
   "cases": [
     {"id": "sedge_ferry_release", "ring": "sedge_ferry", "frees": ["ferryman"], "outcome": "ferryman_freed"},
@@ -72,6 +73,7 @@
     },
     {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},
     {"id": "maud_years", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_hair"},
-    {"id": "maud_whole", "ring": "maud", "frees": ["nights", "twelfth", "years", "maud"], "outcome": "maud_changing"}
+    {"id": "maud_whole", "ring": "maud", "frees": ["nights", "twelfth", "years", "maud"], "outcome": "maud_changing"},
+    {"id": "kit_whole", "ring": "kit", "frees": ["kit"], "outcome": "kit_grows"}
   ]
 }

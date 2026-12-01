@@ -193,9 +193,18 @@ gives the ending more to read.
 
 Trust shows along the way through bands, not the number: below 0 a patron is wary, from 3 (the bond) close, and even
 between. Each patron's effects are content keyed on a band, by the same `when` a beat waits on another beat with
-(`{"trust": "bryony", "is": ["close"]}`), so Bryony says "we" about the shop once close. Only scenes wait on a band: the
-calendar shows a day's expected visitors before trust can move, so a visit waiting on one could make the calendar
-wrong, and the content checks refuse it.
+(`{"trust": "bryony", "is": ["close"]}`), so Bryony says "we" about the shop once close. The calendar shows a day's
+expected visitors before trust can move, so a visit waiting on a band could make the calendar wrong, and the content
+checks refuse one unless nothing can move that patron's trust by then. One function says the last day anything can
+move it before the visit's day, and every source feeds it, each counted at its due day: a visit concluding with a reply
+that moves that patron (their own, or one whose reply credits them), and a promise of theirs left owed, lapsing. Terms
+move no trust ("Patrons pay on terms"), so they are not a source. The visit may wait on the band only when that last day
+is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. Wat's offer on
+day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
+calling back, a commission owing its guided First, and otherwise Josiah, in a scene, says Wat is teaching someone in
+Coldhythe (learning it there instead is #202).
+
+Superseded 2026-12-01 (design ruling on #95): only scenes waited on a band, since a visit could make the calendar wrong.
 
 The story bible's per-patron effects, as built (each a scene on a band unless it says otherwise):
 
@@ -205,9 +214,9 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
   price goes up: a term may carry `trust`, the bands of the paying patron it is offered in, and on Mother Sedge's rings
   a wary Wat offers one horse chestnut where an even one offers two. The term taken is recorded by id, so what it
   showed is what is paid, wherever trust goes before the work is done.
-- **Abner.** Close, he rethatches the roof for nothing (day 176). Wary, he stops coming in: since only scenes wait on a
-  band, he still comes to the counter for his visits, but knocks and waits on the step to be called in (day 125) or
-  hangs about outside first (day 176).
+- **Abner.** Close, he rethatches the roof for nothing (day 176). Wary, he stops coming in: he still comes to the
+  counter for his visits, which nothing gates on his band, but knocks and waits on the step to be called in (day 125)
+  or hangs about outside first (day 176).
 - **Lettice.** Close, she passes on gossip: Abner sat in her snug while Maud stood outside, the morning he first comes
   in (day 31). Her built visits owe no work, so nothing can make her wary yet; "you hear everything late", and her
   tab, wait on her later visits (#101). She pays in suppers and nothing counts coin, so a tab to wipe needs a ruling.
@@ -227,6 +236,8 @@ the story bible says.
 - **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
 - **Rejected:** a floor that rises with the highest trust ever reached. It needs a stored peak, and one bond is the
   only line the effects key on.
+- **Rejected:** an offer that owes work made of a scene on its day and a visit days later, waiting on the scene. The
+  patron would come twice for one offer.
 
 ## A way's page shows when it can no longer be finished
 
@@ -234,7 +245,7 @@ Each patron's way back to Ebba is one page of her notes, a section of the grimoi
 design doc, "Paths, scarcity and switching"). The page is grimoire entries about that way: Ebba's own lines are on it
 from the start (half a calling-back on Wat's, Maud on Abner's, a line on Bryony's), and each other piece is written in,
 once, as the patron is served. One piece finishes the way: the patron's offer of it, so Bryony's way is finished when
-she offers Ebba's way to the sundew. A page shows once its patron is met or a piece is written; pieces not yet written
+she offers Ebba's way to the sundew, and Wat's when he teaches the calling back. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
@@ -274,7 +285,9 @@ rulings on #94, 2026-12-01):
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
   shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
   result). That last covers the hardest route, which has no keeping in it.
-- Wat: letting Kit go, in his later visits; until they are written his line has no entry.
+- Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
+  or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
+  over (`wat_kit_cough`, `wat_easy_end`).
 - The shopkeeper's line: only the hardest ending writes it, on the morning the causeway is empty (#110 adds its entry).
 
 Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
@@ -337,7 +350,8 @@ ingredient for the renewal can always arrive in time. It is still a tuning numbe
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
-the cottage in a scene the day after the funeral). Both endings are recorded on
+the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
+that concludes it (Wat takes the sleep tea home for Kit); it never sits beside night work. Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
@@ -438,7 +452,8 @@ counted standing whose walk home did. Cobb counts on Thursday 23 April, a day no
 the next played day's plaque, the way his other unplayed visits do.
 
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
-sent to Saltcote adds one to the count the endings read (#104). If she lives to the second winter, which falls after
+sent to Saltcote adds one to the count the endings read (#104): that is Wat's fourth visit's result, `kit_to_saltcote`,
+which leaves this year's count alone. If she lives to the second winter, which falls after
 Martinmas, she knits the shopkeeper a scarf and the endings show it (#104; Nine nights is the ending that plays after
 that winter). If she died, Bryony brings the scarf half-finished in the autumn, riding along on a played day. Both key
 on the count's `agnes` child, who stands exactly while Nan lives.
@@ -548,9 +563,11 @@ it is refused before anything is paid, and the simulator fails a calling owed wi
 falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
 sundew under the call, after which the guide steps back.
 
-The guided First is Wat's, when he teaches the calling back (#95): two layers, the call and honey on top, on the mare's
-browband, which Wat loves since a calling back works only on what the asker loves. It pays its full price and hangs
-its ring like any other, and the step before the seal names the price.
+The guided First is Wat's, on day 150 when he trusts the shop ("Per-patron trust, no global meter"): an ask visit whose
+one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
+because it was hers, since a calling back works only on what the asker loves. It pays its full price and hangs its
+ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
+case, as on every content entry).
 
 - **Rejected:** recording what was called back on its own list beside the wall. One state, one representation: a
   called-back thing is kept, and every keeping is a ring.
