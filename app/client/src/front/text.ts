@@ -1,0 +1,40 @@
+// Every line the front screens say, in one place. Labels are bare words; a sentence appears only where something
+// happened that the player should hear. A button that cannot act says nothing (docs/decisions.md, "Every option works
+// as worded, and none is offered twice").
+export { DOWN_LINE } from '../counter/talk/play';
+
+export const NAME = "Gotobed's Keeping";
+
+export const LIMIT_LINE = 'Too many tries. Give it a while.';
+
+export const TITLE = { begin: 'Begin', continue: 'Continue', saves: 'Saves', code: 'I have a code', retry: 'Try again' } as const;
+
+export const SAVES = {
+  heading: 'Saves', open: 'Open', remove: 'Remove', keep: 'Keep', add: 'New save', back: 'Back', none: 'No saves.',
+} as const;
+
+export const DEVICE = {
+  heading: 'Another device', codeHeading: "This shop's code", linkLabel: 'Link', copy: 'Copy link', copied: 'Copied',
+  newCode: 'New code', ranOut: 'That code has run out.', enterHeading: 'Enter a code', enterLabel: 'Code', check: 'Check',
+  join: 'Join', cancel: 'Cancel', badCode: "That code doesn't work. Check it, or ask for a new one.", mine: 'This is your shop already.',
+} as const;
+
+export const number = (n: number): string => `No. ${n}`;
+
+export const removeAsk = (n: number): string => `Remove ${number(n)} for good?`;
+
+export const goodUntil = (clock: string): string => `Good until ${clock}.`;
+
+const saves = (n: number): string => `${n} ${n === 1 ? 'save' : 'saves'}`;
+
+/** What a join would do, said once before it commits: what moves and what it joins. */
+export function moves(here: number, there: number): string {
+  if (here === 0) return there === 0 ? 'Join that shop.' : `Join that shop and its ${saves(there)}.`;
+  if (there === 0) return `Your ${saves(here)} here move to that shop.`;
+  return `Your ${saves(here)} here join${here === 1 ? 's' : ''} that shop's ${there}.`;
+}
+
+/** The cap refused the join: the counts are the browser's own, since the answer to a refused preview carries none. */
+export function tooMany(here: number | null, max: number): string {
+  return here === null || here === 0 ? `Those saves would come to more than ${max}.` : `Your ${saves(here)} and that shop's would come to more than ${max}.`;
+}
