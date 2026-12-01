@@ -3,7 +3,7 @@ engine's pure parsers (`gotobeds_app.engine.content_from_data`, format in `engin
 diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, and `check_content` checks them.
 
 - `load_calendar(path=calendar.PATH) -> Calendar`: the calendar file.
-- `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` for each of `engine.CONTENT_KINDS`
+- `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` (`load.kind_path`: `idle` is `front/idle.json`) for each of `engine.CONTENT_KINDS`
   (a list, or an object for `days`), each of `engine.OPTIONAL_CONTENT_KINDS` whose file is present, `cases.json` (a list of diagnosis cases) and `threadings.json` (a list of ring
   threading cases) from `data_dir`, and checks them against `calendar` (the shipped calendar when None). `Library`
   holds `content`, `cases` (case id to `Case`, read-only), `calendar` and `threadings` (case id to `ring.Case`,
@@ -37,6 +37,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   Ebba's figure, after the Assessor: `bad_value` at `figure.reports[i].post` for a post at or past `engine.FAR_POST`,
   where she starts. Each report's scene and `at_step` count as placed (`unknown_id` there for no scene); `unknown_id` at
   `figure.passing` for no line.
+  Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
+  calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
+  with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.
   `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
   `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
   `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count

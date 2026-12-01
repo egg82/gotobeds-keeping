@@ -74,9 +74,10 @@ def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
 
 def test_the_other_commands_say_nothing_either(make_client: Maker):
     play = start(make_client)
-    for kind, payload in [("wait", {"hours": 1}), ("end_slot", {})]:
-        body = play.send(kind, payload).json()
-        assert (body["said"], body["meets"]) == ([], None)
+    waited = play.send("wait", {"hours": 1}).json()  # a front-room wait says its vignette: tests/api/test_wait_http.py
+    assert [line["speaker"]["kind"] for line in waited["said"]] == ["shop"] and waited["meets"] is None
+    body = play.send("end_slot", {}).json()
+    assert (body["said"], body["meets"]) == ([], None)
 
 
 def refused(play: Play, kind: str, payload: Mapping[str, object], reason: str) -> None:

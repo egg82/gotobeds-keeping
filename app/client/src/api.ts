@@ -122,7 +122,7 @@ async function errorCode(response: Response): Promise<string> {
 }
 
 export async function postCommand(
-  saveId: number, after: number, kind: string, payload: Record<string, string | readonly string[] | null>, fetcher: typeof fetch = fetch,
+  saveId: number, after: number, kind: string, payload: Record<string, string | number | readonly string[] | null>, fetcher: typeof fetch = fetch,
 ): Promise<Outcome> {
   try {
     const response = await fetcher(`/api/saves/${saveId}/commands`, {

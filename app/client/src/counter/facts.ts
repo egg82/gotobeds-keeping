@@ -74,6 +74,8 @@ export interface Counter {
   opening: OpeningView | null;
   /** The wait the scene at the counter offers, with its preview; null when none is offered or the rules refuse it now. */
   offeredWait: OfferedWaitView | null;
+  /** The hours of the front-room wait offered with nobody at the counter; null when none is. */
+  idleHours: number | null;
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
   chalk: ChalkView | null;
   /** The causeway post the window shows a still figure at, counted from the shop outward; null when it shows none. */
@@ -127,6 +129,7 @@ export function counterFrom(state: StateView): Counter {
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,
+    idleHours: state.idle_hours,
     chalk: state.chalk,
     figure: state.figure,
     assessor: state.assessor,

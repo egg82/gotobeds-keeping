@@ -8,6 +8,7 @@ from types import MappingProxyType
 from ..day import Slot
 from .assessor import Assessor
 from .figure import Figure
+from .idle import Idle
 from .model_saltcote import Saltcote
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
@@ -284,3 +285,5 @@ class Content:
     """The Saltcote children Cobb counts; None: nobody counts them."""
     figure: Figure | None = None
     """What is said of Ebba's figure on the causeway when the window can't show her; None: nothing is."""
+    idle: Idle | None = None
+    """What a wait in the front room says; None: it says nothing."""

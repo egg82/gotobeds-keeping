@@ -210,12 +210,15 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `serve` that leaves
     the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
-    unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
+    unchanged line (meeting nothing); a front-room `wait` says the vignette it drew (`engine.vignette`); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
         entry = next(o for o in before.ledger if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
         return [line_view(world.content, reply.line, after)], reply.meets
+    if isinstance(command, engine.Wait):
+        vignette = engine.vignette(before, world)
+        return ([line_view(world.content, vignette.line, after)] if vignette is not None else []), None
     if isinstance(command, engine.Terms):
         term = engine.term_taken(after, world, command.visit)
         return ([line_view(world.content, term.line, after)] if term is not None else []), None

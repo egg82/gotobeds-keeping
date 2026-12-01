@@ -1,0 +1,56 @@
+"""What a wait in the front room says, as content (docs/decisions.md, "Waiting is a vignette, and the odd one is off"):
+the vignettes Chance draws from, and how rare the off customer is. Format, in `front/idle.json` (an optional content
+kind; without it a wait says nothing):
+
+```
+idle:      {"off_one_in": int >= 2 (one wait in every this many, in each run of that many, is an off one),
+            "vignettes": [vignette, ...] (at least 1), "source"}
+vignette:  {"id", "line": line id (what the wait says), "off"?: bool (default false: an ordinary one),
+            "season"?: calendar season id (default: any season), "source"}
+```
+
+A vignette id repeated is `duplicate_id` at the repeat's `id`. What the ids name, and that every season has both kinds,
+is checked across kinds (`content/checks.py`)."""
+
+from dataclasses import dataclass
+from typing import Any
+
+from ..fields import at, count, faults_as, flag, listed, obj, text, unique
+from .error import ContentFormatError, source
+
+
+@dataclass(frozen=True)
+class Vignette:
+    id: str
+    line: str
+    off: bool
+    season: str | None
+    """None: it is true in every season."""
+    source: str
+
+
+@dataclass(frozen=True)
+class Idle:
+    off_one_in: int
+    vignettes: tuple[Vignette, ...]
+    source: str
+
+    def pool(self, off: bool, season: str | None) -> tuple[Vignette, ...]:
+        """The vignettes of that kind that can be said in `season` (None: a day no season covers), in content order."""
+        return tuple(v for v in self.vignettes if v.off == off and v.season in (None, season))
+
+
+def _vignette(data: Any, where: str) -> Vignette:
+    o = obj(data, where, ("id", "line", "source"), ("off", "season"))
+    off = flag(o["off"], at(where, "off")) if "off" in o else False
+    season = text(o["season"], at(where, "season")) if "season" in o else None
+    return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where))
+
+
+@faults_as(ContentFormatError)
+def idle_from_data(data: Any, where: str = "") -> Idle:
+    o = obj(data, where, ("off_one_in", "vignettes", "source"))
+    vw = at(where, "vignettes")
+    vignettes = tuple(_vignette(v, f"{vw}[{i}]") for i, v in enumerate(listed(o["vignettes"], vw, 1)))
+    unique([v.id for v in vignettes], vw)
+    return Idle(count(o["off_one_in"], at(where, "off_one_in"), 2), vignettes, source(o, where))

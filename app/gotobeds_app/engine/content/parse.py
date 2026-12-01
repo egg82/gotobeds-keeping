@@ -7,6 +7,7 @@ from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
 from .figure import figure_from_data
+from .idle import idle_from_data
 from .model_grimoire import EMPTY_GRIMOIRE
 from .parse_grimoire import grimoire_from_data
 from .model import Content
@@ -19,7 +20,7 @@ from .parse_saltcote import saltcote_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure")
+OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -43,6 +44,7 @@ def content_from_data(data: Any) -> Content:
     assessor = assessor_from_data(o["assessor"], "assessor") if "assessor" in o else None
     saltcote = saltcote_from_data(o["saltcote"], "saltcote") if "saltcote" in o else None
     figure = figure_from_data(o["figure"], "figure") if "figure" in o else None
+    idle = idle_from_data(o["idle"], "idle") if "idle" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -59,4 +61,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure)
+                   grimoire, assessor, saltcote, figure, idle)

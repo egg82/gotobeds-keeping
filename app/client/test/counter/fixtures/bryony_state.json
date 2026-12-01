@@ -424,5 +424,6 @@
   "label": "Hob. Not more than two spoons, though he will try for three.",
   "skippable": false
  },
- "offered_wait": null
+ "offered_wait": null,
+ "idle_hours": null
 }

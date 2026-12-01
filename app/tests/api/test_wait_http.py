@@ -74,3 +74,15 @@ def test_the_nine_nights_are_open_nights_in_year_one(make_client: Maker):
     assert night["day"] == 43  # a night inside the nine nights is entered like any other
     assert (night["slot"], night["slot_closed"]) == ("night", False) and night["hours_left"] > 0
     assert save.send("wait", {"hours": 1}).status_code == 200
+
+
+def test_a_front_room_wait_is_offered_with_the_counter_empty_and_says_its_vignette(make_client: Maker):
+    client, save_id = start(make_client)
+    first = client.get(f"/api/saves/{save_id}/state").json()
+    assert first["counter"] is not None and first["idle_hours"] is None, "nobody sits by the window while Bryony waits"
+    empty = send(client, save_id, 0, "next", {}).json()["state"]
+    assert empty["counter"] is None and empty["idle_hours"] == engine.IDLE_HOURS
+    waited = send(client, save_id, 1, "wait", {"hours": empty["idle_hours"]}).json()
+    assert waited["state"]["hours_left"] == empty["hours_left"] - engine.IDLE_HOURS and waited["passed"] == []
+    [line] = waited["said"]
+    assert line["speaker"]["kind"] == "shop" and line["id"].startswith("idle_")

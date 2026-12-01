@@ -101,6 +101,24 @@ no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a 
 - **Rejected:** dice on supply or brewing. A miss must trace to the player's scheduling or a gamble they chose.
 - **Rejected:** a chance of a working failing, however small.
 
+## Waiting is a vignette, and the odd one is off
+
+With nobody at the counter and an hour left in the morning or afternoon, the player can sit an hour in the front room:
+a `wait` of one hour. It spends the hour and shows one short vignette in the shop's voice: a neighbour passing, or
+something in the shop itself. It changes nothing else, so idling is never worth optimising. It is offered only in a
+slot the player is already in, and an empty slot still passes on its own, so a wait never makes a day worth playing.
+
+Most vignettes are ordinary village life. One in every `off_one_in` waits (content data, `front/idle.json`) is an off
+customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is a
+shuffle bag drawn through Chance, so every run of that many waits holds exactly one off vignette, and the seed decides
+which wait it is. A second bag per season picks the vignette, so a winter day never says a harvest line, and no
+vignette repeats before its season's pool has come round. A wait at night draws nothing.
+
+- **Rejected:** a rate as an independent roll per wait. It allows long droughts and streaks; a bag keeps the off
+  customer rare and evenly spaced.
+- **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
+  guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
+
 ## Making at the counter turns stock into a remedy; a kept thing doesn't change
 
 A known recipe is made at the front counter (morning or afternoon) as one commitment: its hours are stated before the

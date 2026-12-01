@@ -1464,6 +1464,8 @@ export interface components {
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
+            /** Idle Hours */
+            idle_hours: number | null;
         };
         /**
          * StayUpView

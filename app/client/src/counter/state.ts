@@ -25,6 +25,7 @@ import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { atEnd, talkFor, type Item } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
+import type { Payload } from './talk/choices';
 
 export class CounterState implements PageState {
   readonly covers = true;
@@ -104,7 +105,7 @@ export class CounterState implements PageState {
       advance: () => this.advance(),
       closePage: () => this.closePage(),
       openCase: (control: HTMLElement) => this.openCase(control),
-      send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
+      send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
     };
   }
 
@@ -165,7 +166,7 @@ export class CounterState implements PageState {
     refresh(room, drawParts(room.ownerDocument, this.shown(), this.reading(), this.hands()));
   }
 
-  private send(kind: string, payload: Record<string, string>, control: HTMLElement): void {
+  private send(kind: string, payload: Payload, control: HTMLElement): void {
     if (this.counter === null || this.sending) return;
     this.sending = true;
     void play(this.counter, kind, payload).then((step) => this.apply(step, control));

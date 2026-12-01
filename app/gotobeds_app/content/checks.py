@@ -99,6 +99,8 @@ def _speech(content: Content) -> Iterator[Problem]:
     signs = content.assessor.signs if content.assessor is not None else ()
     speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
+    vignettes = content.idle.vignettes if content.idle is not None else ()
+    speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -228,6 +230,21 @@ def _figure(content: Content) -> Iterator[Problem]:
             yield Problem("figure.passing", "unknown_id")
 
 
+def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    idle = content.idle
+    if idle is None:
+        return
+    lines, seasons = {x.id for x in content.lines}, {s.id for s in calendar.seasons}
+    for i, v in enumerate(idle.vignettes):
+        if v.line not in lines:
+            yield Problem(f"idle.vignettes[{i}].line", "unknown_id")
+        if v.season is not None and v.season not in seasons:
+            yield Problem(f"idle.vignettes[{i}].season", "unknown_id")
+    for season in sorted(seasons) if seasons else [None]:
+        yield from (Problem(f"idle.{'off' if off else 'plain'}.{season}", "empty_pool") for off in (False, True)
+                    if not idle.pool(off, season))
+
+
 def check_terms(content: Content) -> Iterator[Problem]:
     """Every problem with terms: each reply's in visit order, then each grimoire entry keyed on one."""
     lines = {x.id for x in content.lines}
@@ -263,7 +280,7 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, idle, supply, sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content),
+            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar),
             *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))

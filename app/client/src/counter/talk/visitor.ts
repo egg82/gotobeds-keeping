@@ -2,7 +2,7 @@
 // read, and swapped in place as the player goes on, so the rest of the room (the window's drifting fog, the candle)
 // carries on undisturbed.
 import { atEnd, cueOf, personOf, type Talk } from './talk';
-import { drawChoices, drawWork, type Send } from './choices';
+import { drawChoices, drawWork, idleSpec, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import { drawPage } from './page';
@@ -54,7 +54,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     work: drawWork(doc, shown, ready, hands.openCase),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer),
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idleHours === null ? null : idleSpec(counter.idleHours)),
   };
 }
 
