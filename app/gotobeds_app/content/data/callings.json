@@ -22,5 +22,25 @@
      ],
      "walk": ["The water called the browband up, and the honey on top made the call gentle.",
               "Honey at the bottom would have done nothing: there was no call beneath it yet."]
+   }},
+  {"ring": "moss", "source": "draft", "id": "hob_moss", "layers": 3, "outcome": "moss_called",
+   "items": [
+     {"id": "sundew", "name": "Sundew", "kind": "reach", "ingredient": "sundew",
+      "rule": "The call laid over it reaches the taken in the fen, out past the third post."},
+     {"id": "ditch", "name": "Water from the drove ditch", "kind": "call", "calls": ["moss"],
+      "rule": "Calls up what the drove ditch took. Whatever it calls comes angry."},
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
+     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+   ],
+   "subjects": [{"id": "moss", "name": "Moss, Hob's dog", "living": false, "fen": true}],
+   "goal": {"comes": ["moss"], "gentle": true},
+   "guide": {
+     "steps": [
+       {"act": {"kind": "add", "item": "sundew"}, "lights": [{"kind": "item", "id": "sundew"}, {"kind": "subject", "id": "moss"}],
+        "do": "Put the sundew in first, at the bottom.",
+        "why": "Moss went into the fen past the third post, and the taken in the fen answer only with sundew beneath. Any call you lay over it will reach that far."}
+     ],
+     "walk": ["The sundew at the bottom let the call reach past the third post, where Moss was standing.",
+              "Without the sundew under it, the ditch water would have called into the fen and nothing would have answered."]
    }}
 ]

@@ -165,7 +165,7 @@ work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
 
 `schedule(state, world) -> Schedule` is the week from today: today and the `CERTAIN_DAYS` after it as `SupplyDay`s
 (each `Arrival` from a calendar event or a placed trade visit, and who is expected), then the later days as `RumourDay`s
-(the content's `rumours` placed on them, and who is expected), never with arrivals. `arrivals_on`, `offered`,
+(the content's `rumours` placed on them, and who is expected), never with arrivals. `arrivals_on`, `arrivals_for`, `offered`,
 `expected_on` and `short_between` (a remedy's recipe inputs with no offering between two days) are the rules it is built
 from (`supply/schedule.py`).
 
@@ -225,7 +225,7 @@ from .content import (
     visit_from_data,
 )
 from .supply.schedule import (
-    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_on, coming_on, expected_on, offered, recipe_for,
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_for, arrivals_on, coming_on, expected_on, offered, recipe_for,
     schedule, short_between,
 )
 from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
@@ -281,7 +281,7 @@ __all__ = [
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
-    "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
+    "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met", "ListName", "list_lines", "list_names", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",

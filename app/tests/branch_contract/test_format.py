@@ -1,4 +1,4 @@
-"""The branching format: a diagnosis or ask visit's `when`, and a played day placed `after` an earlier one."""
+"""The branching format: a visit's `when`, and a played day placed `after` an earlier one."""
 from typing import Any
 
 import pytest
@@ -21,8 +21,9 @@ def test_a_diagnosis_visit_carries_a_when():
     assert content(data()).visits[0].when is None
 
 
-def test_a_trade_visit_may_not_carry_a_when():
-    assert refusal(put(data(), ("visits", 1, "when"), GATED)) == ("visits[1].when", "unknown_field")
+def test_a_trade_visit_carries_a_when():
+    visit = content(put(data(), ("visits", 1, "when"), GATED)).visits[1]
+    assert visit.kind == "trade" and visit.when == When("ann_visit", ("o_tea",))
 
 
 @pytest.mark.parametrize("value,where,reason", [

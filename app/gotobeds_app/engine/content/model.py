@@ -159,7 +159,7 @@ class Visit:
     picks: tuple[Pick, ...] = ()
     """An ask visit's choices, offered after its opening, in data order."""
     when: When | None = None
-    """A diagnosis or ask visit comes only while this holds; None: always. A trade visit never has one."""
+    """The visit comes only while this holds; None: always."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
