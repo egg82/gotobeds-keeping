@@ -56,10 +56,22 @@ def ellipse_cord(im: Image.Image, cx: float, cy: float, rx: float, ry: float, ar
     """A rope ellipse three pixels wide (outline, twisted core, outline). `arcs`: (a0, a1) degree ranges in screen
     angles (0 right, 90 down) to draw; None draws the whole ring."""
     o, mid, dark, hi = colours
-    for y in range(im.height):
-        for x in range(im.width):
-            dx, dy = x + .5 - cx, y + .5 - cy
-            f = (dx / rx) ** 2 + (dy / ry) ** 2 - 1
+    # d estimates distance to the curve and is at least t/2 at t pixels outside the bounding box, so nothing past a
+    # 4-pixel margin can pass `d > 1.5`; scanning only the box is the same image, without visiting every pixel.
+    x0, x1 = max(0, math.floor(cx - rx - 4)), min(im.width, math.ceil(cx + rx + 4))
+    y0, y1 = max(0, math.floor(cy - ry - 4)), min(im.height, math.ceil(cy + ry + 4))
+    # f*f against the squared gradient skips only pixels whose d is past 1.5 too (the 1.0001 covers rounding);
+    # the rest get d exactly as before, so the image is the same and hypot runs on a fraction of the pixels.
+    fx = {x: ((x + .5 - cx) / rx) ** 2 for x in range(x0, x1)}
+    gx = {x: (2 * (x + .5 - cx) / rx ** 2) ** 2 for x in range(x0, x1)}
+    for y in range(y0, y1):
+        dy = y + .5 - cy
+        fy, gy = (dy / ry) ** 2, (2 * dy / ry ** 2) ** 2
+        for x in range(x0, x1):
+            f = fx[x] + fy - 1
+            if f * f > 2.2503 * max(gx[x] + gy, 1e-12):
+                continue
+            dx = x + .5 - cx
             d = abs(f) / max(1e-6, math.hypot(2 * dx / rx ** 2, 2 * dy / ry ** 2))
             if d > 1.5:
                 continue
