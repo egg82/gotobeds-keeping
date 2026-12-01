@@ -153,6 +153,14 @@ leaves it owed that ring's threading as a serve would (`counter/ask.py`). Whoeve
 is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`standing/patrons.py`). Wire form:
 `("choose", {"visit": str, "pick": str})`.
 
+# Terms
+
+Night work whose promising reply has `terms` asks them as it is promised: `Terms(visit, term)` takes one, a rarity, a
+secret or nothing, and ending the asking untaken takes nothing (`counter/terms.py`). `terms_offered(state, world,
+entry)` is what may be taken now, `asking_terms(state, visit)` the commission asking them, `term_taken(state, world,
+visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads. The term is paid when the
+work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
+
 # The supply schedule
 
 `schedule(state, world) -> Schedule` is the week from today: today and the `CERTAIN_DAYS` after it as `SupplyDay`s
@@ -195,13 +203,13 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade, Unthread, Wait, WaitFor,
-    from_wire, to_wire,
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade, Unthread, Wait,
+    WaitFor, from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
-from .content import Entry, Grimoire, Made, Tag, Used, grimoire_from_data
+from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -234,6 +242,10 @@ from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, owed
+from .counter.terms import TERM_KINDS, last_kind
+from .counter.terms import asking as asking_terms
+from .counter.terms import offered as terms_offered
+from .counter.terms import taken as term_taken
 from .slots import is_shut
 from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
@@ -259,5 +271,6 @@ __all__ = [
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "can_finish", "on_calendar", "pieces", "progress", "reach", "way_patrons",
+    "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
 ]

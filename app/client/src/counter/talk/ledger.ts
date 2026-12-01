@@ -14,6 +14,10 @@ export interface Note {
   owes: string | null;
   due: string;
   hand: { kind: 'hand_over'; payload: { visit: string } } | null;
+  /** The term asked for the work, paid when it is done; null when none was. */
+  asked: string | null;
+  /** The terms still to ask, while they are being asked (work promised from the wall, until the slot ends). */
+  terms: { label: string; payload: { visit: string; term: string } }[];
 }
 
 export function noteOf(entry: LedgerView): Note {
@@ -23,6 +27,8 @@ export function noteOf(entry: LedgerView): Note {
     owes: entry.owes !== null ? `${entry.owes.name} owed` : entry.works !== null ? 'Keeping owed' : null,
     due: `By ${dayText(entry.due)}`,
     hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
+    asked: entry.taken === null ? null : `Asked: ${entry.taken.name}`,
+    terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
   };
 }
 
@@ -31,6 +37,13 @@ function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(el(doc, 'span', 'due', note.due));
+  if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
+  for (const term of note.terms) {
+    const button = el(doc, 'button', 'obj hand', term.label);
+    button.type = 'button';
+    button.addEventListener('click', () => send('terms', term.payload, button));
+    li.append(button);
+  }
   const hand = note.hand;
   if (hand !== null) {
     const button = el(doc, 'button', 'obj hand', 'Hand over');

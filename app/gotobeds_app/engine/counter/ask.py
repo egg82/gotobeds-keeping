@@ -7,14 +7,20 @@ The visit leaves the counter (its beat goes behind the player, its `hangs` rings
 its `on_outcome[pick]` reply promises, due `due_in_days` from today, exactly as a serve that owes it (`visits.py`):
 a keeping's `asker` is recorded as having asked for it and the ring is threaded at night (`back_room/night.py`); a
 releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then `unknown_pick`.
-Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing."""
+Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing. Refused `already_owed` once
+the pick has been taken. A pick whose reply has `terms` keeps the visit at the counter while they are asked.
+
+`Terms(visit, term)`: takes term `term` for the night job `visit` while its terms are being asked (`terms.py`). Free,
+in any slot. If the visit is at the counter its beat goes behind the player. Refused: `not_asking` (no commission for
+`visit` is asking terms), then `unknown_term` (`term` is not among those `offered` now)."""
 
 from dataclasses import replace
 
 from ..back_room.wall import hang
-from ..commands import Choose
+from ..commands import Choose, Terms
 from ..errors import Refused
 from ..state import State
+from . import terms
 from .visits import behind, counter, owe, visit_of
 from ..world import World
 
@@ -23,8 +29,20 @@ def choose(state: State, world: World, command: Choose) -> State:
     visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "ask" or counter(state, world) != command.visit:
         raise Refused("not_here")
+    if any(o.visit == visit.id for o in state.ledger):
+        raise Refused("already_owed")
     reply = visit.on_outcome.get(command.pick)
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
     after = owe(hang(state, world, visit), visit, reply, command.pick)
-    return replace(after, beat=behind(state, world))
+    return after if reply.terms else replace(after, beat=behind(state, world))
+
+
+def ask_terms(state: State, world: World, command: Terms) -> State:
+    entry = terms.asking(state, command.visit)
+    if entry is None:
+        raise Refused("not_asking")
+    if all(t.id != command.term for t in terms.offered(state, world, entry)):
+        raise Refused("unknown_term")
+    after = terms.take(state, entry, command.term)
+    return replace(after, beat=behind(state, world)) if counter(state, world) == command.visit else after

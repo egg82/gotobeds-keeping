@@ -131,7 +131,8 @@ class CommandResult(BaseModel):
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
     `end_slot` that skips days; empty otherwise."""
     said: list[LineView]
-    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s or `unthread`'s reply line, a `make`
+    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s or `unthread`'s reply line, a
+    `terms`'s answer from the patron, a `make`
     stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""

@@ -15,6 +15,7 @@ from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
 from .steer import Aim, steered
 from .asked import asked_aims
 from .trust import trust_aims
+from .terms import terms_aims
 
 SEED = 1
 HOLD_UNSTEERED = "branch_reachable_hold"
@@ -103,15 +104,17 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 if c.beat is not None:
                     out.append(Branch(beat, state, run, state in stood(world, run, beat, c.beat)))
                 else:
-                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[_kind(c)].format(c.trust or c.asked)))
+                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[_kind(c)].format(c.trust or c.asked or c.terms)))
     return tuple(out)
 
 
-_KIND = {"beat": "branch", "trust": "trust", "asked": "asked"}
-_WANTED = {"trust": "{}'s trust", "asked": "{}'s asking"}
+_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms"}
+_WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
 
 
 def _kind(c: When) -> str:
+    if c.terms is not None:
+        return "terms"
     return "trust" if c.trust is not None else "asked" if c.asked is not None else "beat"
 
 
@@ -121,6 +124,8 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
         return trust_aims(world, c.trust, state, day)
     if c.asked is not None:
         return asked_aims(world, c.asked, state, day)
+    if c.terms is not None:
+        return terms_aims(world, c.terms, state, day)
     return aims(world, c.beat or "", state)
 
 

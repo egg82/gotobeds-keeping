@@ -9,6 +9,7 @@ from .problem import Problem
 from .when_checks import conditions
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
+from .terms_checks import check_terms
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -196,7 +197,7 @@ def _placement(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply,
-    sourcing); empty means sound."""
+    sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar),
-            *check_sourcing(content, calendar))
+            *check_sourcing(content, calendar), *check_terms(content))

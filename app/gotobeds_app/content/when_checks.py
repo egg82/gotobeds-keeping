@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
+from .terms_checks import terms_when
 from .unthreadings import Unthreading
 
 UNSETTLED = frozenset({"unmet", "open", "owed"})
@@ -129,6 +130,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from hold_when(at, c, is_visit)
             if c.asked is not None:
                 yield from asked_when(content, at, c, is_visit)
+            if c.terms is not None:
+                yield from terms_when(content, at, c, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue
             can = beat_states(content, threadings, unthreadings, c.beat)

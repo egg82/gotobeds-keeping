@@ -363,7 +363,7 @@ export interface components {
              * Effect
              * @enum {string}
              */
-            effect: "commission" | "leaves" | "unseen";
+            effect: "commission" | "leaves" | "unseen" | "asks_nothing";
             /** Who */
             who: components["schemas"]["PersonView"][];
             due: components["schemas"]["DayView"] | null;
@@ -532,6 +532,8 @@ export interface components {
             pages: components["schemas"]["PageView"][];
             /** Guides Make */
             guides_make: string | null;
+            /** Terms */
+            terms: components["schemas"]["TermView"][] | null;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -749,6 +751,9 @@ export interface components {
             releases: string | null;
             /** Handable */
             handable: boolean;
+            /** Terms */
+            terms: components["schemas"]["TermView"][];
+            taken: components["schemas"]["TermView"] | null;
         };
         /**
          * LineView
@@ -1216,6 +1221,25 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /**
+         * TermView
+         * @description One thing the shopkeeper may ask for the work, paid when the work is done; a job that lapses pays nothing.
+         */
+        TermView: {
+            /** Term */
+            term: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "rarity" | "secret" | "nothing";
+            /** Name */
+            name: string;
+            /** Brings */
+            brings: components["schemas"]["HoldingView"][];
+            /** Page */
+            page: string | null;
         };
         /**
          * ThreadingView

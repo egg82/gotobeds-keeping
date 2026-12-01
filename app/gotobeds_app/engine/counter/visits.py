@@ -27,7 +27,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   with `due` = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a
   due day). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
   `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
-  (`back_room/release.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
+  (`back_room/release.py`). Stock is untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
+  served at the counter stays there until a term is taken or it is let go (`Next` closes the asking on nothing). Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again).
@@ -65,6 +66,7 @@ from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State
 from ..stock import put, take
+from . import terms
 from ..world import World
 
 TRADE_HOURS = 1
@@ -132,6 +134,8 @@ def go(state: State, world: World, beat: str) -> State:
     visit = visit_of(world, beat)
     if visit is None:
         return _seen(state, world, beat)
+    if any(o.visit == beat for o in state.ledger):
+        return terms.close(state, world, beat)
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
@@ -155,7 +159,7 @@ def let_go_slot(state: State, world: World) -> State:
     """Every beat still to come in the current slot goes as by `Next()`, one at a time."""
     while (gone := let_go_one(state, world)) is not None:
         state = gone[1]
-    return state
+    return terms.close(state, world)
 
 
 def let_go_day(state: State, world: World) -> State:
@@ -195,7 +199,7 @@ def owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
     from today; a keeping promised records who asked for it."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = opened.due if opened is not None else state.day + (visit.due_in_days or 0)
-    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases)
+    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, asking=bool(reply.terms))
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:
@@ -229,7 +233,8 @@ def serve(state: State, world: World, command: Serve) -> State:
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after
-    return replace(after, beat=behind(state, world)) if at_counter else after
+    stays = terms.asking(after, visit.id) is not None
+    return replace(after, beat=behind(state, world)) if at_counter and not stays else after
 
 
 def owed(state: State, visit: str) -> Open | None:

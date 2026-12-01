@@ -9,7 +9,7 @@ the player tries again for nothing). When the ring holds: the night's hours are 
 `keeping_price` (`standing/costs.py`), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
 recording the ring's `outcome` id as the visit's result, and the visit concludes as a hand-over does
 (`counter/visits.py`, `concluded`: the patron's trust moves by what the promise met, and they pay what the reply
-`pays`).
+`pays`), and the term taken for it is paid (`counter/terms.py`).
 
 `night_work(state, world)` lists every commission owed a threading, in ledger order, with what threading it would
 cost and why `Thread` would be refused before the ring is read (None when it would be accepted given a ring that
@@ -23,6 +23,7 @@ from ..errors import Refused
 from ..slots import spend
 from ..standing.costs import keeping_price, pay_keeping
 from ..state import Open, State
+from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..world import World
 from .wall import renew, ring_of, threading_of
@@ -93,5 +94,6 @@ def thread(state: State, world: World, command: Thread) -> State:
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
         after = concluded(after, world, visit, visit.on_outcome[entry.outcome])
+    after = terms.pay(after, world, entry)
     return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
                    results=(*after.results, (entry.visit, outcome)))

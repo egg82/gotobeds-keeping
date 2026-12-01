@@ -93,6 +93,22 @@ class Reply:
     pays: tuple[tuple[str, int], ...] = ()
     """What the villager pays as the visit concludes with this reply, as (ingredient id, count) pairs put in stock: a
     patron's rarity (story bible, "Where your stock comes from"). Empty: nothing."""
+    terms: tuple["Term", ...] = ()
+    """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
+    (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
+
+
+@dataclass(frozen=True)
+class Term:
+    """One thing the shopkeeper may ask a patron for night work: `kind` is `"rarity"` (`brings` goes into stock),
+    `"secret"` (the grimoire entry whose `learned` is `{"paid": id}` is written) or `"nothing"`, paid when the work
+    concludes. `name` is what the choice says (display text); `line` is the patron's answer."""
+    id: str
+    kind: str
+    name: str
+    line: str
+    brings: tuple[tuple[str, int], ...] = ()
+    """A rarity's (ingredient id, count) pairs; empty for any other kind."""
 
 
 @dataclass(frozen=True)
@@ -135,9 +151,10 @@ class Visit:
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, each pick's lines, then each reply's line and promised line
-        in data order."""
-        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised) if x is not None)
+        """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
+        and terms' lines in data order."""
+        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised, *(t.line for t in r.terms))
+                   if x is not None)
         return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies)
 
 

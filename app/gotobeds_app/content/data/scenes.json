@@ -19,5 +19,15 @@
   {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs", "bryony_kept_her_for_me", "bryony_older_now"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
   {"id": "abner_sage_failed", "cast": ["abner"], "lines": ["abner_sage_nothing"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_sage"]}, "source": "bible"},
   {"id": "abner_maud_remembers", "cast": ["abner"], "lines": ["abner_maud_remembers"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "bible"},
-  {"id": "abner_offer", "cast": ["abner"], "lines": ["abner_early", "abner_saw_ebba_go", "abner_offers_carry"], "when": {"trust": "abner", "is": ["close"]}, "source": "bible"}
+  {"id": "abner_offer", "cast": ["abner"], "lines": ["abner_early", "abner_saw_ebba_go", "abner_offers_carry"], "when": {"trust": "abner", "is": ["close"]}, "source": "bible"},
+  {"id": "wat_terms_chestnuts", "cast": ["wat"], "lines": ["wat_terms_chestnuts"], "when": {"terms": "wat", "is": ["rarity"]}, "source": "draft"},
+  {"id": "wat_terms_spirits", "cast": ["wat"], "lines": ["wat_terms_spirits"], "when": {"terms": "wat", "is": ["secret"]}, "source": "draft"},
+  {"id": "wat_terms_nothing", "cast": ["wat"], "lines": ["wat_terms_nothing"], "when": {"terms": "wat", "is": ["nothing"]}, "source": "draft"},
+  {"id": "bryony_terms_sundew", "cast": ["bryony"], "lines": ["bryony_terms_sundew"], "when": {"terms": "bryony", "is": ["rarity"]}, "source": "draft"},
+  {"id": "bryony_terms_nothing", "cast": ["bryony"], "lines": ["bryony_terms_nothing"], "when": {"terms": "bryony", "is": ["nothing"]}, "source": "draft"},
+  {"id": "bryony_cottage_sundew", "cast": ["bryony"], "lines": ["bryony_cottage_sundew"], "when": [{"terms": "bryony", "is": ["rarity"]}, {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}], "source": "draft"},
+  {"id": "bryony_cottage_nothing", "cast": ["bryony"], "lines": ["bryony_cottage_nothing"], "when": [{"terms": "bryony", "is": ["nothing"]}, {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}], "source": "draft"},
+  {"id": "abner_terms_sundew", "cast": ["abner"], "lines": ["abner_terms_sundew"], "when": {"terms": "abner", "is": ["rarity"]}, "source": "draft"},
+  {"id": "abner_terms_salt", "cast": ["abner"], "lines": ["abner_terms_salt"], "when": {"terms": "abner", "is": ["secret"]}, "source": "draft"},
+  {"id": "abner_terms_nothing", "cast": ["abner"], "lines": ["abner_terms_nothing"], "when": {"terms": "abner", "is": ["nothing"]}, "source": "draft"}
 ]

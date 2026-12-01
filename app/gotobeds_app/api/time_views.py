@@ -18,8 +18,9 @@ class AheadView(BaseModel):
 
     beat: str
     kind: Literal["diagnosis", "trade", "scene"]
-    effect: Literal["commission", "leaves", "unseen"]
-    """"commission": it goes onto the ledger, due on `due`; "leaves": the villager goes; "unseen": the scene goes unseen."""
+    effect: Literal["commission", "leaves", "unseen", "asks_nothing"]
+    """"commission": it goes onto the ledger, due on `due`; "leaves": the villager goes; "unseen": the scene goes unseen;
+    "asks_nothing": the villager goes with their terms unasked, so the work is owed for nothing."""
     who: list[PersonView]
     """The visit's villager, or a scene's cast."""
     due: DayView | None
