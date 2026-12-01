@@ -32,7 +32,7 @@
     "mood": "glad",
     "spans": [
      {
-      "text": "Gran's had her dress let out for the wedding. Stood on a chair an hour telling them where to pin.",
+      "text": "Gran's had her dress let out for the wedding. She stood on a chair for an hour telling them where to put the pins.",
       "points_at": [],
       "cue": null
      }
@@ -48,7 +48,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "I want her like that at the church. Not a day older.",
+      "text": "I want her just like that when she walks into church. I don't want her a day older.",
       "points_at": [],
       "cue": null
      }
@@ -64,7 +64,7 @@
     "mood": "sheepish",
     "spans": [
      {
-      "text": "So I'm asking. Out loud, like you have to. Will you keep...",
+      "text": "So I'm going to ask you properly, out loud. Will you keep...",
       "points_at": [],
       "cue": null
      }

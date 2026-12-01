@@ -173,7 +173,7 @@
    "mood": "worried",
    "spans": [
     {
-     "text": "Keep Gran as she is till the wedding. There. I've said it.",
+     "text": "Keep Gran just as she is till the wedding. There, I've said it.",
      "points_at": [],
      "cue": null
     }
@@ -189,7 +189,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "She gives you a button off Gran's coat. Her fingers are cold.",
+     "text": "She presses a button from Gran's coat into your hand, and her fingers are cold.",
      "points_at": [],
      "cue": null
     }
