@@ -247,6 +247,42 @@
       "source": "draft"
     },
     {
+      "id": "thaw_lamb",
+      "line": "idle_thaw_lamb",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_ferry",
+      "line": "idle_thaw_ferry",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_pancake",
+      "line": "idle_thaw_pancake",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_beans",
+      "line": "idle_thaw_beans",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_carrier",
+      "line": "idle_thaw_carrier",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_primroses",
+      "line": "idle_thaw_primroses",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
       "id": "green_hen",
       "line": "idle_green_hen",
       "season": "green",
@@ -433,6 +469,36 @@
       "source": "draft"
     },
     {
+      "id": "harvest_flails",
+      "line": "idle_harvest_flails",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_sloes",
+      "line": "idle_harvest_sloes",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_pears",
+      "line": "idle_harvest_pears",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_barrel",
+      "line": "idle_harvest_barrel",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_plough",
+      "line": "idle_harvest_plough",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
       "id": "off_salve",
       "line": "idle_off_salve",
       "off": true,
@@ -465,6 +531,18 @@
     {
       "id": "off_window",
       "line": "idle_off_window",
+      "off": true,
+      "source": "draft"
+    },
+    {
+      "id": "off_button",
+      "line": "idle_off_button",
+      "off": true,
+      "source": "draft"
+    },
+    {
+      "id": "off_cough",
+      "line": "idle_off_cough",
       "off": true,
       "source": "draft"
     }
