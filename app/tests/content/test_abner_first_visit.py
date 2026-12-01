@@ -39,6 +39,7 @@ def test_abner_is_a_patron_on_day_31_who_brings_mauds_ring() -> None:
     [ring] = [r for r in LIB.content.rings if r.id == "maud"]
     assert (abner.role, day.day, visit.due_in_days, visit.hangs) == ("patron", 31, 4, ("maud",))
     assert (ring.villager, ring.holders, LIB.unthreadings[RELEASE].ring) == ("abner", ("abner",), "maud")
+    assert (ring.calling_back, ring.due, ring.threading) == (True, None, None)
 
 
 def test_the_chart_reads_to_the_releasing_and_sleep_tea_is_the_request() -> None:

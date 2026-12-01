@@ -24,6 +24,6 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
             found.append(Violation(DEADLINE_CLOSED, f"{o.visit} falls due on day {o.due} with no open slot to act in"))
     before = {h.ring: h.due for h in state.wall}
     for h in after.wall:
-        if before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due), (Slot.NIGHT,), shut):
+        if h.due is not None and before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due), (Slot.NIGHT,), shut):
             found.append(Violation(DEADLINE_CLOSED, f"ring {h.ring} has no open night from day {h.due} through its slack"))
     return found

@@ -17,7 +17,7 @@ def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings
     """The outcomes `visit` can record: a reply's own outcome; for a reply owing a keeping, each outcome its ring's
     threading case holds with (`engine/back_room/night.py` records that); for one owing a releasing, its case's
     outcome (`engine/back_room/release.py`)."""
-    rings = {r.id: r.threading for r in content.rings}
+    rings = {r.id: r.threading or "" for r in content.rings}
     out: set[str] = set()
     for key, reply in visit.on_outcome.items():
         if reply.releases is not None:

@@ -23,7 +23,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
   `threadings`. `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
-  `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them.
+  `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
+  `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_due`, `missing_threading`.
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
@@ -42,7 +44,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
   placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
   `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
-  ring with no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
+  ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
   `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such

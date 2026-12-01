@@ -83,6 +83,34 @@ def test_a_ring_whose_threading_case_is_missing_is_a_problem() -> None:
     assert check_rings(content(d), threadings_from_data(d["threadings"])) == (Problem("rings[0].threading", "unknown_id"),)
 
 
+def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
+    d = with_ring()
+    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading")} | {"calling_back": True}
+    c = content(d)
+    assert [(r.calling_back, r.due, r.threading) for r in c.rings] == [(True, None, None)]
+    assert check_rings(c, threadings_from_data(d["threadings"])) == ()
+
+
+@pytest.mark.parametrize(("extra", "drop", "problems"), [
+    ({"calling_back": True}, (), [("rings[0].due", "calling_back_dated"), ("rings[0].threading", "calling_back_threaded")]),
+    ({}, ("due",), [("rings[0].due", "missing_due")]),
+    ({}, ("threading",), [("rings[0].threading", "missing_threading")]),
+])
+def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, Any], drop: tuple[str, ...],
+                                                                problems: list[tuple[str, str]]) -> None:
+    d = with_ring()
+    d["rings"][0] = {k: v for k, v in ring(**extra).items() if k not in drop}
+    found = check_rings(content(d), threadings_from_data(d["threadings"]))
+    assert [(p.where, p.reason) for p in found] == problems
+
+
+def test_a_reply_cannot_work_a_calling_back_ring() -> None:
+    d = with_ring(works="rg", asker="ann", promised="ann_tonic")
+    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading")} | {"calling_back": True}
+    found = check_rings(content(d), threadings_from_data(d["threadings"]))
+    assert [(p.where, p.reason) for p in found] == [("visits[0].on_outcome.o_tonic.works", "works_calling_back")]
+
+
 def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
     d = with_ring(works="rg", asker="ann", promised="ann_tonic")
