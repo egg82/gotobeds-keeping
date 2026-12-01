@@ -25,7 +25,7 @@ The days fall on a dated calendar, with weekdays and feast days that carry the s
 story bible's nine nights before Lady Day fall on their dates). No date ends the game: the
 endings come from the story, so the calendar runs on, and the page never shows a year. The calendar is content data:
 feasts, the village's day names beside the weekday, the weekly and dated events, and the moon, which past the data is
-shown as absent, never guessed. A big job can run across slots and days, its hours carried over. A slot can be closed
+shown as absent, never guessed. A slot can be closed
 to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
 first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
 Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that
@@ -35,6 +35,8 @@ will close a slot from the story's state).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew
   "busywork" complaints in the games that tried it.
+- **Rejected:** hours carried across slots. Nothing needs it: every working takes the whole night, counter jobs fit a
+  slot, and staying up already buys more night. A job longer than a slot is split into whole slots or nights instead.
 
 ## Every played day is worth playing
 
