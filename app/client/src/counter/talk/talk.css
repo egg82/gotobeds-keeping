@@ -2,7 +2,7 @@
    art-pixel unit (--px) are counter.css's; this file only adds to it. */
 .band-top {
   grid-template-rows: auto auto minmax(0, 1fr);
-  grid-template-areas: "win portrait talk" "plaque portrait talk" "notes portrait talk";
+  grid-template-areas: "win portrait talk" "plaque portrait notes" ". portrait notes";
 }
 [data-layout="tall"] .band-top {
   grid-template-rows: auto auto auto;
@@ -31,7 +31,7 @@
 @keyframes yawn { 20%, 75% { transform: translateY(calc(var(--u) * 2px)); } }
 .face img { object-fit: contain; object-position: 50% 100%; }
 
-/* The ledger: notes pinned to the wall under the day's label. */
+/* The ledger: notes pinned to the wall under the talk slot. */
 .ledger { grid-area: notes; list-style: none; margin: 0; padding: calc(var(--u) * 2px) 0 0; display: flex; flex-wrap: wrap;
   gap: calc(var(--u) * 4px) calc(var(--u) * 3px); align-content: start; align-self: start; min-width: 0; }
 .note { position: relative; display: grid; gap: .1em; padding: calc(var(--u) * 2px + .35em) .7em .4em; min-width: 0; max-width: 100%;

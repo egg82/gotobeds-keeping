@@ -31,8 +31,8 @@ export const BRYONY_GRAN_TIRED: Script = {
     {
       act: { kind: 'commit' },
       lights: [],
-      do: 'Give the remedy.',
-      why: 'Until now it was all pencil. This hands it over.',
+      do: 'Settle on it.',
+      why: 'Until now it was all pencil. This tells Bryony.',
     },
   ],
   walk: [

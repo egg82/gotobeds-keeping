@@ -39,7 +39,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE),
     work: drawWork(doc, shown, ready, hands.openCase),
-    choices: counter === null ? el(doc, 'div', 'choices') : drawChoices(doc, counter, ready, reading.message, hands.send),
+    choices: counter === null ? el(doc, 'div', 'choices') : drawChoices(doc, counter.visit, ready, reading.message, hands.send),
   };
 }
 

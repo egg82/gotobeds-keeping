@@ -1,0 +1,59 @@
+{
+ "meets": "real_problem",
+ "passed": [],
+ "said": [
+  {
+   "id": "bryony_takes_sleep_tea",
+   "mood": "sheepish",
+   "spans": [
+    {
+     "cue": null,
+     "points_at": [],
+     "text": "Me? Oh. Don't tell Gran."
+    }
+   ],
+   "speaker": {
+    "id": "bryony",
+    "kind": "villager",
+    "name": "Bryony Teale"
+   }
+  }
+ ],
+ "state": {
+  "commands": 5,
+  "counter": null,
+  "day": 1,
+  "day_of_month": 2,
+  "feast": {
+   "hour": null,
+   "id": "candlemas",
+   "name": "Candlemas"
+  },
+  "hours_left": 3,
+  "ledger": [],
+  "month": 2,
+  "moon": "waning_gibbous",
+  "recipes": [],
+  "save_id": 2,
+  "slot": "afternoon",
+  "slot_closed": false,
+  "stock": [
+   {
+    "count": 1,
+    "icon": null,
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   {
+    "count": 1,
+    "icon": "fish",
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel"
+   }
+  ],
+  "village_names": [],
+  "weekday": "monday"
+ }
+}

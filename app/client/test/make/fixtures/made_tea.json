@@ -1,0 +1,82 @@
+{
+ "meets": null,
+ "passed": [],
+ "said": [],
+ "state": {
+  "commands": 4,
+  "counter": null,
+  "day": 1,
+  "day_of_month": 2,
+  "feast": {
+   "hour": null,
+   "id": "candlemas",
+   "name": "Candlemas"
+  },
+  "hours_left": 3,
+  "ledger": [
+   {
+    "due": {
+     "closed": [],
+     "day": 13,
+     "day_of_month": 14,
+     "events": [
+      {
+       "hour": null,
+       "id": "chalk",
+       "name": "The chalk"
+      }
+     ],
+     "feast": null,
+     "month": 2,
+     "moon": "waning_crescent",
+     "village_names": [
+      "Chalk"
+     ],
+     "weekday": "saturday"
+    },
+    "handable": true,
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "visit": "bryony_gran_tired"
+   }
+  ],
+  "month": 2,
+  "moon": "waning_gibbous",
+  "recipes": [],
+  "save_id": 2,
+  "slot": "afternoon",
+  "slot_closed": false,
+  "stock": [
+   {
+    "count": 1,
+    "icon": null,
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   {
+    "count": 1,
+    "icon": "fish",
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel"
+   },
+   {
+    "count": 1,
+    "icon": null,
+    "id": "sleep_tea",
+    "kind": "remedy",
+    "name": "Sleep tea"
+   }
+  ],
+  "village_names": [],
+  "weekday": "monday"
+ }
+}

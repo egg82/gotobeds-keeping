@@ -1,6 +1,6 @@
 // Sending a command and working out what the counter shows next. The page decides nothing: it sends what the player did
 // and draws what comes back (docs/engineering.md, "Shape: API first").
-import { getState, postCommand, type DayView, type Outcome } from '../../api';
+import { getState, postCommand, type DayView, type LineView, type Outcome, type PersonView } from '../../api';
 import { counterFrom, type Counter } from '../facts';
 import type { Item } from './talk';
 
@@ -13,9 +13,12 @@ export type Step =
   /** Nothing changed: keep what is drawn. A refusal has no `message` (the control that sent it shakes); only `DOWN_LINE` does. */
   | { kind: 'held'; message: string | null };
 
-/** The people a reply may be drawn with: whoever was at the counter, and whoever waits on the ledger. */
-function poolOf(counter: Counter) {
-  return [...(counter.visit?.who ?? []), ...counter.ledger.map((entry) => entry.villager)];
+/** The people a reply may be drawn with: whoever was at the counter, and, for a villager's line, whoever waits on the
+ * ledger (a hand-over answers from the wall). A shop line is drawn with the visitor only, so a remark about the shop's own
+ * work never shows a face from the wall. */
+function peopleFor(counter: Counter, line: LineView): PersonView[] {
+  const here = counter.visit?.who ?? [];
+  return line.speaker.kind === 'shop' ? here : [...here, ...counter.ledger.map((entry) => entry.villager)];
 }
 
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
@@ -34,8 +37,7 @@ export async function play(
 export async function settle(current: Counter, outcome: Outcome, fetcher: typeof fetch = fetch): Promise<Step> {
   switch (outcome.kind) {
     case 'played': {
-      const people = poolOf(current);
-      const replies = outcome.result.said.map((line): Item => ({ line, people }));
+      const replies = outcome.result.said.map((line): Item => ({ line, people: peopleFor(current, line) }));
       return { kind: 'moved', counter: counterFrom(outcome.result.state), replies, passed: outcome.result.passed };
     }
     case 'stale':

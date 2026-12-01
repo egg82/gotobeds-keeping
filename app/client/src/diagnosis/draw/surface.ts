@@ -23,7 +23,7 @@ function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean
 }
 
 function foot(doc: Document, ui: Ui, walking: boolean, leave: Leave): HTMLElement {
-  const commit = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Give the remedy');
+  const commit = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Settle on it');
   const leaving = !ui.guided && !ui.locked;
   const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
   if (leaving) {
