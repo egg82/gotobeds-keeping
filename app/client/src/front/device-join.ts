@@ -1,11 +1,13 @@
-// The other half of the door: a code typed (or arriving by link), what it would move once looked up, and Join, which
+// The other half of the tag: a code typed (or arriving by link), what it would move once looked up, and Join, which
 // commits only on yes. Over the cap Join is dead: it shakes and says nothing, the line above it already did.
 import { el, inert } from '../counter/dom';
 import type { Look } from './model';
-import { button } from './stage';
+import { pb } from './sheet';
 import { DEVICE } from './text';
 
 export interface JoinHands {
+  /** Each keystroke, so a redraw keeps what is typed. */
+  typed(code: string): void;
   check(code: string): void;
   join(): void;
   cancel(): void;
@@ -18,7 +20,7 @@ export interface JoinFace {
 }
 
 function field(doc: Document, typed: string, hands: JoinHands): HTMLElement {
-  const input = el(doc, 'input', 'code-field');
+  const input = el(doc, 'input', 'field codein');
   input.value = typed;
   input.placeholder = 'ABCD-EFGH';
   input.autocomplete = 'off';
@@ -26,8 +28,10 @@ function field(doc: Document, typed: string, hands: JoinHands): HTMLElement {
   input.spellcheck = false;
   input.maxLength = 24;
   input.setAttribute('aria-label', DEVICE.enterLabel);
-  const form = el(doc, 'form', 'field-row', input, button(doc, 'check', () => {}, DEVICE.check));
-  form.querySelector('button')!.type = 'submit';
+  input.addEventListener('input', () => hands.typed(input.value));
+  const check = el(doc, 'button', 'pb strong', DEVICE.check);
+  check.type = 'submit';
+  const form = el(doc, 'form', 'lane-row', input, check);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const code = input.value.trim();
@@ -36,16 +40,26 @@ function field(doc: Document, typed: string, hands: JoinHands): HTMLElement {
   return form;
 }
 
-function answer(doc: Document, look: Look, hands: JoinHands): HTMLElement[] {
-  const said = el(doc, 'p', 'front-note', look.line);
-  if (look.kind === 'same' || look.kind === 'refused') return [said];
-  const yes = look.kind === 'over' ? inert(doc, 'obj join', DEVICE.join) : button(doc, 'join', () => hands.join(), DEVICE.join);
-  return [said, el(doc, 'div', 'choice', yes, button(doc, 'cancel', () => hands.cancel(), DEVICE.cancel))];
+function said(doc: Document, line: string): HTMLElement {
+  const p = el(doc, 'p', 'slipline look', line);
+  p.setAttribute('role', 'status');
+  p.tabIndex = -1;
+  return p;
 }
 
-export function enterPart(doc: Document, face: JoinFace, hands: JoinHands): HTMLElement {
-  const part = el(doc, 'section', 'enter', el(doc, 'h2', 'section-title', DEVICE.enterHeading), field(doc, face.typed, hands));
+function answer(doc: Document, look: Look, hands: JoinHands): HTMLElement[] {
+  if (look.kind === 'same' || look.kind === 'refused') return [said(doc, look.line)];
+  const yes = look.kind === 'over' ? inert(doc, 'pb strong join', DEVICE.join) : pb(doc, DEVICE.join, () => hands.join(), true, 'join');
+  return [said(doc, look.line), el(doc, 'div', 'foot', pb(doc, DEVICE.cancel, () => hands.cancel(), false, 'cancel'), yes)];
+}
+
+/** `titled` gives the part its own heading, when the sheet also shows this shop's code above it. */
+export function enterPart(doc: Document, face: JoinFace, titled: boolean, hands: JoinHands): HTMLElement {
+  const part = el(doc, 'section', 'enter');
+  part.setAttribute('aria-label', DEVICE.enterHeading);
+  if (titled) part.append(el(doc, 'h3', '', DEVICE.enterHeading));
+  part.append(field(doc, face.typed, hands));
   if (face.look !== null) part.append(...answer(doc, face.look, hands));
-  if (face.line !== null) part.append(el(doc, 'p', 'front-note', face.line));
+  if (face.line !== null) part.append(said(doc, face.line));
   return part;
 }

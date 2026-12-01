@@ -12,7 +12,7 @@ export function artUrl(kind: Kind, id: string): string {
 /** Natural size in art pixels of every cut file the counter uses (the cut set's manifest has the rest). */
 export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
-  'faces/nan': [48, 48], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/window_frame': [14, 14],
+  'faces/nan': [48, 48], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
   'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
   'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],
@@ -37,7 +37,7 @@ export function sprite(doc: Document, kind: Kind, id: string, className = '', sc
 }
 
 /** The 9-slice frames CSS draws controls and panels with (`--f-<name>`), from the cut set's `frames` kind. */
-const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper'];
+const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper', 'sheet_wood'];
 
 /** The art CSS paints (tiles, fog, the candle strips, the window's backdrops, the frames), as custom properties. */
 export function artVars(): Record<string, string> {

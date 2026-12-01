@@ -1,99 +1,91 @@
-// The saves shelf: every save by its number and in-game date, with open, new and remove. A rate limit or being
-// offline leaves one plain line; a save with no readable summary shows its number alone.
+// The notice board, close up: every save pinned in number order, so none ever moves, with Open, Remove and a space
+// for a new save while there is room. A rate limit or being offline leaves one plain line.
 import type { SaveInfo, SaveList } from '../api';
 import { el } from '../counter/dom';
 import type { StateStack } from '../shell/stack';
 import { begin, remove, saves } from './calls';
 import { failLine, hasRoom } from './model';
 import { row } from './saves-row';
-import { piece, scene, sign } from './scene';
-import { Screen, button } from './stage';
+import { FrontSheet } from './sheet';
 import { SAVES } from './text';
 
-export class SavesScreen extends Screen {
-  private doc: Document | undefined;
-  private list: SaveList | null = null;
+export interface SavesHands {
+  /** Go in on a save: the lane plays the door. */
+  open(saveId: number): void;
+}
+
+export class SavesSheet extends FrontSheet {
+  private list: SaveList;
   private line: string | null = null;
   private asking: number | null = null;
 
-  /** `open` enters the counter on a save; the title owns that, so this screen never builds the counter itself. */
-  constructor(private readonly stack: StateStack, private readonly onLeave: () => void, private readonly open: (saveId: number) => void) {
-    super();
+  constructor(stack: StateStack, first: SaveList, closed: () => void, private readonly hands: SavesHands) {
+    super(stack, closed, true);
+    this.list = first;
   }
 
-  protected start(doc: Document): void {
-    this.doc = doc;
-    this.draw();
-    void this.reload();
+  protected title(): string {
+    return SAVES.heading;
   }
 
-  protected back(): void {
+  protected fill(doc: Document, body: HTMLElement): void {
+    const rowHands = {
+      open: (save: SaveInfo) => this.goIn(save.save_id),
+      ask: (save: SaveInfo) => this.ask(save.save_id, '.asking .keep'),
+      keep: () => this.ask(null),
+      remove: (save: SaveInfo) => void this.removeSave(save),
+    };
+    const board = el(doc, 'ul', 'pins');
+    board.setAttribute('aria-label', SAVES.heading);
+    const sorted = [...this.list.saves].sort((a, b) => a.number - b.number);
+    for (const save of sorted) board.append(row(doc, save, save.save_id === this.asking, rowHands));
+    if (hasRoom(this.list)) {
+      const add = el(doc, 'button', 'pinned add', SAVES.add);
+      add.type = 'button';
+      add.addEventListener('click', () => void this.add());
+      board.append(el(doc, 'li', 'add-slot', add));
+    }
+    body.append(board);
+    if (this.line !== null) body.append(el(doc, 'p', 'slipline', this.line));
+  }
+
+  private goIn(saveId: number): void {
     this.stack.pop();
+    this.hands.open(saveId);
   }
 
-  protected leave(): void {
-    this.onLeave();
+  private ask(saveId: number | null, focus?: string): void {
+    this.asking = saveId;
+    this.redraw(focus);
   }
 
   private async reload(): Promise<void> {
     const list = await saves();
-    if (list.ok) this.list = list.value;
+    if (this.gone) return;
     this.line = list.ok ? null : failLine(list.why);
-    this.draw();
-  }
-
-  private draw(): void {
-    const doc = this.doc;
-    if (doc === undefined) return;
-    const center = el(doc, 'div', 'saves-center', sign(doc, SAVES.heading, true));
-    if (this.list !== null) center.append(this.board(doc, this.list));
-    if (this.line !== null) center.append(el(doc, 'p', 'front-note', this.line));
-    center.append(el(doc, 'div', 'menu', button(doc, 'back', () => this.stack.pop(), SAVES.back)));
-    this.show(scene(doc, center, 'slim'));
-    this.layer?.querySelector<HTMLElement>('.keep')?.focus();
-  }
-
-  private board(doc: Document, list: SaveList): HTMLElement {
-    const hands = {
-      open: (save: SaveInfo) => this.open(save.save_id),
-      ask: (save: SaveInfo) => this.ask(save.save_id),
-      keep: () => this.ask(null),
-      remove: (save: SaveInfo) => void this.removeSave(save),
-    };
-    const board = el(doc, 'ul', 'shelf-board');
-    board.setAttribute('aria-label', SAVES.heading);
-    board.style.listStyle = 'none';
-    board.style.margin = '0';
-    board.style.padding = '0';
-    for (const save of list.saves) board.append(row(doc, save, save.save_id === this.asking, hands));
-    if (list.saves.length === 0) board.append(el(doc, 'li', 'front-note', SAVES.none));
-    if (hasRoom(list)) board.append(this.addSlot(doc));
-    return board;
-  }
-
-  private addSlot(doc: Document): HTMLElement {
-    const slot = button(doc, 'add-slot', () => void this.add(), piece(doc, 'icons', 'feather', 'var(--su)', 'icon grade'), el(doc, 'span', 'plus', SAVES.add));
-    return el(doc, 'li', 'ledger-row add', slot);
-  }
-
-  private ask(saveId: number | null): void {
-    this.asking = saveId;
-    this.draw();
+    if (list.ok) this.list = list.value;
+    if (list.ok && list.value.saves.length === 0) {
+      this.stack.pop(); // nothing left to pin: the lane reads the shelf again and goes cold
+      return;
+    }
+    this.redraw();
   }
 
   private async add(): Promise<void> {
     const made = await begin();
-    if (made.ok) return this.open(made.value.save_id);
-    if (made.why === 'over') return this.reload(); // another tab filled the shelf: show it as it is
+    if (this.gone) return;
+    if (made.ok) return this.goIn(made.value.save_id);
+    if (made.why === 'over') return this.reload(); // another tab filled the board: show it as it is
     this.line = failLine(made.why);
-    this.draw();
+    this.redraw();
   }
 
   private async removeSave(save: SaveInfo): Promise<void> {
     const gone = await remove(save.save_id);
+    if (this.gone) return;
     this.asking = null;
     if (gone.ok || gone.why === 'gone') return this.reload();
     this.line = failLine(gone.why);
-    this.draw();
+    this.redraw();
   }
 }

@@ -1,11 +1,10 @@
-// One save on the shelf: a ledger standing on its plank, its slip beside it (number, in-game date, village, feast),
-// and Open and Remove; Remove asks once more in the same place.
+// One save on the notice board: a paper pinned up with its number, in-game date, village and feast, and Open and
+// Remove. Remove asks once more on the same paper.
 import type { SaveInfo } from '../api';
 import { el } from '../counter/dom';
 import { slipOf } from './model';
-import { piece } from './scene';
-import { button } from './stage';
-import { SAVES, removeAsk } from './text';
+import { pb } from './sheet';
+import { SAVES, number, removeAsk } from './text';
 
 export interface RowHands {
   open(save: SaveInfo): void;
@@ -14,29 +13,26 @@ export interface RowHands {
   remove(save: SaveInfo): void;
 }
 
-function slip(doc: Document, save: SaveInfo): HTMLElement {
+function facts(doc: Document, save: SaveInfo): HTMLElement[] {
   const s = slipOf(save);
-  const node = el(doc, 'div', 'slip', el(doc, 'b', 'no', s.number));
-  for (const [cls, value] of [['date', s.date], ['place', s.place], ['feast', s.feast]] as const) {
-    if (value !== null) node.append(el(doc, 'span', cls, value));
-  }
-  return node;
+  const said = el(doc, 'span', 'd');
+  const day = [s.date, s.place].filter((p) => p !== null).join(' · ');
+  if (day !== '') said.append(el(doc, 'span', '', day));
+  if (s.feast !== null) said.append(el(doc, 'span', 'feast', s.feast));
+  return [el(doc, 'b', 'no', s.number), said];
 }
 
 export function row(doc: Document, save: SaveInfo, asking: boolean, hands: RowHands): HTMLElement {
-  const ledger = piece(doc, 'props', 'book_closed', 'var(--cu)', 'grade');
-  const item = el(doc, 'li', `ledger-row${asking ? ' asking' : ''}`, ledger);
+  const item = el(doc, 'li', `pinned${asking ? ' asking' : ''}`);
   if (asking) {
-    const keep = button(doc, 'keep', () => hands.keep(), SAVES.keep);
-    item.append(
-      el(doc, 'div', 'slip', el(doc, 'b', 'no', removeAsk(save.number))),
-      el(doc, 'div', 'row-actions', keep, button(doc, 'remove', () => hands.remove(save), SAVES.remove)),
-    );
+    item.append(el(doc, 'b', 'no', removeAsk(save.number)), el(doc, 'div', 'acts',
+      pb(doc, SAVES.keep, () => hands.keep(), false, 'keep'), pb(doc, SAVES.remove, () => hands.remove(save), true)));
     return item;
   }
-  item.append(
-    slip(doc, save),
-    el(doc, 'div', 'row-actions', button(doc, 'open', () => hands.open(save), SAVES.open), button(doc, 'ask', () => hands.ask(save), SAVES.remove)),
-  );
+  const open = pb(doc, SAVES.open, () => hands.open(save), true);
+  open.setAttribute('aria-label', `${SAVES.open} ${number(save.number)}`);
+  const ask = pb(doc, SAVES.remove, () => hands.ask(save), false, 'ask');
+  ask.setAttribute('aria-label', `${SAVES.remove} ${number(save.number)}`);
+  item.append(...facts(doc, save), el(doc, 'div', 'acts', open, ask));
   return item;
 }

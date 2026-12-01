@@ -108,7 +108,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLEl
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
     endButton(doc, counter, actions),
-    shelfButton(doc, 'icons', 'lantern', 'Saves', () => actions.toTitle()),
+    shelfButton(doc, 'icons', 'lantern', 'Menu', () => actions.toTitle()),
     shelfButton(doc, 'props', 'door', 'Back room', null),
   );
   return bar;
