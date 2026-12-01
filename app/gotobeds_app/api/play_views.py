@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from .. import engine
 from .views.sourcing import SourcingView, sourcing_view
 from .views.bottle import CallWorkView, call_work_view
+from .views.forgetting import ForgetWorkView, forget_work_view
 from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, StayUpView, TrustView, costs_view,
                               night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
@@ -114,6 +115,9 @@ class StateView(BaseModel):
     call_work: list[CallWorkView]
     """The commissions owed a calling back, in ledger order, each with its hours and years and whether it can be done
     now."""
+    forget_work: list[ForgetWorkView]
+    """The commissions owed a forgetting, in ledger order, each with its hours, the fewest memories it costs and the
+    labels memories spent would blank, and whether it can be done now."""
     stay_up: StayUpView | None
     """Staying up the night, with what it buys and costs; present at night only."""
     trust: list[TrustView]
@@ -175,7 +179,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
                      release_work=release_work_view(state, world), call_work=call_work_view(state, world),
-                     stay_up=stay_up_view(state, world), trust=trust_view(state, world),
+                     forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),
+                     trust=trust_view(state, world),
                      costs=costs_view(state, world), chalk=chalk_view(state, world),
                      figure=engine.seen_post(state, world), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),

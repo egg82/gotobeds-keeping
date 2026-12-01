@@ -47,7 +47,8 @@ export function sprite(doc: Document, kind: Kind, id: string, className = '', sc
 }
 
 /** The 9-slice frames CSS draws controls and panels with (`--f-<name>`), from the cut set's `frames` kind. */
-const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper', 'sheet_wood', 'wood'];
+const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper', 'sheet_wood', 'wood',
+  'sheet_hearth', 'hearth', 'hearth_live', 'herb', 'char', 'wet', 'lit'];
 
 /** The art CSS paints (tiles, fog, the candle strips, the window's backdrops, the frames), as custom properties. */
 export function artVars(): Record<string, string> {
@@ -62,6 +63,8 @@ export function artVars(): Record<string, string> {
     '--art-view_dusk': css('scenery', 'view_dusk'),
     '--art-pin_head': css('frames', 'pin_head'),
     '--art-stain_a': css('paper', 'stain_a'),
+    '--art-fire': css('anim', 'fire'),
+    '--art-hearth': css('tiles', 'hearth'),
   };
   for (const n of [0, 1, 2, 3]) vars[`--art-candle_${n}`] = css('anim', `candle_${n}`);
   for (const name of FRAMES) vars[`--f-${name}`] = css('frames', name);

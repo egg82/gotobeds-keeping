@@ -52,6 +52,7 @@
    "works": null,
    "releases": "first",
    "calls": null,
+   "forgets": null,
    "handable": false,
    "terms": [],
    "taken": null
@@ -176,6 +177,7 @@
   }
  ],
  "call_work": [],
+ "forget_work": [],
  "stay_up": {
   "hours": 6,
   "sleeps": {

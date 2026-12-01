@@ -12,10 +12,11 @@ Sleep: each releasing costs the next morning (`back_room/release.py`); `State.sl
 Sleep also shows standing: `sleep_band` is how many of `SLEEP_BANDS` the mornings slept have reached, and the page draws
 the shop later at every hour by it (placeholders, tuned with the other costs).
 
-Memories: a forgetting spends one by rule, never by choice: the recipe made most often so far, ties to the one made most
-recently (`memory_at_stake`, which a forgetting's preview names). `forget` puts it on `State.forgotten`, a blank jar
-label, resets its mastery count and records the forgetting on `State.workings`; making it again relearns it at its first-make hours (`make.py`). `memories_spent`
-counts the blank labels. No content calls `forget` yet."""
+Memories: a forgetting spends one for each herb it burns (`back_room/forgetting.py`), each by rule, never by choice:
+the recipe made most often so far, ties to the one made most recently (`memory_at_stake`), then the same rule over what
+is left (`memories_at_stake`, which a forgetting's preview names). `forget` puts them on `State.forgotten`, blank jar
+labels, resets their mastery counts and records the forgetting on `State.workings` once, however many it spent; making
+one again relearns it at its first-make hours (`make.py`). `memories_spent` counts the blank labels."""
 
 from dataclasses import replace
 
@@ -71,14 +72,33 @@ def memory_at_stake(state: State) -> str | None:
     return max(made, key=lambda r: (counts[r], order.get(r, -1)), default=None)
 
 
-def forget(state: State) -> State:
-    """`state` with `memory_at_stake` spent: blanked, and its mastery count reset. Unchanged when nothing has been made."""
-    recipe = memory_at_stake(state)
-    if recipe is None:
-        return state
+def _blank(state: State, recipe: str) -> State:
     return replace(state, forgotten=(*state.forgotten, recipe), made=tuple((r, n) for r, n in state.made if r != recipe),
-                   last_made=tuple(r for r in state.last_made if r != recipe),
-                   workings=(*state.workings, (state.day, "forgetting")))
+                   last_made=tuple(r for r in state.last_made if r != recipe))
+
+
+def memories_at_stake(state: State, n: int) -> tuple[str, ...]:
+    """The recipes `n` memories would take, in the order spent: `memory_at_stake`, then again with that one blanked.
+    Shorter than `n` when fewer recipes have been made."""
+    out: list[str] = []
+    while len(out) < n and (recipe := memory_at_stake(state)) is not None:
+        out.append(recipe)
+        state = _blank(state, recipe)
+    return tuple(out)
+
+
+def too_few_memories(state: State, n: int) -> bool:
+    """Spending `n` memories would need more recipes than have been made."""
+    return len(memories_at_stake(state, n)) < n
+
+
+def forget(state: State, n: int = 1) -> State:
+    """`state` with `memories_at_stake(state, n)` spent: each blanked and its mastery count reset, and one forgetting
+    recorded on `State.workings`. Unchanged when nothing has been made."""
+    spent = memories_at_stake(state, n)
+    for recipe in spent:
+        state = _blank(state, recipe)
+    return replace(state, workings=(*state.workings, (state.day, "forgetting"))) if spent else state
 
 
 def walked_into_marsh(state: State) -> bool:

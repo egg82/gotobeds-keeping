@@ -52,6 +52,7 @@
    "works": null,
    "releases": null,
    "calls": "first",
+   "forgets": null,
    "handable": false,
    "terms": [],
    "taken": null
@@ -101,6 +102,7 @@
    "sticks_mark": null
   }
  ],
+ "forget_work": [],
  "stay_up": {
   "hours": 6,
   "sleeps": {
