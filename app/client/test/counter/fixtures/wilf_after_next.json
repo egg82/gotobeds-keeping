@@ -83,7 +83,7 @@
      {
       "id": "cold_eel",
       "name": "Eel",
-      "icon": null
+      "icon": "fish"
      }
     ],
     "wants": [

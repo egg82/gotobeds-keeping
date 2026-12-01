@@ -41,7 +41,7 @@ def test_next_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_client
     assert [line["id"] for line in counter["lines"]] == ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
     assert {line["speaker"]["id"] for line in counter["lines"]} == {"wilf"}
     assert counter["lines"][0]["spans"] == [{"text": "Got you eels. Pail's on the step.", "points_at": [], "cue": None}]
-    assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": None}],
+    assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
                                 "hours": engine.TRADE_HOURS}
 
