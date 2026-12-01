@@ -20,8 +20,13 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **A fork is a `when`.** A visit that comes only after an earlier result names the beat and the states it waits on,
   and is placed past that beat's due day plus the certain days (`content/when_checks.py`'s `when_too_soon`).
 - **Regulars ride along.** A regular, a rumour or a sign never earns a played day; each is listed on a patron's day.
-- **The workings arrive in the bible's order**, each learned before the next: keeping (Wat, day 10), releasing (Abner,
-  day 31), forgetting (Lettice, day 41), calling back (Wat's offer, summer).
+- **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 29), forgetting (Lettice,
+  day 32), calling back (Wat's offer, summer).
+- **A deadline never falls in a slot the player can't act in.** A commission's due day, and every day of its window
+  that its work needs, lies outside closed slots; the nine nights close the back room, so night work placed before
+  them falls due by day 42 (the closed-slot deadline invariant, issue to come). A ring may fall due on a closed night:
+  that marks it slack, not lapsed.
+- **Offers key on trust bands through `when`** (#78 adds the band), not on a trust number.
 
 "Night work" says what a visit asks of the back room: a keeping, release, forgetting or calling back takes a night, and
 a release also costs the next morning. "Counter" means the real problem is met at the front counter. "Fills it" is the
@@ -48,10 +53,10 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 | 15 | Mon 16 Feb | Lettice 1: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn | 6 | counter | day | #73; Hob #97 |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did | 4 | counter | after Lettice 1, 10 | #73 |
+| 29 | Mon 2 Mar | Abner 1: make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | #80, #79 |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
-| 31 | Wed 4 Mar | Abner 1: make Maud sleep before his Coldhythe job; really a release, the first | 4 | release | day | #80, #79 |
-| 40 | Fri 13 Mar | Wat 2: Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. Wilf's eels dead, the week after the first release (when Abner 1 released) | 2, 4, 6 | up to three keepings | day | #83; eels #80 |
-| 41 | Sat 14 Mar | Lettice 4: make her forget her brother before her son's birthday, Tuesday 24 March | 10 | forgetting | day | #101, #100 |
+| 32 | Thu 5 Mar | Lettice 4: make her forget her brother before her son's birthday, Sunday 15 March | 10 | forgetting | day | #101, #100 |
+| 36 | Mon 9 Mar | Wat 2: Mother Sedge's three rings, one kept for the wrong reason. Wilf's eels dead, the week after the first release (when Abner 1 released) | 2, 4, 6 | up to three keepings | day | #83; eels #80 |
 
 ### The nine nights and Lady Day: days 43 to 54
 
@@ -59,7 +64,7 @@ The calendar closes the back room from 16 to 24 March, so nothing is worked at n
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Gran's ring falls due. Nan in for linctus: her knees, if kept | | renewing Gran's ring | day | #91, #98 |
+| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Gran's ring fell due last night, the eve of the wedding. Nan in for linctus: her knees, if kept | | renewing Gran's ring | day | #91, #98 |
 | 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket. Ends the arc | 2 | counter | day | #101, #91 |
 
 ### Easter to the May fair: days 71 to 89
@@ -96,18 +101,17 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: Kit coughing through the keeping: Saltcote on Friday's cart, or an easy end | 4 | keeping, or counter | day | #95 |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, or give her back to the water. Due by Martinmas | 7 | release | day | #90 |
-| 283 | Wed 11 Nov, Martinmas | The ending | | | day | #104, #105 to #111 |
+| 283 | Wed 11 Nov, Martinmas | The ending. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | #104, #105 to #111 |
 
 ## Where demand beats the nights
 
-The design doc's "Commissions" wants more work offered than there are nights. The table makes that true in two
-windows and eases off in April on purpose.
+The design doc's "Commissions" wants more work offered than there are nights. The table makes that true only in
+autumn, keeps March tight, and eases off in April on purpose.
 
-- **The week before the nine nights (days 40 to 42).** Mother Sedge's three rings fall due on days 42, 44 and 46 and
-  Lettice's forgetting on day 51, but the back room closes from day 43, so all four want one of the three open nights.
-  Wat's diagnosis finds the ring kept for the wrong reason, and letting it lapse frees exactly the night the others
-  need; a player who skips it drops one blind, or stays up and pays a morning. Abner's release (due day 35) lands
-  first, so the releasing working is learned before the forgetting arrives.
+- **The fortnight before the nine nights (days 29 to 42).** Abner's release (due day 33), Lettice's forgetting (due
+  day 42) and Mother Sedge's three rings (due days 38, 40 and 42) all want nights before the back room closes. That is
+  five jobs for fourteen nights, so this window is tight rather than over: the release costs a morning, Sedge's first
+  ring gives two nights, and a forgetting left late meets Wat's week.
 - **Michaelmas to Martinmas (days 240 to 283).** Kit's ring falls due on day 240, Wat's last visit wants an answer by
   day 250, and a player on Abner's way spends autumn nights on Ebba's release. Mother Sedge's two kept rings fall due
   each year on the dates #83 gives them; set in early October, their renewals land in this window too.

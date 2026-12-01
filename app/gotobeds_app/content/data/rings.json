@@ -1,4 +1,4 @@
 [
   {"id": "kit", "name": "Kit's keeping", "villager": "wat", "threading": "kit_keeping", "due": "09-29", "holders": ["wat"], "source": "design"},
-  {"id": "gran", "name": "Gran's keeping", "villager": "bryony", "threading": "gran_keeping", "due": "03-25", "holders": ["bryony"], "source": "design"}
+  {"id": "gran", "name": "Gran's keeping", "villager": "bryony", "threading": "gran_keeping", "due": "03-24", "holders": ["bryony"], "source": "design"}
 ]
