@@ -74,9 +74,9 @@ def _arrival(world: engine.World, state: engine.State, a: engine.Arrival) -> Arr
                        wanted_by=[person(content, villager_of[v]) for v in a.wanted_by])
 
 
-def _rumour(content: engine.Content, rumour_id: str) -> RumourView:
+def _rumour(content: engine.Content, state: engine.State, rumour_id: str) -> RumourView:
     r = next(r for r in content.rumours if r.id == rumour_id)
-    return RumourView(id=r.id, line=line_view(content, r.line), icon=r.icon)
+    return RumourView(id=r.id, line=line_view(content, r.line, state), icon=r.icon)
 
 
 def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
@@ -85,6 +85,6 @@ def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     facts = world.calendar.facts
     certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
                              expected=[person(content, v) for v in d.expected]) for d in plan.certain]
-    rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, r) for r in d.rumours],
+    rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, state, r) for r in d.rumours],
                               expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
     return ScheduleView(certain=certain, rumoured=rumoured)
