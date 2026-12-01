@@ -1,0 +1,117 @@
+"""Each invariant check goes red on a planted violation, and stays quiet on the unplanted control."""
+
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import (
+    Command, Due, EndSlot, EndSlotPreview, Open, Slot, State, Wait, WaitFor, Waitable, World, apply, new_game, preview_end_slot,
+    preview_wait, waitable,
+)
+from gotobeds_app.sim import Failure, Violation, check_cases, play
+from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
+from gotobeds_app.sim.previews import check_end_slot, check_wait
+from gotobeds_app.sim.replay import check_replay
+from tests.sim_contract.lib import day_one_world, library
+
+
+def _wait_case() -> tuple[State, State]:
+    world = day_one_world()
+    before = replace(new_game(1, world), ledger=(Open("bryony_gran_tired", 1),))
+    return before, apply(before, WaitFor("carter"), world)
+
+
+def test_a_wait_preview_that_misses_what_falls_due_goes_red():
+    world, (before, after) = day_one_world(), _wait_case()
+    preview = preview_wait(before, world, "carter")
+    assert preview.due == (Due(1, "commission", "bryony_gran_tired"),)
+    assert check_wait(before, after, preview, world) == []
+    assert check_wait(before, after, replace(preview, due=()), world)
+    assert check_wait(before, after, replace(preview, due=(*preview.due, Due(1, "commission", "ghost"))), world)
+
+
+def test_a_wait_preview_that_lands_on_another_day_goes_red():
+    world, (before, after) = day_one_world(), _wait_case()
+    preview = preview_wait(before, world, "carter")
+    assert check_wait(before, after, replace(preview, arrives=world.calendar.facts(after.day + 1)), world)
+
+
+def test_a_date_shown_that_is_not_the_day_reached_goes_red():
+    world = day_one_world()
+    before = new_game(1, world)
+    preview = preview_wait(before, world, "cobb")
+    assert check_wait_dates(before, preview, world) == []
+    wrong_day = replace(preview.arrives, day_of_month=preview.arrives.day_of_month + 1)
+    assert check_wait_dates(before, replace(preview, arrives=wrong_day), world)
+    assert check_wait_dates(before, replace(preview, days=preview.days[1:]), world)
+    assert check_wait_dates(before, replace(preview, target="carter"), world)
+
+
+def test_an_end_slot_preview_that_is_not_what_happens_goes_red():
+    world = day_one_world()
+    before = new_game(1, world)
+    preview, after = preview_end_slot(before, world), apply(before, EndSlot(), world)
+    assert check_end_slot(before, after, preview, world) == []
+    assert check_end_slot(before, after, replace(preview, next_slot=Slot.NIGHT), world)
+    assert check_end_slot(before, after, replace(preview, hours_unspent=before.hours_left + 1), world)
+    assert check_end_slot(before, after, replace(preview, ahead=preview.ahead[:-1]), world)
+
+
+def test_an_end_slot_date_that_is_wrong_goes_red():
+    world = day_one_world()
+    before = new_game(1, world)
+    preview = preview_end_slot(before, world)
+    assert check_end_slot_date(before, preview, world) == []
+    assert check_end_slot_date(before, replace(preview, arrives=world.calendar.facts(before.day + 1)), world)
+
+
+def test_a_log_that_does_not_replay_to_the_state_goes_red():
+    world = day_one_world()
+    log = (Wait(1), EndSlot())
+    final = apply(apply(new_game(5, world), log[0], world), log[1], world)
+    assert check_replay(5, log, world, final) == []
+    assert check_replay(5, log, world, replace(final, hours_left=final.hours_left + 1))
+    assert check_replay(5, (Wait(99),), world, final)
+
+
+def test_a_case_with_no_solution_goes_red():
+    lib = library()
+    name, case = next(iter(lib.cases.items()))
+    broken = replace(case, treats={c.id: () for c in case.conditions})
+    assert check_cases(Library(lib.content, {**lib.cases, name: broken}, lib.calendar))
+
+
+def test_a_run_that_cannot_reach_its_day_is_a_softlock():
+    run = play(library(), 3, "random", 9999, max_steps=5)
+    assert [f.violation.invariant for f in run.failures] == ["no_softlock"]
+    assert run.failures[0].seed == 3 and len(run.failures[0].log) <= 5
+
+
+def test_a_state_with_no_accepted_command_is_a_softlock(monkeypatch: pytest.MonkeyPatch):
+    def refuse_all(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
+        return None, []
+
+    monkeypatch.setattr("gotobeds_app.sim.run.attempt", refuse_all)
+    run = play(library(), 1, "random", 8)
+    assert [f.violation.invariant for f in run.failures] == ["no_softlock"] and run.log == ()
+
+
+def test_a_broken_preview_in_a_run_fails_with_its_seed_and_command_log(monkeypatch: pytest.MonkeyPatch):
+    real = preview_end_slot
+    def wrong(state: State, world: World) -> EndSlotPreview:
+        return replace(real(state, world), hours_unspent=99)
+
+    monkeypatch.setattr("gotobeds_app.sim.step.preview_end_slot", wrong)
+    run = play(library(), 4, "diligent", 8)
+    failure: Failure = run.failures[0]
+    assert failure.violation.invariant == "end_slot_preview"
+    assert (failure.seed, failure.player) == (4, "diligent") and failure.log and isinstance(failure.log[-1], EndSlot)
+
+
+def test_a_waitable_listing_that_disagrees_with_the_engine_fails_a_run(monkeypatch: pytest.MonkeyPatch):
+    def lying(state: State, world: World) -> tuple[Waitable, ...]:
+        return tuple(replace(w, preview=None, refused="no_such_day") for w in waitable(state, library().world()))
+    monkeypatch.setattr("gotobeds_app.sim.step.waitable", lying)
+    found = [f for seed in range(1, 12) for f in play(library(), seed, "diligent", 8).failures]
+    assert found and {f.violation.invariant for f in found} == {"waitable_listing"}
