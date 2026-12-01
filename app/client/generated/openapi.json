@@ -1690,6 +1690,52 @@
         ],
         "title": "Health"
       },
+      "HoldingView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          },
+          "held_now": {
+            "type": "integer",
+            "title": "Held Now"
+          },
+          "held_after": {
+            "type": "integer",
+            "title": "Held After"
+          },
+          "used_in": {
+            "items": {
+              "$ref": "#/components/schemas/CounterRemedyView"
+            },
+            "type": "array",
+            "title": "Used In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "held_now",
+          "held_after",
+          "used_in"
+        ],
+        "title": "HoldingView",
+        "description": "What the shop holds of one thing a trade moves, now and once the trade is taken."
+      },
       "IngredientView": {
         "properties": {
           "id": {
@@ -2879,6 +2925,13 @@
           "takeable": {
             "type": "boolean",
             "title": "Takeable"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingView"
+            },
+            "type": "array",
+            "title": "Holdings"
           }
         },
         "type": "object",
@@ -2886,7 +2939,8 @@
           "offers",
           "wants",
           "hours",
-          "takeable"
+          "takeable",
+          "holdings"
         ],
         "title": "TradeView",
         "description": "What a trade visit offers and asks."

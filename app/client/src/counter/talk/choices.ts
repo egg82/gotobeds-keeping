@@ -2,10 +2,11 @@
 // let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
-import type { CounterView } from '../../api';
+import type { CounterView, HoldingView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
+import { holdsText, usedText } from './holdings';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
@@ -62,10 +63,22 @@ function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {
   return el(doc, 'div', 'pair', el(doc, 'span', 'k', key), el(doc, 'span', 'v', ...value));
 }
 
+function itemBlock(doc: Document, holding: HoldingView | undefined, icon: Node | null, name: string): HTMLElement {
+  const block = el(doc, 'span', 'item');
+  block.append(el(doc, 'span', 'what', ...(icon === null ? [] : [icon]), name));
+  if (holding === undefined) return block;
+  block.append(el(doc, 'span', 'hold', holdsText(holding)));
+  const used = usedText(holding);
+  if (used !== null) block.append(el(doc, 'span', 'used', used));
+  return block;
+}
+
 function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTMLElement {
   const card = el(doc, 'div', 'case-slot trade-card');
-  const gives = trade.offers.map((o) => el(doc, 'span', 'item', o.icon === null ? '' : sprite(doc, 'icons', o.icon, 'icon grade', 'var(--su)'), o.name));
-  const wants = trade.wants.map((w) => el(doc, 'span', 'item', w.name));
+  const held = (id: string): HoldingView | undefined => trade.holdings.find((h) => h.id === id);
+  const gives = trade.offers.map((o) =>
+    itemBlock(doc, held(o.id), o.icon === null ? null : sprite(doc, 'icons', o.icon, 'icon grade', 'var(--su)'), o.name));
+  const wants = trade.wants.map((w) => itemBlock(doc, held(w.id), null, w.name));
   card.append(
     pair(doc, 'Offers', ...gives), pair(doc, 'Wants', ...wants),
     el(doc, 'b', 'cost', takesText(trade.hours)),

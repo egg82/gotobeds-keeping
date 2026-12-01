@@ -159,7 +159,7 @@ from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years
 from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
-from .make import COUNTER_SLOTS, makeable, stopped
+from .make import COUNTER_SLOTS, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -176,7 +176,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
