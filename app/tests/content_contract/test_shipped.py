@@ -43,6 +43,7 @@ def test_every_visit_and_scene_is_placed_exactly_once(lib: Library) -> None:
     c = lib.content
     placed = [b for day in c.days.played for ids in day.beats.values() for b in ids]
     placed += [u.beat for u in c.days.unplaced]
+    placed += [c.book.opening.scene] if c.book.opening is not None else []
     assert sorted(placed) == sorted(b.id for b in [*c.visits, *c.scenes])
 
 

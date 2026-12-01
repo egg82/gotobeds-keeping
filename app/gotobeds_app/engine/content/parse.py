@@ -3,6 +3,7 @@
 from typing import Any
 
 from ..fields import Fault, faults_as, listed, obj, unique
+from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
 from .model import Content
 from .parse_entries import (
@@ -12,7 +13,7 @@ from .parse_rings import ring_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours")
+OPTIONAL_KINDS = ("rings", "rumours", "book")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -30,6 +31,7 @@ def content_from_data(data: Any) -> Content:
     days = days_from_data(o["days"], "days")
     rings = tuple(ring_from_data(v, f"rings[{i}]") for i, v in enumerate(listed(o.get("rings", []), "rings")))
     rumours = tuple(rumour_from_data(v, f"rumours[{i}]") for i, v in enumerate(listed(o.get("rumours", []), "rumours")))
+    book = book_from_data(o["book"], "book") if "book" in o else EMPTY_BOOK
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours)):
@@ -45,4 +47,4 @@ def content_from_data(data: Any) -> Content:
         if s.id in seen:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
-    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours)
+    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book)

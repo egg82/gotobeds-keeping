@@ -3,7 +3,7 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
 "lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`, plus optionally
-`"rings": [...]` and `"rumours": [...]`, each empty when absent). Each entry kind also has its own parser,
+`"rings": [...]`, `"rumours": [...]` and `"book": {...}`, each empty when absent; the book's format is in `book.py`). Each entry kind also has its own parser,
 `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -64,7 +64,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                2; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
                                `outcome`, "due_in_days": int >= 1, "hangs"?: as a diagnosis's
-scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
+scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...],
+             "source"}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "source"}
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
@@ -85,6 +86,7 @@ text. The parsers check shape only; references between kinds, and against the ca
 `gotobeds_app.content.check_content`.
 """
 
+from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
 from .model import (
     Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Span, Supply,
@@ -98,7 +100,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data",

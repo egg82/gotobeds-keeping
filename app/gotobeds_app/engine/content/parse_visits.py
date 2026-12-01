@@ -76,7 +76,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"))
-    return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast"), 1), texts(o["lines"], at(where, "lines")),
+    return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
                  source(o, where))
 
 

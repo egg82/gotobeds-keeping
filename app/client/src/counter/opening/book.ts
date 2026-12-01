@@ -1,0 +1,50 @@
+// The account book open on the counter: Ebba's last entries in her hand on the left page, the player's page on the right.
+// Before the player has signed, the right page is the form that signs it (the save's `name` command); after, their name
+// in their own hand. The jar label shows on Ebba's page once the opening's last line is read.
+import type { YouView } from '../../api';
+import { el, refuse } from '../dom';
+import { OPENING } from './text';
+
+export type Sign = (name: string, gender: string, control: HTMLElement) => void;
+
+function signForm(doc: Document, you: YouView, sign: Sign): HTMLElement {
+  let gender = you.genders.at(-1) ?? '';
+  const input = el(doc, 'input', 'field');
+  input.maxLength = you.name_max;
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.setAttribute('aria-label', OPENING.name);
+  input.placeholder = OPENING.name;
+  const choices = you.genders.map((g) => {
+    const b = el(doc, 'button', 'obj', OPENING.genders[g] ?? g);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(g === gender));
+    b.addEventListener('click', () => {
+      gender = g;
+      for (const other of choices) other.setAttribute('aria-pressed', String(other === b));
+    });
+    return b;
+  });
+  const group = el(doc, 'fieldset', 'pronouns', el(doc, 'legend', '', OPENING.pronouns), el(doc, 'div', 'choices', ...choices));
+  const go = el(doc, 'button', 'obj sign', OPENING.signName);
+  go.type = 'submit';
+  const form = el(doc, 'form', 'sign-form', input, group, go);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (name === '') return refuse(go);
+    sign(name, gender, go);
+  });
+  return form;
+}
+
+/** `label` is null until it should show; `sign` is null once the page is signed, when `you.name` is written there. */
+export function drawBook(doc: Document, ebba: string[], label: string | null, you: YouView, sign: Sign | null): HTMLElement {
+  const left = el(doc, 'div', 'book-page', ...ebba.map((entry) => el(doc, 'p', 'ebba', entry)));
+  if (label !== null) left.append(el(doc, 'p', 'jar-label ebba', label));
+  const right = el(doc, 'div', 'book-page own');
+  right.append(sign === null ? el(doc, 'p', 'signed', you.name ?? '') : signForm(doc, you, sign));
+  const book = el(doc, 'div', 'book', left, right);
+  book.setAttribute('aria-label', 'Account book');
+  return book;
+}

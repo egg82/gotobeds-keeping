@@ -34,7 +34,8 @@ class CommandBody(BaseModel):
 def get_state(save_id: int, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
-    return state_view(save_id, replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+    stored = svc.saves.load(account, save_id)
+    return state_view(save_id, replayed(stored, svc.world), svc.world, later_save=stored.info.number > 1)
 
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
@@ -91,4 +92,5 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
     said, meets = said_lines(before, state, command, svc.world)
-    return CommandResult(state=state_view(save_id, state, svc.world), passed=passed, said=said + skip_said, meets=meets)
+    view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
+    return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets)

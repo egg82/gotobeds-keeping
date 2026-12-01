@@ -1430,6 +1430,13 @@
               }
             ],
             "title": "Picks"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PageView"
+            },
+            "type": "array",
+            "title": "Pages"
           }
         },
         "type": "object",
@@ -1441,7 +1448,8 @@
           "case",
           "guided",
           "trade",
-          "picks"
+          "picks",
+          "pages"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -1945,6 +1953,82 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "OpeningView": {
+        "properties": {
+          "ebba": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "skippable": {
+            "type": "boolean",
+            "title": "Skippable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ebba",
+          "lines",
+          "label",
+          "skippable"
+        ],
+        "title": "OpeningView",
+        "description": "What a new game shows before its first morning: the account book open on the counter, where the player signs\ntheir name (the `name` command), then the opening's lines in the shop's voice. Content may leave all of it empty;\nthe signing is always there."
+      },
+      "PageView": {
+        "properties": {
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "trades": {
+            "type": "string",
+            "title": "Trades"
+          },
+          "history": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "ebba": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba"
+          }
+        },
+        "type": "object",
+        "required": [
+          "villager",
+          "trades",
+          "history",
+          "ebba"
+        ],
+        "title": "PageView",
+        "description": "A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand."
       },
       "PersonView": {
         "properties": {
@@ -2483,6 +2567,16 @@
           },
           "you": {
             "$ref": "#/components/schemas/YouView"
+          },
+          "opening": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpeningView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2507,7 +2601,8 @@
           "night_work",
           "trust",
           "costs",
-          "you"
+          "you",
+          "opening"
         ],
         "title": "StateView"
       },

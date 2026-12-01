@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 3,
+  "save_id": 54,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -95,7 +95,23 @@
     "hours": 1,
     "takeable": true
    },
-   "picks": null
+   "picks": null,
+   "pages": [
+    {
+     "villager": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+     "history": [
+      "He is twelve, and he will bet you on anything."
+     ],
+     "ebba": [
+      "Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."
+     ]
+    }
+   ]
   },
   "ledger": [
    {
@@ -191,7 +207,8 @@
     "they"
    ],
    "name_max": 24
-  }
+  },
+  "opening": null
  },
  "passed": [],
  "said": [

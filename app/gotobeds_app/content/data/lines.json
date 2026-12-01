@@ -80,5 +80,9 @@
   {"id": "rumour_eels_lode", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Lode's up past the second post. If it stays up, I'll have eels for you."},
   {"id": "rumour_fog_lifts", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Gran says the fog lifts by the end of the week. Her knees are never wrong, she says."},
   {"id": "rumour_coldhythe_crossing", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Coldhythe folk are talking of coming over the causeway, now nobody there will open a door."},
-  {"id": "rumour_wat_asking", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Wat Fenner's been asking after Mother Sedge all up the drove."}
+  {"id": "rumour_wat_asking", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Wat Fenner's been asking after Mother Sedge all up the drove."},
+  {"id": "opening_upriver", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You came upriver for one summer to keep Ebba Gotobed's books, and stayed nine years."},
+  {"id": "opening_ague", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Three winters ago you nearly died of the fen ague. In the spring it lifted."},
+  {"id": "opening_third_post", "speaker": "shop", "mood": "worried", "source": "draft", "text": "One foggy morning in March, Ebba walked out past the third causeway post and didn't come back."},
+  {"id": "opening_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You never made a remedy yourself. You have her herb bed and her jars, and on every jar a label in her hand saying what it's for and who it's for."}
 ]

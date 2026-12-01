@@ -1,4 +1,5 @@
-// The naming step: a fresh save asks for it, a named one does not, and the name command is sent as the save's first.
+// The opening: a fresh save carries it and asks for the player's name, signing sends the name command as the save's
+// first, and a named save has no opening; the first visitor then comes with their account-book page.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom, needsName } from '../../src/counter/facts';
@@ -10,6 +11,11 @@ const fresh = counterFrom(bryonyState as StateView);
 assert.equal(needsName(fresh), true, 'a save with no commands and no name asks for one');
 assert.deepEqual(fresh.you.genders, ['she', 'he', 'they']);
 assert.equal(fresh.you.name_max, 24);
+assert.ok(fresh.opening !== null, 'a fresh save carries the opening');
+assert.equal(fresh.opening.lines.length, 4);
+assert.ok(fresh.opening.lines.every((l) => l.speaker.kind === 'shop'), 'the opening is in the shop voice');
+assert.ok(fresh.opening.ebba.length > 0 && fresh.opening.label !== null);
+assert.equal(fresh.opening.skippable, false, "the browser's first save cannot skip it");
 
 const calls: string[] = [];
 const fetcher: typeof fetch = async (input, init) => {
@@ -23,6 +29,8 @@ if (step.kind === 'moved') {
   assert.equal(step.counter.you.name, 'Ysolde');
   assert.equal(step.counter.you.gender, 'she');
   assert.equal(needsName(step.counter), false, 'a named save is not asked again');
+  assert.equal(step.counter.opening, null, 'a named save has no opening');
+  assert.deepEqual(step.counter.visit?.pages.map((p) => p.villager.id), ['bryony'], "the first visitor's page comes with her");
 }
 assert.equal(namedResult.state.commands, 1, 'naming is the first command');
 

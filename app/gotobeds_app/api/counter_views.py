@@ -42,6 +42,18 @@ class TradeView(BaseModel):
     """A `trade` command would be accepted now: the shop holds one of `wants` and the slot has the hours."""
 
 
+class PageView(BaseModel):
+    """A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand."""
+
+    villager: PersonView
+    trades: str
+    """What they trade in kind."""
+    history: list[str]
+    """The shopkeeper's entries, in order."""
+    ebba: list[str]
+    """Ebba's labels for them, in her hand; may be empty."""
+
+
 class PickView(BaseModel):
     """One of an ask visit's picks, offered before the asking is finished."""
 
@@ -69,6 +81,9 @@ class CounterView(BaseModel):
     """A trade visit's offer; None for any other beat."""
     picks: list[PickView] | None
     """An ask visit's picks, in order, each taken by a `choose` command; None for any other beat."""
+    pages: list[PageView]
+    """The account-book pages to open beside the visitor before the visit begins: one for each of `who` the save has
+    not met at the counter before, in `who` order; empty once everyone here has been met."""
 
 
 class LedgerView(BaseModel):
@@ -90,6 +105,13 @@ class LedgerView(BaseModel):
 def person(content: engine.Content, villager_id: str) -> PersonView:
     v = next(v for v in content.villagers if v.id == villager_id)
     return PersonView(id=v.id, name=v.name, portrait=v.portrait)
+
+
+def pages_view(state: engine.State, content: engine.Content, who: tuple[str, ...]) -> list[PageView]:
+    met = engine.met(state, content)
+    pages = {p.villager: p for p in content.book.pages}
+    return [PageView(villager=person(content, v), trades=pages[v].trades, history=list(pages[v].history), ebba=list(pages[v].ebba))
+            for v in who if v not in met and v in pages]
 
 
 def _accepted(state: engine.State, command: engine.Command, world: engine.World) -> bool:
@@ -118,7 +140,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None)
+                           picks=None,
+                           pages=pages_view(state, content, scene.cast))
     diagnosis = visit.kind == "diagnosis"
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks] if visit.kind == "ask" else None
@@ -126,7 +149,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
-                       guided=visit.guided if diagnosis else None, trade=trade, picks=picks)
+                       guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
+                       pages=pages_view(state, content, (visit.villager,)))
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
