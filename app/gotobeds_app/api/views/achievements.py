@@ -19,7 +19,7 @@ router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["account"])
 log = logging.getLogger("gotobeds.achievements")
 
 
-class JarView(BaseModel):
+class AchievementView(BaseModel):
     id: str
     title: str
     """Shown whether or not it is earned."""
@@ -28,16 +28,16 @@ class JarView(BaseModel):
     """Ebba's label on the jar once it is earned; None while it is not."""
 
 
-class ShelfView(BaseModel):
-    jars: list[JarView]
+class AchievementsView(BaseModel):
+    jars: list[AchievementView]
     """Every jar, in content order."""
 
 
-@router.get("/achievements", response_model=ShelfView, responses={503: {"model": ErrorBody}})
-def get_achievements(account: Account, svc: Svc) -> ShelfView:
+@router.get("/achievements", response_model=AchievementsView, responses={503: {"model": ErrorBody}})
+def get_achievements(account: Account, svc: Svc) -> AchievementsView:
     """The account's jar shelf, across all its saves; a browser with no account has earned none."""
     held: set[str] = set() if account is None else set(svc.achievements.earned(account))
-    return ShelfView(jars=[JarView(id=a.id, title=a.title, earned=a.id in held, label=a.label if a.id in held else None)
+    return AchievementsView(jars=[AchievementView(id=a.id, title=a.title, earned=a.id in held, label=a.label if a.id in held else None)
                            for a in svc.world.content.achievements])
 
 

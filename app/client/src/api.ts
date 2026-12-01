@@ -48,7 +48,7 @@ export type GrimoireView = components['schemas']['GrimoireView'];
 export type EntryView = components['schemas']['EntryView'];
 export type WayPageView = components['schemas']['WayPageView'];
 export type BlankListView = components['schemas']['BlankListView'];
-export type JarView = components['schemas']['JarView'];
+export type AchievementView = components['schemas']['AchievementView'];
 export type SupplyDayView = components['schemas']['SupplyDayView'];
 export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];
@@ -158,8 +158,8 @@ export function getGrimoire(saveId: number, fetcher: typeof fetch = fetch): Prom
 }
 
 /** The account's jar shelf, across all its saves. */
-export async function getJars(fetcher: typeof fetch = fetch): Promise<Answer<JarView[]>> {
-  const answer = await call<components['schemas']['ShelfView']>(fetcher, '/api/achievements');
+export async function getJars(fetcher: typeof fetch = fetch): Promise<Answer<AchievementView[]>> {
+  const answer = await call<components['schemas']['AchievementsView']>(fetcher, '/api/achievements');
   return answer.ok ? { ok: true, value: answer.value.jars } : answer;
 }
 

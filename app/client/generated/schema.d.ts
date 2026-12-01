@@ -401,6 +401,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AchievementView */
+        AchievementView: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Earned */
+            earned: boolean;
+            /** Label */
+            label: string | null;
+        };
+        /** AchievementsView */
+        AchievementsView: {
+            /** Jars */
+            jars: components["schemas"]["AchievementView"][];
+        };
         /**
          * AheadView
          * @description A beat still ahead in the slot, and what letting it go does.
@@ -998,6 +1014,17 @@ export interface components {
             /** Count */
             count: number;
         };
+        /** JarView */
+        JarView: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Icon */
+            icon: string;
+            /** Mark */
+            mark: number;
+        };
         /** JoinBody */
         JoinBody: {
             /** Code */
@@ -1359,6 +1386,17 @@ export interface components {
             first: components["schemas"]["DayView"];
             until: components["schemas"]["DayView"];
         };
+        /** ShelfView */
+        ShelfView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Jars */
+            jars: components["schemas"]["JarView"][];
+            /** Clue */
+            clue: components["schemas"]["LineView"][];
+        };
         /**
          * SignView
          * @description A sign that the village is turning, shown beside the church door's chalk.
@@ -1496,7 +1534,7 @@ export interface components {
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
             idle: components["schemas"]["IdleView"] | null;
             /** Shelves */
-            shelves: components["schemas"]["gotobeds_app__api__views__front__ShelfView"][];
+            shelves: components["schemas"]["ShelfView"][];
         };
         /**
          * StayUpView
@@ -1778,50 +1816,12 @@ export interface components {
             /** Id */
             id: string;
         };
-        /** JarView */
-        gotobeds_app__api__views__achievements__JarView: {
-            /** Id */
-            id: string;
-            /** Title */
-            title: string;
-            /** Earned */
-            earned: boolean;
-            /** Label */
-            label: string | null;
-        };
-        /** ShelfView */
-        gotobeds_app__api__views__achievements__ShelfView: {
-            /** Jars */
-            jars: components["schemas"]["gotobeds_app__api__views__achievements__JarView"][];
-        };
         /** PieceView */
         gotobeds_app__api__views__forgetting__PieceView: {
             /** Kind */
             kind: string;
             /** Id */
             id: string;
-        };
-        /** JarView */
-        gotobeds_app__api__views__front__JarView: {
-            /** Id */
-            id: string;
-            /** Label */
-            label: string;
-            /** Icon */
-            icon: string;
-            /** Mark */
-            mark: number;
-        };
-        /** ShelfView */
-        gotobeds_app__api__views__front__ShelfView: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Jars */
-            jars: components["schemas"]["gotobeds_app__api__views__front__JarView"][];
-            /** Clue */
-            clue: components["schemas"]["LineView"][];
         };
         /**
          * PieceView
@@ -2847,7 +2847,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["gotobeds_app__api__views__achievements__ShelfView"];
+                    "application/json": components["schemas"]["AchievementsView"];
                 };
             };
             /** @description Service Unavailable */
