@@ -3,7 +3,7 @@
 // Ebba's is the account book's slanted violet hand, set in the margin.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
-import { pagesLabel, settle, spreadAt, turned, type At, type Leaf, type Line, type Section } from './model';
+import { pagesLabel, settle, spreadAt, turned, type At, type Leaf, type Line, type ListLeaf, type PageLeaf, type Section } from './model';
 
 export interface Turns {
   go(at: At): void;
@@ -64,7 +64,28 @@ function line(doc: Document, l: Line): HTMLElement {
   return item;
 }
 
+/** Ebba's list: her heading, then numbered lines, each name in the shopkeeper's upright hand with the day under it. A
+ * blank line is ruled and never says whose it will be; the last is the shopkeeper's own. */
+function sheet(doc: Document, list: ListLeaf): HTMLElement {
+  const lines = list.lines.map((l, i) => {
+    const item = el(doc, 'li', l.text === null ? 'is-blank' : 'is-held', el(doc, 'span', 'n', `${i + 1}.`));
+    if (l.text === null) item.setAttribute('aria-label', l.yours ? `${i + 1}, your own line, not written` : `${i + 1}, not written`);
+    else item.append(el(doc, 'span', 'words', l.text));
+    if (l.note !== null) item.append(el(doc, 'span', 'st', l.note));
+    return item;
+  });
+  const box = el(doc, 'section', list.pinned ? 'g-leaf g-list is-pinned' : 'g-leaf g-list',
+    el(doc, 'h4', 'ebba', list.title), el(doc, 'ol', 'hyp list-lines', ...lines));
+  box.dataset['page'] = list.id;
+  if (list.pinned) box.append(el(doc, 'p', 'g-reach', 'Pinned beside her notes'));
+  return box;
+}
+
 function leaf(doc: Document, page: Leaf): HTMLElement {
+  return page.kind === 'list' ? sheet(doc, page) : pageLeaf(doc, page);
+}
+
+function pageLeaf(doc: Document, page: PageLeaf): HTMLElement {
   const head = el(doc, 'h4', '');
   if (page.art !== null) head.append(sprite(doc, page.art.kind, page.art.id, page.art.kind === 'faces' ? 'face' : 'icon grade', 'var(--iu)'));
   head.append(el(doc, 'span', '', page.title));

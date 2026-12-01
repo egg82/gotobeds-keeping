@@ -40,6 +40,7 @@ export type ScheduleView = components['schemas']['ScheduleView'];
 export type GrimoireView = components['schemas']['GrimoireView'];
 export type EntryView = components['schemas']['EntryView'];
 export type WayPageView = components['schemas']['WayPageView'];
+export type BlankListView = components['schemas']['BlankListView'];
 export type SupplyDayView = components['schemas']['SupplyDayView'];
 export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];

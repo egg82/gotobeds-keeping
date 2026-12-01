@@ -1,7 +1,7 @@
 // The grimoire as pages to lay out: the API's pages grouped into sections, each entry with the state and short note the
 // page writes beside it, and which leaves a spread shows. Pure, so the tests read it from captured API output. Nothing
 // here decides what is known; the API does.
-import type { EntryView, GrimoireView, WayPageView } from '../api';
+import type { BlankListView, EntryView, GrimoireView, WayPageView } from '../api';
 import { dayText } from '../counter/facts';
 
 export type SectionId = 'ingredients' | 'customers' | 'notes';
@@ -36,14 +36,29 @@ export interface PageLeaf {
   reach: { state: 'finished' | 'open' | 'last' | 'closed'; text: string } | null;
 }
 
-/** What a spread can hold. Ebba's loose sheet (#94) joins this as a second kind of leaf. */
-export type Leaf = PageLeaf;
+/** Ebba's loose sheet headed "if nobody minded": a numbered line per name in the shopkeeper's hand, blank lines that
+ * never say whose they will be, and the shopkeeper's own line last. */
+export interface ListLeaf {
+  kind: 'list';
+  section: 'notes';
+  id: 'blank_list';
+  title: string;
+  /** A name is written: pinned at the front of her notes from then on. Before that it lies loose at their back. */
+  pinned: boolean;
+  lines: { text: string | null; note: string | null; yours: boolean }[];
+}
+
+/** What a spread can hold: a page, or Ebba's loose sheet. */
+export type Leaf = PageLeaf | ListLeaf;
 
 export interface Section {
   id: SectionId;
   label: string;
-  pages: PageLeaf[];
+  pages: Leaf[];
 }
+
+/** Ebba's heading, in her hand. */
+export const LIST_TITLE = 'if nobody minded';
 
 /** Where the reader is: a section, and the first page shown. */
 export interface At {
@@ -91,6 +106,19 @@ function wayOf(p: WayPageView): PageLeaf {
   };
 }
 
+function listOf(view: BlankListView): ListLeaf {
+  const lines = view.lines.map((l) => ({ text: l.name, note: l.written === null ? null : SHORT_DAY(l.written.weekday), yours: l.yours }));
+  return { kind: 'list', section: 'notes', id: 'blank_list', title: LIST_TITLE, pinned: view.pinned, lines };
+}
+
+/** Ebba's notes: the way pages, with her list pinned in front once a name is on it and loose at the back before. */
+function notesOf(view: GrimoireView): Leaf[] {
+  const ways: Leaf[] = view.ways.map(wayOf);
+  if (view.blank_list === null) return ways;
+  const sheet = listOf(view.blank_list);
+  return sheet.pinned ? [sheet, ...ways] : [...ways, sheet];
+}
+
 /** The sections that have any page, ingredients first. */
 export function sectionsOf(view: GrimoireView): Section[] {
   const ingredients: PageLeaf[] = view.ingredients.map((p) => ({
@@ -105,7 +133,7 @@ export function sectionsOf(view: GrimoireView): Section[] {
     lines: p.entries.map(lineOf), reach: null,
   }));
   const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers },
-    { id: 'notes', label: "Ebba's notes", pages: view.ways.map(wayOf) }];
+    { id: 'notes', label: "Ebba's notes", pages: notesOf(view) }];
   return all.filter((s) => s.pages.length > 0);
 }
 
