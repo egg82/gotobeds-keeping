@@ -87,7 +87,7 @@ def test_a_browser_with_no_session_has_nothing_here_and_gets_no_session(make_cli
 
 
 def test_previewing_your_own_code_is_allowed_and_says_so(make_client: Maker):
-    browser = with_saves(make_client, 2)
+    browser = with_saves(make_client, 3)  # twice this count would pass the cap: the same account is not added to itself
     code = code_of(browser)
     seen = preview(browser, code)
     assert seen.status_code == 200

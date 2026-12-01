@@ -1,4 +1,6 @@
 """Save numbers over HTTP: stable, per account, never reused, renumbered on a join."""
+import pytest
+
 from tests.front_contract.browsers import W, Maker, code_of, ids, join, new_save, numbers, with_saves
 
 
@@ -71,3 +73,14 @@ def test_a_save_made_after_a_join_takes_the_next_number(make_client: Maker):
     here = with_saves(make_client, 2)
     assert join(here, code_of(there)).status_code == 200
     assert new_save(here)["number"] == 4
+
+
+@pytest.mark.xfail(strict=True, reason="defect: db/saves.py of_account orders by created_at, id; saves/interface.py "
+                   "list() promises oldest first (by `number`), so moved older saves list before the account's own")
+def test_the_list_is_in_number_order_even_when_the_moved_saves_are_older(make_client: Maker):
+    here = with_saves(make_client, 2)
+    there = with_saves(make_client, 2)  # made after, so these are the newer saves by the clock
+    older = ids(here)
+    assert join(here, code_of(there)).json() == {"moved": 2}
+    assert numbers(here) == [1, 2, 3, 4]
+    assert ids(here)[2:] == older

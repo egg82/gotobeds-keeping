@@ -57,3 +57,7 @@ def test_a_refused_code_leaves_the_account_able_to_play_and_save(make_client: Ma
     for _ in range(CODES_PER_ACCOUNT + 1):
         there.post("/api/transfer-code", headers=W)
     assert there.post("/api/saves", headers=W).status_code == 201
+
+
+def test_the_published_numbers_are_ten_codes_an_hour_good_for_ten_minutes():
+    assert (CODES_PER_ACCOUNT, CODE_WINDOW_S, CODE_TTL_S) == (10, 3600, 600)

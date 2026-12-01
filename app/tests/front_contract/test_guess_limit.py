@@ -114,3 +114,8 @@ def test_the_count_belongs_to_the_client_not_the_browser_or_the_code(make_client
         preview(second, BAD)
     assert preview(first, BAD).status_code == 429
     assert preview(second, BAD).status_code == 429
+
+
+def test_the_published_numbers_are_ten_guesses_an_hour():
+    """docs/decisions.md, "The account is the browser": ten code guesses an hour and ten codes an hour."""
+    assert (GUESSES_PER_CLIENT, GUESS_WINDOW_S) == (10, 3600)
