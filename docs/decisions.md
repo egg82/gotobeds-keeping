@@ -202,7 +202,7 @@ move no trust ("Patrons pay on terms"), so they are not a source. The visit may 
 is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. Wat's offer on
 day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
 calling back, a commission owing its guided First, and otherwise Josiah, in a scene, says Wat is teaching someone in
-Coldhythe (learning it there instead is #202).
+Coldhythe.
 
 Superseded 2026-12-01 (design ruling on #95): only scenes waited on a band, since a visit could make the calendar wrong.
 
@@ -217,9 +217,10 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
 - **Abner.** Close, he rethatches the roof for nothing (day 176). Wary, he stops coming in: he still comes to the
   counter for his visits, which nothing gates on his band, but knocks and waits on the step to be called in (day 125)
   or hangs about outside first (day 176).
-- **Lettice.** Close, she passes on gossip: Abner sat in her snug while Maud stood outside, the morning he first comes
-  in (day 31). Her built visits owe no work, so nothing can make her wary yet; "you hear everything late", and her
-  tab, wait on her later visits (#101). She pays in suppers and nothing counts coin, so a tab to wipe needs a ruling.
+- **Lettice.** Close, she passes on gossip (Abner sat in her snug while Maud stood outside, the morning he first comes
+  in, day 31) and tells you to put your money away at the Bells. There is no tab to wipe, since nothing counts coin, so
+  that is a line, not a mechanic (design ruling on #78). Her built visits owe no work, so nothing can make her wary
+  yet; "you hear everything late" waits on her later visits (#101).
 
 An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
 on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list

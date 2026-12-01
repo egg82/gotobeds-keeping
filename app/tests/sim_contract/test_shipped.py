@@ -1,7 +1,7 @@
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import keepings_paid, when_of
+from gotobeds_app.engine import World, keepings_paid, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -93,6 +93,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_names(lib, frozenset({"list_lettice"}))
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
+    def no_term_bands(lib: Library, world: World) -> list[Branch]:
+        return []
+
+    monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
     assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.done"):

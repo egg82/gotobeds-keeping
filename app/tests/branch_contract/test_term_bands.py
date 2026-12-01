@@ -44,16 +44,19 @@ def test_every_shipped_band_keyed_term_is_taken_in_its_band() -> None:
     branches = check_term_bands(lib, lib.world())
     assert branches, "no band-keyed term shipped"
     assert [(b.beat, b.state, b.came, b.failures) for b in branches if not b.came or b.failures] == []
-    assert {(b.beat, b.state) for b in branches} >= {(f"wat_chestnuts_dear on {SEDGE}", "wary"),
-                                                     (f"wat_chestnuts on {SEDGE}", "even")}
+    assert {(b.beat, b.state) for b in branches} >= {
+        (f"wat_chestnuts_dear on {SEDGE}", "wary"), ("wat_chestnuts on wat_kit_renewal", "even"),
+        ("wat_chestnuts on wat_kit_grow", "close")}, "close is out of reach on Wat's first visit, and found on a later one"
 
 
-def test_a_band_out_of_reach_where_the_term_is_offered_goes_red() -> None:
+def test_a_band_out_of_reach_wherever_the_term_is_offered_goes_red() -> None:
     visits = _visits()
     _set_trust(visits, "wat_chestnuts_dear", ["close"])
+    grow = next(v for v in visits if v["id"] == "wat_kit_grow")["on_outcome"]["wat_release_kit"]
+    grow["terms"] = [t for t in grow["terms"] if t["id"] != "wat_chestnuts_dear"]
     lib = _with(visits)
-    [branch] = check_term_bands(lib, lib.world(), frozenset({SEDGE}), frozenset({"close"}))
-    assert not branch.came
+    [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts_dear"}), frozenset({"close"}))
+    assert branch.beat == f"wat_chestnuts_dear on {SEDGE}" and not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
 
@@ -61,5 +64,5 @@ def test_a_dearer_term_offered_in_every_band_goes_red_where_it_crowds_out_the_ot
     visits = _visits()
     _set_trust(visits, "wat_chestnuts_dear", None)
     lib = _with(visits)
-    [branch] = check_term_bands(lib, lib.world(), frozenset({SEDGE}), frozenset({"even"}))
-    assert branch.beat == f"wat_chestnuts on {SEDGE}" and not branch.came
+    [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts"}), frozenset({"close"}))
+    assert branch.beat == "wat_chestnuts on wat_kit_grow" and not branch.came
