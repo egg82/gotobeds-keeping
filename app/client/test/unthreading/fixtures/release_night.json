@@ -1,5 +1,5 @@
 {
- "save_id": 35,
+ "save_id": 124,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -243,5 +243,6 @@
  },
  "opening": null,
  "offered_wait": null,
- "idle_hours": null
+ "idle": null,
+ "shelves": []
 }

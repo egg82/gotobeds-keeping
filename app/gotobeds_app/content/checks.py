@@ -101,6 +101,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     vignettes = content.idle.vignettes if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
+    speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -245,6 +246,12 @@ def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
                     if not idle.pool(off, season))
 
 
+def _shelves(content: Content) -> Iterator[Problem]:
+    lines = {x.id for x in content.lines}
+    yield from (Problem(f"shelves[{i}].clue[{k}]", "unknown_id") for i, s in enumerate(content.shelves)
+                for k, x in enumerate(s.clue) if x not in lines)
+
+
 def check_terms(content: Content) -> Iterator[Problem]:
     """Every problem with terms: each reply's in visit order, then each grimoire entry keyed on one."""
     lines = {x.id for x in content.lines}
@@ -280,7 +287,7 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, idle, shelves, supply, sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar),
+            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
             *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))

@@ -43,6 +43,14 @@ def print_named(named: Named) -> None:
         print_failure(failure)
 
 
+def print_repeats(run: Run, pools: dict[str, int]) -> None:
+    """The vignettes' repeat readout: per season, the waits sat, how many said a vignette already said that season,
+    and the season's pool of ordinary vignettes. A readout, never a failure."""
+    for season, (sat, repeats) in run.readout.repeats().items():
+        logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, sat=sat, repeats=repeats,
+                  repeat_rate=round(repeats / sat, 2), plain_pool=pools.get(season, 0))
+
+
 def print_run(run: Run) -> None:
     out = run.readout
     for day in sorted(out.beats):

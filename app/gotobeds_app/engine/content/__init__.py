@@ -6,7 +6,7 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 `"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
 absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`), and `"assessor": {...}` and
 `"saltcote": {...}`, `"figure": {...}` and `"idle": {...}`, each None when absent (formats in `assessor.py`,
-`model_saltcote.py`, `figure.py` and `idle.py`). Each entry kind also has its own
+`model_saltcote.py`, `figure.py` and `idle.py`), and `"shelves": {...}`, empty when absent (format in `shelves.py`). Each entry kind also has its own
 parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:

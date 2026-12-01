@@ -21,6 +21,8 @@ export interface Actions extends Hands {
   openCalendar(): void;
   /** Opens the window as its own sheet: the causeway, larger. */
   openWindow(): void;
+  /** Opens the arranging shelves; moving a jar costs nothing and sends nothing. */
+  openShelves(): void;
   /** Opens the grimoire; reading it costs nothing. */
   openGrimoire(): void;
   /** Opens the mortar's sheet of what can be made now. */
@@ -115,11 +117,22 @@ function supplies(doc: Document, counter: Counter | null, actions: Actions, guid
   return button;
 }
 
+/** The jar on the counter opens the arranging shelves while there are any; while a guided First runs it is inert. */
+function shelves(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
+  const parts = [sprite(doc, 'icons', 'jar_flask_gold', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Shelves')];
+  if (counter === null || guide !== null || counter.shelves.length === 0) return inert(doc, 'obj tool', ...parts);
+  const button = el(doc, 'button', 'obj tool live', ...parts);
+  button.type = 'button';
+  button.addEventListener('click', () => actions.openShelves());
+  return button;
+}
+
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
   if (counter !== null) top.append(...blankRow(doc, counter.memoriesSpent), drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
-  top.append(supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide), candle(doc, hourOf(counter?.slot ?? null)));
+  top.append(shelves(doc, counter, actions, guide), supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide),
+    candle(doc, hourOf(counter?.slot ?? null)));
   return top;
 }
 

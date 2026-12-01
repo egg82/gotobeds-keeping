@@ -1,0 +1,33 @@
+/* The arranging shelves. Shared: the sheet and its paper (room/frames.css), the planks board under each row and the
+   pencil's colour (the screen mock-up's jar shelf, .shelfrow::after, and its releasing .pencil), Ebba's hand
+   (book.css). New here: the jar buttons, their labels and the line across them. */
+.shelves-sheet { width: min(92vw, 40em); max-height: 92vh; overflow-y: auto; }
+.shelf-unit { display: grid; gap: .5em; }
+.shelf-name { font-weight: 400; font-size: 1.1em; }
+.shelf-row {
+  display: flex; flex-wrap: nowrap; justify-content: space-around; align-items: flex-end; gap: calc(var(--iu) * 2px);
+  position: relative; padding: 0 calc(var(--iu) * 2px) calc(var(--iu) * 2px); margin-bottom: calc(var(--iu) * 8px);
+}
+.shelf-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--iu) * -7px); height: calc(var(--iu) * 7px);
+  background: var(--art-planks) 0 0 / calc(32px * var(--iu)) calc(16px * var(--iu)); image-rendering: pixelated;
+  filter: var(--grade); border-bottom: calc(var(--iu) * 1px) solid var(--g2);
+}
+.jar {
+  flex: 1 1 0; min-width: 0; max-width: 7em; min-height: 44px; display: grid; justify-items: center; gap: .2em;
+  padding: calc(var(--iu) * 2px) 0 0; border: 0; background: none; color: var(--g1); font: inherit; cursor: pointer;
+  transition: translate .12s ease;
+}
+.jar[aria-pressed="true"] { translate: 0 calc(var(--iu) * -4px); }
+.jar[aria-pressed="true"] .jar-tag { outline: calc(var(--iu) * 1px) solid var(--amb); }
+.jar:focus-visible { outline: calc(var(--iu) * 2px) solid var(--amb); outline-offset: 2px; }
+.jar-tag {
+  position: relative; width: 100%; min-height: 3.2em; display: grid; justify-items: center; align-content: start; padding: .25em .15em;
+  background: #f4f1e6; border: calc(var(--iu) * 1px) solid var(--g4); overflow: hidden;
+}
+.jar-tag .name { position: relative; z-index: 1; font-size: .85em; text-align: center; overflow-wrap: anywhere; }
+.jar-tag .pencil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jar-tag .pencil line { stroke: #59605c; stroke-width: 2.4; stroke-linecap: square; vector-effect: non-scaling-stroke; }
+.shelf-clue { padding: .5em .8em; color: var(--g1); }
+.shelf-clue .line { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .jar { transition: none; } }

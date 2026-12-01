@@ -3,7 +3,7 @@
 // promised, ask one of the patron's terms for it. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
-import type { CounterView, HoldingView, TermView } from '../../api';
+import type { CounterView, HoldingView, IdleView, TermView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
@@ -45,10 +45,13 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
 /** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
 export type Offer = { label: string; open: () => void };
 
-/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle_hours`). The label names
- * no place, since the vignette may be at the window or the stove. */
-export function idleSpec(hours: number): Spec {
-  return { label: hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
+/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`). The label names no
+ * place, since the vignette may be at the window or the stove. When the hours are the slot's last, it says so before
+ * it is sent: "Sit out the morning". */
+export function idleSpec(idle: IdleView, slotLabel: string): Spec {
+  const { hours } = idle;
+  const label = idle.ends_slot ? `Sit out the ${slotLabel.toLowerCase()}` : hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`;
+  return { label, command: { kind: 'wait', payload: { hours } } };
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty

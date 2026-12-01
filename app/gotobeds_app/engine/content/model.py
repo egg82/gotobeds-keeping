@@ -9,6 +9,7 @@ from ..day import Slot
 from .assessor import Assessor
 from .figure import Figure
 from .idle import Idle
+from .shelves import Shelf
 from .model_saltcote import Saltcote
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
@@ -287,3 +288,5 @@ class Content:
     """What is said of Ebba's figure on the causeway when the window can't show her; None: nothing is."""
     idle: Idle | None = None
     """What a wait in the front room says; None: it says nothing."""
+    shelves: tuple[Shelf, ...] = ()
+    """The front room's arranging shelves; empty: there are none."""

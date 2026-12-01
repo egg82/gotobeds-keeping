@@ -2970,6 +2970,25 @@
         "title": "HoldingView",
         "description": "What the shop holds of one thing a trade moves, now and once the trade is taken."
       },
+      "IdleView": {
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "ends_slot": {
+            "type": "boolean",
+            "title": "Ends Slot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hours",
+          "ends_slot"
+        ],
+        "title": "IdleView",
+        "description": "The `wait` offered to sit in the front room, with what it does to the slot before it is sent."
+      },
       "IngredientPageView": {
         "properties": {
           "ingredient": {
@@ -3062,6 +3081,34 @@
           "count"
         ],
         "title": "InputView"
+      },
+      "JarView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "mark": {
+            "type": "integer",
+            "title": "Mark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "icon",
+          "mark"
+        ],
+        "title": "JarView"
       },
       "JoinBody": {
         "properties": {
@@ -4098,6 +4145,40 @@
         ],
         "title": "SealView"
       },
+      "ShelfView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "jars": {
+            "items": {
+              "$ref": "#/components/schemas/JarView"
+            },
+            "type": "array",
+            "title": "Jars"
+          },
+          "clue": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Clue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "jars",
+          "clue"
+        ],
+        "title": "ShelfView"
+      },
       "SignView": {
         "properties": {
           "id": {
@@ -4553,16 +4634,22 @@
               }
             ]
           },
-          "idle_hours": {
+          "idle": {
             "anyOf": [
               {
-                "type": "integer"
+                "$ref": "#/components/schemas/IdleView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Idle Hours"
+            ]
+          },
+          "shelves": {
+            "items": {
+              "$ref": "#/components/schemas/ShelfView"
+            },
+            "type": "array",
+            "title": "Shelves"
           }
         },
         "type": "object",
@@ -4600,7 +4687,8 @@
           "you",
           "opening",
           "offered_wait",
-          "idle_hours"
+          "idle",
+          "shelves"
         ],
         "title": "StateView"
       },

@@ -4,8 +4,8 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, post_on,
-                                 sealed_nights)
+from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, Wait, World, level_now,
+                                 post_on, sealed_nights, vignette)
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -47,6 +47,8 @@ class Readout:
     assessor_level: int = 0
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
+    sat: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    """Per season, the vignettes front-room waits said, in the order said."""
     martinmas_post: int | None = None
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
@@ -74,8 +76,15 @@ class Readout:
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
         self.forgettings += isinstance(command, Burn)
+        said = vignette(before, world) if isinstance(command, Wait) else None
+        if said is not None:
+            self.sat.setdefault(world.calendar.facts(before.day).season or "-", []).append(said.id)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
+
+    def repeats(self) -> dict[str, tuple[int, int]]:
+        """Per season, (waits sat, waits that said a vignette already said that season)."""
+        return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.sat.items())}
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()
