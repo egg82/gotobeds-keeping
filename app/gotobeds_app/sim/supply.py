@@ -1,9 +1,12 @@
 """The supply schedule comes true (docs/decisions.md, "Every shown number comes true"): every certain day the wall
-calendar showed holds the same arrivals and visitors when it comes, and work accepted at the counter has its
-ingredients offered before it falls due."""
+calendar showed holds the same arrivals and visitors when it comes, joined only by a forager's basket the command
+itself ordered for it, and work accepted at the counter has its ingredients offered before it falls due."""
+
+from dataclasses import replace
 
 from gotobeds_app.engine import (
-    Command, Serve, State, SupplyDay, World, arrivals_on, counter, expected_on, schedule, short_between,
+    Coming, Command, Serve, Source, State, SupplyDay, World, arrivals_on, coming_on, counter, expected_on, schedule,
+    short_between,
 )
 
 from .violation import INGREDIENT_WINDOW, SUPPLY_DATES, Violation
@@ -13,9 +16,22 @@ def _goods(day: SupplyDay) -> tuple[tuple[str, str, tuple[str, ...]], ...]:
     return tuple((a.by, a.ref, a.ingredients) for a in day.arrivals)
 
 
-def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: World) -> list[Violation]:
-    """Each certain day shown (`schedule(...).certain` before a command) holds in `after`: the same arrivals and visitors
-    on it, or, for a day already passed, the arrivals the world gives it and nothing a forager brings still coming."""
+def _ordered(before: State, command: Command, world: World) -> tuple[Coming, ...]:
+    """The basket `command` asks a forager for: a `Source` whose sourcing brings later puts one `Coming` on the day its
+    offer shows (checked in `sourcing.py`); no other command orders anything."""
+    if not isinstance(command, Source):
+        return ()
+    sourcing = next((s for s in world.content.sourcing if s.id == command.sourcing), None)
+    if sourcing is None or sourcing.arrives_in_days == 0:
+        return ()
+    return (Coming(before.day + sourcing.arrives_in_days, sourcing.id),)
+
+
+def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: World,
+                       ordered: tuple[Coming, ...] = ()) -> list[Violation]:
+    """Each certain day shown (`schedule(...).certain` before a command) holds in `after`: the same arrivals and
+    visitors on it, after them only what `ordered` brings that day, or, for a day already passed, the arrivals the world
+    gives it and nothing a forager brings still coming."""
     later = {d.day: d for d in schedule(after, world).certain}
     found: list[Violation] = []
     for shown in shown_days:
@@ -29,7 +45,8 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
             if any(c.day == shown.day and not c.arrived for c in after.coming):
                 found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what a forager was shown bringing never came"))
         else:
-            goods, wanted = _goods(now), _goods(shown)
+            asked = coming_on(replace(after, coming=ordered), world, shown.day)
+            goods, wanted = _goods(now), _goods(shown) + tuple((a.by, a.ref, a.ingredients) for a in asked)
         expected = now.expected if now is not None else expected_on(after, world, shown.day)
         if goods != wanted or expected != shown.expected:
             found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what was shown certain is not what came"))
@@ -52,4 +69,6 @@ def check_window(before: State, after: State, command: Command, world: World) ->
 
 def check_supply(before: State, after: State, command: Command, world: World) -> list[Violation]:
     """`after` is `command` accepted from `before`."""
-    return check_supply_dates(schedule(before, world).certain, after, world) + check_window(before, after, command, world)
+    shown = schedule(before, world).certain
+    ordered = _ordered(before, command, world)
+    return check_supply_dates(shown, after, world, ordered) + check_window(before, after, command, world)
