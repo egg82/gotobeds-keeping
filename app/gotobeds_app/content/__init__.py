@@ -39,6 +39,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   above: `unknown_id` at `<entry>.when.trust` for no villager, `not_patron` there for a villager whose `role` is not
   `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
   `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong).
+  A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
+  `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
   placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
   `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
@@ -48,9 +50,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
   ingredient or villager; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
   there for one that is kept or that no recipe takes; for a `learned` on `recipe`, `unknown_id` at `.learned.recipe`
-  for no recipe (it cannot hold at the start: nothing has been made yet); for a `learned` on a beat or trust, the `when` checks above as
+  for no recipe (it cannot hold at the start: nothing has been made yet); for a `learned` on a beat, trust or the hold, the `when` checks above as
   for a scene (`unknown_id` at `.learned.beat` for no beat), and `holds_at_start` at `.learned.is[j]` for `unmet` or
-  the band trust starts in, since that entry would be on the page from the start; `unknown_id` at `.closes` for no
+  the band trust or the hold starts in (its reading's first band), since that entry would be on the page from the start; `unknown_id` at `.closes` for no
   entry, `cannot_close` there unless the entry has a `learned` and closes an earlier guess or gap on the same page.
   The loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.

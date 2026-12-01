@@ -3,11 +3,11 @@
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import Content, Entry, Made, Slot, State, Used, When, band
+from ..engine import HOLD_BANDS, Content, Entry, Made, Slot, State, Used, When, band
 from ..minigames import ring
 from .unthreadings import Unthreading
 from .problem import Problem
-from .when_checks import beat_states, trust_when
+from .when_checks import beat_states, hold_when, trust_when
 
 _Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading]]
 """The threading and unthreading cases a beat's outcomes come from (`when_checks.beat_states`)."""
@@ -58,6 +58,11 @@ def _when(content: Content, cases: _Cases, where: str, when: When) -> Iterator[P
     if when.trust is not None:
         yield from trust_when(content, where, when, False)
         start = band(_START, when.trust)
+        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if x == start)
+        return
+    if when.hold is not None:
+        yield from hold_when(where, when, False)
+        start = HOLD_BANDS.get(when.hold, ("",))[0]
         yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if x == start)
         return
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}

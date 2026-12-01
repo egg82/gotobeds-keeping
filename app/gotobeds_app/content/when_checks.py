@@ -1,9 +1,9 @@
-"""The checks on a beat's `when`, on a beat's state or a patron's trust (the reasons and their `where` paths:
+"""The checks on a beat's `when`, on a beat's state, a patron's trust or the marsh's hold (the reasons and their `where` paths:
 `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import BANDS, CERTAIN_DAYS, Content, Visit, When
+from ..engine import BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
 from .unthreadings import Unthreading
@@ -85,6 +85,18 @@ def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on the marsh's hold. Its bands move with the night's work, so a visit may not wait on one, as on trust."""
+    bands = HOLD_BANDS.get(when.hold or "")
+    if bands is None:
+        yield Problem(f"{where}.hold", "unknown_id")
+    for j, x in enumerate(when.states):
+        if bands is not None and x not in bands:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading]
            ) -> Iterator[Problem]:
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
@@ -93,6 +105,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
     for w, beat, when, is_visit in gated:
         if when is not None and when.trust is not None:
             yield from trust_when(content, f"{w}.when", when, is_visit)
+        if when is not None and when.hold is not None:
+            yield from hold_when(f"{w}.when", when, is_visit)
         if when is None or when.beat is None or when.beat not in beats:
             continue
         can = beat_states(content, threadings, unthreadings, when.beat)

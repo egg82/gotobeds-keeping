@@ -14,7 +14,10 @@
           "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]},
  "seasons": [{"id": str, "when": When}, ...],   # optional; the first that holds a day is its season, and together
                                                 # they must hold every day of the year
- "weather": [{"id": str, "when": When}, ...]}   # optional; the first that holds a day is its weather
+ "weather": [{"id": str, "when": When}, ...],  # optional; the first that holds a day is its weather
+ "water": {"read_on": str,          # optional: the event on whose days the post is read
+           "start_inches": int,     # 1-240: what the door showed on the last reading before day one
+           "weekly": [int x 12]}}   # inches moved between readings, by month, January first; each non-zero, -12 to 12
 
 When: {"weekdays": ["monday" .. "sunday"],                     # each part is optional, at least one is given
        "each_year": [{"from": "MM-DD", "to": "MM-DD"}, ...],   # "to" optional (a single day); from <= to; no 02-29
@@ -31,6 +34,7 @@ from .calendar import WEEKDAYS, Calendar, Event, Feast, Spell
 from .day import Slot
 from .fields import count, faults_as, listed, obj, text
 from .moon import PRINCIPAL, Moon, MoonTable
+from .water import Water
 from .when import MonthDay, When
 
 
@@ -152,10 +156,30 @@ def _moon(data: Any, where: str) -> MoonTable:
     return MoonTable(tuple(phases))
 
 
+def _step(data: Any, where: str) -> int:
+    if not isinstance(data, int) or isinstance(data, bool):
+        raise CalendarFormatError(where, "bad_type")
+    if data == 0 or abs(data) > 12:
+        raise CalendarFormatError(where, "bad_value")
+    return data
+
+
+def _water(data: Any, where: str, events: tuple[Event, ...]) -> Water:
+    o = obj(data, where, ("read_on", "start_inches", "weekly"))
+    read_on = text(o["read_on"], f"{where}.read_on")
+    if read_on not in {e.id for e in events}:
+        raise CalendarFormatError(f"{where}.read_on", "bad_value")
+    weekly = listed(o["weekly"], f"{where}.weekly")
+    if len(weekly) != 12:
+        raise CalendarFormatError(f"{where}.weekly", "bad_value")
+    return Water(read_on, count(o["start_inches"], f"{where}.start_inches", 1, 240),
+                 tuple(_step(x, f"{where}.weekly[{i}]") for i, x in enumerate(weekly)))
+
+
 @faults_as(CalendarFormatError)
 def calendar_from_data(data: Any) -> Calendar:
     """The calendar the data describes, or `CalendarFormatError(where, reason)`."""
-    o = obj(data, "", ("first_day", "feasts", "events", "moon"), ("seasons", "weather"))
+    o = obj(data, "", ("first_day", "feasts", "events", "moon"), ("seasons", "weather", "water"))
     feasts = tuple(_feast(f, f"feasts[{i}]") for i, f in enumerate(listed(o["feasts"], "feasts")))
     events = tuple(_event(e, f"events[{i}]") for i, e in enumerate(listed(o["events"], "events")))
     seen: set[str] = set()
@@ -168,4 +192,6 @@ def calendar_from_data(data: Any) -> Calendar:
             raise CalendarFormatError(f"events[{i}].closes_after", "bad_value")
     seasons = _spells(o.get("seasons", []), "seasons")
     _whole_year(seasons)
-    return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"), seasons, _spells(o.get("weather", []), "weather"))
+    water = _water(o["water"], "water", events) if "water" in o else None
+    return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"), seasons,
+                    _spells(o.get("weather", []), "weather"), water)

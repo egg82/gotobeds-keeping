@@ -8,6 +8,7 @@ from functools import cached_property
 
 from .day import Slot
 from .moon import Moon, MoonTable
+from .water import Water
 from .when import When
 
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -89,6 +90,8 @@ class Calendar:
     moon: MoonTable = MoonTable()
     seasons: tuple[Spell, ...] = ()
     weather: tuple[Spell, ...] = ()
+    water: Water | None = None
+    """The water at the landing post; None when the data gives none, and then nothing is chalked."""
 
     def date_of(self, day: int) -> date:
         """The date of game day `day` (1 is `first_day`). Only used to lay out weekdays and months."""

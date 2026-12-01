@@ -169,6 +169,15 @@ The content's `grimoire` holds the tags ingredients carry and the entries writte
 `State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
 recipe it is committed for on `State.tried`, and
 `tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`).
+
+# The marsh's hold
+
+Derived from the save, never stored (`marsh/hold.py`). `chalk(state, calendar) -> Chalk | None` is the water mark: the
+last `SHOWN` readings chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
+when the week before it held more workings than releasings, and the calendar's `water` (`Water`, `water.py`) says on
+which event's days the post is read and how far a moving mark moves. `sticks_next(state, calendar, working)` previews
+whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
+the wall. A `when` on `hold` keys on `hold_band(state, calendar, reading)`, a band of `HOLD_BANDS`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -203,6 +212,8 @@ from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, neve
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
+from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
+from .water import Water
 from .passing.beat_state import standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
@@ -233,4 +244,5 @@ __all__ = [
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
 ]
