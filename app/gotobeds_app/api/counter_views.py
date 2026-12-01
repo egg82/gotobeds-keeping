@@ -106,11 +106,11 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln) for ln in scene.lines], case=None, guided=None, trade=None)
+                           lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None)
     diagnosis = visit.kind == "diagnosis"
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     return CounterView(beat=beat, kind="diagnosis" if diagnosis else "trade", who=[person(content, visit.villager)],
-                       lines=[line_view(content, ln) for ln in ids], case=visit.case if diagnosis else None,
+                       lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=None if diagnosis else trade_view(state, world, visit))
 
 
@@ -139,18 +139,18 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     if isinstance(command, engine.Thread):
         entry = next(o for o in before.ledger if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
-        return [line_view(world.content, reply.line)], reply.meets
+        return [line_view(world.content, reply.line, after)], reply.meets
     if isinstance(command, engine.Make):
         recipe = next(r for r in world.content.recipes if r.id == command.recipe)
         line = recipe.unchanged if engine.stopped(world, recipe) else None
-        return ([line_view(world.content, line)] if line is not None else []), None
+        return ([line_view(world.content, line, after)] if line is not None else []), None
     if not isinstance(command, engine.Serve | engine.HandOver):
         return [], None
     visit = next(v for v in world.content.visits if v.id == command.visit)
     concluded = dict(after.results).get(visit.id)
     if concluded is not None:
         reply = visit.on_outcome[concluded]
-        return [line_view(world.content, reply.line)], reply.meets
+        return [line_view(world.content, reply.line, after)], reply.meets
     owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
     promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
-    return ([line_view(world.content, promised)] if promised is not None else []), None
+    return ([line_view(world.content, promised, after)] if promised is not None else []), None

@@ -19,14 +19,15 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     out: dict[str, Reply] = {}
     for key, value in o.items():
         w = at(where, str(key))
-        r = obj(value, w, ("meets", "line"), ("hands_over", "promised", "works"))
+        r = obj(value, w, ("meets", "line"), ("hands_over", "promised", "works", "off_book"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
         works = text(r["works"], at(w, "works")) if "works" in r else None
         if hands_over is not None and works is not None:
             raise Fault(w, "conflicting_fields")
+        off_book = flag(r["off_book"], at(w, "off_book")) if "off_book" in r else False
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
-                                  promised, works)
+                                  promised, works, off_book)
     return out
 
 

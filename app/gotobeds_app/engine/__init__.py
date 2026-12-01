@@ -109,12 +109,18 @@ price and refusal). Each keeping or calling back paid costs `keeping_price(state
 `walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
 or a promise to them lapses (`standing/patrons.py`). Wire form: `("thread", {"visit": str, "charms": [str, ...]})`.
+
+# The player's name
+
+`Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
+`not_at_start`, `bad_name`, `bad_gender`). A concluding reply with `off_book` sets `State.earned_name`; `said(state,
+span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire
+from .commands import Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import (
@@ -126,6 +132,7 @@ from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.wall import is_due
 from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
 from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, trust
+from .standing.you import GENDERS, NAME_MAX, said
 from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -146,5 +153,5 @@ __all__ = [
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
-    "years_spent",
+    "years_spent", "GENDERS", "NAME_MAX", "Name", "said",
 ]

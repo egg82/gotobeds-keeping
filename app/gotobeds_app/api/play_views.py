@@ -11,6 +11,19 @@ from .line_views import LineView
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
 
+class YouView(BaseModel):
+    """The player as the save knows them, and what a `name` command accepts."""
+
+    name: str | None
+    """The player's own name, or None before the save's first command has named them."""
+    gender: str | None
+    """"she", "he" or "they"; None with `name`."""
+    genders: list[str]
+    """Every gender a `name` command accepts, in the order to offer them."""
+    name_max: int
+    """The most characters a name may have."""
+
+
 class StateView(BaseModel):
     save_id: int
     commands: int
@@ -42,6 +55,8 @@ class StateView(BaseModel):
     trust: list[TrustView]
     """Each patron's trust, in content order."""
     costs: CostsView
+    you: YouView
+    """A save with no name and no commands yet is waiting for its `name` command."""
 
 
 class DueView(BaseModel):
@@ -85,7 +100,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World) -> StateV
                      counter=counter_view(state, world), ledger=ledger_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world), trust=trust_view(state, world),
-                     costs=costs_view(state))
+                     costs=costs_view(state),
+                     you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX))
 
 
 def preview_view(preview: engine.WaitPreview) -> WaitPreviewView:

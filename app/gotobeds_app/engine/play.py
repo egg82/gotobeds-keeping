@@ -5,13 +5,14 @@ from dataclasses import replace
 
 from . import visits
 from .back_room.night import thread
-from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Thread, Trade, Wait, WaitFor
+from .commands import Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import preview_end_slot
 from .make import make
 from .errors import Refused
 from .slots import enter, spend
 from .standing.costs import walked_into_marsh
+from .standing.you import name_player
 from .state import State
 from .stock import opening
 from .wait import preview_wait
@@ -60,6 +61,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = make(state, world, command)
         case Thread():
             after = thread(state, world, command)
+        case Name():
+            after = name_player(state, command)
     return replace(after, turn=state.turn + 1)
 
 
