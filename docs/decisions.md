@@ -162,6 +162,26 @@ gives the ending more to read.
 
 - **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
 
+## What the workings cost, and why each cost bites
+
+Nights are the scarce thing; each working's price lands where the player can't ignore it (owner, 2026-11-30):
+
+- **Years** (a keeping or a calling back): the k-th one costs k + 2 years (3, 4, 5…), and a renewal counts as one,
+  so renewing early wastes years. At 45 years spent the shopkeeper walks into the marsh, as the bible says everyone
+  who does the work too long does. On the way, the cost shows on the shopkeeper's own body: greying in the portrait
+  and the mirror, and buying the same tonic as Bryony.
+- **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot.
+- **Memories** (a forgetting): each one blanks a jar label, and that remedy can't be made until it is relearned.
+
+A single patron's way asks for about four to six keepings and callings back; saying yes to every patron asks for about
+nine to eleven, and reaches the limit around the seventh or eighth. These are starting numbers: the simulator tunes
+them through the game's own rules once the patron arcs exist.
+
+- **Rejected:** costs as a tally that only colours the ending. A toll with no stake gets ignored (Amnesia's sanity,
+  by its maker's account), and a limit nobody reaches is the same failure (Sunless Sea's first terror meter).
+- **Rejected:** the village's signs of suspicion as the years cost's stages. Those belong to the Assessor and the
+  water mark; years show on the body.
+
 ## The account is the browser
 
 No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,
