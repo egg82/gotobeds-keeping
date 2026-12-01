@@ -2,35 +2,41 @@
 // tags unknown until the API knows them, and the spread turning two pages at a time on a wide screen and one on a phone.
 import assert from 'node:assert/strict';
 import type { GrimoireView } from '../../src/api';
-import { pagesLabel, sectionsOf, spreadAt, turned } from '../../src/grimoire/model';
+import { LIST_TITLE, pagesLabel, sectionsOf, spreadAt, turned, type Leaf, type ListLeaf, type PageLeaf } from '../../src/grimoire/model';
 import dayOne from './fixtures/day_one.json';
 import saltedEel from './fixtures/salted_eel.json';
 import watTold from './fixtures/wat_told.json';
 import lastChance from './fixtures/bryony_last_chance.json';
 import tooLate from './fixtures/bryony_too_late.json';
+import letticeNamed from './fixtures/lettice_named.json';
+
+const page = (l: Leaf | undefined): PageLeaf => {
+  assert.ok(l !== undefined && l.kind === 'page');
+  return l;
+};
 
 const one = sectionsOf(dayOne as GrimoireView);
 assert.deepEqual(one.map((s) => s.id), ['ingredients'], 'nobody met yet: no customers section');
 const pages = one[0]!.pages;
 assert.deepEqual(pages.map((p) => p.title), ['Angelica', 'Bog myrtle', 'Comfrey', 'Sage', 'Salt', 'Valerian']);
-const valerian = pages.find((p) => p.id === 'valerian')!;
+const valerian = page(pages.find((p) => p.id === 'valerian'));
 assert.equal(valerian.tags, 'sleep');
 assert.deepEqual(valerian.lines.map((l) => [l.state, l.note]), [['margin', null], ['open', 'open']], 'Ebba in the margin, then the gap');
-assert.equal(pages.find((p) => p.id === 'salt')!.tags, 'not known yet', 'unknown, never guessed');
+assert.equal(page(pages.find((p) => p.id === 'salt')).tags, 'not known yet', 'unknown, never guessed');
 
 const salted = sectionsOf(saltedEel as GrimoireView);
 assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers', "Ebba's notes"]);
-const salt = salted[0]!.pages.find((p) => p.id === 'salt')!;
+const salt = page(salted[0]!.pages.find((p) => p.id === 'salt'));
 assert.equal(salt.tags, 'binding (learned by use, Tue)');
-const eel = salted[0]!.pages.find((p) => p.id === 'cold_eel')!;
+const eel = page(salted[0]!.pages.find((p) => p.id === 'cold_eel'));
 assert.deepEqual(eel.lines.map((l) => [l.id, l.state, l.note]),
   [['eel_step', 'held', 'Wilf, Mon'], ['eel_why', 'open', 'open'], ['eel_salted', 'held', 'Tue']],
   'salting the eel writes its entry, dated, with nobody to name');
-const bryony = salted[1]!.pages.find((p) => p.id === 'bryony')!;
+const bryony = page(salted[1]!.pages.find((p) => p.id === 'bryony'));
 assert.ok(bryony.book !== null && bryony.book.history.length > 0, 'the account-book page is on her grimoire page');
 assert.equal(bryony.art?.kind, 'faces');
 
-const wat = sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat')!;
+const wat = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat'));
 assert.deepEqual(wat.lines.map((l) => [l.id, l.state]),
   [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held']], 'the gap stays, answered below it');
 
@@ -52,14 +58,30 @@ const notes = (view: unknown) => sectionsOf(view as GrimoireView).find((s) => s.
 assert.equal(notes(dayOne), undefined, 'no patron met yet: no notes section');
 const last = notes(lastChance)!;
 assert.equal(last.label, "Ebba's notes");
-const bryonyWay = last.pages.find((p) => p.id === 'bryony')!;
+const bryonyWay = page(last.pages.find((p) => p.id === 'bryony'));
 assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'held', 'blank', 'blank', 'blank', 'blank']);
 assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');
 assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Monday 2 March' });
-assert.deepEqual(notes(tooLate)!.pages.find((p) => p.id === 'bryony')!.reach, { state: 'closed', text: 'Too late to finish' });
-assert.deepEqual(notes(watTold)!.pages.find((p) => p.id === 'bryony')!.reach, { state: 'open', text: 'Still open' });
+assert.deepEqual(page(notes(tooLate)!.pages.find((p) => p.id === 'bryony')).reach, { state: 'closed', text: 'Too late to finish' });
+assert.deepEqual(page(notes(watTold)!.pages.find((p) => p.id === 'bryony')).reach, { state: 'open', text: 'Still open' });
 const watWays = notes(watTold)!.pages;
-assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat'], 'in content order, each patron once met');
-const watWay = watWays.find((p) => p.id === 'wat')!;
+assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat', 'blank_list'], 'in content order, each patron once met; her list loose at the back');
+const watWay = page(watWays.find((p) => p.id === 'wat'));
 assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Wed'], ['blank', null]]);
 assert.equal(watWay.reach, null, "Wat's way has no end in content yet: nothing said about it");
+
+// Ebba's list: loose at the back of her notes with every line blank, then pinned at the front once a name is written,
+// the name on the first line in the shopkeeper's hand with its day, and the shopkeeper's own line last.
+const sheetIn = (view: unknown): ListLeaf => {
+  const found = notes(view)!.pages.find((p) => p.kind === 'list');
+  assert.ok(found !== undefined && found.kind === 'list');
+  return found;
+};
+const loose = sheetIn(watTold);
+assert.equal(loose.pinned, false);
+assert.ok(loose.lines.every((l) => l.text === null && l.note === null), 'nothing written: every line blank');
+const named = sheetIn(letticeNamed);
+assert.deepEqual(notes(letticeNamed)!.pages.map((p) => p.id), ['blank_list', 'bryony', 'wat', 'lettice'], 'pinned at the front of the notes');
+assert.equal(named.title, LIST_TITLE);
+assert.deepEqual(named.lines.map((l) => [l.text, l.note, l.yours]),
+  [['Lettice Crane', 'Thu', false], [null, null, false], [null, null, false], [null, null, false], [null, null, true]]);

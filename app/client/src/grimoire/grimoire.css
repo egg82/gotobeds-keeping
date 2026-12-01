@@ -40,3 +40,12 @@
 .g-reach.is-finished { color: #3f7a4a; }
 .g-reach.is-last { color: #7a4d0b; }
 .g-reach.is-closed { color: var(--g4); }
+/* Ebba's list (new): her heading in her hand, numbered lines ruled like a way's blanks, a name in the shopkeeper's
+   upright hand; pinned, the sheet sits a little askew at the front of the notes. */
+.g-list h4.ebba { font-weight: 400; }
+.list-lines li { grid-template-columns: 1.6em 1fr; align-items: baseline; border-bottom: 1px dashed var(--g6); }
+.list-lines .n { color: var(--g5); grid-column: 1; grid-row: 1; }
+.list-lines .words { grid-column: 2; grid-row: 1; }
+.list-lines .is-blank { height: auto; min-height: 1.25em; }
+.list-lines .st { grid-column: 2; grid-row: 2; padding-bottom: .2em; }
+.g-list.is-pinned { transform: rotate(-1deg); }

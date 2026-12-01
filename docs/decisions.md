@@ -243,6 +243,38 @@ about reach, never a guess.
 - **Rejected:** working out whether every way can be finished together. Which ways to give up is the player's choice;
   each page tells the truth about its own way.
 
+## A name on Ebba's list is written once, and the water mark moves
+
+Among Ebba's notes is a sheet headed "if nobody minded" with five blank lines, one for each person holding on too hard:
+the four patrons and, last, the shopkeeper (story bible, "You and Ebba"). The first time a patron lets go without
+forgetting, the shopkeeper writes their name on the next line, and from then on the sheet is pinned at the front of
+the notes with its empty lines showing. A blank line never says whose it will be. Writing a name is a recorded fact
+that endings read: each name is a grimoire entry about that patron's line, written once on the beat where they let go,
+and a patron with several ways of letting go has an entry for each, the first written being their name (design
+rulings on #94, 2026-12-01):
+
+- Lettice: Jory's coat burns (`lettice_coat`, either burning result), usually the first name.
+- Abner: he walks Maud down to the water (`abner_maud_water`), or her keeping is released whole and she keeps changing
+  (`abner_maud_changing`).
+- Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
+  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
+  result). That last covers the hardest route, which has no keeping in it.
+- Wat: letting Kit go, in his later visits; until they are written his line has no entry.
+- The shopkeeper's line: only the hardest ending writes it, on the morning the causeway is empty (#110 adds its entry).
+
+Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
+week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
+and a working's preview of the next chalk counts a name already written that week. Content can also key on how many
+names are written, through a `when` on `hold` with the reading `names` (`none` to `four`), which is what the regulars'
+signs of it (the milk souring, a kept thing changing again) key on; none is written yet. Amos explains Ebba's saying once, at his pear on day 215, whether or
+not a name is written, since the hint matters most to a player who hasn't written one.
+
+- **Rejected:** a name counting as one releasing in its week. In a busy week the mark could stay stuck, and the bible
+  says plainly that it moves.
+- **Rejected:** a name written the day Bryony is told to say no herself (day 4). It put her ahead of Lettice for most
+  players, and she says it on Lady Day, not when she is told to.
+- **Rejected:** a stored list. Every name is already a written-once grimoire entry, as a way's pieces are.
+
 ## What the workings cost, and why each cost bites
 
 Nights are the scarce thing; each working's price lands where the player can't ignore it (owner, 2026-11-30):
@@ -307,7 +339,8 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 
 Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
 keeps the last four readings one under another (story bible, "Mardle and its people", "The water mark"). A reading is
-stuck when the nights since the reading before held more workings than releasings: every working but a releasing
+stuck when the nights since the reading before held more workings than releasings and no name was written on Ebba's
+list in those days ("A name on Ebba's list is written once, and the water mark moves"): every working but a releasing
 counts (a keeping, a renewal, a forgetting, and a calling back once built), and each releasing, whole or partial,
 cancels one. A stay-up costs a morning's sleep but is not a working, so it neither sticks nor loosens the mark. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
 data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the

@@ -6,21 +6,22 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Calendar, State, chalk, hold_band, sticks_next
+from gotobeds_app.engine import Calendar, State, World, chalk, hold_band, sticks_next
 from tests.marsh_contract.build import calendar, on
 
 CAL = calendar()
+W = World(CAL)
 
 
 def _shown(state: State, cal: Calendar = CAL) -> list[tuple[int, bool]]:
-    mark = chalk(state, cal)
+    mark = chalk(state, World(cal))
     assert mark is not None
     return [(r.inches, r.stuck) for r in mark.shown]
 
 
 def test_before_the_first_reading_the_door_shows_the_four_readings_before_day_one() -> None:
     assert _shown(on(1)) == [(47, False), (48, False), (49, False), (50, False)]
-    mark = chalk(on(5), CAL)
+    mark = chalk(on(5), W)
     assert mark is not None and [r.day for r in mark.shown] == [-22, -15, -8, -1] and mark.weeks_stuck == 0
 
 
@@ -53,11 +54,11 @@ def test_weeks_stuck_counts_stuck_readings_in_a_row_and_bands_from_four() -> Non
     weekly = (1, 8, 15, 22, 29)
     for day, weeks, band in [(5, 0, "moving"), (6, 1, "one"), (13, 2, "two"), (20, 3, "three"), (27, 4, "four"),
                              (34, 5, "four")]:
-        mark = chalk(on(day, keepings=weekly), CAL)
+        mark = chalk(on(day, keepings=weekly), W)
         assert mark is not None and mark.weeks_stuck == weeks, day
-        assert hold_band(on(day, keepings=weekly), CAL, "stuck") == band
+        assert hold_band(on(day, keepings=weekly), W, "stuck") == band
     assert _shown(on(34, keepings=weekly)) == [(50, True)] * 4
-    gap = chalk(on(20, keepings=(1, 15)), CAL)
+    gap = chalk(on(20, keepings=(1, 15)), W)
     assert gap is not None and gap.weeks_stuck == 1
 
 
@@ -69,7 +70,7 @@ def test_weeks_stuck_counts_stuck_readings_in_a_row_and_bands_from_four() -> Non
 ])
 def test_the_preview_says_whether_tonights_work_leaves_the_next_reading_stuck(state: State, working: int,
                                                                                expected: bool) -> None:
-    assert sticks_next(state, CAL, working) is expected
+    assert sticks_next(state, W, working) is expected
 
 
 @pytest.mark.parametrize("working", [1, -1])
@@ -77,12 +78,12 @@ def test_the_preview_says_whether_tonights_work_leaves_the_next_reading_stuck(st
 def test_what_the_preview_says_is_what_the_next_reading_shows(before: tuple[int, ...], working: int) -> None:
     tonight = on(3, keepings=before)
     after = on(3, keepings=(*before, 3)) if working == 1 else on(3, keepings=before, released=(3,))
-    mark = chalk(replace(after, day=6), CAL)
-    assert mark is not None and mark.shown[-1].stuck is sticks_next(tonight, CAL, working)
+    mark = chalk(replace(after, day=6), W)
+    assert mark is not None and mark.shown[-1].stuck is sticks_next(tonight, W, working)
 
 
 def test_with_no_water_nothing_is_chalked_or_previewed() -> None:
-    bare = Calendar(CAL.first_day, events=CAL.events)
+    bare = World(Calendar(CAL.first_day, events=CAL.events))
     assert chalk(on(13, keepings=(3,)), bare) is None
     assert sticks_next(on(3), bare, 1) is None
     assert hold_band(on(13, keepings=(3,)), bare, "stuck") == "moving"

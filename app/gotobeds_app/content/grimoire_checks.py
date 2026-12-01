@@ -32,8 +32,10 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
     pages = content.ingredients if kind == "ingredient" else content.villagers
     if all(p.id != ref for p in pages):
         yield Problem(f"{where}.about.{kind}", "unknown_id")
-    elif kind == "way" and all(v.id != ref or v.role != "patron" for v in content.villagers):
-        yield Problem(f"{where}.about.way", "not_patron")
+    elif kind in ("way", "list") and all(v.id != ref or v.role != "patron" for v in content.villagers):
+        yield Problem(f"{where}.about.{kind}", "not_patron")
+    if kind == "list" and e.learned is None:
+        yield Problem(f"{where}.learned", "missing_field")
     if e.finishes:
         yield from _finishes(content, f"{where}.finishes", i, e)
     if isinstance(e.learned, Used):

@@ -125,7 +125,7 @@ def _anchor(world: World, c: When) -> Callable[[State], str]:
     """Where condition `c`, on a beat or the marsh's hold, stands in a state."""
     if c.hold is not None:
         reading = c.hold
-        return lambda s: hold_band(s, world.calendar, reading)
+        return lambda s: hold_band(s, world, reading)
     anchor = c.beat or ""
     return lambda s: standing(s, anchor)
 

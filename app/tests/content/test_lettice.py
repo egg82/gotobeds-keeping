@@ -74,6 +74,9 @@ def test_after_she_confesses_the_coat_comes_in_and_burns():
     after = engine.apply(state, engine.Serve("lettice_coat", win.condition, win.remedy), WORLD)
     assert after.results[-1] == ("lettice_coat", "coat_burns")
     assert engine.trust(after, "lettice") == 4
+    [name] = engine.list_names(after, WORLD)
+    assert (name.patron, name.day) == ("lettice", 25), "the coat burning writes her name, first, on Ebba's list"
+    assert next(e.text for e in LIB.content.grimoire.entries if e.id == name.entry) == "Lettice Crane"
 
 
 def test_without_a_confession_the_coat_stops_at_the_step_and_will_not_burn():
@@ -85,3 +88,4 @@ def test_without_a_confession_the_coat_stops_at_the_step_and_will_not_burn():
         told = engine.apply(state, engine.Serve("lettice_coat_held", "held", "tell_held"), WORLD)
         assert told.results[-1] == ("lettice_coat_held", "coat_held")
         assert all(b != "lettice_coat" for b, _ in told.results)
+        assert engine.list_names(burned, WORLD) == engine.list_names(told, WORLD) == ()

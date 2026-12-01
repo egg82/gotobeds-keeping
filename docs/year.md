@@ -64,7 +64,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday. Nan in for linctus: her knees, if kept | | | day | #91, #98, #76 |
-| 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket. Ends the arc | 2 | counter | day | #101, #91 |
+| 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`). Ends the arc | 2 | counter | day | #101, #91; Bryony's name built |
 
 ### Easter to the May fair: days 71 to 89
 
@@ -90,7 +90,7 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 | 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #99 |
 | 176 | Mon 27 Jul | Abner 3: `abner_maud_years`, one grey hair, one new opinion: a partial release of her years. Due by Lammas. Before it, the sage did nothing (`abner_sage_failed`, when Abner 2 got the sage) or Maud asks how he got the gate's latch straight (`abner_maud_remembers`, when the twelfth was released) | 5 | release | day | built |
 | 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
-| 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (`hob_follows_abner`, trust wary or even). Amos's pear (`amos_pear`), and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; #94, #99 |
+| 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (`hob_follows_abner`, trust wary or even). Amos's pear (`amos_pear`), and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; #99 |
 
 ### Autumn: days 240 to 283
 

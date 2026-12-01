@@ -188,15 +188,18 @@ recipe it is committed for on `State.tried`, and
 a patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` counts its pieces written, and
 `reach(state, world, patron) -> Reach | None` says whether it is finished, can still be, and its last chance
 (`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without the last chance.
+Ebba's list (`standing/blank_list.py`): `list_names(state, world) -> tuple[ListName, ...]` the names written on it, one per patron
+in the order written, each by the grimoire entry `about` that patron's line that was written first; `list_lines(world)` its
+lines, the shopkeeper's last.
 
 # The marsh's hold
 
-Derived from the save, never stored (`marsh/hold.py`). `chalk(state, calendar) -> Chalk | None` is the water mark: the
+Derived from the save, never stored (`marsh/hold.py`). `chalk(state, world) -> Chalk | None` is the water mark: the
 last `SHOWN` readings chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
-when the week before it held more workings than releasings, and the calendar's `water` (`Water`, `water.py`) says on
-which event's days the post is read and how far a moving mark moves. `sticks_next(state, calendar, working)` previews
+when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
+which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
-the wall. A `when` on `hold` keys on `hold_band(state, calendar, reading)`, a band of `HOLD_BANDS`.
+the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -233,6 +236,7 @@ from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
 from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
+from .standing.blank_list import ListName, list_lines, list_names
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
@@ -266,7 +270,7 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
+    "Book", "Opening", "Page", "book_from_data", "met", "ListName", "list_lines", "list_names", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",

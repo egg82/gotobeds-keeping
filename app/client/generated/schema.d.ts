@@ -409,6 +409,13 @@ export interface components {
             /** Signs */
             signs: components["schemas"]["SignView"][];
         };
+        /** BlankListView */
+        BlankListView: {
+            /** Lines */
+            lines: components["schemas"]["ListLineView"][];
+            /** Pinned */
+            pinned: boolean;
+        };
         /** BringView */
         BringView: {
             ingredient: components["schemas"]["IngredientView"];
@@ -669,6 +676,7 @@ export interface components {
             customers: components["schemas"]["CustomerPageView"][];
             /** Ways */
             ways: components["schemas"]["WayPageView"][];
+            blank_list: components["schemas"]["BlankListView"] | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -788,6 +796,14 @@ export interface components {
             mood: string;
             /** Spans */
             spans: components["schemas"]["SpanView"][];
+        };
+        /** ListLineView */
+        ListLineView: {
+            /** Name */
+            name: string | null;
+            written: components["schemas"]["DayView"] | null;
+            /** Yours */
+            yours: boolean;
         };
         /** MarkView */
         MarkView: {

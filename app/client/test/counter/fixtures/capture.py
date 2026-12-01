@@ -219,3 +219,8 @@ s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_keep_
 save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # neither real problem met: it hangs on keeping Gran
 assert s.do('next')[0] == 200
 save('grimoire/fixtures/bryony_too_late', s.get('grimoire'))  # Gran's keeping let go: her trust can't reach the bond
+s = ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == 'lettice_dream')
+assert s.do('serve', visit='lettice_dream', condition='guilt', remedy='ask_door')[0] == 200
+s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'lettice_coat')
+assert s.do('serve', visit='lettice_coat', condition='let_go', remedy='burn_with_her')[0] == 200
+save('grimoire/fixtures/lettice_named', s.get('grimoire'))  # the coat burns: her name first on Ebba's list, pinned

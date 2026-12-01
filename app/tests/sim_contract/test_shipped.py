@@ -5,7 +5,7 @@ from gotobeds_app.engine import keepings_paid, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.branches import Branch
+from gotobeds_app.sim.branches import Branch, Named, check_names
 from gotobeds_app.sim.main import main, target_day
 from tests.sim_contract.lib import library
 
@@ -86,8 +86,12 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_branches(lib, frozenset({"bryony_slept"}))
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
+    def one_name(lib: Library) -> tuple[Named, ...]:
+        return check_names(lib, frozenset({"list_lettice"}))
+
+    monkeypatch.setattr(sim_main, "check_names", one_name)
     assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 3 and "minutes=" in out

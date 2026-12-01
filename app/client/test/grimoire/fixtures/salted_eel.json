@@ -499,5 +499,35 @@
     "by": null
    }
   }
- ]
+ ],
+ "blank_list": {
+  "lines": [
+   {
+    "name": null,
+    "written": null,
+    "yours": false
+   },
+   {
+    "name": null,
+    "written": null,
+    "yours": false
+   },
+   {
+    "name": null,
+    "written": null,
+    "yours": false
+   },
+   {
+    "name": null,
+    "written": null,
+    "yours": false
+   },
+   {
+    "name": null,
+    "written": null,
+    "yours": true
+   }
+  ],
+  "pinned": false
+ }
 }

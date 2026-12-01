@@ -23,6 +23,7 @@
   {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs", "bryony_kept_her_for_me", "bryony_older_now"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
   {"id": "abner_sage_failed", "cast": ["abner"], "lines": ["abner_sage_nothing"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_sage"]}, "source": "bible"},
   {"id": "abner_maud_remembers", "cast": ["abner"], "lines": ["abner_maud_remembers"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "bible"},
+  {"id": "bryony_called_it_off", "cast": ["bryony"], "lines": ["bryony_basket_on_counter", "bryony_called_it_off"], "when": {"beat": "bryony_tom_cough", "is": ["bryony_told"]}, "source": "design"},
   {"id": "abner_offer", "cast": ["abner"], "lines": ["abner_early", "abner_saw_ebba_go", "abner_offers_carry"], "when": {"trust": "abner", "is": ["close"]}, "source": "bible"},
   {"id": "wat_terms_chestnuts", "cast": ["wat"], "lines": ["wat_terms_chestnuts"], "when": {"terms": "wat", "is": ["rarity"]}, "source": "draft"},
   {"id": "wat_terms_spirits", "cast": ["wat"], "lines": ["wat_terms_spirits"], "when": {"terms": "wat", "is": ["secret"]}, "source": "draft"},
@@ -36,5 +37,5 @@
   {"id": "abner_terms_nothing", "cast": ["abner"], "lines": ["abner_terms_nothing"], "when": {"terms": "abner", "is": ["nothing"]}, "source": "draft"},
   {"id": "hob_sweet_churn", "cast": ["hob"], "lines": ["hob_in_for_syrup", "hob_churn_sweet", "hob_wat_next_door"], "when": [{"beat": "wat_kit_renewal", "is": ["kit_kept"]}, {"hold": "spread", "is": ["near"]}], "source": "bible"},
   {"id": "hob_follows_abner", "cast": ["hob"], "lines": ["hob_after_milking", "hob_sees_abner", "hob_never_asked"], "when": {"trust": "abner", "is": ["wary", "even"]}, "source": "bible"},
-  {"id": "amos_pear", "cast": ["amos"], "lines": ["amos_brings_pear", "amos_ebba_pears", "amos_back_to_church"], "source": "bible"}
+  {"id": "amos_pear", "cast": ["amos"], "lines": ["amos_brings_pear", "amos_ebba_pears", "amos_ebba_saying", "amos_back_to_church"], "source": "bible"}
 ]

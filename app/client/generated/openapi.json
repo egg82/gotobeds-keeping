@@ -1359,6 +1359,27 @@
         "title": "AssessorView",
         "description": "Cobb, the county's inspector of remedies, who reads the church door each week."
       },
+      "BlankListView": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/ListLineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines",
+          "pinned"
+        ],
+        "title": "BlankListView"
+      },
       "BringView": {
         "properties": {
           "ingredient": {
@@ -2161,13 +2182,24 @@
             },
             "type": "array",
             "title": "Ways"
+          },
+          "blank_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlankListView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "ingredients",
           "customers",
-          "ways"
+          "ways",
+          "blank_list"
         ],
         "title": "GrimoireView"
       },
@@ -2534,6 +2566,42 @@
         ],
         "title": "LineView",
         "description": "One line to show."
+      },
+      "ListLineView": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "written": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "yours": {
+            "type": "boolean",
+            "title": "Yours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "written",
+          "yours"
+        ],
+        "title": "ListLineView"
       },
       "MarkView": {
         "properties": {
