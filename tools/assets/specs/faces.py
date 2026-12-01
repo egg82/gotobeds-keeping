@@ -16,6 +16,7 @@ PORTRAITS: dict[str, tuple[str, int]] = {
     "hob": ("char8", 6),  # bald, ginger moustache: the dairyman
     "ivy": ("char8", 4),  # a grey headcloth: the widow
     "amos": ("char8", 2),  # grey hair and beard under a hood: the old sexton
+    "agnes": ("char8", 0),  # the roundest, youngest face in the set: Nan's daughter, nine for forty years
 }
 
 

@@ -21,6 +21,7 @@ SOURCE_SHOWN = "source_shown"
 BRANCH_REACHABLE = "branch_reachable"
 WEATHER_STORY = "weather_story"
 WAY_CLOSED = "way_closed"
+SALTCOTE_COUNT = "saltcote_count"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

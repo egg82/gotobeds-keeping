@@ -50,6 +50,11 @@
     {"villager": "amos", "source": "draft",
      "trades": "He brings a pear every autumn, because Ebba liked them.",
      "history": ["He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."],
-     "ebba": ["Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."]}
+     "ebba": ["Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."]},
+    {"villager": "agnes", "source": "bible",
+     "trades": "She has never traded here. She was nine when she went into the water, and she is nine still.",
+     "history": ["She is Nan Teale's daughter.",
+                 "Forty years ago the hamlet of Saltcote asked for its children to be kept from a plague. She has stood in the Saltcote shallows with forty others ever since."],
+     "ebba": []}
   ]
 }

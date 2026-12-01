@@ -26,6 +26,8 @@ def main() -> None:
         "warned": replace(four, day=31, trust=(("wat", engine.BOND),)),
         # Two weeks stuck, before the second Saturday: nothing yet, and what a stuck mark would bring.
         "climbing": replace(start, day=12, workings=((2, "keeping"), (8, "keeping"))),
+        # The May fair, the first played day after Cobb's April count, with Gran not kept: the count on the plaque.
+        "counted": replace(start, day=89, results=(("bryony_keep_gran", "left"), ("agnes_walks_home", "seen"))),
     }
     for name, state in states.items():
         view = assessor_view(state, world)

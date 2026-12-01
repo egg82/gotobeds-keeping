@@ -291,7 +291,33 @@
   "book_back": null,
   "sealed": null,
   "warning": [],
-  "signs": []
+  "signs": [],
+  "count": {
+   "on": {
+    "day": 81,
+    "month": 4,
+    "day_of_month": 23,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
+   "children": 40,
+   "always": 41,
+   "news": false
+  }
  },
  "you": {
   "name": null,

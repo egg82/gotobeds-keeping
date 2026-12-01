@@ -57,6 +57,19 @@ class SealView(BaseModel):
     """The first night after it that is open again."""
 
 
+class CountView(BaseModel):
+    """Cobb's count of the Saltcote children kept in the shallows (`engine/marsh/saltcote.py`), from the day he takes
+    it; it does not change after."""
+
+    on: DayView
+    """The day he counted."""
+    children: int
+    always: int
+    """What the count has always read: when `children` differs, the page says it as a change."""
+    news: bool
+    """He counted on a day nobody played and today is the first played day since: the page shows it on the plaque."""
+
+
 class AssessorView(BaseModel):
     """Cobb, the county's inspector of remedies, who reads the church door each week."""
 
@@ -77,6 +90,8 @@ class AssessorView(BaseModel):
     """Wat's warning, the day before a visit that acts, when he gives it; empty otherwise."""
     signs: list[SignView]
     """The village's signs of turning at today's stage, in content order."""
+    count: CountView | None
+    """The Saltcote count once he has taken it; None before, or when nobody counts."""
 
 
 def _day(world: engine.World, day: int) -> DayView:
@@ -92,12 +107,17 @@ def _played(world: engine.World, day: int) -> bool:
     return any(d.day == day for d in world.content.days.played)
 
 
+def _news(world: engine.World, day: int, today: int) -> bool:
+    """Something on unplayed `day` is first seen on played `today`."""
+    return (not _played(world, day) and _played(world, today)
+            and not any(day < d.day < today for d in world.content.days.played))
+
+
 def _last(state: engine.State, world: engine.World) -> VisitView | None:
     call = engine.last_call(state, world)
     if call is None:
         return None
-    news = (not _played(world, call.day) and _played(world, state.day)
-            and not any(call.day < d.day < state.day for d in world.content.days.played))
+    news = _news(world, call.day, state.day)
     lines = [] if call.stage is None else _scene_lines(state, world, call.stage.scene)
     return VisitView(on=_day(world, call.day), stage=None if call.stage is None else call.stage.id, lines=lines,
                      news=news)
@@ -126,6 +146,13 @@ def _warning(state: engine.State, world: engine.World, law: engine.Assessor, nxt
     return _scene_lines(state, world, scene.id) if engine.holds(state, world, scene.when) else []
 
 
+def _count(state: engine.State, world: engine.World) -> CountView | None:
+    law, children = world.content.saltcote, engine.saltcote_counted(state, world)
+    if law is None or children is None:
+        return None
+    return CountView(on=_day(world, law.day), children=children, always=law.always, news=_news(world, law.day, state.day))
+
+
 def assessor_view(state: engine.State, world: engine.World) -> AssessorView | None:
     law = world.content.assessor
     if law is None or world.calendar.water is None:
@@ -142,4 +169,5 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
         book_back=None if back is None else _day(world, back), sealed=_seal(state, world),
         warning=_warning(state, world, law, nxt),
         signs=[SignView(id=g.id, label=g.label, line=line_view(world.content, g.line, state))
-               for g in law.signs if g.start in reached])
+               for g in law.signs if g.start in reached],
+        count=_count(state, world))

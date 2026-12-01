@@ -449,7 +449,8 @@
    "book_back": null,
    "sealed": null,
    "warning": [],
-   "signs": []
+   "signs": [],
+   "count": null
   },
   "you": {
    "name": null,

@@ -14,10 +14,11 @@ from .parse_entries import (
     villager_from_data,
 )
 from .parse_rings import ring_from_data
+from .parse_saltcote import saltcote_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor")
+OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -39,6 +40,7 @@ def content_from_data(data: Any) -> Content:
     sourcing = tuple(sourcing_from_data(v, f"sourcing[{i}]") for i, v in enumerate(listed(o.get("sourcing", []), "sourcing")))
     grimoire = grimoire_from_data(o["grimoire"], "grimoire") if "grimoire" in o else EMPTY_GRIMOIRE
     assessor = assessor_from_data(o["assessor"], "assessor") if "assessor" in o else None
+    saltcote = saltcote_from_data(o["saltcote"], "saltcote") if "saltcote" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -55,4 +57,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor)
+                   grimoire, assessor, saltcote)
