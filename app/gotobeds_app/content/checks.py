@@ -7,7 +7,6 @@ from ..engine import Calendar, Content, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .supply_checks import check_supply
-from .when_checks import check_whens
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -48,6 +47,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
+    yield from (Problem(f"visits[{i}].when.beat", "unknown_id") for i, v in enumerate(content.visits)
+                if v.when is not None and v.when.beat not in beats)
     marks = events | {f.id for f in calendar.feasts}
     for i, s in enumerate(content.scenes):
         yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
@@ -179,7 +180,7 @@ def _placement(content: Content) -> Iterator[Problem]:
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
-    """Every problem across kinds, in check order (references, speech, visits, scene states, recipes, cases, placement,
-    supply); empty means sound."""
-    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *check_whens(content),
+    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply); empty
+    means sound."""
+    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar))

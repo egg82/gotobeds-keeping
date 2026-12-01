@@ -7,7 +7,9 @@ rolled.
   each trade visit placed on that day, with its `offers`, in slot then beat order. A pure function of the world and the
   day, so a date once shown holds whatever the player does.
 - `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`.
-- `expected_on(world, day)`: the villager of each visit placed on `day`, in slot then beat order, each once.
+- `expected_on(state, world, day)`: the villager of each visit placed on `day` whose `when` holds in `state`, in slot
+  then beat order, each once. Checked content lets a visit's `when` name only results, and places it at least
+  `CERTAIN_DAYS` after its beat can last be open (`content/when_checks.py`), so on a certain day it is already decided.
 - `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
   arrivals and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
@@ -21,6 +23,7 @@ rolled.
 from dataclasses import dataclass
 
 from ..content import Recipe
+from ..passing.beat_state import holds
 from ..state import Open, State
 from ..world import World
 
@@ -92,9 +95,9 @@ def offered(world: World, ingredient: str, day: int) -> bool:
     return any(ingredient in a.ingredients for a in arrivals_on(world, day))
 
 
-def expected_on(world: World, day: int) -> tuple[str, ...]:
-    visits = {v.id: v.villager for v in world.content.visits}
-    who = [visits[b] for b in _placed(world, day) if b in visits]
+def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
+    visits = {v.id: v for v in world.content.visits}
+    who = [visits[b].villager for b in _placed(world, day) if b in visits and holds(state, visits[b].when)]
     return tuple(dict.fromkeys(who))
 
 
@@ -112,13 +115,13 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
     owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
     arrivals = tuple(Arrival(a.by, a.ref, a.ingredients, tuple(o.visit for o, wants in owed if wants & set(a.ingredients)))
                      for a in arrivals_on(world, day))
-    return SupplyDay(day, arrivals, expected_on(world, day))
+    return SupplyDay(day, arrivals, expected_on(state, world, day))
 
 
 def schedule(state: State, world: World) -> Schedule:
     today = state.day
     certain = tuple(_supply_day(state, world, d) for d in range(today, today + CERTAIN_DAYS + 1))
-    rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(world, d))
+    rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))
                      for d in range(today + CERTAIN_DAYS + 1, today + WEEK_DAYS))
     return Schedule(certain, rumoured)
 

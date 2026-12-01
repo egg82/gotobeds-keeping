@@ -87,7 +87,9 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
-deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. `State` also carries `beat`, `ledger`
+deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. A visit or scene whose `when`
+does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
+(`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
 `("next", {})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
 `from_wire` refusing them as it refuses the others.
@@ -159,6 +161,7 @@ from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years
 from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
+from .passing.beat_state import standing, when_of
 from .make import COUNTER_SLOTS, known_recipes, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -182,5 +185,5 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "Opening", "Page", "book_from_data", "met",
+    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of",
 ]

@@ -16,16 +16,20 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
   lands on the next played day and is the one the end-slot preview showed; no softlock, the target day is reached; the
   log replays to the state. `NOT_CHECKED` names what cannot be checked yet and why.
+- `check_branches(library)` (`branches/`): every visit or scene with a `when` comes to the counter in a run steered to
+  each state its `when` names, with every invariant above checked on the way; a `Branch` per run, its `failures` empty
+  when it came.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, every player, to day D (default: the day after
-  the last played day), prints logfmt readouts and exits 1 on a violation.
+  the last played day), then every branch, prints logfmt readouts and exits 1 on a violation.
 
 Imports the engine, the content loader and the minigame solvers through their public entry points; nothing imports it.
 """
 
+from .branches import Branch, check_branches
 from .cases import check_cases
 from .readout import MINUTES_DIAGNOSIS, MINUTES_LEFT, MINUTES_SCENE, MINUTES_TRADE, Readout
 from .run import Failure, Run, play
 from .violation import NOT_CHECKED, Violation
 
-__all__ = ["MINUTES_DIAGNOSIS", "MINUTES_LEFT", "MINUTES_SCENE", "MINUTES_TRADE", "NOT_CHECKED", "Failure", "Readout", "Run",
+__all__ = ["Branch", "check_branches", "MINUTES_DIAGNOSIS", "MINUTES_LEFT", "MINUTES_SCENE", "MINUTES_TRADE", "NOT_CHECKED", "Failure", "Readout", "Run",
            "Violation", "check_cases", "play"]

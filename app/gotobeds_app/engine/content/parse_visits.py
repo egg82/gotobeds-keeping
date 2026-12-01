@@ -45,16 +45,24 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 
 _FIELDS = {
-    "diagnosis": ((*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs")),
+    "diagnosis": ((*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs", "when")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ()),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs",)),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when")),
 }
+
+
+def _when(o: Any, where: str) -> When | None:
+    """The entry's optional `when`."""
+    if "when" not in o:
+        return None
+    w = obj(o["when"], at(where, "when"), ("beat", "is"))
+    return When(text(w["beat"], at(at(where, "when"), "beat")), texts(w["is"], at(at(where, "when"), "is"), 1))
 
 
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs", "picks"))
+                                      "hangs", "picks", "when"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -70,28 +78,43 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         source=source(o, where),
         hangs=texts(o["hangs"], at(where, "hangs"), 1) if "hangs" in o else (),
         picks=_picks(o["picks"], at(where, "picks")) if "picks" in o else (),
+        when=_when(o, where),
     )
 
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait"))
-    when = None
-    if "when" in o:
-        w = obj(o["when"], at(where, "when"), ("beat", "is"))
-        when = When(text(w["beat"], at(at(where, "when"), "beat")), texts(w["is"], at(at(where, "when"), "is"), 1))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
-                 source(o, where), when,
+                 source(o, where), _when(o, where),
                  text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
                  text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None)
 
 
-def _played(data: Any, where: str) -> PlayedDay:
-    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"), ("ends_arc", "skip_line"))
+def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
+    """The played day's `day`, or the day `after.days` past the earlier played day that places `after.beat`."""
+    if "day" in o and "after" in o:
+        raise Fault(where, "conflicting_fields")
+    if "day" in o:
+        return count(o["day"], at(where, "day"))
+    if "after" not in o:
+        raise Fault(at(where, "day"), "missing_field")
+    aw = at(where, "after")
+    a = obj(o["after"], aw, ("beat", "days"))
+    beat, days = text(a["beat"], at(aw, "beat")), count(a["days"], at(aw, "days"))
+    anchor = next((d for d in earlier if any(beat in beats for beats in d.beats.values())), None)
+    if anchor is None:
+        raise Fault(at(aw, "beat"), "bad_value")
+    return anchor.day + days
+
+
+def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
+    o = obj(data, where, (*(s.value for s in ORDER), "source"), ("day", "after", "ends_arc", "skip_line"))
+    day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
-    return PlayedDay(count(o["day"], at(where, "day")), beats, ends_arc, source(o, where), skip_line)
+    return PlayedDay(day, beats, ends_arc, source(o, where), skip_line)
 
 
 def _unplaced(data: Any, where: str) -> Unplaced:
@@ -103,7 +126,9 @@ def _unplaced(data: Any, where: str) -> Unplaced:
 def days_from_data(data: Any, where: str = "") -> Days:
     o = obj(data, where, ("played", "unplaced"))
     pw, uw = at(where, "played"), at(where, "unplaced")
-    played = tuple(_played(d, f"{pw}[{i}]") for i, d in enumerate(listed(o["played"], pw)))
+    played: tuple[PlayedDay, ...] = ()
+    for i, d in enumerate(listed(o["played"], pw)):
+        played += (_played(d, f"{pw}[{i}]", played),)
     for i in range(1, len(played)):
         if played[i].day <= played[i - 1].day:
             raise Fault(f"{pw}[{i}].day", "bad_value")

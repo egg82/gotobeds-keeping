@@ -1,0 +1,6 @@
+"""Every branch is reachable and none softlocks (docs/engineering.md, "Simulator"): `check_branches(library)` plays one
+steered run per gated beat and state its `when` names (`check.py`); the steered player is `steer.py`."""
+
+from .check import Branch, check_branches, gated
+
+__all__ = ["Branch", "check_branches", "gated"]
