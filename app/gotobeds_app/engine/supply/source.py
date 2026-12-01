@@ -16,11 +16,12 @@ Otherwise it spends `hours`, takes one of the first `wants` remedy the shop hold
 each `brings` (ingredient, count) in stock.
 
 `offers(state, world)` is every sourcing whose supply comes now, each with what it would take and the refusal code or
-None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: a sourcing accepted now keeps
-the slot from passing on its own (`passing/empty.py`), on a played day, or for one that comes with a calendar event
-(a wait for the cart lands where the cart can be used). The herb bed alone never stops a day the story does not fill:
-a small thing never earns a day (docs/decisions.md, "Every played day is worth playing"). Both key on the
-sourcing's `supply.kind` field."""
+None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
+a sourcing accepted now keeps the slot from passing on its own (`passing/empty.py`), on a played day, or for one that
+comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open there is
+nothing to source for, so an empty ledger never stops (an arc's last afternoon passes on to its chapter skip), and the
+herb bed alone never stops a day the story does not fill: a small thing never earns a day (docs/decisions.md, "Every
+played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
 from dataclasses import dataclass
 
@@ -97,5 +98,7 @@ def sourceable(state: State, world: World) -> tuple[Sourcing, ...]:
 
 
 def stops(state: State, world: World) -> bool:
+    if not state.ledger:
+        return False
     played = any(d.day == state.day for d in world.content.days.played)
     return any(played or s.supply.kind == "event" for s in sourceable(state, world))
