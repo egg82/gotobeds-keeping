@@ -110,7 +110,8 @@
       "kind": "commission",
       "ref": "abner_maud_sleep"
      }
-    ]
+    ],
+    "passing": []
    },
    "refused": null
   },
@@ -209,7 +210,8 @@
       "kind": "commission",
       "ref": "abner_maud_sleep"
      }
-    ]
+    ],
+    "passing": []
    },
    "refused": null
   },

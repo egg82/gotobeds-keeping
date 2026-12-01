@@ -9,7 +9,7 @@ from .. import engine
 from .back_room_views import RingView, ring_view
 from .counter_views import LedgerView, PersonView, ledger_entry, person
 from .day_views import DayView, day_view
-from .line_views import LineView, line_view
+from .line_views import LineView, line_view, passing_lines
 from .play_views import WaitPreviewView, preview_view
 
 
@@ -49,6 +49,8 @@ class EndSlotPreviewView(BaseModel):
     skip_line: LineView | None
     """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the page then ends
     them on its own line)."""
+    passing: list[LineView]
+    """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
 
 
 class WaitableView(BaseModel):
@@ -95,7 +97,8 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
-                              skipped=[day_view(d) for d in preview.skipped], skip_line=line)
+                              skipped=[day_view(d) for d in preview.skipped], skip_line=line,
+                              passing=passing_lines(world.content, preview.passing, state))
 
 
 def passing(before: engine.State, command: engine.Command, world: engine.World) -> tuple[list[DayView], list[LineView]]:
@@ -112,5 +115,5 @@ def passing(before: engine.State, command: engine.Command, world: engine.World) 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
     return WaitablesView(items=[WaitableView(id=w.id, name=w.name, kind=w.kind, refused=w.refused,
-                                             preview=None if w.preview is None else preview_view(w.preview))
+                                             preview=None if w.preview is None else preview_view(w.preview, state, world))
                                 for w in engine.waitable(state, world)])

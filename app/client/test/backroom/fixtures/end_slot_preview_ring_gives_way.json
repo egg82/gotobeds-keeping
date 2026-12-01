@@ -90,5 +90,6 @@
   }
  ],
  "skipped": [],
- "skip_line": null
+ "skip_line": null,
+ "passing": []
 }

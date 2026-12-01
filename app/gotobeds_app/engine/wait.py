@@ -8,6 +8,7 @@ from .calendar import DayFacts
 from .day import Slot
 from .errors import Refused
 from .back_room.wall import holds_through
+from .marsh.figure import arrival_day, passed
 from .passing.dawn import dawn
 from .passing.empty import passes
 from .slots import enter
@@ -37,6 +38,8 @@ class WaitPreview:
     due: tuple[Due, ...]
     """What falls due on `days`, in day order: the ledger's commissions and the ones today's let-go beats open, then
     within a day the rings that give way after it."""
+    passing: tuple[str, ...] = ()
+    """The line ids for what rides along on played days and goes unseen as `days` pass (`marsh/figure.py`: `passed`)."""
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
@@ -50,8 +53,8 @@ def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
 def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
     Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days;
-    Refused("played_day_between") when a played day lies before the arrival; Refused("lands_empty") when the arrival
-    morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
+    Refused("played_day_between") when a played day, or the day Ebba arrives at the back step, lies before the
+    arrival; Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
     Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
@@ -59,10 +62,11 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     arrival = calendar.next_start(state.day, target)
     if arrival is None:
         raise Refused("no_such_day")
-    if visits.played_between(world, state.day, arrival):
+    stop = arrival_day(state)
+    if visits.played_between(world, state.day, arrival) or (stop is not None and state.day < stop < arrival):
         raise Refused("played_day_between")
     gone = visits.let_go_day(state, world)
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
-                       due_on(gone, state.day, arrival - 1))
+                       due_on(gone, state.day, arrival - 1), passed(state, world, range(state.day + 1, arrival)))
