@@ -1,9 +1,10 @@
 // What the plaque says about Cobb, from Assessor views the real API code produced (fixtures/capture.py), and the
 // counter's line when the seal leaves a visit's night work no night.
 import assert from 'node:assert/strict';
-import type { AssessorView, CounterView } from '../../src/api';
+import type { AssessorView, StateView } from '../../src/api';
 import { assessorTexts, sealedText } from '../../src/counter/room/assessor';
 import { choiceSpecs } from '../../src/counter/talk/choices';
+import askJson from '../ask/fixtures/keep_gran_ask.json';
 import climbingJson from './fixtures/climbing.json';
 import sealedJson from './fixtures/sealed.json';
 import warnedJson from './fixtures/warned.json';
@@ -38,5 +39,7 @@ assert.equal(assessorTexts({ ...news, sealed: null }, 33)[1], 'Cobb came Thu 5 M
 
 const until = sealed.sealed!.until;
 assert.equal(sealedText(until), 'The back room is sealed until Tuesday 10 March. Nothing that needs a night can be taken on.');
-const ask = { kind: 'ask', beat: 'bryony_keep_gran', picks: [], sealed_until: until } as unknown as CounterView;
+const asking = (askJson as StateView).counter;
+assert.ok(asking !== null && asking.kind === 'ask');
+const ask = { ...asking, picks: [], sealed_until: until };
 assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next'], 'an ask with every pick sealed out can still be let go');
