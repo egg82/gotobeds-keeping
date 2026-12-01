@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
+from gotobeds_app.engine.passing.beat_state import comes
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
 ENDING_DAY = 284
@@ -64,6 +65,53 @@ def test_in_the_sleep_version_she_sits_up_with_you_instead():
 def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], ...], scene: str, colouring: str):
     maud = [b for b in _ours(_in(colouring, results=results)) if b.startswith("new_maud_")]
     assert maud == [scene]
+
+
+def _results(visit: str) -> list[str]:
+    """Every result the shipped `visit` can record: each outcome's id, or the releasing's outcome for one that owes a
+    releasing; `"declined"`; `"none"` (lapsed, or let go untaken); and `"unmet"` when a `when` may keep it away."""
+    w = shipped_world()
+    v = next(v for v in w.content.visits if v.id == visit)
+    found = list[str]()
+    for outcome, reply in v.on_outcome.items():
+        assert reply.works is None and reply.calls is None and reply.forgets is None, f"{visit}: {outcome} unread"
+        found.append(w.releases[reply.releases].outcome if reply.releases else outcome)
+    assert found, visit
+    return [*found, "declined", "none", *(["unmet"] if v.when is not None else [])]
+
+
+def _came(visit: str, results: dict[str, str]) -> bool:
+    """The shipped `visit` comes after the earlier `results`: its `when` holds on them."""
+    v = next(v for v in shipped_world().content.visits if v.id == visit)
+    return v.when is None or all(results.get(c.beat or "", "unmet") in c.states for c in v.when.conditions)
+
+
+def _maud_results() -> list[dict[str, str]]:
+    """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
+    combos = [dict[str, str]()]
+    for visit in ("abner_maud_years", "abner_maud_changing", "abner_maud_water"):
+        combos = [{**c, visit: r} for c in combos
+                  for r in ([x for x in _results(visit) if x != "unmet"] if _came(visit, c) else ["unmet"])]
+    return combos
+
+
+def _fate(results: dict[str, str]) -> str:
+    """The fate scene the fiction gives `results`, worked out apart from the scenes' own `when`s."""
+    if results["abner_maud_changing"] == "maud_changing":
+        return "new_maud_changing"
+    if results["abner_maud_water"] == "abner_let_go":
+        return "new_maud_water"
+    return "new_maud_grey" if results["abner_maud_years"] == "maud_grey_hair" else "new_maud_same"
+
+
+def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
+    w = shipped_world()
+    fates = [s.id for s in w.content.scenes if s.id.startswith("new_maud_")]
+    combos = _maud_results()
+    assert len(fates) == 4 and {_fate(c) for c in combos} == set(fates)
+    for results in combos:
+        state = _in("years", results=tuple(results.items()))
+        assert [f for f in fates if comes(state, w, f)] == [_fate(results)], results
 
 
 @pytest.mark.parametrize(("term", "scene"), [("abner_sundew", "new_terms_sundew"), ("abner_salt", "new_terms_salt"),
