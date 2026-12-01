@@ -1,5 +1,10 @@
 Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
 
+Pixelify Keeping (PixelifyKeeping-Regular.woff2) is a Modified Version of Pixelify Sans Regular 1.000, renamed
+because it is modified ("Pixelify Sans" is a trademark of Stefie Justprince). The one change: capital B is
+redrawn with two counters, its middle bar joined to a square-cornered stem, because 1.000's B has one counter and
+reads as G. Every other glyph, metric, feature and hinting program is 1.000's, unchanged.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL

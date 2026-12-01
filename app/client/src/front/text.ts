@@ -34,7 +34,7 @@ export const SAMPLE = { who: 'Bryony Teale', line: 'Have you got something for G
 
 export const CREDITS: readonly (readonly [string, string])[] = [
   ['Art', 'Time Fantasy, by finalbossblues'],
-  ['Lettering', 'Pixelify Sans, by Stefie Justprince'],
+  ['Lettering', 'Pixelify Keeping, after Pixelify Sans by Stefie Justprince'],
   ['Plain letters', 'Atkinson Hyperlegible, by the Braille Institute'],
 ];
 
