@@ -16,8 +16,8 @@ range, is checked across kinds (`content/checks.py`)."""
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import Fault, at, count, faults_as, listed, obj, text
-from .error import ContentFormatError, source
+from ...fields import Fault, at, count, faults_as, listed, obj, text
+from ..error import ContentFormatError, source
 
 
 @dataclass(frozen=True)

@@ -40,6 +40,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
   with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.
+  `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
+  patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
+  `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.
   `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
   `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
   `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count
@@ -182,12 +185,12 @@ from .unthreadings import Unthreading
 from .forgettings import ForgetTable, forget_tables_of
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
-from .grimoire_checks import check_grimoire
+from .grimoire_checks import check_achievements, check_grimoire
 from .when_checks import check_saltcote
 from .when_checks import check_whens
 from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_saltcote", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "check_achievements", "check_book", "check_grimoire", "check_saltcote", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
            "threadings_from_data", "UnthreadTable", "Unthreading", "unthread_table_hanging", "unthread_table_of",
            "ForgetTable", "forget_tables_of"]

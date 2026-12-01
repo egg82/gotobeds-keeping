@@ -1255,10 +1255,150 @@
           }
         }
       }
+    },
+    "/api/achievements": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Achievements",
+        "description": "The account's jar shelf, across all its saves; a browser with no account has earned none.",
+        "operationId": "get_achievements_api_achievements_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AchievementsView"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/achievements/seen": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Post Seen",
+        "description": "Marks the jars the shelf showed as seen. Without an account there is nothing to mark.",
+        "operationId": "post_seen_api_achievements_seen_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeenBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AchievementView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "earned": {
+            "type": "boolean",
+            "title": "Earned"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "unseen": {
+            "type": "boolean",
+            "title": "Unseen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "earned",
+          "label",
+          "unseen"
+        ],
+        "title": "AchievementView"
+      },
+      "AchievementsView": {
+        "properties": {
+          "jars": {
+            "items": {
+              "$ref": "#/components/schemas/AchievementView"
+            },
+            "type": "array",
+            "title": "Jars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jars"
+        ],
+        "title": "AchievementsView"
+      },
       "AheadView": {
         "properties": {
           "beat": {
@@ -4165,6 +4305,22 @@
           "until"
         ],
         "title": "SealView"
+      },
+      "SeenBody": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "SeenBody"
       },
       "ShelfView": {
         "properties": {

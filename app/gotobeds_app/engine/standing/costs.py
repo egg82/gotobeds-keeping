@@ -30,6 +30,8 @@ YEARS_LIMIT = 45
 """Years spent at which the shopkeeper walks into the marsh."""
 PAID_IN_YEARS = ("keeping", "calling_back")
 """The kinds of working on `State.workings` that cost years."""
+WORKING_KINDS = (*PAID_IN_YEARS, "forgetting", "releasing")
+"""Every kind of working `State.workings` records."""
 
 
 def keepings_paid(state: State) -> int:

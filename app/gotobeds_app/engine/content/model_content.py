@@ -1,0 +1,46 @@
+"""The whole content set as one frozen value: every kind `content_from_data` reads (`parse.py`), each entry a Type Object
+from `model.py` or its kind's own module."""
+
+from dataclasses import dataclass
+
+from .assessor import Assessor
+from .kinds.figure import Figure
+from .kinds.idle import Idle
+from .kinds.shelves import Shelf
+from .kinds.achievements import Achievement
+from .model_saltcote import Saltcote
+from .model_endings import Endings
+from .book import EMPTY_BOOK, Book
+from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
+from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
+from .model import Days, Line, Ring, Rumour, Scene, Villager, Visit
+
+
+@dataclass(frozen=True)
+class Content:
+    villagers: tuple[Villager, ...]
+    ingredients: tuple[Ingredient, ...]
+    remedies: tuple[CounterRemedy, ...]
+    lines: tuple[Line, ...]
+    visits: tuple[Visit, ...]
+    scenes: tuple[Scene, ...]
+    days: Days
+    recipes: tuple[Recipe, ...] = ()
+    rings: tuple[Ring, ...] = ()
+    rumours: tuple[Rumour, ...] = ()
+    book: Book = EMPTY_BOOK
+    sourcing: tuple[Sourcing, ...] = ()
+    grimoire: Grimoire = EMPTY_GRIMOIRE
+    assessor: Assessor | None = None
+    """Who reads the church door each week and what each stage does; None: nobody comes."""
+    saltcote: Saltcote | None = None
+    """The Saltcote children Cobb counts; None: nobody counts them."""
+    figure: Figure | None = None
+    """What is said of Ebba's figure on the causeway when the window can't show her; None: nothing is."""
+    idle: Idle | None = None
+    """What a wait in the front room says; None: it says nothing."""
+    shelves: tuple[Shelf, ...] = ()
+    """The front room's arranging shelves; empty: there are none."""
+    endings: Endings | None = None
+    """Which ending each patron, pair or kind has, and the day one is decided; None: no ending is reached."""
+    achievements: tuple[Achievement, ...] = ()

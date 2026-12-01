@@ -12,6 +12,7 @@ from sqlalchemy import Connection, Engine
 from .. import logs
 from ..clock import Clock
 from ..db import accounts as rows
+from ..db import achievements as achievement_rows
 from ..db import codes as code_rows
 from ..db import failover, unit
 from ..db import saves as save_rows
@@ -122,6 +123,7 @@ class PgAccounts:
         moved = rows.move_saves(conn, here, there)
         save_rows.renumber(conn, ordered, there)
         rows.move_sessions(conn, here, there)
+        achievement_rows.copy(conn, here, there)
         rows.delete_account(conn, here)
         code_rows.use(conn, code_hash)
         return Joined(account_id=there, moved=moved, token=None)

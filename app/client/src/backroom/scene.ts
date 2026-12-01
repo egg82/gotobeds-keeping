@@ -18,6 +18,8 @@ export interface RoomActions {
   openCalendar(): void;
   openWindow(): void;
   openGrimoire(): void;
+  /** The account's jar shelf, across all its saves. */
+  openJars(): void;
   endSlot(): void;
   toCounter(): void;
 }
@@ -74,7 +76,7 @@ function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineVie
   return table;
 }
 
-function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLElement {
+function shelf(doc: Document, counter: Counter, actions: RoomActions, glint: boolean): HTMLElement {
   const bar = el(doc, 'nav', 'shelf region front');
   bar.setAttribute('aria-label', 'Edge shelf');
   const back = shelfButton(doc, 'props', 'door', 'Counter', () => actions.toCounter());
@@ -83,6 +85,7 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
     shelfButton(doc, 'icons', 'book', 'Grimoire', () => actions.openGrimoire()),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', () => actions.openCalendar()),
     shelfButton(doc, 'props', 'window_frame', 'Window', () => actions.openWindow()),
+    jarButton(doc, actions, glint),
     el(doc, 'span', 'spacer'),
     endButton(doc, counter, () => actions.endSlot()),
     back,
@@ -90,8 +93,19 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
   return bar;
 }
 
-export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
+/** The jar shelf's button; while a jar lit since the shelf was last opened is unseen, it glints, a still frame. */
+function jarButton(doc: Document, actions: RoomActions, glint: boolean): HTMLElement {
+  const button = shelfButton(doc, 'icons', 'jar_gold', 'Jar shelf', () => actions.openJars());
+  if (glint) {
+    button.classList.add('glint');
+    button.setAttribute('aria-label', 'Jar shelf: a jar newly lit');
+  }
+  return button;
+}
+
+export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions,
+  glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
-  scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions));
+  scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions, glint));
   return scene;
 }

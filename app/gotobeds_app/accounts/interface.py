@@ -20,11 +20,11 @@ nothing and changes nothing.
   client; the next is RateLimited("code_made"). A refused `code` leaves the account's live code working.
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
-and holds no save, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
+and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
 PRUNE_AFTER_S (a session made, or a code expiring, exactly PRUNE_AFTER_S ago still keeps it). Every `create` deletes
 unused accounts, with their sessions and codes, in the transaction that makes the new one: at most PRUNE_BATCH of
-them, lowest id first, the rest on later calls. A refused `create` deletes nothing. An account that holds a save is
-never deleted, and nothing else deletes an account for being unused."""
+them, lowest id first, the rest on later calls. A refused `create` deletes nothing. An account that holds a save or
+an achievement is never deleted, and nothing else deletes an account for being unused."""
 
 from dataclasses import dataclass
 from typing import Protocol
@@ -126,7 +126,8 @@ class Accounts(Protocol):
 
     def join(self, token: str | None, code: str, client: str | None = None) -> Joined:
         """The browser holding `token` (None: no session) joins the code's account in one transaction: its session now
-        names that account, and its old account's live saves move there, keeping their save ids. Joining the account
+        names that account, its old account's live saves move there, keeping their save ids, and the code's account gains
+        every achievement the old one held. Joining the account
         the browser is already in uses the code and moves nothing. With a `client`, the try is counted first (see
         GUESSES_PER_CLIENT) and stays counted whatever the join then does. RateLimited("code_guess"); BadCode;
         JoinRefused (the code stays unused)."""

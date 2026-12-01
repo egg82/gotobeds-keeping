@@ -17,12 +17,12 @@ def _tables(url: str) -> set[str]:
 def test_migrate_builds_the_schema_and_runs_again_harmlessly(impl_url: str):
     migrate(impl_url)
     migrate(impl_url)
-    assert {"accounts", "sessions", "transfer_codes", "saves", "save_commands", "tries", "alembic_version"} <= _tables(impl_url)
+    assert {"accounts", "sessions", "transfer_codes", "saves", "save_commands", "tries", "achievements", "alembic_version"} <= _tables(impl_url)
 
 
 def test_two_pods_migrating_at_once_take_turns(impl_url: str):
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE achievements, tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     errors: list[BaseException] = []
 
     def run() -> None:
@@ -61,9 +61,11 @@ def test_a_database_ahead_of_this_build_is_left_alone(impl_url: str):
 def test_the_save_numbers_migration_numbers_existing_saves_in_creation_order_and_sets_each_counter(impl_url: str, tmp_path: Path):
     before = tmp_path / "alembic"
     shutil.copytree(migrate_module.SCRIPTS, before, ignore=shutil.ignore_patterns("__pycache__"))
-    next(before.glob("versions/0003_*.py")).unlink()
+    for later in before.glob("versions/*.py"):
+        if later.name >= "0003":   # 0003 and every revision built on it
+            later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE achievements, tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at) VALUES (now()), (now()), (now())")

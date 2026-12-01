@@ -15,7 +15,7 @@ export const TITLE = {
 export const SHEET = { back: 'Back' } as const;
 
 export const SAVES = {
-  heading: 'Saves', open: 'Open', remove: 'Remove', keep: 'Keep', add: 'New save', none: 'No saves.',
+  heading: 'Saves', open: 'Open', remove: 'Remove', keep: 'Keep', add: 'New save', none: 'No saves.', jars: 'Jar shelf',
 } as const;
 
 export const DEVICE = {

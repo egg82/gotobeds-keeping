@@ -54,7 +54,7 @@ export abstract class FrontSheet implements PageState {
     sheet.setAttribute('aria-labelledby', this.id);
     layer.append(sheet);
     this.onKey = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && this.stack.top() === this) { // a sheet laid over this one (the jar shelf) closes first
         e.preventDefault();
         this.back();
       }

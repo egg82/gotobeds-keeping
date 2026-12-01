@@ -15,8 +15,8 @@ is checked across kinds (`content/checks.py`)."""
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import at, count, faults_as, flag, listed, obj, text, unique
-from .error import ContentFormatError, source
+from ...fields import at, count, faults_as, flag, listed, obj, text, unique
+from ..error import ContentFormatError, source
 
 
 @dataclass(frozen=True)

@@ -861,8 +861,8 @@ and a short transfer code, good once for ten minutes, joins another browser to i
 the joining browser's saves move into the code's account, refused when together they would pass the cap on saves, so
 nothing is lost by joining. Sessions do not expire yet. A client may make ten new accounts and ten code guesses an
 hour, each counted under a keyed hash of its address, never the address itself. An account a week old with no save,
-no session or code from the last week is deleted by the next new account's writer. Once achievements exist, holding
-one spares an account too, or deleting a last save would take them with it; so deleting a last save is allowed.
+no session or code from the last week is deleted by the next new account's writer. Holding an achievement spares an
+account too, or deleting a last save would take them with it; so deleting a last save is allowed.
 Before a join commits, the page shows what will move; that preview counts as a code guess, so it cannot be used to
 guess codes. An account may make ten codes an hour, and a new code ends the old one.
 
@@ -874,10 +874,41 @@ guess codes. An account may make ten codes an hour, and a new code ends the old 
 They persist across playthroughs, so they double as the record of endings and ways seen. A locked one shows its title,
 never its condition. No hint the design depends on lives only in an achievement.
 
+They live on the account, in a table of their own beside the saves, never in a save's log: deleting the save that
+earned one keeps it, a join gives the code's account every one the joining account held, and an account holding one
+is never pruned. The server decides: after every command it records each jar the save's state has earned, read from
+fields other systems already derive (a way's finishing piece written, a name on Ebba's list, the Saltcote count taken
+and not what it has always been, a kind of working done, a concluded reply's `meets`, the ending fixed on the save),
+never from text. The condition
+is content (`earned_by`) and is never served; the page gets each jar's title, and its label only once earned.
+
+The shelf holds one jar per step along each way that content can reach today: each way's page finished (Bryony, Wat,
+Abner, Lettice), a first name on Ebba's list, the Saltcote count moved, a first releasing, and a first real problem met;
+and one per ending in `story/endings.json`, keyed on its id. Titles and labels are drafts; an ending jar's title is the
+ending's name and its label names only the patrons that ending is about. A locked ending jar shows no title, only dust, since an ending's name is a spoiler and the other jars' titles
+aren't (design ruling on #103): the jar's content says so with `spoiler: true`, never the kind of its condition.
+
+Shown as a sheet from the back room's edge shelf, and from the saves board on the front page, where a returning player
+looks back: an earned jar is lit gold glass with Ebba's label on it, one not yet earned is grey glass under dust with
+no label at all and its title beneath. A blank label means a memory spent ("What the workings cost, and why each cost
+bites"), so no jar on the shelf ever carries one.
+
+A newly lit jar gets a quiet cue in the fiction, not a popup (design ruling on #103): the back room's shelf glints, a
+still frame with nothing animated, until the shelf is opened. Each jar on the account records whether it has been seen
+since it was lit, so the glint survives a reload; opening the shelf marks only the jars it showed.
+
+- **Rejected:** keeping achievements in the save log, or deriving them from the account's saves when asked. Either
+  loses them when the save that earned them is deleted, which this section exists to prevent.
+- **Rejected:** a popup when a jar is lit. A jar nobody knows lit might as well not exist, but the cue belongs in the
+  room.
+
 ## Real art only
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
 In-game text uses the pixel font Pixelify Sans, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+Ebba's hand is Pixelify Sans slanted, like the rest. A glyph that reads as another letter is a defect (design ruling on
+#103); the bundled face's B reads as G, which is fixed for all Pixelify text (#220). Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
+render at phone width.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

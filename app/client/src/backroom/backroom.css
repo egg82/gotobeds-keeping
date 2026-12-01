@@ -56,3 +56,7 @@
 
 /* Staying up: a slip beside the night's work, priced in the morning it costs. */
 .stay-up .price { color: #7a4d0b; }
+/* A jar lit since the shelf was last opened: the shelf's button glints, a still frame (no animation, so reduced motion
+   loses nothing), with its jar drawn warm instead of graded. */
+.shelf .obj.glint { --fr: var(--f-live_hi); outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }
+.shelf .obj.glint .icon { filter: none; }

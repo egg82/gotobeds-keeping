@@ -3,15 +3,16 @@
 from typing import Any
 
 from ..fields import Fault, faults_as, listed, obj, unique
+from .kinds.achievements import achievements_from_data
 from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
-from .figure import figure_from_data
-from .idle import idle_from_data
-from .shelves import shelves_from_data
+from .kinds.figure import figure_from_data
+from .kinds.idle import idle_from_data
+from .kinds.shelves import shelves_from_data
 from .model_grimoire import EMPTY_GRIMOIRE
 from .parse_grimoire import grimoire_from_data
-from .model import Content
+from .model_content import Content
 from .parse_entries import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
     villager_from_data,
@@ -23,7 +24,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
-                  "endings")
+                  "endings", "achievements")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -50,6 +51,7 @@ def content_from_data(data: Any) -> Content:
     idle = idle_from_data(o["idle"], "idle") if "idle" in o else None
     shelves = shelves_from_data(o["shelves"], "shelves") if "shelves" in o else ()
     endings = endings_from_data(o["endings"], "endings") if "endings" in o else None
+    achievements = achievements_from_data(o.get("achievements", []), "achievements")
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -66,4 +68,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure, idle, shelves, endings)
+                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements)

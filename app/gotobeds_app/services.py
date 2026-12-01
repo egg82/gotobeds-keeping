@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache
 
+from .accounts.achievements import Achievements, NullAchievements
 from .accounts.interface import Accounts, NullAccounts
 from .content.callings import BottleTable, bottle_tables_of
 from .content.forgettings import ForgetTable, forget_tables_of
@@ -26,6 +27,7 @@ def shipped() -> Library:
 class Services:
     accounts: Accounts = field(default_factory=NullAccounts)
     saves: Saves = field(default_factory=NullSaves)
+    achievements: Achievements = field(default_factory=NullAchievements)
     world: World = field(default_factory=lambda: shipped().world())
     """What every save is played against: calendar, content and cases, read once when the services are built."""
     tables: Mapping[str, CaseTable] = field(default_factory=lambda: tables_of(shipped().cases))

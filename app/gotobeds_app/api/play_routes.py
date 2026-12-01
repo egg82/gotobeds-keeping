@@ -20,6 +20,7 @@ from .schedule_views import ScheduleView, schedule_view
 from .save_views import replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, Svc
+from .views.achievements import keep_earned
 from .views.grimoire import GrimoireView, grimoire_view
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -121,6 +122,7 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
+    keep_earned(svc, account, state)
     said, meets = said_lines(before, state, command, svc.world)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
     return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets)

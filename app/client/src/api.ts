@@ -48,6 +48,7 @@ export type GrimoireView = components['schemas']['GrimoireView'];
 export type EntryView = components['schemas']['EntryView'];
 export type WayPageView = components['schemas']['WayPageView'];
 export type BlankListView = components['schemas']['BlankListView'];
+export type AchievementView = components['schemas']['AchievementView'];
 export type SupplyDayView = components['schemas']['SupplyDayView'];
 export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];
@@ -154,6 +155,19 @@ export function getSchedule(saveId: number, fetcher: typeof fetch = fetch): Prom
 
 export function getGrimoire(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<GrimoireView>> {
   return call(fetcher, `/api/saves/${saveId}/grimoire`);
+}
+
+/** The account's jar shelf, across all its saves. */
+export async function getJars(fetcher: typeof fetch = fetch): Promise<Answer<AchievementView[]>> {
+  const answer = await call<components['schemas']['AchievementsView']>(fetcher, '/api/achievements');
+  return answer.ok ? { ok: true, value: answer.value.jars } : answer;
+}
+
+/** Marks the jars the shelf showed as seen, so the back room's shelf stops glinting for them. */
+export function seeJars(ids: string[], fetcher: typeof fetch = fetch): Promise<Answer<undefined>> {
+  return call(fetcher, '/api/achievements/seen', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }),
+  });
 }
 
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {
