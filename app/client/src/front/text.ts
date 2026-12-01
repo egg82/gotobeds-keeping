@@ -5,7 +5,7 @@ export { DOWN_LINE } from '../counter/talk/play';
 
 export const NAME = "Gotobed's Keeping";
 
-export const LIMIT_LINE = 'Too many tries. Give it a while.';
+export const LIMIT_LINE = 'Too many tries. Wait a while, then try again.';
 
 export const TITLE = {
   begin: 'Open the shop', continue: 'Continue', saves: 'Saves', code: 'I have a code', device: 'Another device',
@@ -30,7 +30,7 @@ export const SETTINGS = {
 } as const;
 
 /** The live sample in settings: a real line from the counter, so a size is judged on what is read in play. */
-export const SAMPLE = { who: 'Bryony Teale', line: 'Something for Gran. She’s getting… sorry. She’s getting tired.' } as const;
+export const SAMPLE = { who: 'Bryony Teale', line: 'Have you got something for Gran? She’s getting… sorry. She’s getting tired.' } as const;
 
 export const CREDITS: readonly (readonly [string, string])[] = [
   ['Art', 'Time Fantasy, by finalbossblues'],

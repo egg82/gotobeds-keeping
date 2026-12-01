@@ -3,7 +3,7 @@ import { el } from '../../counter/dom';
 
 const RULES = [
   'Mark what you saw, Yes or No. A mark crosses out each condition that shows the other answer.',
-  'Either fits both answers.',
+  '"Either" fits both answers, so it never crosses a condition out.',
   'Name a condition that is left standing, then give the remedy the grimoire lists for it.',
   'Marks are pencil and cost nothing. Giving the remedy is what counts.',
 ];
