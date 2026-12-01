@@ -1,0 +1,61 @@
+"""Two browsers over HTTP: each a TestClient with its own cookie jar, driven only through the published routes.
+
+Every client in a test comes from the same test address, so they share one code-guess count, as two browsers in one
+household would."""
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+from httpx2 import Response
+
+W = {"Origin": "https://testserver"}
+Maker = Callable[[int], TestClient]
+Save = dict[str, object]
+
+
+def new_save(browser: TestClient) -> Save:
+    made = browser.post("/api/saves", headers=W)
+    assert made.status_code == 201, made.text
+    info: Save = made.json()
+    return info
+
+
+def saves(browser: TestClient) -> list[Save]:
+    listed: list[Save] = browser.get("/api/saves").json()["saves"]
+    return listed
+
+
+def numbers(browser: TestClient) -> list[object]:
+    return [s["number"] for s in saves(browser)]
+
+
+def ids(browser: TestClient) -> list[object]:
+    return [s["save_id"] for s in saves(browser)]
+
+
+def with_saves(make_client: Maker, count: int) -> TestClient:
+    """A browser whose account holds `count` saves (at least one, which makes the account)."""
+    browser = make_client(1)
+    for _ in range(count):
+        new_save(browser)
+    return browser
+
+
+def code_of(browser: TestClient) -> str:
+    made = browser.post("/api/transfer-code", headers=W)
+    assert made.status_code == 200, made.text
+    code: str = made.json()["code"]
+    return code
+
+
+def preview(browser: TestClient, code: str) -> Response:
+    return browser.post("/api/join-preview", json={"code": code}, headers=W)
+
+
+def join(browser: TestClient, code: str) -> Response:
+    return browser.post("/api/join", json={"code": code}, headers=W)
+
+
+def end_slot(browser: TestClient, save_id: object, after: int) -> None:
+    done = browser.post(f"/api/saves/{save_id}/commands", headers=W,
+                        json={"after": after, "kind": "end_slot", "payload": {}})
+    assert done.status_code == 200, done.text
