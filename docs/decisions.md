@@ -147,6 +147,13 @@ The workings arrive one at a time, in the story bible's beat order, each with it
 before the next one comes. Diagnosis is day one; the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
+No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
+piece count rising. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
+comes back most often: the patrons' callings-back (Lettice's Jory, the drowned on flood night) and small ones regulars
+bring (a dog gone into the fen, a lost ring, a voice). Each commission authors its own items and goal. The simulator
+reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
+2026-11-30).
+
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
@@ -170,7 +177,9 @@ Nights are the scarce thing; each working's price lands where the player can't i
   so renewing early wastes years. At 45 years spent the shopkeeper walks into the marsh, as the bible says everyone
   who does the work too long does. On the way, the cost shows on the shopkeeper's own body: greying in the portrait
   and the mirror, and buying the same tonic as Bryony.
-- **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot.
+- **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
+  works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
+  player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30).
 - **Memories** (a forgetting): each one blanks a jar label, and that remedy can't be made until it is relearned.
 
 A single patron's way asks for about four to six keepings and callings back; saying yes to every patron asks for about
@@ -181,6 +190,14 @@ them through the game's own rules once the patron arcs exist.
   by its maker's account), and a limit nobody reaches is the same failure (Sunless Sea's first terror meter).
 - **Rejected:** the village's signs of suspicion as the years cost's stages. Those belong to the Assessor and the
   water mark; years show on the body.
+
+## Trade is in kind; there is no coin
+
+Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities, favours or
+secrets, as the story bible has it (owner, 2026-11-30).
+
+- **Rejected:** a coin purse. It would be a second currency with no job the trades don't already do, and money is
+  never the threat (the design doc cut bills).
 
 ## The account is the browser
 
