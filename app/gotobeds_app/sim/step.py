@@ -1,10 +1,11 @@
 """One command attempted, with every invariant its preview carries checked against what the engine then did."""
 
-from gotobeds_app.engine import Command, EndSlot, Refused, State, WaitFor, World, apply, preview_end_slot, waitable
+from gotobeds_app.engine import Command, EndSlot, Make, Refused, State, WaitFor, World, apply, makeable, preview_end_slot, waitable
 
 from .dates import check_end_slot_date, check_wait_dates
+from .making import check_make
 from .previews import check_end_slot, check_wait
-from .violation import END_SLOT_PREVIEW, WAITABLE_LISTING, Violation
+from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
 def _plain(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
@@ -38,14 +39,28 @@ def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | Non
     return after, check_wait(state, after, entry.preview, world) + check_wait_dates(state, entry.preview, world)
 
 
+def _make(state: State, command: Make, world: World) -> tuple[State | None, list[Violation]]:
+    shown = next((r for r in makeable(state, world) if r.id == command.recipe), None)
+    try:
+        after = apply(state, command, world)
+    except Refused as refused:
+        return None, [] if shown is None else [Violation(MAKE_SHOWN, f"{command.recipe}: listed, refused as {refused.reason}")]
+    if shown is None:
+        return after, [Violation(MAKE_SHOWN, f"{command.recipe}: not listed, accepted")]
+    return after, check_make(state, after, shown, world)
+
+
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
-    `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing."""
+    `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
+    the recipe `makeable` listed."""
     match command:
         case EndSlot():
             return _end_slot(state, world)
         case WaitFor():
             return _wait_for(state, command, world)
+        case Make():
+            return _make(state, command, world)
         case _:
             return _plain(state, command, world)
 

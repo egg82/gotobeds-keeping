@@ -9,6 +9,7 @@ CASE_SOLVES = "case_solves"
 CALENDAR_DATES = "calendar_dates"
 NO_SOFTLOCK = "no_softlock"
 REPLAY = "replay"
+MAKE_SHOWN = "make_shown"
 
 NOT_CHECKED: dict[str, str] = {
     "chapter_skip": "the engine has no chapter skip command yet (a played day's `ends_arc` mark is data only)",
