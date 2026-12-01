@@ -52,12 +52,12 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
     yield from (Problem(f"visits[{i}].when.beat", "unknown_id") for i, v in enumerate(content.visits)
-                if v.when is not None and v.when.beat not in beats)
+                if v.when is not None and v.when.trust is None and v.when.beat not in beats)
     marks = events | {f.id for f in calendar.feasts}
     for i, s in enumerate(content.scenes):
         yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
         yield from (Problem(f"scenes[{i}].lines[{j}]", "unknown_id") for j, x in enumerate(s.lines) if x not in lines)
-        if s.when is not None and s.when.beat not in beats:
+        if s.when is not None and s.when.trust is None and s.when.beat not in beats:
             yield Problem(f"scenes[{i}].when.beat", "unknown_id")
         if s.guides_make is not None and s.guides_make not in {r.id for r in content.recipes}:
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")

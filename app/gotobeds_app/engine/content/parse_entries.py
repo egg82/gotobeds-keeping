@@ -6,7 +6,8 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text
 from .error import ContentFormatError, source
-from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Rumour, Sourcing, Span, Supply, Villager
+from .model import Line, Piece, Rumour, Span, Villager
+from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")

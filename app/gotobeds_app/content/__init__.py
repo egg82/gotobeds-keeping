@@ -35,7 +35,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `visits[i].when.is[j]` for a state the beat can stand in but leaves again (`unmet`, `open`, `owed`); `when_too_soon`
   at `visits[i].when` when both beats are on played days and the visit's day is not more than `engine.CERTAIN_DAYS`
   after the last day its beat can stand open (its day plus its `due_in_days`). Together these keep the calendar's
-  expected visitors true on every certain day. The loader raises `ContentCheckError` with `check_content`'s problems
+  expected visitors true on every certain day. A `when` on `trust` is checked in the same walk, before any of the
+  above: `unknown_id` at `<entry>.when.trust` for no villager, `not_patron` there for a villager whose `role` is not
+  `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
+  `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong). The loader raises `ContentCheckError` with `check_content`'s problems
   followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each

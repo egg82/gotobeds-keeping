@@ -53,11 +53,17 @@ _FIELDS = {
 
 
 def _when(o: Any, where: str) -> When | None:
-    """The entry's optional `when`."""
+    """The entry's optional `when`: on a beat's state, or on a patron's trust band."""
     if "when" not in o:
         return None
-    w = obj(o["when"], at(where, "when"), ("beat", "is"))
-    return When(text(w["beat"], at(at(where, "when"), "beat")), texts(w["is"], at(at(where, "when"), "is"), 1))
+    here = at(where, "when")
+    w = obj(o["when"], here, ("is",), ("beat", "trust"))
+    if ("beat" in w) == ("trust" in w):
+        raise Fault(here, "conflicting_fields")
+    states = texts(w["is"], at(here, "is"), 1)
+    if "trust" in w:
+        return When(None, states, trust=text(w["trust"], at(here, "trust")))
+    return When(text(w["beat"], at(here, "beat")), states)
 
 
 @faults_as(ContentFormatError)

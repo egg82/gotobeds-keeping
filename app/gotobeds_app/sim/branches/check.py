@@ -2,7 +2,8 @@
 each state its `when` names, a steered run plays the beat it waits on into that state (and, when that beat has a
 `when` of its own, the beat that one waits on into its first state, and so on up the chain) and plays on to the day
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
-and every invariant holds on the way."""
+and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
+(`trust.py`)."""
 
 from dataclasses import dataclass
 
@@ -12,6 +13,7 @@ from gotobeds_app.engine import Refused, State, When, World, apply, new_game, st
 from ..run import Failure, Run, play
 from ..violation import BRANCH_REACHABLE, Violation
 from .steer import Aim, steered
+from .trust import trust_aims
 
 SEED = 1
 
@@ -24,13 +26,15 @@ class Branch:
     """The state its `when` names that this run played toward."""
     run: Run
     came: bool
-    """The gated beat came to the counter while the beat its `when` waits on stood in `state`."""
+    """The gated beat came to the counter while the beat its `when` waits on stood in `state` (for a `when` on trust,
+    `state` is the band, which the scene needs in order to come at all)."""
+    wanted: str = "its when beat standing"
 
     @property
     def failures(self) -> tuple[Failure, ...]:
         if self.run.failures or self.came:
             return self.run.failures
-        detail = f"{self.beat} did not come with its when beat standing {self.state}"
+        detail = f"{self.beat} did not come with {self.wanted} {self.state}"
         return (Failure(self.run.seed, self.run.player, Violation(BRANCH_REACHABLE, detail), self.run.log),)
 
 
@@ -43,12 +47,13 @@ def gated(world: World) -> tuple[tuple[str, int, When], ...]:
     return tuple(out)
 
 
-def aims(world: World, when: When, state: str) -> tuple[Aim, ...]:
-    """`when`'s beat played into `state`, then up the chain of the `when`s that beat waits on, each into its first state."""
-    out: list[Aim] = [(when.beat, state)]
-    seen = {when.beat}
-    up = when_of(world, when.beat)
-    while up is not None and up.beat not in seen:
+def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
+    """`beat` played into `state`, then up the chain of the `when`s on beats that it waits on, each into its first
+    state (a `when` on trust ends the chain)."""
+    out: list[Aim] = [(beat, state)]
+    seen = {beat}
+    up = when_of(world, beat)
+    while up is not None and up.beat is not None and up.beat not in seen:
         out.append((up.beat, up.states[0]))
         seen.add(up.beat)
         up = when_of(world, up.beat)
@@ -75,13 +80,18 @@ def stood(world: World, run: Run, beat: str, anchor: str) -> tuple[str, ...]:
 
 
 def check_branches(library: Library, only: frozenset[str] | None = None) -> tuple[Branch, ...]:
-    """One steered run per gated beat and state its `when` names; `only` limits it to those beats."""
+    """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats."""
     world = library.world()
     out: list[Branch] = []
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue
         for state in when.states:
-            run = play(library, SEED, f"branch:{beat}:{state}", day + 1, using=steered(aims(world, when, state)))
-            out.append(Branch(beat, state, run, state in stood(world, run, beat, when.beat)))
+            if when.trust is not None:
+                run = play(library, SEED, f"trust:{beat}:{state}", day + 1,
+                           using=steered(trust_aims(world, when.trust, state, day)))
+                out.append(Branch(beat, state, run, _came(run.state, beat), f"{when.trust}'s trust"))
+            elif when.beat is not None:
+                run = play(library, SEED, f"branch:{beat}:{state}", day + 1, using=steered(aims(world, when.beat, state)))
+                out.append(Branch(beat, state, run, state in stood(world, run, beat, when.beat)))
     return tuple(out)

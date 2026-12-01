@@ -1,7 +1,8 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
-never on text."""
+never on text; or, for a `when` on `trust`, on the patron's trust band (`standing/patrons.py`)."""
 
 from ..content import When
+from ..standing.patrons import band
 from ..state import State
 from ..world import World
 
@@ -17,7 +18,10 @@ def standing(state: State, beat: str) -> str:
 
 def holds(state: State, when: When | None) -> bool:
     """`when` holds now; None always does."""
-    return when is None or standing(state, when.beat) in when.states
+    if when is None:
+        return True
+    at = band(state, when.trust) if when.trust is not None else standing(state, when.beat or "")
+    return at in when.states
 
 
 def when_of(world: World, beat: str) -> When | None:
