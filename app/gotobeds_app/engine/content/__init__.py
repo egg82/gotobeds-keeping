@@ -81,7 +81,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     asked in return for the night work it promises, ids distinct and exactly one of
                                     kind "nothing", else `bad_value` at `terms`),
   term:             {"id", "kind": "rarity" | "secret" | "nothing", "name": str (what the choice says), "line": line id
-                     (the patron's answer), "brings"?: {ingredient id: int >= 1, ...} (exactly when "rarity")}
+                     (the patron's answer), "brings"?: {ingredient id: int >= 1, ...} (exactly when "rarity"),
+                     "trust"?: [band, ...] (at least 1; offered only while the paying patron's trust stands in one)}
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)

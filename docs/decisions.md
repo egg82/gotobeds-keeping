@@ -197,6 +197,21 @@ between. Each patron's effects are content keyed on a band, by the same `when` a
 calendar shows a day's expected visitors before trust can move, so a visit waiting on one could make the calendar
 wrong, and the content checks refuse it.
 
+The story bible's per-patron effects, as built (each a scene on a band unless it says otherwise):
+
+- **Bryony.** Close, she says "we" (day 7). Wary, she leaves her basket on the step and goes without coming in (days
+  15 and 40). She cannot be wary before day 13, so her day-10 gossip comes whatever her trust.
+- **Wat.** Close, he warns of the Assessor the day before a visit that acts ("The Assessor reads the chalk"). Wary, his
+  price goes up: a term may carry `trust`, the bands of the paying patron it is offered in, and on Mother Sedge's rings
+  a wary Wat offers one horse chestnut where an even one offers two. The term taken is recorded by id, so what it
+  showed is what is paid, wherever trust goes before the work is done.
+- **Abner.** Close, he rethatches the roof for nothing (day 176). Wary, he stops coming in: since only scenes wait on a
+  band, he still comes to the counter for his visits, but knocks and waits on the step to be called in (day 125) or
+  hangs about outside first (day 176).
+- **Lettice.** Close, she passes on gossip: Abner sat in her snug while Maud stood outside, the morning he first comes
+  in (day 31). Her built visits owe no work, so nothing can make her wary yet; "you hear everything late", and her
+  tab, wait on her later visits (#101). She pays in suppers and nothing counts coin, so a tab to wipe needs a ruling.
+
 An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
 on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list
 conditions that must all hold. Bryony's offer at the May fair is two scenes: Ebba's way to the sundew while she is close
@@ -602,8 +617,9 @@ before the work: replies differ by outcome, and outcomes name the answer.
 
 - **Rejected:** a delivery queue for the cart (order now, arrive on the next cart day). More state, and no decision it
   adds. The forager's two days are the exception the owner ruled for: asking ahead is the decision.
-- **Not built yet:** Bryony's basket on the step when her trust falls (#78). Her basket arrives at dawn with no beat
-  at the counter, and the gossip it would stop is not in content; it needs a delivery beat first.
+- **Rejected:** a delivery beat for the forager's basket, so a wary Bryony could leave it on the step. A basket
+  arrives at dawn, often on a day that passes unplayed, and a beat of its own would earn no played day; her basket on
+  the step is a scene on her band instead ("Per-patron trust, no global meter").
 
 ## Trade is in kind; there is no coin
 
@@ -640,7 +656,8 @@ in kind and offer no terms.
 - **Rejected:** favours (design ruling on #96). A favour that is only recorded does nothing the player can see, and the
   #75 ruling had already folded patrons' favours into rarities.
 - **Rejected:** coin (owner on #84, "Trade is in kind; there is no coin").
-- **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are.
+- **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are. Trust may move
+  terms, though: a term can be offered only in some bands ("Per-patron trust, no global meter").
 
 ## What the shopkeeper knows is written once
 

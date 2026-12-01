@@ -67,8 +67,20 @@ def test_a_page_keyed_on_no_term_or_on_a_rarity() -> None:
     assert (f"grimoire.entries[{len(entries) - 1}].learned.paid", "not_secret") in found
 
 
+def test_a_term_on_no_band_and_a_nothing_kept_for_one_band() -> None:
+    d = data()
+    terms = reply(d, "wat_sedge_rings", "alms_release")["terms"]
+    terms[0]["trust"] = ["sulky"]
+    terms[-1]["trust"] = ["wary"]
+    found = problems(d)
+    assert any(r == "unknown_state" and w.endswith("alms_release.terms[0].trust[0]") for w, r in found)
+    assert any(r == "bad_value" and w.endswith(f"alms_release.terms[{len(terms) - 1}].trust") for w, r in found)
+
+
 @pytest.mark.parametrize("terms", [
     [{"id": "a", "kind": "nothing", "name": "x", "line": "wat_pays_nothing"}],
+    [{"id": "a", "kind": "rarity", "name": "x", "line": "l", "brings": {"salt": 1}, "trust": []},
+     {"id": "b", "kind": "nothing", "name": "y", "line": "l"}],
     [{"id": "a", "kind": "nothing", "name": "x", "line": "l"}, {"id": "b", "kind": "nothing", "name": "y", "line": "l"}],
     [{"id": "a", "kind": "rarity", "name": "x", "line": "l"}, {"id": "b", "kind": "nothing", "name": "y", "line": "l"}],
     [{"id": "a", "kind": "secret", "name": "x", "line": "l", "brings": {"salt": 1}},

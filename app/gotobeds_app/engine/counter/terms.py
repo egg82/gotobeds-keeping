@@ -9,13 +9,16 @@ open. Either way the term goes on `State.terms`, never removed. It is paid when 
 A secret is a grimoire entry keyed `{"paid": term id}`, written once the term is paid (`standing/known.py`).
 
 `offered` is what may be taken now: every term of the reply, a secret only while its entry is unwritten (docs/decisions.md,
-"Every option works as worded, and none is offered twice"). `last_kind` is what a `when` on `terms` reads: the kind of
+"Every option works as worded, and none is offered twice"), and a term carrying `trust` only while the patron's trust
+stands in one of those bands, so a wary patron drives a harder bargain. The term taken is recorded by id, so what it
+showed is what is paid, wherever trust goes before the work is done. `last_kind` is what a `when` on `terms` reads: the kind of
 the last terms a patron paid on, so a line keyed on it can say what was handed over."""
 
 from dataclasses import replace
 
 from ..content import Paid, Term
 from ..content.parse_visits import TERM_KINDS
+from ..standing.patrons import band
 from ..state import Open, State
 from ..stock import put
 from ..world import World
@@ -41,7 +44,9 @@ def offered(state: State, world: World, entry: Open) -> tuple[Term, ...]:
     if not entry.asking:
         return ()
     written = {x for x, _ in state.learned}
-    return tuple(t for t in terms_for(world, entry) if t.kind != "secret" or secret_entry(world, t.id) not in written)
+    patron = next((v.villager for v in world.content.visits if v.id == entry.visit), "")
+    return tuple(t for t in terms_for(world, entry) if (t.kind != "secret" or secret_entry(world, t.id) not in written)
+                 and (not t.trust or band(state, patron) in t.trust))
 
 
 def asking(state: State, visit: str) -> Open | None:

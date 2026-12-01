@@ -360,5 +360,16 @@
   {"id": "ebba_post_1", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She's at the first post, just across your yard. I came round the back of the church so I wouldn't have to go near her."},
   {"id": "ebba_post_0_gate", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Bryony stops at the gate and calls across the yard instead of coming in."},
   {"id": "ebba_post_0", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "She's at your back step. I'll not cross the yard while she's standing there."},
-  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."}
+  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."},
+  {"id": "wat_pays_chestnuts_dear", "speaker": "wat", "mood": "cross", "source": "draft", "text": "One horse chestnut, and no more. I'd have given you two before you let me down over Kit."},
+  {"id": "bryony_basket_on_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "When you step out to shake the mat, Bryony's basket is on the step with a cloth tucked over it. She didn't knock, and the street is empty both ways."},
+  {"id": "bryony_basket_left", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes up the street with her basket, sets it down on the step and turns back without trying the door. By the time you get there, she is past the Five Bells."},
+  {"id": "lettice_looks_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane puts her head round the door on her way back from the butcher's, a parcel of chops under her arm."},
+  {"id": "lettice_abner_snug", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "Abner Thew sat in my snug till closing last night over one half of ale, and his wife stood outside the window the whole evening. She never once sat down."},
+  {"id": "abner_recalled", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner thatches roofs and lives in the cottage by the dyke. His wife Maud walked into the marsh five winters ago and came home the autumn after."},
+  {"id": "lettice_abner_coming", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "He was asking me what you'd have for someone who can't sleep. I'd say you'll see him this morning."},
+  {"id": "abner_knocks_first", "speaker": "shop", "mood": "sheepish", "source": "draft", "text": "Abner knocks on the open door and waits on the step beside Maud until you call him in. He used to walk straight in."},
+  {"id": "abner_lingers_outside", "speaker": "shop", "mood": "sheepish", "source": "draft", "text": "Abner stands outside the window for a while before he comes in, turning his hat round in his hands, as if he isn't sure you'll want him."},
+  {"id": "abner_ladder_up", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the afternoon a ladder knocks against the front of the shop. Abner is up on the roof, pulling out the old thatch over the back room, where the rain comes in."},
+  {"id": "abner_roof_free", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "Ebba asked me to see to this roof and I never got round to it. I won't take anything for it, so don't offer."}
 ]

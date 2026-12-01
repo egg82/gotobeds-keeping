@@ -21,6 +21,5 @@ def trust_aims(world: World, patron: str, band: str, day: int) -> tuple[Aim, ...
     visits = placed_before(world, patron, day)
     if band == "close":
         return tuple((v.id, _best(v)) for v in visits)
-    owing = next((v.id for v in visits if band == "wary" and any(
-        r.hands_over is not None or r.works is not None for r in v.on_outcome.values())), None)
+    owing = next((v.id for v in visits if band == "wary" and any(r.owes_work for r in v.on_outcome.values())), None)
     return tuple((v.id, "owed" if v.id == owing else LET_GO[v.kind]) for v in visits)

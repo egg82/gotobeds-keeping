@@ -52,12 +52,13 @@ TERM_KINDS = ("rarity", "secret", "nothing")
 
 
 def _term(data: Any, where: str) -> Term:
-    t = obj(data, where, ("id", "kind", "name", "line"), ("brings",))
+    t = obj(data, where, ("id", "kind", "name", "line"), ("brings", "trust"))
     kind = choice(t["kind"], at(where, "kind"), TERM_KINDS)
     if (kind == "rarity") != ("brings" in t):
         raise Fault(at(where, "brings"), "missing_field" if kind == "rarity" else "unknown_field")
     return Term(text(t["id"], at(where, "id")), kind, text(t["name"], at(where, "name")), text(t["line"], at(where, "line")),
-                _pays(t["brings"], at(where, "brings")) if "brings" in t else ())
+                _pays(t["brings"], at(where, "brings")) if "brings" in t else (),
+                texts(t["trust"], at(where, "trust"), 1) if "trust" in t else ())
 
 
 def _terms(data: Any, where: str) -> tuple[Term, ...]:
