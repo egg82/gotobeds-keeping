@@ -1,0 +1,414 @@
+{
+ "ingredients": [
+  {
+   "ingredient": {
+    "id": "angelica",
+    "name": "Angelica",
+    "icon": "angelica"
+   },
+   "tags": [
+    {
+     "id": "warming",
+     "name": "warming"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "angelica_shivering",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "The root warms. Ebba gave it to anyone who came in off the fen shivering.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "bog_myrtle",
+    "name": "Bog myrtle",
+    "icon": "myrtle"
+   },
+   "tags": [
+    {
+     "id": "warding",
+     "name": "warding"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "myrtle_door",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hung by the door, it keeps the midges off. Half the doors in Mardle have a bunch.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "myrtle_fresh",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Only fresh. Dried, it's just a smell.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "comfrey",
+    "name": "Comfrey",
+    "icon": "comfrey"
+   },
+   "tags": [
+    {
+     "id": "binding",
+     "name": "binding"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "comfrey_knit",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ebba called it knitbone and wrapped it round sprains.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "comfrey_deep",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Never on a deep cut. It closes the top and leaves the rest.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "cold_eel",
+    "name": "Eel",
+    "icon": "fish"
+   },
+   "tags": null,
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "eel_step",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf's eels come up cold out of his trap behind Abner's, and they will not die. The pail stays out on the step.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null
+    },
+    {
+     "id": "eel_why",
+     "hand": "mine",
+     "kind": "gap",
+     "text": "Why won't they die?",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "sage",
+    "name": "Sage",
+    "icon": "sage"
+   },
+   "tags": [
+    {
+     "id": "memory",
+     "name": "memory"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "sage_burned",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ebba burned a leaf of it whenever she had lost something in the shop.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "sage_forgetting",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Good for remembering. Useless for forgetting, I've tried.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "salt",
+    "name": "Salt",
+    "icon": "salt"
+   },
+   "tags": [
+    {
+     "id": "binding",
+     "name": "binding"
+    }
+   ],
+   "tags_learned": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "entries": [
+    {
+     "id": "salt_cart",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Josiah brings it up from Coldhythe by the sack, on Tuesdays and Fridays.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "valerian",
+    "name": "Valerian",
+    "icon": "valerian"
+   },
+   "tags": [
+    {
+     "id": "sleep",
+     "name": "sleep"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "valerian_smell",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Smells of old feet. It works anyway.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "valerian_reason",
+     "hand": "mine",
+     "kind": "gap",
+     "text": "Does it help someone who has a reason to lie awake?",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  }
+ ],
+ "customers": [
+  {
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "book": {
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+    "history": [
+     "She is seventeen and lives with her gran, Nan Teale.",
+     "She is to marry Tom Reeder at Lady Day."
+    ],
+    "ebba": [
+     "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
+    ]
+   },
+   "entries": [
+    {
+     "id": "bryony_yawn",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She came in about Gran and yawned halfway through asking. It was Bryony who wasn't sleeping.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "josiah",
+    "name": "Josiah Thurlow",
+    "portrait": "josiah"
+   },
+   "book": {
+    "villager": {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    },
+    "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
+    "history": [
+     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
+    ],
+    "ebba": [
+     "Josiah, for his back when the salt sacks have strained it. Warm it in your hands before you rub it in."
+    ]
+   },
+   "entries": [
+    {
+     "id": "josiah_sedge",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Mother Sedge has shut her door on Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "wilf",
+    "name": "Wilf Saberton",
+    "portrait": "wilf"
+   },
+   "book": {
+    "villager": {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    },
+    "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+    "history": [
+     "He is twelve, and he will bet you on anything.",
+     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
+    ],
+    "ebba": [
+     "Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."
+    ]
+   },
+   "entries": []
+  }
+ ]
+}

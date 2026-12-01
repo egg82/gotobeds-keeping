@@ -16,6 +16,8 @@ import { drawWindow } from './window';
 
 export interface Actions extends Hands {
   openCalendar(): void;
+  /** Opens the grimoire; reading it costs nothing. */
+  openGrimoire(): void;
   /** Opens the mortar's sheet of what can be made now. */
   openMortar(): void;
   /** Opens the sheet of supplies that come now. */
@@ -126,7 +128,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
   const end = guided ? shelfButton(doc, 'icons', 'taper', `End ${counter?.slot.label.toLowerCase() ?? 'slot'}`, null) : endButton(doc, counter, () => actions.endSlot());
   end.classList.add('end');
   bar.append(
-    shelfButton(doc, 'icons', 'book', 'Grimoire', null),
+    shelfButton(doc, 'icons', 'book', 'Grimoire', counter === null ? null : live(() => actions.openGrimoire())),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', live(() => actions.openCalendar())),
     shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
     shelfButton(doc, 'props', 'window_frame', 'Window', null),

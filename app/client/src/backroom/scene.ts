@@ -16,6 +16,7 @@ export interface RoomActions {
    * owed releasing, over the room. */
   openWork(work: WorkFacts | RenewFacts | ReleaseFacts, control: HTMLElement): void;
   openCalendar(): void;
+  openGrimoire(): void;
   endSlot(): void;
   toCounter(): void;
 }
@@ -66,7 +67,7 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
   const back = shelfButton(doc, 'props', 'door', 'Counter', () => actions.toCounter());
   back.classList.add('door-back');
   bar.append(
-    shelfButton(doc, 'icons', 'book', 'Grimoire', null),
+    shelfButton(doc, 'icons', 'book', 'Grimoire', () => actions.openGrimoire()),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', () => actions.openCalendar()),
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
