@@ -107,7 +107,6 @@ def test_a_forager_day_passed_by_a_wait_holds_only_if_it_came() -> None:
     assert check_supply_dates(shown, replace(after, coming=(Coming(3, "ask"),)), w)
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#208: a Source's own order reads as a broken promise")
 def test_a_forager_asked_today_adds_her_basket_to_a_certain_day_without_breaking_what_was_shown() -> None:
     state, world = _bryony_here()
     after = apply(state, Source("bryony_sundew"), world)
