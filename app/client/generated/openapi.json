@@ -831,6 +831,69 @@
         }
       }
     },
+    "/api/saves/{save_id}/grimoire": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Grimoire",
+        "description": "The grimoire from the save's current state: its ingredient and customer pages and what is written on them.\nReading it is free and changes nothing.",
+        "operationId": "get_grimoire_api_saves__save_id__grimoire_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrimoireView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -1541,6 +1604,37 @@
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
       },
+      "CustomerPageView": {
+        "properties": {
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "book": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/EntryView"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "villager",
+          "book",
+          "entries"
+        ],
+        "title": "CustomerPageView"
+      },
       "DayView": {
         "properties": {
           "day": {
@@ -1739,6 +1833,78 @@
         "title": "EndSlotPreviewView",
         "description": "What an `end_slot` command would do, exactly."
       },
+      "EntryView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "hand": {
+            "type": "string",
+            "enum": [
+              "mine",
+              "ebba"
+            ],
+            "title": "Hand"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "guess",
+              "gap"
+            ],
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "written": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "who": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hand",
+          "kind",
+          "text",
+          "written",
+          "who",
+          "closed_by"
+        ],
+        "title": "EntryView",
+        "description": "One entry on a page. Nothing on it changes once written; a later entry can only cross it out (`closed_by`)."
+      },
       "ErrorBody": {
         "properties": {
           "error": {
@@ -1769,6 +1935,30 @@
           "name"
         ],
         "title": "FeatureView"
+      },
+      "GrimoireView": {
+        "properties": {
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientPageView"
+            },
+            "type": "array",
+            "title": "Ingredients"
+          },
+          "customers": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerPageView"
+            },
+            "type": "array",
+            "title": "Customers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredients",
+          "customers"
+        ],
+        "title": "GrimoireView"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1866,6 +2056,52 @@
         ],
         "title": "HoldingView",
         "description": "What the shop holds of one thing a trade moves, now and once the trade is taken."
+      },
+      "IngredientPageView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TagView"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          },
+          "tags_learned": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/EntryView"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "tags",
+          "tags_learned",
+          "entries"
+        ],
+        "title": "IngredientPageView"
       },
       "IngredientView": {
         "properties": {
@@ -3228,6 +3464,24 @@
         ],
         "title": "SupplyDayView",
         "description": "A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."
+      },
+      "TagView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "TagView"
       },
       "ThreadingView": {
         "properties": {
