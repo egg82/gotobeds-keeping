@@ -63,7 +63,7 @@ def test_random_and_diligent_play_over_the_skip_keep_every_invariant(player: str
 
 
 def test_an_engine_that_skips_with_work_open_fails_a_run(monkeypatch: pytest.MonkeyPatch) -> None:
-    def careless(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: object) -> ChapterSkip | None:
+    def careless(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: object, stop: int | None = None) -> ChapterSkip | None:
         land = min([LATER, *(o.due for o in open_at_dawn)])  # lapses nothing, so only the skip itself is wrong
         return ChapterSkip(tuple(range(night + 1, land)), land, None) if open_at_dawn and night + 1 < land else None
     monkeypatch.setattr("gotobeds_app.engine.end_slot.chapter_skip", careless)

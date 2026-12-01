@@ -124,5 +124,6 @@
    "weather": "fog"
   }
  ],
- "skip_line": null
+ "skip_line": null,
+ "passing": []
 }

@@ -12,6 +12,7 @@ from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
+from .marsh.figure import arrival_day, passed
 from .passing.dawn import dawn
 from .passing.empty import passes
 from .skip import ChapterSkip, chapter_skip
@@ -59,6 +60,9 @@ class EndSlotPreview:
     skip_line: str | None = None
     """The line id, in the shop's voice, the days end on (an arc's `skip_line`); None when `skipped` is empty or the
     skip follows no arc's end."""
+    passing: tuple[str, ...] = ()
+    """The scenes that ride along on played days and go unseen as `skipped` passes (`marsh/figure.py`: `passed`): scene
+    ids, never shown by the engine."""
 
 
 @dataclass(frozen=True)
@@ -98,7 +102,7 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     slot, day = _landing(state)
     if day == state.day:
         return enter(gone, world, day, slot), (), None
-    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day), gone.wall)
+    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day), gone.wall, arrival_day(gone))
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
     lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, arrives))
@@ -127,7 +131,7 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
         lapses, line = lapses + more, line if skip is None or skip.line is None else skip.line
     skipped = tuple(world.calendar.facts(d) for d in range(state.day + 1, entered.day))
     return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, world.calendar.facts(entered.day), lapses,
-                          skipped, line if skipped else None), entered
+                          skipped, line if skipped else None, passed(state, world, range(state.day + 1, entered.day))), entered
 
 
 def preview_end_slot(state: State, world: World) -> EndSlotPreview:

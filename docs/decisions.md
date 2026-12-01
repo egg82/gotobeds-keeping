@@ -454,9 +454,12 @@ first. The window shows her in any daylight slot of one.
 Between clear mornings Bryony says which post Ebba has reached: once per post, riding along after the beats of any
 played day, unless the window has shown her there since she reached it, and never while Bryony is wary, since this is
 gossip and the gossip stops (design ruling on #102, 2026-12-01). At the back step the window can't see her, and an empty
-causeway is also the Released ending's picture, so a line saying she stands at the back step opens every morning, in
-the slot the window is first seen in, and Bryony says once that she won't cross the yard. The scenes are content
-(`figure.json`), one per post.
+causeway is also the Released ending's picture, so a line saying she stands at the back step opens the morning she
+arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
+dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
+only on days that are played anyway and never stops a skip or a wait; their previews list it among what passes, so the
+player is never told she has gone (design ruling on #102, 2026-12-01). The scenes are content (`figure.json`), one per
+post.
 
 - **Rejected:** a stored count of her post. The workings already record everything she answers to.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not

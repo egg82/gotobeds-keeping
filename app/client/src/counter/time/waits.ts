@@ -1,7 +1,7 @@
 // The waits the calendar offers and what each would do. Which feasts and events can be waited for, their names, which days
 // pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
 // worded").
-import { getWaitable, type LedgerView, type RingView, type WaitPreviewView } from '../../api';
+import { getWaitable, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
 
 export interface Option {
@@ -20,6 +20,11 @@ export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch)
 /** The days a wait passes, as the calendar names them. */
 export function passText(preview: WaitPreviewView): string[] {
   return preview.days.map(dayText);
+}
+
+/** The lines of what rides along on played days and goes unseen as the days pass, as the preview words them. */
+export function passingText(passing: LineView[]): string[] {
+  return passing.map((line) => line.spans.map((s) => s.text).join(''));
 }
 
 /** What lapses on the way, from the preview's `due`: a commission's villager and the day it was due, from the ledger it

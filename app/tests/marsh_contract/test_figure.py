@@ -18,7 +18,7 @@ REPORTS = tuple(Report(p, f"post_{p}", "draft") for p in range(FAR_POST))
 FIGURE = Figure(REPORTS, "at_step", "draft")
 
 
-def _day(day: int, *beats: str) -> PlayedDay:
+def played_day(day: int, *beats: str) -> PlayedDay:
     return PlayedDay(day, {Slot.MORNING: beats, Slot.AFTERNOON: (), Slot.NIGHT: ()}, False, "draft")
 
 
@@ -28,10 +28,10 @@ def _scenes() -> tuple[Scene, ...]:
     return (Scene("placed", (), (), "draft"), Scene("at_step", (), (), "draft"), *reports)
 
 
-def world(figure: Figure | None = FIGURE) -> World:
+def world(figure: Figure | None = FIGURE, played: tuple[PlayedDay, ...] | None = None) -> World:
     data = calendar_data()
     data["weather"] = [FOG]
-    days = Days((_day(5, "placed"), _day(9), _day(12), _day(19), _day(22)), ())
+    days = Days(played or (played_day(5, "placed"), played_day(9), played_day(12), played_day(19), played_day(22)), ())
     return World(calendar_from_data(data), replace(NO_CONTENT, figure=figure, scenes=_scenes(), days=days))
 
 
@@ -94,14 +94,14 @@ def test_the_window_showing_her_there_first_takes_the_report() -> None:
     assert counter(on(12, *moved, (9, "keeping"), (10, "keeping")), w) == "post_5", "she moved after it"
 
 
-def test_at_the_back_step_the_morning_opens_on_her_every_day_and_bryony_says_so_once() -> None:
+def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_every_played_day_after() -> None:
     w, step = world(), nights(*range(1, 5), 1, 1, 1, 2, 2, 2, 3, 3, 3, 4)
     assert post_on(on(5, *step), 5) == BACK_STEP
-    assert counter(on(5, *step), w) == "at_step", "ahead of the placed beat"
-    assert counter(on(9, *step), w) == "at_step", "a clear day: said with the empty causeway"
-    assert counter(on(6, *step), w) == "at_step", "on a day nothing is placed as well"
+    assert counter(on(5, *step), w) == "at_step", "ahead of the placed beat, the day she arrives"
+    assert counter(on(9, *step), w) == "at_step", "a played clear day: said with the empty causeway"
+    assert counter(on(6, *step), w) is None, "a day nothing is placed on, after the one she arrived"
     assert counter(on(9, *step, beat=1), w) == "post_0", "the back step is never shown, so reported"
-    assert counter(on(6, *step, slot=Slot.AFTERNOON), w) is None
+    assert counter(on(9, *step, slot=Slot.AFTERNOON), w) is None
 
 
 def test_no_figure_content_says_nothing() -> None:

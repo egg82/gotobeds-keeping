@@ -47,7 +47,7 @@ def get_wait_preview(save_id: int, target: str, account: Account, svc: Svc) -> W
     if account is None:
         raise NotFound()
     state = replayed(svc.saves.load(account, save_id), svc.world)
-    return preview_view(engine.preview_wait(state, svc.world, target))
+    return preview_view(engine.preview_wait(state, svc.world, target), state, svc.world)
 
 
 @router.get("/saves/{save_id}/end-slot-preview", response_model=EndSlotPreviewView,

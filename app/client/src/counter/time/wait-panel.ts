@@ -4,7 +4,7 @@ import { dayText } from '../facts';
 import { el } from '../dom';
 import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
-import { lapseText, passText, type Option } from './waits';
+import { lapseText, passText, passingText, type Option } from './waits';
 
 function list(doc: Document, heading: string, rows: string[]): HTMLElement {
   const box = el(doc, 'div', 'wait-list', el(doc, 'b', 'k', heading));
@@ -19,6 +19,8 @@ export function drawWaitDetail(
   const preview = option.preview;
   const box = el(doc, 'div', 'wait-detail');
   box.append(el(doc, 'b', 'wait-title', `${option.label} · ${dayText(preview.arrives)}`), list(doc, 'Days that pass', passText(preview)));
+  const passing = passingText(preview.passing);
+  if (passing.length > 0) box.append(list(doc, 'Passing', passing));
   const lapses = lapseText(preview, ledger, wall);
   box.append(lapses.length > 0 ? list(doc, 'Lapses', lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
   const go = el(doc, 'button', 'obj go-wait', 'Wait');

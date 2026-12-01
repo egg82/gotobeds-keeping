@@ -62,7 +62,8 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   deadline opens a commission due on `due`; any other visit leaves; a scene goes unseen), `hours_unspent` the hours
   left, `next_slot` and `arrives` (the `DayFacts` of the day entered), and `lapses` (after the night only) the `Due`s
   of the commissions that resolve to `"none"` as each day turns on the way; when days pass without play, `skipped` (their
-  `DayFacts`) and, after an arc's end, `skip_line` (the shop's line id). `apply` of `EndSlot` commits the state it
+  `DayFacts`) and, after an arc's end, `skip_line` (the shop's line id); `passing` the scene ids that ride along on played days and go unseen as they pass
+  (Ebba at the back step, `marsh/figure.py`), which `WaitPreview.passing` carries too. `apply` of `EndSlot` commits the state it
   previews (`end_slot.run_end_slot`).
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
