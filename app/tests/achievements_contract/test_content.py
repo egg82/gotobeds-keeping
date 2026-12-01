@@ -1,4 +1,4 @@
-"""The `achievements` content kind: its format faults (`engine/content/achievements.py`) and what `check_achievements`
+"""The `achievements` content kind: its format faults (`engine/content/kinds/achievements.py`) and what `check_achievements`
 says of a value that names nothing (`content/grimoire_checks.py`)."""
 from dataclasses import replace
 
@@ -6,7 +6,7 @@ import pytest
 
 from gotobeds_app.content import check_achievements
 from gotobeds_app.engine import Achievement, ContentFormatError
-from gotobeds_app.engine.content.achievements import achievements_from_data
+from gotobeds_app.engine.content.kinds.achievements import achievements_from_data
 from gotobeds_app.services import shipped
 
 CONTENT = shipped().content

@@ -10,7 +10,7 @@ exactly one off vignette and no vignette repeats before its pool has come round.
 from dataclasses import dataclass
 
 from ..chance import draw
-from ..content.idle import Vignette
+from ..content.kinds.idle import Vignette
 from ..day import Slot
 from ..slots import is_shut, spend
 from ..state import State

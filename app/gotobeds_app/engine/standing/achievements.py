@@ -1,7 +1,7 @@
 """Which of the shelf's jars a save has earned (docs/decisions.md, "Achievements belong to the account, not the save").
 Derived from the save, never stored here: the API records what it returns on the account after each command, and an
 account keeps a jar once any of its saves earned it. Each kind of `earned_by` reads a derivation other systems own
-(`content/achievements.py` lists them)."""
+(`content/kinds/achievements.py` lists them)."""
 
 from ..content import Achievement
 from ..marsh.saltcote import saltcote_counted

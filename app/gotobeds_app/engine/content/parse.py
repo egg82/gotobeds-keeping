@@ -3,16 +3,16 @@
 from typing import Any
 
 from ..fields import Fault, faults_as, listed, obj, unique
-from .achievements import achievements_from_data
+from .kinds.achievements import achievements_from_data
 from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
-from .figure import figure_from_data
-from .idle import idle_from_data
-from .shelves import shelves_from_data
+from .kinds.figure import figure_from_data
+from .kinds.idle import idle_from_data
+from .kinds.shelves import shelves_from_data
 from .model_grimoire import EMPTY_GRIMOIRE
 from .parse_grimoire import grimoire_from_data
-from .model import Content
+from .model_content import Content
 from .parse_entries import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
     villager_from_data,

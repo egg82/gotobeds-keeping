@@ -19,8 +19,8 @@ checked across kinds (`content/grimoire_checks.py`, `check_achievements`)."""
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import Fault, at, faults_as, flag, listed, mapping, obj, text, unique
-from .error import ContentFormatError, source
+from ...fields import Fault, at, faults_as, flag, listed, mapping, obj, text, unique
+from ..error import ContentFormatError, source
 
 EARNED_BY = ("way", "named", "saltcote", "working", "met", "ending")
 

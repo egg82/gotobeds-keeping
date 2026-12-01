@@ -16,8 +16,8 @@ one that is already the shelf's order is `in_order`. That the clue's lines exist
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import Fault, at, faults_as, listed, obj, text, texts, unique
-from .error import ContentFormatError, source
+from ...fields import Fault, at, faults_as, listed, obj, text, texts, unique
+from ..error import ContentFormatError, source
 
 
 @dataclass(frozen=True)

@@ -1,4 +1,4 @@
-"""The arranging shelves (`engine/content/shelves.py`, `api/views/front.py`): the format refuses a shelf that cannot be
+"""The arranging shelves (`engine/content/kinds/shelves.py`, `api/views/front.py`): the format refuses a shelf that cannot be
 put in order or is found already in it, the checks catch a clue line that does not exist, and the view lists the jars
 as the shelf is found, each with the place it belongs at, and the clue's lines only on a shelf that holds one."""
 from dataclasses import replace
@@ -10,7 +10,7 @@ from gotobeds_app.api.views.front import shelves_view
 from gotobeds_app.services import shipped
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import ContentFormatError, new_game
-from gotobeds_app.engine.content.shelves import Jar, Shelf, shelves_from_data
+from gotobeds_app.engine.content.kinds.shelves import Jar, Shelf, shelves_from_data
 
 JARS = [{"id": j, "label": j.title(), "icon": f"jar_{j}"} for j in ("rue", "tansy", "yarrow")]
 

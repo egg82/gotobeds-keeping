@@ -137,15 +137,16 @@ from .book import Book, Opening, Page, book_from_data
 from .error import SOURCES, ContentFormatError
 from .model_grimoire import Entry, Grimoire, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
-from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
+from .model_content import Content
+from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote
 from .model_endings import ENDING_KINDS, EndingType, Endings
 from .parse_endings import endings_from_data
-from .figure import Figure, Report, figure_from_data
-from .idle import Idle, Vignette, idle_from_data
-from .achievements import EARNED_BY, Achievement, achievements_from_data
+from .kinds.figure import Figure, Report, figure_from_data
+from .kinds.idle import Idle, Vignette, idle_from_data
+from .kinds.achievements import EARNED_BY, Achievement, achievements_from_data
 from .parse_saltcote import saltcote_from_data
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data

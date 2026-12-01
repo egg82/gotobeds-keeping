@@ -129,7 +129,7 @@ def _closes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]
 
 
 def check_achievements(content: Content) -> tuple[Problem, ...]:
-    """What each jar's `earned_by` names (`engine/content/achievements.py`), in data order."""
+    """What each jar's `earned_by` names (`engine/content/kinds/achievements.py`), in data order."""
     return tuple(p for i, a in enumerate(content.achievements) for p in _achievement(content, f"achievements[{i}].earned_by.{a.by}", a))
 
 
