@@ -103,7 +103,7 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt -r app/requirements-dev.txt
       - working-directory: app
-        run: python -m pytest -q -rs -n auto
+        run: python -m pytest -q -rs -n auto --durations=15
 
   pyright:
     needs: changes
