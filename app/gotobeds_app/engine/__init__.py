@@ -165,7 +165,8 @@ str})`.
 
 The content's `grimoire` holds the tags ingredients carry and the entries written about ingredients and villagers
 (`content/parse_grimoire.py`). After the new game and every command, each entry whose `learned` holds is written onto
-`State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used`, and
+`State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
+recipe it is committed for on `State.tried`, and
 `tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`).
 """
 
@@ -179,7 +180,7 @@ from .commands import (
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
-from .content import Entry, Grimoire, Tag, Used, grimoire_from_data
+from .content import Entry, Grimoire, Made, Tag, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -230,5 +231,5 @@ __all__ = [
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work",
-    "Entry", "Grimoire", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
 ]

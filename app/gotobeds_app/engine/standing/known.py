@@ -3,23 +3,26 @@ ingredients' tags it knows.
 
 An entry with no `learned` is on its page from the start. Any other is written, onto `State.learned` with the day, after
 the first command (or the new game) that leaves its `learned` holding: a `when` on a beat or a trust band, read as a
-scene's is (`passing/beat_state.py`), or `Used(ingredient)`, true once making something has used that ingredient up
-(`State.used`, recorded by `make.py`). A written entry is never removed, whatever happens after.
+scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making something has used that ingredient up
+(`State.used`); or `Made(recipe)`, true once a `Make` of that recipe has been committed, stopped by a kept input or not
+(`State.tried`). `make.py` records both. A written entry is never removed, whatever happens after.
 
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used."""
 
 from dataclasses import replace
 
-from ..content import Ingredient, Used, When
+from ..content import Ingredient, Made, Used, When
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
 
 
-def _holds(state: State, learned: When | Used) -> bool:
+def _holds(state: State, learned: When | Used | Made) -> bool:
     if isinstance(learned, Used):
         return any(x == learned.ingredient for x, _ in state.used)
+    if isinstance(learned, Made):
+        return any(x == learned.recipe for x, _ in state.tried)
     return holds(state, learned)
 
 
@@ -37,6 +40,11 @@ def use(state: State, ingredients: tuple[str, ...]) -> State:
     seen = {x for x, _ in state.used}
     new = tuple((x, state.day) for x in dict.fromkeys(ingredients) if x not in seen)
     return replace(state, used=state.used + new) if new else state
+
+
+def tried(state: State, recipe: str) -> State:
+    """`state` with `recipe` recorded on `tried`, dated today, unless it is there already."""
+    return state if any(x == recipe for x, _ in state.tried) else replace(state, tried=(*state.tried, (recipe, state.day)))
 
 
 def tags_known(state: State, ingredient: Ingredient) -> bool:

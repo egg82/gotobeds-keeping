@@ -3,7 +3,7 @@
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import Content, Entry, Slot, State, Used, When, band
+from ..engine import Content, Entry, Made, Slot, State, Used, When, band
 from ..minigames import ring
 from .unthreadings import Unthreading
 from .problem import Problem
@@ -34,6 +34,9 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
         yield Problem(f"{where}.about.{kind}", "unknown_id")
     if isinstance(e.learned, Used):
         yield from _used(content, f"{where}.learned.used", e.learned.ingredient)
+    elif isinstance(e.learned, Made):
+        if all(r.id != e.learned.recipe for r in content.recipes):
+            yield Problem(f"{where}.learned.recipe", "unknown_id")
     elif isinstance(e.learned, When):
         yield from _when(content, cases, f"{where}.learned", e.learned)
     if e.closes is not None:

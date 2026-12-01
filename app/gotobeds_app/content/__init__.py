@@ -47,7 +47,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
   ingredient or villager; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
-  there for one that is kept or that no recipe takes; for a `learned` on a beat or trust, the `when` checks above as
+  there for one that is kept or that no recipe takes; for a `learned` on `recipe`, `unknown_id` at `.learned.recipe`
+  for no recipe (it cannot hold at the start: nothing has been made yet); for a `learned` on a beat or trust, the `when` checks above as
   for a scene (`unknown_id` at `.learned.beat` for no beat), and `holds_at_start` at `.learned.is[j]` for `unmet` or
   the band trust starts in, since that entry would be on the page from the start; `unknown_id` at `.closes` for no
   entry, `cannot_close` there unless the entry has a `learned` and closes an earlier guess or gap on the same page.
