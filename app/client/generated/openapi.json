@@ -4552,6 +4552,17 @@
                 "type": "null"
               }
             ]
+          },
+          "idle_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idle Hours"
           }
         },
         "type": "object",
@@ -4588,7 +4599,8 @@
           "assessor",
           "you",
           "opening",
-          "offered_wait"
+          "offered_wait",
+          "idle_hours"
         ],
         "title": "StateView"
       },

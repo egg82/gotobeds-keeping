@@ -2,9 +2,12 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs } from '../../src/counter/talk/choices';
+import { choiceSpecs, idleSpec } from '../../src/counter/talk/choices';
+import { talkFor } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
+import idleWait from './fixtures/idle/wait_result.json';
+import nightEmpty from './fixtures/night_empty_counter.json';
 import josiah from './fixtures/josiah_day_two.json';
 import walkScene from './fixtures/walk_scene.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
@@ -46,3 +49,17 @@ assert.equal(wilf.ledger[0]?.villager.name, 'Bryony Teale');
 assert.equal(dayText(wilf.ledger[0]!.due), 'Saturday 14 February');
 assert.equal(counterFrom((emptyCounter as CommandResult).state).visit, null);
 assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1, 'the commission stays on the wall with the counter empty');
+
+// Sitting in the front room: offered only with nobody at the counter, by the hours the API names, and what it says
+// comes back as the shop's own line, read like any reply.
+const idle = counterFrom((emptyCounter as CommandResult).state);
+assert.equal(idle.idleHours, 1);
+assert.deepEqual(idleSpec(idle.idleHours!), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
+assert.equal(bryony.idleHours, null, 'nobody sits by the window while Bryony waits at the counter');
+assert.equal(counterFrom(nightEmpty as StateView).idleHours, null, 'the back room at night offers no front-room wait');
+const waited = idleWait as CommandResult;
+assert.equal(waited.said.length, 1);
+assert.equal(waited.said[0]?.speaker.kind, 'shop');
+assert.equal(waited.state.hours_left, idle.slot.hoursLeft - 1, 'the hour is spent');
+assert.equal(waited.state.counter, null);
+assert.deepEqual(talkFor(null, waited.said.map((line) => ({ line, people: [] }))).items.map((i) => i.line.id), [waited.said[0]?.id]);

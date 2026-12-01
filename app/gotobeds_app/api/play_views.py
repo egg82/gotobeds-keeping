@@ -139,6 +139,9 @@ class StateView(BaseModel):
     offered_wait: OfferedWaitView | None
     """The wait the scene at the counter offers (`wait_for` with this `id`), when the rules allow it now; None
     otherwise."""
+    idle_hours: int | None
+    """The hours of the `wait` offered now, to sit in the front room with nobody at the counter (it says a vignette in
+    `CommandResult.said`); None when none is offered."""
 
 
 class CommandResult(BaseModel):
@@ -149,7 +152,7 @@ class CommandResult(BaseModel):
     said: list[LineView]
     """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line, a
     `terms`'s answer from the patron, a `make`
-    stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
+    stopped by a kept input's unchanged line in the shop's voice, a front-room `wait`'s vignette, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
@@ -187,7 +190,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      figure=engine.seen_post(state, world), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
-                     offered_wait=offered_wait(state, world))
+                     offered_wait=offered_wait(state, world),
+                     idle_hours=engine.IDLE_HOURS if engine.idles(state, world) else None)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:

@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from .counter import visits
 from .counter.ask import ask_terms, choose
+from .counter.idle import wait
 from .back_room.call import call_back
 from .back_room.forgetting import burn
 from .back_room.night import thread
@@ -18,7 +19,7 @@ from .end_slot import run_end_slot, settle
 from .make import make
 from .passing.dawn import dawn
 from .errors import Refused
-from .slots import enter, spend
+from .slots import enter
 from .standing.costs import walked_into_marsh
 from .standing.known import write
 from .standing.you import name_player
@@ -49,7 +50,7 @@ def apply(state: State, command: Command, world: World) -> State:
         raise Refused("walked_into_marsh")
     match command:
         case Wait(hours=hours):
-            after = spend(state, world, hours)
+            after = wait(state, world, hours)
         case EndSlot():
             after = run_end_slot(state, world)[1]
         case WaitFor(target=target):
