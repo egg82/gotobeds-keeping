@@ -274,9 +274,9 @@ and each subject's fate settles for good the first time the cord stops holding i
 hour of the night's sleep, pencilled with the plan, up to the case's hours; the solver holds those hours to the fewest a
 releasing needs, so a wasted hour shows. Whatever the plan, what is paid is the morning.
 
-- **Not built yet:** a casual visitor "just comes another day" (the same ruling). Nothing moves a visit to another day,
-  and dropping a trade visitor could break the supply guarantee ("Every shown number comes true"), so every visitor of
-  a slept-through morning comes that afternoon.
+- **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
+  afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
+  shown number comes true").
 
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
