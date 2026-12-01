@@ -14,7 +14,7 @@
   "village_names": [],
   "moon": "waning_gibbous",
   "season": "winter",
-  "weather": null,
+  "weather": "fog",
   "slot": "night",
   "slot_closed": false,
   "hours_left": 6,
@@ -166,7 +166,7 @@
      ],
      "closed": [],
      "season": "winter",
-     "weather": null
+     "weather": "fog"
     },
     "owes": null,
     "works": null,

@@ -6,7 +6,7 @@ from gotobeds_app.engine import Refused
 from gotobeds_app.minigames.diagnosis import check_case, winners
 
 from .threadings import check_threadings
-from .violation import CASE_SOLVES, Violation
+from ..violation import CASE_SOLVES, Violation
 
 
 def check_cases(library: Library) -> list[Violation]:

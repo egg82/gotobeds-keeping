@@ -15,7 +15,7 @@
  ],
  "moon": "waning_gibbous",
  "season": "harvest",
- "weather": null,
+ "weather": "fog",
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -78,7 +78,7 @@
     ],
     "closed": [],
     "season": "harvest",
-    "weather": null
+    "weather": "fog"
    },
    "is_due": true,
    "holds_through": {
@@ -100,7 +100,7 @@
     ],
     "closed": [],
     "season": "harvest",
-    "weather": null
+    "weather": "rain"
    },
    "renewal": {
     "threading": "kit_keeping",

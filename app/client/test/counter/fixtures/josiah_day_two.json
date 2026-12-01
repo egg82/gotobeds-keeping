@@ -12,7 +12,7 @@
   ],
   "moon": "waning_gibbous",
   "season": "winter",
-  "weather": "snow",
+  "weather": "fog",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -180,7 +180,7 @@
      ],
      "closed": [],
      "season": "winter",
-     "weather": null
+     "weather": "fog"
     },
     "owes": null,
     "works": null,

@@ -71,7 +71,7 @@
       "events": [],
       "closed": [],
       "season": "winter",
-      "weather": null
+      "weather": "fog"
      }
     ],
     "arrives": {
@@ -93,7 +93,7 @@
      ],
      "closed": [],
      "season": "winter",
-     "weather": "snow"
+     "weather": "fog"
     },
     "due": []
    },

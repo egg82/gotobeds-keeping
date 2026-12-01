@@ -16,7 +16,7 @@
     "events": [],
     "closed": [],
     "season": "winter",
-    "weather": null
+    "weather": "fog"
    },
    "arrivals": [
     {
@@ -71,7 +71,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": "snow"
+    "weather": "fog"
    },
    "arrivals": [
     {
@@ -132,7 +132,7 @@
     "events": [],
     "closed": [],
     "season": "winter",
-    "weather": "snow"
+    "weather": "fog"
    },
    "arrivals": [],
    "expected": []
@@ -159,7 +159,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": "snow"
+    "weather": "fog"
    },
    "rumours": [
     {
@@ -211,7 +211,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": "snow"
+    "weather": "fog"
    },
    "rumours": [
     {
@@ -257,7 +257,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": null
+    "weather": "fog"
    },
    "rumours": [
     {

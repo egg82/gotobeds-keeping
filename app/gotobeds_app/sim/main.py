@@ -8,10 +8,11 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 
 from .branches import check_branches
-from .cases import check_cases
+from .content.cases import check_cases
 from .players import PLAYERS
 from .report import LOG, print_branch, print_failure, print_not_checked, print_run
 from .run import Failure, play
+from .content.weather import check_weather
 
 
 def target_day(library: Library) -> int:
@@ -24,7 +25,7 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     printing as it goes."""
     target = days if days is not None else target_day(library)
     print_not_checked()
-    failures = [Failure(0, "cases", v, ()) for v in check_cases(library)]
+    failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
     for seed in range(1, seeds + 1):

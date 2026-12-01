@@ -30,7 +30,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": null
+    "weather": "fog"
    }
   }
  ],
@@ -51,7 +51,7 @@
   "events": [],
   "closed": [],
   "season": "winter",
-  "weather": null
+  "weather": "fog"
  },
  "lapses": [],
  "gives_way": [],

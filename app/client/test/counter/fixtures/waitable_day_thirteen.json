@@ -75,7 +75,7 @@
       ],
       "closed": [],
       "season": "winter",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 14,
@@ -88,7 +88,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 15,
@@ -101,7 +101,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      }
     ],
     "arrives": {
@@ -123,7 +123,7 @@
      ],
      "closed": [],
      "season": "thaw",
-     "weather": null
+     "weather": "fog"
     },
     "due": [
      {
@@ -166,7 +166,7 @@
       ],
       "closed": [],
       "season": "winter",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 14,
@@ -179,7 +179,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 15,
@@ -192,7 +192,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 16,
@@ -213,7 +213,7 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 17,
@@ -226,7 +226,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "snow"
      }
     ],
     "arrives": {
@@ -248,7 +248,7 @@
      ],
      "closed": [],
      "season": "thaw",
-     "weather": null
+     "weather": "snow"
     },
     "due": [
      {
@@ -291,7 +291,7 @@
       ],
       "closed": [],
       "season": "winter",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 14,
@@ -304,7 +304,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 15,
@@ -317,7 +317,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 16,
@@ -338,7 +338,7 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "fog"
      },
      {
       "day": 17,
@@ -351,7 +351,7 @@
       "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "snow"
      },
      {
       "day": 18,
@@ -372,7 +372,7 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "snow"
      },
      {
       "day": 19,
@@ -393,7 +393,7 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": null
+      "weather": "snow"
      }
     ],
     "arrives": {
@@ -415,7 +415,7 @@
      ],
      "closed": [],
      "season": "thaw",
-     "weather": null
+     "weather": "snow"
     },
     "due": [
      {

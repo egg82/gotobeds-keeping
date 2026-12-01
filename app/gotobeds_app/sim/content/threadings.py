@@ -5,7 +5,7 @@ from collections.abc import Mapping
 
 from gotobeds_app.minigames import ring
 
-from .violation import CASE_SOLVES, Violation
+from ..violation import CASE_SOLVES, Violation
 
 
 def _plays_guide(case: ring.Case, guide: ring.Guide) -> str | None:
