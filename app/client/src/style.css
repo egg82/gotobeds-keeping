@@ -21,6 +21,12 @@ html, body {
   font-synthesis: none;
 }
 
+/* Pixelify Sans draws "fi" and "fl" as a ligature that reads as "A" ("first" shows as "Arst"). The `font` shorthand
+   resets ligatures (and font-feature-settings) on every element that sets it, so only a universal !important rule holds. */
+*, *::before, *::after {
+  font-variant-ligatures: none !important;
+}
+
 #game {
   position: relative;
   min-height: 100vh;

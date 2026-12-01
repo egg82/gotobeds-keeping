@@ -20,6 +20,7 @@ import waitCarter from './fixtures/wait_for_carter_result.json';
 import waitLapse from './fixtures/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 import waitableThirteen from './fixtures/waitable_day_thirteen.json';
+import keptEel from '../make/fixtures/made_kept_eel.json';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const counterOf = (state: unknown) => counterFrom(state as StateView);
@@ -93,3 +94,14 @@ assert.deepEqual(refused, { kind: 'held', message: null });
 assert.equal(shopLine((waitCarter as CommandResult).passed), SHOP_LINES.one);
 assert.equal(shopLine((waitLapse as CommandResult).passed), SHOP_LINES.several);
 assert.notEqual(SHOP_LINES.one, SHOP_LINES.several);
+
+// A chapter skip's own shop line goes under the turning pages instead of playing as a reply; a villager's line stays a
+// reply. Shipped content cannot skip yet, so the captured carter wait carries a captured shop line in its `said`.
+const shopSaid = (keptEel as CommandResult).said.find((l) => l.speaker.kind === 'shop')!;
+const skipped = { ...(waitCarter as CommandResult), said: [shopSaid] };
+const skipStep = await play(counterOf(bryonyState), 'end_slot', {}, async () => json(skipped, 200));
+assert.ok(skipStep.kind === 'moved' && skipStep.replies.length === 0 && skipStep.passing.length === 1);
+assert.equal(shopLine(skipStep.passed, skipStep.passing), shopSaid.spans.map((s) => s.text).join(''));
+// With no days passed, the same shop line is an ordinary reply (the kept eel at the mortar).
+const madeStep = await play(counterOf(bryonyState), 'make', { recipe: 'salt_eel' }, async () => json(keptEel, 200));
+assert.ok(madeStep.kind === 'moved' && madeStep.replies.length === 1 && madeStep.passing.length === 0);
