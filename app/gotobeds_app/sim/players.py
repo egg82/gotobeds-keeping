@@ -16,7 +16,7 @@ from gotobeds_app.engine import (
     TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
     Thread, Terms, Trade, Unthread, Visit, terms_offered,
     Wait, WaitFor, World, call_work, counter, forget_work, holds_through, makeable, night_work, offers, recipe_for,
-    release_work, renewals, sourceable, waitable, YEARS_LIMIT, years_spent,
+    release_work, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
@@ -174,13 +174,10 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
 
 def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
     """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make of a
-    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`. A working whose listed
-    years would walk the shopkeeper into the marsh is left to lapse: its price is named before it is paid."""
-    def ok(refused: str | None, years: int = 0) -> bool:
-        return refused is None and years_spent(state) + years < YEARS_LIMIT
-    ready = {w.visit for w in (*night_work(state, world), *call_work(state, world)) if ok(w.refused, w.years)}
-    ready |= {w.visit for w in (*release_work(state, world), *forget_work(state, world)) if ok(w.refused)}
-    ready = (ready - avoid) | {r.ring for r in renewals(state, world) if ok(r.refused, r.years)}
+    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`."""
+    listed = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
+    ready = {w.visit for w in listed if w.refused is None} - avoid
+    ready |= {r.ring for r in renewals(state, world) if r.refused is None}
     thread = next((t for t in threads(state, library, world, holding_only=True)
                    if (t.ring if isinstance(t, Renew) else t.visit) in ready), None)
     if thread is not None:
