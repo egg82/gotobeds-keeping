@@ -29,3 +29,4 @@ def test_it_survives_every_day_and_the_game_still_skips_to_the_next_played_day()
     assert after.day == LATER and [h.ring for h in after.wall] == ["r"] and after.released == ()
     assert preview_end_slot(night_of(hung_and_clear(w), 1), w).lapses == ()
 
+
