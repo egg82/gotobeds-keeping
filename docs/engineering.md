@@ -37,7 +37,8 @@ During a deploy the old and new builds answer at once and the gateway balances p
 its build in a header, the page loads only its own build's bundle, a save is written by one request at a time and only
 forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
 
-Test fixtures name sites `site-a` and `site-b`, never a real one.
+Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
+the running API (`app/client/test/counter/fixtures/`), never shapes written by hand.
 
 ## The pipeline
 
