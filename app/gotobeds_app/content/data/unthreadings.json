@@ -9,7 +9,7 @@
       {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."},
       {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."}
     ],
-    "subjects": [{"id": "ferryman", "name": "The ferryman"}],
+    "subjects": [{"id": "ferryman", "name": "the ferryman"}],
     "frees": ["ferryman"],
     "hours": 2,
     "outcome": "ferryman_freed"
@@ -24,7 +24,7 @@
       {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."},
       {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."}
     ],
-    "subjects": [{"id": "almswoman", "name": "The almswoman"}],
+    "subjects": [{"id": "almswoman", "name": "the almswoman"}],
     "frees": ["almswoman"],
     "hours": 2,
     "outcome": "almswoman_freed"
@@ -39,7 +39,7 @@
       {"id": "lead", "name": "Lead token", "kind": "lead", "rule": "Quiets the charms beside it, so they do nothing."},
       {"id": "bit", "name": "Bridle bit", "kind": "hold", "rule": "Holds what the charms beside it name."}
     ],
-    "subjects": [{"id": "girl", "name": "The miller's girl"}],
+    "subjects": [{"id": "girl", "name": "the miller's girl"}],
     "frees": ["girl"],
     "hours": 2,
     "outcome": "girl_freed"
