@@ -171,19 +171,19 @@
   {"id": "coat_wont_dry", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The coat won't come inside, so you build a fire in the yard and hang it over the flames. By noon the fire is ash, and the coat is as cold as when she brought it."},
   {"id": "coat_wont_burn", "speaker": "shop", "mood": "worried", "source": "bible", "text": "Lettice lays the coat on a fire in your yard herself. The flames part around it, and when they die down it is lying there whole and cold."},
   {"id": "wat_sedge_gone", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Mother Sedge has gone into the fen. Josiah found her door standing open on Tuesday, with her shawl on its hook and the fire still in."},
-  {"id": "wat_sedge_three", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "She had three keepings in Coldhythe falling due between today and Sunday, and nobody there will go near them. I took the rings off her wall and brought them down on Josiah's cart."},
+  {"id": "wat_sedge_three", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "She had three keepings in Coldhythe falling due by Thursday, and nobody there will go near them. I took the rings off her wall and brought them down on Josiah's cart."},
   {"id": "wat_sedge_ferryman", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "The first is the ferryman at Coldhythe staithe, and his fell due today. His heart is worn through, and "},
+    {"text": "The first is the ferryman at Coldhythe staithe, and his is due Sunday. His heart is worn through, and "},
     {"text": "he went to her himself and asked for it", "points_at": [{"kind": "feature", "id": "ferry_asked"}]},
     {"text": ", so he could see his grandson learn the crossing."}
   ]},
   {"id": "wat_sedge_almswoman", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Tomorrow's is an old woman in the almshouse there. "},
+    {"text": "Tuesday's is an old woman in the almshouse there. "},
     {"text": "Her nephew paid for it every spring, and he collects her bread money from the parish every week", "points_at": [{"kind": "feature", "id": "alms_for_her"}]},
     {"text": ". She hasn't known who he is for three winters."}
   ]},
   {"id": "wat_sedge_girl", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [
-    {"text": "Sunday's is the miller's girl. "},
+    {"text": "Thursday's is the miller's girl. "},
     {"text": "She had the wasting fever at Martinmas, and it would be back in her inside a week", "points_at": [{"kind": "feature", "id": "girl_fever"}]},
     {"text": "."}
   ]},
