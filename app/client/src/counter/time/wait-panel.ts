@@ -1,7 +1,7 @@
 // The "wait for" part of the calendar sheet: a row per event the rules allow, and for the one picked the preview (the
-// days that pass, what lapses) before the button that commits it. A wait the rules refuse is drawn dead: it shakes, silent.
+// days that pass, what lapses) before the button that commits it. A wait the rules refuse is never offered.
 import { dayText } from '../facts';
-import { el, inert } from '../dom';
+import { el } from '../dom';
 import type { LedgerView } from '../../api';
 import type { Send } from '../talk/choices';
 import { lapseText, passText, type Option } from './waits';
@@ -15,7 +15,6 @@ function list(doc: Document, heading: string, rows: string[]): HTMLElement {
 function detail(doc: Document, option: Option, ledger: LedgerView[], send: Send, back: () => void): HTMLElement {
   const preview = option.preview;
   const box = el(doc, 'div', 'wait-detail');
-  if (preview === null) return box;
   box.append(el(doc, 'b', 'wait-title', `${option.label} · ${dayText(preview.arrives)}`), list(doc, 'Days that pass', passText(preview)));
   const lapses = lapseText(preview, ledger);
   box.append(lapses.length > 0 ? list(doc, 'Lapses', lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
@@ -31,7 +30,6 @@ function detail(doc: Document, option: Option, ledger: LedgerView[], send: Send,
 
 function row(doc: Document, option: Option, open: () => void): HTMLButtonElement {
   const preview = option.preview;
-  if (preview === null) return inert(doc, 'obj wait-row', el(doc, 'b', '', option.label));
   const button = el(doc, 'button', 'obj wait-row', el(doc, 'b', '', option.label), el(doc, 'span', 'when', dayText(preview.arrives)));
   button.type = 'button';
   button.addEventListener('click', open);

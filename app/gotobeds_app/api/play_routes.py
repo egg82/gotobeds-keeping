@@ -1,4 +1,4 @@
-"""Playing a save: its state, one command at a time, and a read-only preview of a wait. The engine decides; the page
+"""Playing a save: its state, one command at a time, and read-only previews of ending a slot and of waits. The engine decides; the page
 sends what the player did and draws what comes back (docs/engineering.md, "Shape: API first, one image, pods split by
 what scales").
 
@@ -17,6 +17,7 @@ from .day_views import day_view
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
 from .save_views import replayed
+from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, waitables_view
 from .session import Account, Svc
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -44,6 +45,24 @@ def get_wait_preview(save_id: int, target: str, account: Account, svc: Svc) -> W
         raise NotFound()
     state = replayed(svc.saves.load(account, save_id), svc.world)
     return preview_view(engine.preview_wait(state, svc.world, target))
+
+
+@router.get("/saves/{save_id}/end-slot-preview", response_model=EndSlotPreviewView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_end_slot_preview(save_id: int, account: Account, svc: Svc) -> EndSlotPreviewView:
+    """What an `end_slot` command would let go and where it lands, from the save's current state. Never refused."""
+    if account is None:
+        raise NotFound()
+    return end_slot_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+
+
+@router.get("/saves/{save_id}/waitable", response_model=WaitablesView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_waitable(save_id: int, account: Account, svc: Svc) -> WaitablesView:
+    """Every feast and event a `wait_for` could name from the save's current state, each with its preview or why not."""
+    if account is None:
+        raise NotFound()
+    return waitables_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

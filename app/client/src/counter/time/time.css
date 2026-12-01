@@ -8,6 +8,7 @@
 .wait-detail { display: grid; gap: .6em; }
 .wait-title, .sheet-title { font-weight: 400; font-size: 1.15em; }
 .wait-list ul, .let-go { list-style: none; margin: 0; padding: 0; display: grid; gap: .2em; }
+.let-go-said { display: grid; gap: .6em; }
 .wait-none { margin: 0; color: var(--g4); }
 .wait-foot { display: flex; gap: calc(var(--u) * 3px); justify-content: flex-end; flex-wrap: wrap; }
 .wait-foot .obj { min-width: 7em; }

@@ -54,6 +54,13 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `visits.py`
   gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same
   code.
+- `preview_end_slot(state, world) -> EndSlotPreview` says what `EndSlot()` would do and changes nothing (`end_slot.py`):
+  `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a
+  deadline opens a commission due on `due`; any other visit leaves; a scene goes unseen), `hours_unspent` the hours
+  left, `next_slot` and `arrives` (the `DayFacts` of the day entered), and `lapses` (after the night only) the `Due`s
+  of the commissions that resolve to `"none"` as the day turns. `apply` of `EndSlot` takes its slot and day from it.
+- `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
+  preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
   raise it.
 - `replay(seed, commands, calendar) -> State`: `new_game` then `apply` of each, in order; `Refused` if any is refused.
@@ -98,10 +105,11 @@ from .play import Refused, apply, new_game, replay
 from .state import Open, State
 from .visits import TRADE_HOURS, counter
 from .world import NO_CONTENT, Diagnosis, World
+from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",

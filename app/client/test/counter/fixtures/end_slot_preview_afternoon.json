@@ -1,0 +1,21 @@
+{
+ "ahead": [],
+ "hours_unspent": 4,
+ "next_slot": "night",
+ "arrives": {
+  "day": 1,
+  "month": 2,
+  "day_of_month": 2,
+  "weekday": "monday",
+  "feast": {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "hour": null
+  },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "events": [],
+  "closed": []
+ },
+ "lapses": []
+}

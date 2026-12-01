@@ -1,20 +1,28 @@
-// What ending the slot lets go, read from the counter the state came back with. The api has no preview for it, so this
-// only says what the beat at the counter and the slot's hours already show.
-import type { Counter } from '../facts';
+// What ending the slot lets go, drawn from the API's preview: each beat still ahead by what letting it go does, the hours
+// left unspent, and what lapses as the day turns. The page states what the preview says and works nothing out.
+import type { AheadView, EndSlotPreviewView } from '../../api';
+import { dayText } from '../facts';
 
-function names(counter: Counter): string {
-  return (counter.visit?.who ?? []).map((p) => p.name).join(' and ');
+function names(beat: AheadView): string {
+  return beat.who.map((p) => p.name).join(' and ');
 }
 
-export function letGoLines(counter: Counter): string[] {
-  const lines: string[] = [];
-  const visit = counter.visit;
-  if (visit === null) lines.push('No one is at the counter.');
-  else if (visit.kind === 'diagnosis') lines.push(`${names(counter)} leaves. The case goes to the wall as a commission.`);
-  else if (visit.kind === 'trade') lines.push(`${names(counter)} leaves, and the trade goes with them.`);
-  else lines.push(`The scene with ${names(counter)} goes unread.`);
-  const hours = counter.slot.hoursLeft;
-  if (!counter.slot.closed && hours > 0) lines.push(`${hours} ${hours === 1 ? 'hour goes' : 'hours go'} unspent.`);
-  if (counter.slot.id === 'night') lines.push('The day ends and the next begins.');
+function aheadLine(beat: AheadView): string {
+  if (beat.effect === 'commission' && beat.due !== null) return `${names(beat)} leaves. The case goes to the wall as a commission, due ${dayText(beat.due)}.`;
+  if (beat.effect === 'unseen') return `The scene with ${names(beat)} goes unread.`;
+  return beat.kind === 'trade' ? `${names(beat)} leaves, and the trade goes with them.` : `${names(beat)} leaves.`;
+}
+
+export function letGoLines(preview: EndSlotPreviewView): string[] {
+  const lines = preview.ahead.map(aheadLine);
+  if (lines.length === 0) lines.push('No one is at the counter.');
+  const hours = preview.hours_unspent;
+  if (hours > 0) lines.push(`${hours} ${hours === 1 ? 'hour goes' : 'hours go'} unspent.`);
+  if (preview.next_slot === 'morning') lines.push('The day ends and the next begins.');
   return lines;
+}
+
+/** What lapses as the day turns: the villager and the day the commission was due. */
+export function lapseLines(preview: EndSlotPreviewView): string[] {
+  return preview.lapses.map((entry) => `${entry.villager.name} · due ${dayText(entry.due)}`);
 }

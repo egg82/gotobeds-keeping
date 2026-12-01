@@ -1,28 +1,20 @@
-// The waits the calendar offers and what each would do. Which days pass and what lapses are the API's preview, drawn
-// as it came; the page only knows the ids it may ask about and keeps a wait it was refused out of reach.
-import { getWaitPreview, type WaitPreviewView } from '../../api';
+// The waits the calendar offers and what each would do. Which feasts and events can be waited for, their names, which days
+// pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
+// worded").
+import { getWaitable, type LedgerView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
-import type { LedgerView } from '../../api';
 
-/** The village events a wait can run to, by the id the calendar knows them by. */
-export const WAITS: ReadonlyArray<{ id: string; label: string }> = [
-  { id: 'carter', label: 'The carter' },
-  { id: 'cobb', label: 'Cobb' },
-  { id: 'chalk', label: 'The chalk' },
-];
-
-/** `preview` is null when the rules refuse the wait now (or the api could not say): it cannot be offered. */
 export interface Option {
   id: string;
   label: string;
-  preview: WaitPreviewView | null;
+  preview: WaitPreviewView;
 }
 
+/** The waits that can be had now, in the API's order; none when the api cannot be reached. */
 export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch): Promise<Option[]> {
-  return Promise.all(WAITS.map(async (wait): Promise<Option> => {
-    const got = await getWaitPreview(saveId, wait.id, fetcher);
-    return { ...wait, preview: got.kind === 'ok' ? got.preview : null };
-  }));
+  const got = await getWaitable(saveId, fetcher);
+  if (!got.ok) return [];
+  return got.value.flatMap((w): Option[] => (w.preview === null ? [] : [{ id: w.id, label: w.name, preview: w.preview }]));
 }
 
 /** The days a wait passes, as the calendar names them. */

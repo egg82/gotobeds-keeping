@@ -189,6 +189,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/end-slot-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get End Slot Preview
+         * @description What an `end_slot` command would let go and where it lands, from the save's current state. Never refused.
+         */
+        get: operations["get_end_slot_preview_api_saves__save_id__end_slot_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/saves/{save_id}/waitable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Waitable
+         * @description Every feast and event a `wait_for` could name from the save's current state, each with its preview or why not.
+         */
+        get: operations["get_waitable_api_saves__save_id__waitable_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -227,6 +267,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AheadView
+         * @description A beat still ahead in the slot, and what letting it go does.
+         */
+        AheadView: {
+            /** Beat */
+            beat: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "diagnosis" | "trade" | "scene";
+            /**
+             * Effect
+             * @enum {string}
+             */
+            effect: "commission" | "leaves" | "unseen";
+            /** Who */
+            who: components["schemas"]["PersonView"][];
+            due: components["schemas"]["DayView"] | null;
+        };
         /**
          * CaseView
          * @description One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so
@@ -336,6 +397,24 @@ export interface components {
             kind: string;
             /** Ref */
             ref: string;
+        };
+        /**
+         * EndSlotPreviewView
+         * @description What an `end_slot` command would do, exactly.
+         */
+        EndSlotPreviewView: {
+            /** Ahead */
+            ahead: components["schemas"]["AheadView"][];
+            /** Hours Unspent */
+            hours_unspent: number;
+            /**
+             * Next Slot
+             * @enum {string}
+             */
+            next_slot: "morning" | "afternoon" | "night";
+            arrives: components["schemas"]["DayView"];
+            /** Lapses */
+            lapses: components["schemas"]["LedgerView"][];
         };
         /** ErrorBody */
         ErrorBody: {
@@ -607,6 +686,29 @@ export interface components {
             arrives: components["schemas"]["DayView"];
             /** Due */
             due: components["schemas"]["DueView"][];
+        };
+        /**
+         * WaitableView
+         * @description A feast or event a `wait_for` could name.
+         */
+        WaitableView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "feast" | "event";
+            preview: components["schemas"]["WaitPreviewView"] | null;
+            /** Refused */
+            refused: string | null;
+        };
+        /** WaitablesView */
+        WaitablesView: {
+            /** Items */
+            items: components["schemas"]["WaitableView"][];
         };
     };
     responses: never;
@@ -1118,6 +1220,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_end_slot_preview_api_saves__save_id__end_slot_preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EndSlotPreviewView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_waitable_api_saves__save_id__waitable_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WaitablesView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
             /** @description Service Unavailable */

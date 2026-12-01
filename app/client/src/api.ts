@@ -14,6 +14,9 @@ export type CommandResult = components['schemas']['CommandResult'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type DueView = components['schemas']['DueView'];
 export type CaseView = components['schemas']['CaseView'];
+export type AheadView = components['schemas']['AheadView'];
+export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
+export type WaitableView = components['schemas']['WaitableView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome. */
 export type Answer<T> = { ok: true; value: T } | { ok: false };
@@ -82,16 +85,13 @@ export async function postCommand(
   }
 }
 
-/** What a wait to `target` would do, or why it cannot be had: the rules' refusal code, or the api unreachable. */
-export type Previewed = { kind: 'ok'; preview: WaitPreviewView } | { kind: 'refused'; code: string } | { kind: 'down' };
+/** What ending the slot would let go and where it lands: the beats ahead, the hours, and what lapses as the day turns. */
+export function getEndSlotPreview(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<EndSlotPreviewView>> {
+  return call(fetcher, `/api/saves/${saveId}/end-slot-preview`);
+}
 
-export async function getWaitPreview(saveId: number, target: string, fetcher: typeof fetch = fetch): Promise<Previewed> {
-  try {
-    const response = await fetcher(`/api/saves/${saveId}/wait-preview?target=${encodeURIComponent(target)}`, { cache: 'no-store', credentials: 'same-origin' });
-    if (response.ok) return { kind: 'ok', preview: (await response.json()) as WaitPreviewView };
-    if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
-    return { kind: 'down' };
-  } catch {
-    return { kind: 'down' };
-  }
+/** Every feast and event a wait could name now, in the calendar's order, each with its preview or the rules' refusal. */
+export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {
+  const answer = await call<components['schemas']['WaitablesView']>(fetcher, `/api/saves/${saveId}/waitable`);
+  return answer.ok ? { ok: true, value: answer.value.items } : { ok: false };
 }

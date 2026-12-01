@@ -5,7 +5,8 @@ from dataclasses import replace
 
 from . import visits
 from .commands import Command, EndSlot, Next, Serve, Trade, Wait, WaitFor
-from .day import ORDER, Slot
+from .day import Slot
+from .end_slot import preview_end_slot
 from .errors import Refused
 from .slots import enter, spend
 from .state import State
@@ -20,11 +21,9 @@ def new_game(seed: int, world: World) -> State:
 
 
 def _end_slot(state: State, world: World) -> State:
-    state = visits.let_go_slot(state, world)
-    i = ORDER.index(state.slot)
-    if i + 1 < len(ORDER):
-        return enter(state, world.calendar, state.day, ORDER[i + 1])
-    return visits.expire(enter(state, world.calendar, state.day + 1, ORDER[0]))
+    preview = preview_end_slot(state, world)
+    entered = enter(visits.let_go_slot(state, world), world.calendar, preview.arrives.day, preview.next_slot)
+    return visits.expire(entered) if preview.arrives.day > state.day else entered
 
 
 def _wait_for(state: State, world: World, target: str) -> State:

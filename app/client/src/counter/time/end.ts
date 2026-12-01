@@ -1,21 +1,32 @@
-// The confirmation before a slot ends: what it lets go, then the one button that does it. "Not yet" is first in reach and
-// takes the focus, so a stray Enter keeps the slot.
+// The confirmation before a slot ends: what it lets go and what lapses, as the API's preview says, then the one button
+// that does it. "Not yet" is first in reach and takes the focus, so a stray Enter keeps the slot.
+import { getEndSlotPreview } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
-import { letGoLines } from './letgo';
+import { lapseLines, letGoLines } from './letgo';
+
+function list(doc: Document, className: string, rows: string[], heading?: string): HTMLElement {
+  const box = el(doc, 'div', className);
+  if (heading !== undefined) box.append(el(doc, 'b', 'k', heading));
+  box.append(el(doc, 'ul', 'let-go', ...rows.map((row) => el(doc, 'li', '', row))));
+  return box;
+}
 
 export class EndSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
+  private open = false;
 
-  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly send: Send) {}
+  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly send: Send,
+    private readonly fetcher: typeof fetch = fetch) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
     const slot = this.counter.slot.label.toLowerCase();
+    this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = el(doc, 'button', 'obj', 'Not yet');
@@ -24,14 +35,25 @@ export class EndSheet implements PageState {
     const end = el(doc, 'button', 'obj end-go', `End ${slot}`);
     end.type = 'button';
     end.addEventListener('click', () => this.send('end_slot', {}, end));
-    const lines = el(doc, 'ul', 'let-go', ...letGoLines(this.counter).map((line) => el(doc, 'li', '', line)));
-    layer.append(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', `End the ${slot}?`), lines, el(doc, 'div', 'wait-foot', keep, end)));
+    const said = el(doc, 'div', 'let-go-said');
+    layer.append(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', `End the ${slot}?`), said, el(doc, 'div', 'wait-foot', keep, end)));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     keep.focus();
+    void this.say(doc, said);
+  }
+
+  /** The lines appear once the preview is known; if the api cannot say, the sheet says nothing and the button still works. */
+  private async say(doc: Document, into: HTMLElement): Promise<void> {
+    const got = await getEndSlotPreview(this.counter.saveId, this.fetcher);
+    if (!this.open || !got.ok) return;
+    into.append(list(doc, 'let-go-ahead', letGoLines(got.value)));
+    const lapses = lapseLines(got.value);
+    if (lapses.length > 0) into.append(list(doc, 'wait-list', lapses, 'Lapses'));
   }
 
   exit(): void {
+    this.open = false;
     if (this.onKey !== undefined) document.removeEventListener('keydown', this.onKey);
   }
 }
