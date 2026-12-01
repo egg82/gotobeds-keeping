@@ -15,7 +15,7 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
     """What `after` newly pins that `state` did not: a ledger entry, or a ring hung or renewed (new, or its `due` changed)."""
     found: list[Violation] = []
     def shut(day: int, slot: Slot) -> bool:
-        return is_shut(after, world.calendar, day, slot)
+        return is_shut(after, world, day, slot)
     visits = {v.id: v for v in world.content.visits}
     known = {o.visit for o in state.ledger}
     for o in after.ledger:

@@ -69,7 +69,7 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")
-    after = take(spend(state, world.calendar, hours_now(state, recipe)), recipe.inputs)
+    after = take(spend(state, world, hours_now(state, recipe)), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
     after = tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id)
     if stopped(world, recipe):

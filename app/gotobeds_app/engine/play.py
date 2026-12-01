@@ -31,12 +31,12 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
-    return write(settle(enter(start, world.calendar, 1, Slot.MORNING), world), world)
+    return write(settle(enter(start, world, 1, Slot.MORNING), world), world)
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
     arrival = preview_wait(state, world, target).arrives.day
-    return dawn(enter(visits.let_go_day(state, world), world.calendar, arrival, Slot.MORNING), world)
+    return dawn(enter(visits.let_go_day(state, world), world, arrival, Slot.MORNING), world)
 
 
 def apply(state: State, command: Command, world: World) -> State:
@@ -47,7 +47,7 @@ def apply(state: State, command: Command, world: World) -> State:
         raise Refused("walked_into_marsh")
     match command:
         case Wait(hours=hours):
-            after = spend(state, world.calendar, hours)
+            after = spend(state, world, hours)
         case EndSlot():
             after = run_end_slot(state, world)[1]
         case WaitFor(target=target):

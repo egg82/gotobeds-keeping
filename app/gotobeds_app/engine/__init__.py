@@ -127,7 +127,7 @@ A serve whose reply names `releases` leaves the visit owed a releasing of that u
 `Unthread(visit, charms)` does it at night, playing the case as the world's `Release` (`back_room/release.py`;
 `release_work(state, world)` lists what is owed, with the morning it sleeps through and the beats that come later). A
 releasing costs the next morning: `State.slept` records it, `State.asleep(day, slot)` reads it, and
-`is_shut(state, calendar, day, slot)` is whether any slot is open to the player, calendar and sleep together
+`is_shut(state, world, day, slot)` is whether any slot is open to the player, calendar and sleep together
 (`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/visits.py`);
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
 off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.

@@ -251,7 +251,7 @@ def trade(state: State, world: World, command: Trade) -> State:
     visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
         raise Refused("not_here")
-    after = spend(state, world.calendar, TRADE_HOURS)
+    after = spend(state, world, TRADE_HOURS)
     price = next((r for r in visit.wants if state.held(r) > 0), None)
     if price is None:
         raise Refused("not_in_stock")
