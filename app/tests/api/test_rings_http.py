@@ -7,13 +7,13 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from tests.api.seeded import seed
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
-WORLD = load_content().world()
+WORLD = shipped().world()
 MICHAELMAS = WORLD.calendar.next_start(1, "michaelmas") or 0
 LAST_PLAYED = max(d.day for d in WORLD.content.days.played if d.day < MICHAELMAS)
 """The last played day before Michaelmas: a wait never passes one."""

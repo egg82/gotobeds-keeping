@@ -2,12 +2,12 @@
 to make Maud sleep; the chart shows she is kept, so the real answer is a releasing, the first, worked at night through
 its guided First and paid in the next morning's sleep. Wilf's eels die the week after, only if she was released."""
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import EndSlot, Next, Serve, State, Unthread, World, apply, counter, new_game, release_work, trust
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring.unthread import Take
 
-LIB = load_content()
+LIB = shipped()
 VISIT = "abner_maud_sleep"
 RELEASE = "maud_nights"
 

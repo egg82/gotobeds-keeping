@@ -6,13 +6,13 @@ from functools import cache
 
 import pytest
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     Choose, EndSlot, Next, Refused, Serve, State, Terms, Thread, World, apply, counter, from_wire, last_kind, new_game,
     tags_known, terms_offered, to_wire,
 )
 
-LIB = load_content()
+LIB = shipped()
 WAT = "wat_kit_renewal"
 RENEW = Serve(WAT, "keeping_slack", "renew")
 KIT_RING = ("tooth", "bit", "grass")

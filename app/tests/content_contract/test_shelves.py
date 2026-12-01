@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.api.views.front import shelves_view
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import ContentFormatError, new_game
 from gotobeds_app.engine.content.shelves import Jar, Shelf, shelves_from_data
@@ -42,7 +42,7 @@ def test_the_format_refuses_a_shelf_it_cannot_honour(over: dict[str, Any], where
 
 
 def test_a_clue_naming_no_line_is_caught_and_a_shipped_clue_line_counts_as_heard() -> None:
-    library = load_content()
+    library = shipped()
     content = library.content
     assert check_content(content, library.calendar, library.cases) == ()
     ebba = next(s for s in content.shelves if s.clue)
@@ -53,7 +53,7 @@ def test_a_clue_naming_no_line_is_caught_and_a_shipped_clue_line_counts_as_heard
 
 
 def test_the_view_lists_jars_as_found_with_their_marks_and_a_clue_only_where_one_is_held() -> None:
-    library = load_content()
+    library = shipped()
     content = library.content
     views = shelves_view(new_game(1, library.world()), content)
     for view, s in zip(views, content.shelves, strict=True):

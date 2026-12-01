@@ -2,10 +2,10 @@
 line with its day, the sheet pinned from then on, and the shopkeeper's line last and blank."""
 from gotobeds_app import engine
 from gotobeds_app.api.views.blank_list import blank_list_view
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 
 

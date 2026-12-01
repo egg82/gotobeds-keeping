@@ -3,14 +3,14 @@ she finishes asking, the player may let her finish or ask for it themself. Eithe
 for the usual years; only who asked differs, and that is recorded."""
 import pytest
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     Choose, EndSlot, Next, Refused, Serve, State, Terms, Thread, World, apply, counter, never_asked, new_game, night_work,
     years_spent,
 )
 from gotobeds_app.minigames.ring import check_case, winners
 
-LIB = load_content()
+LIB = shipped()
 VISIT = "bryony_keep_gran"
 
 

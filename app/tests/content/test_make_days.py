@@ -4,9 +4,9 @@ afternoon leaves it as it was."""
 import pytest
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 
-WORLD = load_content().world()
+WORLD = shipped().world()
 SLEEP_TEA = engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea")
 
 

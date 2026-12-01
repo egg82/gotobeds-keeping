@@ -5,7 +5,8 @@ visit lets her keep changing or, if he was failed, sends her back to the water."
 from collections.abc import Mapping
 from functools import cache
 
-from gotobeds_app.content import Library, load_content
+from gotobeds_app.content import Library
+from gotobeds_app.services import shipped
 from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import EndSlot, Hung, Next, Serve, State, Unthread, World, apply, counter, new_game, release_work
 from gotobeds_app.minigames.ring import unthread
@@ -14,7 +15,7 @@ from gotobeds_app.sim import play
 
 @cache
 def lib() -> Library:
-    return load_content()
+    return shipped()
 
 
 def _condition(visit: str, remedy: str) -> str:
