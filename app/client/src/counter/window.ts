@@ -1,8 +1,10 @@
 // The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
-// day or dusk backdrop follow the hour (room/hour.ts), never the wall clock.
+// day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours, the weather and the
+// sill's piece follow the calendar's season and weather (room/season.ts).
 import { el } from './dom';
 import { sprite } from './art';
 import type { Hour } from './room/hour';
+import { propId, sillOf, weathered, type Sky } from './room/season';
 import { depths, type Depth } from './room/view';
 
 function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
@@ -17,19 +19,24 @@ function band(doc: Document, depth: Depth): HTMLElement {
   return node;
 }
 
-function layer(doc: Document, depth: Depth): HTMLElement[] {
-  const props = depth.props.map((p) => placed(sprite(doc, 'scenery', p.id, 'prop', 'var(--ps)'), { b: depth.bottom, dx: p.side * (depth.edge + p.out), s: depth.scale }));
+function layer(doc: Document, depth: Depth, sky: Sky): HTMLElement[] {
+  const props = depth.props.map((p) => placed(sprite(doc, 'scenery', propId(p.id, sky), 'prop', 'var(--ps)'), { b: depth.bottom, dx: p.side * (depth.edge + p.out), s: depth.scale }));
   const post = placed(sprite(doc, 'scenery', 'post', 'post', 'var(--ps)'), { b: depth.bottom, edge: depth.edge, s: depth.scale });
   return [band(doc, depth), ...props, post];
 }
 
-export function drawWindow(doc: Document, hour: Hour): HTMLElement {
+export function drawWindow(doc: Document, hour: Hour, sky: Sky): HTMLElement {
   const view = el(doc, 'span', hour.dusk ? 'view dusk' : 'view', el(doc, 'span', 'bd'));
-  view.style.setProperty('--fog', String(hour.fog));
-  view.style.setProperty('--light', String(hour.light));
-  for (const depth of depths()) view.append(...layer(doc, depth));
+  const air = weathered(hour.fog, hour.light, sky);
+  view.style.setProperty('--fog', String(air.fog));
+  view.style.setProperty('--light', String(air.light));
+  for (const depth of depths()) view.append(...layer(doc, depth, sky));
   const win = el(doc, 'div', 'win', view, sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
+  const sill = sillOf(sky);
+  if (sill !== null) win.append(sprite(doc, 'scenery', sill, 'sill grade', 'var(--vk)'));
   win.dataset['stage'] = String(hour.stage);
+  win.dataset['season'] = sky.season ?? '';
+  win.dataset['weather'] = sky.weather ?? '';
   win.setAttribute('role', 'img');
   win.setAttribute('aria-label', 'The window, onto the fen');
   return win;

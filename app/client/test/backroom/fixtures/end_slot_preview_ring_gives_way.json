@@ -19,7 +19,9 @@
     "hour": null
    }
   ],
-  "closed": []
+  "closed": [],
+  "season": "harvest",
+  "weather": null
  },
  "lapses": [],
  "gives_way": [
@@ -52,7 +54,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "is_due": true,
    "holds_through": {
@@ -72,7 +76,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "renewal": {
     "threading": "kit_keeping",

@@ -11,6 +11,8 @@
    "Carter"
   ],
   "moon": "waning_gibbous",
+  "season": "winter",
+  "weather": "snow",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -176,7 +178,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": null
     },
     "owes": null,
     "works": null,
@@ -279,7 +283,9 @@
    "village_names": [],
    "moon": "waning_gibbous",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "winter",
+   "weather": null
   }
  ],
  "said": [],

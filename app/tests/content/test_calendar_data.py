@@ -75,3 +75,13 @@ def test_a_malformed_file_raises_a_format_error(tmp_path: Path) -> None:
     bad.write_text('{"first_day": "2026-02-02"}', encoding="utf-8")
     with pytest.raises(engine.CalendarFormatError):
         load_calendar(bad)
+
+
+def test_the_four_seasons_turn_in_order_and_the_first_day_is_winter() -> None:
+    days = [1, day_of(2, 14), day_of(2, 15), day_of(4, 14), day_of(4, 15), day_of(7, 31), day_of(8, 1), day_of(11, 30), day_of(12, 1)]
+    assert [CAL.facts(d).season for d in days] == ["winter", "winter", "thaw", "thaw", "green", "green", "harvest", "harvest", "winter"]
+
+
+def test_every_weather_the_data_lists_falls_on_some_day_of_the_year() -> None:
+    seen = {CAL.facts(d).weather for d in range(1, 366)}
+    assert {"snow", "fog", "rain", None} <= seen

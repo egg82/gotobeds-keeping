@@ -481,6 +481,10 @@ export interface components {
             events: components["schemas"]["MarkView"][];
             /** Closed */
             closed: string[];
+            /** Season */
+            season: string | null;
+            /** Weather */
+            weather: string | null;
         };
         /** DueView */
         DueView: {
@@ -912,6 +916,10 @@ export interface components {
             village_names: string[];
             /** Moon */
             moon: string | null;
+            /** Season */
+            season: string | null;
+            /** Weather */
+            weather: string | null;
             /** Slot */
             slot: string;
             /** Slot Closed */

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { hourOf, stageOf } from '../../src/counter/room/hour';
+import { propId, sillOf, skyOf, skyText, weathered } from '../../src/counter/room/season';
 import { depths } from '../../src/counter/room/view';
 import bryonyState from './fixtures/bryony_state.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
@@ -34,3 +35,20 @@ for (let i = 1; i < ds.length; i++) {
   assert.ok(ds[i]!.edge > ds[i - 1]!.edge, 'the road widens towards the shop');
   assert.ok(ds[i]!.scale >= ds[i - 1]!.scale, 'nearer posts are never smaller');
 }
+
+// The season and the weather: the fen props' set, the sill's piece and the weather's fog and light, all from the
+// calendar's ids; an id the page does not know draws the plain window.
+const winter = skyOf({ season: 'winter', weather: 'snow' });
+assert.equal(propId('fen_rock_a', winter), 'fen_rock_a_winter');
+assert.equal(propId('fen_rock_a', skyOf({ season: 'thaw', weather: null })), 'fen_rock_a', 'the thaw keeps the plain props');
+assert.equal(propId('fen_rock_a', skyOf(null)), 'fen_rock_a');
+assert.equal(sillOf(winter), 'sill_winter');
+assert.equal(sillOf(skyOf({ season: 'someday', weather: null })), null);
+assert.equal(sillOf(skyOf(null)), null);
+assert.deepEqual(weathered(0.5, 1, skyOf({ season: 'green', weather: null })), { fog: 0.5, light: 1 }, 'ordinary weather changes nothing');
+assert.ok(weathered(0.5, 1, skyOf({ season: 'green', weather: 'fog' })).fog > 0.5, 'fog thickens the fog');
+assert.ok(weathered(0.9, 1, skyOf({ season: 'green', weather: 'fog' })).fog <= 1, 'the fog stays in range');
+assert.ok(weathered(0.5, 1, skyOf({ season: 'green', weather: 'rain' })).light < 1, 'rain dims the light');
+assert.equal(skyText(winter), 'Winter · snow');
+assert.equal(skyText(skyOf({ season: 'harvest', weather: null })), 'Harvest');
+assert.equal(skyText(skyOf({ season: null, weather: 'fog' })), null);

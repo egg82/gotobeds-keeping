@@ -38,7 +38,7 @@ def test_a_day_with_nothing_on_it_is_plain() -> None:
 
 def test_the_facts_have_exactly_the_documented_fields() -> None:
     names = {f.name for f in dataclasses.fields(DayFacts)}
-    assert names == {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed"}
+    assert names == {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed", "season", "weather"}
 
 
 @pytest.mark.parametrize("seed", SEEDS)

@@ -17,6 +17,15 @@ export const SIZE: Record<string, readonly [number, number]> = {
   'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
   'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],
+  'scenery/fen_tree_winter': [26, 29], 'scenery/fen_tuft_a_winter': [9, 12], 'scenery/fen_tuft_b_winter': [13, 14],
+  'scenery/fen_tuft_a_green': [8, 7], 'scenery/fen_tuft_b_green': [12, 11],
+  'scenery/fen_tuft_a_harvest': [9, 14], 'scenery/fen_tuft_b_harvest': [15, 14], 'scenery/fen_tree_green': [14, 27],
+  'scenery/fen_tree_harvest': [14, 27], 'scenery/sill_winter': [13, 11], 'scenery/sill_thaw': [9, 8],
+  'scenery/sill_green': [12, 10], 'scenery/sill_harvest': [11, 10],
+  ...Object.fromEntries(['winter', 'green', 'harvest'].flatMap((s) => [
+    [`scenery/fen_stump_a_${s}`, [14, 14]], [`scenery/fen_stump_b_${s}`, [16, 13]],
+    [`scenery/fen_rock_a_${s}`, [14, 9]], [`scenery/fen_rock_b_${s}`, [9, 7]],
+  ])) as Record<string, readonly [number, number]>,
 };
 
 /** A sprite at `scale` (a CSS length multiplier on its art pixels, e.g. "var(--u)"), or its empty box if absent. */

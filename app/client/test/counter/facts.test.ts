@@ -4,7 +4,7 @@ import { counterFrom, hoursText } from '../../src/counter/facts';
 
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
-  feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous',
+  feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous', season: 'winter', weather: null,
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [],
   wall: [], night_work: [], trust: [], costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, walked_into_marsh: false },
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
@@ -16,6 +16,7 @@ assert.equal(counter.day.weekday, 'Monday');
 assert.deepEqual(counter.day.villageNames, ['Carter']);
 assert.equal(counter.day.feast, 'Candlemas');
 assert.equal(counter.day.moon, 'Waning gibbous');
+assert.deepEqual([counter.day.season, counter.day.weather], ['winter', null]);
 assert.equal(counter.slot.label, 'Morning');
 assert.equal(counter.visit, null, 'no beat at the counter is drawn as an empty counter');
 assert.equal(counter.day.date, '2 February');

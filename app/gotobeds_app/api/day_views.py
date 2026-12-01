@@ -29,6 +29,10 @@ class DayView(BaseModel):
     events: list[MarkView]
     closed: list[str]
     """Slots the calendar closes that day: "morning", "afternoon", "night"."""
+    season: str | None
+    """The calendar's id for the season the day falls in ("winter", "thaw", "green", "harvest")."""
+    weather: str | None
+    """The calendar's id for the day's weather ("fog", "rain", "snow"); None for an ordinary day."""
 
 
 def mark(m: engine.Mark | None) -> MarkView | None:
@@ -40,4 +44,4 @@ def day_view(facts: engine.DayFacts) -> DayView:
                    feast=mark(facts.feast), village_names=list(facts.village_names),
                    moon=None if facts.moon is None else facts.moon.value,
                    events=[MarkView(id=e.id, name=e.name, hour=e.hour) for e in facts.events],
-                   closed=[s.value for s in facts.closed])
+                   closed=[s.value for s in facts.closed], season=facts.season, weather=facts.weather)

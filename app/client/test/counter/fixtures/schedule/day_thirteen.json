@@ -18,7 +18,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "arrivals": [],
    "expected": []
@@ -33,7 +35,9 @@
     "village_names": [],
     "moon": "waning_crescent",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "arrivals": [],
    "expected": []
@@ -48,7 +52,9 @@
     "village_names": [],
     "moon": "waning_crescent",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "arrivals": [],
    "expected": []
@@ -73,7 +79,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "rumours": [],
    "expected": []
@@ -88,7 +96,9 @@
     "village_names": [],
     "moon": "waxing_crescent",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "rumours": [],
    "expected": []
@@ -111,7 +121,9 @@
       "hour": 10
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "rumours": [],
    "expected": []
@@ -134,7 +146,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "thaw",
+    "weather": null
    },
    "rumours": [],
    "expected": []

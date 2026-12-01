@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 47,
+  "save_id": 72,
   "commands": 45,
   "day": 20,
   "month": 2,
@@ -11,6 +11,8 @@
    "Chalk"
   ],
   "moon": "waxing_crescent",
+  "season": "thaw",
+  "weather": null,
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -89,7 +91,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "is_due": false,
     "holds_through": {
@@ -109,7 +113,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "harvest",
+     "weather": null
     },
     "renewal": null
    }
@@ -170,7 +176,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "winter",
+   "weather": null
   },
   {
    "day": 14,
@@ -181,7 +189,9 @@
    "village_names": [],
    "moon": "waning_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 15,
@@ -192,7 +202,9 @@
    "village_names": [],
    "moon": "waning_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 16,
@@ -211,7 +223,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 17,
@@ -222,7 +236,9 @@
    "village_names": [],
    "moon": "waxing_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 18,
@@ -241,7 +257,9 @@
      "hour": 10
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 19,
@@ -260,7 +278,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   }
  ],
  "said": [],

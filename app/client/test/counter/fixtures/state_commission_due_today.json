@@ -1,5 +1,5 @@
 {
- "save_id": 46,
+ "save_id": 71,
  "commands": 44,
  "day": 13,
  "month": 2,
@@ -10,6 +10,8 @@
   "Chalk"
  ],
  "moon": "waning_crescent",
+ "season": "winter",
+ "weather": null,
  "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
@@ -39,7 +41,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "owes": null,
    "works": null,
@@ -69,7 +73,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "owes": null,
    "works": null,
@@ -149,7 +155,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "is_due": false,
    "holds_through": {
@@ -169,7 +177,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "harvest",
+    "weather": null
    },
    "renewal": null
   }

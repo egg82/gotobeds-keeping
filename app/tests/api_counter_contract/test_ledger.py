@@ -5,7 +5,7 @@ from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WAT = "wat_kit_renewal"
-DUE_KEYS = {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed"}
+DUE_KEYS = {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed", "season", "weather"}
 
 
 def test_the_ledger_is_empty_until_a_commission_is_let_go(make_client: Maker):

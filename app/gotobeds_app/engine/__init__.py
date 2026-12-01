@@ -15,7 +15,8 @@ reports.
 `month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
 first listed feast whose rule holds that date), `village_names` (the `village_name` of every event that holds, in data
 order, events without one adding nothing), `events` (a `Mark` for every event that holds, in data order), `closed`
-(the slots the calendar closes that day, in slot order) and `moon`.
+(the slots the calendar closes that day, in slot order), `moon`, `season` (the id of the first listed season that
+holds, the data covering the whole year) and `weather` (the id of the first listed weather that holds, or None).
 
 A feast or event holds on a date when its rule matches: a weekday, a yearly month-day range (inclusive, repeating
 every year), or an explicit date. Ids are unique across feasts and events together.

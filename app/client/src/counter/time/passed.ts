@@ -4,6 +4,7 @@ import type { DayView, LineView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import { dayText } from '../facts';
+import { skyOf, skyText } from '../room/season';
 import { applyScale, scaleFor } from '../scale';
 
 /** The shop's line when the days have passed: one for a single day, one for more. Picked by how many days passed. */
@@ -21,6 +22,12 @@ export function shopLine(passed: DayView[], passing: LineView[] = []): string {
 function page(doc: Document, day: DayView, index: number): HTMLElement {
   const leaf = el(doc, 'li', 'leaf turning', el(doc, 'b', 'weekday', dayText(day)));
   leaf.style.setProperty('--i', String(index));
+  const sky = skyOf(day);
+  const season = skyText(sky);
+  if (season !== null) {
+    leaf.dataset['season'] = sky.season ?? '';
+    leaf.append(el(doc, 'span', 'season', season));
+  }
   if (day.village_names.length > 0) leaf.append(el(doc, 'span', 'village', day.village_names.join(', ')));
   if (day.feast !== null) leaf.append(el(doc, 'span', 'feast', day.feast.name));
   return leaf;

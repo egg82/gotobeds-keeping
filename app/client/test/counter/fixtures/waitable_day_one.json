@@ -69,7 +69,9 @@
       "village_names": [],
       "moon": "waning_gibbous",
       "events": [],
-      "closed": []
+      "closed": [],
+      "season": "winter",
+      "weather": null
      }
     ],
     "arrives": {
@@ -89,7 +91,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": "snow"
     },
     "due": []
    },

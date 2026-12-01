@@ -1525,6 +1525,28 @@
             },
             "type": "array",
             "title": "Closed"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season"
+          },
+          "weather": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather"
           }
         },
         "type": "object",
@@ -1537,7 +1559,9 @@
           "village_names",
           "moon",
           "events",
-          "closed"
+          "closed",
+          "season",
+          "weather"
         ],
         "title": "DayView",
         "description": "One day of the calendar, as a wait shows the days it passes."
@@ -2673,6 +2697,28 @@
             ],
             "title": "Moon"
           },
+          "season": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season"
+          },
+          "weather": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather"
+          },
           "slot": {
             "type": "string",
             "title": "Slot"
@@ -2775,6 +2821,8 @@
           "feast",
           "village_names",
           "moon",
+          "season",
+          "weather",
           "slot",
           "slot_closed",
           "hours_left",

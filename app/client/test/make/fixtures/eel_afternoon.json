@@ -1,5 +1,5 @@
 {
- "save_id": 63,
+ "save_id": 15,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -10,6 +10,8 @@
   "Carter"
  ],
  "moon": "waning_gibbous",
+ "season": "winter",
+ "weather": "snow",
  "slot": "afternoon",
  "slot_closed": false,
  "hours_left": 4,
@@ -39,7 +41,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "owes": {
     "id": "sleep_tea",
