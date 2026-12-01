@@ -23,6 +23,7 @@ from .errors import Refused
 from .slots import enter
 from .standing.costs import walked_into_marsh
 from .standing.known import write
+from .endings.pick import fix
 from .standing.you import name_player
 from .state import State
 from .supply.source import source
@@ -35,7 +36,7 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
-    return write(settle(enter(start, world, 1, Slot.MORNING), world), world)
+    return fix(write(settle(enter(start, world, 1, Slot.MORNING), world), world), world)
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
@@ -44,8 +45,8 @@ def _wait_for(state: State, world: World, target: str) -> State:
 
 
 def apply(state: State, command: Command, world: World) -> State:
-    """The state after `command`, its turn advanced by one and any grimoire entry it makes true written
-    (`standing/known.py`); Refused leaves `state` as it was. Once the shopkeeper has walked into the marsh every command
+    """The state after `command`, its turn advanced by one, any grimoire entry it makes true written
+    (`standing/known.py`) and the ending fixed once reached (`endings/pick.py`); Refused leaves `state` as it was. Once the shopkeeper has walked into the marsh every command
     is refused (`walked_into_marsh`)."""
     if walked_into_marsh(state):
         raise Refused("walked_into_marsh")
@@ -88,7 +89,7 @@ def apply(state: State, command: Command, world: World) -> State:
             after = ask_terms(state, world, command)
         case Burn():
             after = burn(state, world, command)
-    return write(replace(after, turn=state.turn + 1), world)
+    return fix(write(replace(after, turn=state.turn + 1), world), world)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World) -> State:

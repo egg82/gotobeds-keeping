@@ -33,6 +33,10 @@ class RingRelease:
     ring: str
     case: unthread.Case
 
+    @property
+    def outcome(self) -> str:
+        return self.case.outcome
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         """The releasing done on the ring as it hangs (`unthreadings.hanging`): its `outcome` id, whether it is partial
         and the subjects it leaves freed. The minigame's refusal codes pass through as the engine's; a plan that does

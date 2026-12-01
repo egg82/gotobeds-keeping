@@ -563,5 +563,17 @@
   {"id": "echo_lettice_idle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane comes in for nothing in particular and stands at the counter."},
   {"id": "echo_forget_no", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "I called my boy in for his birthday supper and said my brother's name twice. You said no, so I'll have to get used to it."},
   {"id": "echo_jory_knocks_no", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane crosses the street rather than pass your window. You turned her away about the man on her step, and she hasn't been in since."},
-  {"id": "echo_kit_cough_no", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Wat's not been in since you turned him away about Kit's cough. He crosses to the far side of the street when he passes."}
+  {"id": "echo_kit_cough_no", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Wat's not been in since you turned him away about Kit's cough. He crosses to the far side of the street when he passes."},
+  {"id": "echo_changing_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You said no, and Martinmas came and went. She's stopped going any greyer. She still tells me off about the gate, mind, so I'm not complaining."},
+  {"id": "echo_water_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You wouldn't give her back, so she's still at home, making the same pie and asking me the same question. I answer it the same way every evening."},
+  {"id": "shop_linctus", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "By Martinmas the shop is known in three parishes for its linctus, and carters bring orders for it from as far as Coldhythe."},
+  {"id": "shop_clean_report", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Mr Cobb's report for the year is pinned inside the door. He has signed it, and there is nothing written against the shop."},
+  {"id": "shop_milk_sours", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage's milk went sour on Tuesday, the way milk left standing ought to."},
+  {"id": "shop_few_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The bell over the door goes three times before noon. In between you have the shop to yourself and the stove ticking."},
+  {"id": "shop_some_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The bell over the door keeps going all morning. People you kept your word to come back for more, and one or two bring a neighbour."},
+  {"id": "shop_many_in", "speaker": "shop", "mood": "glad", "source": "draft", "text": "By ten there is a queue out of the door and along the wall. Everyone you ever kept a promise to seems to have sent someone, and you don't sit down until noon."},
+  {"id": "shop_wat_window", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner comes in, buys nothing, and stands at the window for a while. He took Kit to Saltcote on Friday's cart a month ago, and he doesn't speak of it."},
+  {"id": "shop_ebba_held", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On clear mornings Ebba is still out at the far post. You still look for her before you light the stove."},
+  {"id": "shop_whole", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You sleep the night through, you look your age, and you can read every label on the shelf."},
+  {"id": "shop_new_label", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When the shop is quiet you write a label for your own linctus and paste it on the shelf, your hand beside hers."}
 ]
