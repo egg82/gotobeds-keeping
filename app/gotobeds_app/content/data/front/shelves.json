@@ -1,0 +1,33 @@
+{
+  "source": "draft",
+  "shelves": [
+    {
+      "id": "front",
+      "name": "The shelf by the door",
+      "jars": [
+        {"id": "goose_grease", "label": "Goose fat", "icon": "jar_flask_grey"},
+        {"id": "horehound", "label": "Horehound", "icon": "jar_flask_red"},
+        {"id": "elder_rob", "label": "Elder rob", "icon": "jar_flask_blue"},
+        {"id": "coltsfoot", "label": "Coltsfoot", "icon": "jar_flask_gold"},
+        {"id": "feverfew", "label": "Feverfew", "icon": "jar_vial"}
+      ],
+      "start": [3, 0, 4, 1, 2],
+      "source": "draft"
+    },
+    {
+      "id": "ebba",
+      "name": "Ebba's shelf",
+      "jars": [
+        {"id": "rue", "label": "Rue", "icon": "jar_tall_red"},
+        {"id": "tansy", "label": "Tansy", "icon": "jar_tall_green"},
+        {"id": "mugwort", "label": "Mugwort", "icon": "jar_capped"},
+        {"id": "vervain", "label": "Vervain", "icon": "jar_wide_blue"},
+        {"id": "yarrow", "label": "Yarrow", "icon": "jar_pink"},
+        {"id": "henbane", "label": "Henbane", "icon": "jar_squat"}
+      ],
+      "start": [4, 1, 5, 0, 3, 2],
+      "clue": ["shelf_ebba_clue"],
+      "source": "draft"
+    }
+  ]
+}

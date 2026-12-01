@@ -10,8 +10,9 @@ from gotobeds_app.content import Library, load_content
 from .branches import check_branches, check_names, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import LOG, print_branch, print_failure, print_named, print_not_checked, print_run
+from .report import LOG, print_branch, print_failure, print_named, print_not_checked, print_repeats, print_run
 from .run import Failure, play
+from .sitting import Sitter
 from .content.weather import check_weather
 
 
@@ -20,9 +21,16 @@ def target_day(library: Library) -> int:
     return max((d.day for d in library.content.days.played), default=1) + 1
 
 
+def plain_pools(library: Library) -> dict[str, int]:
+    """Per calendar season, how many ordinary vignettes a wait can say."""
+    idle = library.content.idle
+    return {} if idle is None else {s.id: len(idle.pool(False, s.id)) for s in library.calendar.seasons}
+
+
 def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
-    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), then every branch and every name on
-    Ebba's list (`branches/`), printing as it goes."""
+    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
+    every slot that offers it (`sitting.py`), then every branch and every name on Ebba's list (`branches/`), printing as
+    it goes."""
     target = days if days is not None else target_day(library)
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
@@ -32,6 +40,10 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
             run = play(library, seed, player, target)
             print_run(run)
             failures += run.failures
+        sitter = play(library, seed, "sitter", target, using=Sitter())
+        print_run(sitter)
+        print_repeats(sitter, plain_pools(library))
+        failures += sitter.failures
     for branch in (*check_branches(library), *check_term_bands(library, library.world())):
         print_branch(branch)
         failures += branch.failures

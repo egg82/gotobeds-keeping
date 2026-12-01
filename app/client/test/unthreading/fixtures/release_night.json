@@ -244,5 +244,6 @@
  },
  "opening": null,
  "offered_wait": null,
- "idle_hours": null
+ "idle": null,
+ "shelves": []
 }

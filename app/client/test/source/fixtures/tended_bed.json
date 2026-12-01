@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 20,
+  "save_id": 21,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -436,7 +436,106 @@
   },
   "opening": null,
   "offered_wait": null,
-  "idle_hours": null
+  "idle": null,
+  "shelves": [
+   {
+    "id": "front",
+    "name": "The shelf by the door",
+    "jars": [
+     {
+      "id": "coltsfoot",
+      "label": "Coltsfoot",
+      "icon": "jar_flask_gold",
+      "mark": 3
+     },
+     {
+      "id": "goose_grease",
+      "label": "Goose fat",
+      "icon": "jar_flask_grey",
+      "mark": 0
+     },
+     {
+      "id": "feverfew",
+      "label": "Feverfew",
+      "icon": "jar_vial",
+      "mark": 4
+     },
+     {
+      "id": "horehound",
+      "label": "Horehound",
+      "icon": "jar_flask_red",
+      "mark": 1
+     },
+     {
+      "id": "elder_rob",
+      "label": "Elder rob",
+      "icon": "jar_flask_blue",
+      "mark": 2
+     }
+    ],
+    "clue": []
+   },
+   {
+    "id": "ebba",
+    "name": "Ebba's shelf",
+    "jars": [
+     {
+      "id": "yarrow",
+      "label": "Yarrow",
+      "icon": "jar_pink",
+      "mark": 4
+     },
+     {
+      "id": "tansy",
+      "label": "Tansy",
+      "icon": "jar_tall_green",
+      "mark": 1
+     },
+     {
+      "id": "henbane",
+      "label": "Henbane",
+      "icon": "jar_squat",
+      "mark": 5
+     },
+     {
+      "id": "rue",
+      "label": "Rue",
+      "icon": "jar_tall_red",
+      "mark": 0
+     },
+     {
+      "id": "vervain",
+      "label": "Vervain",
+      "icon": "jar_wide_blue",
+      "mark": 3
+     },
+     {
+      "id": "mugwort",
+      "label": "Mugwort",
+      "icon": "jar_capped",
+      "mark": 2
+     }
+    ],
+    "clue": [
+     {
+      "id": "shelf_ebba_clue",
+      "speaker": {
+       "kind": "shop",
+       "id": null,
+       "name": null
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with a number beside each. The numbers only climb. The last Saturday is the one before she went.",
+        "points_at": [],
+        "cue": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "passed": [],
  "said": [],

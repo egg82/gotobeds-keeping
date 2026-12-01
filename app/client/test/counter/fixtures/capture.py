@@ -82,6 +82,7 @@ save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender':
 save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
 save('counter/fixtures/empty_counter', play(NEXT).last)
 save('counter/fixtures/idle/wait_result', play(NEXT, ('wait', {'hours': 1})).last)
+save('counter/fixtures/idle/last_hour', play(NEXT, *[('wait', {'hours': 1})] * 3).last)
 s = play(NEXT, END)
 save('counter/fixtures/end_slot_result', s.last)
 save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))

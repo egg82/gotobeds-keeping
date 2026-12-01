@@ -11,7 +11,7 @@ const base: StateView = {
   chalk: null, figure: null, assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   offered_wait: null,
-  idle_hours: null,
+  idle: null, shelves: [],
 };
 
 const counter = counterFrom(base);

@@ -26,7 +26,7 @@ from .unthreadings import Unthreading, unthreadings_from_data
 from .when_checks import check_echoes, check_saltcote, check_whens
 
 DATA = Path(__file__).with_name("data")
-IN_FOLDER = {"idle": Path("front", "idle.json")}
+IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json")}
 """Content kinds whose file is not `<kind>.json` at the top of the data directory."""
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
 NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})
@@ -75,7 +75,7 @@ def kind_path(data_dir: Path, kind: str) -> Path:
 
 def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Library:
     """The content in `data_dir` (one `<kind>.json` per kind, an optional kind's file read only when present, plus
-    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json` and `workings/forgettings.json` when present; the `idle` kind is `front/idle.json`), checked against `calendar` (the shipped one when None). Raises
+    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json` and `workings/forgettings.json` when present; the `idle` and `shelves` kinds are in `front/`), checked against `calendar` (the shipped one when None). Raises
     `ContentFormatError` for malformed data, `ContentCheckError` when checks fail."""
     cal = calendar if calendar is not None else load_calendar()
     files = {kind: kind_path(data_dir, kind) for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}

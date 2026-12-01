@@ -52,8 +52,17 @@ def wait(state: State, world: World, hours: int) -> State:
     return spent if drawn is None else drawn.state
 
 
-def idles(state: State, world: World) -> bool:
-    """A wait of `IDLE_HOURS` is offered now: a front-room slot that is open with that many hours left, nobody at the
-    counter, and something for it to say."""
-    return (world.content.idle is not None and state.slot in FRONT_SLOTS and not is_shut(state, world, state.day, state.slot)
-            and state.hours_left >= IDLE_HOURS and counter(state, world) is None)
+@dataclass(frozen=True)
+class Sit:
+    """The wait offered now, to sit in the front room."""
+    hours: int
+    ends_slot: bool
+    """Its hours are all the slot has left: sitting them leaves the slot none, so ending it is all that takes time."""
+
+
+def idles(state: State, world: World) -> Sit | None:
+    """The wait of `IDLE_HOURS` offered now: in a front-room slot that is open with that many hours left, nobody at the
+    counter, and something for it to say; None otherwise."""
+    offered = (world.content.idle is not None and state.slot in FRONT_SLOTS and not is_shut(state, world, state.day, state.slot)
+               and state.hours_left >= IDLE_HOURS and counter(state, world) is None)
+    return Sit(IDLE_HOURS, state.hours_left == IDLE_HOURS) if offered else None

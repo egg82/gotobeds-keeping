@@ -99,6 +99,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
     assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.done"):
         assert f"event={event}" in out
-    assert out.count("event=sim.run") == 3 and "minutes=" in out
+    assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
+    assert "repeat_rate=" in out and "plain_pool=" in out
