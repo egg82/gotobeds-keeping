@@ -45,10 +45,10 @@ const tend = monday.sourcing.find((s) => s.id === 'herb_bed')!;
 const tended = (tendedBed as CommandResult).state;
 for (const h of tend.holdings) assert.equal(tended.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
 
-// Day one's morning, Bryony at the counter: her card is there, refused, with no sleep tea to pay her.
+// Day one's morning, Bryony's guided visit at the counter: nothing to ask her for until her next ordinary visit.
 const dayOne = counterFrom(bryonyState as StateView).sourcing;
-assert.deepEqual(dayOne.map((s) => [s.id, s.takeable]), [['bryony_sundew', false]]);
-assert.equal(hasSourcing(dayOne), true);
+assert.deepEqual(dayOne, []);
+assert.equal(hasSourcing(dayOne), false);
 
 // Day four, a tea held: asking her says when her basket comes, takes the tea now and brings nothing yet.
 const ask = counterFrom(bryonyAtCounter as StateView).sourcing.find((s) => s.id === 'bryony_sundew')!;

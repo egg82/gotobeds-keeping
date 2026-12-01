@@ -33,6 +33,14 @@ def test_another_villager_at_the_counter_is_not_the_forager() -> None:
     sb.refuses(vb.start(w), Source("ask"), w, "not_today")
 
 
+def test_a_guided_visit_by_the_forager_offers_nothing_to_ask() -> None:
+    data = sb.forage_data()
+    data["visits"] = [{**v, "guided": True} for v in data["visits"]]
+    w = World(vb.calendar(), content_from_data(data), vb.cases())
+    assert offers(vb.start(w), w) == ()
+    sb.refuses(vb.start(w), Source("ask"), w, "not_today")
+
+
 def test_asking_pays_now_and_brings_later() -> None:
     w = sb.forage_world()
     start = vb.start(w)
