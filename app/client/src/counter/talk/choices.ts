@@ -63,12 +63,14 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** The card on the counter top beside the buttons: a trade's terms, or the diagnosis's slot (inert until #6 builds it). */
-export function drawWork(doc: Document, visit: CounterView | null, ready: boolean): HTMLElement {
+/** The card on the counter top beside the buttons: a trade's terms, or the diagnosis's slot, which opens the case. */
+export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, openCase: (control: HTMLElement) => void): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot');
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.kind !== 'diagnosis') return el(doc, 'div', 'case-slot');
-  const slot = inert(doc, 'case-slot diagnosis-slot', el(doc, 'b', '', 'The case'), el(doc, 'span', 'k', 'Opens here'));
+  const slot = el(doc, 'button', 'case-slot diagnosis-slot', el(doc, 'b', '', 'The case'), el(doc, 'span', 'k', 'Open it'));
+  slot.type = 'button';
   slot.dataset['case'] = visit.case ?? '';
+  slot.addEventListener('click', () => openCase(slot));
   return slot;
 }

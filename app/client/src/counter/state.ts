@@ -2,6 +2,7 @@
 import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
+import type { Outcome } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { EndSheet } from './time/end';
@@ -11,7 +12,8 @@ import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import type { Counter } from './facts';
-import { DOWN_LINE, play, type Step } from './talk/play';
+import { DOWN_LINE, play, settle, type Step } from './talk/play';
+import { openCase } from '../diagnosis/open';
 import { talkFor, type Item } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 
@@ -57,6 +59,7 @@ export class CounterState implements PageState {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       advance: () => this.advance(),
+      openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
     };
   }
@@ -92,6 +95,29 @@ export class CounterState implements PageState {
     if (this.counter === null || this.sending) return;
     this.sending = true;
     void play(this.counter, kind, payload).then((step) => this.apply(step, control));
+  }
+
+  /** Lays the diagnosis work surface over the counter; what the commit came to is settled here when it comes back. */
+  private openCase(control: HTMLElement): void {
+    const { counter } = this;
+    const visit = counter?.visit ?? null;
+    if (counter === null || visit === null || this.sending) return;
+    this.sending = true;
+    const back = (outcome: Outcome | null) => {
+      if (outcome === null) {
+        if (this.room !== undefined) refocus(this.room);
+        return;
+      }
+      this.sending = true;
+      void settle(counter, outcome).then((step) => {
+        this.apply(step, control);
+        if (this.room !== undefined) refocus(this.room);
+      });
+    };
+    void openCase(this.stack, counter.saveId, counter.commands, visit, back).then((opened) => {
+      this.sending = false;
+      if (!opened) refuse(control);
+    });
   }
 
   private advance(): void {

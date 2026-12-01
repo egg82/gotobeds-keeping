@@ -20,6 +20,8 @@ export interface Reading {
 export interface Hands {
   advance(): void;
   send: Send;
+  /** Opens the visit's diagnosis; `control` is the slot that was tapped, so a table that will not come can shake it. */
+  openCase(control: HTMLElement): void;
 }
 
 export interface Parts {
@@ -36,7 +38,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE),
-    work: drawWork(doc, shown, ready),
+    work: drawWork(doc, shown, ready, hands.openCase),
     choices: counter === null ? el(doc, 'div', 'choices') : drawChoices(doc, counter, ready, reading.message, hands.send),
   };
 }

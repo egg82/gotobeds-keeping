@@ -1,0 +1,65 @@
+{
+ "id": "bryony_gran_tired",
+ "features": [
+  {
+   "id": "gran_opinions",
+   "name": "Gran still has opinions"
+  },
+  {
+   "id": "bryony_yawning",
+   "name": "Bryony is yawning"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "gran_tired",
+   "name": "Gran's worn out",
+   "ends": "Tonic, a spoon at breakfast. She will want two.",
+   "has": {
+    "gran_opinions": "either",
+    "bryony_yawning": "no"
+   }
+  },
+  {
+   "id": "gran_low",
+   "name": "Gran's low",
+   "ends": "Cordial, and someone to argue with.",
+   "has": {
+    "gran_opinions": "no",
+    "bryony_yawning": "either"
+   }
+  },
+  {
+   "id": "bryony_sleepless",
+   "name": "Bryony's not sleeping",
+   "ends": "Sleep tea. Ask what keeps her up.",
+   "has": {
+    "gran_opinions": "either",
+    "bryony_yawning": "yes"
+   }
+  }
+ ],
+ "remedies": [
+  {
+   "id": "tonic",
+   "name": "Tonic",
+   "treats": [
+    "gran_tired"
+   ]
+  },
+  {
+   "id": "cordial",
+   "name": "Cordial",
+   "treats": [
+    "gran_low"
+   ]
+  },
+  {
+   "id": "sleep_tea",
+   "name": "Sleep tea",
+   "treats": [
+    "bryony_sleepless"
+   ]
+  }
+ ]
+}
