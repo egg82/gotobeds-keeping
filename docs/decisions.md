@@ -74,6 +74,17 @@ player's commands, so any save can be replayed exactly.
 
 - **Rejected:** dice on supply or brewing. A miss must trace to the player's scheduling or a gamble they chose.
 
+## Making at the counter turns stock into a remedy; a kept thing doesn't change
+
+A known recipe is made at the front counter (morning or afternoon) as one commitment: its hours are stated before the
+player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
+brings in what it offers, and handing over a diagnosis remedy that names a counter remedy needs that remedy in stock.
+A recipe is known from the day and slot the content places it. Front-counter work does nothing to a kept ingredient:
+when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
+that is said. This keys on the ingredient's `kept` field, never on words.
+
+- **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
+
 ## Every shown number comes true
 
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
