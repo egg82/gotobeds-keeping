@@ -95,5 +95,5 @@ export function getEndSlotPreview(saveId: number, fetcher: typeof fetch = fetch)
 /** Every feast and event a wait could name now, in the calendar's order, each with its preview or the rules' refusal. */
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {
   const answer = await call<components['schemas']['WaitablesView']>(fetcher, `/api/saves/${saveId}/waitable`);
-  return answer.ok ? { ok: true, value: answer.value.items } : { ok: false };
+  return answer.ok ? { ok: true, value: answer.value.items } : answer;
 }
