@@ -68,9 +68,9 @@ def renumber(conn: Connection, save_ids: list[int], account_id: int) -> None:
 
 
 def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
-    """The account's saves, oldest first."""
+    """The account's saves in number order, unnumbered ones last."""
     found = conn.execute(select(*saves.c).where(saves.c.account_id == account_id)
-                         .order_by(saves.c.created_at, saves.c.id))
+                         .order_by(saves.c.number.nulls_last(), saves.c.created_at, saves.c.id))
     return [_record(r) for r in found]
 
 
