@@ -68,7 +68,7 @@ export function goalOf(table: UnthreadingView): string {
 export function statusOf(reading: Reading): string {
   if (reading.status === 'released') return 'Unthreading this plan releases it.';
   if (reading.status === 'spoiled') return 'This plan spoils the keeping. Undo, or start again.';
-  return 'Nothing is freed yet.';
+  return Object.values(reading.fates).includes('freed') ? 'Not all of it is freed yet.' : 'Nothing is freed yet.';
 }
 
 /** "Reg comes back in the afternoon.": who the slept-through morning would have brought; empty when nobody. */

@@ -56,6 +56,8 @@ assert.deepEqual(subjectLines(table, r), [{ id: 'supper', name: 'The harvest sup
 assert.equal(subjectLines(table, readingOf(table, ['thread']))[0]?.fine, false);
 // A subject an earlier releasing freed shows as freed before, and met.
 const settled = { ...table, settled: ['supper'] };
+assert.equal(statusOf({ ...readingOf(table, []), fates: { supper: 'freed' } }), 'Not all of it is freed yet.');
+assert.equal(statusOf(readingOf(table, [])), 'Nothing is freed yet.');
 assert.deepEqual(subjectLines(settled, readingOf(settled, []))[0], { id: 'supper', name: 'The harvest supper', aim: 'free', now: 'freed', fine: true, before: true });
 // A subject's name is shown as authored mid-line, so a name stays a name.
 const named = { ...table, subjects: [{ id: 'supper', name: 'Maud' }] };
