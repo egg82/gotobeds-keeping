@@ -97,8 +97,9 @@ def waitable(state: State, world: World) -> tuple[Waitable, ...]:
     entry with a preview is one `apply(state, WaitFor(id), world)` commits, landing on the preview's `arrives.day`; an
     entry without one is one `apply` refuses with `refused`."""
     calendar = world.calendar
-    marks: list[tuple[str, str, Literal["feast", "event"]]] = [(f.id, f.name, "feast") for f in calendar.feasts]
-    marks += [(e.id, e.name, "event") for e in calendar.events]
+    feasts: list[tuple[str, str, Literal["feast", "event"]]] = [(f.id, f.name, "feast") for f in calendar.feasts]
+    events: list[tuple[str, str, Literal["feast", "event"]]] = [(e.id, e.name, "event") for e in calendar.events]
+    marks = feasts + events
     out: list[Waitable] = []
     for ident, name, kind in marks:
         try:

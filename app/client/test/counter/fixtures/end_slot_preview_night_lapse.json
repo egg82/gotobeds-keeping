@@ -1,0 +1,45 @@
+{
+ "ahead": [],
+ "hours_unspent": 6,
+ "next_slot": "morning",
+ "arrives": {
+  "day": 14,
+  "month": 2,
+  "day_of_month": 15,
+  "weekday": "sunday",
+  "feast": null,
+  "village_names": [],
+  "moon": "waning_crescent",
+  "events": [],
+  "closed": []
+ },
+ "lapses": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "items": [
+  {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "plough_monday",
+   "name": "Plough Monday",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "lady_day",
+   "name": "Lady Day",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "may_day",
+   "name": "May Day",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "lammas",
+   "name": "Lammas",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "michaelmas",
+   "name": "Michaelmas",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "martinmas",
+   "name": "Martinmas",
+   "kind": "feast",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "carter",
+   "name": "The carter",
+   "kind": "event",
+   "preview": {
+    "target": "carter",
+    "days": [
+     {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": []
+     }
+    ],
+    "arrives": {
+     "day": 2,
+     "month": 2,
+     "day_of_month": 3,
+     "weekday": "tuesday",
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "due": []
+   },
+   "refused": null
+  },
+  {
+   "id": "cobb",
+   "name": "Cobb",
+   "kind": "event",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "chalk",
+   "name": "The chalk",
+   "kind": "event",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "nine_nights",
+   "name": "The nine nights",
+   "kind": "event",
+   "preview": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "may_fair",
+   "name": "The May fair",
+   "kind": "event",
+   "preview": null,
+   "refused": "played_day_between"
+  }
+ ]
+}

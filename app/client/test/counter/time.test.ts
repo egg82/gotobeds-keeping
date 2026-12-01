@@ -1,51 +1,68 @@
 // Passing time: what ending a slot lets go, which waits the calendar may offer, what each shows before it is committed,
 // and what days passing look like once it is. Every body is captured API output (test/counter/fixtures).
 import assert from 'node:assert/strict';
-import type { CommandResult, StateView, WaitPreviewView } from '../../src/api';
+import type { CommandResult, EndSlotPreviewView, StateView, WaitPreviewView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { play } from '../../src/counter/talk/play';
-import { letGoLines } from '../../src/counter/time/letgo';
+import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
 import { SHOP_LINES, shopLine } from '../../src/counter/time/passed';
 import { lapseText, loadOptions, passText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
-import emptyCounter from './fixtures/empty_counter.json';
+import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
+import endMorning from './fixtures/end_slot_preview_morning.json';
+import endNight from './fixtures/end_slot_preview_night_lapse.json';
 import endSlot from './fixtures/end_slot_result.json';
-import nightEmpty from './fixtures/night_empty_counter.json';
 import previewCarter from './fixtures/wait_preview_carter.json';
 import previewLapse from './fixtures/wait_preview_lapse.json';
 import refusedPlayed from './fixtures/wait_refused_played_day.json';
 import waitCarter from './fixtures/wait_for_carter_result.json';
 import waitLapse from './fixtures/wait_for_lapse_result.json';
-import walkScene from './fixtures/walk_scene.json';
-import wilfAfterNext from './fixtures/wilf_after_next.json';
+import waitableOne from './fixtures/waitable_day_one.json';
+import waitableThirteen from './fixtures/waitable_day_thirteen.json';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const counterOf = (state: unknown) => counterFrom(state as StateView);
 
-// Ending a slot says what it lets go, by the beat's kind, and the hours it leaves unspent; the night also says the day ends.
-assert.deepEqual(letGoLines(counterOf(bryonyState)), ['Bryony Teale leaves. The case goes to the wall as a commission.', '4 hours go unspent.']);
-assert.deepEqual(letGoLines(counterOf((wilfAfterNext as CommandResult).state)), ['Wilf Saberton leaves, and the trade goes with them.', '4 hours go unspent.']);
-assert.equal(letGoLines(counterOf(walkScene))[0], 'The scene with Bryony Teale goes unread.');
-assert.deepEqual(letGoLines(counterOf((emptyCounter as CommandResult).state)), ['No one is at the counter.', '4 hours go unspent.']);
-assert.deepEqual(letGoLines(counterOf(nightEmpty)), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
-const spent = counterOf({ ...(bryonyState as StateView), hours_left: 0 });
-assert.deepEqual(letGoLines(spent), ['Bryony Teale leaves. The case goes to the wall as a commission.'], 'no hours left, none said to go unspent');
-assert.equal(letGoLines(counterOf({ ...(bryonyState as StateView), hours_left: 1 }))[1], '1 hour goes unspent.');
+// Ending a slot says what it lets go from the API's preview: each beat ahead by its effect (a commission with its due day),
+// the hours left unspent, and at night that the day turns and which commissions lapse.
+const morning = endMorning as EndSlotPreviewView;
+assert.deepEqual(letGoLines(morning), [
+  'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
+  'Wilf Saberton leaves, and the trade goes with them.',
+  '4 hours go unspent.',
+]);
+assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
+assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.']);
+const night = endNight as EndSlotPreviewView;
+assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
+assert.deepEqual(lapseLines(night), ['Bryony Teale · due Saturday 14 February']);
+const wilf = morning.ahead[1];
+assert.ok(wilf !== undefined);
+const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
+assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
+const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
+assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
+assert.deepEqual(letGoLines({ ...morning, hours_unspent: 0 }).slice(-1), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
 
-// The calendar offers a wait only when its preview came back: the carter's does, a refused one is out of reach.
+// The calendar lists the waits the API names, the ones that can be had first; a refused one is out of reach, and nothing
+// is asked of the api per target.
 const asked: string[] = [];
 const fetcher: typeof fetch = async (input) => {
-  const url = String(input);
-  asked.push(url);
-  return url.endsWith('target=carter') ? json(previewCarter) : json(refusedPlayed, 422);
+  asked.push(String(input));
+  return json(waitableOne);
 };
 const options = await loadOptions(7, fetcher);
-assert.deepEqual(options.map((o) => [o.id, o.label, o.preview !== null]), [['carter', 'The carter', true], ['cobb', 'Cobb', false], ['chalk', 'The chalk', false]]);
-assert.deepEqual(asked, ['/api/saves/7/wait-preview?target=carter', '/api/saves/7/wait-preview?target=cobb', '/api/saves/7/wait-preview?target=chalk']);
+assert.deepEqual(asked, ['/api/saves/7/waitable']);
+assert.equal(options.length, (waitableOne as { items: unknown[] }).items.length);
+assert.deepEqual(options[0] && [options[0].id, options[0].label, options[0].preview !== null], ['carter', 'The carter', true]);
+assert.deepEqual(options.slice(1).map((o) => o.preview), options.slice(1).map(() => null), 'every other wait is refused on day one');
+assert.deepEqual(options.slice(1, 3).map((o) => o.label), ['Candlemas', 'Plough Monday'], 'the rest keep the calendar order, names from the data');
+const later = await loadOptions(7, async () => json(waitableThirteen));
+assert.ok(later.some((o) => o.preview !== null && o.preview.due.length > 0), 'a wait that lets a commission lapse is offered with it');
 const unreachable: typeof fetch = async () => { throw new TypeError('offline'); };
-assert.ok((await loadOptions(7, unreachable)).every((o) => o.preview === null), 'a preview that cannot be had is not offered');
-assert.ok((await loadOptions(7, async () => json({ error: 'save_unavailable' }, 503))).every((o) => o.preview === null));
+assert.deepEqual(await loadOptions(7, unreachable), [], 'a list that cannot be had offers nothing');
+assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailable' }, 503)), []);
 
 // The preview is drawn as it came: the days that pass by their dates, and what lapses with who and when.
 assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February']);
