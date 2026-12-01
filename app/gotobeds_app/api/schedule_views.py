@@ -1,0 +1,90 @@
+"""The wall calendar's schedule as the play routes show it, built from the engine's `schedule`. Certain days and rumoured
+days are separate kinds: a rumoured day has no arrivals field, so nothing on it can be read as a promise."""
+
+from typing import Literal
+
+from pydantic import BaseModel
+
+from .. import engine
+from .counter_views import IngredientView, PersonView, person
+from .day_views import DayView, day_view
+from .line_views import LineView, line_view
+
+
+class ArrivalView(BaseModel):
+    """Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer."""
+
+    by: Literal["event", "visit"]
+    ref: str
+    """The calendar event id, or the trade visit id."""
+    name: str
+    """The event's name, or the visitor's name."""
+    who: PersonView | None
+    """The trade visitor; None for an event."""
+    ingredients: list[IngredientView]
+    wanted_by: list[PersonView]
+    """Whose owed commissions, due that day or later, this can supply: their villagers, in ledger order."""
+
+
+class SupplyDayView(BaseModel):
+    """A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."""
+
+    day: DayView
+    arrivals: list[ArrivalView]
+    expected: list[PersonView]
+    """Who comes to the counter that day, as content places them."""
+
+
+class RumourView(BaseModel):
+    """Something said about a later day. Never a promise: it may not happen."""
+
+    id: str
+    line: LineView
+    icon: str | None
+    """A sprite id among the cut icons, or None."""
+
+
+class RumourDayView(BaseModel):
+    """A day past the certain ones: only what is said of it, and who content places at the counter."""
+
+    day: DayView
+    rumours: list[RumourView]
+    """Empty when nothing is said of the day."""
+    expected: list[PersonView]
+
+
+class ScheduleView(BaseModel):
+    """The week from today: `certain` is today and the next two days, `rumoured` the four after, each in day order."""
+
+    certain: list[SupplyDayView]
+    rumoured: list[RumourDayView]
+
+
+def _arrival(world: engine.World, state: engine.State, a: engine.Arrival) -> ArrivalView:
+    content = world.content
+    ingredients = {i.id: i for i in content.ingredients}
+    villager_of = {o.visit: next(v.villager for v in content.visits if v.id == o.visit) for o in state.ledger}
+    if a.by == "event":
+        name, who = next(e.name for e in world.calendar.events if e.id == a.ref), None
+    else:
+        who = person(content, next(v.villager for v in content.visits if v.id == a.ref))
+        name = who.name
+    goods = [IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in a.ingredients]
+    return ArrivalView(by="event" if a.by == "event" else "visit", ref=a.ref, name=name, who=who, ingredients=goods,
+                       wanted_by=[person(content, villager_of[v]) for v in a.wanted_by])
+
+
+def _rumour(content: engine.Content, rumour_id: str) -> RumourView:
+    r = next(r for r in content.rumours if r.id == rumour_id)
+    return RumourView(id=r.id, line=line_view(content, r.line), icon=r.icon)
+
+
+def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
+    plan = engine.schedule(state, world)
+    content = world.content
+    facts = world.calendar.facts
+    certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
+                             expected=[person(content, v) for v in d.expected]) for d in plan.certain]
+    rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, r) for r in d.rumours],
+                              expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
+    return ScheduleView(certain=certain, rumoured=rumoured)

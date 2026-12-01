@@ -768,6 +768,69 @@
         }
       }
     },
+    "/api/saves/{save_id}/schedule": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Schedule",
+        "description": "The wall calendar's week from the save's current state: certain supply for today and the next two days, rumours\nbeyond, and who is expected each day.",
+        "operationId": "get_schedule_api_saves__save_id__schedule_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -1009,6 +1072,61 @@
         ],
         "title": "AheadView",
         "description": "A beat still ahead in the slot, and what letting it go does."
+      },
+      "ArrivalView": {
+        "properties": {
+          "by": {
+            "type": "string",
+            "enum": [
+              "event",
+              "visit"
+            ],
+            "title": "By"
+          },
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "who": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientView"
+            },
+            "type": "array",
+            "title": "Ingredients"
+          },
+          "wanted_by": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Wanted By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "by",
+          "ref",
+          "name",
+          "who",
+          "ingredients",
+          "wanted_by"
+        ],
+        "title": "ArrivalView",
+        "description": "Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer."
       },
       "CaseView": {
         "properties": {
@@ -1967,6 +2085,65 @@
         "title": "RingView",
         "description": "A keeping in place, hanging on the back-room wall."
       },
+      "RumourDayView": {
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "rumours": {
+            "items": {
+              "$ref": "#/components/schemas/RumourView"
+            },
+            "type": "array",
+            "title": "Rumours"
+          },
+          "expected": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Expected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "rumours",
+          "expected"
+        ],
+        "title": "RumourDayView",
+        "description": "A day past the certain ones: only what is said of it, and who content places at the counter."
+      },
+      "RumourView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "line",
+          "icon"
+        ],
+        "title": "RumourView",
+        "description": "Something said about a later day. Never a promise: it may not happen."
+      },
       "SaveInfo": {
         "properties": {
           "save_id": {
@@ -2081,6 +2258,31 @@
         ],
         "title": "SaveSummary",
         "description": "Where the save's calendar stands, from replaying its log; the page never shows a year."
+      },
+      "ScheduleView": {
+        "properties": {
+          "certain": {
+            "items": {
+              "$ref": "#/components/schemas/SupplyDayView"
+            },
+            "type": "array",
+            "title": "Certain"
+          },
+          "rumoured": {
+            "items": {
+              "$ref": "#/components/schemas/RumourDayView"
+            },
+            "type": "array",
+            "title": "Rumoured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "certain",
+          "rumoured"
+        ],
+        "title": "ScheduleView",
+        "description": "The week from today: `certain` is today and the next two days, `rumoured` the four after, each in day order."
       },
       "SpanView": {
         "properties": {
@@ -2427,6 +2629,35 @@
           "name"
         ],
         "title": "SubjectView"
+      },
+      "SupplyDayView": {
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "arrivals": {
+            "items": {
+              "$ref": "#/components/schemas/ArrivalView"
+            },
+            "type": "array",
+            "title": "Arrivals"
+          },
+          "expected": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Expected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "arrivals",
+          "expected"
+        ],
+        "title": "SupplyDayView",
+        "description": "A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."
       },
       "ThreadingView": {
         "properties": {

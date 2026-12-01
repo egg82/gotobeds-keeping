@@ -229,6 +229,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Schedule
+         * @description The wall calendar's week from the save's current state: certain supply for today and the next two days, rumours
+         *     beyond, and who is expected each day.
+         */
+        get: operations["get_schedule_api_saves__save_id__schedule_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -304,6 +325,26 @@ export interface components {
             /** Who */
             who: components["schemas"]["PersonView"][];
             due: components["schemas"]["DayView"] | null;
+        };
+        /**
+         * ArrivalView
+         * @description Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer.
+         */
+        ArrivalView: {
+            /**
+             * By
+             * @enum {string}
+             */
+            by: "event" | "visit";
+            /** Ref */
+            ref: string;
+            /** Name */
+            name: string;
+            who: components["schemas"]["PersonView"] | null;
+            /** Ingredients */
+            ingredients: components["schemas"]["IngredientView"][];
+            /** Wanted By */
+            wanted_by: components["schemas"]["PersonView"][];
         };
         /**
          * CaseView
@@ -650,6 +691,28 @@ export interface components {
             /** Is Due */
             is_due: boolean;
         };
+        /**
+         * RumourDayView
+         * @description A day past the certain ones: only what is said of it, and who content places at the counter.
+         */
+        RumourDayView: {
+            day: components["schemas"]["DayView"];
+            /** Rumours */
+            rumours: components["schemas"]["RumourView"][];
+            /** Expected */
+            expected: components["schemas"]["PersonView"][];
+        };
+        /**
+         * RumourView
+         * @description Something said about a later day. Never a promise: it may not happen.
+         */
+        RumourView: {
+            /** Id */
+            id: string;
+            line: components["schemas"]["LineView"];
+            /** Icon */
+            icon: string | null;
+        };
         /** SaveInfo */
         SaveInfo: {
             /** Save Id */
@@ -693,6 +756,16 @@ export interface components {
             feast: components["schemas"]["MarkView"] | null;
             /** Village Names */
             village_names: string[];
+        };
+        /**
+         * ScheduleView
+         * @description The week from today: `certain` is today and the next two days, `rumoured` the four after, each in day order.
+         */
+        ScheduleView: {
+            /** Certain */
+            certain: components["schemas"]["SupplyDayView"][];
+            /** Rumoured */
+            rumoured: components["schemas"]["RumourDayView"][];
         };
         /**
          * SpanView
@@ -805,6 +878,17 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /**
+         * SupplyDayView
+         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true.
+         */
+        SupplyDayView: {
+            day: components["schemas"]["DayView"];
+            /** Arrivals */
+            arrivals: components["schemas"]["ArrivalView"][];
+            /** Expected */
+            expected: components["schemas"]["PersonView"][];
         };
         /**
          * ThreadingView
@@ -1525,6 +1609,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WaitablesView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_schedule_api_saves__save_id__schedule_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScheduleView"];
                 };
             };
             /** @description Not Found */
