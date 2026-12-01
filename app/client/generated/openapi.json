@@ -1920,6 +1920,9 @@
             "type": "string",
             "title": "Calling"
           },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
           "ring": {
             "type": "string",
             "title": "Ring"
@@ -1929,6 +1932,16 @@
             "title": "Name"
           },
           "due": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stays_until": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/DayView"
@@ -1966,9 +1979,11 @@
         "required": [
           "visit",
           "calling",
+          "villager",
           "ring",
           "name",
           "due",
+          "stays_until",
           "hours",
           "years",
           "workable",

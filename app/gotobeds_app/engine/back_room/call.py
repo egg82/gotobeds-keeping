@@ -45,6 +45,8 @@ class CallWork:
     """The ring a calling back hangs on the wall."""
     due: int | None
     """The last day it may be done; None for a lapsed commission that stays (`Reply.stays_until`)."""
+    stays_until: int | None
+    """For a lapsed commission that stays, the last day (its night) it can still be called; None otherwise."""
     hours: int
     years: int
     """What sealing it costs: the next keeping's price."""
@@ -89,14 +91,19 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
     return None
 
 
-def _listed(state: State, world: World, o: Open, calling: str, due: int | None) -> CallWork:
-    return CallWork(o.visit, calling, world.callings[calling].ring, due, NIGHT_WORK_HOURS, keeping_price(state),
+def _listed(state: State, world: World, o: Open, calling: str, due: int | None, stays: int | None = None) -> CallWork:
+    return CallWork(o.visit, calling, world.callings[calling].ring, due, stays, NIGHT_WORK_HOURS, keeping_price(state),
                     _refusal(state, world, o.visit))
+
+
+def _stays_until(world: World, o: Open) -> int | None:
+    visit = visit_of(world, o.visit)
+    return None if visit is None or o.outcome is None else visit.on_outcome[o.outcome].stays_until
 
 
 def call_work(state: State, world: World) -> tuple[CallWork, ...]:
     return (*(_listed(state, world, o, o.calls, o.due) for o in state.ledger if o.calls is not None),
-            *(_listed(state, world, o, o.calls, None) for o in stayed(state, world) if o.calls is not None))
+            *(_listed(state, world, o, o.calls, None, _stays_until(world, o)) for o in stayed(state, world) if o.calls is not None))
 
 
 def _hang(state: State, world: World, ring_id: str, calling: str) -> State:

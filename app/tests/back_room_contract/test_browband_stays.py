@@ -5,6 +5,7 @@ real lapse from Wat's offer on day 150."""
 import random
 from dataclasses import replace
 
+from gotobeds_app.api.views.bottle import call_work_view
 from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, when_of,
 )
@@ -87,3 +88,12 @@ def test_the_dog_stays_reachable_while_it_can_be_called_and_not_after() -> None:
 def test_a_diligent_player_whose_first_lapsed_calls_it() -> None:
     command = diligent_player(at_night(lapsed(), 156), LIB, WORLD, random.Random(1))
     assert isinstance(command, CallBack) and command.visit == "wat_teaches_calling"
+
+
+def test_the_view_names_the_patron_and_no_due_day_for_the_lapsed_first() -> None:
+    [view] = call_work_view(lapsed(), WORLD)
+    assert (view.villager.id, view.due) == ("wat", None)
+    assert view.stays_until is not None and view.stays_until.day == 159
+    assert view.stays_until.weekday == "friday"  # day 150 is Wed 1 Jul (docs/year.md)
+    [owed] = call_work_view(offered(), WORLD)
+    assert owed.villager.id == "wat" and owed.due is not None and owed.stays_until is None
