@@ -9,8 +9,8 @@ import { loadOptions } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
 import emptyCounter from './fixtures/empty_counter.json';
-import scheduleOne from './fixtures/schedule_day_one.json';
-import scheduleThirteen from './fixtures/schedule_day_thirteen.json';
+import scheduleOne from './fixtures/schedule/day_one.json';
+import scheduleThirteen from './fixtures/schedule/day_thirteen.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 
 const json = (body: unknown): typeof fetch => async () => new Response(JSON.stringify(body), { status: 200 });
