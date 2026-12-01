@@ -139,7 +139,7 @@ Plays the content through the engine with seeded players. It fails only on invar
 never arrives in its window, a case with no solution or with a shortcut, a calendar date that doesn't hold, a
 softlock. Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
 invariant the engine can't express yet is printed as not checked, never passed: the ingredient window waits on the
-supply calendar, and the chapter skip on its command.
+supply calendar.
 
 `python -m gotobeds_app.sim [--seeds N] [--days D]` runs it. A pull request plays a few seeds over every played day
 (`app/tests/sim_contract/`); the nightly plays hundreds (`.github/workflows/nightly-sim.yml`).
