@@ -45,7 +45,7 @@ def test_the_offer_at_the_counter_and_a_note_on_the_ledger_say_they_can_be_decli
     assert (state["counter"]["beat"], state["counter"]["declinable"]) == ("bryony_gran_tired", True)
     let_go = send(client, save_id, 0, "next", {}).json()["state"]
     [note] = let_go["ledger"]
-    assert (note["visit"], note["declinable"], note["nights"]) == ("bryony_gran_tired", True, 1)
+    assert (note["visit"], note["declinable"]) == ("bryony_gran_tired", True)
     assert let_go["counter"] is None or let_go["counter"]["declinable"] is False
     declined = send(client, save_id, 1, "decline", {"visit": "bryony_gran_tired"})
     assert declined.status_code == 200 and declined.json()["state"]["ledger"] == []

@@ -114,8 +114,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`,
-      work.nights > 1 ? `${plural(work.nights, 'night')} of it left, this one included` : null, markText(work.sticks_mark, false)]),
+    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
     years: work.years,
     workable: work.workable,
   };

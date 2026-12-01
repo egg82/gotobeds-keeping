@@ -5,7 +5,7 @@ from typing import Any
 
 from gotobeds_app.content import load_content
 from gotobeds_app.content.when_checks import check_echoes
-from gotobeds_app.engine import Next, World, content_from_data, new_game
+from gotobeds_app.engine import Next, World, calendar_from_data, content_from_data, new_game
 from gotobeds_app.sim.deadlines import check_offer
 
 from tests.back_room_contract import build as bb
@@ -43,9 +43,10 @@ def test_the_simulator_reports_an_offer_that_cannot_be_finished_alone() -> None:
     w = b.world([(1, b.day_of(["s_one", "d_three"]))])
     state = b.start(w)
     assert check_offer(state, b.do(state, w, Next()), w) == []
-    data = bb.content_data()
-    data["visits"][1]["on_outcome"]["o_renew"]["nights"] = 4  # due on day 3: three nights at most
-    heavy = World(b.calendar(), content_from_data(data), {"case": bb.Case()}, {"k": bb.Keeping()})
-    first = new_game(1, heavy)
-    found = check_offer(first, b.do(first, heavy, Next()), heavy)
+    cal = b.calendar_data()
+    cal["events"].append({"id": "dark", "name": "Dark", "when": {"dates": ["2026-02-02", "2026-02-03", "2026-02-04"]},
+                          "closes": ["night"]})  # v_reg owes a ring by day 3, and nights 1 to 3 are closed
+    dark = World(calendar_from_data(cal), content_from_data(bb.content_data()), {"case": bb.Case()}, {"k": bb.Keeping()})
+    first = new_game(1, dark)
+    found = check_offer(first, b.do(first, dark, Next()), dark)
     assert [v.invariant for v in found] == ["offer_impossible"]

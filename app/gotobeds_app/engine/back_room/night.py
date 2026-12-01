@@ -9,9 +9,7 @@ the player tries again for nothing). When the ring holds: the night's hours are 
 `keeping_price` (`standing/costs.py`), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
 recording the ring's `outcome` id as the visit's result, and the visit concludes as a hand-over does
 (`counter/visits.py`, `concluded`: the patron's trust moves by what the promise met, and they pay what the reply
-`pays`), and the term taken for it is paid (`counter/terms.py`). A commission that owes more than one threading
-(`Open.nights`, "about two nights") is threaded one whole night at a time: each night's ring is paid for and renewed as
-above, but until the last the commission stays owed with one night fewer, records nothing and concludes nothing.
+`pays`), and the term taken for it is paid (`counter/terms.py`).
 
 `night_work(state, world)` lists every commission owed a threading, in ledger order, with what threading it would
 cost and why `Thread` would be refused before the ring is read (None when it would be accepted given a ring that
@@ -44,8 +42,6 @@ class NightWork:
     hours: int
     years: int
     """What tying it off costs: the next keeping's price."""
-    nights: int
-    """Night workings still owed for it, tonight's included."""
     refused: str | None
     """Why `Thread` would be refused before the ring is read, or None."""
 
@@ -88,15 +84,13 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 def night_work(state: State, world: World) -> tuple[NightWork, ...]:
     return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS,
-                           keeping_price(state), o.nights, _refusal(state, world, o.visit))
+                           keeping_price(state), _refusal(state, world, o.visit))
                  for o in state.ledger if o.works is not None)
 
 
 def thread(state: State, world: World, command: Thread) -> State:
     entry, after = _start(state, world, command.visit)
     outcome, after = tie(after, world, entry.works or "", command.charms)
-    if entry.nights > 1:
-        return replace(after, ledger=tuple(replace(o, nights=o.nights - 1) if o.visit == entry.visit else o for o in after.ledger))
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
         after = concluded(after, world, visit, visit.on_outcome[entry.outcome])

@@ -52,7 +52,6 @@
     "handable": false,
     "terms": [],
     "taken": null,
-    "nights": 1,
     "declinable": true
    },
    {
@@ -113,7 +112,6 @@
      ],
      "page": null
     },
-    "nights": 1,
     "declinable": false
    }
   ],
@@ -249,7 +247,6 @@
     },
     "hours": 6,
     "years": 3,
-    "nights": 1,
     "workable": false,
     "sticks_mark": true
    }

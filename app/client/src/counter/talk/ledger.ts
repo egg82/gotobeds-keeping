@@ -34,8 +34,7 @@ export function noteOf(entry: LedgerView): Note {
   return {
     visit: entry.visit,
     who: entry.villager.name,
-    owes: entry.owes !== null ? `${entry.owes.name} owed`
-      : entry.works !== null ? (entry.nights > 1 ? `Keeping owed, ${entry.nights} nights left` : 'Keeping owed')
+    owes: entry.owes !== null ? `${entry.owes.name} owed` : entry.works !== null ? 'Keeping owed'
       : entry.forgets !== null ? 'Forgetting owed' : null,
     due: `By ${dayText(entry.due)}`,
     hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,

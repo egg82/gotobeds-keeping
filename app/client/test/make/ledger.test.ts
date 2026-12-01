@@ -43,7 +43,3 @@ if (step.kind === 'moved') {
   assert.deepEqual(talk.items.map((i) => i.line.id), ['bryony_takes_sleep_tea', 'sleep_tea_label', 'sleep_tea_recipe']);
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
 }
-
-// A keeping that owes more nights says how many are left on its note, from the `nights` field.
-const keeping = { ...(promised as CommandResult).state.ledger[0]!, owes: null, works: 'gran', nights: 2 };
-assert.equal(noteOf(keeping).owes, 'Keeping owed, 2 nights left');

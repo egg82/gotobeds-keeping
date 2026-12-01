@@ -56,7 +56,6 @@
     "handable": false,
     "terms": [],
     "taken": null,
-    "nights": 1,
     "declinable": true
    }
   ],
@@ -234,7 +233,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_winter_stove",
+   "id": "idle_sieve",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -243,7 +242,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You sit by the stove and darn the heel of a stocking. Each time the wind leans on the door, the flame lies down flat and gets up again.",
+     "text": "Two women stop outside the window to argue over a borrowed sieve. When they walk on, neither of them is carrying it.",
      "points_at": [],
      "cue": null
     }

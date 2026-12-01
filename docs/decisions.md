@@ -536,13 +536,10 @@ ring hung or renewed in the runs it plays, and each offer as it comes to the cou
 by its due day.
 
 Work that takes "about two nights" (the design doc, "Commissions") owes two night workings, each a whole night and each
-listed in the night's work, so its deadline needs two open nights; the same check counts them (ruling on #87). The
-reply says so in `nights`. Only a threading may owe more than one: each night ties the ring and pays a keeping, and
-only the last concludes the visit, so nothing is half-done and hours never carry over. A releasing, calling back or
-forgetting changes what the next night would work on, so a second night of one has nothing well-defined to do. The
-shop refuses work that owes more nights than the seal and the calendar leave open before it falls due. No shipped job
-owes two nights yet: none in the bible or the design doc is named as one. The count shows wherever the job does: on an
-ask's pick before it is taken, on the ledger note, and on the night's work.
+listed in the night's work, and its deadline needs two open nights (ruling on #87). No shipped job does yet, so the
+engine has no field for it. When content needs one, a two-night threading costs one keeping's price over the two
+nights and counts as one working for the water mark and Ebba's gauge: the bible prices a keeping, not a night, and the
+second night is itself the cost (ruling on #209).
 
 - **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
 

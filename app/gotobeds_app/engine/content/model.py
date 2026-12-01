@@ -105,9 +105,6 @@ class Reply:
     terms: tuple["Term", ...] = ()
     """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
     (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
-    nights: int = 1
-    """How many night workings the work owes, each a whole night ("about two nights"): only a threading owes more than
-    one (`back_room/night.py`)."""
 
     @property
     def at_night(self) -> bool:

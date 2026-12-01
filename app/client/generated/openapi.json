@@ -3217,10 +3217,6 @@
               }
             ]
           },
-          "nights": {
-            "type": "integer",
-            "title": "Nights"
-          },
           "declinable": {
             "type": "boolean",
             "title": "Declinable"
@@ -3239,7 +3235,6 @@
           "handable",
           "terms",
           "taken",
-          "nights",
           "declinable"
         ],
         "title": "LedgerView",
@@ -3433,10 +3428,6 @@
             "type": "integer",
             "title": "Years"
           },
-          "nights": {
-            "type": "integer",
-            "title": "Nights"
-          },
           "workable": {
             "type": "boolean",
             "title": "Workable"
@@ -3461,7 +3452,6 @@
           "due",
           "hours",
           "years",
-          "nights",
           "workable",
           "sticks_mark"
         ],
@@ -3625,17 +3615,12 @@
           "name": {
             "type": "string",
             "title": "Name"
-          },
-          "nights": {
-            "type": "integer",
-            "title": "Nights"
           }
         },
         "type": "object",
         "required": [
           "pick",
-          "name",
-          "nights"
+          "name"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

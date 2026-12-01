@@ -79,13 +79,11 @@
   "picks": [
    {
     "pick": "bryony_asked",
-    "name": "Let her finish",
-    "nights": 1
+    "name": "Let her finish"
    },
    {
     "pick": "you_asked",
-    "name": "Ask for it yourself",
-    "nights": 1
+    "name": "Ask for it yourself"
    }
   ],
   "pages": [],

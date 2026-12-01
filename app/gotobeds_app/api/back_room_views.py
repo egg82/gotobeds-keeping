@@ -56,8 +56,6 @@ class NightWorkView(BaseModel):
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
     """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
-    nights: int
-    """Whole nights of threading still owed for it, tonight's included ("about two nights"); only the last concludes it."""
     workable: bool
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
     sticks_mark: bool | None
@@ -150,7 +148,7 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(world.calendar.facts(w.due)),
-                          hours=w.hours, years=w.years, nights=w.nights, workable=w.refused is None,
+                          hours=w.hours, years=w.years, workable=w.refused is None,
                           sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.night_work(state, world)]
 

@@ -31,7 +31,3 @@ for (const r of [herAsking, yours]) {
   assert.deepEqual(r.state.ledger.map((e) => [e.visit, e.works]), [['bryony_keep_gran', 'gran']], 'either way Gran is owed a keeping');
   assert.deepEqual(r.state.night_work.map((w) => [w.ring, w.workable]), [['gran', false]], 'threaded at night, not now');
 }
-
-// A pick whose work owes more than one night says so on the button, from its `nights` field: the cost at acceptance.
-const long = { ...visit, picks: visit.picks!.map((p, i) => (i === 0 ? { ...p, nights: 2 } : p)) };
-assert.deepEqual(choiceSpecs(long).map((s) => s.label).slice(0, 2), ['Let her finish: about two nights', 'Ask for it yourself']);
