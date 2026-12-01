@@ -23,14 +23,14 @@ def test_a_serve_whose_reply_works_a_ring_leaves_the_visit_owed_that_threading()
     s = renewing(world())
     [entry] = s.ledger
     assert (entry.visit, entry.due, entry.owes, entry.outcome, entry.works) == ("v_pat", 3, None, "o_renew", "r")
-    assert s.results == () and s.keepings == 0
+    assert s.results == () and s.keepings == ()
 
 
 def test_threading_at_night_pays_a_keeping_spends_the_night_and_concludes_the_visit() -> None:
     w = world()
     night = to_slot(renewing(w), w, 1, "night")
     after = apply(night, Thread("v_pat", RING), w)
-    assert (after.keepings, years_spent(after), after.hours_left) == (1, keeping_price(night), night.hours_left - NIGHT_WORK_HOURS)
+    assert (len(after.keepings), years_spent(after), after.hours_left) == (1, keeping_price(night), night.hours_left - NIGHT_WORK_HOURS)
     assert [o.visit for o in after.ledger] == ["v_reg"] and after.results[-1] == ("v_pat", "o_kept")
 
 

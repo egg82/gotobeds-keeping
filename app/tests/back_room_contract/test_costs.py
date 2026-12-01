@@ -9,7 +9,7 @@ from tests.back_room_contract.build import world
 
 
 def paid(k: int) -> State:
-    return replace(new_game(1, world()), keepings=k)
+    return replace(new_game(1, world()), keepings=(1,) * k)
 
 
 def test_the_kth_keeping_costs_k_plus_two_years() -> None:

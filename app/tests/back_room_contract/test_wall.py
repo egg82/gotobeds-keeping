@@ -36,7 +36,7 @@ def test_a_renewal_before_the_ring_is_due_changes_nothing_on_the_wall() -> None:
     w = world()
     night = to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w), w, 1, "night")
     tied = apply(night, Thread("v_pat", ("a", "b", "c")), w)
-    assert tied.wall == night.wall == (Hung("r", RING_DUE_DAY, HELD),) and tied.keepings == 1
+    assert tied.wall == night.wall == (Hung("r", RING_DUE_DAY, HELD),) and len(tied.keepings) == 1
 
 
 def test_a_renewal_on_or_after_the_due_day_makes_it_due_a_year_on() -> None:
