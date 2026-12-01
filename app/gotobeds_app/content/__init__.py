@@ -25,7 +25,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
-  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_due`, `missing_threading`.
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading`, and
+  `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
+  shop's own threading dates it).
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
