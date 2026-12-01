@@ -1,0 +1,8 @@
+/* The afternoon's supplies sheet. Its cards are the mortar sheet's (make.css: .make-sheet, .recipes, .recipe); the item
+   lines under each brought or taken thing copy the trade card's values (talk.css: .trade-card). Only what is new is here. */
+.source-card .pair { grid-template-columns: 4.6em minmax(0, 1fr); align-items: start; }
+.source-card .item { display: grid; gap: .05em; align-items: start; }
+.source-card .what { display: inline-flex; align-items: center; gap: .3em; }
+.source-card .hold, .source-card .used { color: var(--g4); font-size: .85em; }
+.source-card .owed { color: #7a4d0b; font-size: .85em; }
+.source-card .when { color: var(--g4); font-size: .85em; }

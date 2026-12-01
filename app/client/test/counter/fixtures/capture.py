@@ -95,6 +95,10 @@ save('make/fixtures/handed_over', play(*tea, ('make', {'recipe': 'sleep_tea'}), 
 eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
+cart = (SLEEP_TEA, END, END, WILF, END, NEXT, END)  # Josiah let go on Tuesday morning: the bottles are still held
+save('source/fixtures/cart_afternoon', play(*cart).get('state'))
+save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter_order'})).last)
+save('source/fixtures/tended_bed', play(*tea, ('source', {'sourcing': 'herb_bed'})).last)
 
 
 def ended_until(s, done):

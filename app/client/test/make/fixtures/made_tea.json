@@ -124,6 +124,115 @@
    }
   ],
   "recipes": [],
+  "sourcing": [
+   {
+    "id": "herb_bed",
+    "name": "Tend Ebba's herb bed",
+    "comes_with": null,
+    "hours": 2,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "sage",
+       "name": "Sage",
+       "icon": "sage"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "comfrey",
+       "name": "Comfrey",
+       "icon": "comfrey"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "bog_myrtle",
+       "name": "Bog myrtle",
+       "icon": "myrtle"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "angelica",
+       "name": "Angelica",
+       "icon": "angelica"
+      },
+      "count": 1
+     }
+    ],
+    "wants": [],
+    "takeable": true,
+    "holdings": [
+     {
+      "id": "valerian",
+      "name": "Valerian",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [
+       {
+        "id": "sleep_tea",
+        "name": "Sleep tea"
+       }
+      ],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     },
+     {
+      "id": "angelica",
+      "name": "Angelica",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     }
+    ]
+   }
+  ],
   "wall": [],
   "night_work": [],
   "trust": [
