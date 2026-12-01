@@ -1,0 +1,28 @@
+"""Every case solves and has no shortcut: the content checks and the solver's verdict, reused, then each winning answer
+served through the engine's own `Diagnosis`."""
+
+from gotobeds_app.content import Library, check_content
+from gotobeds_app.engine import Refused
+from gotobeds_app.minigames.diagnosis import check_case, winners
+
+from .violation import CASE_SOLVES, Violation
+
+
+def check_cases(library: Library) -> list[Violation]:
+    """A violation per content problem (`check_content`), per case failing `check_case` (its failure codes) and per
+    winning answer the engine refuses or that gives an outcome other than its remedy's."""
+    found = [Violation(CASE_SOLVES, f"{p.where}: {p.reason}") for p in check_content(library.content, library.calendar, library.cases)]
+    diagnoses = library.world().cases
+    for case_id, case in library.cases.items():
+        verdict = check_case(case)
+        if not verdict.ok:
+            found.append(Violation(CASE_SOLVES, f"{case_id} fails {','.join(verdict.failures)}"))
+        for answer in winners(case):
+            try:
+                outcome = diagnoses[case_id].serve(answer.condition, answer.remedy)
+            except Refused as refused:
+                found.append(Violation(CASE_SOLVES, f"{case_id}: the winning answer is refused as {refused.reason}"))
+                continue
+            if outcome != case.remedy(answer.remedy).outcome:
+                found.append(Violation(CASE_SOLVES, f"{case_id}: the winning answer gives another outcome"))
+    return found

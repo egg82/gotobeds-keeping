@@ -1,0 +1,33 @@
+# The nightly simulator (docs/engineering.md, "Simulator"): many seeds over every played day, failing only on invariants.
+# Outside the pull-request path, so app/tests/gates/test_ci_budget.py (which reads ci.yml) does not count it.
+
+name: Nightly simulator
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: Seeds to play, each with every player
+        default: "300"
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - run: pip install -r app/requirements.txt
+      - working-directory: app
+        env:
+          SEEDS: ${{ inputs.seeds || '300' }}
+        run: python -m gotobeds_app.sim --seeds "$SEEDS"

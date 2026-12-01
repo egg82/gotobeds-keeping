@@ -19,6 +19,7 @@ ALLOWED: dict[str, set[str]] = {
     "db": {"logs"},
     "saves": {"clock", "db", "logs"},
     "services": {"accounts", "content", "engine", "saves"},
+    "sim": {"content", "engine", "logs", "minigames"},
     "web": {"build_header", "logs"},
 }
 PURE = {"engine", "minigames"}

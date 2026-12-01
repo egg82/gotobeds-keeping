@@ -1,0 +1,51 @@
+"""The pacing and rhythm readouts: printed for every run, never a failure (docs/decisions.md, "Every played day is
+worth playing")."""
+
+from collections import Counter
+from dataclasses import dataclass, field
+
+from gotobeds_app.engine import State, World
+
+MINUTES_DIAGNOSIS = 6.0
+"""Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
+MINUTES_TRADE = 2.0
+"""Estimated minutes of one trade taken."""
+MINUTES_SCENE = 2.0
+"""Estimated minutes of one scene seen."""
+MINUTES_LEFT = 1.0
+"""Estimated minutes of a visit let go: its opening, read."""
+
+_MINUTES = {"traded": MINUTES_TRADE, "seen": MINUTES_SCENE, "left": MINUTES_LEFT}
+
+
+@dataclass
+class Readout:
+    played_days: set[int] = field(default_factory=set[int])
+    """The played days (those the content fills) the run reached."""
+    beats: dict[int, Counter[str]] = field(default_factory=dict[int, Counter[str]])
+    """Per day, the beats concluded by kind (`diagnosis`, `trade`, `scene`), the day they concluded on."""
+    diagnoses: int = 0
+    """Minigames played: diagnoses served."""
+    lapsed: int = 0
+    """Commissions that ran out unserved."""
+    minutes: float = 0.0
+
+    def reach(self, state: State, world: World) -> None:
+        if any(d.day == state.day for d in world.content.days.played):
+            self.played_days.add(state.day)
+
+    def record(self, before: State, after: State, world: World, served: bool) -> None:
+        kinds = {v.id: v.kind for v in world.content.visits}
+        for beat, result in after.results[len(before.results):]:
+            if result == "none":
+                self.lapsed += 1
+                continue
+            self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
+            self.minutes += _MINUTES.get(result, MINUTES_DIAGNOSIS)
+        self.diagnoses += served
+
+    def total(self) -> Counter[str]:
+        out: Counter[str] = Counter()
+        for day in self.beats.values():
+            out.update(day)
+        return out
