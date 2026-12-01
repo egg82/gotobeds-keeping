@@ -1,6 +1,6 @@
-"""The jar shelf over HTTP, on the back-room releasing fixture with two jars of its own: a jar not yet earned shows its
-title and nothing else, a command that earns one keeps it on the account, the save that earned it can go and the jar
-stays, and another browser's shelf is its own."""
+"""The jar shelf over HTTP, on the back-room releasing fixture with jars of its own: a jar not yet earned shows its title
+and nothing else (a spoiler, not even that), a command that earns one keeps it on the account, unseen until the shelf
+marks it, the save that earned it can go and the jar stays, and another browser's shelf is its own."""
 from dataclasses import replace
 
 from fastapi import FastAPI
@@ -12,7 +12,8 @@ from tests.back_room_contract.test_release import world
 from tests.minigames.unthread.sample import first, maud
 
 JARS = (Achievement("released", "Letting out a hem", "Undone, once", "working", "releasing", "draft"),
-        Achievement("real", "Not what they asked for", "The real trouble", "met", "real_problem", "draft"))
+        Achievement("real", "Not what they asked for", "The real trouble", "met", "real_problem", "draft"),
+        Achievement("hidden", "The drowned ending", "Under the water", "met", "real_problem", "draft", spoiler=True))
 
 
 def _save(make_client: Maker) -> Save:
@@ -32,11 +33,13 @@ def _shelf(save: Save) -> list[dict[str, object]]:
     return answer.json()["jars"]
 
 
-def test_a_jar_not_yet_earned_shows_its_title_and_never_its_condition(make_client: Maker) -> None:
+def test_a_jar_not_yet_earned_shows_its_title_and_never_its_condition_and_a_spoiler_shows_nothing(make_client: Maker) -> None:
     jars = _shelf(_save(make_client))
-    assert jars == [{"id": "released", "title": "Letting out a hem", "earned": False, "label": None},
-                    {"id": "real", "title": "Not what they asked for", "earned": False, "label": None}]
-    assert "releasing" not in str(jars) and "real_problem" not in str(jars)
+    locked = {"earned": False, "label": None, "unseen": False}
+    assert jars == [{"id": "released", "title": "Letting out a hem", **locked},
+                    {"id": "real", "title": "Not what they asked for", **locked},
+                    {"id": "hidden", "title": None, **locked}]
+    assert "releasing" not in str(jars) and "real_problem" not in str(jars) and "drowned" not in str(jars)
 
 
 def test_the_command_that_earns_a_jar_keeps_it_on_the_account_past_its_save(make_client: Maker) -> None:
@@ -44,11 +47,23 @@ def test_the_command_that_earns_a_jar_keeps_it_on_the_account_past_its_save(make
     assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "renew"}).status_code == 200
     while save.state()["slot"] != "night":
         assert save.send("end_slot").status_code == 200
-    assert [j["earned"] for j in _shelf(save)] == [False, False]
+    assert [j["earned"] for j in _shelf(save)] == [False, False, False]
     assert save.send("unthread", {"visit": "v_pat", "charms": ["lead"]}).json()["meets"] == "request"
-    assert [(j["id"], j["earned"], j["label"]) for j in _shelf(save)] == [
-        ("released", True, "Undone, once"), ("real", False, None)]
+    assert [(j["id"], j["earned"], j["label"], j["unseen"]) for j in _shelf(save)][:2] == [
+        ("released", True, "Undone, once", True), ("real", False, None, False)]
     assert save.client.delete(f"/api/saves/{save.id}", headers=W).status_code == 204
-    assert [j["earned"] for j in _shelf(save)] == [True, False]
+    assert [j["earned"] for j in _shelf(save)] == [True, False, False]
     stranger = _save(make_client)
-    assert [j["earned"] for j in _shelf(stranger)] == [False, False]
+    assert [j["earned"] for j in _shelf(stranger)] == [False, False, False]
+
+
+def test_opening_the_shelf_marks_only_the_jars_it_showed(make_client: Maker) -> None:
+    save = _save(make_client)
+    assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "renew"}).status_code == 200
+    while save.state()["slot"] != "night":
+        assert save.send("end_slot").status_code == 200
+    assert save.send("unthread", {"visit": "v_pat", "charms": ["lead"]}).status_code == 200
+    assert save.client.post("/api/achievements/seen", headers=W, json={"ids": ["real"]}).status_code == 204
+    assert _shelf(save)[0]["unseen"] is True
+    assert save.client.post("/api/achievements/seen", headers=W, json={"ids": ["released"]}).status_code == 204
+    assert [j["unseen"] for j in _shelf(save)] == [False, False, False]

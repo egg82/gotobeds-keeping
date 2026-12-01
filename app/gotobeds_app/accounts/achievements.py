@@ -7,6 +7,7 @@ implementation."""
 
 import logging
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
@@ -21,14 +22,25 @@ from .interface import AccountsUnavailable
 log = logging.getLogger("gotobeds.achievements")
 
 
+@dataclass(frozen=True)
+class Held:
+    earned_at: datetime
+    seen: bool
+    """The jar shelf has been opened on it since it was lit (`see`); a newly lit jar is unseen until then."""
+
+
 class Achievements(Protocol):
     def record(self, account_id: int, ids: Sequence[str]) -> list[str]:
         """Keeps each of `ids` on the account, earned now unless it already held it; the ids new to it, in `ids` order.
         AccountsUnavailable."""
         ...
 
-    def earned(self, account_id: int) -> dict[str, datetime]:
-        """Every achievement the account holds, with when it was earned. AccountsUnavailable."""
+    def earned(self, account_id: int) -> dict[str, Held]:
+        """Every achievement the account holds, with when it was earned and whether it has been seen. AccountsUnavailable."""
+        ...
+
+    def see(self, account_id: int, ids: Sequence[str]) -> None:
+        """Marks each of `ids` the account holds as seen; an id it does not hold is ignored. AccountsUnavailable."""
         ...
 
 
@@ -38,7 +50,10 @@ class NullAchievements:
     def record(self, account_id: int, ids: Sequence[str]) -> list[str]:
         raise AccountsUnavailable()
 
-    def earned(self, account_id: int) -> dict[str, datetime]:
+    def earned(self, account_id: int) -> dict[str, Held]:
+        raise AccountsUnavailable()
+
+    def see(self, account_id: int, ids: Sequence[str]) -> None:
         raise AccountsUnavailable()
 
 
@@ -60,6 +75,12 @@ class PgAchievements:
             logs.info(log, "achievements.earned", account=account_id, added=len(added))
         return [i for i in ids if i in added]
 
-    def earned(self, account_id: int) -> dict[str, datetime]:
+    def earned(self, account_id: int) -> dict[str, Held]:
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            return rows.of_account(conn, account_id)
+            return {i: Held(at, seen) for i, (at, seen) in rows.of_account(conn, account_id).items()}
+
+    def see(self, account_id: int, ids: Sequence[str]) -> None:
+        if not ids:
+            return
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            rows.mark_seen(conn, account_id, ids)

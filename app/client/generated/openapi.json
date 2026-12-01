@@ -1287,6 +1287,51 @@
           }
         }
       }
+    },
+    "/api/achievements/seen": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Post Seen",
+        "description": "Marks the jars the shelf showed as seen. Without an account there is nothing to mark.",
+        "operationId": "post_seen_api_achievements_seen_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeenBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1298,7 +1343,14 @@
             "title": "Id"
           },
           "title": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Title"
           },
           "earned": {
@@ -1315,6 +1367,10 @@
               }
             ],
             "title": "Label"
+          },
+          "unseen": {
+            "type": "boolean",
+            "title": "Unseen"
           }
         },
         "type": "object",
@@ -1322,7 +1378,8 @@
           "id",
           "title",
           "earned",
-          "label"
+          "label",
+          "unseen"
         ],
         "title": "AchievementView"
       },
@@ -4237,6 +4294,22 @@
           "until"
         ],
         "title": "SealView"
+      },
+      "SeenBody": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "SeenBody"
       },
       "ShelfView": {
         "properties": {

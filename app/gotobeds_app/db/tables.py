@@ -1,7 +1,7 @@
 """The tables, as SQLAlchemy Core sees them. The schema itself changes only by an Alembic revision (alembic/versions),
 expand-then-contract: the build already running must still work on the new schema. Wall times are the caller's clock."""
 
-from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData, Table, Text
+from sqlalchemy import BigInteger, Boolean, Column, DateTime, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData, Table, Text, false
 from sqlalchemy.dialects.postgresql import JSONB
 
 metadata = MetaData()
@@ -67,4 +67,5 @@ achievements = Table(
     Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),
     Column("achievement", Text, primary_key=True),
     Column("earned_at", DateTime(timezone=True), nullable=False),
+    Column("seen", Boolean, nullable=False, server_default=false()),
 )

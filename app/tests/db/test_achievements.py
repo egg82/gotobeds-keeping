@@ -1,5 +1,5 @@
-"""Achievements on Postgres (`accounts/achievements.py`): kept once with the time first earned, outliving the save that
-earned them, carried by a join, and sparing their account from the prune."""
+"""Achievements on Postgres (`accounts/achievements.py`): kept once with the time first earned, unseen until the shelf
+shows them, outliving the save that earned them, carried by a join, and sparing their account from the prune."""
 from collections.abc import Generator
 
 import pytest
@@ -28,7 +28,8 @@ def test_a_jar_is_kept_once_with_the_time_it_was_first_earned(database: Database
     impl_clock.advance(60)
     assert jars.record(one, ["c", "a", "b"]) == ["c"]
     now = jars.earned(one)
-    assert set(now) == {"a", "b", "c"} and (now["a"], now["b"]) == (first["a"], first["b"]) and now["c"] > first["a"]
+    assert set(now) == {"a", "b", "c"} and (now["a"], now["b"]) == (first["a"], first["b"])
+    assert now["c"].earned_at > first["a"].earned_at
     assert jars.record(one, []) == [] and jars.earned(other) == {}
 
 
@@ -51,7 +52,7 @@ def test_a_join_gives_the_codes_account_every_jar_the_joining_one_held(database:
     earned = jars.earned(guest.account_id)
     accounts.join(guest.token, accounts.code(host.account_id).code)
     after = jars.earned(host.account_id)
-    assert set(after) == {"a", "b"} and after["b"] == earned["b"] and after["a"] < earned["a"]
+    assert set(after) == {"a", "b"} and after["b"] == earned["b"] and after["a"].earned_at < earned["a"].earned_at
 
 
 def test_an_old_account_holding_only_a_jar_is_not_pruned(database: Database, impl_clock: Stepped):
@@ -63,3 +64,22 @@ def test_an_old_account_holding_only_a_jar_is_not_pruned(database: Database, imp
     with database.engine.connect() as conn:
         left = {int(i) for i in conn.execute(text("SELECT id FROM accounts")).scalars()}
     assert kept in left and empty not in left
+
+
+def test_a_jar_is_unseen_until_the_shelf_marks_it_and_a_later_one_stays_unseen(database: Database, impl_clock: Stepped):
+    accounts, jars = PgAccounts(database.engine, impl_clock), PgAchievements(database.engine, impl_clock)
+    one, other = accounts.create().account_id, accounts.create().account_id
+    jars.record(one, ["a", "b"])
+    jars.record(other, ["a"])
+    assert {i: h.seen for i, h in jars.earned(one).items()} == {"a": False, "b": False}
+    jars.see(one, ["a", "nope"])
+    jars.record(one, ["a", "c"])
+    assert {i: h.seen for i, h in jars.earned(one).items()} == {"a": True, "b": False, "c": False}
+    assert not jars.earned(other)["a"].seen
+    host = accounts.create()
+    jars.record(host.account_id, ["c"])
+    guest = accounts.create()
+    jars.record(guest.account_id, ["a", "c"])
+    jars.see(guest.account_id, ["a"])
+    accounts.join(guest.token, accounts.code(host.account_id).code)
+    assert {i: h.seen for i, h in jars.earned(host.account_id).items()} == {"a": True, "c": False}

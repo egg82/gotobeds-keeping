@@ -805,21 +805,31 @@ is content (`earned_by`) and is never served; the page gets each jar's title, an
 The shelf holds one jar per step along each way that content can reach today: each way's page finished (Bryony, Wat,
 Abner, Lettice), a first name on Ebba's list, the Saltcote count moved, a first releasing, and a first real problem met.
 An ending's jar is one more `earned_by` kind keyed on the ending id, added with the endings. Titles and labels are
-drafts.
+drafts. A locked ending jar shows no title, only dust, since an ending's name is a spoiler and the other jars' titles
+aren't (design ruling on #103): the jar's content says so with `spoiler: true`, never the kind of its condition.
 
-Shown as a sheet from the back room's edge shelf: an earned jar is lit gold glass with Ebba's label on it, one not yet
-earned is grey glass under dust with no label at all and its title beneath. A blank label means a memory spent
-("What the workings cost, and why each cost bites"), so no jar on the shelf ever carries one.
+Shown as a sheet from the back room's edge shelf, and from the saves board on the front page, where a returning player
+looks back: an earned jar is lit gold glass with Ebba's label on it, one not yet earned is grey glass under dust with
+no label at all and its title beneath. A blank label means a memory spent ("What the workings cost, and why each cost
+bites"), so no jar on the shelf ever carries one.
+
+A newly lit jar gets a quiet cue in the fiction, not a popup (design ruling on #103): the back room's shelf glints, a
+still frame with nothing animated, until the shelf is opened. Each jar on the account records whether it has been seen
+since it was lit, so the glint survives a reload; opening the shelf marks only the jars it showed.
 
 - **Rejected:** keeping achievements in the save log, or deriving them from the account's saves when asked. Either
   loses them when the save that earned them is deleted, which this section exists to prevent.
-- **Rejected, for now:** a notice at the counter when a jar is lit. The counter has no such notice yet, and the shelf
-  shows what changed when it is opened.
+- **Rejected:** a popup when a jar is lit. A jar nobody knows lit might as well not exist, but the cue belongs in the
+  room.
 
 ## Real art only
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
 In-game text uses the pixel font Pixelify Sans, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+Ebba's hand is the exception: it is Atkinson Hyperlegible, slanted, because Pixelify Sans draws B almost as G at every
+size (her label for Bryony read "Gryony"), and a glyph that reads as another letter is a defect (design ruling on #103).
+Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
+render at phone width.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 
