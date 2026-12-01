@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, Source, State, Thread, Trade, Unthread, Visit,
-    Wait, WaitFor, World, counter, makeable, night_work, offers, recipe_for, release_work, renewals, sourceable, waitable,
+    Wait, WaitFor, World, counter, holds_through, makeable, night_work, offers, recipe_for, release_work, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.ring import unthread
@@ -168,6 +168,12 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
+def _ring_horizon(state: State) -> int:
+    """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
+    wall gives way."""
+    return min((holds_through(h) for h in state.wall if holds_through(h) >= state.day), default=state.day + 10**6)
+
+
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
                    avoid: frozenset[str] = frozenset()) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
@@ -187,7 +193,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
         return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
     if any(w.visit not in avoid for w in (*night_work(state, world), *release_work(state, world))) or renewals(state, world):
         return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
-    waits = [w for w in waitable(state, world) if w.preview is not None]
+    waits = [w for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= _ring_horizon(state)]
     return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
 
 

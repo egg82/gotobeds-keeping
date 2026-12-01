@@ -37,12 +37,13 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
     """The diligent player releases the almswoman, the one the chart shows kept for the wrong reason, and renews the
-    miller's girl; the ferryman's gives way unrenewed. Nothing is broken up to day 47, past the last one's slack."""
+    other two inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
     run = play(library(), 1, "diligent", 47)
-    assert run.failures == () and run.state.day >= 47
+    assert run.failures == () and 47 <= run.state.day <= 60
     assert dict(run.state.results)["wat_sedge_rings"] == "almswoman_freed"
-    assert {("sedge_alms", "released"), ("sedge_ferry", "lapsed")} <= set(run.state.released)
-    assert {h.ring for h in run.state.wall if h.due > 47} >= {"sedge_girl"}
+    assert ("sedge_alms", "released") in run.state.released
+    assert {h.ring for h in run.state.wall if h.due > 60} >= {"sedge_ferry", "sedge_girl"}
+    assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
 def test_gran_is_kept_whoever_asked():
