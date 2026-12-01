@@ -8,7 +8,7 @@
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
   --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
-  font-size: max(13px, calc(var(--u) * 2.2px));
+  font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;
   place-content: center;
@@ -165,13 +165,12 @@
 [data-layout="tall"] .surface { flex-wrap: wrap; padding: calc(var(--u) * 3px); align-content: flex-end; }
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
-[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: .66em; line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
+[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: calc(.66em / var(--ts, 1)); line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
 [data-layout="tall"] .shelf .obj.end { flex: 1.5; }
+/* Eight labels share a phone's width under their icons: they keep their size at every text size, or the words clip. */
 [data-layout="tall"] .portrait.empty { display: none; }
 [data-layout="tall"] .band-top:has(.portrait.empty) { grid-template-areas: "plaque plaque win" "talk talk talk" "notes notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
-@media (prefers-reduced-motion: reduce) {
-  .view .fog, .candle, .glow { animation: none; }
-}
+:root[data-motion="off"] :is(.view .fog, .candle, .glow) { animation: none; }
 .plaque:empty { visibility: hidden; }

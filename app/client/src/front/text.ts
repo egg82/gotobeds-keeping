@@ -7,10 +7,15 @@ export const NAME = "Gotobed's Keeping";
 
 export const LIMIT_LINE = 'Too many tries. Give it a while.';
 
-export const TITLE = { begin: 'Begin', continue: 'Continue', saves: 'Saves', code: 'I have a code', retry: 'Try again' } as const;
+export const TITLE = {
+  begin: 'Open the shop', continue: 'Continue', saves: 'Saves', code: 'I have a code', device: 'Another device',
+  settings: 'Settings', retry: 'Try again',
+} as const;
+
+export const SHEET = { back: 'Back' } as const;
 
 export const SAVES = {
-  heading: 'Saves', open: 'Open', remove: 'Remove', keep: 'Keep', add: 'New save', back: 'Back', none: 'No saves.',
+  heading: 'Saves', open: 'Open', remove: 'Remove', keep: 'Keep', add: 'New save', none: 'No saves.',
 } as const;
 
 export const DEVICE = {
@@ -18,6 +23,20 @@ export const DEVICE = {
   newCode: 'New code', ranOut: 'That code has run out.', enterHeading: 'Enter a code', enterLabel: 'Code', check: 'Check',
   join: 'Join', cancel: 'Cancel', badCode: "That code doesn't work. Check it, or ask for a new one.", mine: 'This is your shop already.',
 } as const;
+
+export const SETTINGS = {
+  heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion',
+  normal: 'Normal', large: 'Large', larger: 'Larger', pixel: 'Pixel', plain: 'Plain', on: 'On', off: 'Off',
+} as const;
+
+/** The live sample in settings: a real line from the counter, so a size is judged on what is read in play. */
+export const SAMPLE = { who: 'Bryony Teale', line: 'Something for Gran. She’s getting… sorry. She’s getting tired.' } as const;
+
+export const CREDITS: readonly (readonly [string, string])[] = [
+  ['Art', 'Time Fantasy, by finalbossblues'],
+  ['Lettering', 'Pixelify Sans, by Stefie Justprince'],
+  ['Plain letters', 'Atkinson Hyperlegible, by the Braille Institute'],
+];
 
 export const number = (n: number): string => `No. ${n}`;
 

@@ -21,7 +21,5 @@
 @keyframes turn { from { opacity: 0; transform: perspective(40em) rotateX(-70deg); } to { opacity: 1; transform: none; } }
 .passed-sheet .shop-line { color: var(--g1); background: none; border-left-color: var(--amb); animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); }
 
-@media (prefers-reduced-motion: reduce) {
-  .leaf.turning, .passed-sheet .shop-line { animation: none; }
-}
+:root[data-motion="off"] :is(.leaf.turning, .passed-sheet .shop-line) { animation: none; }
 .sheet .wait-row .when { color: var(--g4); }

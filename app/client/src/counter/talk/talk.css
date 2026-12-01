@@ -17,7 +17,7 @@
   padding: .35em .6em; background: rgba(17, 23, 21, .72); justify-self: start; }
 .slip.empty.narration .line { margin: 0; font-size: 1em; color: var(--g7); }
 .slip .who { display: block; font-weight: 400; font-size: .85em; letter-spacing: .04em; color: var(--g4); }
-.slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px)); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
+.slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
 .slip.narration .line { color: var(--g3); }
 .slip .foot { margin-top: auto; padding-top: .4em; display: flex; align-items: center; justify-content: space-between; gap: .6em; }
 .slip .go { margin-left: auto; font-size: 1.1em; min-height: 2.8em; }
@@ -66,6 +66,4 @@
 [data-layout="tall"] .choices .obj { font-size: 1em; }
 [data-layout="tall"] .case-slot { flex: 1 1 10em; }
 
-@media (prefers-reduced-motion: reduce) {
-  .face.cue-yawn { animation: none; transform: translateY(calc(var(--u) * 2px)); }
-}
+:root[data-motion="off"] .face.cue-yawn { animation: none; transform: translateY(calc(var(--u) * 2px)); }

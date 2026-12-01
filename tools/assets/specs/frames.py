@@ -61,5 +61,6 @@ def cuts() -> list[Cut]:
         *(framed(name) for name in FRAMES),
         drawn("pin_head", "frames", pin_head),
         *(drawn(name, "scenery", lambda sky=sky: backdrop(*sky)) for name, sky in VIEWS.items()),
+        drawn("view_dusk_edge", "scenery", lambda: backdrop(*VIEWS["view_dusk"]).crop((0, 0, 1, 128))),
     ]
 
