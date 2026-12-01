@@ -58,12 +58,11 @@ class Reading:
 @dataclass(frozen=True)
 class Outcome:
     """What tying the ring off did. `held`: the goal's verdict is one of the case's `holds`; `outcome` is its authored
-    id (the field a commission reads) and `years` the case's cost, paid. `slack`: the ring does not hold, nothing is
-    tied or paid (`outcome` None, `years` 0) and the player retries free. `verdict` is the goal's reading either way."""
+    id (the field a commission reads). `slack`: the ring does not hold, nothing is tied (`outcome` None) and the
+    player retries free. `verdict` is the goal's reading either way."""
     kind: Kind
     verdict: Verdict
     outcome: str | None
-    years: int
 
 
 def start(case: Case) -> Plan:
@@ -158,5 +157,5 @@ def commit(case: Case, plan: Plan) -> Outcome:
         raise Refused("incomplete_plan")
     verdict = reading(case, plan).verdict
     if verdict in case.holds:
-        return Outcome("held", verdict, case.holds[verdict], case.years)
-    return Outcome("slack", verdict, None, 0)
+        return Outcome("held", verdict, case.holds[verdict])
+    return Outcome("slack", verdict, None)

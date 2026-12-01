@@ -82,7 +82,7 @@ class Case:
     """One keeping to thread. `places` round the cord, filled from `charms` one to a place (a case may offer more
     charms than places). `goal` is the subject the keeping is for. `holds[verdict]` is the authored `outcome` id of a
     ring whose goal reading is that verdict (only `fast` and `asked` can appear); a ring with any other verdict does
-    not hold. `years` is what tying it off costs the worker, paid only by a ring that holds. Build with
+    not hold. What tying it off costs the worker is the engine's (Costs), never the case's. Build with
     `case_from_data`."""
     id: str
     places: int
@@ -90,7 +90,6 @@ class Case:
     subjects: tuple[Subject, ...]
     goal: str
     holds: Mapping[str, str]
-    years: int
     guide: Guide | None
 
     def __post_init__(self) -> None:

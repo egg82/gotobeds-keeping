@@ -61,7 +61,7 @@ def threading() -> Data:
         return {"id": ident, "name": ident, "kind": kind, "rule": "r", **extra}
     return {"id": "ring_a", "places": 3, "subjects": [{"id": "s", "name": "S"}], "goal": "s",
             "charms": [charm("n", "name", names="s"), charm("h", "hold"), charm("r", "root"), charm("f", "free")],
-            "holds": {"fast": "o_kept"}, "cost": {"years": 1, "source": "placeholder"}}
+            "holds": {"fast": "o_kept"}}
 
 
 def data() -> Data:
