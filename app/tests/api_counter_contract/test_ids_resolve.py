@@ -42,7 +42,7 @@ def test_the_speaker_and_cast_of_every_line_are_people_the_counter_names(make_cl
         cast = {person["id"]: person["name"] for person in counter["who"]}
         for line in counter["lines"]:
             speaker = line["speaker"]
-            assert speaker["kind"] == "villager" and cast[speaker["id"]] == speaker["name"]
+            assert speaker["kind"] == "shop" or cast[speaker["id"]] == speaker["name"]
         play.send("next")
 
 

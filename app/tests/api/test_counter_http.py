@@ -23,7 +23,7 @@ def test_day_one_opens_on_bryonys_guided_diagnosis(make_client: Maker):
     assert (counter["beat"], counter["kind"], counter["case"], counter["guided"], counter["trade"]) == (
         "bryony_gran_tired", "diagnosis", "bryony_gran_tired", True, None)
     assert [p["id"] for p in counter["who"]] == ["bryony"] and counter["who"][0]["name"]
-    assert [ln["id"] for ln in counter["lines"]][-2:] == ["bryony_asks_for_gran", "bryony_gran_sharp"]
+    assert [ln["id"] for ln in counter["lines"]][-4:] == ["bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"]
     first = counter["lines"][0]
     assert first["speaker"]["kind"] in ("villager", "shop") and first["spans"]
     linked = [p for ln in counter["lines"] for s in ln["spans"] for p in s["points_at"]]

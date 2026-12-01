@@ -26,7 +26,7 @@ function litCue(visit: CounterView, step: Step | null): string | null {
 }
 
 export function drawRequest(doc: Document, visit: CounterView, step: Step | null): HTMLElement {
-  const said = visit.lines.filter((l) => l.speaker.kind === 'villager');
-  const lines = said.map((line) => el(doc, 'p', 'line', ...line.spans.map((s) => spanNode(doc, s, step))));
+  const lines = visit.lines.map((line) =>
+    el(doc, 'p', line.speaker.kind === 'shop' ? 'line narration' : 'line', ...line.spans.map((s) => spanNode(doc, s, step))));
   return el(doc, 'div', 'dx-request', drawPortrait(doc, visit.who[0] ?? null, litCue(visit, step)), el(doc, 'div', 'said', ...lines));
 }

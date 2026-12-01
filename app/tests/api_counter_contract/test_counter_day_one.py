@@ -14,19 +14,20 @@ def test_a_new_save_opens_on_bryonys_guided_diagnosis(make_client: Maker):
     assert counter["who"] == [BRYONY]
 
 
-def test_her_two_lines_come_in_order_spoken_by_her(make_client: Maker):
+def test_her_lines_come_in_order_with_the_yawn_in_the_shops_voice(make_client: Maker):
     lines = start(make_client).state().json()["counter"]["lines"]
-    assert [line["id"] for line in lines] == ["bryony_asks_for_gran", "bryony_gran_sharp"]
-    assert [line["speaker"] for line in lines] == [{"kind": "villager", "id": "bryony", "name": "Bryony Teale"}] * 2
-    assert [line["mood"] for line in lines] == ["sheepish", "neutral"]
+    assert [line["id"] for line in lines] == ["bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"]
+    assert [line["speaker"]["kind"] for line in lines] == ["villager", "shop", "villager", "villager"]
+    assert [line["mood"] for line in lines] == ["sheepish", "neutral", "sheepish", "neutral"]
 
 
 def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_client: Maker):
-    first, second = start(make_client).state().json()["counter"]["lines"]
-    assert "".join(span["text"] for span in first["spans"]) == "Something for Gran. She's getting... sorry. She's getting tired."
-    pointing = {span["text"]: (span["points_at"], span["cue"]) for span in first["spans"]}
+    first, yawn, again, second = start(make_client).state().json()["counter"]["lines"]
+    assert [("".join(span["text"] for span in line["spans"])) for line in (first, yawn, again)] == [
+        "Something for Gran. She's getting...", "Bryony yawns behind her hand, halfway through the word.", "Sorry. She's getting tired."]
+    pointing = {span["text"]: (span["points_at"], span["cue"]) for span in [*first["spans"], *yawn["spans"], *again["spans"]]}
     assert pointing["for Gran"] == ([{"kind": "condition", "id": "gran_tired"}, {"kind": "condition", "id": "gran_low"}], None)
-    assert pointing["sorry"] == ([{"kind": "feature", "id": "bryony_yawning"}], "yawn")
+    assert pointing["yawns behind her hand"] == ([{"kind": "feature", "id": "bryony_yawning"}], "yawn")
     assert pointing["getting tired"] == ([{"kind": "condition", "id": "gran_tired"}], None)
     assert pointing["Something "] == ([], None)
     assert [(span["text"], span["points_at"]) for span in second["spans"] if span["points_at"]] == [

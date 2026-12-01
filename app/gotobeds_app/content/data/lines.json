@@ -2,9 +2,15 @@
   {"id": "bryony_asks_for_gran", "speaker": "bryony", "mood": "sheepish", "source": "draft", "spans": [
     {"text": "Something "},
     {"text": "for Gran", "points_at": [{"kind": "condition", "id": "gran_tired"}, {"kind": "condition", "id": "gran_low"}]},
-    {"text": ". She's getting... "},
-    {"text": "sorry", "cue": "yawn", "points_at": [{"kind": "feature", "id": "bryony_yawning"}]},
-    {"text": ". She's "},
+    {"text": ". She's getting..."}
+  ]},
+  {"id": "bryony_yawns", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "yawns behind her hand", "cue": "yawn", "points_at": [{"kind": "feature", "id": "bryony_yawning"}]},
+    {"text": ", halfway through the word."}
+  ]},
+  {"id": "bryony_asks_again", "speaker": "bryony", "mood": "sheepish", "source": "draft", "spans": [
+    {"text": "Sorry. She's "},
     {"text": "getting tired", "points_at": [{"kind": "condition", "id": "gran_tired"}]},
     {"text": "."}
   ]},

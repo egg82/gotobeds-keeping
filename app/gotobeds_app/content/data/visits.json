@@ -1,7 +1,7 @@
 [
   {"id": "bryony_gran_tired", "villager": "bryony", "kind": "diagnosis", "source": "bible",
    "case": "bryony_gran_tired", "guided": true, "due_in_days": 12,
-   "request": ["bryony_asks_for_gran", "bryony_gran_sharp"],
+   "request": ["bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"],
    "on_outcome": {
      "bryony_sleep_tea": {"meets": "real_problem", "line": "bryony_takes_sleep_tea", "hands_over": "sleep_tea", "promised": "bryony_promised_sleep_tea"},
      "gran_tonic": {"meets": "request", "line": "bryony_takes_tonic"},

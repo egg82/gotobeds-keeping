@@ -71,9 +71,12 @@ def test_the_shop_starts_without_salt_and_the_carter_brings_it() -> None:
     assert (cart.villager, cart.kind, cart.offers) == ("josiah", "trade", ("salt",))
 
 
-def test_the_yawn_is_in_the_text_and_the_portrait_at_once() -> None:
-    line = next(x for x in LIB.content.lines if x.id == "bryony_asks_for_gran")
+def test_the_yawn_is_a_shop_beat_between_her_two_attempts() -> None:
+    gran = next(v for v in LIB.content.visits if v.id == "bryony_gran_tired")
+    assert gran.request[:3] == ("bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again")
+    line = next(x for x in LIB.content.lines if x.id == "bryony_yawns")
     yawn = [s for s in line.spans if s.cue == "yawn"]
+    assert line.speaker == "shop"
     assert len(yawn) == 1 and engine.Piece("feature", "bryony_yawning") in yawn[0].points_at
 
 
@@ -102,7 +105,7 @@ def herb_bed_eel(d: dict[str, Any]) -> dict[str, Any]:
 
 
 def plain(d: dict[str, Any]) -> dict[str, Any]:
-    for i in (0, 1):
+    for i in (0, 1, 2, 3):
         d["lines"][i] = {k: v for k, v in d["lines"][i].items() if k != "spans"} | {"text": "Plain."}
     return d
 
@@ -114,13 +117,13 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("offer", plant(["visits", 1, "offers", 0], "nobody"), ("visits[1].offers[0]", "unknown_id")),
     ("want", plant(["visits", 1, "wants", 0], "nobody"), ("visits[1].wants[0]", "unknown_id")),
     ("cast", plant(["scenes", 0, "cast", 0], "wilf"), ("scenes[0]:bryony_never_asked", "wrong_speaker")),
-    ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[9]", "unused_line")),
+    ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[11]", "unused_line")),
     ("links", plant(["visits", 0, "opening"], ["bryony_gran_sharp"], plant(["visits", 0, "request"], ["bryony_asks_for_gran"])),
-     ("lines[1]", "links_outside_request")),
+     ("lines[3]", "links_outside_request")),
     ("missing outcome", rename_outcome(raw()), ("visits[0].on_outcome", "missing_outcome")),
     ("unknown outcome", rename_outcome(raw()), ("visits[0].on_outcome.gran_honey", "unknown_outcome")),
-    ("piece", plant(["lines", 1, "spans", 1, "points_at", 0, "id"], "nothing"),
-     ("visits[0].request[1]:bryony_gran_sharp.spans[1].points_at[0]", "unknown_id")),
+    ("piece", plant(["lines", 3, "spans", 1, "points_at", 0, "id"], "nothing"),
+     ("visits[0].request[3]:bryony_gran_sharp.spans[1].points_at[0]", "unknown_id")),
     ("guided", plain(raw()), ("visits[0].request", "guided_without_links")),
     ("trade", herb_bed_eel(raw()), ("visits[1].offers[0]", "not_offered_by")),
     ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),

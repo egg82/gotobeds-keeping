@@ -56,12 +56,28 @@
        "cue": null
       },
       {
-       "text": ". She's getting... ",
+       "text": ". She's getting...",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_yawns",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Bryony ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "sorry",
+       "text": "yawns behind her hand",
        "points_at": [
         {
          "kind": "feature",
@@ -71,7 +87,23 @@
        "cue": "yawn"
       },
       {
-       "text": ". She's ",
+       "text": ", halfway through the word.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_asks_again",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Sorry. She's ",
        "points_at": [],
        "cue": null
       },
