@@ -322,7 +322,10 @@ The grimoire records a fact the first time it becomes true, with the day, and no
 cross out a guess or answer a gap, but the earlier entry stays on the page. An ingredient's tags are known from the
 start for the herb bed's plants, which is all the shopkeeper knows on arrival (the story bible), and otherwise learned
 the first time a making uses the ingredient up; a kept input is never "used". A tag not yet known shows as unknown,
-never guessed.
+never guessed. An entry keys on what it teaches: a fact about an ingredient is written when making first uses it
+up, a fact about a recipe when that recipe is first made, a stopped make included (owner, 2026-12-01). Ebba's hand
+misspells lightly, in a few ordinary words alike across her labels and margins, never in a name, a number or
+anything a diagnosis or puzzle reads.
 
 ## The account is the browser
 
