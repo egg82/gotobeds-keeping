@@ -31,7 +31,7 @@ def _kind(value: str) -> Kind:
     raise ValueError(value)
 
 
-def _charm(row: Any, w: str, subjects: list[str]) -> Charm:
+def charm_from(row: Any, w: str, subjects: list[str]) -> Charm:
     r = obj(row, w, ("id", "name", "kind", "rule"), ("names", "asks"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
     if kind != "name":
@@ -56,12 +56,12 @@ def _charms(data: Any, places: int, subjects: list[str]) -> tuple[Charm, ...]:
         raise CaseFormatError("charms", "too_few")
     if len(given) > MAX_CHARMS:
         raise CaseFormatError("charms", "too_many")
-    out = tuple(_charm(row, f"charms[{i}]", subjects) for i, row in enumerate(given))
+    out = tuple(charm_from(row, f"charms[{i}]", subjects) for i, row in enumerate(given))
     unique([c.id for c in out], "charms")
     return out
 
 
-def _subjects(data: Any) -> tuple[Subject, ...]:
+def subjects_from(data: Any) -> tuple[Subject, ...]:
     given = rows(data, "subjects")
     if not given:
         raise CaseFormatError("subjects", "too_few")
@@ -87,7 +87,7 @@ def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
     top = obj(data, "", TOP, ("guide",))
     places = count(top["places"], "places", 2, MAX_PLACES)
-    subjects = _subjects(top["subjects"])
+    subjects = subjects_from(top["subjects"])
     sids = [s.id for s in subjects]
     charms = _charms(top["charms"], places, sids)
     goal = text(top["goal"], "goal")

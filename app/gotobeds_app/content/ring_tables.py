@@ -1,12 +1,14 @@
-"""A ring threading case as the page may see it: its places, charms, subjects, goal and guided First. Which verdicts hold
-and their `outcome` ids are never copied here (the outcome ids can name the answer); the page reads the ring live from
-the charms' rules, as it is shown them."""
+"""A ring threading or releasing case as the page may see it: its charms, subjects, goal and guided First. Which
+verdicts hold and the `outcome` ids are never copied here (an outcome id can name the answer); the page reads the ring
+live from the charms' rules, as it is shown them."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
 from ..minigames import ring
+from ..minigames.ring import unthread
+from .unthreadings import Unthreading
 
 
 @dataclass(frozen=True)
@@ -24,7 +26,7 @@ class RingCharm:
 @dataclass(frozen=True)
 class RingStep:
     act: str
-    """"place" (thread `charm` at place `at`) or "commit" (tie off)."""
+    """"place" (thread `charm` at place `at`), "take" (take `charm` off) or "commit" (tie off, or unthread)."""
     charm: str | None
     at: int | None
     lights: tuple[tuple[str, str], ...]
@@ -62,3 +64,36 @@ def ring_table_of(case: ring.Case) -> RingTable:
 
 def ring_tables_of(threadings: Mapping[str, ring.Case]) -> Mapping[str, RingTable]:
     return MappingProxyType({id: ring_table_of(case) for id, case in threadings.items()})
+
+
+@dataclass(frozen=True)
+class UnthreadTable:
+    id: str
+    charms: tuple[RingCharm, ...]
+    """Round the cord in order, clockwise from the top: the keeping as it hangs."""
+    subjects: tuple[tuple[str, str], ...]
+    frees: tuple[str, ...]
+    """The subjects to free; every other subject must stay held."""
+    hours: int
+    """The most charms that can come off."""
+    steps: tuple[RingStep, ...]
+    """The guided First's steps in order, act "take" (`charm`) or "commit"; empty for a case with no guide."""
+    walk: tuple[str, ...]
+
+
+def _take_step(step: unthread.Step) -> RingStep:
+    lights = tuple((p.kind, p.id) for p in step.lights)
+    if isinstance(step.act, unthread.Take):
+        return RingStep("take", step.act.charm, None, lights, step.do, step.why)
+    return RingStep("commit", None, None, lights, step.do, step.why)
+
+
+def unthread_table_of(case: unthread.Case) -> UnthreadTable:
+    guide = case.guide
+    return UnthreadTable(case.id, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
+                         tuple((s.id, s.name) for s in case.subjects), case.frees, case.hours,
+                         () if guide is None else tuple(_take_step(s) for s in guide.steps), () if guide is None else guide.walk)
+
+
+def unthread_tables_of(unthreadings: Mapping[str, Unthreading]) -> Mapping[str, UnthreadTable]:
+    return MappingProxyType({id: unthread_table_of(u.case) for id, u in unthreadings.items()})

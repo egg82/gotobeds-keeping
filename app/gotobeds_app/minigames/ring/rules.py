@@ -8,11 +8,11 @@ The reading, the same for every keeping (the same charm always does the same thi
 - A subject is freed when a free reaches it and no root does; otherwise held when a hold reaches it; otherwise unheld.
   It is held asked when every hold on it runs through a namer that asks.
 """
-from collections.abc import Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Literal
 
-from .model import ACTORS, Case, Plan, Verdict
+from .model import ACTORS, Case, Charm, Plan, Verdict
 
 Kind = Literal["held", "slack"]
 State = Literal["held", "freed", "unheld"]
@@ -82,33 +82,46 @@ def neighbours(ring: tuple[str | None, ...], i: int) -> tuple[int, ...]:
     return tuple(out)
 
 
-def _quiet(case: Case, ring: tuple[str | None, ...]) -> tuple[bool, ...]:
+type CharmOf = Callable[[str], Charm]
+
+
+def _quiet(charm: CharmOf, ring: tuple[str | None, ...]) -> tuple[bool, ...]:
     def kind(i: int) -> str:
         c = ring[i]
-        return "" if c is None else case.charm(c).kind
+        return "" if c is None else charm(c).kind
     return tuple(c is not None and kind(i) != "lead" and any(kind(j) == "lead" for j in neighbours(ring, i))
                  for i, c in enumerate(ring))
 
 
-def _acts(case: Case, ring: tuple[str | None, ...], quiet: tuple[bool, ...]) -> tuple[Act, ...]:
+def _acts(charm: CharmOf, ring: tuple[str | None, ...], quiet: tuple[bool, ...]) -> tuple[Act, ...]:
     out: list[Act] = []
     for i, c in enumerate(ring):
-        if c is None or quiet[i] or case.charm(c).kind not in ACTORS:
+        if c is None or quiet[i] or charm(c).kind not in ACTORS:
             continue
         for j in neighbours(ring, i):
-            namer = case.charm(ring[j] or "")
+            namer = charm(ring[j] or "")
             if not quiet[j] and namer.kind == "name" and namer.names is not None:
-                out.append(Act(i, j, namer.names, case.charm(c).kind))
+                out.append(Act(i, j, namer.names, charm(c).kind))
     return tuple(out)
 
 
-def _subject(case: Case, ring: tuple[str | None, ...], acts: tuple[Act, ...], subject: str) -> SubjectReading:
+def _subject(charm: CharmOf, ring: tuple[str | None, ...], acts: tuple[Act, ...], subject: str) -> SubjectReading:
     on = [a for a in acts if a.subject == subject]
     holds = [a for a in on if a.kind == "hold"]
     rooted = any(a.kind == "root" for a in on)
     state: State = "freed" if any(a.kind == "free" for a in on) and not rooted else "held" if holds else "unheld"
-    asked = state == "held" and all(case.charm(ring[a.on] or "").asks for a in holds)
+    asked = state == "held" and all(charm(ring[a.on] or "").asks for a in holds)
     return SubjectReading(state, asked, rooted)
+
+
+def read_cord(charm: CharmOf, subjects: Iterable[str], ring: tuple[str | None, ...]
+              ) -> tuple[tuple[int, ...], tuple[Act, ...], Mapping[str, SubjectReading]]:
+    """The reading of any cord (module docstring): the quiet places, every act and each of `subjects`' reading. `charm`
+    looks a charm up by id. Threading reads its plan with it, and unthreading the cord left once charms come off."""
+    quiet = _quiet(charm, ring)
+    acts = _acts(charm, ring, quiet)
+    return (tuple(i for i, q in enumerate(quiet) if q), acts,
+            {s: _subject(charm, ring, acts, s) for s in subjects})
 
 
 def _verdict(r: SubjectReading) -> Verdict:
@@ -121,10 +134,8 @@ def _verdict(r: SubjectReading) -> Verdict:
 
 def reading(case: Case, plan: Plan) -> Reading:
     """The live reading of `plan`'s ring, full or not (module docstring)."""
-    quiet = _quiet(case, plan.ring)
-    acts = _acts(case, plan.ring, quiet)
-    subjects = {s.id: _subject(case, plan.ring, acts, s.id) for s in case.subjects}
-    return Reading(tuple(i for i, q in enumerate(quiet) if q), acts, subjects, _verdict(subjects[case.goal]))
+    quiet, acts, subjects = read_cord(case.charm, (s.id for s in case.subjects), plan.ring)
+    return Reading(quiet, acts, subjects, _verdict(subjects[case.goal]))
 
 
 def place(case: Case, plan: Plan, charm: str, at: int) -> Plan:

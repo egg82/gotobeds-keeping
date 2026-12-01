@@ -1,12 +1,12 @@
 """The previews come true: the state after a committed wait or end of slot is the one the preview described."""
 
-from gotobeds_app.engine import SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through
+from gotobeds_app.engine import SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through, is_shut
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
 
 def _entered(before: State, after: State, world: World, day: int, slot: Slot, invariant: str) -> list[Violation]:
-    hours = 0 if world.calendar.is_closed(day, slot) else SLOT_HOURS[slot]
+    hours = 0 if is_shut(after, world.calendar, day, slot) else SLOT_HOURS[slot]
     found = [
         ("day", after.day, day), ("slot", after.slot, slot), ("hours_left", after.hours_left, hours),
         ("beat", after.beat, 0), ("turn", after.turn, before.turn + 1),

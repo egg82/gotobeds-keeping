@@ -25,7 +25,7 @@ def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Ser
         for r in remedies:
             o = case.remedy(r).outcome
             reply = visit.on_outcome.get(o)
-            owes = reply is not None and (reply.hands_over is not None or reply.works is not None)
+            owes = reply is not None and (reply.hands_over is not None or reply.works is not None or reply.releases is not None)
             if (o == outcome) if outcome is not None else owes:
                 yield Serve(visit.id, condition, r)
 

@@ -1,31 +1,41 @@
 """The night's work comes true as listed (docs/decisions.md, "Every shown number comes true"): a `Thread` is accepted
-only when `night_work` listed it as open, and a `Renew` only when `renewals` did; a listed refusal is the one the engine
-gives, and an accepted working spends exactly the hours and years the listing showed."""
+only when `night_work` listed it as open, an `Unthread` only when `release_work` did, and a `Renew` only when
+`renewals` did; a listed refusal is the one the engine gives, and an accepted working spends exactly the hours and years
+the listing showed. An accepted `Unthread` also sleeps through exactly the morning it showed."""
 
-from gotobeds_app.engine import Refused, Renew, State, Thread, World, apply, night_work, renewals, years_spent
+from gotobeds_app.engine import (Refused, Renew, State, Thread, Unthread, World, apply, night_work, release_work, renewals,
+                                 years_spent)
 
 from .violation import NIGHT_WORK_SHOWN, Violation
 
-BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "not_night", "slot_closed", "not_enough_hours",
+BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "not_night", "slot_closed", "not_enough_hours",
                              "walked_into_marsh"})
 """The refusals a working gives before reading the ring: a listing that shows the work open has promised none of them."""
 
+type Working = Thread | Renew | Unthread
 
-def _shown(state: State, command: Thread | Renew, world: World) -> tuple[str, bool, str | None, int, int]:
-    """What the listing showed for `command`: its key, whether it was listed, its refusal, hours and years."""
+
+def _shown(state: State, command: Working, world: World) -> tuple[str, bool, str | None, int, int, tuple[int, ...]]:
+    """What the listing showed for `command`: its key, whether it was listed, its refusal, hours, years and the
+    mornings it adds to those slept through."""
     if isinstance(command, Thread):
         w = next((w for w in night_work(state, world) if w.visit == command.visit), None)
         if w is None:
-            return command.visit, False, "no_night_work", 0, 0
-        return command.visit, True, w.refused, w.hours, w.years
+            return command.visit, False, "no_night_work", 0, 0, ()
+        return command.visit, True, w.refused, w.hours, w.years, ()
+    if isinstance(command, Unthread):
+        u = next((u for u in release_work(state, world) if u.visit == command.visit), None)
+        if u is None:
+            return command.visit, False, "no_release", 0, 0, ()
+        return command.visit, True, u.refused, u.hours, 0, (u.sleeps,)
     r = next((r for r in renewals(state, world) if r.ring == command.ring), None)
     if r is None:
-        return command.ring, False, "no_renewal", 0, 0
-    return command.ring, True, r.refused, r.hours, r.years
+        return command.ring, False, "no_renewal", 0, 0, ()
+    return command.ring, True, r.refused, r.hours, r.years, ()
 
 
-def attempt_thread(state: State, command: Thread | Renew, world: World) -> tuple[State | None, list[Violation]]:
-    key, listed, expected, hours, years = _shown(state, command, world)
+def attempt_thread(state: State, command: Working, world: World) -> tuple[State | None, list[Violation]]:
+    key, listed, expected, hours, years, sleeps = _shown(state, command, world)
     try:
         after = apply(state, command, world)
     except Refused as refused:
@@ -35,6 +45,7 @@ def attempt_thread(state: State, command: Thread | Renew, world: World) -> tuple
     if not listed or expected is not None:
         return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: listed {expected}, accepted")]
     spent, paid = state.hours_left - after.hours_left, years_spent(after) - years_spent(state)
-    if (spent, paid) != (hours, years):
-        return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: {hours}h {years}y shown, {spent}h {paid}y spent")]
+    slept = after.slept[len(state.slept):]
+    if (spent, paid, slept) != (hours, years, sleeps):
+        return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: {hours}h {years}y {sleeps} shown, {spent}h {paid}y {slept} spent")]
     return after, []

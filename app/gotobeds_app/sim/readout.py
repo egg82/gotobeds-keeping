@@ -4,7 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Command, HandOver, Make, Serve, State, Thread, World
+from gotobeds_app.engine import Command, HandOver, Make, Serve, State, Thread, Unthread, World
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -32,6 +32,8 @@ class Readout:
     """Owed remedies handed over."""
     threadings: int = 0
     """Rings threaded at night."""
+    releasings: int = 0
+    """Keepings released at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
     minutes: float = 0.0
@@ -52,6 +54,7 @@ class Readout:
         self.makes += isinstance(command, Make)
         self.hand_overs += isinstance(command, HandOver)
         self.threadings += isinstance(command, Thread)
+        self.releasings += isinstance(command, Unthread)
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()

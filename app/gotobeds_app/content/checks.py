@@ -146,7 +146,7 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
                 if owed is not None and v.due_in_days is None:
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
-            if r.promised is not None and r.hands_over is None and r.works is None:
+            if r.promised is not None and r.hands_over is None and r.works is None and r.releases is None:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
             if (r.works is None) != (r.asker is None):
                 yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")

@@ -301,6 +301,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/unthreadings/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Unthreading */
+        get: operations["get_unthreading_api_unthreadings__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -430,6 +447,8 @@ export interface components {
             years_limit: number;
             /** Walked Into Marsh */
             walked_into_marsh: boolean;
+            /** Mornings Slept */
+            mornings_slept: number;
         };
         /** CounterRemedyView */
         CounterRemedyView: {
@@ -629,6 +648,8 @@ export interface components {
             owes: components["schemas"]["CounterRemedyView"] | null;
             /** Works */
             works: string | null;
+            /** Releases */
+            releases: string | null;
             /** Handable */
             handable: boolean;
         };
@@ -761,6 +782,27 @@ export interface components {
             inputs: components["schemas"]["InputView"][];
             /** Hours */
             hours: number;
+        };
+        /**
+         * ReleaseWorkView
+         * @description A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit
+         *     preview.
+         */
+        ReleaseWorkView: {
+            /** Visit */
+            visit: string;
+            /** Release */
+            release: string;
+            /** Ring */
+            ring: string;
+            due: components["schemas"]["DayView"];
+            /** Hours */
+            hours: number;
+            sleeps: components["schemas"]["DayView"];
+            /** Later */
+            later: components["schemas"]["PersonView"][];
+            /** Workable */
+            workable: boolean;
         };
         /** RemedyView */
         RemedyView: {
@@ -971,6 +1013,8 @@ export interface components {
             wall: components["schemas"]["RingView"][];
             /** Night Work */
             night_work: components["schemas"]["NightWorkView"][];
+            /** Release Work */
+            release_work: components["schemas"]["ReleaseWorkView"][];
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
@@ -1083,6 +1127,29 @@ export interface components {
             patron: components["schemas"]["PersonView"];
             /** Trust */
             trust: number;
+        };
+        /**
+         * UnthreadingView
+         * @description A keeping to release from, as it hangs: `charms` round the cord in order, clockwise from the top. Take charms off
+         *     one at a time (the cord closes up behind each) until every subject in `frees` is freed and every other is still
+         *     held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken. It carries no answer:
+         *     which plans release stays on the server.
+         */
+        UnthreadingView: {
+            /** Id */
+            id: string;
+            /** Charms */
+            charms: components["schemas"]["CharmView"][];
+            /** Subjects */
+            subjects: components["schemas"]["SubjectView"][];
+            /** Frees */
+            frees: string[];
+            /** Hours */
+            hours: number;
+            /** Guide */
+            guide: components["schemas"]["StepView"][];
+            /** Walk */
+            walk: string[];
         };
         /** ValidationError */
         ValidationError: {
@@ -1954,6 +2021,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ThreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_unthreading_api_unthreadings__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnthreadingView"];
                 };
             };
             /** @description Not Found */

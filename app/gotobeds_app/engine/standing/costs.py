@@ -4,7 +4,10 @@ each cost bites").
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
 `State.keepings` is k so far; the years spent are derived from it, never stored beside it. At `YEARS_LIMIT` years spent
 the shopkeeper walks into the marsh, and `apply` refuses every later command with `walked_into_marsh`; the ending that
-follows is not built yet. Sleep and memories arrive with the workings that cost them."""
+follows is not built yet.
+
+Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
+`mornings_slept` counts them, the measure an ending reads. Memories arrive with the working that costs them."""
 
 from dataclasses import replace
 
@@ -25,6 +28,11 @@ def years_spent(state: State) -> int:
     """Years paid so far: the sum of k + `PRICE_OVER_COUNT` over the keepings paid."""
     k = state.keepings
     return k * (k + 1) // 2 + PRICE_OVER_COUNT * k
+
+
+def mornings_slept(state: State) -> int:
+    """Mornings slept through, paid for releasings."""
+    return len(state.slept)
 
 
 def walked_into_marsh(state: State) -> bool:

@@ -14,14 +14,16 @@ from .calendar import load_calendar
 from .cases import cases_from_data
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
-from .keeping import RingKeeping
+from .keeping import RingKeeping, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .threadings import check_rings, check_threadings, threadings_from_data
+from .unthreadings import Unthreading, check_unthreadings, unthreadings_from_data
 from .when_checks import check_whens
 
 DATA = Path(__file__).with_name("data")
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
+NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})
 
 
 class ContentCheckError(ValueError):
@@ -35,17 +37,19 @@ class ContentCheckError(ValueError):
 @dataclass(frozen=True)
 class Library:
     """The checked content, its diagnosis cases by id, the calendar it was checked against, and its ring threading
-    cases by id (none unless given)."""
+    cases by id and its releasing cases by id (none unless given)."""
     content: Content
     cases: Mapping[str, Case]
     calendar: Calendar
     threadings: Mapping[str, ring.Case] = NO_THREADINGS
+    unthreadings: Mapping[str, Unthreading] = NO_UNTHREADINGS
 
     def world(self) -> World:
-        """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis` and
-        each threading case as its `Keeping`."""
+        """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
+        each threading case as its `Keeping` and each releasing case as its `Release`."""
         return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
-                     {id: RingKeeping(case) for id, case in self.threadings.items()})
+                     {id: RingKeeping(case) for id, case in self.threadings.items()},
+                     {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()})
 
 
 def _read(path: Path) -> Any:
@@ -54,7 +58,7 @@ def _read(path: Path) -> Any:
 
 def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Library:
     """The content in `data_dir` (one `<kind>.json` per kind, an optional kind's file read only when present, plus
-    `cases.json` and `threadings.json`), checked against `calendar` (the shipped one when None). Raises
+    `cases.json`, `threadings.json`, and `unthreadings.json` when present), checked against `calendar` (the shipped one when None). Raises
     `ContentFormatError` for malformed data, `ContentCheckError` when checks fail."""
     cal = calendar if calendar is not None else load_calendar()
     files = {kind: data_dir / f"{kind}.json" for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}
@@ -62,9 +66,11 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                                  if kind in CONTENT_KINDS or path.exists()})
     cases = cases_from_data(_read(data_dir / "cases.json"))
     threadings = threadings_from_data(_read(data_dir / "threadings.json"))
+    unthreadings_file = data_dir / "unthreadings.json"
+    unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_book(content) + check_whens(content, threadings)
-                + check_deadlines(content, cal))
+                + check_unthreadings(content, unthreadings) + check_book(content)
+                + check_whens(content, threadings, unthreadings) + check_deadlines(content, cal))
     if problems:
         raise ContentCheckError(problems)
-    return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings))
+    return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings))

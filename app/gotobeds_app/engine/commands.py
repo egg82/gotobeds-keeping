@@ -21,6 +21,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  offers, by its `outcome` id (`counter/ask.py`).
     Source(sourcing)  ("source", {"sourcing": str}): bring stock in by the afternoon's sourcing with that id
                  (`supply/source.py`).
+    Unthread(visit, charms)  ("unthread", {"visit": str, "charms": [str, ...]}): release the keeping a commission owes
+                 at night, taking `charms` off in that order, and unthread it (`back_room/release.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -101,7 +103,14 @@ class Source:
     sourcing: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
+@dataclass(frozen=True)
+class Unthread:
+    visit: str
+    charms: tuple[str, ...]
+
+
+type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
+                | Unthread)
 type Payload = dict[str, object]
 
 
@@ -133,6 +142,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "choose", {"visit": visit, "pick": pick}
         case Source(sourcing=sourcing):
             return "source", {"sourcing": sourcing}
+        case Unthread(visit=visit, charms=charms):
+            return "unthread", {"visit": visit, "charms": list(charms)}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -218,4 +229,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"sourcing"}:
             raise Refused("bad_payload")
         return Source(_str(payload, "sourcing"))
+    if kind == "unthread":
+        if set(payload) != {"visit", "charms"}:
+            raise Refused("bad_payload")
+        return Unthread(_str(payload, "visit"), _strs(payload, "charms"))
     raise Refused("unknown_command")

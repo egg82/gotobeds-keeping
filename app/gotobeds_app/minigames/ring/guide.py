@@ -37,7 +37,7 @@ def _act(data: Any, w: str, charms: list[str]) -> Place | Commit:
     return Place(charm, count(r["at"], w + ".at", 0, 99))
 
 
-def _piece(data: Any, w: str, charms: list[str], subjects: list[str]) -> Piece:
+def piece_from(data: Any, w: str, charms: list[str], subjects: list[str]) -> Piece:
     r = obj(data, w, ("kind", "id"))
     kind = choice(r["kind"], w + ".kind", PIECE_KINDS)
     ident = text(r["id"], w + ".id")
@@ -48,7 +48,7 @@ def _piece(data: Any, w: str, charms: list[str], subjects: list[str]) -> Piece:
 
 def _step(data: Any, w: str, charms: list[str], subjects: list[str]) -> Step:
     r = obj(data, w, ("act", "lights", "do", "why"))
-    lights = tuple(_piece(p, f"{w}.lights[{i}]", charms, subjects) for i, p in enumerate(rows(r["lights"], w + ".lights")))
+    lights = tuple(piece_from(p, f"{w}.lights[{i}]", charms, subjects) for i, p in enumerate(rows(r["lights"], w + ".lights")))
     return Step(_act(r["act"], w + ".act", charms), lights, text(r["do"], w + ".do"), text(r["why"], w + ".why"))
 
 

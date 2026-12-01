@@ -73,7 +73,9 @@ class Reply:
     """What the villager says when the work is promised (at the serve that makes it owed), or None."""
     works: str | None = None
     """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
-    `hands_over` and `works` is set."""
+    `hands_over`, `works` and `releases` is set."""
+    releases: str | None = None
+    """The unthreading case this outcome owes a releasing of, done at night (`back_room/release.py`), or None."""
     off_book: bool = False
     """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
     own name (`standing/you.py`)."""

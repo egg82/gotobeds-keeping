@@ -1,0 +1,63 @@
+"""A releasing over HTTP, against the back-room releasing fixture (`tests/back_room_contract/test_release.py`): the
+night's listing is the unthread's commit preview (the morning it sleeps through and who comes later), the case's
+public table carries no answer, and the `unthread` command releases, says the patron's reply and sleeps through the
+morning."""
+from dataclasses import replace
+
+from fastapi import FastAPI
+
+from gotobeds_app.content import unthread_tables_of
+from gotobeds_app.content.unthreadings import Unthreading
+from tests.api.test_make_http import Maker, Save
+from tests.back_room_contract.test_release import world
+from tests.minigames.unthread.sample import first, maud
+
+
+def _fixture(make_client: Maker) -> Save:
+    save = Save(make_client)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    w = world()
+    tables = unthread_tables_of({"first": Unthreading("r", first()), "maud": Unthreading("r", maud())})
+    app.state.services = replace(app.state.services, world=w, unthreads=tables)
+    return save
+
+
+def _owed_at_night(save: Save) -> None:
+    assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "renew"}).status_code == 200
+    while save.state()["slot"] != "night":
+        assert save.send("end_slot").status_code == 200
+
+
+def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make_client: Maker) -> None:
+    save = _fixture(make_client)
+    _owed_at_night(save)
+    state = save.state()
+    [work] = state["release_work"]
+    assert (work["visit"], work["release"], work["ring"], work["hours"], work["workable"]) == ("v_pat", "first", "r", 6, True)
+    assert work["sleeps"]["day"] == state["day"] + 1
+    assert [p["id"] for p in work["later"]] == ["reg"]
+    assert [e["releases"] for e in state["ledger"]] == ["first"]
+
+
+def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
+    save = _fixture(make_client)
+    table = save.client.get("/api/unthreadings/first").json()
+    assert set(table) == {"id", "charms", "subjects", "frees", "hours", "guide", "walk"}
+    assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
+    assert (table["frees"], table["hours"]) == (["supper"], 1)
+    assert [s["act"] for s in table["guide"]] == ["take", "commit"] and table["guide"][0]["charm"] == "lead"
+    assert "supper_freed" not in str(table)
+    assert save.client.get("/api/unthreadings/nope").status_code == 404
+
+
+def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_client: Maker) -> None:
+    save = _fixture(make_client)
+    _owed_at_night(save)
+    spoiled = save.send("unthread", {"visit": "v_pat", "charms": ["thread"]})
+    assert (spoiled.status_code, spoiled.json()) == (422, {"error": "unreleased"})
+    done = save.send("unthread", {"visit": "v_pat", "charms": ["lead"]}).json()
+    assert done["meets"] == "request" and [ln["id"] for ln in done["said"]] == ["l"]
+    assert done["state"]["wall"] == [] and done["state"]["costs"]["mornings_slept"] == 1
+    morning = save.send("end_slot").json()["state"]
+    assert morning["slot"] == "afternoon" and morning["counter"]["beat"] == "v_reg"
