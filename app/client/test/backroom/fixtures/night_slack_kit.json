@@ -1,6 +1,6 @@
 {
- "save_id": 88,
- "commands": 45,
+ "save_id": 25,
+ "commands": 66,
  "day": 240,
  "month": 9,
  "day_of_month": 29,
@@ -14,8 +14,6 @@
   "Carter"
  ],
  "moon": "waning_gibbous",
- "season": "harvest",
- "weather": "fog",
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -45,7 +43,6 @@
   }
  ],
  "recipes": [],
- "sourcing": [],
  "wall": [
   {
    "ring": "kit",
@@ -76,9 +73,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
+    "closed": []
    },
    "is_due": true,
    "holds_through": {
@@ -98,9 +93,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
+    "closed": []
    },
    "renewal": {
     "threading": "kit_keeping",
@@ -127,6 +120,14 @@
     "portrait": null
    },
    "trust": 2
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 0
   }
  ],
  "costs": {

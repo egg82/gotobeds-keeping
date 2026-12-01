@@ -1,5 +1,5 @@
 {
- "save_id": 84,
+ "save_id": 21,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -8,8 +8,6 @@
  "feast": null,
  "village_names": [],
  "moon": "waning_crescent",
- "season": "winter",
- "weather": "fog",
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -39,9 +37,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
+    "closed": []
    },
    "owes": null,
    "works": null,
@@ -71,9 +67,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
+    "closed": []
    },
    "owes": null,
    "works": "kit",
@@ -104,7 +98,6 @@
   }
  ],
  "recipes": [],
- "sourcing": [],
  "wall": [
   {
    "ring": "kit",
@@ -135,9 +128,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
+    "closed": []
    },
    "is_due": false,
    "holds_through": {
@@ -157,9 +148,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
+    "closed": []
    },
    "renewal": null
   }
@@ -186,9 +175,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
+    "closed": []
    },
    "hours": 6,
    "years": 3,
@@ -209,6 +196,14 @@
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "trust": 0
   }

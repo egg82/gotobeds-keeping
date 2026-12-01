@@ -1,6 +1,6 @@
 {
- "save_id": 85,
- "commands": 39,
+ "save_id": 22,
+ "commands": 60,
  "day": 22,
  "month": 2,
  "day_of_month": 23,
@@ -8,8 +8,6 @@
  "feast": null,
  "village_names": [],
  "moon": "waxing_crescent",
- "season": "thaw",
- "weather": "fog",
  "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
@@ -133,7 +131,6 @@
    "hours": 1
   }
  ],
- "sourcing": [],
  "wall": [
   {
    "ring": "kit",
@@ -164,9 +161,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
+    "closed": []
    },
    "is_due": false,
    "holds_through": {
@@ -186,9 +181,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
+    "closed": []
    },
    "renewal": null
   }
@@ -208,6 +201,14 @@
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "trust": 0
   }

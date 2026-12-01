@@ -1,81 +1,35 @@
 {
- "save_id": 81,
- "commands": 44,
- "day": 13,
- "month": 2,
- "day_of_month": 14,
- "weekday": "saturday",
+ "save_id": 18,
+ "commands": 86,
+ "day": 29,
+ "month": 3,
+ "day_of_month": 2,
+ "weekday": "monday",
  "feast": null,
- "village_names": [
-  "Chalk"
- ],
- "moon": "waning_crescent",
- "season": "winter",
- "weather": "fog",
+ "village_names": [],
+ "moon": "waxing_gibbous",
  "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
  "counter": null,
  "ledger": [
   {
-   "visit": "bryony_gran_tired",
+   "visit": "lettice_coat_held",
    "villager": {
-    "id": "bryony",
-    "name": "Bryony Teale",
-    "portrait": "bryony"
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "due": {
-    "day": 13,
-    "month": 2,
-    "day_of_month": 14,
-    "weekday": "saturday",
+    "day": 29,
+    "month": 3,
+    "day_of_month": 2,
+    "weekday": "monday",
     "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   },
-   "owes": null,
-   "works": null,
-   "handable": false
-  },
-  {
-   "visit": "wat_kit_renewal",
-   "villager": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": null
-   },
-   "due": {
-    "day": 13,
-    "month": 2,
-    "day_of_month": 14,
-    "weekday": "saturday",
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
+    "village_names": [],
+    "moon": "waxing_gibbous",
+    "events": [],
+    "closed": []
    },
    "owes": null,
    "works": null,
@@ -125,7 +79,6 @@
    "hours": 1
   }
  ],
- "sourcing": [],
  "wall": [
   {
    "ring": "kit",
@@ -156,9 +109,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
+    "closed": []
    },
    "is_due": false,
    "holds_through": {
@@ -178,9 +129,7 @@
       "hour": null
      }
     ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
+    "closed": []
    },
    "renewal": null
   }
@@ -200,6 +149,14 @@
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "trust": 0
   }

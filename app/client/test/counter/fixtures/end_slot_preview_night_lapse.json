@@ -3,78 +3,42 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 22,
-  "month": 2,
-  "day_of_month": 23,
-  "weekday": "monday",
+  "day": 30,
+  "month": 3,
+  "day_of_month": 3,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
-  "moon": "waxing_crescent",
-  "events": [],
-  "closed": [],
-  "season": "thaw",
-  "weather": "fog"
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "full",
+  "events": [
+   {
+    "id": "carter",
+    "name": "The carter",
+    "hour": null
+   }
+  ],
+  "closed": []
  },
  "lapses": [
   {
-   "visit": "bryony_gran_tired",
+   "visit": "lettice_coat_held",
    "villager": {
-    "id": "bryony",
-    "name": "Bryony Teale",
-    "portrait": "bryony"
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "due": {
-    "day": 13,
-    "month": 2,
-    "day_of_month": 14,
-    "weekday": "saturday",
+    "day": 29,
+    "month": 3,
+    "day_of_month": 2,
+    "weekday": "monday",
     "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   },
-   "owes": null,
-   "works": null,
-   "handable": false
-  },
-  {
-   "visit": "wat_kit_renewal",
-   "villager": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": null
-   },
-   "due": {
-    "day": 13,
-    "month": 2,
-    "day_of_month": 14,
-    "weekday": "saturday",
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
+    "village_names": [],
+    "moon": "waxing_gibbous",
+    "events": [],
+    "closed": []
    },
    "owes": null,
    "works": null,
@@ -82,143 +46,6 @@
   }
  ],
  "gives_way": [],
- "skipped": [
-  {
-   "day": 14,
-   "month": 2,
-   "day_of_month": 15,
-   "weekday": "sunday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 15,
-   "month": 2,
-   "day_of_month": 16,
-   "weekday": "monday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 16,
-   "month": 2,
-   "day_of_month": 17,
-   "weekday": "tuesday",
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "new",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 17,
-   "month": 2,
-   "day_of_month": 18,
-   "weekday": "wednesday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waxing_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "snow"
-  },
-  {
-   "day": 18,
-   "month": 2,
-   "day_of_month": 19,
-   "weekday": "thursday",
-   "feast": null,
-   "village_names": [
-    "Cobb"
-   ],
-   "moon": "waxing_crescent",
-   "events": [
-    {
-     "id": "cobb",
-     "name": "Cobb",
-     "hour": 10
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "snow"
-  },
-  {
-   "day": 19,
-   "month": 2,
-   "day_of_month": 20,
-   "weekday": "friday",
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "waxing_crescent",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "snow"
-  },
-  {
-   "day": 20,
-   "month": 2,
-   "day_of_month": 21,
-   "weekday": "saturday",
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waxing_crescent",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "snow"
-  },
-  {
-   "day": 21,
-   "month": 2,
-   "day_of_month": 22,
-   "weekday": "sunday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waxing_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  }
- ],
+ "skipped": [],
  "skip_line": null
 }
