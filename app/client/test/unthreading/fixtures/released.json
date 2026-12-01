@@ -73,6 +73,7 @@
    "next_memory": null
   },
   "chalk": null,
+  "assessor": null,
   "you": {
    "name": null,
    "gender": null,

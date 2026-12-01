@@ -152,7 +152,8 @@
     }
    ],
    "guides_make": null,
-   "terms": null
+   "terms": null,
+   "sealed_until": null
   },
   "ledger": [
    {
@@ -304,6 +305,65 @@
     }
    ],
    "weeks_stuck": 0
+  },
+  "assessor": {
+   "level": 0,
+   "stage": null,
+   "stages": [
+    {
+     "id": "weighs",
+     "name": "weighs your rare stock against the ledger",
+     "level": 2,
+     "book_away_days": 0,
+     "seal_nights": 0
+    },
+    {
+     "id": "notice",
+     "name": "serves a notice and takes Ebba's recipe book to the county",
+     "level": 3,
+     "book_away_days": 14,
+     "seal_nights": 0
+    },
+    {
+     "id": "seal",
+     "name": "seals the back room",
+     "level": 4,
+     "book_away_days": 0,
+     "seal_nights": 5
+    }
+   ],
+   "last_visit": null,
+   "next_visit": {
+    "on": {
+     "day": 4,
+     "month": 2,
+     "day_of_month": 5,
+     "weekday": "thursday",
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    },
+    "known": true,
+    "stage": null,
+    "if_stuck": null,
+    "if_moving": null
+   },
+   "book_back": null,
+   "sealed": null,
+   "warning": [],
+   "signs": []
   },
   "you": {
    "name": null,

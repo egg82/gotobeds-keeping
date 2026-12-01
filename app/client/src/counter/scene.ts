@@ -15,6 +15,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
+import { assessorLines, drawSigns, phoneShown, signsText } from './room/assessor';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -30,7 +31,8 @@ export interface Actions extends Hands {
   openBackRoom(): void;
 }
 
-/** The label under the window: the day (weekday, the village's name, the feast, the moon) and the slot with its hours. */
+/** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, the
+ * water mark and the village's signs in words on a narrow screen, and the Assessor's news (room/assessor.ts). */
 export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   const box = el(doc, 'div', 'plaque');
   if (counter === null) return box;
@@ -42,6 +44,13 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
   const water = counter.chalk === null ? null : waterText(counter.chalk);
   if (water !== null) box.append(el(doc, 'span', 'water', water));
+  const signs = signsText(counter.assessor);
+  if (signs !== null) box.append(el(doc, 'span', 'sign', signs));
+  if (counter.assessor !== null) {
+    const lines = assessorLines(counter.assessor, day.number);
+    const phone = phoneShown(lines);
+    box.append(...lines.map((l, i) => el(doc, 'span', phone[i] ? 'law' : 'law wide-only', l.text)));
+  }
   return box;
 }
 
@@ -53,10 +62,19 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
   return el(doc, 'div', 'talk', say, choices);
 }
 
+/** The window, and under it, beside the church door's chalk, the village's signs (wide screens; the day strip has them on
+ * a narrow one). */
+export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
+  const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null));
+  const signs = drawSigns(doc, counter?.assessor ?? null);
+  if (signs !== null) slot.append(signs);
+  return slot;
+}
+
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null)),
+    winSlot(doc, counter),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,
@@ -72,11 +90,11 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
 }
 
-/** The mortar opens its sheet while something can be made; otherwise it is inert and says nothing. Making's guided
+/** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
  * First lights it as the one control that acts. */
 function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const parts = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar')];
-  if (counter === null || counter.recipes.length === 0) return inert(doc, 'obj tool', ...parts);
+  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) return inert(doc, 'obj tool', ...parts);
   const button = el(doc, 'button', guide === null ? 'obj tool live' : 'obj tool live target', ...parts);
   button.type = 'button';
   button.addEventListener('click', () => actions.openMortar());

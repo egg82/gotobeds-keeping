@@ -1265,6 +1265,100 @@
         "title": "ArrivalView",
         "description": "Something that comes to the shop on a certain day: a calendar event's goods, a placed trade visitor's offer, or\nwhat the player asked a forager for."
       },
+      "AssessorView": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageView"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "last_visit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VisitView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_visit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextVisitView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "book_back": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sealed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SealView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Warning"
+          },
+          "signs": {
+            "items": {
+              "$ref": "#/components/schemas/SignView"
+            },
+            "type": "array",
+            "title": "Signs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "stage",
+          "stages",
+          "last_visit",
+          "next_visit",
+          "book_back",
+          "sealed",
+          "warning",
+          "signs"
+        ],
+        "title": "AssessorView",
+        "description": "Cobb, the county's inspector of remedies, who reads the church door each week."
+      },
       "BringView": {
         "properties": {
           "ingredient": {
@@ -1683,6 +1777,16 @@
               }
             ],
             "title": "Terms"
+          },
+          "sealed_until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1697,7 +1801,8 @@
           "picks",
           "pages",
           "guides_make",
-          "terms"
+          "terms",
+          "sealed_until"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -2473,6 +2578,59 @@
         ],
         "title": "Me"
       },
+      "NextVisitView": {
+        "properties": {
+          "on": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "known": {
+            "type": "boolean",
+            "title": "Known"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "if_stuck": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "If Stuck"
+          },
+          "if_moving": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "If Moving"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "known",
+          "stage",
+          "if_stuck",
+          "if_moving"
+        ],
+        "title": "NextVisitView"
+      },
       "NightWorkView": {
         "properties": {
           "visit": {
@@ -3162,6 +3320,45 @@
         "title": "ScheduleView",
         "description": "The week from today: `certain` is today and the next two days, `rumoured` the four after, each in day order."
       },
+      "SealView": {
+        "properties": {
+          "first": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "until": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first",
+          "until"
+        ],
+        "title": "SealView"
+      },
+      "SignView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "line"
+        ],
+        "title": "SignView",
+        "description": "A sign that the village is turning, shown beside the church door's chalk."
+      },
       "SourcingView": {
         "properties": {
           "id": {
@@ -3325,6 +3522,39 @@
         ],
         "title": "SpeakerView",
         "description": "Who says a line: a villager, or the shop's own voice."
+      },
+      "StageView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "book_away_days": {
+            "type": "integer",
+            "title": "Book Away Days"
+          },
+          "seal_nights": {
+            "type": "integer",
+            "title": "Seal Nights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level",
+          "book_away_days",
+          "seal_nights"
+        ],
+        "title": "StageView"
       },
       "StateView": {
         "properties": {
@@ -3503,6 +3733,16 @@
               }
             ]
           },
+          "assessor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessorView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "you": {
             "$ref": "#/components/schemas/YouView"
           },
@@ -3555,6 +3795,7 @@
           "trust",
           "costs",
           "chalk",
+          "assessor",
           "you",
           "opening",
           "offered_wait"
@@ -4047,6 +4288,43 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VisitView": {
+        "properties": {
+          "on": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "news": {
+            "type": "boolean",
+            "title": "News"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "stage",
+          "lines",
+          "news"
+        ],
+        "title": "VisitView"
       },
       "WaitPreviewView": {
         "properties": {

@@ -8,6 +8,7 @@ import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
 import { holdsText, labelText, owedTexts, usedText } from './holdings';
+import { sealedText } from '../room/assessor';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
@@ -16,7 +17,7 @@ export type Send = (kind: string, payload: Record<string, string>, control: HTML
 export type Spec = { label: string; command: { kind: string; payload: Record<string, string> } };
 
 /** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go; an
- * ask offers its picks alone, in order, as the API lists them. */
+ * ask offers its picks alone, in order, as the API lists them, or only letting it go when the seal leaves none. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
   if (visit.terms != null) {
@@ -27,7 +28,8 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
   }
   if (visit.kind === 'ask') {
-    return (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
+    const picks = (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
+    return picks.length > 0 ? picks : [next('Let them go')];
   }
   return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue')];
 }
@@ -53,6 +55,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
     box.append(line);
   }
   if (!ready || visit === null) return box;
+  if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   if (offer !== null) {
     const b = el(doc, 'button', 'obj choice wait-offer', offer.label);
     b.type = 'button';

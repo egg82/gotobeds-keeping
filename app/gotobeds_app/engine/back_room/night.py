@@ -55,7 +55,7 @@ def spend_night(state: State, world: World) -> State:
     of `NIGHT_WORK_HOURS` would be."""
     if state.slot is not Slot.NIGHT:
         raise Refused("not_night")
-    return spend(state, world.calendar, NIGHT_WORK_HOURS)
+    return spend(state, world, NIGHT_WORK_HOURS)
 
 
 def tie(state: State, world: World, ring_id: str, charms: tuple[str, ...]) -> tuple[str, State]:

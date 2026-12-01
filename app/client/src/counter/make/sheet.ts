@@ -1,5 +1,5 @@
 // The mortar's sheet, laid over the counter: a card per recipe the API says can be made now, each stating what it uses
-// and its hours before the one button that makes it. Closed by its button or Escape; a make that lands redraws the counter.
+// and its hours before the one button that makes it; while the county has the recipe book, it says so and until when. Closed by its button or Escape; a make that lands redraws the counter.
 // During making's guided First only the guided recipe's button acts, lit, with the step's words above the cards.
 import './make.css';
 import type { PageState, StateStack } from '../../shell/stack';
@@ -11,6 +11,7 @@ import type { Send } from '../talk/choices';
 import { drawGuideWords, type MakeGuide } from './guide';
 import { blankLabel } from './labels';
 import { rowOf, type Row } from './rows';
+import { bookAwayText } from '../room/assessor';
 
 /** `lit`: true for the guided recipe, false for any other while a guide runs (inert), null with no guide. */
 function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLElement {
@@ -46,6 +47,8 @@ export class MakeSheet implements PageState {
     list.setAttribute('aria-label', 'Recipes');
     const sheet = el(doc, 'div', 'sheet make-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Mortar'), close));
     if (guide !== null) sheet.append(drawGuideWords(doc, guide.make, 'sheet-guide'));
+    const away = bookAwayText(this.counter.assessor);
+    if (away !== null) sheet.append(el(doc, 'p', 'sheet-guide book-away', away));
     sheet.append(list);
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape' && guide === null) this.stack.pop(); };

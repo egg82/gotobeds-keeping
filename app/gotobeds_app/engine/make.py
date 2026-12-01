@@ -7,6 +7,8 @@ one counter remedy.
 - `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
   `known_slot` onward (later slots that day, and every later day).
 - `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
+- `book_away`: the Assessor has Ebba's recipe book (`marsh/assessor.py`, `book_back`) and the recipe is not known by
+  heart (`by_heart`: made until its hours reached the last entry of its list).
 - `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's hours now (`hours_now`: they fall with `State.made`)
   refused as a `Wait` of that many would be.
 - `not_in_stock`: some input is held fewer times than the recipe takes.
@@ -25,6 +27,7 @@ from .commands import Make
 from .content import Recipe
 from .day import ORDER, Slot
 from .errors import Refused
+from .marsh.assessor import book_back, by_heart
 from .slots import spend
 from .standing.known import tried, use
 from .state import State
@@ -69,7 +72,9 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")
-    after = take(spend(state, world.calendar, hours_now(state, recipe)), recipe.inputs)
+    if not by_heart(state, recipe) and book_back(state, world, state.day) is not None:
+        raise Refused("book_away")
+    after = take(spend(state, world, hours_now(state, recipe)), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
     after = tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id)
     if stopped(world, recipe):

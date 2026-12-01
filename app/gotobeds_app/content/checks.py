@@ -96,6 +96,8 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
+    signs = content.assessor.signs if content.assessor is not None else ()
+    speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -180,6 +182,9 @@ def _placement(content: Content) -> Iterator[Problem]:
     placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
     if content.book.opening is not None:
         placed.append(("book.opening.scene", content.book.opening.scene))
+    if content.assessor is not None:
+        placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
+        placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}
@@ -192,6 +197,23 @@ def _placement(content: Content) -> Iterator[Problem]:
             yield Problem(f"days.played[{i}]", "missing_skip_line")
         if not d.ends_arc and d.skip_line is not None:
             yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
+
+
+def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    law = content.assessor
+    if law is None:
+        return
+    if not any(e.id == law.visits_on for e in calendar.events):
+        yield Problem("assessor.visits_on", "unknown_id")
+    scenes, stages, lines = {s.id for s in content.scenes}, {s.id for s in law.stages}, {x.id for x in content.lines}
+    yield from (Problem(f"assessor.stages[{i}].scene", "unknown_id") for i, s in enumerate(law.stages) if s.scene not in scenes)
+    if law.warning is not None and law.warning not in scenes:
+        yield Problem("assessor.warning", "unknown_id")
+    for i, sign in enumerate(law.signs):
+        if sign.start not in stages:
+            yield Problem(f"assessor.signs[{i}].from", "unknown_id")
+        if sign.line not in lines:
+            yield Problem(f"assessor.signs[{i}].line", "unknown_id")
 
 
 def check_terms(content: Content) -> Iterator[Problem]:
@@ -225,8 +247,8 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
-    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply,
-    sourcing, terms); empty means sound."""
+    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
+    Assessor, supply, sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar),
-            *check_sourcing(content, calendar), *check_terms(content))
+            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar),
+            *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))

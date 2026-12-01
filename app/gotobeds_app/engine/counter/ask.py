@@ -6,13 +6,15 @@ visit may offer one pick: the other answer is letting it go.
 The visit leaves the counter (its beat goes behind the player, its `hangs` rings go on the wall) and is owed the work
 its `on_outcome[pick]` reply promises, due `due_in_days` from today, exactly as a serve that owes it (`visits.py`):
 a keeping's `asker` is recorded as having asked for it and the ring is threaded at night (`back_room/night.py`); a
-releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then `unknown_pick`.
+releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then
+`unknown_pick`, then `back_room_sealed` (`visits.owe`).
 Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing. Refused `already_owed` once
 the pick has been taken. A pick whose reply has `terms` keeps the visit at the counter while they are asked.
 
 `Terms(visit, term)`: takes term `term` for the night job `visit` while its terms are being asked (`terms.py`). Free,
 in any slot. If the visit is at the counter its beat goes behind the player. Refused: `not_asking` (no commission for
 `visit` is asking terms), then `unknown_term` (`term` is not among those `offered` now)."""
+
 
 from dataclasses import replace
 
@@ -34,7 +36,7 @@ def choose(state: State, world: World, command: Choose) -> State:
     reply = visit.on_outcome.get(command.pick)
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
-    after = owe(hang(state, world, visit), visit, reply, command.pick)
+    after = owe(hang(state, world, visit), world, visit, reply, command.pick)
     return after if reply.terms else replace(after, beat=behind(state, world))
 
 

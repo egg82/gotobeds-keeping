@@ -1,0 +1,145 @@
+"""The Assessor as the play routes show it (`engine/marsh/assessor.py`): where he stands, what his last visit did, what
+the next will do, and what that means for the recipe book and the back room, so every consequence is seen coming."""
+
+from pydantic import BaseModel
+
+from ... import engine
+from ..day_views import DayView, day_view
+from ..line_views import LineView, line_view
+
+
+class StageView(BaseModel):
+    id: str
+    """The stage's content id: what the page keys on."""
+    name: str
+    """What a visit at this stage does, said after "Cobb": display text only."""
+    level: int
+    """The fewest steps up the ladder it needs."""
+    book_away_days: int
+    seal_nights: int
+
+
+class SignView(BaseModel):
+    """A sign that the village is turning, shown beside the church door's chalk."""
+
+    id: str
+    label: str
+    """A few words for beside the chalk: display text only."""
+    line: LineView
+    """The sign in full."""
+
+
+class VisitView(BaseModel):
+    on: DayView
+    stage: str | None
+    """The stage he read the door at; None when the visit did nothing."""
+    lines: list[LineView]
+    """What he said, from his stage's scene; empty when the visit did nothing."""
+    news: bool
+    """The visit fell on a day nobody played and today is the first played day since: the page shows it on the plaque."""
+
+
+class NextVisitView(BaseModel):
+    on: DayView
+    known: bool
+    """Every reading before it is chalked, so `stage` is what it will be."""
+    stage: str | None
+    if_stuck: str | None
+    """The stage it brings if the next reading sticks; equal to `stage` once known."""
+    if_moving: str | None
+    """The stage it brings if the next reading moves; equal to `stage` once known."""
+
+
+class SealView(BaseModel):
+    first: DayView
+    """The first sealed night, today's or later."""
+    until: DayView
+    """The first night after it that is open again."""
+
+
+class AssessorView(BaseModel):
+    """Cobb, the county's inspector of remedies, who reads the church door each week."""
+
+    level: int
+    """Steps up his ladder as the door stands today: each stuck reading one up, each moving one one down."""
+    stage: str | None
+    """The stage that level reaches; None below the first."""
+    stages: list[StageView]
+    """His ladder, lowest first."""
+    last_visit: VisitView | None
+    next_visit: NextVisitView | None
+    book_back: DayView | None
+    """The day Ebba's recipe book comes back from the county while it is away; only recipes known by heart are made
+    till then."""
+    sealed: SealView | None
+    """The back room's seal that holds tonight or comes later; None when no sealed night is known."""
+    warning: list[LineView]
+    """Wat's warning, the day before a visit that acts, when he gives it; empty otherwise."""
+    signs: list[SignView]
+    """The village's signs of turning at today's stage, in content order."""
+
+
+def _day(world: engine.World, day: int) -> DayView:
+    return day_view(world.calendar.facts(day))
+
+
+def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> list[LineView]:
+    scene = next(s for s in world.content.scenes if s.id == scene_id)
+    return [line_view(world.content, ln, state) for ln in scene.lines]
+
+
+def _played(world: engine.World, day: int) -> bool:
+    return any(d.day == day for d in world.content.days.played)
+
+
+def _last(state: engine.State, world: engine.World) -> VisitView | None:
+    call = engine.last_call(state, world)
+    if call is None:
+        return None
+    news = (not _played(world, call.day) and _played(world, state.day)
+            and not any(call.day < d.day < state.day for d in world.content.days.played))
+    lines = [] if call.stage is None else _scene_lines(state, world, call.stage.scene)
+    return VisitView(on=_day(world, call.day), stage=None if call.stage is None else call.stage.id, lines=lines,
+                     news=news)
+
+
+def _next(world: engine.World, nxt: engine.Upcoming | None) -> NextVisitView | None:
+    if nxt is None:
+        return None
+
+    def sid(stage: engine.Stage | None) -> str | None:
+        return None if stage is None else stage.id
+    return NextVisitView(on=_day(world, nxt.day), known=nxt.known, stage=sid(nxt.stage), if_stuck=sid(nxt.if_stuck),
+                         if_moving=sid(nxt.if_moving))
+
+
+def _seal(state: engine.State, world: engine.World) -> SealView | None:
+    first = min((d for d in engine.sealed_nights(state, world) if d >= state.day), default=None)
+    until = None if first is None else engine.sealed_until(state, world, first)
+    return None if first is None or until is None else SealView(first=_day(world, first), until=_day(world, until))
+
+
+def _warning(state: engine.State, world: engine.World, law: engine.Assessor, nxt: engine.Upcoming | None) -> list[LineView]:
+    if law.warning is None or nxt is None or not nxt.known or nxt.stage is None or nxt.day != state.day + 1:
+        return []
+    scene = next(s for s in world.content.scenes if s.id == law.warning)
+    return _scene_lines(state, world, scene.id) if engine.holds(state, world, scene.when) else []
+
+
+def assessor_view(state: engine.State, world: engine.World) -> AssessorView | None:
+    law = world.content.assessor
+    if law is None or world.calendar.water is None:
+        return None
+    level, now = engine.level_now(state, world), engine.stage_now(state, world)
+    nxt = engine.next_call(state, world)
+    back = engine.book_back(state, world, state.day)
+    reached = {s.id for s in law.stages if level >= s.level}
+    return AssessorView(
+        level=level, stage=None if now is None else now.id,
+        stages=[StageView(id=s.id, name=s.name, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
+                for s in law.stages],
+        last_visit=_last(state, world), next_visit=_next(world, nxt),
+        book_back=None if back is None else _day(world, back), sealed=_seal(state, world),
+        warning=_warning(state, world, law, nxt),
+        signs=[SignView(id=g.id, label=g.label, line=line_view(world.content, g.line, state))
+               for g in law.signs if g.start in reached])

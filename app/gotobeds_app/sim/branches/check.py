@@ -20,6 +20,9 @@ from .terms import terms_aims
 SEED = 1
 HOLD_UNSTEERED = "branch_reachable_hold"
 """Named in `NOT_CHECKED` once a beat waiting on the marsh's hold is met: no run is steered into its bands yet."""
+ASSESSOR_UNSTEERED = "branch_reachable_assessor"
+"""Named in `NOT_CHECKED` when content has an Assessor: no run is steered up his ladder, so the scenes that ride along
+with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
 
 
 @dataclass(frozen=True)
@@ -89,6 +92,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     to those states."""
     world = library.world()
     out: list[Branch] = []
+    if world.content.assessor is not None:
+        NOT_CHECKED[ASSESSOR_UNSTEERED] = "no steered run climbs the Assessor's ladder; his scenes ride along unchecked"
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue

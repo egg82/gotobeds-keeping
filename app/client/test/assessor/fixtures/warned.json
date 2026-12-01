@@ -1,0 +1,286 @@
+{
+ "level": 4,
+ "stage": "seal",
+ "stages": [
+  {
+   "id": "weighs",
+   "name": "weighs your rare stock against the ledger",
+   "level": 2,
+   "book_away_days": 0,
+   "seal_nights": 0
+  },
+  {
+   "id": "notice",
+   "name": "serves a notice and takes Ebba's recipe book to the county",
+   "level": 3,
+   "book_away_days": 14,
+   "seal_nights": 0
+  },
+  {
+   "id": "seal",
+   "name": "seals the back room",
+   "level": 4,
+   "book_away_days": 0,
+   "seal_nights": 5
+  }
+ ],
+ "last_visit": {
+  "on": {
+   "day": 25,
+   "month": 2,
+   "day_of_month": 26,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waxing_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  "stage": "notice",
+  "lines": [
+   {
+    "id": "cobb_in_at_ten",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Mr Cobb comes in as the church clock strikes ten, with his brass scales under one arm and his satchel of county forms under the other.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "cobb_takes_notice",
+    "speaker": {
+     "kind": "villager",
+     "id": "cobb",
+     "name": "Pellam Cobb"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "The church door says the water is being held, and the law says I'm to take notice of it.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "cobb_pins_notice",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "He reads the county's notice out to you in full, signs it, and pins a copy inside the shop door.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "cobb_book_county",
+    "speaker": {
+     "kind": "villager",
+     "id": "cobb",
+     "name": "Pellam Cobb"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Ebba Gotobed's recipe book stays with the county for a fortnight from the first notice. Until it comes back, make what you know by heart and nothing else.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "news": false
+ },
+ "next_visit": {
+  "on": {
+   "day": 32,
+   "month": 3,
+   "day_of_month": 5,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  "known": true,
+  "stage": "seal",
+  "if_stuck": "seal",
+  "if_moving": "seal"
+ },
+ "book_back": {
+  "day": 39,
+  "month": 3,
+  "day_of_month": 12,
+  "weekday": "thursday",
+  "feast": null,
+  "village_names": [
+   "Cobb"
+  ],
+  "moon": "waning_crescent",
+  "events": [
+   {
+    "id": "cobb",
+    "name": "Cobb",
+    "hour": 10
+   }
+  ],
+  "closed": [],
+  "season": "thaw",
+  "weather": "fog"
+ },
+ "sealed": {
+  "first": {
+   "day": 32,
+   "month": 3,
+   "day_of_month": 5,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "rain"
+  },
+  "until": {
+   "day": 37,
+   "month": 3,
+   "day_of_month": 10,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  }
+ },
+ "warning": [
+  {
+   "id": "wat_drops_voice",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Wat stops at the counter on his way to the paddock and drops his voice, as if Mr Cobb, the county's inspector of remedies, might be listening at the door.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "wat_cobb_tomorrow",
+   "speaker": {
+    "kind": "villager",
+    "id": "wat",
+    "name": "Wat Fenner"
+   },
+   "mood": "worried",
+   "spans": [
+    {
+     "text": "He's been stood at the church door with his notebook. He'll be in here tomorrow at ten, so mind what's on your shelves.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "id": "no_tea",
+   "label": "Cobb takes no tea",
+   "line": {
+    "id": "sign_no_tea",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "Mr Cobb no longer takes a cup of tea when you offer one.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "child_dare",
+   "label": "A child dared your step",
+   "line": {
+    "id": "sign_child_step",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "A child ran up and touched your step for a dare, then ran off shrieking.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  }
+ ]
+}
