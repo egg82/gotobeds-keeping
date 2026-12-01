@@ -7,12 +7,24 @@ only the calendar's closings are known.
 
 The Assessor's sealed nights are the player's doing (design ruling on #92): work they shut out is missed and counted in
 the readout, never a failure, except that the shop must never take on night work the seal leaves no night for
-(`SEALED_WORK_TAKEN`)."""
+(`SEALED_WORK_TAKEN`).
 
+A calling back never falls due with what its bottle needs out of reach (design ruling on #99: the sundew's refusal must
+never become a softlock). When a commission is newly owed a calling back, every stock ingredient that every winning
+bottle of its case uses up must be held, coming by its due day, or able to be brought in by then: a sourcing that brings
+it comes on some day from today on (a forager's while a visit by them is placed that day, an event's on a day its event
+holds, the herb bed's any afternoon), early enough to arrive by the due day (`CALLING_STOCK`). It is a bound: what a
+forager wants in return is taken as met (`CALLING_WANTS` in `NOT_CHECKED`), and a placed visit's `when` is not
+followed, so a gated forager counts as coming."""
+
+from functools import cache
+
+from gotobeds_app.content.callings import BottleCalling
 from gotobeds_app.content.deadline_checks import acting_slots, can_act, ring_window
-from gotobeds_app.engine import Open, Slot, State, World, is_shut
+from gotobeds_app.engine import Open, Slot, Sourcing, State, World, is_shut
+from gotobeds_app.minigames import bottle
 
-from .violation import DEADLINE_CLOSED, SEALED_WORK_TAKEN, Violation
+from .violation import CALLING_STOCK, DEADLINE_CLOSED, NOT_CHECKED, SEALED_WORK_TAKEN, Violation
 
 
 def _night_work(o: Open) -> bool:
@@ -44,3 +56,47 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
         if h.due is not None and before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due), (Slot.NIGHT,), unsealed):
             found.append(Violation(DEADLINE_CLOSED, f"ring {h.ring} has no open night from day {h.due} through its slack"))
     return found
+
+
+CALLING_WANTS = "calling_stock_wants"
+NOT_CHECKED[CALLING_WANTS] = "a forager's sourcing for a calling back's ingredient is taken as paid for"
+
+
+@cache
+def needs(case: bottle.Case) -> tuple[str, ...]:
+    """The stock ingredients every winning bottle of `case` uses up, in item order."""
+    won = [set(bottle.seal(case, bottle.Plan(w)).uses) for w in bottle.winners(case)]
+    return tuple(i.ingredient for i in case.items if i.ingredient is not None and won and all(i.ingredient in u for u in won))
+
+
+def calling_needs(world: World, calling: str) -> tuple[str, ...]:
+    c = world.callings.get(calling)
+    return needs(c.case) if isinstance(c, BottleCalling) else ()
+
+
+def _comes_on(world: World, sourcing: Sourcing, day: int) -> bool:
+    kind, ref = sourcing.supply.kind, sourcing.supply.ref
+    if kind == "herb_bed":
+        return True
+    if kind == "event":
+        return any(m.id == ref for m in world.calendar.facts(day).events)
+    villagers = {v.id: v.villager for v in world.content.visits}
+    placed = (b for d in world.content.days.played if d.day == day for beats in d.beats.values() for b in beats)
+    return any(villagers.get(b) == ref for b in placed)
+
+
+def _reachable(state: State, world: World, item: str, due: int) -> bool:
+    if state.held(item) > 0:
+        return True
+    by_id = {s.id: s for s in world.content.sourcing}
+    if any(c.day <= due and item in dict(by_id[c.sourcing].brings) for c in state.coming):
+        return True
+    return any(item in dict(s.brings) and any(_comes_on(world, s, d) for d in range(state.day, due - s.arrives_in_days + 1))
+               for s in world.content.sourcing)
+
+
+def check_calling_stock(state: State, after: State, world: World) -> list[Violation]:
+    known = {o.visit for o in state.ledger if o.calls is not None}
+    return [Violation(CALLING_STOCK, f"{o.visit}: {item} cannot reach stock by day {o.due}")
+            for o in after.ledger if o.calls is not None and o.visit not in known
+            for item in calling_needs(world, o.calls) if not _reachable(after, world, item, o.due)]

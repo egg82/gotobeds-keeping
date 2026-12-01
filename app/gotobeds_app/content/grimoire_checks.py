@@ -5,20 +5,22 @@ from collections.abc import Iterator, Mapping
 
 from ..engine import HOLD_BANDS, Content, Entry, Made, Slot, State, Used, When, band
 from ..minigames import ring
+from .callings import BottleCalling
 from .unthreadings import Unthreading
 from .problem import Problem
 from .when_checks import asked_when, beat_states, conditions, hold_when, trust_when
 
-_Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading]]
-"""The threading and unthreading cases a beat's outcomes come from (`when_checks.beat_states`)."""
+_Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading], Mapping[str, BottleCalling]]
+"""The threading, unthreading and calling cases a beat's outcomes come from (`when_checks.beat_states`)."""
 _START = State(seed=0, day=1, slot=Slot.MORNING, hours_left=0, turn=0)
 
 
 def check_grimoire(content: Content, threadings: Mapping[str, ring.Case],
-                   unthreadings: Mapping[str, Unthreading]) -> tuple[Problem, ...]:
+                   unthreadings: Mapping[str, Unthreading],
+                   callings: Mapping[str, BottleCalling] | None = None) -> tuple[Problem, ...]:
     """Every problem with the grimoire: ingredients' tags first, then each entry in data order."""
     return (*_tags(content), *(p for i, e in enumerate(content.grimoire.entries)
-                               for p in _entry(content, (threadings, unthreadings), f"grimoire.entries[{i}]", i, e)))
+                               for p in _entry(content, (threadings, unthreadings, callings or {}), f"grimoire.entries[{i}]", i, e)))
 
 
 def _tags(content: Content) -> Iterator[Problem]:
@@ -93,7 +95,7 @@ def _condition(content: Content, cases: _Cases, where: str, when: When, alone: b
     if when.beat not in beats:
         yield Problem(f"{where}.beat", "unknown_id")
         return
-    can = beat_states(content, *cases, when.beat)
+    can = beat_states(content, cases[0], cases[1], when.beat, cases[2])
     for j, x in enumerate(when.states):
         if x not in can:
             yield Problem(f"{where}.is[{j}]", "unknown_state")

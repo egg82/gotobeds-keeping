@@ -77,9 +77,11 @@ class Reply:
     """What the villager says when the work is promised (at the serve that makes it owed), or None."""
     works: str | None = None
     """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
-    `hands_over`, `works` and `releases` is set."""
+    `hands_over`, `works`, `releases` and `calls` is set."""
     releases: str | None = None
     """The unthreading case this outcome owes a releasing of, done at night (`back_room/release.py`), or None."""
+    calls: str | None = None
+    """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
     off_book: bool = False
     """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
     own name (`standing/you.py`)."""
@@ -101,8 +103,8 @@ class Reply:
 
     @property
     def at_night(self) -> bool:
-        """This outcome owes work done in the back room at night: a threading or a releasing."""
-        return self.works is not None or self.releases is not None
+        """This outcome owes work done in the back room at night: a threading, a releasing or a calling back."""
+        return self.works is not None or self.releases is not None or self.calls is not None
 
     @property
     def owes_work(self) -> bool:

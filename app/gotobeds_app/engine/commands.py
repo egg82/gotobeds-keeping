@@ -23,6 +23,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  (`supply/source.py`).
     Unthread(visit, charms)  ("unthread", {"visit": str, "charms": [str, ...]}): release the keeping a commission owes
                  at night, taking `charms` off in that order, and unthread it (`back_room/release.py`).
+    CallBack(visit, layers)  ("call_back", {"visit": str, "layers": [str, ...]}): call back what a commission owes at
+                 night, sealing a bottle of `layers`, bottom first (`back_room/call.py`).
     Terms(visit, term)  ("terms", {"visit": str, "term": str}): take a term for the night job `visit` while its terms are
                  asked (`counter/ask.py`).
     StayUp()     ("stay_up", {}): stay up the night for another night's hours, paid by tomorrow's morning
@@ -114,6 +116,12 @@ class Unthread:
 
 
 @dataclass(frozen=True)
+class CallBack:
+    visit: str
+    layers: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class StayUp:
     pass
 
@@ -125,7 +133,7 @@ class Terms:
 
 
 type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms)
+                | Unthread | StayUp | Terms | CallBack)
 type Payload = dict[str, object]
 
 
@@ -159,6 +167,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "source", {"sourcing": sourcing}
         case Unthread(visit=visit, charms=charms):
             return "unthread", {"visit": visit, "charms": list(charms)}
+        case CallBack(visit=visit, layers=layers):
+            return "call_back", {"visit": visit, "layers": list(layers)}
         case StayUp():
             return "stay_up", {}
         case Terms(visit=visit, term=term):
@@ -252,6 +262,10 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "charms"}:
             raise Refused("bad_payload")
         return Unthread(_str(payload, "visit"), _strs(payload, "charms"))
+    if kind == "call_back":
+        if set(payload) != {"visit", "layers"}:
+            raise Refused("bad_payload")
+        return CallBack(_str(payload, "visit"), _strs(payload, "layers"))
     if kind == "stay_up":
         if payload:
             raise Refused("bad_payload")

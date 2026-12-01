@@ -1,12 +1,12 @@
 """One command attempted, with every invariant its preview carries checked against what the engine then did."""
 
 from gotobeds_app.engine import (
-    Command, EndSlot, Make, Refused, Renew, Source, State, Thread, Unthread, WaitFor, World, apply, makeable, preview_end_slot,
+    CallBack, Command, EndSlot, Make, Refused, Renew, Source, State, Thread, Unthread, WaitFor, World, apply, makeable, preview_end_slot,
     waitable,
 )
 
 from .dates import check_end_slot_date, check_wait_dates
-from .deadlines import check_deadlines
+from .deadlines import check_calling_stock, check_deadlines
 from .landing import check_landing
 from .making import check_make
 from .night import attempt_thread
@@ -66,16 +66,19 @@ def _make(state: State, command: Make, world: World) -> tuple[State | None, list
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
-    the recipe `makeable` listed; a `Thread`, `Unthread` or `Renew` against what `night_work`, `release_work` or `renewals` listed; a `Source`
+    the recipe `makeable` listed; a `Thread`, `Unthread`, `CallBack` or `Renew` against what `night_work`, `release_work`,
+    `call_work` or `renewals` listed; a `Source`
     against what `offers` listed (`sourcing.py`); an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
-    way's shown point of no return coming true (`story/ways.py`), and for the Saltcote count coming true (`story/saltcote.py`)."""
+    way's shown point of no return coming true (`story/ways.py`), for the Saltcote count coming true
+    (`story/saltcote.py`), and for a calling back owed with its sundew out of reach (`deadlines.py`)."""
     after, found = _checked(state, command, world)
     if after is None:
         return after, found
     found += check_supply(state, after, command, world) + check_deadlines(state, after, world)
-    return after, found + check_ways(state, after, world) + check_count(state, after, world)
+    return (after, found + check_ways(state, after, world) + check_count(state, after, world)
+            + check_calling_stock(state, after, world))
 
 
 def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
@@ -86,7 +89,7 @@ def _checked(state: State, command: Command, world: World) -> tuple[State | None
             return _wait_for(state, command, world)
         case Make():
             return _make(state, command, world)
-        case Thread() | Renew() | Unthread():
+        case Thread() | Renew() | Unthread() | CallBack():
             return attempt_thread(state, command, world)
         case Source():
             return attempt_source(state, command, world)

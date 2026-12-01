@@ -5,11 +5,12 @@ from dataclasses import replace
 
 from .counter import visits
 from .counter.ask import ask_terms, choose
+from .back_room.call import call_back
 from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
+from .commands import (CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -76,6 +77,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = unthread(state, world, command)
         case StayUp():
             after = stay_up(state, world)
+        case CallBack():
+            after = call_back(state, world, command)
         case Terms():
             after = ask_terms(state, world, command)
     return write(replace(after, turn=state.turn + 1), world)

@@ -1,0 +1,26 @@
+[
+  {"ring": "browband", "id": "wat_browband", "layers": 2, "outcome": "browband_called",
+   "items": [
+     {"id": "water", "name": "Landing-stage water", "kind": "call", "calls": ["browband"],
+      "rule": "Calls up what the water at the landing stage took. Whatever it calls comes angry."},
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
+     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+   ],
+   "subjects": [{"id": "browband", "name": "the mare's browband", "living": false, "fen": false}],
+   "goal": {"comes": ["browband"], "gentle": true},
+   "guide": {
+     "steps": [
+       {"act": {"kind": "add", "item": "water"}, "lights": [{"kind": "item", "id": "water"}, {"kind": "subject", "id": "browband"}],
+        "do": "Put in the landing-stage water.",
+        "why": "It calls up what the water took. A calling back works only on what the asker loves, and Wat loves that mare. The call goes in first, at the bottom."},
+       {"act": {"kind": "add", "item": "honey"}, "lights": [{"kind": "item", "id": "honey"}, {"kind": "item", "id": "water"}],
+        "do": "Put the honey in on top.",
+        "why": "Honey makes the call beneath it gentle, so it has to sit above the water."},
+       {"act": {"kind": "seal"}, "lights": [{"kind": "subject", "id": "browband"}],
+        "do": "Seal the bottle.",
+        "why": "Nothing is spent until now. Sealing it is the calling back, and it costs years, as a keeping does."}
+     ],
+     "walk": ["The water called the browband up, and the honey on top made the call gentle.",
+              "Honey at the bottom would have done nothing: there was no call beneath it yet."]
+   }}
+]

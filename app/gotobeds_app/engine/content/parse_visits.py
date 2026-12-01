@@ -20,19 +20,20 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     for key, value in o.items():
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
-                ("hands_over", "promised", "works", "releases", "off_book", "asker", "lets_go", "pays", "credits", "terms"))
+                ("hands_over", "promised", "works", "releases", "calls", "off_book", "asker", "lets_go", "pays", "credits", "terms"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
         works = text(r["works"], at(w, "works")) if "works" in r else None
         asker = text(r["asker"], at(w, "asker")) if "asker" in r else None
         lets_go = text(r["lets_go"], at(w, "lets_go")) if "lets_go" in r else None
         releases = text(r["releases"], at(w, "releases")) if "releases" in r else None
-        if (hands_over is not None) + (works is not None) + (lets_go is not None) + (releases is not None) > 1:
+        calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
+        if (hands_over is not None) + (works is not None) + (lets_go is not None) + (releases is not None) + (calls is not None) > 1:
             raise Fault(w, "conflicting_fields")
         off_book = flag(r["off_book"], at(w, "off_book")) if "off_book" in r else False
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, off_book=off_book, asker=asker, lets_go=lets_go,
-                                  pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
     return out

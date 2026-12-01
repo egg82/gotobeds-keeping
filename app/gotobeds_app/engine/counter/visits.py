@@ -223,7 +223,7 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     due = due_of(state, visit)
     if reply.at_night and not night_open(state, world, due):
         raise Refused("back_room_sealed")
-    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, asking=bool(reply.terms))
+    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, asking=bool(reply.terms))
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:

@@ -1,0 +1,74 @@
+"""The content's calling cases (`callings.json`), and each one as the engine's `Calling`: the only place the witch bottle
+and the engine meet.
+
+```
+[{"ring": ring id, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
+```
+
+`ring` is the `calling_back` content ring a calling back hangs on the wall (design ruling on #99: what is called back is
+still kept, so it is a ring, held by the water, with no due date). `ContentFormatError` at `callings`, or at
+`callings[i]` plus the case format's own path: `missing_field` or `bad_type` at `.ring`, `duplicate_id` at
+`callings[i].id`. The checks across kinds are `checks.py`."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any, TypeGuard
+
+from ...engine import Called, ContentFormatError, Refused
+from ...minigames import bottle
+
+
+@dataclass(frozen=True)
+class BottleCalling:
+    """Calling case `case`, hanging content ring `ring` when it calls."""
+    ring: str
+    case: bottle.Case
+
+    def seal(self, layers: tuple[str, ...]) -> Called:
+        """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
+        minigame's refusal codes pass through as the engine's; a bottle that calls the wrong thing is refused
+        `uncalled`, so it costs nothing."""
+        try:
+            plan = bottle.start(self.case)
+            for item in layers:
+                plan = bottle.add(self.case, plan, item)
+            result = bottle.seal(self.case, plan)
+        except bottle.Refused as refused:
+            raise Refused(refused.reason) from None
+        if result.outcome is None:
+            raise Refused("uncalled")
+        return Called(result.outcome, result.uses)
+
+
+def _is_list(x: object) -> TypeGuard[list[Any]]:
+    return isinstance(x, list)
+
+
+def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
+    return isinstance(x, Mapping)
+
+
+def _calling(entry: Any, w: str) -> BottleCalling:
+    if not _is_map(entry):
+        raise ContentFormatError(w, "bad_type")
+    ring = entry.get("ring")
+    if not isinstance(ring, str) or not ring:
+        raise ContentFormatError(f"{w}.ring", "missing_field" if ring is None else "bad_type")
+    try:
+        case = bottle.case_from_data({k: v for k, v in entry.items() if k != "ring"})
+    except bottle.CaseFormatError as e:
+        raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
+    return BottleCalling(ring, case)
+
+
+def callings_from_data(data: Any) -> dict[str, BottleCalling]:
+    """Each calling case in the list `data` by case id, or `ContentFormatError` (module docstring)."""
+    if not _is_list(data):
+        raise ContentFormatError("callings", "bad_type")
+    out: dict[str, BottleCalling] = {}
+    for i, entry in enumerate(data):
+        c = _calling(entry, f"callings[{i}]")
+        if c.case.id in out:
+            raise ContentFormatError(f"callings[{i}].id", "duplicate_id")
+        out[c.case.id] = c
+    return out

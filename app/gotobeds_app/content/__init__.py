@@ -148,6 +148,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
      an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
      unknown releasing case or owing one with no due day.
+  11. Calling cases (`callings/`, read from `callings.json` when present; checked by `callings/checks.py`): a ring
+     unknown or not `calling_back`, an unknown ingredient, a case the solver fails, and a reply naming an unknown
+     calling case or owing one with no due day.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's
