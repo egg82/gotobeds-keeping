@@ -2,7 +2,6 @@
 is appended to the stored log at once. A test reaches a far day this way without one request, and so one whole-log
 replay, per command (`api/play_routes.py`); everything it then asserts still goes through the routes."""
 from collections.abc import Callable
-from typing import cast
 
 from fastapi import FastAPI
 from sqlalchemy import select
@@ -21,7 +20,8 @@ Step = Callable[[engine.State], engine.Command | None]
 def seed(save: Save, step: Step) -> engine.State:
     """Play `step`'s commands from the save's current state and append them to its log together; the state they reach.
     A command the rules refuse raises `engine.Refused` before anything is written."""
-    app = cast(FastAPI, save.client.app)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
     svc: Services = app.state.services
     database: Database = app.state.database
     with database.engine.connect() as conn:
