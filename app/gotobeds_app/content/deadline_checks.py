@@ -21,14 +21,15 @@ def acting_slots(visit: Visit) -> tuple[Slot, ...]:
 
 
 def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: tuple[Slot, ...],
-            shut: Callable[[int, Slot], bool] | None = None) -> bool:
-    """Some slot of `slots` is open from `start` (a day and slot) through the end of `last_day`. `shut` says whether a
-    slot is closed: the calendar's own closings by default; the simulator passes the engine's `is_shut`, which adds the
-    mornings a releasing sleeps through."""
+            shut: Callable[[int, Slot, str | None], bool] | None = None) -> bool:
+    """Some slot of `slots` is open from `start` (a day and slot) through the end of `last_day`, in every ending the
+    calendar can run (`Calendar.endings`: a closure keyed to one, such as the Nine nights', must not swallow a deadline).
+    `shut(day, slot, ending)` says whether a slot is closed: the calendar's own closings by default; the simulator
+    passes the engine's `is_shut`, which adds the mornings a releasing sleeps through."""
     day, first = start
     closed = shut if shut is not None else calendar.is_closed
-    return any(not closed(d, s) for d in range(day, last_day + 1) for s in slots
-               if d > day or list(Slot).index(s) >= list(Slot).index(first))
+    return all(any(not closed(d, s, ending) for d in range(day, last_day + 1) for s in slots
+                   if d > day or list(Slot).index(s) >= list(Slot).index(first)) for ending in calendar.endings)
 
 
 def ring_window(due: int) -> tuple[tuple[int, Slot], int]:
