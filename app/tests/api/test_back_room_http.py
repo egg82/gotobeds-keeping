@@ -1,0 +1,59 @@
+"""Wat's visit over HTTP: the state shows the wall, the night's work, each patron's trust and the years spent, the
+`thread` command does the owed renewal at night, and a threading case is served without its answer."""
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+
+from tests.api.test_make_http import W, Save
+
+Maker = Callable[[int], TestClient]
+VISIT = "wat_kit_renewal"
+
+
+def at_wat(make_client: Maker) -> Save:
+    save = Save(make_client)
+    while save.state()["counter"] is None or save.state()["counter"]["beat"] != VISIT:
+        assert save.send("end_slot").status_code == 200
+    return save
+
+
+def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Maker) -> None:
+    state = Save(make_client).state()
+    assert (state["wall"], state["night_work"]) == ([], [])
+    assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "walked_into_marsh": False}
+    assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0)]
+
+
+def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_says_so(make_client: Maker) -> None:
+    save = at_wat(make_client)
+    sent = save.send("serve", {"visit": VISIT, "condition": "keeping_slack", "remedy": "renew"}).json()
+    assert [line["id"] for line in sent["said"]] == ["wat_leaves_ring"] and sent["meets"] is None
+    state = sent["state"]
+    [ring] = state["wall"]
+    assert (ring["ring"], ring["name"], ring["asked_by"]["id"], ring["is_due"]) == ("kit", "Kit's keeping", "wat", False)
+    assert (ring["due"]["month"], ring["due"]["day_of_month"]) == (9, 29)
+    [owed] = [e for e in state["ledger"] if e["visit"] == VISIT]
+    assert (owed["works"], owed["owes"]) == ("kit", None)
+    [work] = state["night_work"]
+    assert (work["visit"], work["threading"], work["years"], work["workable"]) == (VISIT, "kit_keeping", 3, False)
+    while save.state()["slot"] != "night":
+        save.send("end_slot")
+    assert save.state()["night_work"][0]["workable"] is True
+    slack = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "feather"]})
+    assert (slack.status_code, slack.json()) == (422, {"error": "slack"})
+    tied = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "grass"]}).json()
+    assert [line["id"] for line in tied["said"]] == ["kit_ring_tied"] and tied["meets"] == "request"
+    after = tied["state"]
+    assert (after["costs"]["years_spent"], after["costs"]["next_keeping_years"], after["night_work"]) == (3, 4, [])
+    assert dict((t["patron"]["id"], t["trust"]) for t in after["trust"])["wat"] == 1
+    assert after["wall"] == state["wall"]
+
+
+def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client: Maker) -> None:
+    client = Save(make_client).client
+    body = client.get("/api/threadings/kit_keeping").json()
+    assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (3, "kit", ["tooth", "bit", "grass", "feather"])
+    assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "commit"] and body["walk"]
+    assert "kit_kept" not in str(body) and "holds" not in body
+    assert client.get("/api/threadings/nothing").status_code == 404
+    assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405

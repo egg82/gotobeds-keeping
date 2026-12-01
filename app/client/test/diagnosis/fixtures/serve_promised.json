@@ -1,178 +1,205 @@
 {
- "meets": null,
- "passed": [],
- "said": [
-  {
-   "id": "bryony_promised_sleep_tea",
-   "mood": "sheepish",
-   "spans": [
-    {
-     "cue": null,
-     "points_at": [],
-     "text": "Sleep tea? It was Gran I came about."
-    }
-   ],
-   "speaker": {
-    "id": "bryony",
-    "kind": "villager",
-    "name": "Bryony Teale"
-   }
-  }
- ],
  "state": {
+  "save_id": 26,
   "commands": 1,
+  "day": 1,
+  "month": 2,
+  "day_of_month": 2,
+  "weekday": "monday",
+  "feast": {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "hour": null
+  },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 4,
   "counter": {
    "beat": "wilf_eels",
-   "case": null,
-   "guided": null,
    "kind": "trade",
-   "lines": [
-    {
-     "id": "wilf_eels_on_step",
-     "mood": "glad",
-     "spans": [
-      {
-       "cue": null,
-       "points_at": [],
-       "text": "Got you eels. Pail's on the step."
-      }
-     ],
-     "speaker": {
-      "id": "wilf",
-      "kind": "villager",
-      "name": "Wilf Saberton"
-     }
-    },
-    {
-     "id": "wilf_eels_cold",
-     "mood": "neutral",
-     "spans": [
-      {
-       "cue": null,
-       "points_at": [],
-       "text": "From my trap by Thew's. They come up cold. Won't die, neither."
-      }
-     ],
-     "speaker": {
-      "id": "wilf",
-      "kind": "villager",
-      "name": "Wilf Saberton"
-     }
-    },
-    {
-     "id": "wilf_wants_salve",
-     "mood": "sheepish",
-     "spans": [
-      {
-       "cue": null,
-       "points_at": [],
-       "text": "Swap you for some salve? The reeds have cut me up."
-      }
-     ],
-     "speaker": {
-      "id": "wilf",
-      "kind": "villager",
-      "name": "Wilf Saberton"
-     }
-    }
-   ],
-   "trade": {
-    "hours": 1,
-    "offers": [
-     {
-      "icon": "fish",
-      "id": "cold_eel",
-      "name": "Eel"
-     }
-    ],
-    "takeable": true,
-    "wants": [
-     {
-      "id": "reed_salve",
-      "name": "Salve for reed cuts"
-     }
-    ]
-   },
    "who": [
     {
      "id": "wilf",
      "name": "Wilf Saberton",
      "portrait": "wilf"
     }
-   ]
+   ],
+   "lines": [
+    {
+     "id": "wilf_eels_on_step",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "glad",
+     "spans": [
+      {
+       "text": "Got you eels. Pail's on the step.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "wilf_eels_cold",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "From my trap by Thew's. They come up cold. Won't die, neither.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "wilf_wants_salve",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Swap you for some salve? The reeds have cut me up.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": null,
+   "guided": null,
+   "trade": {
+    "offers": [
+     {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     }
+    ],
+    "wants": [
+     {
+      "id": "reed_salve",
+      "name": "Salve for reed cuts"
+     }
+    ],
+    "hours": 1,
+    "takeable": true
+   }
   },
-  "day": 1,
-  "day_of_month": 2,
-  "feast": {
-   "hour": null,
-   "id": "candlemas",
-   "name": "Candlemas"
-  },
-  "hours_left": 4,
   "ledger": [
    {
-    "due": {
-     "closed": [],
-     "day": 13,
-     "day_of_month": 14,
-     "events": [
-      {
-       "hour": null,
-       "id": "chalk",
-       "name": "The chalk"
-      }
-     ],
-     "feast": null,
-     "month": 2,
-     "moon": "waning_crescent",
-     "village_names": [
-      "Chalk"
-     ],
-     "weekday": "saturday"
-    },
-    "handable": false,
-    "owes": {
-     "id": "sleep_tea",
-     "name": "Sleep tea"
-    },
+    "visit": "bryony_gran_tired",
     "villager": {
      "id": "bryony",
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "visit": "bryony_gran_tired"
+    "due": {
+     "day": 13,
+     "month": 2,
+     "day_of_month": 14,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "works": null,
+    "handable": false
    }
   ],
-  "month": 2,
-  "moon": "waning_gibbous",
-  "recipes": [],
-  "save_id": 2,
-  "slot": "morning",
-  "slot_closed": false,
   "stock": [
    {
-    "count": 1,
-    "icon": null,
     "id": "bottled_stock",
     "kind": "remedy",
-    "name": "Bottled remedies for Coldhythe"
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
    },
    {
-    "count": 1,
-    "icon": null,
     "id": "reed_salve",
     "kind": "remedy",
-    "name": "Salve for reed cuts"
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1
    },
    {
-    "count": 1,
-    "icon": "valerian",
     "id": "valerian",
     "kind": "ingredient",
-    "name": "Valerian"
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
    }
   ],
-  "village_names": [],
-  "weekday": "monday"
- }
+  "recipes": [],
+  "wall": [],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "bryony_promised_sleep_tea",
+   "speaker": {
+    "kind": "villager",
+    "id": "bryony",
+    "name": "Bryony Teale"
+   },
+   "mood": "sheepish",
+   "spans": [
+    {
+     "text": "Sleep tea? It was Gran I came about.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "meets": null
 }

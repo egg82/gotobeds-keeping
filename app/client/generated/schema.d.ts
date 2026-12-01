@@ -263,6 +263,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/threadings/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Threading */
+        get: operations["get_threading_api_threadings__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -303,6 +320,21 @@ export interface components {
             /** Remedies */
             remedies: components["schemas"]["RemedyView"][];
         };
+        /** CharmView */
+        CharmView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Kind */
+            kind: string;
+            /** Names */
+            names: string | null;
+            /** Asks */
+            asks: boolean;
+            /** Rule */
+            rule: string;
+        };
         /** CommandBody */
         CommandBody: {
             /** After */
@@ -336,6 +368,20 @@ export interface components {
             has: {
                 [key: string]: string;
             };
+        };
+        /**
+         * CostsView
+         * @description What the workings have cost the shopkeeper.
+         */
+        CostsView: {
+            /** Years Spent */
+            years_spent: number;
+            /** Next Keeping Years */
+            next_keeping_years: number;
+            /** Years Limit */
+            years_limit: number;
+            /** Walked Into Marsh */
+            walked_into_marsh: boolean;
         };
         /** CounterRemedyView */
         CounterRemedyView: {
@@ -493,6 +539,8 @@ export interface components {
             villager: components["schemas"]["PersonView"];
             due: components["schemas"]["DayView"];
             owes: components["schemas"]["CounterRemedyView"] | null;
+            /** Works */
+            works: string | null;
             /** Handable */
             handable: boolean;
         };
@@ -524,6 +572,25 @@ export interface components {
             account: boolean;
         };
         /**
+         * NightWorkView
+         * @description A commission owed a threading, done in the back room at night by the `thread` command.
+         */
+        NightWorkView: {
+            /** Visit */
+            visit: string;
+            /** Ring */
+            ring: string;
+            /** Threading */
+            threading: string;
+            due: components["schemas"]["DayView"];
+            /** Hours */
+            hours: number;
+            /** Years */
+            years: number;
+            /** Workable */
+            workable: boolean;
+        };
+        /**
          * PersonView
          * @description A villager.
          */
@@ -534,16 +601,6 @@ export interface components {
             name: string;
             /** Portrait */
             portrait: string | null;
-        };
-        /**
-         * PieceView
-         * @description A diagnosis piece a phrase points at.
-         */
-        PieceView: {
-            /** Kind */
-            kind: string;
-            /** Id */
-            id: string;
         };
         /**
          * RecipeView
@@ -566,6 +623,20 @@ export interface components {
             name: string;
             /** Treats */
             treats: string[];
+        };
+        /**
+         * RingView
+         * @description A keeping in place, hanging on the back-room wall.
+         */
+        RingView: {
+            /** Ring */
+            ring: string;
+            /** Name */
+            name: string;
+            asked_by: components["schemas"]["PersonView"];
+            due: components["schemas"]["DayView"];
+            /** Is Due */
+            is_due: boolean;
         };
         /** SaveInfo */
         SaveInfo: {
@@ -619,7 +690,7 @@ export interface components {
             /** Text */
             text: string;
             /** Points At */
-            points_at: components["schemas"]["PieceView"][];
+            points_at: components["schemas"]["gotobeds_app__api__line_views__PieceView"][];
             /** Cue */
             cue: string | null;
         };
@@ -670,6 +741,31 @@ export interface components {
             stock: components["schemas"]["StockView"][];
             /** Recipes */
             recipes: components["schemas"]["RecipeView"][];
+            /** Wall */
+            wall: components["schemas"]["RingView"][];
+            /** Night Work */
+            night_work: components["schemas"]["NightWorkView"][];
+            /** Trust */
+            trust: components["schemas"]["TrustView"][];
+            costs: components["schemas"]["CostsView"];
+        };
+        /**
+         * StepView
+         * @description One guided step: only `act` is allowed while it is current.
+         */
+        StepView: {
+            /** Act */
+            act: string;
+            /** Charm */
+            charm: string | null;
+            /** At */
+            at: number | null;
+            /** Lights */
+            lights: components["schemas"]["gotobeds_app__api__case_routes__PieceView"][];
+            /** Do */
+            do: string;
+            /** Why */
+            why: string;
         };
         /**
          * StockView
@@ -689,6 +785,35 @@ export interface components {
             icon: string | null;
             /** Count */
             count: number;
+        };
+        /** SubjectView */
+        SubjectView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /**
+         * ThreadingView
+         * @description A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
+         *     `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
+         *     what each would lead to, stay on the server.
+         */
+        ThreadingView: {
+            /** Id */
+            id: string;
+            /** Places */
+            places: number;
+            /** Charms */
+            charms: components["schemas"]["CharmView"][];
+            /** Subjects */
+            subjects: components["schemas"]["SubjectView"][];
+            /** Goal */
+            goal: string;
+            /** Guide */
+            guide: components["schemas"]["StepView"][];
+            /** Walk */
+            walk: string[];
         };
         /**
          * TradeView
@@ -710,6 +835,12 @@ export interface components {
             code: string;
             /** Expires In S */
             expires_in_s: number;
+        };
+        /** TrustView */
+        TrustView: {
+            patron: components["schemas"]["PersonView"];
+            /** Trust */
+            trust: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -759,6 +890,23 @@ export interface components {
         WaitablesView: {
             /** Items */
             items: components["schemas"]["WaitableView"][];
+        };
+        /** PieceView */
+        gotobeds_app__api__case_routes__PieceView: {
+            /** Kind */
+            kind: string;
+            /** Id */
+            id: string;
+        };
+        /**
+         * PieceView
+         * @description A diagnosis piece a phrase points at.
+         */
+        gotobeds_app__api__line_views__PieceView: {
+            /** Kind */
+            kind: string;
+            /** Id */
+            id: string;
         };
     };
     responses: never;
@@ -1461,6 +1609,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CaseView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_threading_api_threadings__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThreadingView"];
                 };
             };
             /** @description Not Found */

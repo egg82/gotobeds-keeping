@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 4,
+  "save_id": 29,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -45,6 +45,7 @@
      "closed": []
     },
     "owes": null,
+    "works": null,
     "handable": false
    }
   ],
@@ -53,14 +54,14 @@
     "id": "bottled_stock",
     "kind": "remedy",
     "name": "Bottled remedies for Coldhythe",
-    "icon": null,
+    "icon": "water",
     "count": 1
    },
    {
     "id": "reed_salve",
     "kind": "remedy",
     "name": "Salve for reed cuts",
-    "icon": null,
+    "icon": "honey",
     "count": 1
    },
    {
@@ -90,7 +91,33 @@
     ],
     "hours": 1
    }
-  ]
+  ],
+  "wall": [],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
  },
  "passed": [],
  "said": [],

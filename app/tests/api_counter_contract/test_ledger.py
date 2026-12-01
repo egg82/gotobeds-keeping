@@ -4,6 +4,7 @@ import json
 from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
+WAT = "wat_kit_renewal"
 DUE_KEYS = {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed"}
 
 
@@ -28,8 +29,10 @@ def test_letting_bryony_go_opens_her_commission_due_twelve_days_on(make_client: 
 def test_the_ledger_carries_no_year_anywhere(make_client: Maker):
     play = start(make_client)
     body = play.send("next").json()
-    assert not any("year" in key for key in keys_anywhere(body))
-    text = json.dumps(body["state"]["ledger"])
+    # A calendar year, that is: the years the workings cost (`years_spent` and the like) are a count, not a date.
+    assert not any(key == "year" or key.endswith("_year") for key in keys_anywhere(body))
+    assert "years_spent" in keys_anywhere(body)  # control: the scan reaches the state's nested models
+    text = json.dumps(body["state"])
     assert not any(str(year) in text for year in range(1900, 2100))
 
 
@@ -46,10 +49,10 @@ def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_
     while play.state().json()["day"] < 13:
         play.send("end_slot")
     state = play.state().json()
-    assert [entry["visit"] for entry in state["ledger"]] == [CASE]
+    assert [entry["visit"] for entry in state["ledger"]] == [CASE, WAT]  # Wat was let go on day 10, due the same day
     assert state["counter"] is None
     served = play.send("serve", SERVE).json()
-    assert served["meets"] == "request" and served["state"]["ledger"] == []
+    assert served["meets"] == "request" and [entry["visit"] for entry in served["state"]["ledger"]] == [WAT]
 
 
 def test_a_commission_past_its_due_day_leaves_the_ledger_and_cannot_be_served(make_client: Maker):

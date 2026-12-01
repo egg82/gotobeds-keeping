@@ -901,6 +901,58 @@
           }
         }
       }
+    },
+    "/api/threadings/{case_id}": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Threading",
+        "operationId": "get_threading_api_threadings__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreadingView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -995,6 +1047,51 @@
         ],
         "title": "CaseView",
         "description": "One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so\nwhich condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading."
+      },
+      "CharmView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "asks": {
+            "type": "boolean",
+            "title": "Asks"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "names",
+          "asks",
+          "rule"
+        ],
+        "title": "CharmView"
       },
       "CommandBody": {
         "properties": {
@@ -1092,6 +1189,35 @@
           "has"
         ],
         "title": "ConditionView"
+      },
+      "CostsView": {
+        "properties": {
+          "years_spent": {
+            "type": "integer",
+            "title": "Years Spent"
+          },
+          "next_keeping_years": {
+            "type": "integer",
+            "title": "Next Keeping Years"
+          },
+          "years_limit": {
+            "type": "integer",
+            "title": "Years Limit"
+          },
+          "walked_into_marsh": {
+            "type": "boolean",
+            "title": "Walked Into Marsh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "years_spent",
+          "next_keeping_years",
+          "years_limit",
+          "walked_into_marsh"
+        ],
+        "title": "CostsView",
+        "description": "What the workings have cost the shopkeeper."
       },
       "CounterRemedyView": {
         "properties": {
@@ -1541,6 +1667,17 @@
               }
             ]
           },
+          "works": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Works"
+          },
           "handable": {
             "type": "boolean",
             "title": "Handable"
@@ -1552,6 +1689,7 @@
           "villager",
           "due",
           "owes",
+          "works",
           "handable"
         ],
         "title": "LedgerView",
@@ -1631,6 +1769,49 @@
         ],
         "title": "Me"
       },
+      "NightWorkView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "threading": {
+            "type": "string",
+            "title": "Threading"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "years": {
+            "type": "integer",
+            "title": "Years"
+          },
+          "workable": {
+            "type": "boolean",
+            "title": "Workable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "ring",
+          "threading",
+          "due",
+          "hours",
+          "years",
+          "workable"
+        ],
+        "title": "NightWorkView",
+        "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
       "PersonView": {
         "properties": {
           "id": {
@@ -1661,25 +1842,6 @@
         ],
         "title": "PersonView",
         "description": "A villager."
-      },
-      "PieceView": {
-        "properties": {
-          "kind": {
-            "type": "string",
-            "title": "Kind"
-          },
-          "id": {
-            "type": "string",
-            "title": "Id"
-          }
-        },
-        "type": "object",
-        "required": [
-          "kind",
-          "id"
-        ],
-        "title": "PieceView",
-        "description": "A diagnosis piece a phrase points at."
       },
       "RecipeView": {
         "properties": {
@@ -1737,6 +1899,38 @@
           "treats"
         ],
         "title": "RemedyView"
+      },
+      "RingView": {
+        "properties": {
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "asked_by": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "is_due": {
+            "type": "boolean",
+            "title": "Is Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ring",
+          "name",
+          "asked_by",
+          "due",
+          "is_due"
+        ],
+        "title": "RingView",
+        "description": "A keeping in place, hanging on the back-room wall."
       },
       "SaveInfo": {
         "properties": {
@@ -1861,7 +2055,7 @@
           },
           "points_at": {
             "items": {
-              "$ref": "#/components/schemas/PieceView"
+              "$ref": "#/components/schemas/gotobeds_app__api__line_views__PieceView"
             },
             "type": "array",
             "title": "Points At"
@@ -2025,6 +2219,30 @@
             },
             "type": "array",
             "title": "Recipes"
+          },
+          "wall": {
+            "items": {
+              "$ref": "#/components/schemas/RingView"
+            },
+            "type": "array",
+            "title": "Wall"
+          },
+          "night_work": {
+            "items": {
+              "$ref": "#/components/schemas/NightWorkView"
+            },
+            "type": "array",
+            "title": "Night Work"
+          },
+          "trust": {
+            "items": {
+              "$ref": "#/components/schemas/TrustView"
+            },
+            "type": "array",
+            "title": "Trust"
+          },
+          "costs": {
+            "$ref": "#/components/schemas/CostsView"
           }
         },
         "type": "object",
@@ -2044,9 +2262,69 @@
           "counter",
           "ledger",
           "stock",
-          "recipes"
+          "recipes",
+          "wall",
+          "night_work",
+          "trust",
+          "costs"
         ],
         "title": "StateView"
+      },
+      "StepView": {
+        "properties": {
+          "act": {
+            "type": "string",
+            "title": "Act"
+          },
+          "charm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Charm"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          },
+          "lights": {
+            "items": {
+              "$ref": "#/components/schemas/gotobeds_app__api__case_routes__PieceView"
+            },
+            "type": "array",
+            "title": "Lights"
+          },
+          "do": {
+            "type": "string",
+            "title": "Do"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "act",
+          "charm",
+          "at",
+          "lights",
+          "do",
+          "why"
+        ],
+        "title": "StepView",
+        "description": "One guided step: only `act` is allowed while it is current."
       },
       "StockView": {
         "properties": {
@@ -2092,6 +2370,80 @@
         ],
         "title": "StockView",
         "description": "Something the shop holds."
+      },
+      "SubjectView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "SubjectView"
+      },
+      "ThreadingView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "places": {
+            "type": "integer",
+            "title": "Places"
+          },
+          "charms": {
+            "items": {
+              "$ref": "#/components/schemas/CharmView"
+            },
+            "type": "array",
+            "title": "Charms"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/components/schemas/SubjectView"
+            },
+            "type": "array",
+            "title": "Subjects"
+          },
+          "goal": {
+            "type": "string",
+            "title": "Goal"
+          },
+          "guide": {
+            "items": {
+              "$ref": "#/components/schemas/StepView"
+            },
+            "type": "array",
+            "title": "Guide"
+          },
+          "walk": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Walk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "places",
+          "charms",
+          "subjects",
+          "goal",
+          "guide",
+          "walk"
+        ],
+        "title": "ThreadingView",
+        "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and\nwhat each would lead to, stay on the server."
       },
       "TradeView": {
         "properties": {
@@ -2145,6 +2497,23 @@
           "expires_in_s"
         ],
         "title": "TransferCode"
+      },
+      "TrustView": {
+        "properties": {
+          "patron": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "trust": {
+            "type": "integer",
+            "title": "Trust"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patron",
+          "trust"
+        ],
+        "title": "TrustView"
       },
       "ValidationError": {
         "properties": {
@@ -2286,6 +2655,43 @@
           "items"
         ],
         "title": "WaitablesView"
+      },
+      "gotobeds_app__api__case_routes__PieceView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "PieceView"
+      },
+      "gotobeds_app__api__line_views__PieceView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "PieceView",
+        "description": "A diagnosis piece a phrase points at."
       }
     }
   }

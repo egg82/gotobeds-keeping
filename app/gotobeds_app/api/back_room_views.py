@@ -1,0 +1,80 @@
+"""The back room, the shopkeeper's costs and each patron's trust, as the play routes show them."""
+
+from pydantic import BaseModel
+
+from .. import engine
+from .counter_views import PersonView, person
+from .day_views import DayView, day_view
+
+
+class RingView(BaseModel):
+    """A keeping in place, hanging on the back-room wall."""
+
+    ring: str
+    """The ring id: what a ledger entry's `works` names."""
+    name: str
+    asked_by: PersonView
+    """Who asked for the keeping."""
+    due: DayView
+    """The day it falls due: tight before it, needing renewal from it."""
+    is_due: bool
+    """It is due today or was due before: the page draws it slack."""
+
+
+class NightWorkView(BaseModel):
+    """A commission owed a threading, done in the back room at night by the `thread` command."""
+
+    visit: str
+    """What `thread` names as `visit`."""
+    ring: str
+    threading: str
+    """The ring threading case to play, for `GET /api/threadings/{case_id}`."""
+    due: DayView
+    """The last day it may be done."""
+    hours: int
+    """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
+    years: int
+    """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
+    workable: bool
+    """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
+
+
+class TrustView(BaseModel):
+    patron: PersonView
+    trust: int
+    """Rises as promises to them are kept, more for the real problem said aloud; falls when promised work lapses."""
+
+
+class CostsView(BaseModel):
+    """What the workings have cost the shopkeeper."""
+
+    years_spent: int
+    next_keeping_years: int
+    """What the next keeping or calling back costs."""
+    years_limit: int
+    """At this many years spent the shopkeeper walks into the marsh."""
+    walked_into_marsh: bool
+    """The limit is reached: every command is refused (the ending is not built yet)."""
+
+
+def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
+    rings = {r.id: r for r in world.content.rings}
+    return [RingView(ring=h.ring, name=rings[h.ring].name, asked_by=person(world.content, rings[h.ring].villager),
+                     due=day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h)) for h in state.wall]
+
+
+def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
+    return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(world.calendar.facts(w.due)),
+                          hours=w.hours, years=w.years, workable=w.refused is None)
+            for w in engine.night_work(state, world)]
+
+
+def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:
+    """Every patron in content order, 0 for one never moved."""
+    return [TrustView(patron=person(world.content, v.id), trust=engine.trust(state, v.id))
+            for v in world.content.villagers if v.role == "patron"]
+
+
+def costs_view(state: engine.State) -> CostsView:
+    return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
+                     years_limit=engine.YEARS_LIMIT, walked_into_marsh=engine.walked_into_marsh(state))

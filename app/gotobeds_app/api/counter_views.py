@@ -68,7 +68,10 @@ class LedgerView(BaseModel):
     due: DayView
     """The last day it may be served or handed over, with that day's date fields."""
     owes: CounterRemedyView | None
-    """The remedy promised at its diagnosis, still to be handed over; None while it is undiagnosed (servable)."""
+    """The remedy promised at its diagnosis, still to be handed over; None otherwise."""
+    works: str | None
+    """The ring promised a threading at its diagnosis (a `wall` ring id), done by `thread` at night; None otherwise.
+    With `owes` also None, the commission is undiagnosed (servable)."""
     handable: bool
     """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
 
@@ -118,18 +121,25 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     owes = None
     if owed is not None and owed.owes is not None:
         owes = CounterRemedyView(id=owed.owes, name=next(r.name for r in world.content.remedies if r.id == owed.owes))
+    works = next((o.works for o in state.ledger if o.visit == visit_id), None)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due)),
-                      owes=owes, handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world))
+                      owes=owes, works=works, handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world))
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
     return [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
-def said_lines(after: engine.State, command: engine.Command, world: engine.World) -> tuple[list[LineView], str | None]:
+def said_lines(before: engine.State, after: engine.State, command: engine.Command,
+               world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
-    the visit or of a `hand_over`; a `serve` that leaves the visit owed says its `promised` line, if any, meeting
-    nothing yet; a `make` stopped by a kept input says its unchanged line (meeting nothing); any other says nothing."""
+    the visit or of a `hand_over`, or of the diagnosis whose promised threading a `thread` did; a `serve` that leaves
+    the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
+    unchanged line (meeting nothing); any other says nothing."""
+    if isinstance(command, engine.Thread):
+        entry = next(o for o in before.ledger if o.visit == command.visit)
+        reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
+        return [line_view(world.content, reply.line)], reply.meets
     if isinstance(command, engine.Make):
         recipe = next(r for r in world.content.recipes if r.id == command.recipe)
         line = recipe.unchanged if engine.stopped(world, recipe) else None
@@ -141,6 +151,6 @@ def said_lines(after: engine.State, command: engine.Command, world: engine.World
     if concluded is not None:
         reply = visit.on_outcome[concluded]
         return [line_view(world.content, reply.line)], reply.meets
-    owed = engine.owed(after, visit.id)
+    owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
     promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
     return ([line_view(world.content, promised)] if promised is not None else []), None

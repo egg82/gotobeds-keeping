@@ -37,7 +37,7 @@ assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothi
 assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.']);
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
-assert.deepEqual(lapseLines(night), ['Bryony Teale · due Saturday 14 February']);
+assert.deepEqual(lapseLines(night), ['Bryony Teale · due Saturday 14 February', 'Wat Fenner · due Saturday 14 February']);
 const wilf = morning.ahead[1];
 assert.ok(wilf !== undefined);
 const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
@@ -67,9 +67,10 @@ assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February
 const lapse = previewLapse as WaitPreviewView;
 assert.deepEqual(passText(lapse).slice(0, 2), ['Saturday 14 February', 'Sunday 15 February']);
 assert.equal(passText(lapse).length, 7);
-assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger), ['Bryony Teale · due Saturday 14 February']);
+assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger), ['Bryony Teale · due Saturday 14 February', 'Wat Fenner · due Saturday 14 February']);
 assert.deepEqual(lapseText(previewCarter as WaitPreviewView, []), [], 'nothing falls due, nothing is listed');
-assert.deepEqual(lapseText(lapse, []), ['A commission · due Saturday 14 February'], 'a commission the ledger lost is still said to lapse');
+assert.deepEqual(lapseText(lapse, []), ['A commission · due Saturday 14 February', 'A commission · due Saturday 14 February'],
+  'a commission the ledger lost is still said to lapse');
 
 // Committing a wait: the days it passed come back, to be shown; ending a slot passes none.
 const sentWait = { calls: [] as string[] };

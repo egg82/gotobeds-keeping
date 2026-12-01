@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from functools import cache
 
 from .accounts.interface import Accounts, NullAccounts
-from .content import CaseTable, Library, load_content, tables_of
+from .content import CaseTable, Library, RingTable, load_content, ring_tables_of, tables_of
 from .engine import World
 from .saves.interface import NullSaves, Saves
 
@@ -27,3 +27,5 @@ class Services:
     """What every save is played against: calendar, content and cases, read once when the services are built."""
     tables: Mapping[str, CaseTable] = field(default_factory=lambda: tables_of(shipped().cases))
     """Each case's public table by case id: what the page may know of a case before it commits."""
+    rings: Mapping[str, RingTable] = field(default_factory=lambda: ring_tables_of(shipped().threadings))
+    """Each ring threading case's public table by case id: what the page may know of it before it ties off."""

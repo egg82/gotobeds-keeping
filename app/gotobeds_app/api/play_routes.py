@@ -79,5 +79,5 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
-    said, meets = said_lines(state, command, svc.world)
+    said, meets = said_lines(before, state, command, svc.world)
     return CommandResult(state=state_view(save_id, state, svc.world), passed=passed, said=said + skip_said, meets=meets)

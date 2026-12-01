@@ -1,82 +1,109 @@
 {
- "meets": null,
- "passed": [],
- "said": [],
  "state": {
+  "save_id": 34,
   "commands": 4,
-  "counter": null,
   "day": 1,
+  "month": 2,
   "day_of_month": 2,
+  "weekday": "monday",
   "feast": {
-   "hour": null,
    "id": "candlemas",
-   "name": "Candlemas"
+   "name": "Candlemas",
+   "hour": null
   },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "slot": "afternoon",
+  "slot_closed": false,
   "hours_left": 3,
+  "counter": null,
   "ledger": [
    {
-    "due": {
-     "closed": [],
-     "day": 13,
-     "day_of_month": 14,
-     "events": [
-      {
-       "hour": null,
-       "id": "chalk",
-       "name": "The chalk"
-      }
-     ],
-     "feast": null,
-     "month": 2,
-     "moon": "waning_crescent",
-     "village_names": [
-      "Chalk"
-     ],
-     "weekday": "saturday"
-    },
-    "handable": true,
-    "owes": {
-     "id": "sleep_tea",
-     "name": "Sleep tea"
-    },
+    "visit": "bryony_gran_tired",
     "villager": {
      "id": "bryony",
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "visit": "bryony_gran_tired"
+    "due": {
+     "day": 13,
+     "month": 2,
+     "day_of_month": 14,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "works": null,
+    "handable": true
    }
   ],
-  "month": 2,
-  "moon": "waning_gibbous",
-  "recipes": [],
-  "save_id": 2,
-  "slot": "afternoon",
-  "slot_closed": false,
   "stock": [
    {
-    "count": 1,
-    "icon": null,
     "id": "bottled_stock",
     "kind": "remedy",
-    "name": "Bottled remedies for Coldhythe"
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
    },
    {
-    "count": 1,
-    "icon": "fish",
     "id": "cold_eel",
     "kind": "ingredient",
-    "name": "Eel"
+    "name": "Eel",
+    "icon": "fish",
+    "count": 1
    },
    {
-    "count": 1,
-    "icon": null,
     "id": "sleep_tea",
     "kind": "remedy",
-    "name": "Sleep tea"
+    "name": "Sleep tea",
+    "icon": "kettle",
+    "count": 1
    }
   ],
-  "village_names": [],
-  "weekday": "monday"
- }
+  "recipes": [],
+  "wall": [],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
+ },
+ "passed": [],
+ "said": [],
+ "meets": null
 }
