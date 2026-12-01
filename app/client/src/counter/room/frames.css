@@ -28,4 +28,5 @@
 .sheet .obj:hover { outline: var(--fw) solid var(--amb-glow); }
 .recipe, .leaf { --fr: var(--f-day); }
 .leaf.today { --fr: var(--f-ink); }
+.leaf.rumour { --fr: var(--f-rumour); }
 .pin { --fr: var(--f-pin); }

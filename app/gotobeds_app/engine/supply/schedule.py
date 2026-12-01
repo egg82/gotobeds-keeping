@@ -1,0 +1,130 @@
+"""The supply calendar's schedule (docs/systems.md, "Supply calendar"; docs/decisions.md, "Every shown number comes
+true"): what reaches the shop on each day and who is expected, worked out from the calendar and the content, never
+rolled.
+
+- `arrivals_on(world, day)`: what comes to the shop on `day`. First each calendar event that holds that day and that
+  some ingredient names as an `event` supply, with those ingredients in content order (events in calendar order); then
+  each trade visit placed on that day, with its `offers`, in slot then beat order. A pure function of the world and the
+  day, so a date once shown holds whatever the player does.
+- `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`.
+- `expected_on(world, day)`: the villager of each visit placed on `day`, in slot then beat order, each once.
+- `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
+  arrivals and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
+  later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
+  today, each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
+  carries arrivals: past the certain days nothing is promised.
+- `short_between(world, remedy, first, last)`: the inputs of the first recipe (content order) that makes `remedy` which
+  are offered on no day from `first` through `last`; empty when none is short or no recipe makes it. Checked content
+  leaves nothing short for work accepted at the counter, from the visit's played day through its due day
+  (`content/supply_checks.py`), and the simulator checks that on every such serve."""
+
+from dataclasses import dataclass
+
+from ..content import Recipe
+from ..state import Open, State
+from ..world import World
+
+CERTAIN_DAYS = 2
+"""Days after today whose supply is shown for certain."""
+WEEK_DAYS = 7
+"""Days the schedule covers, today included."""
+
+
+@dataclass(frozen=True)
+class Arrival:
+    by: str
+    """`"event"` (a calendar event, `ref` its id) or `"visit"` (a trade visit placed that day, `ref` its id)."""
+    ref: str
+    ingredients: tuple[str, ...]
+    wanted_by: tuple[str, ...] = ()
+    """Visit ids of owed commissions this arrival can supply; set only by `schedule`."""
+
+
+@dataclass(frozen=True)
+class SupplyDay:
+    day: int
+    arrivals: tuple[Arrival, ...]
+    expected: tuple[str, ...]
+    """Villager ids."""
+
+
+@dataclass(frozen=True)
+class RumourDay:
+    day: int
+    rumours: tuple[str, ...]
+    """Rumour ids."""
+    expected: tuple[str, ...]
+    """Villager ids."""
+
+
+@dataclass(frozen=True)
+class Schedule:
+    certain: tuple[SupplyDay, ...]
+    rumoured: tuple[RumourDay, ...]
+
+
+def _placed(world: World, day: int) -> tuple[str, ...]:
+    played = next((d for d in world.content.days.played if d.day == day), None)
+    return () if played is None else tuple(b for beats in played.beats.values() for b in beats)
+
+
+def arrivals_on(world: World, day: int) -> tuple[Arrival, ...]:
+    held = {m.id for m in world.calendar.facts(day).events}
+    out: list[Arrival] = []
+    for event in world.calendar.events:
+        if event.id in held:
+            brings = tuple(i.id for i in world.content.ingredients
+                           if any(s.kind == "event" and s.ref == event.id for s in i.supplies))
+            if brings:
+                out.append(Arrival("event", event.id, brings))
+    visits = {v.id: v for v in world.content.visits}
+    for beat in _placed(world, day):
+        visit = visits.get(beat)
+        if visit is not None and visit.kind == "trade" and visit.offers:
+            out.append(Arrival("visit", visit.id, visit.offers))
+    return tuple(out)
+
+
+def offered(world: World, ingredient: str, day: int) -> bool:
+    item = next((i for i in world.content.ingredients if i.id == ingredient), None)
+    if item is not None and any(s.kind == "herb_bed" for s in item.supplies):
+        return True
+    return any(ingredient in a.ingredients for a in arrivals_on(world, day))
+
+
+def expected_on(world: World, day: int) -> tuple[str, ...]:
+    visits = {v.id: v.villager for v in world.content.visits}
+    who = [visits[b] for b in _placed(world, day) if b in visits]
+    return tuple(dict.fromkeys(who))
+
+
+def recipe_for(world: World, remedy: str) -> Recipe | None:
+    """The first recipe, in content order, that makes `remedy`."""
+    return next((r for r in world.content.recipes if r.makes == remedy), None)
+
+
+def _wants(world: World, entry: Open) -> frozenset[str]:
+    recipe = recipe_for(world, entry.owes) if entry.owes is not None else None
+    return frozenset() if recipe is None else frozenset(x for x, _ in recipe.inputs)
+
+
+def _supply_day(state: State, world: World, day: int) -> SupplyDay:
+    owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
+    arrivals = tuple(Arrival(a.by, a.ref, a.ingredients, tuple(o.visit for o, wants in owed if wants & set(a.ingredients)))
+                     for a in arrivals_on(world, day))
+    return SupplyDay(day, arrivals, expected_on(world, day))
+
+
+def schedule(state: State, world: World) -> Schedule:
+    today = state.day
+    certain = tuple(_supply_day(state, world, d) for d in range(today, today + CERTAIN_DAYS + 1))
+    rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(world, d))
+                     for d in range(today + CERTAIN_DAYS + 1, today + WEEK_DAYS))
+    return Schedule(certain, rumoured)
+
+
+def short_between(world: World, remedy: str, first: int, last: int) -> tuple[str, ...]:
+    recipe = recipe_for(world, remedy)
+    if recipe is None:
+        return ()
+    return tuple(x for x, _ in recipe.inputs if not any(offered(world, x, d) for d in range(first, last + 1)))

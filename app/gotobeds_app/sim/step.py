@@ -9,6 +9,7 @@ from .making import check_make
 from .night import attempt_thread
 from .previews import check_end_slot, check_wait
 from .skip import check_skip
+from .supply import check_supply
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
@@ -59,7 +60,13 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
     the recipe `makeable` listed; a `Thread` against the night's work `night_work` listed; an `EndSlot` that skips days
-    against the chapter skip's rules too."""
+    against the chapter skip's rules too. Every accepted command is checked against the supply schedule shown before
+    it (`supply.py`)."""
+    after, found = _checked(state, command, world)
+    return after, found + (check_supply(state, after, command, world) if after is not None else [])
+
+
+def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     match command:
         case EndSlot():
             return _end_slot(state, world)

@@ -1,0 +1,6 @@
+[
+  {"id": "eels_if_the_lode_holds", "day": 4, "line": "rumour_eels_lode", "icon": "fish", "source": "draft"},
+  {"id": "fog_lifting", "day": 5, "line": "rumour_fog_lifts", "source": "draft"},
+  {"id": "coldhythe_crossing", "day": 6, "line": "rumour_coldhythe_crossing", "source": "draft"},
+  {"id": "wat_asking", "day": 9, "line": "rumour_wat_asking", "source": "draft"}
+]

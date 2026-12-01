@@ -1,0 +1,284 @@
+{
+ "certain": [
+  {
+   "day": {
+    "day": 1,
+    "month": 2,
+    "day_of_month": 2,
+    "weekday": "monday",
+    "feast": {
+     "id": "candlemas",
+     "name": "Candlemas",
+     "hour": null
+    },
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": []
+   },
+   "arrivals": [
+    {
+     "by": "visit",
+     "ref": "wilf_eels",
+     "name": "Wilf Saberton",
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "ingredients": [
+      {
+       "id": "cold_eel",
+       "name": "Eel",
+       "icon": "fish"
+      }
+     ],
+     "wanted_by": []
+    }
+   ],
+   "expected": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    }
+   ]
+  },
+  {
+   "day": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "arrivals": [
+    {
+     "by": "event",
+     "ref": "carter",
+     "name": "The carter",
+     "who": null,
+     "ingredients": [
+      {
+       "id": "salt",
+       "name": "Salt",
+       "icon": "salt"
+      },
+      {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": null
+      }
+     ],
+     "wanted_by": []
+    },
+    {
+     "by": "visit",
+     "ref": "josiah_cart",
+     "name": "Josiah Thurlow",
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "ingredients": [
+      {
+       "id": "salt",
+       "name": "Salt",
+       "icon": "salt"
+      }
+     ],
+     "wanted_by": []
+    }
+   ],
+   "expected": [
+    {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    }
+   ]
+  },
+  {
+   "day": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": []
+   },
+   "arrivals": [],
+   "expected": []
+  }
+ ],
+ "rumoured": [
+  {
+   "day": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": []
+   },
+   "rumours": [
+    {
+     "id": "eels_if_the_lode_holds",
+     "line": {
+      "id": "rumour_eels_lode",
+      "speaker": {
+       "kind": "villager",
+       "id": "wilf",
+       "name": "Wilf Saberton"
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "Lode's up past the second post. If it stays up, I'll have eels for you.",
+        "points_at": [],
+        "cue": null
+       }
+      ]
+     },
+     "icon": "fish"
+    }
+   ],
+   "expected": []
+  },
+  {
+   "day": {
+    "day": 5,
+    "month": 2,
+    "day_of_month": 6,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "rumours": [
+    {
+     "id": "fog_lifting",
+     "line": {
+      "id": "rumour_fog_lifts",
+      "speaker": {
+       "kind": "villager",
+       "id": "bryony",
+       "name": "Bryony Teale"
+      },
+      "mood": "glad",
+      "spans": [
+       {
+        "text": "Gran says the fog lifts by the end of the week. Her knees are never wrong, she says.",
+        "points_at": [],
+        "cue": null
+       }
+      ]
+     },
+     "icon": null
+    }
+   ],
+   "expected": []
+  },
+  {
+   "day": {
+    "day": 6,
+    "month": 2,
+    "day_of_month": 7,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "rumours": [
+    {
+     "id": "coldhythe_crossing",
+     "line": {
+      "id": "rumour_coldhythe_crossing",
+      "speaker": {
+       "kind": "villager",
+       "id": "josiah",
+       "name": "Josiah Thurlow"
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "Coldhythe folk are talking of coming over the causeway, now nobody there will open a door.",
+        "points_at": [],
+        "cue": null
+       }
+      ]
+     },
+     "icon": null
+    }
+   ],
+   "expected": []
+  },
+  {
+   "day": {
+    "day": 7,
+    "month": 2,
+    "day_of_month": 8,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": []
+   },
+   "rumours": [],
+   "expected": []
+  }
+ ]
+}

@@ -1,12 +1,16 @@
-// The calendar's week, from captured API output: today, the days the waits name, and each commission's deadline pinned
-// on its day; nothing the API does not name.
+// The calendar's week, from captured API output: before the week loads, today and the days the waits name with each
+// commission's deadline pinned on its day; once it loads, the API's three certain days upright and four rumoured days,
+// who is expected, and a deadline past the week after a gap. Nothing the API does not name.
 import assert from 'node:assert/strict';
-import type { StateView } from '../../src/api';
+import type { ScheduleView, StateView } from '../../src/api';
 import { weekOf } from '../../src/counter/calendar';
 import { counterFrom } from '../../src/counter/facts';
 import { loadOptions } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
+import dueToday from './fixtures/state_commission_due_today.json';
 import emptyCounter from './fixtures/empty_counter.json';
+import scheduleOne from './fixtures/schedule/day_one.json';
+import scheduleThirteen from './fixtures/schedule/day_thirteen.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 
 const json = (body: unknown): typeof fetch => async () => new Response(JSON.stringify(body), { status: 200 });
@@ -15,13 +19,40 @@ const options = await loadOptions(1, json(waitableOne));
 const morning = counterFrom(bryonyState as StateView);
 assert.deepEqual(weekOf(morning, []).map((s) => [s.weekday, s.today]), [['Monday', true]], 'before the waits load, today alone');
 
-const week = weekOf(morning, options);
-assert.deepEqual(week.map((s) => [s.weekday, s.date]), [['Monday', '2 February'], ['Tuesday', '3 February']]);
-assert.deepEqual(week[1]?.events, ['The carter'], 'the carter is on the day he arrives');
-assert.ok(week.every((s) => s.pins.length === 0), 'no commission, no pin');
+const named = weekOf(morning, options);
+assert.deepEqual(named.map((s) => [s.weekday, s.date]), [['Monday', '2 February'], ['Tuesday', '3 February']]);
+assert.deepEqual(named[1]?.events, ['The carter'], 'the carter is on the day he arrives');
+assert.ok(named.every((s) => s.pins.length === 0), 'no commission, no pin');
 
 const owed = counterFrom(emptyCounter.state as StateView);
 const pinned = weekOf(owed, options);
 assert.deepEqual(pinned.map((s) => s.weekday), ['Monday', 'Tuesday', 'Saturday']);
 assert.deepEqual(pinned[2]?.pins, ['Bryony Teale'], 'the deadline is a pin on its day; nothing owed yet, so only her name');
 assert.deepEqual(pinned.map((s) => s.afterGap), [false, false, true], 'the days between are marked, not made up');
+
+// The week from the API.
+const one = scheduleOne as ScheduleView;
+const week = weekOf(morning, options, one);
+assert.deepEqual(week.map((s) => [s.number, s.kind]),
+  [[1, 'certain'], [2, 'certain'], [3, 'certain'], [4, 'rumour'], [5, 'rumour'], [6, 'rumour'], [7, 'rumour']]);
+assert.ok(week[0]?.today === true && week.slice(1).every((s) => !s.today));
+assert.deepEqual(week[0]?.who.map((w) => [w.name, w.brings]), [['Bryony Teale', []], ['Wilf Saberton', ['eel']]],
+  'who is expected, and what a trader brings');
+assert.deepEqual(week[1]?.goods.map((g) => g.text), ['The carter: salt, spirits'], 'the carter with what he brings');
+assert.deepEqual(week[1]?.events, [], 'an event whose goods are listed is not listed again');
+assert.ok(week.slice(0, 3).every((s) => s.said.length === 0), 'nothing said on a certain day');
+assert.ok(week.slice(3).every((s) => s.goods.length === 0), 'no arrivals on a rumoured day');
+const said = one.rumoured.map((d) => d.rumours.map((r) => r.line.spans.map((x) => x.text).join('')));
+assert.ok(said.flat().length > 0, 'the captured week has rumours to compare');
+assert.deepEqual(week.slice(3).map((s) => s.said.map((x) => x.text)), said, 'each rumour on its day, as authored');
+assert.equal(week[3]?.said[0]?.icon, 'fish');
+
+// A deadline past the week follows after a gap.
+const later = weekOf(owed, options, one);
+assert.deepEqual(later.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7, 13]);
+assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named', true, ['Bryony Teale']]);
+
+// A deadline inside the week is pinned on its square.
+const thirteen = weekOf(counterFrom(dueToday as StateView), [], scheduleThirteen as ScheduleView);
+assert.deepEqual(thirteen[0]?.pins, ['Bryony Teale', 'Wat Fenner']);
+assert.equal(thirteen.length, 7);

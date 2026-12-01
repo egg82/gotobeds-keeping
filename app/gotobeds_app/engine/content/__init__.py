@@ -3,7 +3,7 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
 "lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`, plus optionally
-`"rings": [...]`, empty when absent). Each entry kind also has its own parser,
+`"rings": [...]` and `"rumours": [...]`, each empty when absent). Each entry kind also has its own parser,
 `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -14,7 +14,7 @@ and `reason` one of:
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
   its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order, two of an
   ask visit's `picks` naming one `outcome` (reported at `picks`).
-- `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits or rings, a scene id equal to a
+- `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits, rings or rumours, a scene id equal to a
   visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
   ingredient id (the shop's stock counts both by id), reported at the repeat's `id`.
 - `conflicting_fields`: a line has both `text` and `spans`, reported at the line; a reply has both `hands_over` and
@@ -67,6 +67,8 @@ visit:      {"id", "villager", "kind", "source", ...}
 scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "source"}
+rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
+             "icon"?: sprite id, "source"}   shown only while its day lies beyond the certain days, never as a promise
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
   played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
                (default false; true marks a day that closes an arc, after which a chapter skip may follow),
@@ -85,17 +87,19 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .error import ContentFormatError
 from .model import (
-    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span, Supply,
+    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Span, Supply,
     Unplaced, Villager, Visit,
 )
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
-from .parse_entries import ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, villager_from_data
+from .parse_entries import (
+    ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, villager_from_data,
+)
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data",
 ]

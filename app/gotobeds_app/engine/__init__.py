@@ -122,6 +122,14 @@ An ask visit stops before its patron finishes asking for a keeping; `Choose(visi
 leaves it owed that ring's threading as a serve would (`counter/ask.py`). Whoever a promised keeping's reply names as `asker`
 is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`standing/patrons.py`). Wire form:
 `("choose", {"visit": str, "pick": str})`.
+
+# The supply schedule
+
+`schedule(state, world) -> Schedule` is the week from today: today and the `CERTAIN_DAYS` after it as `SupplyDay`s
+(each `Arrival` from a calendar event or a placed trade visit, and who is expected), then the later days as `RumourDay`s
+(the content's `rumours` placed on them, and who is expected), never with arrivals. `arrivals_on`, `offered`,
+`expected_on` and `short_between` (a remedy's recipe inputs with no offering between two days) are the rules it is built
+from (`supply/schedule.py`).
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -133,9 +141,14 @@ from .commands import (
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Scene,
-    Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
-    recipe_from_data, remedy_from_data, ring_from_data, scene_from_data, villager_from_data, visit_from_data,
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
+    Scene, Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
+    visit_from_data,
+)
+from .supply.schedule import (
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_on, expected_on, offered, recipe_for, schedule,
+    short_between,
 )
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.wall import is_due
@@ -163,4 +176,6 @@ __all__ = [
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
     "years_spent", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
+    "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
+    "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
 ]

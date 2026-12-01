@@ -1,58 +1,158 @@
-// The wall calendar as the mock-up's paper page: a square for each day the API names (today, the days a wait would pass
-// or arrive on, the day each commission is due), in order, with what the calendar says of it. A commission's deadline is
-// an amber pin on its day. The API has no rumours yet, so no square is drawn as one; a day it names nothing for is not
-// drawn at all, and a jump between days is marked rather than filled in.
-import type { DayView, LedgerView } from '../api';
+// The wall calendar as the mock-up's paper page (section 5): one square per day of the API's week. Today and the next
+// two days stand upright with what arrives and who is expected; the four after are rumour, in italics on dashed
+// squares, with only what is said of them. A commission's deadline is an amber pin on its day, and one past the week
+// follows after a marked gap. Until the week loads, today and the days the waits and the ledger name are drawn alone.
+import type { ArrivalView, DayView, LedgerView, PersonView, RumourDayView, ScheduleView, SupplyDayView } from '../api';
+import { sprite } from './art';
 import { dayFactsOf, type Counter, type DayFacts } from './facts';
 import { el } from './dom';
 import type { Option } from './time/waits';
 
+/** Someone the API expects at the counter that day, and what they bring when they come to trade. */
+export interface Who {
+  name: string;
+  portrait: string | null;
+  brings: string[];
+}
+
+/** A calendar event's goods on a certain day, and whose owed work they can supply. */
+export interface Goods {
+  text: string;
+  icon: string | null;
+  wantedBy: string[];
+}
+
+/** A rumour as told, never a promise. */
+export interface Said {
+  text: string;
+  icon: string | null;
+}
+
 export interface Square extends DayFacts {
   today: boolean;
-  /** Events falling on the day, by name (the API's `events`). */
+  /** "certain": the API's certain days; "rumour": its rumoured days; "named": a later day only a deadline or wait names. */
+  kind: 'certain' | 'rumour' | 'named';
+  /** Events falling on the day, by name, other than those whose goods are listed. */
   events: string[];
+  goods: Goods[];
+  who: Who[];
+  said: Said[];
   /** Commissions due that day: "Bryony Teale · Sleep tea". */
   pins: string[];
-  /** Days the calendar names nothing for lie between this square and the one before. */
+  /** Days nothing is drawn for lie between this square and the one before. */
   afterGap: boolean;
 }
 
-/** One week's worth of squares at most. */
+/** One week's worth of squares at most, before the week loads. */
 const SHOWN = 7;
 
 function pinOf(entry: LedgerView): string {
   return entry.owes === null ? entry.villager.name : `${entry.villager.name} · ${entry.owes.name}`;
 }
 
-export function weekOf(counter: Counter, options: Option[]): Square[] {
+function names(items: { name: string }[]): string[] {
+  return items.map((i) => i.name.toLowerCase());
+}
+
+function blank(day: DayView, kind: Square['kind'], today: boolean): Square {
+  return { ...dayFactsOf(day), today, kind, events: day.events.map((e) => e.name), goods: [], who: [], said: [], pins: [], afterGap: false };
+}
+
+function whoOf(people: PersonView[], arrivals: ArrivalView[]): Who[] {
+  return people.map((p) => ({
+    name: p.name, portrait: p.portrait,
+    brings: arrivals.filter((a) => a.who?.id === p.id).flatMap((a) => names(a.ingredients)),
+  }));
+}
+
+function certainSquare(d: SupplyDayView, today: number): Square {
+  const square = blank(d.day, 'certain', d.day.day === today);
+  const brought = d.arrivals.filter((a) => a.by === 'event');
+  square.events = d.day.events.filter((e) => !brought.some((a) => a.ref === e.id)).map((e) => e.name);
+  square.goods = brought.map((a) => ({
+    text: `${a.name}: ${names(a.ingredients).join(', ')}`, icon: a.ingredients[0]?.icon ?? null, wantedBy: a.wanted_by.map((p) => p.name),
+  }));
+  square.who = whoOf(d.expected, d.arrivals);
+  return square;
+}
+
+function rumourSquare(d: RumourDayView): Square {
+  const square = blank(d.day, 'rumour', false);
+  square.said = d.rumours.map((r) => ({ text: r.line.spans.map((s) => s.text).join(''), icon: r.icon }));
+  square.who = whoOf(d.expected, []);
+  return square;
+}
+
+function marked(squares: Square[], ledger: LedgerView[]): Square[] {
+  for (let i = 1; i < squares.length; i++) squares[i]!.afterGap = squares[i]!.number - squares[i - 1]!.number > 1;
+  for (const entry of ledger) squares.find((s) => s.number === entry.due.day)?.pins.push(pinOf(entry));
+  return squares;
+}
+
+function loading(counter: Counter, options: Option[]): Square[] {
   const named = new Map<number, DayView>();
   for (const day of options.flatMap((o) => [...o.preview.days, o.preview.arrives])) named.set(day.day, day);
   for (const entry of counter.ledger) named.set(entry.due.day, entry.due);
   named.delete(counter.day.number);
   const later = [...named.values()].filter((d) => d.day > counter.day.number).sort((a, b) => a.day - b.day);
-  const today: Square = { ...counter.day, today: true, events: [], pins: [], afterGap: false };
-  const squares = [today, ...later.map((d): Square => ({ ...dayFactsOf(d), today: false, events: d.events.map((e) => e.name), pins: [], afterGap: false }))];
-  for (let i = 1; i < squares.length; i++) squares[i]!.afterGap = squares[i]!.number - squares[i - 1]!.number > 1;
-  for (const entry of counter.ledger) squares.find((s) => s.number === entry.due.day)?.pins.push(pinOf(entry));
-  return squares.slice(0, SHOWN);
+  const today: Square = { ...counter.day, today: true, kind: 'certain', events: [], goods: [], who: [], said: [], pins: [], afterGap: false };
+  return marked([today, ...later.map((d) => blank(d, 'named', false))], counter.ledger).slice(0, SHOWN);
+}
+
+/** The squares to draw: the API's week, then any deadline past it; before the week loads, the days already named. */
+export function weekOf(counter: Counter, options: Option[], schedule: ScheduleView | null = null): Square[] {
+  if (schedule === null) return loading(counter, options);
+  const week = [...schedule.certain.map((d) => certainSquare(d, counter.day.number)), ...schedule.rumoured.map(rumourSquare)];
+  const last = week[week.length - 1]?.number ?? counter.day.number;
+  const later = new Map(counter.ledger.filter((e) => e.due.day > last).map((e) => [e.due.day, e.due]));
+  const after = [...later.values()].sort((a, b) => a.day - b.day).map((d) => blank(d, 'named', false));
+  return marked([...week, ...after], counter.ledger);
+}
+
+const FACE_SCALE = 'max(1, round(down, calc(var(--iu) / 2), 1))';
+
+function icon(doc: Document, id: string | null): Node[] {
+  return id === null ? [] : [sprite(doc, 'icons', id, 'icon grade', 'var(--iu)')];
+}
+
+function whoLine(doc: Document, who: Who): HTMLElement {
+  const face = who.portrait === null ? [] : [sprite(doc, 'faces', who.portrait, 'face', FACE_SCALE)];
+  const words = who.brings.length === 0 ? who.name : `${who.name} brings ${who.brings.join(', ')}`;
+  return el(doc, 'span', 'who', ...face, el(doc, 'span', '', words));
+}
+
+function goodsLine(doc: Document, goods: Goods): HTMLElement {
+  const line = el(doc, 'span', 'goods', ...icon(doc, goods.icon), el(doc, 'span', '', goods.text));
+  if (goods.wantedBy.length > 0) line.append(el(doc, 'span', 'wanted', `for ${goods.wantedBy.join(', ')}`));
+  return line;
 }
 
 function square(doc: Document, s: Square): HTMLElement {
-  const li = el(doc, 'li', s.today ? 'leaf today' : 'leaf', el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
+  const classes = ['leaf', s.today ? 'today' : '', s.kind === 'rumour' ? 'rumour' : ''].filter((c) => c !== '').join(' ');
+  const li = el(doc, 'li', classes, el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
   if (s.feast !== null) li.append(el(doc, 'span', 'feast', s.feast));
   for (const name of s.events) li.append(el(doc, 'span', 'event', name));
+  for (const goods of s.goods) li.append(goodsLine(doc, goods));
+  for (const who of s.who) li.append(whoLine(doc, who));
+  for (const said of s.said) li.append(el(doc, 'span', 'said', ...icon(doc, said.icon), el(doc, 'i', '', said.text)));
+  if (s.kind === 'rumour' && s.said.length === 0) li.append(el(doc, 'span', 'said', el(doc, 'i', '', 'Nothing heard')));
   if (s.moon !== null) li.append(el(doc, 'span', 'moon', s.moon));
   for (const pin of s.pins) li.append(el(doc, 'span', 'pin', pin));
   li.dataset['day'] = String(s.number);
   return li;
 }
 
-export function drawCalendar(doc: Document, counter: Counter, options: Option[]): HTMLElement {
+function key(doc: Document): HTMLElement {
+  return el(doc, 'p', 'cal-key', el(doc, 'span', '', el(doc, 'b', '', 'Certain'), ' upright'), el(doc, 'i', '', 'Rumour in italics'),
+    el(doc, 'span', 'pin', 'deadline'));
+}
+
+export function drawCalendar(doc: Document, counter: Counter, options: Option[], schedule: ScheduleView | null = null): HTMLElement {
   const list = el(doc, 'ol', 'week');
   list.setAttribute('aria-label', 'Calendar');
-  for (const s of weekOf(counter, options)) {
+  for (const s of weekOf(counter, options, schedule)) {
     if (s.afterGap) list.append(el(doc, 'li', 'gap', '…'));
     list.append(square(doc, s));
   }
-  return list;
+  return el(doc, 'div', 'cal', key(doc), list);
 }

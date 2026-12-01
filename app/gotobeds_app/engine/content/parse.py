@@ -5,12 +5,14 @@ from typing import Any
 from ..fields import Fault, faults_as, listed, obj, unique
 from .error import ContentFormatError
 from .model import Content
-from .parse_entries import ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, villager_from_data
+from .parse_entries import (
+    ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, villager_from_data,
+)
 from .parse_rings import ring_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings",)
+OPTIONAL_KINDS = ("rings", "rumours")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -27,8 +29,10 @@ def content_from_data(data: Any) -> Content:
     scenes = tuple(scene_from_data(v, f"scenes[{i}]") for i, v in enumerate(listed(o["scenes"], "scenes")))
     days = days_from_data(o["days"], "days")
     rings = tuple(ring_from_data(v, f"rings[{i}]") for i, v in enumerate(listed(o.get("rings", []), "rings")))
+    rumours = tuple(rumour_from_data(v, f"rumours[{i}]") for i, v in enumerate(listed(o.get("rumours", []), "rumours")))
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
-                          ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings)):
+                          ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
+                          ("rumours", rumours)):
         unique([e.id for e in entries], kind)
     # Ingredients and counter remedies share one namespace: the shop's stock counts both by id.
     held = {x.id for x in ingredients}
@@ -41,4 +45,4 @@ def content_from_data(data: Any) -> Content:
         if s.id in seen:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
-    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings)
+    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours)

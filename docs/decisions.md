@@ -105,7 +105,9 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
-rumour, and rumour is never presented as a promise. The simulator checks this as an invariant
+rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
+within its window; a diagnosis the player starts later from the wall has the shorter window they chose. The
+simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
 ## Every option works as worded, and none is offered twice

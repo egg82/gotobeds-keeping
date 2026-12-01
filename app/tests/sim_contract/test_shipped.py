@@ -53,12 +53,12 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    assert set(NOT_CHECKED) == {"ingredient_window"}
+    assert NOT_CHECKED == {}
 
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str]):
     assert main(["--seeds", "1"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.not_checked", "sim.day", "sim.run", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 3 and "minutes=" in out

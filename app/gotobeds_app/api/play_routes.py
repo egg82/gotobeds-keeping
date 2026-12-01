@@ -15,6 +15,7 @@ from .errors import ErrorBody
 from .counter_views import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
+from .schedule_views import ScheduleView, schedule_view
 from .save_views import replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, Svc
@@ -62,6 +63,16 @@ def get_waitable(save_id: int, account: Account, svc: Svc) -> WaitablesView:
     if account is None:
         raise NotFound()
     return waitables_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+
+
+@router.get("/saves/{save_id}/schedule", response_model=ScheduleView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_schedule(save_id: int, account: Account, svc: Svc) -> ScheduleView:
+    """The wall calendar's week from the save's current state: certain supply for today and the next two days, rumours
+    beyond, and who is expected each day."""
+    if account is None:
+        raise NotFound()
+    return schedule_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

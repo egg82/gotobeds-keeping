@@ -12,10 +12,10 @@ REPLAY = "replay"
 MAKE_SHOWN = "make_shown"
 CHAPTER_SKIP = "chapter_skip"
 NIGHT_WORK_SHOWN = "night_work_shown"
+SUPPLY_DATES = "supply_dates"
+INGREDIENT_WINDOW = "ingredient_window"
 
-NOT_CHECKED: dict[str, str] = {
-    "ingredient_window": "there is no supply calendar yet, so no ingredient has a window to arrive in",
-}
+NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""
 
 
