@@ -1,6 +1,6 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused);
 `diligent` threads the rings it owes, hands over what it owes, makes what it owes and lacks, serves every commission
-with a winning answer, then lets the day go; `obliging` does the same but serves what each villager asked for where a
+with a winning answer, takes one of an ask visit's picks at random, then lets the day go; `obliging` does the same but serves what each villager asked for where a
 remedy meets the request, so it plays the back room's promised work."""
 
 import random
@@ -8,8 +8,8 @@ from collections.abc import Callable, Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Command, EndSlot, HandOver, Make, Next, Serve, State, Thread, Trade, Visit, Wait, WaitFor, World, counter,
-    makeable, night_work, waitable,
+    TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Serve, State, Thread, Trade, Visit, Wait, WaitFor, World,
+    counter, makeable, night_work, waitable,
 )
 from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.diagnosis import winners
@@ -26,6 +26,12 @@ def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
     ids = [b for b in (counter(state, world), *(o.visit for o in state.ledger if not o.promised)) if b is not None]
     found = [v for i in dict.fromkeys(ids) if (v := _visit(world, i)) is not None and v.kind == "diagnosis"]
     return [v for v in found if v.case in library.cases]
+
+
+def picks(state: State, world: World) -> list[Choose]:
+    """A `Choose` per pick of the ask visit at the counter; empty when none is there."""
+    visit = _visit(world, counter(state, world))
+    return [Choose(visit.id, p.outcome) for p in visit.picks] if visit is not None and visit.kind == "ask" else []
 
 
 def _answers(library: Library, visit: Visit) -> Iterator[Serve]:
@@ -50,6 +56,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     if beat is not None:
         yield Next()
         yield Trade(beat)
+    yield from picks(state, world)
     for visit in serve_targets(state, library, world):
         yield from _answers(library, visit)
     yield from (HandOver(o.visit) for o in state.ledger if o.owes is not None)
@@ -68,6 +75,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         kinds |= {"next": 4, "trade": 2}
     if targets:
         kinds["serve"] = 5
+    if picks(state, world):
+        kinds["choose"] = 5
     if state.ledger:
         kinds["hand_over"] = 3
     rings = threads(state, library, world, holding_only=False)
@@ -81,6 +90,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return Trade(beat or "")
         case "serve":
             return rng.choice(list(_answers(library, rng.choice(targets))))
+        case "choose":
+            return rng.choice(picks(state, world))
         case "make":
             return Make(rng.choice(world.content.recipes).id) if world.content.recipes else EndSlot()
         case "hand_over":
@@ -133,6 +144,9 @@ def _working_player(state: State, library: Library, world: World, rng: random.Ra
     targets = serve_targets(state, library, world)
     if targets:
         return _serve(library, targets[0], rng, obliging)
+    choices = picks(state, world)
+    if choices:
+        return rng.choice(choices)
     beat = counter(state, world)
     if beat is not None:
         visit = _visit(world, beat)

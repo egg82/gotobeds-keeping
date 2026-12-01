@@ -1,0 +1,90 @@
+"""Ask visits in content: a patron asking outright for a keeping, with picks before the asking is finished. The format
+parses at its paths, every pick has its reply and every reply promises a keeping, and a promised keeping always names
+who asked for it."""
+import copy
+from typing import Any
+
+import pytest
+
+from gotobeds_app.engine import ContentFormatError
+from tests.content_contract.build import content, data, entry, listing, put
+
+ASK: dict[str, Any] = {
+    "id": "ann_asks", "villager": "ann", "kind": "ask", "source": "bible", "due_in_days": 4,
+    "opening": ["ann_plain"],
+    "picks": [{"outcome": "o_hers", "name": "Let her", "lines": ["ann_tonic"]},
+              {"outcome": "o_mine", "name": "Ask it", "lines": ["shop_says", "ann_cordial"]}],
+    "on_outcome": {"o_hers": {"meets": "request", "line": "ann_tea", "works": "rg", "asker": "ann"},
+                   "o_mine": {"meets": "request", "line": "ann_tea", "works": "rg", "asker": "shop"}},
+}
+
+
+def with_ask() -> dict[str, Any]:
+    d = data()
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "source": "draft"}]
+    d["visits"].append(copy.deepcopy(ASK))
+    d["days"]["played"].append({"day": 2, "morning": ["ann_asks"], "afternoon": [], "night": [], "source": "design"})
+    return d
+
+
+def test_an_ask_visit_parses_with_its_picks_in_order_and_each_asker() -> None:
+    assert listing(with_ask()) == []
+    visit = next(v for v in content(with_ask()).visits if v.id == "ann_asks")
+    assert visit.kind == "ask" and visit.case is None and visit.request == ()
+    assert [(p.outcome, p.name, p.lines) for p in visit.picks] == [
+        ("o_hers", "Let her", ("ann_tonic",)), ("o_mine", "Ask it", ("shop_says", "ann_cordial"))]
+    assert {k: r.asker for k, r in visit.on_outcome.items()} == {"o_hers": "ann", "o_mine": "shop"}
+    assert visit.lines == ("ann_plain", "ann_tonic", "shop_says", "ann_cordial", "ann_tea", "ann_tea")
+
+
+@pytest.mark.parametrize(("path", "value", "where", "reason"), [
+    (("visits", 2, "picks"), [ASK["picks"][0]], "visits[2].picks", "bad_value"),
+    (("visits", 2, "picks"), [ASK["picks"][0], ASK["picks"][0]], "visits[2].picks", "bad_value"),
+    (("visits", 2, "picks", 0, "lines"), [], "visits[2].picks[0].lines", "bad_value"),
+    (("visits", 2, "picks", 0, "extra"), 1, "visits[2].picks[0].extra", "unknown_field"),
+    (("visits", 2, "opening"), [], "visits[2].opening", "bad_value"),
+    (("visits", 2, "case"), "case_a", "visits[2].case", "unknown_field"),
+])
+def test_malformed_ask_data_is_refused_at_its_path(path: tuple[Any, ...], value: Any, where: str, reason: str) -> None:
+    with pytest.raises(ContentFormatError) as e:
+        content(put(with_ask(), path, value))
+    assert (e.value.where, e.value.reason) == (where, reason)
+
+
+@pytest.mark.parametrize("field", ["picks", "due_in_days", "on_outcome"])
+def test_an_ask_visit_needs_its_picks_replies_and_due_day(field: str) -> None:
+    d = with_ask()
+    del entry(d, "visits", "ann_asks")[field]
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == (f"visits[2].{field}", "missing_field")
+
+
+def test_each_pick_has_a_reply_and_each_reply_a_pick_and_a_keeping() -> None:
+    d = with_ask()
+    replies = entry(d, "visits", "ann_asks")["on_outcome"]
+    replies["o_stray"] = {"meets": "request", "line": "ann_tea"}
+    del replies["o_mine"]
+    assert [(w, r) for w, r, _ in listing(d)] == [
+        ("visits[2].on_outcome", "missing_outcome"), ("visits[2].on_outcome.o_stray", "unknown_outcome"),
+        ("visits[2].on_outcome.o_stray.works", "ask_without_works")]
+
+
+def test_a_promised_keeping_names_its_asker_and_only_a_keeping_does() -> None:
+    d = with_ask()
+    del entry(d, "visits", "ann_asks")["on_outcome"]["o_hers"]["asker"]
+    entry(d, "visits", "ann_visit")["on_outcome"]["o_tea"]["asker"] = "ann"
+    assert sorted((w, r) for w, r, _ in listing(d)) == [
+        ("visits[0].on_outcome.o_tea.asker", "asker_without_works"),
+        ("visits[2].on_outcome.o_hers.asker", "works_without_asker")]
+
+
+def test_an_asker_and_a_picks_lines_must_resolve() -> None:
+    d = with_ask()
+    visit = entry(d, "visits", "ann_asks")
+    visit["on_outcome"]["o_hers"]["asker"] = "nobody"
+    visit["picks"][0]["lines"] = ["gone"]
+    found = [(w, r) for w, r, _ in listing(d)]
+    assert ("visits[2].on_outcome.o_hers.asker", "unknown_id") in found
+    assert ("visits[2].picks[0].lines[0]", "unknown_id") in found
+    assert ("visits[2]:ann_tonic", "wrong_speaker") not in found

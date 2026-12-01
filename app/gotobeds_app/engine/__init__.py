@@ -42,16 +42,16 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
-  next 400 days), then `played_day_between` (`visits.py`). Nothing but the day, slot, hours and turn changes, except
-  what `visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
+  next 400 days), then `played_day_between` (`counter/visits.py`). Nothing but the day, slot, hours and turn changes, except
+  what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   (`played_day_between` included)
   and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
-  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `visits.py`).
+  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
-  `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `visits.py`
+  `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
   gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same
   code.
 - `preview_end_slot(state, world) -> EndSlotPreview` says what `EndSlot()` would do and changes nothing (`end_slot.py`):
@@ -85,7 +85,7 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
-deadlines are in `visits.py`. `counter(state, world)` is the beat at the counter. `State` also carries `beat`, `ledger`
+deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
 `("next", {})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
 `from_wire` refusing them as it refuses the others.
@@ -95,7 +95,7 @@ deadlines are in `visits.py`. `counter(state, world)` is the beat at the counter
 `State.stock` is what the shop holds, ingredients and counter remedies counted by id (`stock.py`); `new_game` starts
 it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it and adds what is offered; a serve
 whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`), and
-`HandOver(visit)` later takes that remedy from stock and concludes it (`visits.py`; `owed(state, visit)`).
+`HandOver(visit)` later takes that remedy from stock and concludes it (`counter/visits.py`; `owed(state, visit)`).
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
 `makeable(state, world)`). Wire forms: `("make", {"recipe": str})`, `("hand_over", {"visit": str})`.
 
@@ -115,30 +115,39 @@ or a promise to them lapses (`standing/patrons.py`). Wire form: `("thread", {"vi
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
 `not_at_start`, `bad_name`, `bad_gender`). A concluding reply with `off_book` sets `State.earned_name`; `said(state,
 span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
+
+# Asking for a keeping
+
+An ask visit stops before its patron finishes asking for a keeping; `Choose(visit, pick)` takes one of its picks and
+leaves it owed that ring's threading as a serve would (`counter/ask.py`). Whoever a promised keeping's reply names as `asker`
+is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`standing/patrons.py`). Wire form:
+`("choose", {"visit": str, "pick": str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire
+from .commands import (
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire,
+)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span,
-    Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Scene,
+    Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.wall import is_due
 from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
-from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, trust
+from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Hung, Open, State
-from .visits import TRADE_HOURS, counter, owed
+from .counter.visits import TRADE_HOURS, counter, owed
 from .world import NO_CONTENT, Diagnosis, Keeping, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
@@ -153,5 +162,5 @@ __all__ = [
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
-    "years_spent", "GENDERS", "NAME_MAX", "Name", "said",
+    "years_spent", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
 ]

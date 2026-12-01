@@ -1248,6 +1248,7 @@
             "enum": [
               "diagnosis",
               "trade",
+              "ask",
               "scene"
             ],
             "title": "Kind"
@@ -1297,6 +1298,20 @@
                 "type": "null"
               }
             ]
+          },
+          "picks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PickView"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Picks"
           }
         },
         "type": "object",
@@ -1307,7 +1322,8 @@
           "lines",
           "case",
           "guided",
-          "trade"
+          "trade",
+          "picks"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -1842,6 +1858,25 @@
         ],
         "title": "PersonView",
         "description": "A villager."
+      },
+      "PickView": {
+        "properties": {
+          "pick": {
+            "type": "string",
+            "title": "Pick"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pick",
+          "name"
+        ],
+        "title": "PickView",
+        "description": "One of an ask visit's picks, offered before the asking is finished."
       },
       "RecipeView": {
         "properties": {

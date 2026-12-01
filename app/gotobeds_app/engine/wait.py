@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from .calendar import DayFacts
 from .errors import Refused
 from .state import State
-from . import visits
+from .counter import visits
 from .world import World
 
 

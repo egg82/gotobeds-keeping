@@ -121,17 +121,30 @@ class Reply:
     promised: str | None = None
     """What the villager says when the work is promised (at the serve that makes it owed), or None."""
     works: str | None = None
-    """The ring this diagnosis owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
+    """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
     `hands_over` and `works` is set."""
     off_book: bool = False
     """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
     own name (`standing/you.py`)."""
+    asker: str | None = None
+    """Who asked outright for the keeping `works` promises (story bible, "Never asked, never owed"): a villager id, or
+    `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""
+
+
+@dataclass(frozen=True)
+class Pick:
+    """One choice an ask visit offers before the asking is finished: `outcome` keys its `on_outcome` reply, `lines` are
+    said when it is chosen, and `name` is what the choice says (display text)."""
+    outcome: str
+    name: str
+    lines: tuple[str, ...]
 
 
 @dataclass(frozen=True)
 class Visit:
     """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
-    `"trade"` uses `offers` and `wants`. Fields of the other kind are empty."""
+    `"trade"` uses `offers` and `wants`; kind `"ask"` uses `picks`, `on_outcome` and `due_in_days`. Fields of the other
+    kinds are empty."""
     id: str
     villager: str
     kind: str
@@ -148,15 +161,18 @@ class Visit:
     source: str
     hangs: tuple[str, ...] = ()
     """Ring ids the villager brings: each goes on the back-room wall once the visit leaves the counter."""
+    picks: tuple[Pick, ...] = ()
+    """An ask visit's choices, offered after its opening, in data order."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, then each reply's line and promised line in data order."""
+        """Every line id the visit can say: opening, request, each pick's lines, then each reply's line and promised line
+        in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised) if x is not None)
-        return (*self.opening, *self.request, *replies)
+        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies)
 
 
 @dataclass(frozen=True)
@@ -166,7 +182,7 @@ class Ring:
     id: str
     name: str
     villager: str
-    """Who asked for the keeping."""
+    """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
     threading: str
     due: tuple[int, int]
     source: str

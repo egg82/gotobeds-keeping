@@ -57,3 +57,18 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     assert "kit_kept" not in str(body) and "holds" not in body
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
+
+
+def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make_client: Maker) -> None:
+    save = Save(make_client)
+    while save.state()["counter"] is None or save.state()["counter"]["beat"] != "bryony_keep_gran":
+        assert save.send("end_slot").status_code == 200
+    counter = save.state()["counter"]
+    assert counter["kind"] == "ask" and counter["case"] is None and counter["trade"] is None
+    assert counter["picks"] == [{"pick": "bryony_asked", "name": "Let her finish"},
+                                {"pick": "you_asked", "name": "Ask for it yourself"}]
+    refused = save.send("choose", {"visit": "bryony_keep_gran", "pick": "nobody"})
+    assert (refused.status_code, refused.json()) == (422, {"error": "unknown_pick"})
+    sent = save.send("choose", {"visit": "bryony_keep_gran", "pick": "you_asked"}).json()
+    assert [line["id"] for line in sent["said"]] == ["you_ask_keep_gran", "bryony_not_finished"] and sent["meets"] is None
+    assert [(w["ring"], w["years"]) for w in sent["state"]["night_work"]] == [("gran", 3)]

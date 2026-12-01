@@ -5,7 +5,11 @@ Trust moves when a patron's visit ends, by what the work met (`Reply.meets`): co
 further work, a hand-over or a threading, keeps the promise and adds `TRUST_FOR[meets]`, so fixing the real problem,
 said aloud in the reply, earns more than doing what was asked. A promise broken (an owed commission lapsing on its due
 day) adds `BROKEN_PROMISE`. A visit let go unserved was never promised, so its lapse moves nothing: neglect changes
-what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested."""
+what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested.
+
+Who asked (story bible, "Never asked, never owed"): when the shop promises a keeping, the reply's `asker` is recorded
+on `State.asked` with the ring. A villager who never asked for one is untied, which later beats read through
+`never_asked`; the shopkeeper asking in their place (`"shop"`) leaves them so."""
 
 from dataclasses import replace
 
@@ -36,6 +40,16 @@ def _move(state: State, world: World, villager: str, by: int) -> State:
 def kept(state: State, world: World, visit: Visit, meets: str) -> State:
     """`state` after `visit` concluded with work that met `meets`."""
     return _move(state, world, visit.villager, TRUST_FOR[meets])
+
+
+def record_asker(state: State, ring: str, asker: str) -> State:
+    """`state` with `asker` recorded as having asked for the keeping `ring`."""
+    return replace(state, asked=(*state.asked, (ring, asker)))
+
+
+def never_asked(state: State, villager: str) -> bool:
+    """`villager` has asked for no keeping the shop promised."""
+    return all(asker != villager for _, asker in state.asked)
 
 
 def broken(state: State, world: World, visit: Visit) -> State:

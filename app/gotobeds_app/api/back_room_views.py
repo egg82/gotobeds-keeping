@@ -14,7 +14,7 @@ class RingView(BaseModel):
     """The ring id: what a ledger entry's `works` names."""
     name: str
     asked_by: PersonView
-    """Who asked for the keeping."""
+    """The patron whose keeping it is (the wall says it is "for" them). Who asked for it outright is not shown."""
     due: DayView
     """The day it falls due: tight before it, needing renewal from it."""
     is_due: bool

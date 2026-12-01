@@ -33,7 +33,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
-     counter remedy, an `on_outcome.<k>.promised` naming no line or an `on_outcome.<k>.works` naming no ring; a
+     counter remedy, an `on_outcome.<k>.promised` naming no line, an `on_outcome.<k>.works` naming no ring, an
+     `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, or a `picks[j].lines[m]` naming no line; a
      scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
      line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`).
@@ -49,10 +50,15 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `visits[i].request[j]:<line id>.spans[k].points_at[m]` for a piece whose id is not a feature, condition or remedy
      (by its `kind`) of the case; `guided_without_links` at `visits[i].request` when `guided` is true and no request
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
-     but has no `trade` supply naming the visit's villager. Then, per `on_outcome` entry in data order:
+     but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
+     `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
+     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_works` at
+     `visits[i].on_outcome.<k>.works` for an entry promising no keeping. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
-     when it names `promised` but neither `hands_over` nor `works` (the line could never be said).
+     when it names `promised` but neither `hands_over` nor `works` (the line could never be said);
+     `works_without_asker` or `asker_without_works` at `visits[i].on_outcome.<k>.asker` when only one of the two is
+     set (a promised keeping always records who asked for it).
   4. Recipes. `missing_unchanged` at `recipes[i].unchanged` when an input is a `kept` ingredient and the recipe has no
      `unchanged` line.
   5. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail
@@ -63,7 +69,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
 
-The shipped data in `data/` is week one as far as the story bible places it and Wat's first visit; each entry's
+The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
+keep Gran; each entry's
 `source` says whether the bible gives it or it is a draft to review.
 """
 

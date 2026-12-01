@@ -17,8 +17,18 @@
    "opening": ["wat_sedge_shut"],
    "request": ["wat_asks_renewal", "wat_names_price", "wat_not_waiting", "wat_kit_grand"],
    "on_outcome": {
-     "wat_renew": {"meets": "request", "line": "kit_ring_tied", "works": "kit", "promised": "wat_leaves_ring"},
+     "wat_renew": {"meets": "request", "line": "kit_ring_tied", "works": "kit", "asker": "wat", "promised": "wat_leaves_ring"},
      "wat_not_due": {"meets": "real_problem", "line": "wat_hears_not_due"},
      "wat_told": {"meets": "real_problem", "line": "wat_hears_kit"}
+   }},
+  {"id": "bryony_keep_gran", "villager": "bryony", "kind": "ask", "source": "bible", "due_in_days": 7,
+   "opening": ["bryony_gran_dress", "bryony_gran_church", "bryony_starts_asking"],
+   "picks": [
+     {"outcome": "bryony_asked", "name": "Let her finish", "lines": ["bryony_asks_keep_gran", "gran_button_cold"]},
+     {"outcome": "you_asked", "name": "Ask for it yourself", "lines": ["you_ask_keep_gran", "bryony_not_finished"]}
+   ],
+   "on_outcome": {
+     "bryony_asked": {"meets": "request", "line": "gran_ring_tied", "works": "gran", "asker": "bryony"},
+     "you_asked": {"meets": "request", "line": "gran_ring_tied", "works": "gran", "asker": "shop"}
    }}
 ]

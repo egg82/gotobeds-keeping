@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Refused, Wait, from_wire, to_wire
+from gotobeds_app.engine import Choose, EndSlot, Refused, Wait, from_wire, to_wire
 
 
 def refusal(kind: str, payload: Any) -> str:
@@ -64,3 +64,13 @@ def test_a_good_wire_payload_is_not_changed_by_reading_it() -> None:
     payload: dict[str, Any] = {"hours": 2}
     from_wire("wait", payload)
     assert payload == {"hours": 2}
+
+
+def test_choose_round_trips_in_its_stored_form() -> None:
+    assert to_wire(Choose("v", "p")) == ("choose", {"visit": "v", "pick": "p"})
+    assert from_wire("choose", {"visit": "v", "pick": "p"}) == Choose("v", "p")
+
+
+@pytest.mark.parametrize("payload", [{}, {"visit": "v"}, {"visit": "v", "pick": 1}, {"visit": "v", "pick": "p", "x": 1}])
+def test_choose_with_a_malformed_payload_is_bad_payload(payload: dict[str, Any]) -> None:
+    assert refusal("choose", payload) == "bad_payload"

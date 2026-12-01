@@ -10,8 +10,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
-  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade visit
-  records `"left"`; a scene records `"seen"`. A visit's `hangs` rings go on
+  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade or ask
+  visit records `"left"`; a scene records `"seen"`. A visit's `hangs` rings go on
   the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
@@ -21,7 +21,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   trust by its `meets` (`standing/patrons.py`). When the entry names one, the visit is not concluded: it is owed, as
   `Open(visit, due, owes=hands_over, outcome, works)` in the commission's place on the ledger, or appended with `due`
   = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a due day). It
-  lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
+  lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its `asker` is recorded
+  as having asked for it (`standing/patrons.py`). Stock is untouched. Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again).
@@ -48,17 +49,17 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from .commands import HandOver, Serve, Trade
-from .day import ORDER, Slot
-from .errors import Refused
-from .slots import spend
-from .back_room.wall import hang
-from .content import Reply, Visit
-from .standing.patrons import broken, kept
-from .standing.you import earn_name
-from .state import Open, State
-from .stock import put, take
-from .world import World
+from ..commands import HandOver, Serve, Trade
+from ..day import ORDER, Slot
+from ..errors import Refused
+from ..slots import spend
+from ..back_room.wall import hang
+from ..content import Reply, Visit
+from ..standing.patrons import broken, kept, record_asker
+from ..standing.you import earn_name
+from ..state import Open, State
+from ..stock import put, take
+from ..world import World
 
 TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""
@@ -148,10 +149,14 @@ def played_between(world: World, today: int, arrival: int) -> bool:
     return any(today < d.day < arrival for d in world.content.days.played)
 
 
-def _owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
+def owe(state: State, visit: Visit, reply: Reply, outcome: str) -> State:
+    """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
+    from today; a keeping promised records who asked for it."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = opened.due if opened is not None else state.day + (visit.due_in_days or 0)
     owed = Open(visit.id, due, reply.hands_over, outcome, reply.works)
+    if reply.works is not None and reply.asker is not None:
+        state = record_asker(state, reply.works, reply.asker)
     if opened is None:
         return replace(state, ledger=(*state.ledger, owed))
     return replace(state, ledger=tuple(owed if o.visit == visit.id else o for o in state.ledger))
@@ -171,7 +176,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     reply = visit.on_outcome.get(outcome)
     after = hang(state, world, visit)
     if reply is not None and (reply.hands_over is not None or reply.works is not None):
-        after = _owe(after, visit, reply, outcome)
+        after = owe(after, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = earn_name(kept(after, world, visit, reply.meets), reply) if reply is not None else after
