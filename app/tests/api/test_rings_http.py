@@ -48,7 +48,8 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_only_at_night(ma
     ring = kit(save.state()["wall"])
     assert ring["is_due"] is True and ring["due"]["day"] == save.state()["day"]
     assert ring["holds_through"]["day"] == ring["due"]["day"] + engine.SLACK_DAYS - 1
-    assert ring["renewal"] == {"threading": "kit_keeping", "hours": 6, "years": 3, "workable": False}
+    assert ring["renewal"] == {"threading": "kit_keeping", "hours": 6, "years": 3, "workable": False,
+                              "sticks_mark": True}
     refused = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "grass"]})
     assert (refused.status_code, refused.json()) == (422, {"error": "not_night"})
 

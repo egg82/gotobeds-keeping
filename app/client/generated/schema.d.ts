@@ -406,6 +406,23 @@ export interface components {
             /** Remedies */
             remedies: components["schemas"]["RemedyView"][];
         };
+        /** ChalkReadingView */
+        ChalkReadingView: {
+            /** Inches */
+            inches: number;
+            /** Stuck */
+            stuck: boolean;
+        };
+        /**
+         * ChalkView
+         * @description The church door, seen through the shop window.
+         */
+        ChalkView: {
+            /** Readings */
+            readings: components["schemas"]["ChalkReadingView"][];
+            /** Weeks Stuck */
+            weeks_stuck: number;
+        };
         /** CharmView */
         CharmView: {
             /** Id */
@@ -772,6 +789,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Sticks Mark */
+            sticks_mark: boolean | null;
         };
         /**
          * OfferedWaitView
@@ -879,6 +898,8 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Sticks Mark */
+            sticks_mark: boolean | null;
         };
         /** RemedyView */
         RemedyView: {
@@ -902,6 +923,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Sticks Mark */
+            sticks_mark: boolean | null;
         };
         /**
          * RingView
@@ -1095,6 +1118,7 @@ export interface components {
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
+            chalk: components["schemas"]["ChalkView"] | null;
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;

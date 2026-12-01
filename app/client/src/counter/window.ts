@@ -1,6 +1,8 @@
 // The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
 // day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours, the weather and the
-// sill's piece follow the calendar's season and weather (room/season.ts).
+// sill's piece follow the calendar's season and weather (room/season.ts). The church door at its edge carries the water mark
+// (room/chalk.ts).
+import type { ChalkView } from '../api';
 import { el } from './dom';
 import { sprite } from './art';
 import type { Hour } from './room/hour';
@@ -8,6 +10,7 @@ import { propId, sillOf, weathered, type Sky } from './room/season';
 import { depths, type Depth } from './room/view';
 import { lookOf } from './room/falling';
 import { fall } from './room/weatherdraw';
+import { drawDoor } from './room/chalk';
 
 function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
   for (const [name, value] of Object.entries(vars)) node.style.setProperty(`--${name}`, value.toFixed(2));
@@ -27,12 +30,13 @@ function layer(doc: Document, depth: Depth, sky: Sky): HTMLElement[] {
   return [band(doc, depth), ...props, post];
 }
 
-export function drawWindow(doc: Document, hour: Hour, sky: Sky): HTMLElement {
+export function drawWindow(doc: Document, hour: Hour, sky: Sky, chalk: ChalkView | null = null): HTMLElement {
   const view = el(doc, 'span', hour.dusk ? 'view dusk' : 'view', el(doc, 'span', 'bd'));
   const air = weathered(hour.fog, hour.light, sky);
   view.style.setProperty('--fog', String(air.fog));
   view.style.setProperty('--light', String(air.light));
   for (const depth of depths()) view.append(...layer(doc, depth, sky));
+  if (chalk !== null) view.append(drawDoor(doc, chalk));
   const look = lookOf(sky.weather);
   if (look !== null) {
     const canvas = el(doc, 'canvas', `fall ${look.kind}`);

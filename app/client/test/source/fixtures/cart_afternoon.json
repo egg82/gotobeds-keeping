@@ -1,5 +1,5 @@
 {
- "save_id": 93,
+ "save_id": 17,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -94,7 +94,6 @@
      "count": 1
     }
    ],
-   "forgotten": false,
    "hours": 2
   }
  ],
@@ -296,7 +295,6 @@
  "wall": [],
  "night_work": [],
  "release_work": [],
- "stay_up": null,
  "trust": [
   {
    "patron": {
@@ -336,10 +334,28 @@
   "next_keeping_years": 3,
   "years_limit": 45,
   "walked_into_marsh": false,
-  "mornings_slept": 0,
-  "sleep_band": 0,
-  "memories_spent": 0,
-  "next_memory": null
+  "mornings_slept": 0
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 52,
+    "stuck": false
+   },
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0
  },
  "you": {
   "name": null,

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 100,
+  "save_id": 24,
   "commands": 31,
   "day": 10,
   "month": 2,
@@ -136,32 +136,6 @@
   ],
   "night_work": [],
   "release_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 11,
-    "month": 2,
-    "day_of_month": 12,
-    "weekday": "thursday",
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   },
-   "later": [],
-   "workable": true
-  },
   "trust": [
    {
     "patron": {
@@ -201,10 +175,28 @@
    "next_keeping_years": 4,
    "years_limit": 45,
    "walked_into_marsh": false,
-   "mornings_slept": 0,
-   "sleep_band": 0,
-   "memories_spent": 0,
-   "next_memory": null
+   "mornings_slept": 0
+  },
+  "chalk": {
+   "readings": [
+    {
+     "inches": 54,
+     "stuck": false
+    },
+    {
+     "inches": 56,
+     "stuck": false
+    },
+    {
+     "inches": 58,
+     "stuck": false
+    },
+    {
+     "inches": 59,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0
   },
   "you": {
    "name": null,

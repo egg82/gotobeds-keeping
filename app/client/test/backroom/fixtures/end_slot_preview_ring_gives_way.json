@@ -84,7 +84,8 @@
     "threading": "kit_keeping",
     "hours": 6,
     "years": 3,
-    "workable": true
+    "workable": true,
+    "sticks_mark": true
    }
   }
  ],
