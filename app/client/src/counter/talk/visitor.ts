@@ -5,16 +5,20 @@ import { atEnd, cueOf, personOf, type Talk } from './talk';
 import { drawChoices, drawWork, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
+import { drawPage } from './page';
+import type { PageView } from '../../api';
 import type { Counter } from '../facts';
 import { drawPortrait } from '../portrait';
 
 const IDLE_LINE = 'No one is at the counter.';
 
-/** What the player is reading now: the talk, how far in, and the shop's line if the last command was refused. */
+/** What the player is reading now: the talk, how far in, the shop's line if the last command was refused, and the
+ * account-book page open in the talk slot before the visit begins (null once closed, or for someone already met). */
 export interface Reading {
   talk: Talk;
   index: number;
   message: string | null;
+  page: PageView | null;
 }
 
 export interface Hands {
@@ -22,6 +26,8 @@ export interface Hands {
   send: Send;
   /** Opens the visit's diagnosis; `control` is the slot that was tapped, so a table that will not come can shake it. */
   openCase(control: HTMLElement): void;
+  /** Closes the account-book page, and the visit begins. */
+  closePage(): void;
 }
 
 export interface Parts {
@@ -33,11 +39,13 @@ export interface Parts {
 
 export function drawParts(doc: Document, counter: Counter | null, reading: Reading, hands: Hands): Parts {
   const item = reading.talk.items[reading.index];
-  const ready = counter !== null && atEnd(reading.talk, reading.index);
+  const page = reading.page;
+  const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
-    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE),
+    slip: page !== null ? drawPage(doc, page, hands.closePage)
+      : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE),
     work: drawWork(doc, shown, ready, hands.openCase),
     choices: counter === null ? el(doc, 'div', 'choices') : drawChoices(doc, counter.visit, ready, reading.message, hands.send),
   };

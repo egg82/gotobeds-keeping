@@ -3,7 +3,7 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import type { Outcome, StateView } from '../api';
+import type { Outcome, PageView, StateView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
@@ -15,7 +15,7 @@ import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
-import { NameSheet } from './name/sheet';
+import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { talkFor, type Item } from './talk/talk';
@@ -32,6 +32,8 @@ export class CounterState implements PageState {
   private message: string | null = null;
   /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
   private sending = false;
+  /** How many account-book pages the player has closed for the beat at the counter. */
+  private closed: { beat: string; count: number } | null = null;
 
   /** `home` makes the title, for the edge shelf's way back to it. */
   constructor(private readonly stack: StateStack, private readonly home: () => PageState) {}
@@ -61,7 +63,22 @@ export class CounterState implements PageState {
   }
 
   private reading(): Reading {
-    return { talk: talkFor(this.shown()?.visit ?? null, this.replies), index: this.index, message: this.message };
+    return { talk: talkFor(this.shown()?.visit ?? null, this.replies), index: this.index, message: this.message, page: this.page() };
+  }
+
+  /** The account-book page open beside the visitor: after any reply to the last command is read, until it is closed. */
+  private page(): PageView | null {
+    const visit = this.shown()?.visit ?? null;
+    if (visit === null || this.index < this.replies.length) return null;
+    const read = this.closed?.beat === visit.beat ? this.closed.count : 0;
+    return visit.pages[read] ?? null;
+  }
+
+  private closePage(): void {
+    const visit = this.shown()?.visit ?? null;
+    if (visit === null) return;
+    this.closed = { beat: visit.beat, count: (this.closed?.beat === visit.beat ? this.closed.count : 0) + 1 };
+    this.redrawVisitor();
   }
 
   private hands() {
@@ -72,6 +89,7 @@ export class CounterState implements PageState {
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
       advance: () => this.advance(),
+      closePage: () => this.closePage(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
     };
@@ -107,8 +125,18 @@ export class CounterState implements PageState {
     if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
     if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
     if (loaded.kind === 'counter' && needsName(loaded.counter)) {
-      this.stack.push(new NameSheet(this.stack, loaded.counter, (k, p, c) => this.send(k, p, c)));
+      this.stack.push(new OpeningState(this.stack, loaded.counter, (counter) => this.named(counter)));
     }
+  }
+
+  /** The opening signed the ledger: the counter takes the named state underneath it, to show once the opening closes. */
+  private named(counter: Counter): void {
+    const layer = this.layer;
+    this.counter = counter;
+    this.replies = [];
+    this.index = 0;
+    this.message = null;
+    if (layer !== undefined) this.show(layer.ownerDocument, layer);
   }
 
   /** Draws the whole room from the current counter and reading. */
