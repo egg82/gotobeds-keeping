@@ -77,8 +77,8 @@ Gran's fork, Wat's question about Kit, and the fair.
 | 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built |
 | 75 | Fri 17 Apr | Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept). In the afternoon Agnes, Nan's daughter, walks up the causeway the day after the funeral, `agnes_walks_home` (when Bryony 3 not kept) | | | after Bryony 4, 4 | built |
 | 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Done, it meets Bryony's real problem and raises her trust | 9 | release | day | built |
-| 81 | Thu 23 Apr | Wat 3: something to let Kit grow while kept; really only a release, and Kit asked. Cobb's April count of the Saltcote children: forty-one if Bryony 3 kept Gran, else forty, on day 89's plaque while this day is unplayed | 5 | release | day | #95; count built |
-| 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. If Gran was released, Bryony says she knows (`bryony_knows_gran_freed`). Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers built; #95, #176 |
+| 81 | Thu 23 Apr | Wat 3: `wat_kit_grow`, something to let Kit grow while kept; really only a release of Kit's whole keeping, once Wat has asked him. Cobb's April count of the Saltcote children: forty-one if Bryony 3 kept Gran, else forty, on day 89's plaque while this day is unplayed | 5 | release | day | built |
+| 89 | Fri 1 May, May Day | The May fair: Kit growing, in new boots too big for him (`kit_fair_growing`, when Wat 3 released him), or as he was (`kit_fair_as_was`, otherwise), Gran there or not. If Gran was released, Bryony says she knows (`bryony_knows_gran_freed`). Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers and Kit built; #176 |
 
 ### Summer: days 120 to 215
 
@@ -88,8 +88,8 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 |---|---|---|---|---|---|---|
 | 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face, when Lettice 4 was forgotten | | | day | #101, Ivy's sign with it |
 | 125 | Sat 6 Jun | Abner 2: `abner_maud_yesterday`, let Maud remember one yesterday by their anniversary, Friday 12 June; sage fails, and Ebba's page on Maud says a keeping lets out like a hem: really a partial release, of the twelfth | 6 | release | day | built |
-| 150 | Wed 1 Jul | Wat's offer: how to call someone back, if he trusts you; otherwise Josiah's word that he teaches in Coldhythe | | calling back (its First, `wat_browband`, built) | day | #95 |
-| 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #99 |
+| 150 | Wed 1 Jul | Wat's offer, if he trusts you (`wat_teaches_calling`, trust close): he teaches the calling back, its guided First on his drowned mare's browband. Otherwise Josiah says Wat is teaching someone in Coldhythe (`josiah_wat_coldhythe`, trust wary or even) | 3 | calling back | day | built |
+| 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #195 |
 | 176 | Mon 27 Jul | Abner 3: `abner_maud_years`, one grey hair, one new opinion: a partial release of her years. Due by Lammas. Before it, the sage did nothing (`abner_sage_failed`, when Abner 2 got the sage) or Maud asks how he got the gate's latch straight (`abner_maud_remembers`, when the twelfth was released) | 5 | release | day | built |
 | 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
 | 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (`hob_follows_abner`, trust wary or even). Amos's pear (`amos_pear`), and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; #99 |
@@ -100,7 +100,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 246 | Mon 5 Oct | Wat 4: Kit coughing through the keeping: Saltcote on Friday's cart, or an easy end | 4 | keeping, or counter | day | #95 |
+| 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, Wat letting go at the counter | 4 | counter | day | built |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
 | 283 | Wed 11 Nov, Martinmas | The ending. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | #104, #105 to #111 |
 
