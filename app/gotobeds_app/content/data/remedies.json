@@ -1,6 +1,6 @@
 [
-  {"id": "reed_salve", "name": "Salve for reed cuts", "on_hand": 1, "source": "design"},
-  {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "source": "design"},
-  {"id": "sleep_tea", "name": "Sleep tea", "source": "draft"},
-  {"id": "salted_eel", "name": "Salted eel", "source": "draft"}
+  {"id": "reed_salve", "name": "Salve for reed cuts", "on_hand": 1, "icon": "honey", "source": "design"},
+  {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "icon": "water", "source": "design"},
+  {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "source": "draft"},
+  {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"}
 ]

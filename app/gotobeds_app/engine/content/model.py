@@ -51,6 +51,8 @@ class CounterRemedy:
     name: str
     on_hand: int
     """How many the shop holds on day one."""
+    icon: str | None
+    """A sprite id among the cut icons, or None when no owned icon fits yet."""
     source: str
 
 

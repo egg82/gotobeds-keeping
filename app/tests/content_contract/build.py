@@ -70,7 +70,7 @@ def data() -> Data:
                                                      {"kind": "forage", "villager": "ann"}],
              "kept": True, "on_hand": 2, "icon": "fern", "source": "design"},
         ],
-        "remedies": [{"id": "balm", "name": "Balm", "source": "draft"}],
+        "remedies": [{"id": "balm", "name": "Balm", "icon": "pot", "source": "draft"}],
         "recipes": [],
         "lines": [
             line("ann_ask", "ann", spans=[

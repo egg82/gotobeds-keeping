@@ -75,6 +75,7 @@ BAD_TYPE: list[Case] = [
     (("ingredients", 1, "on_hand"), True, "ingredients[1].on_hand", "bad_type"),
     (("ingredients", 1, "on_hand"), "2", "ingredients[1].on_hand", "bad_type"),
     (("ingredients", 1, "icon"), "", "ingredients[1].icon", "bad_type"),
+    (("remedies", 0, "icon"), "", "remedies[0].icon", "bad_type"),
     (("ingredients", 0, "from"), {}, "ingredients[0].from", "bad_type"),
     (("lines", 0, "spans", 0, "text"), "", "lines[0].spans[0].text", "bad_type"),
     (("lines", 2, "text"), "", "lines[2].text", "bad_type"),
