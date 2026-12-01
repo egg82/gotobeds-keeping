@@ -1,5 +1,6 @@
-"""Days passed without play: they pass only with nothing open, the end-slot preview shows them first, day for day, and
-the line they end on is an arc's end's own (or none, and the page ends them on its own line)."""
+"""Days passed without play: they pass only with nothing open, the end-slot preview shows them first, day for day, the
+line they end on is an arc's end's own (or none, and the page ends them on its own line), and they never pass the first
+day of a ring's slack window: a renewal is a decision, so that day is played."""
 
 from gotobeds_app.engine import EndSlotPreview, State, World
 
@@ -39,4 +40,7 @@ def check_skip(before: State, after: State, preview: EndSlotPreview, world: Worl
         found.append(Violation(CHAPTER_SKIP, f"{after.day - before.day - 1} days skipped, {len(shown)} shown"))
     if not _line_of_an_arc(preview, world):
         found.append(Violation(CHAPTER_SKIP, "a skip ended on a line no arc's end names"))
+    crossed = [h.ring for h in before.wall if h.due is not None and before.day < h.due < after.day]
+    if crossed:
+        found.append(Violation(CHAPTER_SKIP, f"a skip passed the first slack day of {crossed}"))
     return found
