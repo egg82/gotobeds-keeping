@@ -29,7 +29,8 @@ shown as absent, never guessed. A big job can run across slots and days, its hou
 to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
 first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
 Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that
-ending (`closes_in_ending`), switched on by the ending being played and never by the date alone (a sealed back room
+ending (`closes_in_ending`), switched on by the ending being played and never by the date alone, and only after the
+feast it plays at has first come round (`closes_after`), so a check of a deadline never meets it in the year before (a sealed back room
 will close a slot from the story's state).
 
 - **Rejected:** real-time pressure and per-craft timing. Choices should mean something; timed crafting drew

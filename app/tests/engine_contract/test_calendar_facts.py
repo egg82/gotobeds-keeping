@@ -79,6 +79,15 @@ def test_a_closure_keyed_to_an_ending_holds_only_in_that_ending() -> None:
     assert keyed.is_closed(1, Slot.NIGHT, "vigil_end") and not keyed.is_closed(1, Slot.NIGHT)
 
 
+def test_a_closure_keyed_to_an_ending_waits_for_the_feast_it_plays_at() -> None:
+    keyed = calendar(events=[{"id": "vigil", "name": "Vigil", "closes": ["night"], "closes_in_ending": "vigil_end",
+                              "closes_after": "plough_monday", "when": {"weekdays": ["monday"]}}])
+    first = keyed.next_start(0, "plough_monday")
+    mondays = [d for d in range(1, 400) if keyed.facts(d).weekday == "monday"]
+    closed = [d for d in mondays if keyed.is_closed(d, Slot.NIGHT, "vigil_end")]
+    assert first is not None and closed == [d for d in mondays if d > first] and len(closed) < len(mondays)
+
+
 def test_the_calendar_closes_a_slot_by_data() -> None:
     nights = [d for d in range(1, 120) if CAL.facts(d).closed]
     assert nights == list(range(DAY_OF["mar16"], DAY_OF["mar16"] + 9))   # 16 to 24 March: nine nights

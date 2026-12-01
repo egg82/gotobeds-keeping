@@ -45,6 +45,9 @@ class Event:
     """Slots that are closed on the days it holds."""
     closes_in_ending: str | None = None
     """When set, `closes` applies only in the ending with this id (`Calendar.facts(day, ending=...)`); otherwise every year."""
+    closes_after: str | None = None
+    """With `closes_in_ending`: the id of the feast the ending plays at. The closure holds only on days after its first
+    day, so the years before the ending can play are ordinary ones."""
 
 
 @dataclass(frozen=True)
@@ -113,7 +116,7 @@ class Calendar:
         on = self.date_of(day)
         held = [e for e in self.events if e.when.holds(on)]
         feast = next((Mark(f.id, f.name) for f in self.feasts if f.when.holds(on)), None)
-        closed = frozenset(s for e in held if e.closes_in_ending in (None, ending) for s in e.closes)
+        closed = frozenset(s for e in held if self._closes(e, day, ending) for s in e.closes)
         return DayFacts(
             day=day, month=on.month, day_of_month=on.day, weekday=WEEKDAYS[on.weekday()], feast=feast,
             village_names=tuple(e.village_name for e in held if e.village_name is not None), moon=self.moon.on(on),
@@ -122,6 +125,15 @@ class Calendar:
             season=next((s.id for s in self.seasons if s.when.holds(on)), None),
             weather=next((w.id for w in self.weather if w.when.holds(on)), None),
         )
+
+    def _closes(self, event: Event, day: int, ending: str | None) -> bool:
+        """Whether `event`'s closure holds on `day` in `ending`: unkeyed ones always; a keyed one only in its ending, and
+        only once the feast it plays at has first come round."""
+        if event.closes_in_ending is None:
+            return True
+        if event.closes_in_ending != ending:
+            return False
+        return event.closes_after is None or day > (self.next_start(0, event.closes_after) or 0)
 
     def next_on(self, day: int, month: int, day_of_month: int) -> int:
         """The first game day on or after `day` whose date is that month and day (never 29 February)."""

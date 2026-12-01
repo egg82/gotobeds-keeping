@@ -50,9 +50,9 @@ def test_the_nine_nights_are_open_nights_until_the_ending_closes_them() -> None:
     assert not [d for d in range(1, 800) if CAL.facts(d).closed]
     ending = "nine_nights"
     closed = [d for d in range(1, 800) if CAL.facts(d, ending).closed]
-    for year in (2026, 2027):
-        nights = [d for d in closed if CAL.date_of(d).year == year and CAL.date_of(d).month == 3]
-        assert nights == list(range(day_of(3, 16, year), day_of(3, 25, year)))   # 16 to 24 March, before Lady Day
+    assert not [d for d in closed if CAL.date_of(d).year == 2026]   # the ending plays after the first Martinmas
+    nights = [d for d in closed if CAL.date_of(d).year == 2027 and CAL.date_of(d).month == 3]
+    assert nights == list(range(day_of(3, 16, 2027), day_of(3, 25, 2027)))   # 16 to 24 March, before Lady Day
     assert all(CAL.facts(d, ending).closed == (engine.Slot.NIGHT,) for d in closed)
     assert not [d for d in range(1, 800) if CAL.facts(d, "another_ending").closed]
 
