@@ -1,0 +1,70 @@
+// The bottle surface's rules and words, and the back room's slip for it, from answers captured off the real API over the
+// back-room calling fixture (fixtures/capture.py): the night with the First owed, the two public tables, and the state
+// after the calling back.
+import assert from 'node:assert/strict';
+import type { BottleView, CommandResult, StateView } from '../../src/api';
+import { backRoomFrom } from '../../src/backroom/facts';
+import { allows, currentStep, isTarget, type Hand } from '../../src/bottle/guide';
+import { readingOf, type Plan } from '../../src/bottle/reading';
+import { captionOf, comesOf, goalOf, statusOf } from '../../src/bottle/words';
+import firstJson from './fixtures/first.json';
+import letticeJson from './fixtures/lettice.json';
+import nightJson from './fixtures/call_night.json';
+import calledJson from './fixtures/called.json';
+
+const first = firstJson as BottleView;
+const lettice = letticeJson as BottleView;
+const night = nightJson as StateView;
+const called = calledJson as CommandResult;
+
+function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
+  return { plan, reading: readingOf(table, plan), layers: table.layers, guided, locked: false,
+    step: guided ? currentStep(table.guide, plan) : null };
+}
+
+// The slip says the night and the years, from the API's preview, and the seal step names the price again.
+const [slip] = backRoomFrom(night).callings;
+assert.deepEqual(slip, {
+  kind: 'call', visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: 'By Wednesday 4 February',
+  price: 'Takes 6 hours · costs 3 years', years: 'Sealing it costs 3 years.', held: {}, workable: true,
+});
+assert.deepEqual(backRoomFrom(called.state).callings, [], 'called: the slip leaves the table');
+assert.equal(called.state.costs.years_spent, 3);
+assert.deepEqual(called.state.wall.map((r) => [r.ring, r.due]), [['band', null]], 'the ring hangs with no due date');
+
+// The First: only the water, then only the honey, then only the seal; nothing else acts.
+const start = hand(first, [], true);
+assert.ok(allows(start, { kind: 'add', item: 'water' }) && isTarget(start, { kind: 'add', item: 'water' }));
+assert.ok(!allows(start, { kind: 'add', item: 'honey' }) && !allows(start, { kind: 'seal' }));
+const watered = hand(first, ['water'], true);
+assert.ok(allows(watered, { kind: 'add', item: 'honey' }) && !allows(watered, { kind: 'add', item: 'salt' }));
+const ready = hand(first, ['water', 'honey'], true);
+assert.equal(ready.step?.act, 'seal');
+assert.ok(allows(ready, { kind: 'seal' }) && !allows(ready, { kind: 'undo' }));
+
+// A teach guides only the sundew under the call, then steps back.
+const teach = hand(lettice, [], true);
+assert.ok(allows(teach, { kind: 'add', item: 'sundew' }) && !allows(teach, { kind: 'add', item: 'water' }));
+const taught = hand(lettice, ['sundew'], true);
+assert.equal(taught.step, null);
+assert.ok(allows(taught, { kind: 'add', item: 'salt' }) && allows(taught, { kind: 'undo' }) && !isTarget(taught, { kind: 'seal' }));
+
+// Unguided: any unused item goes in until the bottle is full; the seal and Take out need a layer.
+const free = hand(first, [], false);
+assert.ok(allows(free, { kind: 'add', item: 'honey' }) && !allows(free, { kind: 'seal' }) && !allows(free, { kind: 'undo' }));
+const full = hand(first, ['honey', 'water'], false);
+assert.ok(!allows(full, { kind: 'add', item: 'salt' }) && !allows(full, { kind: 'add', item: 'water' }) && allows(full, { kind: 'seal' }));
+assert.ok(!allows({ ...free, locked: true }, { kind: 'add', item: 'water' }));
+
+// The words read the bottle live: each layer's call, who comes, the goal, the verdict.
+const r = readingOf(lettice, ['sundew', 'water', 'braid']);
+assert.deepEqual([0, 1, 2].map((i) => captionOf(lettice, r, i)),
+  ['opens the way into the fen', 'calls drowned, angry', 'calls jory and lettice, angry']);
+assert.equal(comesOf(lettice, r), 'Jory and lettice come, angry.');
+assert.equal(comesOf(lettice, readingOf(lettice, ['water'])), 'Nothing comes. Drowned stays in the fen.');
+assert.equal(comesOf(lettice, readingOf(lettice, ['honey'])), 'Nothing comes. The bottle is only a bottle.');
+assert.equal(captionOf(lettice, readingOf(lettice, ['honey']), 0), 'does nothing');
+assert.equal(goalOf(lettice), 'Jory comes alone, gentle.');
+assert.equal(goalOf({ ...lettice, comes: ['jory', 'lettice'], gentle: false }), 'Jory and lettice come, angry, and no one else.');
+assert.equal(statusOf(readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey'])), 'Sealing this bottle answers the calling.');
+assert.equal(statusOf(r), 'Not what the calling asks for yet.');

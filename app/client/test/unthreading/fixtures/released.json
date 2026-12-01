@@ -22,6 +22,7 @@
   "wall": [],
   "night_work": [],
   "release_work": [],
+  "call_work": [],
   "stay_up": {
    "hours": 6,
    "sleeps": {

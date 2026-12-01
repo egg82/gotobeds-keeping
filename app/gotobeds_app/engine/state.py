@@ -9,22 +9,29 @@ from .day import Slot
 class Open:
     """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
     outcome that promises work, it is owed: `outcome` is the diagnosis's outcome id, and one of `owes` names the counter
-    remedy to hand over, `works` the ring to thread at night (`back_room/night.py`) or `releases` the unthreading case to
-    release at night (`back_room/release.py`); all None until then."""
+    remedy to hand over, `works` the ring to thread at night (`back_room/night.py`), `releases` the unthreading case to
+    release at night (`back_room/release.py`) or `calls` the calling case to seal at night (`back_room/call.py`); all None
+    until then."""
     visit: str
     due: int
     owes: str | None = None
     outcome: str | None = None
     works: str | None = None
     releases: str | None = None
+    calls: str | None = None
     asking: bool = False
     """Its terms are being asked (`counter/terms.py`): promised night work whose reply has terms, none taken yet; until
     the visit leaves the counter or the slot ends. What was taken is `State.terms`."""
 
     @property
+    def at_night(self) -> bool:
+        """The work owed is done at night: a ring to thread, a keeping to release or a calling back to seal."""
+        return self.works is not None or self.releases is not None or self.calls is not None
+
+    @property
     def promised(self) -> bool:
-        """Work was promised: a remedy to hand over, a ring to thread or a keeping to release."""
-        return self.owes is not None or self.works is not None or self.releases is not None
+        """Work was promised: a remedy to hand over, or night work."""
+        return self.owes is not None or self.at_night
 
 
 @dataclass(frozen=True)
@@ -39,6 +46,8 @@ class Hung:
     holders: tuple[str, ...] = ()
     off: tuple[str, ...] = ()
     settled: tuple[str, ...] = ()
+    called: tuple[str, int] | None = None
+    """(calling case, night) for a ring the shopkeeper called back (`back_room/call.py`); None for any other."""
 
 
 @dataclass(frozen=True)
@@ -77,7 +86,7 @@ class State:
 
     workings: tuple[tuple[int, str], ...] = ()
     """(day, kind) for every working done, by the night it was done on, in order: `"keeping"` (a threading or a renewal,
-    paid in years: `standing/costs.py`), `"forgetting"` (a memory) or `"releasing"` (a morning's sleep,
+    paid in years: `standing/costs.py`), `"calling_back"` (years too, `back_room/call.py`), `"forgetting"` (a memory) or `"releasing"` (a morning's sleep,
     `back_room/release.py`). A stay-up is not a working and is not listed. The marsh's hold reads it (`marsh/hold.py`)."""
     trust: tuple[tuple[str, int], ...] = ()
     """Each patron's trust, as (villager id, trust) pairs sorted by id; a patron never moved is absent and reads 0

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from functools import cache
 
 from .accounts.interface import Accounts, NullAccounts
+from .content.callings import BottleTable, bottle_tables_of
 from .content import (CaseTable, Library, RingTable, UnthreadTable, Unthreading, load_content, ring_tables_of, tables_of,
                       unthread_table_hanging)
 from .engine import Hung, World
@@ -32,6 +33,8 @@ class Services:
     """Each ring threading case's public table by case id: what the page may know of it before it ties off."""
     unthreads: Mapping[str, Unthreading] = field(default_factory=lambda: shipped().unthreadings)
     """Each releasing case by case id, as its ring first hangs."""
+    bottles: Mapping[str, BottleTable] = field(default_factory=lambda: bottle_tables_of(shipped().callings))
+    """Each calling case's public table by case id: what the page may know of it before it seals."""
 
     def unthread_table(self, case_id: str, wall: tuple[Hung, ...]) -> UnthreadTable | None:
         """Releasing case `case_id`'s public table, opened on its ring as `wall` holds it (without the charms earlier

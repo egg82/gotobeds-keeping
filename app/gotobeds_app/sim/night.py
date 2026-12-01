@@ -1,18 +1,18 @@
 """The night's work comes true as listed (docs/decisions.md, "Every shown number comes true"): a `Thread` is accepted
-only when `night_work` listed it as open, an `Unthread` only when `release_work` did, and a `Renew` only when
-`renewals` did; a listed refusal is the one the engine gives, and an accepted working spends exactly the hours and years
+only when `night_work` listed it as open, an `Unthread` only when `release_work` did, a `CallBack` only when
+`call_work` did, and a `Renew` only when `renewals` did; a listed refusal is the one the engine gives, and an accepted working spends exactly the hours and years
 the listing showed. An accepted `Unthread` also sleeps through exactly the morning it showed."""
 
-from gotobeds_app.engine import (Refused, Renew, State, Thread, Unthread, World, apply, night_work, release_work, renewals,
-                                 years_spent)
+from gotobeds_app.engine import (CallBack, Refused, Renew, State, Thread, Unthread, World, apply, call_work, night_work,
+                                 release_work, renewals, years_spent)
 
 from .violation import NIGHT_WORK_SHOWN, Violation
 
-BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "not_night", "slot_closed", "not_enough_hours",
+BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "no_calling", "not_night", "slot_closed", "not_enough_hours",
                              "walked_into_marsh"})
 """The refusals a working gives before reading the ring: a listing that shows the work open has promised none of them."""
 
-type Working = Thread | Renew | Unthread
+type Working = Thread | Renew | Unthread | CallBack
 
 
 def _shown(state: State, command: Working, world: World) -> tuple[str, bool, str | None, int, int, tuple[int, ...]]:
@@ -28,6 +28,11 @@ def _shown(state: State, command: Working, world: World) -> tuple[str, bool, str
         if u is None:
             return command.visit, False, "no_release", 0, 0, ()
         return command.visit, True, u.refused, u.hours, 0, (u.sleeps,)
+    if isinstance(command, CallBack):
+        c = next((c for c in call_work(state, world) if c.visit == command.visit), None)
+        if c is None:
+            return command.visit, False, "no_calling", 0, 0, ()
+        return command.visit, True, c.refused, c.hours, c.years, ()
     r = next((r for r in renewals(state, world) if r.ring == command.ring), None)
     if r is None:
         return command.ring, False, "no_renewal", 0, 0, ()

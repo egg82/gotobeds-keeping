@@ -1,9 +1,10 @@
 // What the back room says, drawn from the API's fields: each ring on the wall, each piece of the night's work, and what
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
-import type { LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
+import type { CallWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, takesText } from '../counter/facts';
 import type { Tie } from '../threading/state';
+import type { Job as CallJob } from '../bottle/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
 
@@ -141,6 +142,28 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
   };
 }
 
+/** A commission's owed calling back, as its slip offers it and the bottle surface names it. */
+export interface CallFacts extends CallJob {
+  kind: 'call';
+  workable: boolean;
+}
+
+/** The night's slip for a calling back: its price is the night and the keeping price in years, from the API. */
+export function callFacts(work: CallWorkView, ledger: LedgerView[], stock: StateView['stock']): CallFacts {
+  return {
+    kind: 'call',
+    visit: work.visit,
+    calling: work.calling,
+    title: work.name,
+    who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
+    due: `By ${dayText(work.due)}`,
+    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
+    years: `Sealing it costs ${plural(work.years, 'year')}.`,
+    held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
+    workable: work.workable,
+  };
+}
+
 /** Staying up the night, as the table offers it: the price is said before the player commits, in the owner's words. */
 export interface StayUpFacts {
   title: string;
@@ -167,6 +190,7 @@ export interface BackRoom {
   rings: RingFacts[];
   work: WorkFacts[];
   releases: ReleaseFacts[];
+  callings: CallFacts[];
   /** Staying up the night; null outside the night. */
   stayUp: StayUpFacts | null;
   years: string;
@@ -179,6 +203,7 @@ export function backRoomFrom(state: StateView): BackRoom {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
     releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
+    callings: state.call_work.map((w) => callFacts(w, state.ledger, state.stock)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
     years: yearsText(state.costs),
     marsh: state.costs.walked_into_marsh,

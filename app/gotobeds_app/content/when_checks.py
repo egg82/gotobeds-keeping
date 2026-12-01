@@ -7,6 +7,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, Calendar, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
+from .callings import BottleCalling
 from .unthreadings import Unthreading
 
 UNSETTLED = frozenset({"unmet", "open", "owed"})
@@ -14,15 +15,17 @@ UNSETTLED = frozenset({"unmet", "open", "owed"})
 
 
 def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-             visit: Visit) -> set[str]:
+             visit: Visit, callings: Mapping[str, BottleCalling]) -> set[str]:
     """The outcomes `visit` can record: a reply's own outcome; for a reply owing a keeping, each outcome its ring's
     threading case holds with (`engine/back_room/night.py` records that); for one owing a releasing, its case's
-    outcome (`engine/back_room/release.py`)."""
+    outcome (`engine/back_room/release.py`); for one owing a calling back, its case's outcome (`engine/back_room/call.py`)."""
     rings = {r.id: r.threading or "" for r in content.rings}
     out: set[str] = set()
     for key, reply in visit.on_outcome.items():
         if reply.releases is not None:
             out |= {u.case.outcome for u in (unthreadings.get(reply.releases),) if u is not None}
+        elif reply.calls is not None:
+            out |= {c.case.outcome for c in (callings.get(reply.calls),) if c is not None}
         elif reply.works is None:
             out.add(key)
         elif (case := threadings.get(rings.get(reply.works, ""))) is not None:
@@ -31,17 +34,17 @@ def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings
 
 
 def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-                beat: str) -> set[str]:
+                beat: str, callings: Mapping[str, BottleCalling] | None = None) -> set[str]:
     """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         return {"unmet", "seen"}
     if visit.kind == "trade":
         return {"unmet", "traded", "left"}
-    results = _results(content, threadings, unthreadings, visit)
+    results = _results(content, threadings, unthreadings, visit, callings or {})
     if visit.kind == "ask":
         return {"unmet", "left", "none", "owed", *results}
-    owes = any(r.hands_over is not None or r.works is not None or r.releases is not None for r in visit.on_outcome.values())
+    owes = any(r.owes_work for r in visit.on_outcome.values())
     return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
             *(["left"] if visit.due_in_days is None else [])}
 
@@ -66,9 +69,10 @@ def _visit_when(content: Content, where: str, beat: str, anchor: str, states: tu
 
 
 def check_whens(content: Content, threadings: Mapping[str, ring.Case],
-                unthreadings: Mapping[str, Unthreading] | None = None) -> tuple[Problem, ...]:
+                unthreadings: Mapping[str, Unthreading] | None = None,
+                callings: Mapping[str, BottleCalling] | None = None) -> tuple[Problem, ...]:
     """Every problem with a visit's or scene's `when`, visits first, each in data order."""
-    return tuple(_whens(content, threadings, unthreadings or {}))
+    return tuple(_whens(content, threadings, unthreadings or {}, callings or {}))
 
 
 def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
@@ -128,8 +132,8 @@ def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
-def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading]
-           ) -> Iterator[Problem]:
+def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+           callings: Mapping[str, BottleCalling]) -> Iterator[Problem]:
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
     gated = [(f"visits[{i}]", v.id, v.when, True) for i, v in enumerate(content.visits)]
     gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
@@ -145,7 +149,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from terms_when(content, at, c, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue
-            can = beat_states(content, threadings, unthreadings, c.beat)
+            can = beat_states(content, threadings, unthreadings, c.beat, callings)
             yield from (Problem(f"{at}.is[{j}]", "unknown_state") for j, x in enumerate(c.states) if x not in can)
             if is_visit:
                 yield from _visit_when(content, at, beat, c.beat, c.states, can)

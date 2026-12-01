@@ -343,6 +343,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/callings/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Calling */
+        get: operations["get_calling_api_callings__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -417,11 +434,107 @@ export interface components {
             /** Pinned */
             pinned: boolean;
         };
+        /** BottleItemView */
+        BottleItemView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Kind */
+            kind: string;
+            /** Calls */
+            calls: string[];
+            /** Ingredient */
+            ingredient: string | null;
+            /** Rule */
+            rule: string;
+        };
+        /** BottlePieceView */
+        BottlePieceView: {
+            /** Kind */
+            kind: string;
+            /** Id */
+            id: string;
+        };
+        /**
+         * BottleStepView
+         * @description One guided step: only `act` is allowed while it is current.
+         */
+        BottleStepView: {
+            /** Act */
+            act: string;
+            /** Item */
+            item: string | null;
+            /** Lights */
+            lights: components["schemas"]["BottlePieceView"][];
+            /** Do */
+            do: string;
+            /** Why */
+            why: string;
+        };
+        /** BottleSubjectView */
+        BottleSubjectView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Living */
+            living: boolean;
+            /** Fen */
+            fen: boolean;
+        };
+        /**
+         * BottleView
+         * @description A calling back to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
+         *     that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command sends the item ids bottom
+         *     first. It carries no answer: which bottles call, and what each would lead to, stay on the server.
+         */
+        BottleView: {
+            /** Id */
+            id: string;
+            /** Items */
+            items: components["schemas"]["BottleItemView"][];
+            /** Subjects */
+            subjects: components["schemas"]["BottleSubjectView"][];
+            /** Comes */
+            comes: string[];
+            /** Gentle */
+            gentle: boolean;
+            /** Layers */
+            layers: number;
+            /** Guide */
+            guide: components["schemas"]["BottleStepView"][];
+            /** Walk */
+            walk: string[];
+        };
         /** BringView */
         BringView: {
             ingredient: components["schemas"]["IngredientView"];
             /** Count */
             count: number;
+        };
+        /**
+         * CallWorkView
+         * @description A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview.
+         */
+        CallWorkView: {
+            /** Visit */
+            visit: string;
+            /** Calling */
+            calling: string;
+            /** Ring */
+            ring: string;
+            /** Name */
+            name: string;
+            due: components["schemas"]["DayView"];
+            /** Hours */
+            hours: number;
+            /** Years */
+            years: number;
+            /** Workable */
+            workable: boolean;
+            /** Sticks Mark */
+            sticks_mark: boolean | null;
         };
         /**
          * CaseView
@@ -793,6 +906,8 @@ export interface components {
             works: string | null;
             /** Releases */
             releases: string | null;
+            /** Calls */
+            calls: string | null;
             /** Handable */
             handable: boolean;
             /** Terms */
@@ -1231,6 +1346,8 @@ export interface components {
             night_work: components["schemas"]["NightWorkView"][];
             /** Release Work */
             release_work: components["schemas"]["ReleaseWorkView"][];
+            /** Call Work */
+            call_work: components["schemas"]["CallWorkView"][];
             stay_up: components["schemas"]["StayUpView"] | null;
             /** Trust */
             trust: components["schemas"]["TrustView"][];
@@ -2419,6 +2536,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ThreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_calling_api_callings__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BottleView"];
                 };
             };
             /** @description Not Found */

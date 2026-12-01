@@ -341,7 +341,7 @@ Every Saturday the sexton chalks the landing post's level on the church door acr
 keeps the last four readings one under another (story bible, "Mardle and its people", "The water mark"). A reading is
 stuck when the nights since the reading before held more workings than releasings and no name was written on Ebba's
 list in those days ("A name on Ebba's list is written once, and the water mark moves"): every working but a releasing
-counts (a keeping, a renewal, a forgetting, and a calling back once built), and each releasing, whole or partial,
+counts (a keeping, a renewal, a forgetting, a calling back), and each releasing, whole or partial,
 cancels one. A stay-up costs a morning's sleep but is not a working, so it neither sticks nor loosens the mark. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
 data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the
 next. Rings a visit hangs were worked before the save began and stick nothing. Every working's preview says whether it
@@ -481,6 +481,38 @@ leave, each missed or released by any winning plan, so no missed visit leaves a 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
   shown number comes true").
+
+## A calling back is a sealed bottle
+
+A calling back is the layered witch bottle (design doc, the minigames paragraph; the mock-up's "A layered witch
+bottle"), sealed at night for a commission whose reply `calls` a calling case. Items go in as layers, each acting on the
+layer beneath it, read from the bottom up: a call replaces whatever is beneath it and comes angry; the braid narrows
+it, the mirror turns the living back, honey makes it gentle, salt blocks the layer under it. The reading says what the
+bottle would call after every layer, so trying costs nothing; a bottle that calls the wrong thing is refused at no cost
+and the player tries again. Each commission authors its own items and goal (#86), and the solver holds a case's
+layers to the fewest a calling needs, as the releasing's hours are held to its fewest charms, so a wasted layer shows.
+
+It costs what a keeping costs (story bible, Magic rules, "The worker pays"): the whole night and the next keeping's
+price in years, recorded `"calling_back"` so it sticks the water mark. The years are named before the seal, by the
+same `keeping_price` the command pays by. What is called back is still kept, so it hangs a ring on the wall with no due
+date: the water holds it, it never slackens, it counts toward the spread and it can be released, and the ring records
+the case and the night for later beats and endings (design ruling on #99, which rejected a separate record beside the
+wall).
+
+Sundew lets a call reach the taken in the fen, Jory and the drowned among them (design ruling on #99, from the
+forager's). It works from beneath: "the taken in the fen answer only with sundew beneath", so a call laid over sundew
+reaches past the third post and one with sundew above it does not. It is stock, used up by the seal; sealing without
+it is refused before anything is paid, and the simulator fails a calling owed with no way to bring sundew in before it
+falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
+sundew under the call, after which the guide steps back.
+
+The guided First is Wat's, when he teaches the calling back (#95): two layers, the call and honey on top, on the mare's
+browband, which Wat loves since a calling back works only on what the asker loves. It pays its full price and hangs
+its ring like any other, and the step before the seal names the price.
+
+- **Rejected:** recording what was called back on its own list beside the wall. One state, one representation: a
+  called-back thing is kept, and every keeping is a ring.
+- **Rejected:** sundew acting on the call beneath it, as every other layer does. The ruling has it beneath the call.
 
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 

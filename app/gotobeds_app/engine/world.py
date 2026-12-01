@@ -1,7 +1,7 @@
 """What a save is played against: the calendar, the content, its diagnosis cases and its ring threading cases, as one
 immutable value passed to `new_game`, `apply`, `replay` and `preview_wait`. The engine holds none of it itself.
 
-The engine imports no minigame: a case reaches it as a `Diagnosis` or a `Keeping`, which the app's content package
+The engine imports no minigame: a case reaches it as a `Diagnosis`, a `Keeping`, a `Release` or a `Calling`, which the app's content package
 builds from the minigame's case and rules."""
 
 from collections.abc import Mapping
@@ -55,6 +55,26 @@ class Release(Protocol):
 
 
 @dataclass(frozen=True)
+class Called:
+    """A calling back done: the case's authored `outcome` id, and `uses`, the stock ingredients its layers use up (the
+    sundew), in layer order."""
+    outcome: str
+    uses: tuple[str, ...] = ()
+
+
+class Calling(Protocol):
+    @property
+    def ring(self) -> str:
+        """The content ring the calling back hangs: a `calling_back` ring, held by the water, with no due date."""
+        ...
+
+    def seal(self, layers: tuple[str, ...]) -> Called:
+        """Put `layers` in a bottle, bottom first, and seal it. Raises `Refused` with the minigame's code for a bad step
+        (`unknown_item`, `item_used`, `bottle_full`), or `uncalled` when the bottle calls the wrong thing. Pure."""
+        ...
+
+
+@dataclass(frozen=True)
 class World:
     calendar: Calendar
     content: Content = NO_CONTENT
@@ -64,8 +84,11 @@ class World:
     """Ring threading case id to case; every `Ring.threading` in `content` is a key (the content checks guarantee it)."""
     releases: Mapping[str, Release] = field(default_factory=dict[str, Release])
     """Unthreading case id to case; every `Reply.releases` in `content` is a key (the content checks guarantee it)."""
+    callings: Mapping[str, Calling] = field(default_factory=dict[str, Calling])
+    """Calling case id to case; every `Reply.calls` in `content` is a key (the content checks guarantee it)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cases", MappingProxyType(dict(self.cases)))
         object.__setattr__(self, "keepings", MappingProxyType(dict(self.keepings)))
         object.__setattr__(self, "releases", MappingProxyType(dict(self.releases)))
+        object.__setattr__(self, "callings", MappingProxyType(dict(self.callings)))

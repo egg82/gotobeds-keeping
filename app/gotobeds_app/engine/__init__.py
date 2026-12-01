@@ -132,6 +132,10 @@ releasing costs the next morning: `State.slept` records it, `State.asleep(day, s
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
 off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
 
+A serve whose reply names `calls` leaves the visit owed a calling back (`Open.calls`); `CallBack(visit, layers)` seals
+its bottle at night through the world's `Calling`, at `keeping_price` years, hanging the case's ring with no due date
+(`Hung.called`; `back_room/call.py`, `call_work(state, world)`). Wire form: `("call_back", {"visit": str, "layers": [...]})`.
+
 # Staying up and forgetting
 
 `StayUp()` at night buys another night's hours and costs tomorrow's morning, slept through as a releasing's is
@@ -208,7 +212,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade, Unthread, Wait,
+    CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade, Unthread, Wait,
     WaitFor, from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
@@ -228,6 +232,7 @@ from .supply.schedule import (
 )
 from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
+from .back_room.call import CallWork, call_work
 from .back_room.release import ReleaseWork, release_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
@@ -256,7 +261,7 @@ from .counter.terms import asking as asking_terms
 from .counter.terms import offered as terms_offered
 from .counter.terms import taken as term_taken
 from .slots import enter, is_shut
-from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
+from .world import NO_CONTENT, Called, Calling, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
@@ -285,5 +290,5 @@ __all__ = [
     "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
-    "night_open", "owe", "enter", "make", "holds", "due_of",
+    "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
 ]

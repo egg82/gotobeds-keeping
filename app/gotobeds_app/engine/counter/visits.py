@@ -221,9 +221,9 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     the Assessor's seal leaves no open night before it falls due: the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, visit)
-    if (reply.works is not None or reply.releases is not None) and not night_open(state, world, due):
+    if reply.at_night and not night_open(state, world, due):
         raise Refused("back_room_sealed")
-    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, asking=bool(reply.terms))
+    owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, asking=bool(reply.terms))
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:
@@ -252,7 +252,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
     reply = visit.on_outcome.get(outcome)
     after = hang(state, world, visit)
-    if reply is not None and (reply.hands_over is not None or reply.works is not None or reply.releases is not None):
+    if reply is not None and reply.owes_work:
         after = owe(after, world, visit, reply, outcome)
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))

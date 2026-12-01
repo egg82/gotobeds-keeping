@@ -27,7 +27,7 @@ PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45
 """Years spent at which the shopkeeper walks into the marsh."""
-PAID_IN_YEARS = ("keeping",)
+PAID_IN_YEARS = ("keeping", "calling_back")
 """The kinds of working on `State.workings` that cost years."""
 
 
@@ -83,6 +83,11 @@ def forget(state: State) -> State:
 
 def walked_into_marsh(state: State) -> bool:
     return years_spent(state) >= YEARS_LIMIT
+
+
+def pay_calling_back(state: State) -> State:
+    """`state` with one calling back paid for today, at `keeping_price(state)`."""
+    return replace(state, workings=(*state.workings, (state.day, "calling_back")))
 
 
 def pay_keeping(state: State) -> State:

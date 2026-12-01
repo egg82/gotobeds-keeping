@@ -1,0 +1,31 @@
+"""The witch bottle, the calling-back working (docs/systems.md, "Minigames"): layers in a sealed bottle, each acting on
+the layer beneath it, with the bottle's reading live after every layer. It shares the ring minigames' case-format
+checks, refusal and win-share limit (`gotobeds_app.minigames.ring`). Pure: standard library only.
+
+The contract, re-exported here; callers import from `gotobeds_app.minigames.bottle`, never from its modules:
+
+- `case_from_data(data) -> Case`: the case format (`parse.py`), with an optional guided First (`guide.py`);
+  `CaseFormatError(where, reason)` on bad data.
+- Stepping is plan, then commit. `start(case)` is an empty bottle; `add` and `take_out` each return a new plan and are
+  free; `reading(case, plan)` is what each layer calls and who comes; `seal(case, plan)` seals it, returning an
+  `Outcome`: `called`, carrying the case's authored `outcome` id and the stock ingredients its layers use, or
+  `uncalled`, which does nothing so the player retries free. What a calling back costs is the engine's (Costs). A
+  refused step raises `Refused(reason)`.
+- The guided First, or a teach that guides only its first layers (`is_teach`): `current_step(guide, plan)` and
+  `allowed(guide, plan, act)`.
+- `bottles(case)`, `winners(case)`, `fewest_layers(case)` and `check_case(case) -> Check` (`solver.py`): every authored
+  case must pass `check_case`, which also plays its guide.
+"""
+from ..ring.fields import CaseFormatError
+from ..ring.rules import Refused
+from .guide import allowed, check_guide, current_step, is_teach
+from .model import Add, Case, Goal, Guide, Item, Piece, Plan, Seal, Step, Subject
+from .parse import case_from_data
+from .rules import Call, Outcome, Reading, Status, add, reading, seal, start, take_out
+from .solver import Check, bottles, check_case, fewest_layers, winners
+
+__all__ = [
+    "Add", "Call", "Case", "CaseFormatError", "Check", "Goal", "Guide", "Item", "Outcome", "Piece", "Plan", "Reading",
+    "Refused", "Seal", "Status", "Step", "Subject", "add", "allowed", "bottles", "case_from_data", "check_case",
+    "check_guide", "current_step", "fewest_layers", "is_teach", "reading", "seal", "start", "take_out", "winners",
+]

@@ -6,13 +6,13 @@ import { el, inert } from '../counter/dom';
 import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
 import { candle, endButton, plaque, shelfButton, winSlot } from '../counter/scene';
-import type { BackRoom, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
+import type { BackRoom, CallFacts, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
 export interface RoomActions {
   /** Lays the threading surface for one piece of night work or a slack ring's renewal, or the releasing surface for an
-   * owed releasing, over the room. */
-  openWork(work: WorkFacts | RenewFacts | ReleaseFacts, control: HTMLElement): void;
+   * owed releasing, or the bottle surface for an owed calling back, over the room. */
+  openWork(work: WorkFacts | RenewFacts | ReleaseFacts | CallFacts, control: HTMLElement): void;
   /** Stays up the night: another night's hours for tomorrow's morning. */
   stayUp(control: HTMLElement): void;
   openCalendar(): void;
@@ -31,8 +31,8 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
 }
 
 /** One piece of night work as a slip on the table, with what it costs; it opens its surface while the rules allow. */
-function workSlip(doc: Document, work: WorkFacts | ReleaseFacts, actions: RoomActions): HTMLElement {
-  const later = 'kind' in work && work.later !== '' ? [el(doc, 'span', 'k', work.later)] : [];
+function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts, actions: RoomActions): HTMLElement {
+  const later = 'kind' in work && work.kind === 'release' && work.later !== '' ? [el(doc, 'span', 'k', work.later)] : [];
   const parts = [el(doc, 'b', '', work.title), el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')),
     el(doc, 'span', 'price', work.price), ...later];
   if (!work.workable) return inert(doc, 'obj case-slot work-slip', ...parts);
@@ -66,7 +66,7 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const table = el(doc, 'div', 'surface region planks');
   if (room.marsh) table.append(el(doc, 'p', 'notice marsh', 'You walked into the marsh.'));
-  table.append(...[...room.work, ...room.releases].map((w) => workSlip(doc, w, actions)),
+  table.append(...[...room.work, ...room.releases, ...room.callings].map((w) => workSlip(doc, w, actions)),
     ...(room.stayUp === null ? [] : [stayUpSlip(doc, room.stayUp, actions)]), ...said(doc, lines), el(doc, 'span', 'spacer'),
     candle(doc, hourOf(counter.slot)));
   return table;

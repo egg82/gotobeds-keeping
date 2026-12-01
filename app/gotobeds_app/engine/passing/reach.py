@@ -65,7 +65,7 @@ def _records(world: World, beat: str) -> frozenset[str]:
         return frozenset({"seen"})
     if visit.kind == "trade":
         return frozenset({"traded", "left"})
-    if any(r.works is not None or r.releases is not None for r in visit.on_outcome.values()):
+    if any(r.at_night for r in visit.on_outcome.values()):
         return ANY
     return frozenset({"open", "owed", "none", "left", *visit.on_outcome})
 
@@ -120,8 +120,7 @@ def _gain(visit: Visit, patron: str) -> int:
 
 
 def _can_break(visit: Visit) -> bool:
-    return any(r.hands_over is not None or r.works is not None or r.releases is not None
-               for r in visit.on_outcome.values())
+    return any(r.owes_work for r in visit.on_outcome.values())
 
 
 def _trust_range(state: State, world: World, patron: str, before: Pos, gone: frozenset[str],
