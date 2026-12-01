@@ -23,8 +23,10 @@ export interface Step {
   act: Action;
   /** The pieces this step is about: they light on the table, and so does every request phrase that points at one. */
   lights: Piece[];
-  /** A few words saying why, naming the rule. */
-  text: string;
+  /** One short line saying what to do: the glowing control, named by its effect. */
+  do: string;
+  /** One short line saying why it is needed, from what the request said. */
+  why: string;
 }
 
 export interface Script {

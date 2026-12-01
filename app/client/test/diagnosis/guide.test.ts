@@ -26,7 +26,7 @@ const conditions = new Set(table.conditions.map((c) => c.id));
 const remedies = new Set(table.remedies.map((r) => r.id));
 const known = (p: Piece) => ({ feature: features, condition: conditions, remedy: remedies })[p.kind].has(p.id);
 for (const step of script.steps) {
-  assert.ok(step.lights.every(known), `lights name real pieces: ${step.text}`);
+  assert.ok(step.lights.every(known), `lights name real pieces: ${step.do}`);
   const a = step.act;
   if (a.kind === 'mark') assert.ok(features.has(a.feature));
   if (a.kind === 'condition') assert.ok(conditions.has(a.id));

@@ -13,8 +13,8 @@ function pips(doc: Document, total: number, at: number): HTMLElement {
 /** The step the player is on, with its pips. */
 export function drawStep(doc: Document, script: Script, ui: Ui): HTMLElement {
   const at = ui.step === null ? script.steps.length : script.steps.indexOf(ui.step);
-  const text = ui.step?.text ?? '';
-  const box = el(doc, 'div', 'dx-guide', el(doc, 'p', 'now', text), pips(doc, script.steps.length, at));
+  const box = el(doc, 'div', 'dx-guide', el(doc, 'p', 'now', ui.step?.do ?? ''), el(doc, 'p', 'reason', ui.step?.why ?? ''),
+    pips(doc, script.steps.length, at));
   box.setAttribute('role', 'status');
   return box;
 }

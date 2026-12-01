@@ -7,27 +7,32 @@ export const BRYONY_GRAN_TIRED: Script = {
     {
       act: { kind: 'mark', feature: 'bryony_yawning', mark: 'yes' },
       lights: [{ kind: 'feature', id: 'bryony_yawning' }],
-      text: 'She yawned. Mark it Yes. A mark crosses out each condition that says No to it.',
+      do: 'Mark her yawn Yes.',
+      why: "She yawned as she asked. Yes crosses out Gran's worn out, which says No.",
     },
     {
       act: { kind: 'mark', feature: 'gran_opinions', mark: 'yes' },
       lights: [{ kind: 'feature', id: 'gran_opinions' }],
-      text: 'Gran still argues, so mark it Yes. Anything that says No to that is crossed out as well.',
+      do: "Mark Gran's opinions Yes.",
+      why: "Gran still argues with everyone. Yes crosses out Gran's low.",
     },
     {
       act: { kind: 'condition', id: 'bryony_sleepless' },
       lights: [{ kind: 'condition', id: 'bryony_sleepless' }],
-      text: 'One condition is left standing. Pick it: your marks crossed out the others.',
+      do: "Pick Bryony's not sleeping.",
+      why: 'It is the only condition still standing.',
     },
     {
       act: { kind: 'remedy', id: 'sleep_tea' },
       lights: [{ kind: 'remedy', id: 'sleep_tea' }],
-      text: 'The grimoire lists sleep tea for it. A remedy only works on the conditions it is listed for.',
+      do: 'Pick sleep tea.',
+      why: "The grimoire lists it for Bryony's not sleeping.",
     },
     {
       act: { kind: 'commit' },
       lights: [],
-      text: 'Everything so far was pencil. Giving the remedy is what counts.',
+      do: 'Give the remedy.',
+      why: 'Until now it was all pencil. This hands it over.',
     },
   ],
   walk: [
