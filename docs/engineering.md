@@ -158,6 +158,7 @@ every name, the check to run before pushing content with a new `when`. What runs
 | steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
 | the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
+| the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending is not steered, and is named not checked | every step of seeds 1 to 3 | every step of seeds 1 to 300 |
 
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
