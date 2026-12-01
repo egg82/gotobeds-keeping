@@ -1,8 +1,11 @@
 // The counter as the first page state: draws the room from the API, scaled by whole numbers to its layer.
 import './counter.css';
 import './talk/talk.css';
+import './time/time.css';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
+import { EndSheet } from './time/end';
+import { PassedSheet } from './time/passed';
 import { drawCounter } from './scene';
 import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
@@ -51,7 +54,8 @@ export class CounterState implements PageState {
 
   private hands() {
     return {
-      openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter)),
+      openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
+      endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       advance: () => this.advance(),
       send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
     };
@@ -101,6 +105,7 @@ export class CounterState implements PageState {
     const layer = this.layer;
     if (layer === undefined) return;
     if (step.kind === 'moved') {
+      while (this.stack.depth > 1) this.stack.pop();
       this.message = null;
       this.counter = step.counter;
       this.replies = step.replies;
@@ -108,6 +113,7 @@ export class CounterState implements PageState {
       const focused = layer.contains(layer.ownerDocument.activeElement);
       this.show(layer.ownerDocument, layer);
       if (focused && this.room !== undefined) refocus(this.room);
+      if (step.passed.length > 0) this.stack.push(new PassedSheet(this.stack, step.passed));
     } else if (step.message === null) {
       refuse(control);
     } else {

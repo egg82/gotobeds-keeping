@@ -1,0 +1,48 @@
+{
+ "save_id": 23,
+ "commands": 4,
+ "day": 1,
+ "month": 2,
+ "day_of_month": 2,
+ "weekday": "monday",
+ "feast": {
+  "id": "candlemas",
+  "name": "Candlemas",
+  "hour": null
+ },
+ "village_names": [],
+ "moon": "waning_gibbous",
+ "slot": "night",
+ "slot_closed": false,
+ "hours_left": 6,
+ "counter": null,
+ "ledger": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   }
+  }
+ ]
+}

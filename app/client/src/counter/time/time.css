@@ -1,0 +1,25 @@
+/* Time on the page: the end-slot confirmation, the waits under the calendar, the pages turning. Palette, frames and the
+   sheet are counter.css's and talk.css's; this file only adds to them. */
+.waits { display: grid; gap: .5em; }
+.waits .k, .wait-list .k { color: var(--g4); font-size: .85em; letter-spacing: .04em; }
+.wait-rows { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2px); }
+.wait-row { flex-direction: column; align-items: flex-start; gap: .1em; min-width: 9em; padding: .35em .8em; text-align: left; }
+.wait-row .when { font-size: .85em; color: var(--g7); }
+.wait-detail { display: grid; gap: .6em; }
+.wait-title, .sheet-title { font-weight: 400; font-size: 1.15em; }
+.wait-list ul, .let-go { list-style: none; margin: 0; padding: 0; display: grid; gap: .2em; }
+.wait-none { margin: 0; color: var(--g4); }
+.wait-foot { display: flex; gap: calc(var(--u) * 3px); justify-content: flex-end; flex-wrap: wrap; }
+.wait-foot .obj { min-width: 7em; }
+.end-sheet, .passed-sheet { width: min(92vw, 34em); }
+.passed-sheet { width: min(92vw, 56em); }
+
+/* Pages turning: each leaf drops in after the one before it. Reduced motion shows them all at once, none the less there. */
+.wallcal.passed { max-height: 50vh; overflow: auto; grid-template-columns: repeat(auto-fit, minmax(9em, 13em)); justify-content: start; }
+.leaf.turning { animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); transform-origin: top left; }
+@keyframes turn { from { opacity: 0; transform: perspective(40em) rotateX(-70deg); } to { opacity: 1; transform: none; } }
+.passed-sheet .shop-line { color: var(--g1); background: none; border-left-color: var(--amb); animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf.turning, .passed-sheet .shop-line { animation: none; }
+}

@@ -1,6 +1,6 @@
 // Sending a command and working out what the counter shows next. The page decides nothing: it sends what the player did
 // and draws what comes back (docs/engineering.md, "Shape: API first").
-import { getState, postCommand } from '../../api';
+import { getState, postCommand, type DayView } from '../../api';
 import { counterFrom, type Counter } from '../facts';
 import type { Item } from './talk';
 
@@ -8,8 +8,8 @@ import type { Item } from './talk';
 export const DOWN_LINE = 'The shop is closed for now.';
 
 export type Step =
-  /** The counter changed: draw `counter`, reading `replies` before its own lines. */
-  | { kind: 'moved'; counter: Counter; replies: Item[] }
+  /** The counter changed: draw `counter`, reading `replies` before its own lines. `passed` is the days a wait went through. */
+  | { kind: 'moved'; counter: Counter; replies: Item[]; passed: DayView[] }
   /** Nothing changed: keep what is drawn. A refusal has no `message` (the control that sent it shakes); only `DOWN_LINE` does. */
   | { kind: 'held'; message: string | null };
 
@@ -21,7 +21,7 @@ function poolOf(counter: Counter) {
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
   const state = await getState(current.saveId, fetcher);
   if (!state.ok) return { kind: 'held', message: DOWN_LINE };
-  return { kind: 'moved', counter: counterFrom(state.value), replies: [] };
+  return { kind: 'moved', counter: counterFrom(state.value), replies: [], passed: [] };
 }
 
 export async function play(
@@ -32,7 +32,7 @@ export async function play(
     case 'played': {
       const people = poolOf(current);
       const replies = outcome.result.said.map((line): Item => ({ line, people }));
-      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies };
+      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies, passed: outcome.result.passed };
     }
     case 'stale':
       return reload(current, fetcher);

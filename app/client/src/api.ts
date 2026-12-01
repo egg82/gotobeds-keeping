@@ -11,6 +11,8 @@ export type PersonView = components['schemas']['PersonView'];
 export type DayView = components['schemas']['DayView'];
 export type LedgerView = components['schemas']['LedgerView'];
 export type CommandResult = components['schemas']['CommandResult'];
+export type WaitPreviewView = components['schemas']['WaitPreviewView'];
+export type DueView = components['schemas']['DueView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome. */
 export type Answer<T> = { ok: true; value: T } | { ok: false };
@@ -67,6 +69,20 @@ export async function postCommand(
     });
     if (response.ok) return { kind: 'played', result: (await response.json()) as CommandResult };
     if (response.status === 409) return { kind: 'stale' };
+    if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
+    return { kind: 'down' };
+  } catch {
+    return { kind: 'down' };
+  }
+}
+
+/** What a wait to `target` would do, or why it cannot be had: the rules' refusal code, or the api unreachable. */
+export type Previewed = { kind: 'ok'; preview: WaitPreviewView } | { kind: 'refused'; code: string } | { kind: 'down' };
+
+export async function getWaitPreview(saveId: number, target: string, fetcher: typeof fetch = fetch): Promise<Previewed> {
+  try {
+    const response = await fetcher(`/api/saves/${saveId}/wait-preview?target=${encodeURIComponent(target)}`, { cache: 'no-store', credentials: 'same-origin' });
+    if (response.ok) return { kind: 'ok', preview: (await response.json()) as WaitPreviewView };
     if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
     return { kind: 'down' };
   } catch {
