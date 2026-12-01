@@ -46,9 +46,26 @@ class Ingredient:
 
 @dataclass(frozen=True)
 class CounterRemedy:
-    """Something the front counter makes and hands over, as a trade's price."""
+    """Something the front counter makes and hands over, as a trade's price or a diagnosis remedy's hand-over."""
     id: str
     name: str
+    on_hand: int
+    """How many the shop holds on day one."""
+    source: str
+
+
+@dataclass(frozen=True)
+class Recipe:
+    """A known remedy the front counter makes: `inputs` (ingredient id, count) pairs in data order, taken from stock,
+    for `hours` of the slot, giving one `makes` counter remedy. `unchanged` is the shop's line when an input is kept
+    (and nothing is made), or None. Makeable from `known_day`'s `known_slot` onward."""
+    id: str
+    inputs: tuple[tuple[str, int], ...]
+    hours: int
+    makes: str
+    unchanged: str | None
+    known_day: int
+    known_slot: Slot
     source: str
 
 
@@ -94,6 +111,8 @@ class Reply:
     `"neither"`; `line` is what the villager says."""
     meets: str
     line: str
+    hands_over: str | None = None
+    """The counter remedy id this serve takes from stock and hands over, or None when it needs none."""
 
 
 @dataclass(frozen=True)
@@ -172,3 +191,4 @@ class Content:
     visits: tuple[Visit, ...]
     scenes: tuple[Scene, ...]
     days: Days
+    recipes: tuple[Recipe, ...] = ()

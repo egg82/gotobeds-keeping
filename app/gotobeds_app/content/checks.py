@@ -39,11 +39,20 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         for field, ids in (("opening", v.opening), ("request", v.request)):
             yield from (Problem(f"{w}.{field}[{j}]", "unknown_id") for j, x in enumerate(ids) if x not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
+                    if r.hands_over is not None and r.hands_over not in remedies)
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     for i, s in enumerate(content.scenes):
         yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
         yield from (Problem(f"scenes[{i}].lines[{j}]", "unknown_id") for j, x in enumerate(s.lines) if x not in lines)
+    for i, r in enumerate(content.recipes):
+        w = f"recipes[{i}]"
+        yield from (Problem(f"{w}.inputs.{x}", "unknown_id") for x, _ in r.inputs if x not in ingredients)
+        if r.makes not in remedies:
+            yield Problem(f"{w}.makes", "unknown_id")
+        if r.unchanged is not None and r.unchanged not in lines:
+            yield Problem(f"{w}.unchanged", "unknown_id")
 
 
 def _speech(content: Content) -> Iterator[Problem]:
@@ -52,6 +61,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in v.request}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
+    speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -97,6 +107,13 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
                 yield Problem(f"{w}.offers[{j}]", "not_offered_by")
 
 
+def _recipes(content: Content) -> Iterator[Problem]:
+    kept = {x.id for x in content.ingredients if x.kept}
+    for i, r in enumerate(content.recipes):
+        if r.unchanged is None and any(x in kept for x, _ in r.inputs):
+            yield Problem(f"recipes[{i}].unchanged", "missing_unchanged")
+
+
 def _cases(cases: Mapping[str, Case]) -> Iterator[Problem]:
     for case_id, case in cases.items():
         verdict = check_case(case)
@@ -119,6 +136,7 @@ def _placement(content: Content) -> Iterator[Problem]:
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
-    """Every problem across kinds, in check order (references, speech, visits, cases, placement); empty means sound."""
-    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *_cases(cases),
-            *_placement(content))
+    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement); empty means
+    sound."""
+    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *_recipes(content),
+            *_cases(cases), *_placement(content))

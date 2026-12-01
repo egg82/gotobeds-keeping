@@ -1,0 +1,63 @@
+"""Making a known remedy at the front counter (the design doc's "Brewing (known)"; docs/decisions.md, "Time is spent,
+never raced"): one command from the recipe book, costing the recipe's stated hours, turning ingredients from stock into
+one counter remedy.
+
+`Make(recipe)` refusals, checked in this order (a refusal changes nothing):
+
+- `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
+  `known_slot` onward (later slots that day, and every later day).
+- `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
+- `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's `hours` refused as a `Wait` of that many would be.
+- `not_in_stock`: some input is held fewer times than the recipe takes.
+
+Otherwise it spends `hours` and takes every input from stock, then puts one `makes` remedy in stock, except when any
+input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
+they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
+says (`stopped` is true). Whether it is stopped keys on the `kept` field alone.
+"""
+
+from .commands import Make
+from .content import Recipe
+from .day import ORDER, Slot
+from .errors import Refused
+from .slots import spend
+from .state import State
+from .stock import put, take
+from .world import World
+
+COUNTER_SLOTS = (Slot.MORNING, Slot.AFTERNOON)
+
+
+def _known(state: State, recipe: Recipe) -> bool:
+    return (state.day, ORDER.index(state.slot)) >= (recipe.known_day, ORDER.index(recipe.known_slot))
+
+
+def stopped(world: World, recipe: Recipe) -> bool:
+    """An input is a kept ingredient, so making it leaves the kept inputs unchanged and makes nothing."""
+    kept = {x.id for x in world.content.ingredients if x.kept}
+    return any(x in kept for x, _ in recipe.inputs)
+
+
+def make(state: State, world: World, command: Make) -> State:
+    recipe = next((r for r in world.content.recipes if r.id == command.recipe), None)
+    if recipe is None or not _known(state, recipe):
+        raise Refused("unknown_recipe")
+    if state.slot not in COUNTER_SLOTS:
+        raise Refused("wrong_slot")
+    after = take(spend(state, world.calendar, recipe.hours), recipe.inputs)
+    if stopped(world, recipe):
+        kept = {x.id for x in world.content.ingredients if x.kept}
+        return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
+    return put(after, ((recipe.makes, 1),))
+
+
+def makeable(state: State, world: World) -> tuple[Recipe, ...]:
+    """The recipes `Make` would accept now, in data order: the page offers these and no others."""
+    out: list[Recipe] = []
+    for recipe in world.content.recipes:
+        try:
+            make(state, world, Make(recipe.id))
+        except Refused:
+            continue
+        out.append(recipe)
+    return tuple(out)

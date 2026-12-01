@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app import engine
 
-from .play import CASE, VISIT_REAL, Maker, Play, another_save, start
+from .play import CASE, SERVE, Maker, Play, another_save, start
 
 WILF = {"visit": "wilf_eels"}
 SAID_FOR = {"sleep_tea": ("bryony_takes_sleep_tea", "real_problem"), "tonic": ("bryony_takes_tonic", "request"),
@@ -24,7 +24,7 @@ def test_next_moves_the_counter_on_for_no_hours_and_says_nothing(make_client: Ma
     assert body["state"]["counter"]["beat"] == "wilf_eels"
 
 
-@pytest.mark.parametrize("remedy", sorted(SAID_FOR))
+@pytest.mark.parametrize("remedy", ["cordial", "tonic"])
 def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: Maker, remedy: str):
     play = start(make_client)
     result = play.send("serve", {"visit": CASE, "condition": TREATS[remedy], "remedy": remedy}).json()
@@ -34,6 +34,21 @@ def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: M
     assert result["meets"] == meets
     assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING]
     assert result["state"]["counter"]["beat"] == "wilf_eels" and result["state"]["ledger"] == []
+
+
+def test_the_sleep_tea_is_made_in_the_afternoon_then_served_from_the_ledger(make_client: Maker):
+    play = start(make_client)
+    tea = {"visit": CASE, "condition": TREATS["sleep_tea"], "remedy": "sleep_tea"}
+    refused(play, "serve", tea, "not_in_stock")
+    play.send("next")
+    play.send("end_slot")
+    made = play.send("make", {"recipe": "sleep_tea"}).json()
+    assert (made["said"], made["meets"]) == ([], None)
+    result = play.send("serve", tea).json()
+    line, meets = SAID_FOR["sleep_tea"]
+    assert ([said["id"] for said in result["said"]], result["meets"]) == ([line], meets)
+    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 1
+    assert result["state"]["ledger"] == []
 
 
 def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
@@ -96,17 +111,17 @@ def test_a_trade_with_too_few_hours_left_is_refused_and_wilf_stays_at_the_counte
 
 def test_a_served_diagnosis_cannot_be_served_again(make_client: Maker):
     play = start(make_client)
-    play.send("serve", VISIT_REAL)
-    refused(play, "serve", VISIT_REAL, "not_here")
+    play.send("serve", SERVE)
+    refused(play, "serve", SERVE, "not_here")
 
 
 def test_a_refused_serve_may_be_tried_again_with_the_same_log(make_client: Maker):
     play = start(make_client)
     refused(play, "serve", {"visit": CASE, "condition": "gran_tired", "remedy": "cordial"}, "fizzled")
-    assert play.send("serve", VISIT_REAL).status_code == 200
+    assert play.send("serve", SERVE).status_code == 200
 
 
-@pytest.mark.parametrize(("kind", "payload"), [("next", {}), ("serve", VISIT_REAL), ("end_slot", {})])
+@pytest.mark.parametrize(("kind", "payload"), [("next", {}), ("serve", SERVE), ("end_slot", {})])
 def test_a_stale_after_is_409_and_writes_nothing(make_client: Maker, kind: str, payload: Mapping[str, object]):
     play = start(make_client)
     before = play.state().json()
@@ -122,8 +137,8 @@ def test_a_stale_after_is_409_and_writes_nothing(make_client: Maker, kind: str, 
 
 def test_a_retried_serve_that_already_landed_is_stale_not_applied_twice(make_client: Maker):
     play = start(make_client)
-    assert play.send("serve", VISIT_REAL, after=0).status_code == 200
-    again = play.send("serve", VISIT_REAL, after=0)
+    assert play.send("serve", SERVE, after=0).status_code == 200
+    again = play.send("serve", SERVE, after=0)
     assert (again.status_code, again.json()) == (409, {"error": "stale"})
     assert play.state().json()["commands"] == 1
 

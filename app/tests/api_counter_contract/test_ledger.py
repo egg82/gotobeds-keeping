@@ -1,7 +1,7 @@
 """The ledger of open commissions in the state: who and by when, with dates the way the calendar gives them."""
 import json
 
-from .play import CASE, VISIT_REAL, Maker, keys_anywhere, start
+from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 DUE_KEYS = {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed"}
@@ -48,8 +48,8 @@ def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_
     state = play.state().json()
     assert [entry["visit"] for entry in state["ledger"]] == [CASE]
     assert state["counter"] is None
-    served = play.send("serve", VISIT_REAL).json()
-    assert served["meets"] == "real_problem" and served["state"]["ledger"] == []
+    served = play.send("serve", SERVE).json()
+    assert served["meets"] == "request" and served["state"]["ledger"] == []
 
 
 def test_a_commission_past_its_due_day_leaves_the_ledger_and_cannot_be_served(make_client: Maker):
@@ -58,14 +58,14 @@ def test_a_commission_past_its_due_day_leaves_the_ledger_and_cannot_be_served(ma
     while play.state().json()["day"] < 14:
         play.send("end_slot")
     assert play.state().json()["ledger"] == []
-    late = play.send("serve", VISIT_REAL)
+    late = play.send("serve", SERVE)
     assert (late.status_code, late.json()) == (422, {"error": "not_here"})
 
 
 def test_serving_from_the_ledger_closes_it_and_leaves_the_counter_alone(make_client: Maker):
     play = start(make_client)
     play.send("next")
-    served = play.send("serve", VISIT_REAL).json()
+    served = play.send("serve", SERVE).json()
     assert served["state"]["ledger"] == []
     assert served["state"]["counter"]["beat"] == "wilf_eels"
     assert play.state().json()["ledger"] == []
@@ -73,7 +73,7 @@ def test_serving_from_the_ledger_closes_it_and_leaves_the_counter_alone(make_cli
 
 def test_serving_at_the_counter_opens_no_commission(make_client: Maker):
     play = start(make_client)
-    assert play.send("serve", VISIT_REAL).json()["state"]["ledger"] == []
+    assert play.send("serve", SERVE).json()["state"]["ledger"] == []
     assert play.send("next").json()["state"]["ledger"] == []
 
 

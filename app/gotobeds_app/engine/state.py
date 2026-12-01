@@ -33,6 +33,12 @@ class State:
     results: tuple[tuple[str, str], ...] = ()
     """(beat id, result) for every beat concluded, in order: a remedy's `outcome` id, `"traded"`, `"left"`, `"seen"`,
     or `"none"` for a commission whose deadline passed unserved."""
+    stock: tuple[tuple[str, int], ...] = ()
+    """What the shop holds, as (ingredient or counter remedy id, count) pairs sorted by id; an id held 0 times is
+    absent (`stock.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
+
+    def held(self, item: str) -> int:
+        return dict(self.stock).get(item, 0)

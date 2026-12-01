@@ -10,7 +10,8 @@ W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
 CASE = "bryony_gran_tired"
-VISIT_REAL = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+SERVE = {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}
+"""A serve that hands over nothing made, so it lands at the counter on day one's morning."""
 
 
 class Play:

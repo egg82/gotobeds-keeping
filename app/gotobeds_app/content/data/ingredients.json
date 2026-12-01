@@ -6,5 +6,5 @@
   {"id": "comfrey", "name": "Comfrey", "from": [{"kind": "herb_bed"}], "icon": "comfrey", "source": "design"},
   {"id": "sage", "name": "Sage", "from": [{"kind": "herb_bed"}], "icon": "sage", "source": "design"},
   {"id": "angelica", "name": "Angelica", "from": [{"kind": "herb_bed"}], "icon": "angelica", "source": "design"},
-  {"id": "valerian", "name": "Valerian", "from": [{"kind": "herb_bed"}], "icon": "valerian", "source": "design"}
+  {"id": "valerian", "name": "Valerian", "from": [{"kind": "herb_bed"}], "on_hand": 1, "icon": "valerian", "source": "design"}
 ]

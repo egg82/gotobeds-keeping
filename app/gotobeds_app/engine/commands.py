@@ -9,6 +9,7 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
+    Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -49,7 +50,12 @@ class Trade:
     visit: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade
+@dataclass(frozen=True)
+class Make:
+    recipe: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make
 type Payload = dict[str, object]
 
 
@@ -67,6 +73,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "serve", {"visit": visit, "condition": condition, "remedy": remedy}
         case Trade(visit=visit):
             return "trade", {"visit": visit}
+        case Make(recipe=recipe):
+            return "make", {"recipe": recipe}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -110,4 +118,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit"}:
             raise Refused("bad_payload")
         return Trade(_str(payload, "visit"))
+    if kind == "make":
+        if set(payload) != {"recipe"}:
+            raise Refused("bad_payload")
+        return Make(_str(payload, "recipe"))
     raise Refused("unknown_command")

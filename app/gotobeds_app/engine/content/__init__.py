@@ -1,8 +1,8 @@
-"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, counter remedies,
+"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
 lines, visits, scenes and the played days as data, parsed by pure functions into frozen values. Callers import from `gotobeds_app.engine`.
 
-`content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "lines": [...],
-"visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`). Each entry kind also has its own parser,
+`content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
+"lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`). Each entry kind also has its own parser,
 `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -11,9 +11,10 @@ and `reason` one of:
 - `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`,
   except in an enum field, where it is `bad_value`); a bool is not an int.
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
-  its minimum, an empty `on_outcome`, played days not in strictly ascending `day` order.
-- `duplicate_id`: an id repeated within villagers, ingredients, remedies, lines or visits, or a scene id equal to a visit id or
-  an earlier scene id (visits and scenes share one namespace, the beats), reported at the repeat's `id`.
+  its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order.
+- `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines or visits, a scene id equal to a
+  visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
+  ingredient id (the shop's stock counts both by id), reported at the repeat's `id`.
 - `conflicting_fields`: a line has both `text` and `spans`, reported at the line. A line with neither is
   `missing_field` at `lines[i].text`.
 
@@ -27,7 +28,11 @@ ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (de
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id, "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
-remedy:     {"id", "name", "source"}                                 a counter remedy, as a trade's price
+remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "source"}
+            a counter remedy: a trade's price, or what a diagnosis remedy's serve hands over
+recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1, "makes": remedy id,
+             "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,
+             "source"}   unchanged: the shop's line when an input is kept, so nothing is made
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn"}   cue: a portrait beat at this span
@@ -35,7 +40,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
 visit:      {"id", "villager", "kind", "source", ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
-                                                         "line": line id}} (at least 1 entry),
+                                                         "line": line id, "hands_over"?: counter remedy id}}
+                                    (at least 1 entry; hands_over: the serve takes it from stock),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),
                       "wants": [remedy id, ...] (at least 1)
@@ -56,13 +62,17 @@ text. The parsers check shape only; references between kinds, and against the ca
 """
 
 from .error import ContentFormatError
-from .model import Content, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Reply, Scene, Span, Supply, Unplaced, Villager, Visit
+from .model import (
+    Content, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Scene, Span, Supply, Unplaced, Villager,
+    Visit,
+)
 from .parse import KINDS, content_from_data
-from .parse_entries import ingredient_from_data, line_from_data, remedy_from_data, villager_from_data
+from .parse_entries import ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, villager_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Piece", "PlayedDay", "Reply", "Scene", "Span",
-    "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data", "ingredient_from_data",
-    "line_from_data", "remedy_from_data", "scene_from_data", "villager_from_data", "visit_from_data",
+    "KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Piece", "PlayedDay", "Recipe",
+    "Reply", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
+    "villager_from_data", "visit_from_data",
 ]

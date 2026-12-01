@@ -58,5 +58,7 @@ def test_no_pairing_the_table_does_not_list_is_accepted_and_each_listed_pairing_
     for remedy in case["remedies"]:
         for condition_id in remedy["treats"]:
             trial = another_save(play)
+            for kind, payload in (("next", {}), ("end_slot", {}), ("make", {"recipe": "sleep_tea"})):
+                assert trial.send(kind, payload).status_code == 200  # a remedy that must be made is made first
             accepted = trial.send("serve", {"visit": CASE, "condition": condition_id, "remedy": remedy["id"]})
-            assert accepted.status_code == 200 and trial.log == 1
+            assert accepted.status_code == 200 and trial.log == 4
