@@ -1,0 +1,78 @@
+"""Releasing cases for the tests, ported from the minigame mock-up's rings. `first_data()` is its guided First (one hour,
+the lead silencing the feather); `practice_data()` its two-hour practice ring; `maud()` its nine-charm Maud's keeping,
+built directly because the case format stops at seven places (the cord art is cut for two to seven)."""
+import copy
+from typing import Any
+
+from gotobeds_app.minigames.ring.model import Kind
+from gotobeds_app.minigames.ring.unthread import Case, Charm, Subject, case_from_data
+
+RULE = "r"
+
+
+def charm(ident: str, kind: str, **extra: Any) -> dict[str, Any]:
+    return {"id": ident, "name": ident.title(), "kind": kind, "rule": RULE, **extra}
+
+
+SHARED = {"grass": charm("grass", "root"), "feather": charm("feather", "free"), "lead": charm("lead", "lead")}
+
+FIRST: dict[str, Any] = {
+    "id": "first",
+    "charms": [charm("thread", "name", names="supper"), charm("brass", "hold"), SHARED["grass"], SHARED["lead"],
+               SHARED["feather"]],
+    "subjects": [{"id": "supper", "name": "The harvest supper"}],
+    "frees": ["supper"],
+    "hours": 1,
+    "outcome": "supper_freed",
+    "guide": {
+        "steps": [
+            {"act": {"kind": "take", "charm": "lead"}, "lights": [{"kind": "charm", "id": "lead"}, {"kind": "charm", "id": "feather"}],
+             "do": "Pencil the lead token off.", "why": "The feather frees what is named beside it, but the lead is silencing it."},
+            {"act": {"kind": "commit"}, "lights": [{"kind": "subject", "id": "supper"}],
+             "do": "Unthread it.", "why": "The cord closed up and the feather sits beside the thread now. Unthreading does it for real."},
+        ],
+        "walk": ["With the lead off, the feather sat beside the thread that names the supper, and freed it."],
+    },
+}
+
+PRACTICE: dict[str, Any] = {
+    "id": "practice",
+    "charms": [charm("thread", "name", names="day"), charm("brass", "hold"), SHARED["feather"], SHARED["lead"],
+               SHARED["grass"]],
+    "subjects": [{"id": "day", "name": "The practice day"}],
+    "frees": ["day"],
+    "hours": 2,
+    "outcome": "day_freed",
+}
+
+
+def first_data() -> dict[str, Any]:
+    return copy.deepcopy(FIRST)
+
+
+def practice_data() -> dict[str, Any]:
+    return copy.deepcopy(PRACTICE)
+
+
+def first() -> Case:
+    return case_from_data(first_data())
+
+
+def practice() -> Case:
+    return case_from_data(practice_data())
+
+
+def _c(ident: str, kind: Kind, names: str | None = None) -> Charm:
+    return Charm(ident, ident, kind, names, False, RULE)
+
+
+MAUD_CORD = ("ribbon", "abner", "button", "lead", "feather", "grass", "nail", "mother", "stone")
+
+
+def maud() -> Case:
+    """The mock-up's Maud's keeping as Ebba tied it: free the wedding morning, keep the drowning and the flood."""
+    pool = {c.id: c for c in (_c("ribbon", "name", "wed"), _c("abner", "hold"), _c("button", "name", "drown"),
+                              _c("lead", "lead"), _c("feather", "free"), _c("grass", "root"), _c("nail", "name", "drown"),
+                              _c("mother", "hold"), _c("stone", "name", "flood"))}
+    return Case("maud", tuple(pool[i] for i in MAUD_CORD), (Subject("wed", "wed"), Subject("drown", "drown"),
+                Subject("flood", "flood")), ("wed",), 3, "wed_freed", None)

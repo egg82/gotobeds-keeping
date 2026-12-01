@@ -1,0 +1,77 @@
+"""The releasing solver, and the check every authored case runs through in CI (`check_case`).
+
+A *plan* is one order of taking charms off that the rules allow, followed until no further take is allowed (the
+reading is settled, or the hours are spent). A plan *wins* when it releases.
+
+`check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
+else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading the
+cord solves and taking charms off blindly does not, and an hour wasted shows.
+
+1. Every subject starts held: the keeping as it hangs holds all of them. Failure: `start_unheld`.
+2. Solvable: at least one plan wins. Failure: `no_winner`.
+3. No shortcut: the winning share of plans is at most `MAX_WIN_SHARE` (the ring threading's). Failure: `shortcut_guess`.
+4. No hour to spare: `hours` is the fewest charms any winning plan takes off, so a wasted hour leaves the plan short.
+   Failure: `hours_to_spare`.
+5. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
+"""
+from dataclasses import dataclass
+
+from ..solver import MAX_WIN_SHARE
+from .guide import check_guide
+from .model import Case, Plan
+from .rules import reading, start, take
+
+START_UNHELD = "start_unheld"
+NO_WINNER = "no_winner"
+SHORTCUT_GUESS = "shortcut_guess"
+HOURS_TO_SPARE = "hours_to_spare"
+
+
+@dataclass(frozen=True)
+class Check:
+    """What `check_case` measured. `plans` is every plan, as charm ids in the order taken; `winners` those that release;
+    `win_share` winners over plans. `failures` holds the codes above, in that order; empty means the case passes."""
+    plans: tuple[tuple[str, ...], ...]
+    winners: tuple[tuple[str, ...], ...]
+    win_share: float
+    failures: tuple[str, ...]
+
+    @property
+    def ok(self) -> bool:
+        return not self.failures
+
+
+def _grow(case: Case, plan: Plan, out: list[Plan]) -> None:
+    if reading(case, plan).status != "open" or len(plan.taken) >= case.hours:
+        out.append(plan)
+        return
+    for c in case.charms:
+        if c.id not in plan.taken:
+            _grow(case, take(case, plan, c.id), out)
+
+
+def plans(case: Case) -> tuple[tuple[str, ...], ...]:
+    """Every plan of `case`, in the order the cord lists its charms."""
+    out: list[Plan] = []
+    _grow(case, start(case), out)
+    return tuple(p.taken for p in out)
+
+
+def winners(case: Case) -> tuple[tuple[str, ...], ...]:
+    """The plans of `case` that release."""
+    return tuple(p for p in plans(case) if reading(case, Plan(p)).status == "released")
+
+
+def check_case(case: Case) -> Check:
+    """Run the checks (module docstring) on `case`."""
+    every = plans(case)
+    won = tuple(p for p in every if reading(case, Plan(p)).status == "released")
+    share = len(won) / len(every)
+    failures = tuple(code for code, bad in (
+        (START_UNHELD, bool(reading(case, start(case)).fates)),
+        (NO_WINNER, not won),
+        (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
+        (HOURS_TO_SPARE, bool(won) and case.hours > min(len(p) for p in won)),
+    ) if bad)
+    guided = check_guide(case, case.guide) if case.guide is not None else ()
+    return Check(every, won, share, failures + guided)
