@@ -45,7 +45,7 @@ def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
 
 def _picks(data: Any, where: str) -> tuple[Pick, ...]:
     out: list[Pick] = []
-    for i, value in enumerate(listed(data, where, 2)):
+    for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
         p = obj(value, w, ("outcome", "name", "lines"))
         out.append(Pick(text(p["outcome"], at(w, "outcome")), text(p["name"], at(w, "name")),
@@ -67,17 +67,30 @@ def _when(o: Any, where: str) -> When | None:
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
 
 
-def when_from_data(data: Any, here: str) -> When:
-    """A `when`: on a beat's state, a patron's trust band, or a band of the marsh's hold."""
-    w = obj(data, here, ("is",), ("beat", "trust", "hold"))
-    if sum(k in w for k in ("beat", "trust", "hold")) != 1:
+_ON = ("beat", "trust", "hold", "asked")
+
+
+def _condition(data: Any, here: str) -> When:
+    w = obj(data, here, ("is",), _ON)
+    named = [k for k in _ON if k in w]
+    if len(named) != 1:
         raise Fault(here, "conflicting_fields")
     states = texts(w["is"], at(here, "is"), 1)
-    if "trust" in w:
-        return When(None, states, trust=text(w["trust"], at(here, "trust")))
-    if "hold" in w:
-        return When(None, states, hold=text(w["hold"], at(here, "hold")))
-    return When(text(w["beat"], at(here, "beat")), states)
+    on = text(w[named[0]], at(here, named[0]))
+    if named[0] == "beat":
+        return When(on, states)
+    if named[0] == "trust":
+        return When(None, states, trust=on)
+    return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
+
+
+def when_from_data(data: Any, here: str) -> When:
+    """A `when`: one condition (a beat's state, a patron's trust band, a band of the marsh's hold or a villager's
+    asking), or a list of them that must all hold."""
+    if not isinstance(data, list):
+        return _condition(data, here)
+    first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
+    return When(first.beat, first.states, first.trust, first.hold, first.asked, tuple(rest))
 
 
 @faults_as(ContentFormatError)
@@ -105,11 +118,12 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait"))
+    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait", "lets_go"))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
                  source(o, where), _when(o, where),
                  text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
-                 text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None)
+                 text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None,
+                 text(o["lets_go"], at(where, "lets_go")) if "lets_go" in o else None)
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

@@ -1,9 +1,9 @@
-"""The checks on a beat's `when`, on a beat's state, a patron's trust or the marsh's hold (the reasons and their `where` paths:
-`content/__init__.py`)."""
+"""The checks on a beat's `when`, on a beat's state, a patron's trust, the marsh's hold or a villager's asking, each
+condition of a `when` checked alone (the reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
 from .unthreadings import Unthreading
@@ -85,6 +85,25 @@ def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def conditions(when: When | None, where: str) -> Iterator[tuple[str, When]]:
+    """Each condition of `when` with its `where` path: `where` itself for a single condition, `where[j]` in a list."""
+    if when is None:
+        return
+    found = when.conditions
+    yield from ((where if len(found) == 1 else f"{where}[{j}]", c) for j, c in enumerate(found))
+
+
+def asked_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on a villager's asking. Asking can still happen, so a visit may not wait on it (as on trust)."""
+    if all(v.id != when.asked for v in content.villagers):
+        yield Problem(f"{where}.asked", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in ASKED_STATES:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
 def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
     """A `when` on the marsh's hold. Its bands move with the night's work, so a visit may not wait on one, as on trust."""
     bands = HOLD_BANDS.get(when.hold or "")
@@ -103,13 +122,16 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
     gated = [(f"visits[{i}]", v.id, v.when, True) for i, v in enumerate(content.visits)]
     gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
     for w, beat, when, is_visit in gated:
-        if when is not None and when.trust is not None:
-            yield from trust_when(content, f"{w}.when", when, is_visit)
-        if when is not None and when.hold is not None:
-            yield from hold_when(f"{w}.when", when, is_visit)
-        if when is None or when.beat is None or when.beat not in beats:
-            continue
-        can = beat_states(content, threadings, unthreadings, when.beat)
-        yield from (Problem(f"{w}.when.is[{j}]", "unknown_state") for j, x in enumerate(when.states) if x not in can)
-        if is_visit:
-            yield from _visit_when(content, f"{w}.when", beat, when.beat, when.states, can)
+        for at, c in conditions(when, f"{w}.when"):
+            if c.trust is not None:
+                yield from trust_when(content, at, c, is_visit)
+            if c.hold is not None:
+                yield from hold_when(at, c, is_visit)
+            if c.asked is not None:
+                yield from asked_when(content, at, c, is_visit)
+            if c.beat is None or c.beat not in beats:
+                continue
+            can = beat_states(content, threadings, unthreadings, c.beat)
+            yield from (Problem(f"{at}.is[{j}]", "unknown_state") for j, x in enumerate(c.states) if x not in can)
+            if is_visit:
+                yield from _visit_when(content, at, beat, c.beat, c.states, can)

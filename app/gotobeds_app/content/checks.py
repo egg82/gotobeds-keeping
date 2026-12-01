@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import Calendar, Content, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
+from .when_checks import conditions
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
@@ -53,14 +54,16 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-    yield from (Problem(f"visits[{i}].when.beat", "unknown_id") for i, v in enumerate(content.visits)
-                if v.when is not None and v.when.trust is None and v.when.beat not in beats)
+    yield from (Problem(f"{at}.beat", "unknown_id") for i, v in enumerate(content.visits)
+                for at, c in conditions(v.when, f"visits[{i}].when") if c.beat is not None and c.beat not in beats)
     marks = events | {f.id for f in calendar.feasts}
     for i, s in enumerate(content.scenes):
         yield from (Problem(f"scenes[{i}].cast[{j}]", "unknown_id") for j, x in enumerate(s.cast) if x not in villagers)
         yield from (Problem(f"scenes[{i}].lines[{j}]", "unknown_id") for j, x in enumerate(s.lines) if x not in lines)
-        if s.when is not None and s.when.trust is None and s.when.beat not in beats:
-            yield Problem(f"scenes[{i}].when.beat", "unknown_id")
+        yield from (Problem(f"{at}.beat", "unknown_id") for at, c in conditions(s.when, f"scenes[{i}].when")
+                    if c.beat is not None and c.beat not in beats)
+        if s.lets_go is not None and not any(x in holders.get(s.lets_go, ()) for x in s.cast):
+            yield Problem(f"scenes[{i}].lets_go", "unknown_id" if s.lets_go not in holders else "not_a_holder")
         if s.guides_make is not None and s.guides_make not in {r.id for r in content.recipes}:
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         if s.offers_wait is not None and s.offers_wait not in marks:
@@ -127,7 +130,8 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     picked = [p.outcome for p in v.picks]
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
-    yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_works") for k, r in v.on_outcome.items() if r.works is None)
+    yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
+                if r.works is None and r.releases is None)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:

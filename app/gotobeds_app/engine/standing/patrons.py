@@ -14,7 +14,8 @@ is stored: every fall goes through `_move`, so trust that has reached `BOND` sta
 
 Who asked (story bible, "Never asked, never owed"): when the shop promises a keeping, the reply's `asker` is recorded
 on `State.asked` with the ring. A villager who never asked for one is untied, which later beats read through
-`never_asked`; the shopkeeper asking in their place (`"shop"`) leaves them so."""
+`never_asked`, and a `when` on `asked` through `asking`; the shopkeeper asking in their place (`"shop"`) leaves
+them so."""
 
 from dataclasses import replace
 
@@ -66,6 +67,15 @@ def record_asker(state: State, ring: str, asker: str) -> State:
 def never_asked(state: State, villager: str) -> bool:
     """`villager` has asked for no keeping the shop promised."""
     return all(asker != villager for _, asker in state.asked)
+
+
+ASKED_STATES = ("never", "asked")
+"""Where a villager stands for a `when` on `asked`: `"never"` while `never_asked`, else `"asked"`."""
+
+
+def asking(state: State, villager: str) -> str:
+    """`villager`'s state among `ASKED_STATES`."""
+    return "never" if never_asked(state, villager) else "asked"
 
 
 def broken(state: State, world: World, visit: Visit) -> State:

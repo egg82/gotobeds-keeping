@@ -217,7 +217,7 @@ from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
 from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
-from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
+from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
@@ -248,7 +248,7 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band",
+    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",

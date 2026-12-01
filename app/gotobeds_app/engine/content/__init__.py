@@ -78,18 +78,22 @@ visit:      {"id", "villager", "kind", "source", ...}
                       "wants": [remedy id, ...] (at least 1)
   kind "ask":       + "opening": [line id, ...] (at least 1; said before the picks, the asking not yet finished),
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
-                               2; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
-                               `outcome`, "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
+                               1; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
+                               `outcome` (each promising a keeping or a releasing), "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
                                diagnosis's
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
                       (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
                       "spread" | "stuck", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
-                      stands in one of these bands: `marsh/hold.py`); exactly one of `beat`, `trust` and `hold`, else
-                      `conflicting_fields` at `when`,
+                      stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
+                      "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
+                      promised); exactly one of `beat`, `trust`, `hold` and `asked`, else `conflicting_fields` at
+                      `when`; or a list of these (at least 1), holding only while every one does, each reported at
+                      `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
-             "offers_wait"?: feast or event id (the scene offers waiting for it)}
+             "offers_wait"?: feast or event id (the scene offers waiting for it),
+             "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}

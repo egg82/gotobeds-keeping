@@ -1,6 +1,6 @@
 """Ask visits in content: a patron asking outright for a keeping, with picks before the asking is finished. The format
-parses at its paths, every pick has its reply and every reply promises a keeping, and a promised keeping always names
-who asked for it."""
+parses at its paths, every pick has its reply and every reply promises night work (a keeping or a releasing), and a
+promised keeping always names who asked for it."""
 import copy
 from typing import Any
 
@@ -38,7 +38,7 @@ def test_an_ask_visit_parses_with_its_picks_in_order_and_each_asker() -> None:
 
 
 @pytest.mark.parametrize(("path", "value", "where", "reason"), [
-    (("visits", 2, "picks"), [ASK["picks"][0]], "visits[2].picks", "bad_value"),
+    (("visits", 2, "picks"), [], "visits[2].picks", "bad_value"),
     (("visits", 2, "picks"), [ASK["picks"][0], ASK["picks"][0]], "visits[2].picks", "bad_value"),
     (("visits", 2, "picks", 0, "lines"), [], "visits[2].picks[0].lines", "bad_value"),
     (("visits", 2, "picks", 0, "extra"), 1, "visits[2].picks[0].extra", "unknown_field"),
@@ -67,7 +67,17 @@ def test_each_pick_has_a_reply_and_each_reply_a_pick_and_a_keeping() -> None:
     del replies["o_mine"]
     assert [(w, r) for w, r, _ in listing(d)] == [
         ("visits[2].on_outcome", "missing_outcome"), ("visits[2].on_outcome.o_stray", "unknown_outcome"),
-        ("visits[2].on_outcome.o_stray.works", "ask_without_works")]
+        ("visits[2].on_outcome.o_stray.works", "ask_without_work")]
+
+
+def test_an_ask_may_have_one_pick_and_owe_a_releasing_instead() -> None:
+    d = with_ask()
+    ask = entry(d, "visits", "ann_asks")
+    ask["picks"] = ask["picks"][:1]
+    ask["on_outcome"] = {"o_hers": {"meets": "request", "line": "ann_tea", "releases": "rel_a"}}
+    visit = next(v for v in content(d).visits if v.id == "ann_asks")
+    assert [p.outcome for p in visit.picks] == ["o_hers"] and visit.on_outcome["o_hers"].releases == "rel_a"
+    assert [(w, r) for w, r, _ in listing(d) if w.startswith("visits[2]")] == []
 
 
 def test_a_promised_keeping_names_its_asker_and_only_a_keeping_does() -> None:
