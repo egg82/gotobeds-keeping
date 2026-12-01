@@ -5,9 +5,11 @@ off the wall instead of remembering it.
 A visit's `hangs` rings go on the wall as the visit leaves the counter (served, let go, or let go with the slot), due
 on the first day on or after that day that is the ring's `due` date, held by the ring's content `holders`. A ring hung
 this way was paid for by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like
-any other. A renewal makes the ring due the next time its date comes round after today: tied on or after the due day,
-that is a year on; tied before it, it is the day the ring was already due, so an early renewal changes nothing on the
-wall and its years buy nothing (docs/decisions.md, "What the workings cost, and why each cost bites").
+any other. A ring the shopkeeper threads fresh is paid a year at a time from that night: it falls due on the night's
+date a year on (1 March for a ring tied on 29 February), whatever it was asked for (story bible, Magic rules, "The
+worker pays"). A renewal makes the ring due the next time its own date comes round after today: tied on or after the
+due day, that is a year on; tied before it, it is the day the ring was already due, so an early renewal changes nothing
+on the wall and its years buy nothing (docs/decisions.md, "What the workings cost, and why each cost bites").
 
 From its due day the ring hangs slack, and it holds slack through `holds_through`, `SLACK_DAYS` days in all; on entering
 any later day unrenewed it gives way (`give_way`): it leaves the wall and `State.released` records it `"lapsed"`. A
@@ -61,16 +63,23 @@ def hang(state: State, world: World, visit: Visit) -> State:
     return replace(state, wall=(*state.wall, *added)) if added else state
 
 
+def _date(world: World, day: int) -> tuple[int, int]:
+    """Game day `day` as a (month, day) that comes round every year: 29 February reads as 1 March."""
+    on = world.calendar.date_of(day)
+    return (3, 1) if (on.month, on.day) == (2, 29) else (on.month, on.day)
+
+
 def renew(state: State, world: World, ring_id: str) -> State:
-    """`state` after the ring is tied again tonight: hung if it was not on the wall, due when its date next comes round.
-    Its holders stay as they were; a ring tied fresh is held by its content `holders`."""
+    """`state` after the ring is tied tonight. Tied fresh, it is hung due on tonight's date a year on, held by its content
+    `holders`; tied again, it is due when its own date next comes round, its holders as they were."""
     ring = ring_of(world, ring_id)
-    if ring.due is None:
+    if ring.calling_back:
         raise Refused("no_renewal")
     current = hung(state, ring_id)
-    due = world.calendar.next_on(state.day + 1, *ring.due)
     if current is None:
+        due = world.calendar.next_on(state.day + 1, *_date(world, state.day))
         return replace(state, wall=(*state.wall, Hung(ring_id, due, ring.holders)))
+    due = state.day if current.due is None else world.calendar.next_on(state.day + 1, *_date(world, current.due))
     return replace(state, wall=tuple(replace(h, due=due) if h is current else h for h in state.wall))
 
 

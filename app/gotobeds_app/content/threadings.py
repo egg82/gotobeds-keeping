@@ -34,7 +34,9 @@ def check_rings(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[
     """`unknown_id` at `rings[i].threading` for each ring whose threading case is not in `threadings`. A `calling_back`
     ring is held by the water: `calling_back_dated` at `rings[i].due` or `calling_back_threaded` at
     `rings[i].threading` when it carries either, and `works_calling_back` at `visits[i].on_outcome.<k>.works` for a reply
-    working it. Any other ring needs both: `missing_due`, `missing_threading`."""
+    working it. Any other ring needs a threading (`missing_threading`); its `due` comes with it only when a visit
+    `hangs` it, worked before the shop had it (`missing_due`), and never when the shop is the first to tie it, since a
+    ring is dated by the night it is threaded (`dated_unhung`)."""
     return tuple(_ring_problems(content, threadings))
 
 
@@ -48,8 +50,11 @@ def _ring_problems(content: Content, threadings: Mapping[str, ring.Case]) -> Ite
             if r.threading is not None:
                 yield Problem(f"rings[{i}].threading", "calling_back_threaded")
         else:
-            if r.due is None:
+            hung = any(r.id in v.hangs for v in content.visits)
+            if hung and r.due is None:
                 yield Problem(f"rings[{i}].due", "missing_due")
+            elif not hung and r.due is not None:
+                yield Problem(f"rings[{i}].due", "dated_unhung")
             if r.threading is None:
                 yield Problem(f"rings[{i}].threading", "missing_threading")
     held = {r.id for r in content.rings if r.calling_back}

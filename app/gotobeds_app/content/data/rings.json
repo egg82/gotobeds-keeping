@@ -1,9 +1,9 @@
 [
   {"id": "kit", "name": "Kit's keeping", "villager": "wat", "threading": "kit_keeping", "due": "09-29", "holders": ["wat"], "source": "design"},
-  {"id": "gran", "name": "Gran's keeping", "villager": "bryony", "threading": "gran_keeping", "due": "03-24", "holders": ["bryony"], "source": "design"},
+  {"id": "gran", "name": "Gran's keeping", "villager": "bryony", "threading": "gran_keeping", "holders": ["bryony"], "source": "design"},
   {"id": "sedge_ferry", "name": "The ferryman's keeping", "villager": "wat", "threading": "ferry_keeping", "due": "03-15", "holders": ["wat"], "source": "draft"},
   {"id": "sedge_alms", "name": "The almswoman's keeping", "villager": "wat", "threading": "alms_keeping", "due": "03-17", "holders": ["wat"], "source": "draft"},
   {"id": "sedge_girl", "name": "The miller's girl's keeping", "villager": "wat", "threading": "girl_keeping", "due": "03-19", "holders": ["wat"], "source": "draft"},
   {"id": "maud", "name": "Maud's keeping", "villager": "abner", "calling_back": true, "holders": ["abner"], "source": "design"},
-  {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "threading": "cottage_keeping", "due": "04-16", "holders": ["bryony"], "source": "bible"}
+  {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"}
 ]
