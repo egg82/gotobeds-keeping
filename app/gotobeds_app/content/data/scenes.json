@@ -12,5 +12,8 @@
   {"id": "bryony_says_we", "cast": ["bryony"], "lines": ["bryony_walks_you_back", "bryony_we_stay_shut"], "when": {"trust": "bryony", "is": ["close"]}, "source": "bible"},
   {"id": "bryony_jory_gossip", "cast": ["bryony"], "lines": ["bryony_black_ribbon", "lettice_jory_recalled", "bryony_wedding_night"], "source": "bible"},
   {"id": "wilf_eels_dead", "cast": ["wilf"], "lines": ["wilf_pail_quiet", "wilf_eels_died", "wilf_sorry_eels"], "when": {"beat": "abner_maud_sleep", "is": ["maud_sleeps"]}, "source": "bible"},
-  {"id": "wilf_eels_still", "cast": ["wilf"], "lines": ["wilf_pail_lid", "wilf_eels_going"], "when": {"beat": "abner_maud_sleep", "is": ["none", "abner_sleep_tea", "abner_tonic"]}, "source": "design"}
+  {"id": "wilf_eels_still", "cast": ["wilf"], "lines": ["wilf_pail_lid", "wilf_eels_going"], "when": {"beat": "abner_maud_sleep", "is": ["none", "abner_sleep_tea", "abner_tonic"]}, "source": "design"},
+  {"id": "bryony_lets_cottage_go", "cast": ["bryony"], "lines": ["bryony_after_funeral", "bryony_lets_cottage_go", "cottage_ring_off"], "when": {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}, "lets_go": "cottage", "source": "bible"},
+  {"id": "bryony_offers_sundew", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_offers_sundew_way"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["never"]}], "source": "bible"},
+  {"id": "bryony_asks_seventeen", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_eighteen_soon", "bryony_keep_me"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["asked"]}], "source": "bible"}
 ]

@@ -98,5 +98,6 @@
     "subjects": [{"id": "girl", "name": "The miller's girl"}],
     "goal": "girl",
     "holds": {"fast": "girl_kept"}
-  }
+  },
+  {"id": "cottage_keeping", "places": 4, "charms": [{"id": "key", "name": "Gran's door key", "kind": "name", "names": "cottage", "rule": "Names the cottage to the charms beside it."}, {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."}, {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."}, {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}], "subjects": [{"id": "cottage", "name": "the cottage"}], "goal": "cottage", "holds": {"fast": "cottage_kept"}}
 ]

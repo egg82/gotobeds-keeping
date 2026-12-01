@@ -87,5 +87,6 @@
         "The grass woke beside the ribbon and rooted Maud, so the rings still hold her and her days."
       ]
     }
-  }
+  },
+  {"id": "gran_undone", "ring": "gran", "charms": [{"id": "button", "name": "Gran's button", "kind": "name", "names": "gran", "rule": "Names Gran to the charms beside it."}, {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."}, {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}, {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."}], "subjects": [{"id": "gran", "name": "Gran"}], "frees": ["gran"], "hours": 1, "outcome": "gran_freed"}
 ]

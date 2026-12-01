@@ -4,5 +4,6 @@
   {"id": "josiah", "name": "Josiah Thurlow", "role": "regular", "portrait": "josiah", "source": "bible"},
   {"id": "wat", "name": "Wat Fenner", "role": "patron", "source": "bible"},
   {"id": "lettice", "name": "Lettice Crane", "role": "patron", "portrait": "lettice", "source": "bible"},
-  {"id": "abner", "name": "Abner Thew", "role": "patron", "portrait": "abner", "source": "bible"}
+  {"id": "abner", "name": "Abner Thew", "role": "patron", "portrait": "abner", "source": "bible"},
+  {"id": "nan", "name": "Nan Teale", "role": "regular", "portrait": "nan", "source": "bible"}
 ]
