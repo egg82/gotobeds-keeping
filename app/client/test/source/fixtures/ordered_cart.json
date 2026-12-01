@@ -52,6 +52,7 @@
     },
     "works": null,
     "releases": null,
+    "calls": null,
     "handable": false,
     "terms": [],
     "taken": null
@@ -338,6 +339,7 @@
   "wall": [],
   "night_work": [],
   "release_work": [],
+  "call_work": [],
   "stay_up": null,
   "trust": [
    {

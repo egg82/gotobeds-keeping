@@ -1,11 +1,13 @@
 """The minigames' cases, read-only: a diagnosis table as the grimoire shows it, never what is true of the customer, and a
-ring threading or releasing case as the page plays it, never which rings hold or which plans release."""
+ring threading, releasing or calling case as the page plays it, never which rings hold, which plans release or which
+bottles call."""
 
 from fastapi import APIRouter
 from pydantic import BaseModel
 
 from ..saves.interface import NotFound
 from .errors import ErrorBody
+from .views.bottle import BottleView, bottle_view
 from .session import Account, Svc
 
 router = APIRouter(prefix="/api", tags=["play"])
@@ -119,6 +121,14 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
                         why=s.why) for s in table.steps])
+
+
+@router.get("/callings/{case_id}", response_model=BottleView, responses={404: {"model": ErrorBody}})
+def get_calling(case_id: str, account: Account, svc: Svc) -> BottleView:
+    table = svc.bottles.get(case_id)
+    if account is None or table is None:
+        raise NotFound()
+    return bottle_view(table)
 
 
 class UnthreadingView(BaseModel):

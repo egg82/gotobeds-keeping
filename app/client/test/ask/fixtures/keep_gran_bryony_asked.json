@@ -117,6 +117,7 @@
     "owes": null,
     "works": "gran",
     "releases": null,
+    "calls": null,
     "handable": false,
     "terms": [],
     "taken": null
@@ -301,6 +302,7 @@
    }
   ],
   "release_work": [],
+  "call_work": [],
   "stay_up": null,
   "trust": [
    {

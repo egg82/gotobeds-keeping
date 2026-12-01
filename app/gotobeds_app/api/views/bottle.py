@@ -1,0 +1,104 @@
+"""The witch bottle as the play routes show it: a calling case as the page plays it, never which bottles call, and a
+commission owed a calling back with its seal preview."""
+
+from pydantic import BaseModel
+
+from ... import engine
+from ...content.callings import BottleTable
+from ..day_views import DayView, day_view
+
+
+class BottleItemView(BaseModel):
+    id: str
+    name: str
+    kind: str
+    """"call", "narrow", "turn_back", "gentle", "reach" or "block": what the item does to the layer beneath it."""
+    calls: list[str]
+    """For a `call` or `narrow`, the subject ids it reaches; empty otherwise."""
+    ingredient: str | None
+    """The stock item a sealed bottle uses up for this layer (the sundew), or None: sealing without it held is refused."""
+    rule: str
+    """The item's one shown line."""
+
+
+class BottleSubjectView(BaseModel):
+    id: str
+    name: str
+    living: bool
+    """A `turn_back` layer turns the living back."""
+    fen: bool
+    """Taken in the fen: a call reaches them only with a `reach` layer beneath it."""
+
+
+class BottlePieceView(BaseModel):
+    kind: str
+    """"item" or "subject"."""
+    id: str
+
+
+class BottleStepView(BaseModel):
+    """One guided step: only `act` is allowed while it is current."""
+
+    act: str
+    """"add" (put `item` in as the top layer) or "seal"."""
+    item: str | None
+    lights: list[BottlePieceView]
+    do: str
+    why: str
+    """The rule that makes the step necessary."""
+
+
+class BottleView(BaseModel):
+    """A calling back to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
+    that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command sends the item ids bottom
+    first. It carries no answer: which bottles call, and what each would lead to, stay on the server."""
+
+    id: str
+    items: list[BottleItemView]
+    subjects: list[BottleSubjectView]
+    comes: list[str]
+    gentle: bool
+    layers: int
+    guide: list[BottleStepView]
+    """The guide, in order; empty when the case has none. With no "seal" step it is a teach: once its layers are in,
+    the player plays alone."""
+    walk: list[str]
+
+
+def bottle_view(table: BottleTable) -> BottleView:
+    return BottleView(
+        id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, walk=list(table.walk),
+        items=[BottleItemView(id=i.id, name=i.name, kind=i.kind, calls=list(i.calls), ingredient=i.ingredient, rule=i.rule)
+               for i in table.items],
+        subjects=[BottleSubjectView(id=s.id, name=s.name, living=s.living, fen=s.fen) for s in table.subjects],
+        guide=[BottleStepView(act=s.act, item=s.item, lights=[BottlePieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
+                              why=s.why) for s in table.steps])
+
+
+class CallWorkView(BaseModel):
+    """A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."""
+
+    visit: str
+    """What `call_back` names as `visit`."""
+    calling: str
+    """The calling case to play, for `GET /api/callings/{case_id}`."""
+    ring: str
+    """The ring a calling back hangs on the wall, with no due date: the water holds it."""
+    due: DayView
+    """The last day it may be done."""
+    hours: int
+    """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
+    years: int
+    """Years sealing it costs the shopkeeper, paid only by a bottle that calls; exactly what it costs."""
+    workable: bool
+    """`call_back` would be accepted now with a bottle that calls: it is night and the night has the hours."""
+    sticks_mark: bool | None
+    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
+    None when no reading comes."""
+
+
+def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
+    return [CallWorkView(visit=w.visit, calling=w.calling, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
+                         hours=w.hours, years=w.years, workable=w.refused is None,
+                         sticks_mark=engine.sticks_next(state, world.calendar, 1))
+            for w in engine.call_work(state, world)]

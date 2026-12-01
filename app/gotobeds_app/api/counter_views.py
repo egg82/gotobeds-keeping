@@ -92,8 +92,10 @@ class LedgerView(BaseModel):
     works: str | None
     """The ring promised a threading at its diagnosis (a `wall` ring id), done by `thread` at night; None otherwise."""
     releases: str | None
-    """The releasing promised at its diagnosis (an unthreading case id), done by `unthread` at night; None otherwise.
-    With `owes` and `works` also None, the commission is undiagnosed (servable)."""
+    """The releasing promised at its diagnosis (an unthreading case id), done by `unthread` at night; None otherwise."""
+    calls: str | None
+    """The calling back promised at its diagnosis (a calling case id), done by `call_back` at night; None otherwise.
+    With `owes`, `works` and `releases` also None, the commission is undiagnosed (servable)."""
     handable: bool
     """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
     terms: list[TermView]
@@ -187,9 +189,9 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     if owed is not None and owed.owes is not None:
         owes = CounterRemedyView(id=owed.owes, name=next(r.name for r in world.content.remedies if r.id == owed.owes))
     entry = next((o for o in state.ledger if o.visit == visit_id), None)
-    works, releases = (None, None) if entry is None else (entry.works, entry.releases)
+    works, releases, calls = (None, None, None) if entry is None else (entry.works, entry.releases, entry.calls)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due)),
-                      owes=owes, works=works, releases=releases,
+                      owes=owes, works=works, releases=releases, calls=calls,
                       handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id))
@@ -202,11 +204,11 @@ def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
-    the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread` or `unthread` did; a `serve` that leaves
+    the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread` or `call_back` did; a `serve` that leaves
     the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
-    if isinstance(command, engine.Thread | engine.Unthread):
+    if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack):
         entry = next(o for o in before.ledger if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
         return [line_view(world.content, reply.line, after)], reply.meets
