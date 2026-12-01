@@ -7,7 +7,7 @@ from tests.sim_contract.lib import library
 SEEDS = (1, 2, 3)
 
 
-@pytest.mark.parametrize("player", ["random", "diligent"])
+@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 @pytest.mark.parametrize("seed", SEEDS)
 def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: str):
     run = play(library(), seed, player, target_day(library()))
@@ -21,6 +21,14 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", target_day(library()))
     assert run.readout.diagnoses == 2 and run.readout.lapsed == 0  # Bryony's and Wat's
     assert (run.readout.makes, run.readout.hand_overs) == (1, 1)  # the sleep tea, made and handed over
+
+
+def test_wats_visit_is_played_both_ways_with_nothing_broken():
+    """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
+    told, renewed = (play(library(), 1, player, target_day(library())) for player in ("diligent", "obliging"))
+    assert told.failures == renewed.failures == ()
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and told.state.keepings == 0
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and renewed.state.keepings == 1
 
 
 def test_a_seed_plays_the_same_every_time():
@@ -46,4 +54,4 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     out = capsys.readouterr().out
     for event in ("sim.not_checked", "sim.day", "sim.run", "sim.done"):
         assert f"event={event}" in out
-    assert out.count("event=sim.run") == 2 and "minutes=" in out
+    assert out.count("event=sim.run") == 3 and "minutes=" in out

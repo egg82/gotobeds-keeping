@@ -57,7 +57,7 @@ def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken()
     assert LATER in reached and reached.isdisjoint(range(8, LATER))
 
 
-@pytest.mark.parametrize("player", ["random", "diligent"])
+@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 def test_random_and_diligent_play_over_the_skip_keep_every_invariant(player: str) -> None:
     for seed in range(1, 4):
         assert play(library(), seed, player, LATER + 1).failures == ()

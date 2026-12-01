@@ -11,6 +11,7 @@ NO_SOFTLOCK = "no_softlock"
 REPLAY = "replay"
 MAKE_SHOWN = "make_shown"
 CHAPTER_SKIP = "chapter_skip"
+NIGHT_WORK_SHOWN = "night_work_shown"
 
 NOT_CHECKED: dict[str, str] = {
     "ingredient_window": "there is no supply calendar yet, so no ingredient has a window to arrive in",

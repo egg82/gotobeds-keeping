@@ -3,7 +3,7 @@
 import logging
 
 from .. import logs
-from gotobeds_app.engine import Command, to_wire
+from gotobeds_app.engine import Command, to_wire, years_spent
 
 from .run import Failure, Run
 from .violation import NOT_CHECKED
@@ -34,6 +34,7 @@ def print_run(run: Run) -> None:
         logs.info(LOG, "sim.day", seed=run.seed, player=run.player, day=day, **{k: v for k, v in sorted(out.beats[day].items())})
     logs.info(LOG, "sim.run", seed=run.seed, player=run.player, target_day=run.target_day, final_day=run.state.day,
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
-              makes=out.makes, hand_overs=out.hand_overs, lapsed=out.lapsed, minutes=out.minutes, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
+              makes=out.makes, hand_overs=out.hand_overs, threadings=out.threadings, years=years_spent(run.state),
+              lapsed=out.lapsed, minutes=out.minutes, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:
         print_failure(failure)

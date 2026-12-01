@@ -1,9 +1,12 @@
 """One command attempted, with every invariant its preview carries checked against what the engine then did."""
 
-from gotobeds_app.engine import Command, EndSlot, Make, Refused, State, WaitFor, World, apply, makeable, preview_end_slot, waitable
+from gotobeds_app.engine import (
+    Command, EndSlot, Make, Refused, State, Thread, WaitFor, World, apply, makeable, preview_end_slot, waitable,
+)
 
 from .dates import check_end_slot_date, check_wait_dates
 from .making import check_make
+from .night import attempt_thread
 from .previews import check_end_slot, check_wait
 from .skip import check_skip
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
@@ -55,7 +58,8 @@ def _make(state: State, command: Make, world: World) -> tuple[State | None, list
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
-    the recipe `makeable` listed; an `EndSlot` that skips days against the chapter skip's rules too."""
+    the recipe `makeable` listed; a `Thread` against the night's work `night_work` listed; an `EndSlot` that skips days
+    against the chapter skip's rules too."""
     match command:
         case EndSlot():
             return _end_slot(state, world)
@@ -63,6 +67,8 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
             return _wait_for(state, command, world)
         case Make():
             return _make(state, command, world)
+        case Thread():
+            return attempt_thread(state, command, world)
         case _:
             return _plain(state, command, world)
 
