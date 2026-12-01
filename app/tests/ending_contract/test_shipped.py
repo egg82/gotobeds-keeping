@@ -4,7 +4,7 @@ turned down, are echoed that morning; and the simulator's ending check goes red 
 from dataclasses import replace
 from functools import cache
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import (Decline, EndSlot, Name, Next, Reached, State, World, apply, counter, ending, fix,
                                  new_game)
 from gotobeds_app.sim.story.endings import broken_rule, check_ending
@@ -16,7 +16,7 @@ KEPT = ("bryony_gran_tired", "bryony_sleep_tea")
 
 @cache
 def _world() -> World:
-    return load_content().world()
+    return shipped().world()
 
 
 def _walk(decline: frozenset[str] = frozenset()) -> State:

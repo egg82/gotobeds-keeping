@@ -1,10 +1,10 @@
 """Who writes each name on Ebba's list as shipped (design rulings on #94): the beat where each patron lets go without
 forgetting; Wat's when he lets Kit go, released at his third visit or given an easy end at his fourth. And Amos says
 what Ebba meant, once."""
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import When
 
-LIB = load_content()
+LIB = shipped()
 
 
 def test_each_name_is_written_by_the_beats_where_that_patron_lets_go() -> None:

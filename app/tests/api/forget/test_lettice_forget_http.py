@@ -2,11 +2,11 @@
 reaches her fourth ask on day 41, the night's listing names the label the burn will blank, and once the bundle burns
 that recipe shows on the mortar sheet as a blank label and the costs count the memory spent."""
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from tests.api.seeded import seed
 from tests.api.test_make_http import Maker, Save
 
-WORLD = load_content().world()
+WORLD = shipped().world()
 
 
 def _to_her_ask(state: engine.State) -> engine.Command | None:

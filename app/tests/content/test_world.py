@@ -2,9 +2,9 @@
 import pytest
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 CASE = WORLD.cases["bryony_gran_tired"]
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from gotobeds_app.api.views.bottle import bottle_view
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.callings import bottle_table_of
 from gotobeds_app.minigames.bottle import Call, Case, Plan, reading
 from tests.minigames.bottle.sample import first, lettice
@@ -33,7 +33,7 @@ def readings_of(case: Case) -> list[dict[str, Any]]:
 
 
 def generated() -> list[dict[str, Any]]:
-    cases = (first(), lettice(), load_content().callings["wat_browband"].case)
+    cases = (first(), lettice(), shipped().callings["wat_browband"].case)
     return [{"table": bottle_view(bottle_table_of(c)).model_dump(), "readings": readings_of(c)} for c in cases]
 
 

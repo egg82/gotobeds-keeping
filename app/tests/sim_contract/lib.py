@@ -3,13 +3,14 @@
 from dataclasses import replace
 from functools import cache
 
-from gotobeds_app.content import Library, load_content
+from gotobeds_app.content import Library
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import Days, World
 
 
 @cache
 def library() -> Library:
-    return load_content()
+    return shipped()
 
 
 def day_one_world() -> World:

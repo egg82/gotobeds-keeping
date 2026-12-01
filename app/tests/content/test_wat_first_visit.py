@@ -1,14 +1,14 @@
 """Wat's first visit as shipped (story bible, "Wat Fenner", visit 1): he asks for Kit's keeping renewed, the chart shows
 the knot tight until Michaelmas and a boy who wants it to stop, and both answers play: renew anyway and thread the ring
 at night for the years, or tell him what the chart showed."""
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     EndSlot, Serve, State, Thread, World, apply, counter, is_due, new_game, night_work, trust, years_spent,
 )
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring import Place
 
-LIB = load_content()
+LIB = shipped()
 VISIT = "wat_kit_renewal"
 
 

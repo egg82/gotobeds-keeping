@@ -5,10 +5,10 @@ from collections.abc import Callable
 from dataclasses import replace
 
 from gotobeds_app import engine
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case
 
-LIB = load_content()
+LIB = shipped()
 WORLD = LIB.world()
 COATS = ("lettice_coat", "lettice_coat_held")
 

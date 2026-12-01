@@ -2,7 +2,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import World, keepings_paid, when_of
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, FIGURE_UNSTEERED
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
@@ -75,16 +75,18 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    """The Assessor's ride-along scenes and the reports of Ebba's post go unchecked, named once a branch check runs in this process
-    (`branch_contract/test_sim.py`); and a calling back's sundew check takes the forager's price as paid
+    """The Assessor's ride-along scenes, the reports of Ebba's post and the beats waiting on an ending go unchecked, named
+    once a branch check that meets them runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the forager's price as paid
     (`sim/deadlines.py`), named on import."""
-    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, CALLING_WANTS}
+    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, ENDING_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
                                                            monkeypatch: pytest.MonkeyPatch):
-    """Branches are checked one per test in `branch_contract/test_sim.py`; here one stands in, to keep under the ceiling."""
+    """One branch stands in for the full sweep, to keep under the ceiling (`branch_contract/test_sim.py` checks one per
+    class). The stand-in takes the library alone, so a filter passed to `check_branches` here, which would drop branches
+    from the nightly simulator, goes red."""
     def one_branch(lib: Library) -> tuple[Branch, ...]:
         return check_branches(lib, frozenset({"bryony_slept"}))
 

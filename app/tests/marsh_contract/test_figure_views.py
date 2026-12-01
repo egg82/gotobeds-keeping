@@ -3,7 +3,7 @@
 from gotobeds_app import engine
 from gotobeds_app.api.play_views import preview_view
 from gotobeds_app.api.time_views import end_slot_view
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 
 AT_STEP = "ebba_step_passing"
 
@@ -11,7 +11,7 @@ AT_STEP = "ebba_step_passing"
 def _world_and_night() -> tuple[engine.World, engine.State]:
     """The shipped world and an empty-ledger night on an unplayed day with the next played day more than a day on, with
     Ebba already at the back step: the night's end skips."""
-    lib = load_content()
+    lib = shipped()
     played = [d.day for d in lib.content.days.played]
     night = next(a + 1 for a, b in zip(played, played[1:]) if b - a >= 3)
     workings = tuple((0, "forgetting") for _ in range(14))

@@ -3,7 +3,7 @@ the day it resolves to, and every beat id a row names in backticks is placed on 
 import re
 from pathlib import Path
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped as shipped_library
 
 YEAR = Path(__file__).resolve().parents[3] / "docs" / "year.md"
 ROW = re.compile(r"^\| (\d+) \|[^|]*\|([^|]*)\|", re.MULTILINE)
@@ -25,7 +25,7 @@ def problems(text: str, placed: dict[str, int], visits: set[str]) -> list[str]:
 
 
 def shipped() -> tuple[dict[str, int], set[str]]:
-    content = load_content().content
+    content = shipped_library().content
     placed = {b: d.day for d in content.days.played for beats in d.beats.values() for b in beats}
     return placed, {v.id for v in content.visits} & set(placed)
 

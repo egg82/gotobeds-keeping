@@ -5,11 +5,11 @@ from functools import cache
 
 import pytest
 
-from gotobeds_app.content import load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.engine import EndSlot, Refused, Serve, State, Terms, World, apply, counter, new_game, terms_offered
 from gotobeds_app.sim.branches.trust import trust_aims
 
-LIB = load_content()
+LIB = shipped()
 SEDGE = "wat_sedge_rings"
 
 

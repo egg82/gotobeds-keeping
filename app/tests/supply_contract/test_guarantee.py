@@ -5,7 +5,8 @@ import datetime as dt
 import random
 from dataclasses import replace
 
-from gotobeds_app.content import Problem, check_content, load_content
+from gotobeds_app.content import Problem, check_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.cases import cases_from_data
 from gotobeds_app.engine import Calendar, Open, Serve, World, apply, new_game, schedule, short_between
 from gotobeds_app.sim.supply import check_supply_dates, check_window
@@ -72,7 +73,7 @@ def test_a_seeded_sweep_flags_exactly_the_windows_with_no_carter_day() -> None:
 
 
 def test_every_remedy_the_shipped_visits_can_owe_has_its_ingredients_offered_in_its_window() -> None:
-    lib = load_content()
+    lib = shipped()
     world = lib.world()
     placed = {b: d.day for d in lib.content.days.played for beats in d.beats.values() for b in beats}
     checked = 0
@@ -97,7 +98,7 @@ def test_the_simulators_window_check_goes_red_on_work_accepted_with_no_ingredien
 
 
 def test_the_simulators_dates_check_goes_red_when_a_certain_day_shown_is_not_what_comes() -> None:
-    lib = load_content()
+    lib = shipped()
     w = lib.world()
     before = new_game(1, w)
     after = apply(before, Serve("bryony_gran_tired", "gran_tired", "tonic"), w)

@@ -11,11 +11,12 @@ from assets.specs.faces import PORTRAITS
 from assets.specs.icons import PICKS
 from gotobeds_app import engine
 from gotobeds_app.content import ContentCheckError, check_content, load_calendar, load_content
+from gotobeds_app.services import shipped
 from gotobeds_app.content.cases import cases_from_data
 from gotobeds_app.content.load import DATA, kind_path
 from gotobeds_app.minigames.diagnosis import check_case
 
-LIB = load_content()
+LIB = shipped()
 
 
 def raw() -> dict[str, Any]:
