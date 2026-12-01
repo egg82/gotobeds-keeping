@@ -454,6 +454,8 @@ export interface components {
             trade: components["schemas"]["TradeView"] | null;
             /** Picks */
             picks: components["schemas"]["PickView"][] | null;
+            /** Pages */
+            pages: components["schemas"]["PageView"][];
         };
         /**
          * DayView
@@ -632,6 +634,35 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+        };
+        /**
+         * OpeningView
+         * @description What a new game shows before its first morning: the account book open on the counter, where the player signs
+         *     their name (the `name` command), then the opening's lines in the shop's voice. Content may leave all of it empty;
+         *     the signing is always there.
+         */
+        OpeningView: {
+            /** Ebba */
+            ebba: string[];
+            /** Lines */
+            lines: components["schemas"]["LineView"][];
+            /** Label */
+            label: string | null;
+            /** Skippable */
+            skippable: boolean;
+        };
+        /**
+         * PageView
+         * @description A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand.
+         */
+        PageView: {
+            villager: components["schemas"]["PersonView"];
+            /** Trades */
+            trades: string;
+            /** History */
+            history: string[];
+            /** Ebba */
+            ebba: string[];
         };
         /**
          * PersonView
@@ -834,6 +865,7 @@ export interface components {
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
             you: components["schemas"]["YouView"];
+            opening: components["schemas"]["OpeningView"] | null;
         };
         /**
          * StepView

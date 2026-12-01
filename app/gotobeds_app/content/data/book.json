@@ -1,0 +1,25 @@
+{
+  "opening": {"scene": "opening", "source": "design",
+    "ebba": ["9 March. Hob Dunnage, chest syrup. Two pats of butter for it.", "11 March. Bryony brought the first nettles. I owe her honey."],
+    "label": "Hob. Not more than two spoons, he will try."},
+  "pages": [
+    {"villager": "bryony", "source": "draft",
+     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+     "history": ["She is seventeen and lives with her gran, Nan Teale.", "She is to marry Tom at Lady Day."],
+     "ebba": ["Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."]},
+    {"villager": "wilf", "source": "draft",
+     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+     "history": ["He is twelve, and he will bet you on anything."],
+     "ebba": ["Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."]},
+    {"villager": "josiah", "source": "draft",
+     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
+     "history": ["Coldhythe is the next town upriver, and everything Mardle sends away goes on his cart.",
+                 "On his way out he calls at Mother Sedge's. Coldhythe went to her for the old work, the way Mardle came here to Ebba."],
+     "ebba": ["Josiah's back, after the salt sacks. Warm it in your hands first."]},
+    {"villager": "wat", "source": "draft",
+     "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
+     "history": ["He deals in horses from the paddock next to Hob Dunnage's. He is thirty-four; you would guess fifty.",
+                 "His boy, Kit, is nine."],
+     "ebba": ["Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."]}
+  ]
+}

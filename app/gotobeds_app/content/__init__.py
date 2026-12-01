@@ -23,8 +23,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
   `threadings`. `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
-  `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them. The
-  loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
+  `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them.
+  `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
+  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one. The loader raises
+  `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:
@@ -64,8 +66,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `unchanged` line.
   5. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail
      its failure codes in its order. Every case is checked, used by a visit or not.
-  6. Placement. Each visit and scene must appear exactly once across every played day's slots and `unplaced`.
-     `unknown_id` at `days.played[i].<slot>[j]` or `days.unplaced[i].beat` for a beat id no visit or scene has;
+  6. Placement. Each visit and scene must appear exactly once across every played day's slots, `unplaced` and the
+     book's opening `scene`. `unknown_id` at `days.played[i].<slot>[j]`, `days.unplaced[i].beat` or
+     `book.opening.scene` for a beat id no visit or scene has;
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
@@ -85,8 +88,9 @@ from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
 from .ring_tables import RingTable, ring_table_of, ring_tables_of
 from .tables import CaseTable, table_of, tables_of
+from .book_checks import check_book
 from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "check_book", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
            "threadings_from_data"]

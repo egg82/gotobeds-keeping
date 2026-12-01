@@ -140,6 +140,7 @@ from .commands import (
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
+from .content import Book, Opening, Page, book_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
@@ -155,6 +156,7 @@ from .back_room.wall import is_due
 from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
 from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
+from .standing.met import met
 from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -178,4 +180,5 @@ __all__ = [
     "years_spent", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
+    "Book", "Opening", "Page", "book_from_data", "met",
 ]

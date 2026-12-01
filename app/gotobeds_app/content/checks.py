@@ -153,6 +153,8 @@ def _placement(content: Content) -> Iterator[Problem]:
     for i, d in enumerate(content.days.played):
         placed += [(f"days.played[{i}].{slot.value}[{j}]", b) for slot, ids in d.beats.items() for j, b in enumerate(ids)]
     placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
+    if content.book.opening is not None:
+        placed.append(("book.opening.scene", content.book.opening.scene))
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}

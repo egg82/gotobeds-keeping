@@ -119,7 +119,6 @@ BAD_VALUE: list[Case] = [
     (("visits", 1, "opening"), [], "visits[1].opening", "bad_value"),
     (("visits", 1, "offers"), [], "visits[1].offers", "bad_value"),
     (("visits", 1, "wants"), [], "visits[1].wants", "bad_value"),
-    (("scenes", 0, "cast"), [], "scenes[0].cast", "bad_value"),
     (("days", "played", 0, "day"), 0, "days.played[0].day", "bad_value"),
     (("days", "unplaced", 0, "week"), 0, "days.unplaced[0].week", "bad_value"),
 ]

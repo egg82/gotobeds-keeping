@@ -7,7 +7,7 @@ from .. import engine
 from .back_room_views import CostsView, NightWorkView, RingView, TrustView, costs_view, night_work_view, trust_view, wall_view
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
-from .line_views import LineView
+from .line_views import LineView, line_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
 
@@ -22,6 +22,22 @@ class YouView(BaseModel):
     """Every gender a `name` command accepts, in the order to offer them."""
     name_max: int
     """The most characters a name may have."""
+
+
+class OpeningView(BaseModel):
+    """What a new game shows before its first morning: the account book open on the counter, where the player signs
+    their name (the `name` command), then the opening's lines in the shop's voice. Content may leave all of it empty;
+    the signing is always there."""
+
+    ebba: list[str]
+    """Ebba's last entries, in her hand on the ledger's left page; empty when content has no opening."""
+    lines: list[LineView]
+    """Read one at a time after the player has signed; empty when content has no opening."""
+    label: str | None
+    """One of Ebba's jar labels, shown with the last of `lines`; None when content has no opening."""
+    skippable: bool
+    """This account has made a save before this one, so the page may offer to go straight to signing and past the
+    lines."""
 
 
 class StateView(BaseModel):
@@ -57,6 +73,8 @@ class StateView(BaseModel):
     costs: CostsView
     you: YouView
     """A save with no name and no commands yet is waiting for its `name` command."""
+    opening: OpeningView | None
+    """Present exactly while the save waits for its `name` command; None once the player has signed."""
 
 
 class DueView(BaseModel):
@@ -91,7 +109,19 @@ class CommandResult(BaseModel):
     "neither"; None for any other command."""
 
 
-def state_view(save_id: int, state: engine.State, world: engine.World) -> StateView:
+def opening_view(state: engine.State, content: engine.Content, later_save: bool) -> OpeningView | None:
+    if state.turn != 0 or state.name is not None:
+        return None
+    opening = content.book.opening
+    if opening is None:
+        return OpeningView(ebba=[], lines=[], label=None, skippable=later_save)
+    scene = next(s for s in content.scenes if s.id == opening.scene)
+    return OpeningView(ebba=list(opening.ebba), lines=[line_view(content, ln, state) for ln in scene.lines],
+                       label=opening.label, skippable=later_save)
+
+
+def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False) -> StateView:
+    """`later_save`: the account made a save before this one (its number is above 1)."""
     today = day_view(world.calendar.facts(state.day))
     return StateView(save_id=save_id, commands=state.turn, day=state.day, month=today.month,
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
@@ -101,7 +131,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World) -> StateV
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world), trust=trust_view(state, world),
                      costs=costs_view(state),
-                     you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX))
+                     you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
+                     opening=opening_view(state, world.content, later_save))
 
 
 def preview_view(preview: engine.WaitPreview) -> WaitPreviewView:

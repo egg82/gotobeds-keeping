@@ -27,6 +27,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     for back_room in ("wall", "night_work", "trust", "costs"):  # test_back_room_http.py
         assert state.pop(back_room) is not None
     assert state.pop("you") is not None  # test_you_http.py
+    assert state.pop("opening") is not None  # test_opening_http.py
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
                      "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
                      "moon": "waning_gibbous", "slot": "morning", "slot_closed": False,

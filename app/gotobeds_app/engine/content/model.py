@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from ..day import Slot
+from .book import EMPTY_BOOK, Book
 
 
 @dataclass(frozen=True)
@@ -256,3 +257,4 @@ class Content:
     recipes: tuple[Recipe, ...] = ()
     rings: tuple[Ring, ...] = ()
     rumours: tuple[Rumour, ...] = ()
+    book: Book = EMPTY_BOOK

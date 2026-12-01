@@ -1,0 +1,54 @@
+"""The opening and the account book through HTTP: a new save shows the ledger to sign and the opening's lines, a later
+save may skip them, and each villager's page opens beside them only the first time they come to the counter."""
+from collections.abc import Callable
+
+from fastapi.testclient import TestClient
+
+W = {"Origin": "https://testserver"}
+Maker = Callable[[int], TestClient]
+
+
+def new_save(client: TestClient) -> int:
+    return client.post("/api/saves", headers=W).json()["save_id"]
+
+
+def send(client: TestClient, save_id: int, after: int, kind: str, payload: dict[str, object]):
+    return client.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": after, "kind": kind, "payload": payload})
+
+
+def test_a_new_save_opens_on_the_ledger_and_signing_closes_it(make_client: Maker):
+    client = make_client(1)
+    save_id = new_save(client)
+    opening = client.get(f"/api/saves/{save_id}/state").json()["opening"]
+    assert opening["skippable"] is False
+    assert opening["ebba"] and opening["label"]
+    assert [ln["speaker"]["kind"] for ln in opening["lines"]] == ["shop"] * 4
+    signed = send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"}).json()["state"]
+    assert signed["opening"] is None
+    assert client.get(f"/api/saves/{save_id}/state").json()["opening"] is None
+
+
+def test_a_later_save_in_the_same_browser_may_skip_the_opening(make_client: Maker):
+    client = make_client(1)
+    first = new_save(client)
+    second = new_save(client)
+    assert client.get(f"/api/saves/{first}/state").json()["opening"]["skippable"] is False
+    assert client.get(f"/api/saves/{second}/state").json()["opening"]["skippable"] is True
+
+
+def test_each_villager_s_page_opens_on_their_first_visit_only(make_client: Maker):
+    client = make_client(1)
+    save_id = new_save(client)
+    send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"})
+    counter = client.get(f"/api/saves/{save_id}/state").json()["counter"]
+    assert counter["beat"] == "bryony_gran_tired"
+    [bryony] = counter["pages"]
+    assert bryony["villager"]["id"] == "bryony" and bryony["trades"] and bryony["history"] and bryony["ebba"]
+    moved = send(client, save_id, 1, "next", {}).json()["state"]
+    assert moved["counter"]["beat"] == "wilf_eels"
+    assert [p["villager"]["id"] for p in moved["counter"]["pages"]] == ["wilf"]
+    reloaded = client.get(f"/api/saves/{save_id}/state").json()["counter"]
+    assert [p["villager"]["id"] for p in reloaded["pages"]] == ["wilf"], "reloading mid-visit shows it again"
+    served = send(client, save_id, 2, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
+    assert served.status_code == 200
+    assert [p["villager"]["id"] for p in served.json()["state"]["counter"]["pages"]] == ["wilf"]
