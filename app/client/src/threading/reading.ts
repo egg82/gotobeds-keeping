@@ -36,6 +36,8 @@ export interface Reading {
 const ACTORS = new Set(['hold', 'free', 'root']);
 
 type Charm = ThreadingView['charms'][number];
+/** What reading a cord needs of a case: its charms (a threading's or a releasing's table). */
+export type Charms = Pick<ThreadingView, 'charms'>;
 
 export function emptyRing(table: ThreadingView): Ring {
   return Array.from({ length: table.places }, () => null);
@@ -52,17 +54,17 @@ export function neighbours(ring: Ring, i: number): number[] {
   return out;
 }
 
-function charmAt(table: ThreadingView, ring: Ring, i: number): Charm | null {
+function charmAt(table: Charms, ring: Ring, i: number): Charm | null {
   const id = ring[i];
   return id === null || id === undefined ? null : (table.charms.find((c) => c.id === id) ?? null);
 }
 
-function quietOf(table: ThreadingView, ring: Ring): boolean[] {
+function quietOf(table: Charms, ring: Ring): boolean[] {
   const kind = (i: number): string => charmAt(table, ring, i)?.kind ?? '';
   return ring.map((c, i) => c !== null && kind(i) !== 'lead' && neighbours(ring, i).some((j) => kind(j) === 'lead'));
 }
 
-function actsOf(table: ThreadingView, ring: Ring, quiet: boolean[]): Act[] {
+function actsOf(table: Charms, ring: Ring, quiet: boolean[]): Act[] {
   const out: Act[] = [];
   ring.forEach((_, i) => {
     const actor = charmAt(table, ring, i);
@@ -77,7 +79,7 @@ function actsOf(table: ThreadingView, ring: Ring, quiet: boolean[]): Act[] {
   return out;
 }
 
-function subjectOf(table: ThreadingView, ring: Ring, acts: Act[], subject: string): SubjectReading {
+function subjectOf(table: Charms, ring: Ring, acts: Act[], subject: string): SubjectReading {
   const on = acts.filter((a) => a.subject === subject);
   const holds = on.filter((a) => a.kind === 'hold');
   const rooted = on.some((a) => a.kind === 'root');
@@ -91,11 +93,17 @@ function verdictOf(r: SubjectReading): Verdict {
   return r.asked ? 'asked' : 'fast';
 }
 
-export function readingOf(table: ThreadingView, ring: Ring): Reading {
+/** The reading of any cord: the quiet places, every act and each subject's reading, as the server's `read_cord`. */
+export function readCord(table: Charms, subjects: readonly string[], ring: Ring): Omit<Reading, 'verdict'> {
   const quiet = quietOf(table, ring);
   const acts = actsOf(table, ring, quiet);
-  const subjects: Record<string, SubjectReading> = {};
-  for (const s of table.subjects) subjects[s.id] = subjectOf(table, ring, acts, s.id);
-  const goal = subjects[table.goal] ?? { state: 'unheld', asked: false, rooted: false };
-  return { quiet: quiet.flatMap((q, i) => (q ? [i] : [])), acts, subjects, verdict: verdictOf(goal) };
+  const read: Record<string, SubjectReading> = {};
+  for (const s of subjects) read[s] = subjectOf(table, ring, acts, s);
+  return { quiet: quiet.flatMap((q, i) => (q ? [i] : [])), acts, subjects: read };
+}
+
+export function readingOf(table: ThreadingView, ring: Ring): Reading {
+  const cord = readCord(table, table.subjects.map((s) => s.id), ring);
+  const goal = cord.subjects[table.goal] ?? { state: 'unheld', asked: false, rooted: false };
+  return { ...cord, verdict: verdictOf(goal) };
 }
