@@ -122,5 +122,20 @@
   {"id": "nine_light_gran_gone", "cast": ["bryony"], "lines": ["nine_light_gran_gone"], "when": [{"ending": "nine_nights", "is": ["light"]}, {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}], "source": "draft"},
   {"id": "nine_door_wat", "cast": ["wat"], "lines": ["nine_door_wat"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"door": "nine_nights", "is": ["wat"]}], "source": "draft"},
   {"id": "nine_door_abner", "cast": ["abner"], "lines": ["nine_door_abner"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"door": "nine_nights", "is": ["abner"]}], "source": "draft"},
-  {"id": "nine_door_lettice", "cast": ["lettice"], "lines": ["nine_door_lettice"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"door": "nine_nights", "is": ["lettice"]}], "source": "draft"}
+  {"id": "nine_door_lettice", "cast": ["lettice"], "lines": ["nine_door_lettice"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"door": "nine_nights", "is": ["lettice"]}], "source": "draft"},
+  {"id": "honest_calling", "cast": ["wat"], "lines": ["honest_wat_bottle", "honest_wat_water", "honest_sealed", "honest_ebba_comes", "honest_sill", "honest_wat_mare", "honest_first_tea"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
+  {"id": "honest_dusk", "cast": [], "lines": ["honest_dusk_tea", "honest_dusk_jars"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
+  {"id": "honest_parishes", "cast": ["wat"], "lines": ["honest_parishes_keep", "honest_parishes_price"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
+  {"id": "honest_terms_chestnuts", "cast": ["wat"], "lines": ["honest_terms_chestnuts"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["rarity"]}], "source": "draft"},
+  {"id": "honest_terms_spirits", "cast": ["wat"], "lines": ["honest_terms_spirits"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["secret"]}], "source": "draft"},
+  {"id": "honest_terms_nothing", "cast": ["wat"], "lines": ["honest_terms_nothing"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["nothing"]}], "source": "draft"},
+  {"id": "honest_memories", "cast": [], "lines": ["honest_memories_blank"], "when": {"ending": "honest_prices", "is": ["memories"]}, "source": "bible"},
+  {"id": "honest_years", "cast": [], "lines": ["honest_years_carter", "honest_years_laugh"], "when": {"ending": "honest_prices", "is": ["years"]}, "source": "bible"},
+  {"id": "honest_sleep", "cast": [], "lines": ["honest_sleep_girl", "honest_sleep_sedge"], "when": {"ending": "honest_prices", "is": ["sleep"]}, "source": "bible"},
+  {"id": "honest_light_boots", "cast": ["wat"], "lines": ["honest_light_boots", "honest_light_grown"], "when": [{"ending": "honest_prices", "is": ["light"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}], "source": "bible"},
+  {"id": "honest_light_alone", "cast": ["wat"], "lines": ["honest_light_alone"], "when": [{"ending": "honest_prices", "is": ["light"]}, {"beat": "wat_kit_grow", "is": ["none", "declined", "wat_tonic", "wat_settled"]}], "source": "draft"},
+  {"id": "honest_door_bryony", "cast": ["bryony"], "lines": ["honest_door_bryony"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["bryony"]}], "source": "draft"},
+  {"id": "honest_door_abner", "cast": ["abner"], "lines": ["honest_door_abner"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["abner"]}], "source": "draft"},
+  {"id": "honest_door_lettice", "cast": ["lettice"], "lines": ["honest_door_lettice"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["lettice"]}], "source": "draft"},
+  {"id": "honest_step", "cast": [], "lines": ["honest_step_out", "honest_step_room"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"}
 ]

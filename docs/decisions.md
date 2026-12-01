@@ -408,6 +408,19 @@ every save, but their beats wait on the ending, so another ending passes them wi
 afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only job Bryony can have paid
 terms on (asking for the cottage ties her, which closes her way).
 
+Honest prices is built, on two played days. At dusk on the ending day Wat brings a bottle and honey, the shopkeeper
+seals the calling at the waterline with something of Ebba's, and she comes up the causeway exactly as she went and stops
+at the back step, which nothing kept can cross. The calling is told in the scene, not played as a working, since no
+working is done after the ending. The chapter skip from that dusk lands on Christmas (day 327), a year after Kit asked
+Wat to stop his keeping: tea over the step and the jars she says are mislabelled, the keepings you and Wat do for three
+parishes, then the colouring, then the patron at the door, and last the shopkeeper steps out over the sill to sit
+beside her, because she can never come in (story bible, Story tab, "Honest prices"). What it reads, each through a
+`when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or nothing); Kit let grow
+(`wat_kit_grow` standing `kit_grows`), since the light version's Kit in new boots is only true then, so otherwise Wat
+comes to the step alone; and the patron at the door, a scene each for Bryony, Abner and Lettice. Smallest calls
+(draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
+bible gives no date and the years, sleep and three parishes all need time to pass.
+
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
