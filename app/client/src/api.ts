@@ -82,9 +82,10 @@ export function getThreading(caseId: string, fetcher: typeof fetch = fetch): Pro
   return call(fetcher, `/api/threadings/${encodeURIComponent(caseId)}`);
 }
 
-/** One releasing case as the page plays it: the keeping as it hangs and its guided First, never which plans release. */
-export function getUnthreading(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
-  return call(fetcher, `/api/unthreadings/${encodeURIComponent(caseId)}`);
+/** One releasing case as the page plays it: the keeping as it hangs in the save now and its guided First, never which
+ * plans release. */
+export function getUnthreading(saveId: number, caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
+  return call(fetcher, `/api/saves/${saveId}/unthreadings/${encodeURIComponent(caseId)}`);
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */

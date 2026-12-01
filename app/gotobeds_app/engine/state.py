@@ -28,10 +28,14 @@ class Open:
 class Hung:
     """A ring on the back-room wall: content ring `ring`, paid until day `due`, when it falls due for renewal and hangs
     slack until it gives way (`back_room/wall.py`); None for a calling back, which never falls due. `holders` are the villagers who can't let go of
-    the kept thing; the keeping holds only while one is left."""
+    the kept thing; the keeping holds only while one is left. A partial releasing lets the ring out "like a hem"
+    (`back_room/release.py`): `off` holds the charms taken off its cord so far, in the order taken, and `settled` the
+    subjects freed for good, in the order freed; the next releasing opens the ring as they leave it."""
     ring: str
     due: int | None
     holders: tuple[str, ...] = ()
+    off: tuple[str, ...] = ()
+    settled: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

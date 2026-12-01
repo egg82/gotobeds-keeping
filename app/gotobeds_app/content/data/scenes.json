@@ -16,5 +16,8 @@
   {"id": "bryony_lets_cottage_go", "cast": ["bryony"], "lines": ["bryony_after_funeral", "bryony_lets_cottage_go", "cottage_ring_off"], "when": {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}, "lets_go": "cottage", "source": "bible"},
   {"id": "bryony_offers_sundew", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_offers_sundew_way"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["never"]}], "source": "bible"},
   {"id": "bryony_asks_seventeen", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_eighteen_soon", "bryony_keep_me"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["asked"]}], "source": "bible"},
-  {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs", "bryony_kept_her_for_me", "bryony_older_now"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"}
+  {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs", "bryony_kept_her_for_me", "bryony_older_now"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
+  {"id": "abner_sage_failed", "cast": ["abner"], "lines": ["abner_sage_nothing"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_sage"]}, "source": "bible"},
+  {"id": "abner_maud_remembers", "cast": ["abner"], "lines": ["abner_maud_remembers"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "bible"},
+  {"id": "abner_offer", "cast": ["abner"], "lines": ["abner_early", "abner_saw_ebba_go", "abner_offers_carry"], "when": {"trust": "abner", "is": ["close"]}, "source": "bible"}
 ]

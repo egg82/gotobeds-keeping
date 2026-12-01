@@ -35,7 +35,7 @@ def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
     assert way_patrons(w) == ("bryony", "wat", "abner", "lettice")
     start = new_game(1, w)
     assert progress(start, w, "bryony") == (0, 5)
-    assert [e.hand for e in pieces(w, "abner")] == ["ebba", "ebba", "mine"] and progress(start, w, "abner") == (0, 1)
+    assert [e.hand for e in pieces(w, "abner")] == ["ebba", "mine", "mine"] and progress(start, w, "abner") == (0, 2)
     assert [e.id for e in pieces(w, "bryony") if e.finishes] == ["bryony_way_offer"]
 
 

@@ -182,5 +182,375 @@
     ],
     "treats": {"maud_restless": ["sleep_tea_maud"], "abner_worn": ["tonic_abner"], "maud_held": ["release_nights"]},
     "truth": {"maud_outside": "yes", "abner_sleeps": "yes"}
+  },
+  {
+    "id": "abner_maud_yesterday",
+    "features": [
+      {
+        "id": "maud_remembers",
+        "name": "She remembers the old days"
+      },
+      {
+        "id": "maud_same_day",
+        "name": "Every day is the same day for her"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "maud_forgetful",
+        "name": "Her memory's going",
+        "ends": "Sage tea, for remembering.",
+        "has": {
+          "maud_remembers": "no",
+          "maud_same_day": "either"
+        }
+      },
+      {
+        "id": "abner_lonely",
+        "name": "Abner's lonely",
+        "ends": "Bitters, and an evening at the Five Bells.",
+        "has": {
+          "maud_remembers": "either",
+          "maud_same_day": "no"
+        }
+      },
+      {
+        "id": "maud_days_held",
+        "name": "Her keeping holds her days",
+        "ends": "Nothing new can happen to her. Let her days out a little.",
+        "has": {
+          "maud_remembers": "yes",
+          "maud_same_day": "yes"
+        }
+      }
+    ],
+    "remedies": [
+      {
+        "id": "sage_maud",
+        "name": "Sage tea for Maud",
+        "outcome": "abner_sage"
+      },
+      {
+        "id": "bitters_abner",
+        "name": "Bitters for Abner",
+        "outcome": "abner_bitters"
+      },
+      {
+        "id": "release_yesterday",
+        "name": "Let out one day",
+        "outcome": "abner_release_yesterday"
+      }
+    ],
+    "treats": {
+      "maud_forgetful": [
+        "sage_maud"
+      ],
+      "abner_lonely": [
+        "bitters_abner"
+      ],
+      "maud_days_held": [
+        "release_yesterday"
+      ]
+    },
+    "truth": {
+      "maud_remembers": "yes",
+      "maud_same_day": "yes"
+    }
+  },
+  {
+    "id": "abner_maud_years",
+    "features": [
+      {
+        "id": "maud_unchanged",
+        "name": "She hasn't changed in four years"
+      },
+      {
+        "id": "maud_on_step",
+        "name": "She waits on the step"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "maud_low",
+        "name": "Maud's low in herself",
+        "ends": "A tonic for her, morning and night.",
+        "has": {
+          "maud_unchanged": "no",
+          "maud_on_step": "either"
+        }
+      },
+      {
+        "id": "abner_fretting",
+        "name": "Abner frets",
+        "ends": "Chamomile for him, and a sit-down.",
+        "has": {
+          "maud_unchanged": "either",
+          "maud_on_step": "no"
+        }
+      },
+      {
+        "id": "maud_years_held",
+        "name": "Her keeping holds her years",
+        "ends": "Let her years out, and she'll grey like anyone.",
+        "has": {
+          "maud_unchanged": "yes",
+          "maud_on_step": "yes"
+        }
+      }
+    ],
+    "remedies": [
+      {
+        "id": "tonic_maud",
+        "name": "A tonic for Maud",
+        "outcome": "abner_maud_tonic"
+      },
+      {
+        "id": "chamomile_abner",
+        "name": "Chamomile for Abner",
+        "outcome": "abner_chamomile"
+      },
+      {
+        "id": "release_years",
+        "name": "Let out her years",
+        "outcome": "abner_release_years"
+      }
+    ],
+    "treats": {
+      "maud_low": [
+        "tonic_maud"
+      ],
+      "abner_fretting": [
+        "chamomile_abner"
+      ],
+      "maud_years_held": [
+        "release_years"
+      ]
+    },
+    "truth": {
+      "maud_unchanged": "yes",
+      "maud_on_step": "yes"
+    }
+  },
+  {
+    "id": "abner_maud_dropsy",
+    "features": [
+      {
+        "id": "maud_ankles",
+        "name": "Her ankles swell by evening"
+      },
+      {
+        "id": "maud_breath",
+        "name": "She's short of breath"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "maud_strain",
+        "name": "She's overdone it",
+        "ends": "Comfrey, warmed, on the ankles.",
+        "has": {
+          "maud_ankles": "either",
+          "maud_breath": "no"
+        }
+      },
+      {
+        "id": "maud_chill",
+        "name": "A chill on the chest",
+        "ends": "Spirits rubbed on the chest at night.",
+        "has": {
+          "maud_ankles": "no",
+          "maud_breath": "either"
+        }
+      },
+      {
+        "id": "maud_dropsy",
+        "name": "Dropsy",
+        "ends": "An angelica draught, morning and night.",
+        "has": {
+          "maud_ankles": "yes",
+          "maud_breath": "yes"
+        }
+      }
+    ],
+    "remedies": [
+      {
+        "id": "comfrey_maud",
+        "name": "Comfrey for her ankles",
+        "outcome": "abner_comfrey"
+      },
+      {
+        "id": "rub_maud",
+        "name": "A rub for her chest",
+        "outcome": "abner_rub"
+      },
+      {
+        "id": "angelica_maud",
+        "name": "An angelica draught",
+        "outcome": "abner_angelica"
+      }
+    ],
+    "treats": {
+      "maud_strain": [
+        "comfrey_maud"
+      ],
+      "maud_chill": [
+        "rub_maud"
+      ],
+      "maud_dropsy": [
+        "angelica_maud"
+      ]
+    },
+    "truth": {
+      "maud_ankles": "yes",
+      "maud_breath": "yes"
+    }
+  },
+  {
+    "id": "abner_maud_changing",
+    "features": [
+      {
+        "id": "maud_cross",
+        "name": "She's cross with him"
+      },
+      {
+        "id": "maud_greying",
+        "name": "She's going grey"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "maud_ill",
+        "name": "Her dropsy's worse",
+        "ends": "More angelica, and her feet up.",
+        "has": {
+          "maud_cross": "no",
+          "maud_greying": "either"
+        }
+      },
+      {
+        "id": "abner_wavering",
+        "name": "Abner wants her kept as she is",
+        "ends": "Leave the ring as it hangs.",
+        "has": {
+          "maud_cross": "either",
+          "maud_greying": "no"
+        }
+      },
+      {
+        "id": "maud_held_still",
+        "name": "The ring still holds Maud",
+        "ends": "Let her out of it altogether, and she'll keep changing.",
+        "has": {
+          "maud_cross": "yes",
+          "maud_greying": "yes"
+        }
+      }
+    ],
+    "remedies": [
+      {
+        "id": "more_angelica",
+        "name": "More angelica",
+        "outcome": "abner_more_angelica"
+      },
+      {
+        "id": "leave_ring",
+        "name": "Leave the ring",
+        "outcome": "abner_leave_ring"
+      },
+      {
+        "id": "release_whole",
+        "name": "Release her whole",
+        "outcome": "abner_release_whole"
+      }
+    ],
+    "treats": {
+      "maud_ill": [
+        "more_angelica"
+      ],
+      "abner_wavering": [
+        "leave_ring"
+      ],
+      "maud_held_still": [
+        "release_whole"
+      ]
+    },
+    "truth": {
+      "maud_cross": "yes",
+      "maud_greying": "yes"
+    }
+  },
+  {
+    "id": "abner_maud_water",
+    "features": [
+      {
+        "id": "maud_same_again",
+        "name": "She hasn't changed"
+      },
+      {
+        "id": "abner_decided",
+        "name": "He's made up his mind"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "maud_unsettled",
+        "name": "Maud's unsettled",
+        "ends": "Sleep tea for her, at dusk.",
+        "has": {
+          "maud_same_again": "no",
+          "abner_decided": "either"
+        }
+      },
+      {
+        "id": "abner_worn_out",
+        "name": "Abner's worn out",
+        "ends": "A tonic for him.",
+        "has": {
+          "maud_same_again": "either",
+          "abner_decided": "no"
+        }
+      },
+      {
+        "id": "abner_ready",
+        "name": "He's ready to let her go",
+        "ends": "Nothing to make. Tell him he can let go, and she'll go back to the water.",
+        "has": {
+          "maud_same_again": "yes",
+          "abner_decided": "yes"
+        }
+      }
+    ],
+    "remedies": [
+      {
+        "id": "tea_maud_again",
+        "name": "Sleep tea for Maud",
+        "outcome": "abner_tea_again"
+      },
+      {
+        "id": "tonic_abner_again",
+        "name": "A tonic for Abner",
+        "outcome": "abner_tonic_again"
+      },
+      {
+        "id": "let_go_maud",
+        "name": "Tell him he can let go",
+        "outcome": "abner_let_go"
+      }
+    ],
+    "treats": {
+      "maud_unsettled": [
+        "tea_maud_again"
+      ],
+      "abner_worn_out": [
+        "tonic_abner_again"
+      ],
+      "abner_ready": [
+        "let_go_maud"
+      ]
+    },
+    "truth": {
+      "maud_same_again": "yes",
+      "abner_decided": "yes"
+    }
   }
 ]

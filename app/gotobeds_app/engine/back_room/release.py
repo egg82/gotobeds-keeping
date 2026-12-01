@@ -10,9 +10,11 @@ nothing). When it releases: the night's hours are spent; tomorrow's morning is s
 morning is shut and its beats come in the afternoon); the commission leaves the ledger recording the case's `outcome`
 id as the visit's result; the patron's trust moves by what the promise
 met (`standing/patrons.py`); and a releasing that leaves nothing held ends the keeping: its ring leaves the wall,
-recorded `"released"`. A partial releasing leaves the ring where it is.
+recorded `"released"`. A partial releasing leaves the ring where it is, let out: its charms off the cord and its
+subjects settled (`Hung.off`, `Hung.settled`), which the next releasing on it opens from.
 
-`release_work(state, world)` lists every commission owed a releasing, in ledger order, with what it costs (its hours,
+`release_work(state, world)` lists every commission owed a releasing, in ledger order, with how its ring hangs now
+(the charms off it and the subjects settled by earlier releasings), what it costs (its hours,
 and the morning it sleeps through with the beats that morning would bring, which come in the afternoon instead) and
 why `Unthread` would be refused before the ring is read. It is the listing the page offers and the unthread's commit
 preview: what it shows is what `Unthread` does."""
@@ -44,6 +46,10 @@ class ReleaseWork:
     """The beats content places in that morning, in order: they come in its afternoon instead."""
     refused: str | None
     """Why `Unthread` would be refused before the ring is read, or None."""
+    off: tuple[str, ...] = ()
+    """The charms earlier releasings took off the ring's cord (`Hung.off`): the case opens without them."""
+    settled: tuple[str, ...] = ()
+    """The subjects earlier releasings freed for good (`Hung.settled`): the case opens with them settled."""
 
 
 def _owed(state: State, visit: str) -> Open | None:
@@ -67,14 +73,29 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
     return None
 
 
+def _work(state: State, world: World, entry: Open, release: str) -> ReleaseWork:
+    ring = world.releases[release].ring
+    current = hung(state, ring)
+    return ReleaseWork(entry.visit, release, ring, entry.due, NIGHT_WORK_HOURS, state.day + 1,
+                       placed(world, state.day + 1, Slot.MORNING), _refusal(state, world, entry.visit),
+                       () if current is None else current.off, () if current is None else current.settled)
+
+
 def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
-    return tuple(ReleaseWork(o.visit, o.releases, world.releases[o.releases].ring, o.due, NIGHT_WORK_HOURS, state.day + 1,
-                             placed(world, state.day + 1, Slot.MORNING), _refusal(state, world, o.visit))
-                 for o in state.ledger if o.releases is not None)
+    return tuple(_work(state, world, o, o.releases) for o in state.ledger if o.releases is not None)
 
 
 def _sleep(state: State) -> State:
     return replace(state, slept=(*state.slept, state.day + 1), workings=(*state.workings, (state.day, "releasing")))
+
+
+def _let_out(state: State, ring: str, charms: tuple[str, ...], frees: tuple[str, ...]) -> State:
+    current = hung(state, ring)
+    if current is None:
+        return state
+    settled = (*current.settled, *(s for s in frees if s not in current.settled))
+    out = replace(current, off=(*current.off, *charms), settled=settled)
+    return replace(state, wall=tuple(out if h is current else h for h in state.wall))
 
 
 def _end_keeping(state: State, ring: str) -> State:
@@ -88,8 +109,10 @@ def _end_keeping(state: State, ring: str) -> State:
 def unthread(state: State, world: World, command: Unthread) -> State:
     entry, after = _start(state, world, command.visit)
     case = world.releases[entry.releases or ""]
-    done: Released = case.unthread(command.charms)
-    after = _sleep(after) if done.partial else _end_keeping(_sleep(after), case.ring)
+    ring = hung(state, case.ring)
+    done: Released = case.unthread(command.charms, *((ring.off, ring.settled) if ring else ((), ())))
+    after = (_let_out(_sleep(after), case.ring, command.charms, done.frees) if done.partial
+             else _end_keeping(_sleep(after), case.ring))
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
         after = kept(after, world, visit, visit.on_outcome[entry.outcome])
