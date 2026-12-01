@@ -71,3 +71,34 @@ def test_closes_names_an_earlier_guess_or_gap_on_the_same_page_from_a_written_en
 def test_learned_on_a_recipe_names_a_recipe() -> None:
     assert problems(gb.entry("a", {"recipe": "r_kept"}), gb.entry("b", {"recipe": "r_ghost"})) == [
         ("grimoire.entries[1].learned.recipe", "unknown_id")]
+
+
+def _way(ident: str, learned: dict[str, Any] | list[dict[str, Any]] | None = None, patron: str = "wilf",
+         finishes: bool = False) -> dict[str, Any]:
+    e = {**gb.entry(ident), "about": {"way": patron}}
+    if learned is not None:
+        e["learned"] = learned
+    return {**e, "finishes": True} if finishes else e
+
+
+def test_a_way_page_is_a_patrons() -> None:
+    data = gb.content_data([_way("a"), _way("b", patron="ghost"), _way("c", patron="hob")])
+    data["villagers"].append({"id": "hob", "name": "Hob", "role": "regular", "source": "draft"})
+    assert [(p.where, p.reason) for p in check_grimoire(content_from_data(data), {}, {})] == [
+        ("grimoire.entries[1].about.way", "unknown_id"), ("grimoire.entries[2].about.way", "not_patron")]
+
+
+def test_only_one_entry_finishes_a_way_and_only_one_written_by_a_when() -> None:
+    plain = {"beat": "d_plain", "is": ["cured_a"]}
+    assert problems(_way("a", plain, finishes=True), _way("b", plain, finishes=True), _way("c", finishes=True),
+                    _way("d", {"used": "salt"}, finishes=True), {**gb.entry("e", plain), "finishes": True}) == [
+        ("grimoire.entries[1].finishes", "duplicate_finish"), ("grimoire.entries[2].finishes", "cannot_finish"),
+        ("grimoire.entries[3].finishes", "cannot_finish"), ("grimoire.entries[4].finishes", "cannot_finish")]
+
+
+def test_a_list_learned_checks_each_condition_and_holds_at_start_only_as_a_whole() -> None:
+    assert problems(gb.entry("a", [{"beat": "d_plain", "is": ["cured_a"]}, {"asked": "wilf", "is": ["never"]}]),
+                    gb.entry("b", [{"beat": "nobody", "is": ["seen"]}, {"asked": "ghost", "is": ["never"]}]),
+                    gb.entry("c", {"asked": "wilf", "is": ["never"]})) == [
+        ("grimoire.entries[1].learned[0].beat", "unknown_id"), ("grimoire.entries[1].learned[1].asked", "unknown_id"),
+        ("grimoire.entries[2].learned.is[0]", "holds_at_start")]

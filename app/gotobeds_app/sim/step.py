@@ -14,6 +14,7 @@ from .previews import check_end_slot, check_wait
 from .skip import check_skip
 from .sourcing import attempt_source
 from .supply import check_supply
+from .ways import check_ways
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
@@ -67,11 +68,13 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     the recipe `makeable` listed; a `Thread`, `Unthread` or `Renew` against what `night_work`, `release_work` or `renewals` listed; a `Source`
     against what `offers` listed (`sourcing.py`); an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
-    it (`supply.py`), and for no new commission or ring left with no open slot its work needs (`deadlines.py`)."""
+    it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
+    way's shown point of no return coming true (`ways.py`)."""
     after, found = _checked(state, command, world)
     if after is None:
         return after, found
-    return after, found + check_supply(state, after, command, world) + check_deadlines(state, after, world)
+    found += check_supply(state, after, command, world) + check_deadlines(state, after, world)
+    return after, found + check_ways(state, after, world)
 
 
 def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:

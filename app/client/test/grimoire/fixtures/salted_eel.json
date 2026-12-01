@@ -439,5 +439,65 @@
    },
    "entries": []
   }
+ ],
+ "ways": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "pieces": [
+    {
+     "id": "bryony_way_never",
+     "hand": "ebba",
+     "text": "Bryony. Never asked it for so much as a fine day, that matters.",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_post",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_sundew",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_lady_day",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_untied",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_offer",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": true
+    }
+   ],
+   "written": 0,
+   "total": 5,
+   "reach": {
+    "status": "open",
+    "who": null,
+    "by": null
+   }
+  }
  ]
 }

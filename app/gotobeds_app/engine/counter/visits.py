@@ -89,7 +89,9 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
     return here + riders(state, world, day)
 
 
-def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
+    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats."""
     if state.asleep(day, slot):
         return ()
     if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
@@ -99,7 +101,7 @@ def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, 
 
 def _at(state: State, world: World) -> tuple[int, str] | None:
     """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now."""
-    beats = _slot_beats(state, world, state.day, state.slot)
+    beats = slot_beats(state, world, state.day, state.slot)
     return next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
 
 
@@ -170,7 +172,7 @@ def let_go_day(state: State, world: World) -> State:
     """Every beat still to come today, this slot and the later ones, goes as by `Next()`, one at a time."""
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
-        for beat in _slot_beats(state, world, state.day, slot):
+        for beat in slot_beats(state, world, state.day, slot):
             state = go(state, world, beat) if comes(state, world, beat) else state
     return state
 

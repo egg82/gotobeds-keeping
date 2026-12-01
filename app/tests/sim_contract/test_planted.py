@@ -6,14 +6,15 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Slot, State, Trade, Wait, WaitFor, Waitable, World, apply,
-    makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
+    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Serve, Slot, State, Trade, Wait, WaitFor, Waitable, World,
+    apply, counter, makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
 )
 from gotobeds_app.sim import Failure, Violation, check_cases, play
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
 from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from gotobeds_app.sim.replay import check_replay
+from gotobeds_app.sim.ways import check_ways
 from tests.sim_contract.lib import day_one_world, library
 
 
@@ -154,3 +155,31 @@ def test_a_make_listed_with_the_wrong_hours_fails_a_run(monkeypatch: pytest.Monk
     run = play(library(), 1, "diligent", 8)
     assert [f.violation.invariant for f in run.failures] == ["make_shown"]
     assert isinstance(run.failures[0].log[-1], Make)
+
+
+
+def test_a_way_shown_closed_that_opens_again_or_outlives_its_last_chance_goes_red():
+    world = library().world()
+    start = new_game(1, world)
+    s = apply(start, Serve("bryony_gran_tired", "gran_low", "cordial"), world)
+    while counter(s, world) != "bryony_tom_cough":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    hangs = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # last chance: keeping Gran
+    s = hangs
+    while counter(s, world) != "bryony_keep_gran":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    shut = apply(s, Next(), world)
+    assert check_ways(hangs, s, world) == [] and check_ways(s, shut, world) == []
+    assert check_ways(shut, start, world)  # planted: shown closed, then open again
+    assert check_ways(s, replace(shut, trust=(("bryony", 9),)), world)  # planted: open past its last chance
+
+
+def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
+    world = library().world()
+    s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
+    while counter(s, world) != "bryony_tom_cough":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # Gran's visit, day 22, not shown yet
+    assert check_ways(s, s, world) == []
+    planted = replace(s, results=(*s.results, ("bryony_keep_gran", "left")))
+    assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]

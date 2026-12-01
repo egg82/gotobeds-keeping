@@ -1,0 +1,558 @@
+{
+ "ingredients": [
+  {
+   "ingredient": {
+    "id": "angelica",
+    "name": "Angelica",
+    "icon": "angelica"
+   },
+   "tags": [
+    {
+     "id": "warming",
+     "name": "warming"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "angelica_shivering",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "The root warms. Ebba gave it to anyone who came in off the fen shivering.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "bog_myrtle",
+    "name": "Bog myrtle",
+    "icon": "myrtle"
+   },
+   "tags": [
+    {
+     "id": "warding",
+     "name": "warding"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "myrtle_door",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hung by the door, it keeps the midges off. Half the doors in Mardle have a bunch.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "myrtle_fresh",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Only fresh. Dried, it's just a smell.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "comfrey",
+    "name": "Comfrey",
+    "icon": "comfrey"
+   },
+   "tags": [
+    {
+     "id": "binding",
+     "name": "binding"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "comfrey_knit",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ebba called it knitbone and wrapped it round sprains.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "comfrey_deep",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Never on a deep cut. It closes the top and leaves the rest.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "cold_eel",
+    "name": "Eel",
+    "icon": "fish"
+   },
+   "tags": null,
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "eel_drops",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Three of Ebba's sleeping drops, and the eel stayed awake while a finger of candle burned down.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "sage",
+    "name": "Sage",
+    "icon": "sage"
+   },
+   "tags": [
+    {
+     "id": "memory",
+     "name": "memory"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "sage_burned",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ebba burned a leaf of it whenever she had lost something in the shop.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "sage_forgetting",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Good for remembring. Useless for forgetting, I've tried.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "salt",
+    "name": "Salt",
+    "icon": "salt"
+   },
+   "tags": null,
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "salt_cart",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Josiah brings it up from Coldhythe by the sack, on Tuesdays and Fridays.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
+    "id": "valerian",
+    "name": "Valerian",
+    "icon": "valerian"
+   },
+   "tags": [
+    {
+     "id": "sleep",
+     "name": "sleep"
+    }
+   ],
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "valerian_smell",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Smells of old feet. It works anyway.",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    },
+    {
+     "id": "valerian_reason",
+     "hand": "mine",
+     "kind": "gap",
+     "text": "Does it help someone who has a reason to lie awake?",
+     "written": null,
+     "who": null,
+     "closed_by": null
+    }
+   ]
+  }
+ ],
+ "customers": [
+  {
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "book": {
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+    "history": [
+     "She is seventeen and lives with her gran, Nan Teale.",
+     "She is to marry Tom Reeder at Lady Day."
+    ],
+    "ebba": [
+     "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
+    ]
+   },
+   "entries": [
+    {
+     "id": "bryony_wedding",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She wanted Tom given a cough bad enough to put the wedding off. She counted everyone who wants it but herself.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "josiah",
+    "name": "Josiah Thurlow",
+    "portrait": "josiah"
+   },
+   "book": {
+    "villager": {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    },
+    "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
+    "history": [
+     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
+    ],
+    "ebba": [
+     "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
+    ]
+   },
+   "entries": [
+    {
+     "id": "josiah_sedge",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Mother Sedge has shut her door on Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "book": {
+    "villager": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
+    "history": [
+     "She keeps the Five Bells, the inn at the end of the street.",
+     "Her boy is named Jory, after her brother."
+    ],
+    "ebba": [
+     "Lettice, bitters for the Bells. Her ale needs them more than she will admit."
+    ]
+   },
+   "entries": []
+  },
+  {
+   "villager": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "book": {
+    "villager": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
+    "history": [
+     "He deals in horses from the paddock next to Hob Dunnage's dairy. He is thirty-four; you would guess fifty.",
+     "His boy, Kit, is nine.",
+     "For two years he has taken Kit to Mother Sedge in Coldhythe, who does the old work there, and not to us."
+    ],
+    "ebba": [
+     "Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."
+    ]
+   },
+   "entries": []
+  },
+  {
+   "villager": {
+    "id": "wilf",
+    "name": "Wilf Saberton",
+    "portrait": "wilf"
+   },
+   "book": {
+    "villager": {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    },
+    "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+    "history": [
+     "He is twelve, and he will bet you on anything.",
+     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
+    ],
+    "ebba": [
+     "Wilf, for his hands. Look at the cuts yourself, he'll say they've heeled."
+    ]
+   },
+   "entries": []
+  }
+ ],
+ "ways": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "pieces": [
+    {
+     "id": "bryony_way_never",
+     "hand": "ebba",
+     "text": "Bryony. Never asked it for so much as a fine day, that matters.",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_post",
+     "hand": "mine",
+     "text": "At the third post she waded in after me and made me let go of Ebba's hand. She says the marsh can't hold her, because she has never asked it for anything.",
+     "written": {
+      "day": 7,
+      "month": 2,
+      "day_of_month": 8,
+      "weekday": "sunday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": null
+     },
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_sundew",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_lady_day",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_untied",
+     "hand": "mine",
+     "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked it for nothing.",
+     "written": {
+      "day": 22,
+      "month": 2,
+      "day_of_month": 23,
+      "weekday": "monday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waxing_crescent",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_offer",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": true
+    }
+   ],
+   "written": 2,
+   "total": 5,
+   "reach": {
+    "status": "closed",
+    "who": null,
+    "by": null
+   }
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "pieces": [
+    {
+     "id": "wat_way_half",
+     "hand": "ebba",
+     "text": "To call back what the water took: a bottle, and somthing of theirs they loved, packed in layers so each one holds the one under it. Seal it at the waterline, then",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "wat_way_order",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "wat_way_rings",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    }
+   ],
+   "written": 0,
+   "total": 2,
+   "reach": null
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "pieces": [
+    {
+     "id": "lettice_way_never",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "lettice_way_coat",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    }
+   ],
+   "written": 0,
+   "total": 2,
+   "reach": null
+  }
+ ]
+}

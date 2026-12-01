@@ -17,7 +17,7 @@ def test_day_one_knows_the_herb_bed_and_nobody_yet(make_client: Maker):
     assert pages["salt"]["tags"] is None  # not from the herb bed, never used: unknown
     smell = next(e for e in pages["valerian"]["entries"] if e["id"] == "valerian_smell")
     assert (smell["hand"], smell["written"], smell["who"], smell["closed_by"]) == ("ebba", None, None, None)
-    assert book["customers"] == []
+    assert book["customers"] == [] and book["ways"] == []
 
 
 def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
@@ -28,6 +28,17 @@ def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
     assert bryony["villager"]["id"] == "bryony" and bryony["book"]["villager"]["id"] == "bryony"
     [entry] = bryony["entries"]
     assert entry["id"] == "bryony_yawn" and entry["written"]["day"] == 1 and entry["who"]["id"] == "bryony"
+
+
+def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_be_finished(make_client: Maker):
+    play = start(make_client)
+    assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200
+    [way] = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()["ways"]
+    assert way["patron"]["id"] == "bryony" and (way["written"], way["total"]) == (0, 5)
+    assert way["pieces"][0]["hand"] == "ebba" and way["pieces"][0]["text"]
+    assert all(p["text"] is None and p["written"] is None for p in way["pieces"][1:])  # blanks: words never sent ahead
+    assert way["pieces"][-1]["finishes"]
+    assert way["reach"] == {"status": "open", "who": None, "by": None}  # Tom's cough or Gran's keeping can make it up
 
 
 def test_another_accounts_save_is_not_found(make_client: Maker):
