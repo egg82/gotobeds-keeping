@@ -29,8 +29,8 @@ def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings
     return out
 
 
-def _states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-            beat: str) -> set[str]:
+def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+                beat: str) -> set[str]:
     """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
@@ -95,7 +95,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
             yield from _trust_when(content, f"{w}.when", when, is_visit)
         if when is None or when.beat is None or when.beat not in beats:
             continue
-        can = _states(content, threadings, unthreadings, when.beat)
+        can = beat_states(content, threadings, unthreadings, when.beat)
         yield from (Problem(f"{w}.when.is[{j}]", "unknown_state") for j, x in enumerate(when.states) if x not in can)
         if is_visit:
             yield from _visit_when(content, f"{w}.when", beat, when.beat, when.states, can)

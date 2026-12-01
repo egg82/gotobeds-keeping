@@ -63,11 +63,13 @@ _FIELDS = {
 
 
 def _when(o: Any, where: str) -> When | None:
-    """The entry's optional `when`: on a beat's state, or on a patron's trust band."""
-    if "when" not in o:
-        return None
-    here = at(where, "when")
-    w = obj(o["when"], here, ("is",), ("beat", "trust"))
+    """The entry's optional `when`."""
+    return when_from_data(o["when"], at(where, "when")) if "when" in o else None
+
+
+def when_from_data(data: Any, here: str) -> When:
+    """A `when`: on a beat's state, or on a patron's trust band."""
+    w = obj(data, here, ("is",), ("beat", "trust"))
     if ("beat" in w) == ("trust" in w):
         raise Fault(here, "conflicting_fields")
     states = texts(w["is"], at(here, "is"), 1)
