@@ -1,5 +1,5 @@
 """Ebba's figure over HTTP: the state names the post the window shows her at on day 7, the first clear morning, and
-none once night falls or the fog is back (the rules: tests/marsh_contract/test_figure.py)."""
+none once night falls or the fog is back (the rules: test_figure.py)."""
 from collections.abc import Callable
 
 from fastapi.testclient import TestClient
