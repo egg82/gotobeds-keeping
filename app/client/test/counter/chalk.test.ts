@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { chalkLabel, feetText } from '../../src/counter/room/chalk';
+import { chalkLabel, feetText, waterText } from '../../src/counter/room/chalk';
 import bryonyState from './fixtures/bryony_state.json';
 
 assert.equal(feetText(58), '4′10″');
@@ -18,3 +18,8 @@ assert.equal(chalkLabel(chalk), `The church door, chalked ${chalk.readings.map((
 const stuck = { readings: [{ inches: 50, stuck: false }, { inches: 50, stuck: true }, { inches: 50, stuck: true }], weeks_stuck: 2 };
 assert.equal(chalkLabel(stuck), 'The church door, chalked 4′2″, 4′2″, 4′2″; the last 2 readings did not move');
 assert.equal(chalkLabel({ ...stuck, weeks_stuck: 1 }), 'The church door, chalked 4′2″, 4′2″, 4′2″; the last reading did not move');
+
+assert.equal(waterText(stuck), 'Water mark 4′2″ · stuck 2 weeks');
+assert.equal(waterText({ ...stuck, weeks_stuck: 1 }), 'Water mark 4′2″ · stuck 1 week');
+assert.equal(waterText({ ...stuck, weeks_stuck: 0 }), 'Water mark 4′2″', 'a moving mark never says it stuck');
+assert.equal(waterText({ readings: [], weeks_stuck: 0 }), null);
