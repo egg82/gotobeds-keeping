@@ -1,6 +1,6 @@
 """Releasing cases for the tests, ported from the minigame mock-up's rings. `first_data()` is its guided First (one hour,
 the lead silencing the feather); `practice_data()` its two-hour practice ring; `maud()` its nine-charm Maud's keeping,
-built directly because the case format stops at seven places (the cord art is cut for two to seven)."""
+built directly."""
 import copy
 from typing import Any
 

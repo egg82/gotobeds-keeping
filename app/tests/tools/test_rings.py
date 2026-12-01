@@ -1,10 +1,11 @@
 """The keepings' rings drawn in code: the wall's two cords, and the threading cord with a stretch for every pair of
-neighbouring places a case can have, each lying on the circle the page places sockets on."""
+neighbouring places a case can have (the releasing's most, which is more than the threading's), each lying on the circle the page places sockets on."""
 import math
 
 from PIL import Image
 
 from assets.specs import rings
+from gotobeds_app.minigames.ring.unthread.parse import MAX_PLACES
 
 
 def opaque(im: Image.Image) -> list[tuple[int, int]]:
@@ -16,12 +17,12 @@ def test_every_place_count_has_one_stretch_per_neighbouring_pair() -> None:
     ids = {c.id for c in rings.cuts() if c.kind == "rings"}
     for n in rings.PLACES:
         assert {f"arc{n}_{i}" for i in range(n)} <= ids, n
-    assert max(rings.PLACES) == 7 and f"arc{max(rings.PLACES)}_{max(rings.PLACES)}" not in ids
+    assert max(rings.PLACES) == MAX_PLACES and f"arc{max(rings.PLACES)}_{max(rings.PLACES)}" not in ids
 
 
 def test_a_stretch_lies_on_the_cord_and_the_stretches_of_a_ring_go_all_the_way_round() -> None:
     centre = rings.CORD / 2
-    for n in (3, 7):
+    for n in (3, 7, 9):
         angles: set[int] = set()
         for i in range(n):
             px = opaque(rings.arc(n, i))
