@@ -6,6 +6,7 @@ remedy meets the request, so it plays the back room's promised work."""
 
 import random
 from collections.abc import Callable, Iterator
+from functools import cache
 
 from gotobeds_app.content import Library
 from gotobeds_app.content.unthreadings import hanging
@@ -50,8 +51,16 @@ def _tried(library: Library, threading: str, holding_only: bool) -> list[tuple[s
 
 
 def _plans(library: Library, work: ReleaseWork, winning_only: bool) -> list[tuple[str, ...]]:
-    case = hanging(library.unthreadings[work.release].case, work.off, work.settled)
-    return list(dict.fromkeys((*unthread.winners(case), *(() if winning_only else unthread.plans(case)))))
+    return list(_ordered_plans(hanging(library.unthreadings[work.release].case, work.off, work.settled), winning_only))
+
+
+@cache
+def _ordered_plans(case: unthread.Case, winning_only: bool) -> tuple[tuple[str, ...], ...]:
+    """The winning plans first, then (unless `winning_only`) every other: a releasing's plans are asked for at every
+    step of a night it is owed, and a nine-charm ring has thousands."""
+    every = unthread.plans(case)
+    won = tuple(p for p in every if unthread.reading(case, unthread.Plan(p)).status == "released")
+    return tuple(dict.fromkeys((*won, *(() if winning_only else every))))
 
 
 type Working = Thread | Renew | Unthread
