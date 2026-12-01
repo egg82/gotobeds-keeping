@@ -2,14 +2,16 @@
 // and draws what comes back (docs/engineering.md, "Shape: API first").
 import { getState, postCommand } from '../../api';
 import { counterFrom, type Counter } from '../facts';
-import { DOWN_LINE, refusalLine, STALE_LINE } from './refusals';
 import type { Item } from './talk';
+
+/** What the shop says when the api cannot be reached: the calm closed state, not a refusal. */
+export const DOWN_LINE = 'The shop is closed for now.';
 
 export type Step =
   /** The counter changed: draw `counter`, reading `replies` before its own lines. */
-  | { kind: 'moved'; counter: Counter; replies: Item[]; message: string | null }
-  /** Nothing changed: keep what is drawn and say `message`. */
-  | { kind: 'held'; message: string };
+  | { kind: 'moved'; counter: Counter; replies: Item[] }
+  /** Nothing changed: keep what is drawn. A refusal has no `message` (the control that sent it shakes); only `DOWN_LINE` does. */
+  | { kind: 'held'; message: string | null };
 
 /** The people a reply may be drawn with: whoever was at the counter, and whoever waits on the ledger. */
 function poolOf(counter: Counter) {
@@ -19,7 +21,7 @@ function poolOf(counter: Counter) {
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
   const state = await getState(current.saveId, fetcher);
   if (!state.ok) return { kind: 'held', message: DOWN_LINE };
-  return { kind: 'moved', counter: counterFrom(state.value), replies: [], message: STALE_LINE };
+  return { kind: 'moved', counter: counterFrom(state.value), replies: [] };
 }
 
 export async function play(
@@ -30,12 +32,12 @@ export async function play(
     case 'played': {
       const people = poolOf(current);
       const replies = outcome.result.said.map((line): Item => ({ line, people }));
-      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies, message: null };
+      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies };
     }
     case 'stale':
       return reload(current, fetcher);
     case 'refused':
-      return { kind: 'held', message: refusalLine(outcome.code) };
+      return { kind: 'held', message: null };
     case 'down':
       return { kind: 'held', message: DOWN_LINE };
   }

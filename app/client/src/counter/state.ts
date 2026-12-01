@@ -4,12 +4,11 @@ import './talk/talk.css';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { drawCounter } from './scene';
-import { el } from './dom';
+import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import type { Counter } from './facts';
-import { play, type Step } from './talk/play';
-import { DOWN_LINE } from './talk/refusals';
+import { DOWN_LINE, play, type Step } from './talk/play';
 import { talkFor, type Item } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 
@@ -54,7 +53,7 @@ export class CounterState implements PageState {
     return {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter)),
       advance: () => this.advance(),
-      send: (kind: string, payload: Record<string, string>) => this.send(kind, payload),
+      send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
     };
   }
 
@@ -85,10 +84,10 @@ export class CounterState implements PageState {
     refresh(room, drawParts(room.ownerDocument, this.counter, this.reading(), this.hands()));
   }
 
-  private send(kind: string, payload: Record<string, string>): void {
+  private send(kind: string, payload: Record<string, string>, control: HTMLElement): void {
     if (this.counter === null || this.sending) return;
     this.sending = true;
-    void play(this.counter, kind, payload).then((step) => this.apply(step));
+    void play(this.counter, kind, payload).then((step) => this.apply(step, control));
   }
 
   private advance(): void {
@@ -97,19 +96,22 @@ export class CounterState implements PageState {
   }
 
   /** After a command: a moved counter is redrawn whole from the state that came back; a held one only gets its line. */
-  private apply(step: Step): void {
+  private apply(step: Step, control: HTMLElement): void {
     this.sending = false;
     const layer = this.layer;
     if (layer === undefined) return;
-    this.message = step.message;
     if (step.kind === 'moved') {
+      this.message = null;
       this.counter = step.counter;
       this.replies = step.replies;
       this.index = 0;
       const focused = layer.contains(layer.ownerDocument.activeElement);
       this.show(layer.ownerDocument, layer);
       if (focused && this.room !== undefined) refocus(this.room);
+    } else if (step.message === null) {
+      refuse(control);
     } else {
+      this.message = step.message;
       this.redrawVisitor();
     }
   }

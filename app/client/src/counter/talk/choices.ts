@@ -1,12 +1,13 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
 // let go a trade, put a diagnosis off, carry on from a scene. A trade shows its hours before the button that spends them,
-// and the button is dead while the slot cannot pay them, so the rules' refusals are not reachable by a tap.
+// and the button is dead while the slot cannot pay them, so the rules' refusals are not reachable by a tap. A refusal that does come back shakes the control and says nothing.
 import type { CounterView } from '../../api';
 import { sprite } from '../art';
 import { el, inert } from '../dom';
 import type { Counter } from '../facts';
 
-export type Send = (kind: string, payload: Record<string, string>) => void;
+/** `control` is the button that was tapped, so a refusal can shake it. */
+export type Send = (kind: string, payload: Record<string, string>, control: HTMLElement) => void;
 
 /** True when the trade's hours can be paid from this slot. The server checks the same two rules. */
 export function canTrade(counter: Counter, visit: CounterView): boolean {
@@ -31,7 +32,7 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
   if (spec.dead) return inert(doc, 'obj choice', spec.label);
   const b = el(doc, 'button', 'obj choice', spec.label);
   b.type = 'button';
-  b.addEventListener('click', () => send(spec.command.kind, spec.command.payload));
+  b.addEventListener('click', () => send(spec.command.kind, spec.command.payload, b));
   return b;
 }
 
