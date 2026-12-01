@@ -29,7 +29,8 @@ def test_an_unrenewed_ring_gives_way_as_the_day_after_its_last_begins() -> None:
     night = night_of(hung_and_clear(w), LAST)
     preview = preview_end_slot(night, w)
     after = end_night(night, w)
-    assert after.day == LAST + 1 and after.wall == () and after.released == (("r", "lapsed"),)
+    assert after.wall == () and after.released == (("r", "lapsed"),)
+    assert after.day == LATER  # nothing hangs slack once it has given way, so the night skips to the next played day
     assert preview.lapses == (Due(LAST, "ring", "r"),)
 
 

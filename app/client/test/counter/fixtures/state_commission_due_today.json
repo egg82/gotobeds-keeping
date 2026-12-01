@@ -1,5 +1,5 @@
 {
- "save_id": 18,
+ "save_id": 46,
  "commands": 44,
  "day": 13,
  "month": 2,
@@ -151,7 +151,27 @@
     ],
     "closed": []
    },
-   "is_due": false
+   "is_due": false,
+   "holds_through": {
+    "day": 243,
+    "month": 10,
+    "day_of_month": 2,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "renewal": null
   }
  ],
  "night_work": [],

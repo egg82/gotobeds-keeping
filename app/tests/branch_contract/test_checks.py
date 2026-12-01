@@ -57,7 +57,7 @@ def test_a_state_the_beat_leaves_again_is_unsettled(state: str):
 def _ask(d: dict[str, Any]) -> dict[str, Any]:
     """`d` with an ask visit `ann_ask` from Ann on day 1's night, each pick owing the ring `r1` (case `ring_a`)."""
     d["lines"].append({"id": "ann_pick", "speaker": "ann", "mood": "neutral", "text": "Go on.", "source": "draft"})
-    d["rings"] = [{"id": "r1", "name": "R", "villager": "ann", "threading": "ring_a", "due": "05-01", "source": "draft"}]
+    d["rings"] = [{"id": "r1", "name": "R", "villager": "ann", "threading": "ring_a", "due": "05-01", "holders": ["ann"], "source": "draft"}]
     reply = {"meets": "request", "line": "ann_tea", "works": "r1", "asker": "ann"}
     d["visits"].append({"id": "ann_ask", "villager": "ann", "kind": "ask", "source": "draft", "due_in_days": 3,
                         "opening": ["ann_plain"], "picks": [{"outcome": "p1", "name": "Yes", "lines": ["ann_pick"]},

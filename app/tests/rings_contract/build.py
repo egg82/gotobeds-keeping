@@ -1,7 +1,7 @@
 """A world for rings that slacken: the back room's world (`back_room_contract/build.py`: day 1 is Monday 2 February
 2026, ring `r` falls due on 5 February, day 4, and holds for charms `("a", "b", "c")`) with ring `r` held by both the
 patron and the regular, each visit's case answering `go` with `o_go` (concludes, meets neither, and the visit's villager
-lets go of `r`), and a second played day, `LATER` (Thursday 12 February, the day after ring `r`'s last slack day),
+lets go of `r`), and a second played day, `LATER` (Thursday 12 February, after ring `r`'s last slack day),
 whose morning holds a scene, so a night's end may skip to it and a wait may land on it."""
 from dataclasses import replace
 from typing import Any

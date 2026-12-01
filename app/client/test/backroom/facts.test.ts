@@ -39,10 +39,10 @@ assert.equal(backRoomFrom({ ...after, costs: { ...after.costs, years_spent: 1 } 
 const slackState = slackNight as StateView;
 const [slack] = backRoomFrom(slackState).rings;
 assert.deepEqual(slack, {
-  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Monday 5 October', face: null, who: 'Wat Fenner',
+  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
     tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
-    due: 'Gives way after Monday 5 October', price: 'Takes 6 hours · costs 3 years', workable: true, guided: true,
+    due: 'Gives way after Friday 2 October', price: 'Takes 6 hours · costs 3 years', workable: true, guided: true,
   },
 });
 const [slackRing] = slackState.wall;

@@ -12,7 +12,7 @@ import dueToday from './fixtures/state_commission_due_today.json';
 import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
 import endMorning from './fixtures/end_slot_preview_morning.json';
 import endNight from './fixtures/end_slot_preview_night_lapse.json';
-import endRing from './fixtures/end_slot_preview_ring_gives_way.json';
+import endRing from '../backroom/fixtures/end_slot_preview_ring_gives_way.json';
 import endSlot from './fixtures/end_slot_result.json';
 import previewCarter from './fixtures/wait_preview_carter.json';
 import previewLapse from './fixtures/wait_preview_lapse.json';
@@ -40,7 +40,7 @@ const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
 assert.deepEqual(lapseLines(night), ['Bryony Teale · due Saturday 14 February', 'Wat Fenner · due Saturday 14 February']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
-assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Monday 5 October"]);
+assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
 const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,

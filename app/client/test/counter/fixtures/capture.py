@@ -169,4 +169,4 @@ while s.get('state')['day'] < s.get('state')['wall'][0]['holds_through']['day']:
     assert s.do('end_slot')[0] == 200
 while s.get('state')['slot'] != 'night':
     assert s.do('end_slot')[0] == 200
-save('counter/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))
+save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))

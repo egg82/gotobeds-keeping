@@ -3,19 +3,19 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 247,
+  "day": 244,
   "month": 10,
-  "day_of_month": 6,
-  "weekday": "tuesday",
+  "day_of_month": 3,
+  "weekday": "saturday",
   "feast": null,
   "village_names": [
-   "Carter"
+   "Chalk"
   ],
-  "moon": "waning_crescent",
+  "moon": "last_quarter",
   "events": [
    {
-    "id": "carter",
-    "name": "The carter",
+    "id": "chalk",
+    "name": "The chalk",
     "hour": null
    }
   ],
@@ -56,14 +56,22 @@
    },
    "is_due": true,
    "holds_through": {
-    "day": 246,
+    "day": 243,
     "month": 10,
-    "day_of_month": 5,
-    "weekday": "monday",
+    "day_of_month": 2,
+    "weekday": "friday",
     "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": []
    },
    "renewal": {

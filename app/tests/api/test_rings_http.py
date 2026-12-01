@@ -5,6 +5,7 @@ from collections.abc import Callable
 
 from fastapi.testclient import TestClient
 
+from gotobeds_app import engine
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
@@ -29,7 +30,7 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_only_at_night(ma
     save = at_michaelmas(make_client)
     [ring] = save.state()["wall"]
     assert ring["is_due"] is True and ring["due"]["day"] == save.state()["day"]
-    assert ring["holds_through"]["day"] == ring["due"]["day"] + 6
+    assert ring["holds_through"]["day"] == ring["due"]["day"] + engine.SLACK_DAYS - 1
     assert ring["renewal"] == {"threading": "kit_keeping", "hours": 6, "years": 3, "workable": False}
     refused = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "grass"]})
     assert (refused.status_code, refused.json()) == (422, {"error": "not_night"})
