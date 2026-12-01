@@ -10,6 +10,7 @@ import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
 import { CalendarSheet } from '../counter/sheet';
+import { WindowSheet } from '../counter/window-sheet';
 import { GrimoireSheet } from '../grimoire/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE } from '../counter/talk/play';
@@ -73,6 +74,7 @@ export class BackRoomState implements PageState {
       openWork: (work, control) => this.openWork(view, work, control),
       stayUp: (control) => void this.stayUp(view, control),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
+      openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
       endSlot: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
       toCounter: () => this.toCounter(),

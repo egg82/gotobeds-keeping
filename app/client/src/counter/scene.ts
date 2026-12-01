@@ -19,6 +19,8 @@ import { assessorLines, drawSigns, phoneShown, signsText } from './room/assessor
 
 export interface Actions extends Hands {
   openCalendar(): void;
+  /** Opens the window as its own sheet: the causeway, larger. */
+  openWindow(): void;
   /** Opens the grimoire; reading it costs nothing. */
   openGrimoire(): void;
   /** Opens the mortar's sheet of what can be made now. */
@@ -65,7 +67,8 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
 /** The window, and under it, beside the church door's chalk, the village's signs (wide screens; the day strip has them on
  * a narrow one). */
 export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
-  const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null));
+  const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null),
+    { chalk: counter?.chalk ?? null, figure: counter?.figure ?? null }));
   const signs = drawSigns(doc, counter?.assessor ?? null);
   if (signs !== null) slot.append(signs);
   return slot;
@@ -153,7 +156,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     shelfButton(doc, 'icons', 'book', 'Grimoire', counter === null ? null : live(() => actions.openGrimoire())),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', live(() => actions.openCalendar())),
     shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
-    shelfButton(doc, 'props', 'window_frame', 'Window', null),
+    shelfButton(doc, 'props', 'window_frame', 'Window', counter === null ? null : live(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
     end,
     shelfButton(doc, 'icons', 'lantern', 'Menu', live(() => actions.toTitle())),
