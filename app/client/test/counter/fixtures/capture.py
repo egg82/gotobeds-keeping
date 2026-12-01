@@ -99,3 +99,19 @@ save('counter/fixtures/waitable_day_thirteen', s.get('waitable'))
 save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=chalk'))
 save('counter/fixtures/wait_for_lapse_result', play(*day_13, ('wait_for', {'target': 'chalk'})).last)
 save('counter/fixtures/end_slot_preview_night_lapse', play(*day_13, END, END).get('end-slot-preview'))
+
+
+def at_wat_night():
+    s = Save()
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
+        assert s.do('end_slot')[0] == 200
+    assert s.do('serve', visit='wat_kit_renewal', condition='keeping_slack', remedy='renew')[0] == 200
+    while s.get('state')['slot'] != 'night':
+        assert s.do('end_slot')[0] == 200
+    return s
+
+
+s = at_wat_night()
+save('backroom/fixtures/night_at_wat', s.get('state'))
+save('threading/fixtures/kit_keeping', B.call('GET', '/api/threadings/kit_keeping')[1])
+save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'grass'])[1])

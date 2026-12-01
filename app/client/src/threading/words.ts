@@ -1,0 +1,40 @@
+// The live reading in words: under each charm what it does now, and the goal's state. Each phrase is picked by a field
+// (the charm's `kind`, the reading's `verdict`), never by matching text.
+import type { ThreadingView } from '../api';
+import { neighbours, type Reading, type Ring, type Verdict } from './reading';
+
+const VERBS: Record<string, string> = { hold: 'holds', free: 'frees', root: 'roots' };
+
+function subjectName(table: ThreadingView, id: string): string {
+  return table.subjects.find((s) => s.id === id)?.name ?? id;
+}
+
+/** What the charm at place `i` does now, or null for an empty place. */
+export function captionOf(table: ThreadingView, ring: Ring, reading: Reading, i: number): string | null {
+  const charm = table.charms.find((c) => c.id === ring[i]);
+  if (charm === undefined) return null;
+  if (reading.quiet.includes(i)) return 'quiet';
+  if (charm.kind === 'name') return charm.names === null ? null : `names ${subjectName(table, charm.names)}`;
+  if (charm.kind === 'lead') return neighbours(ring, i).some((j) => reading.quiet.includes(j)) ? 'quiets beside it' : 'quiets nothing';
+  const verb = VERBS[charm.kind];
+  if (verb === undefined) return null;
+  const on = [...new Set(reading.acts.filter((a) => a.by === i).map((a) => subjectName(table, a.subject)))];
+  return `${verb} ${on.length > 0 ? on.join(' and ') : 'nothing'}`;
+}
+
+const STATES: Record<Verdict, (name: string) => string> = {
+  fast: (name) => `${name} held fast`,
+  asked: (name) => `${name} held, by asking`,
+  unheld: (name) => `${name} not held`,
+  freed: (name) => `${name} freed`,
+};
+
+/** The goal as the ring reads it now. */
+export function statusOf(table: ThreadingView, reading: Reading): string {
+  return STATES[reading.verdict](subjectName(table, table.goal));
+}
+
+/** The goal line over the ring. */
+export function goalOf(table: ThreadingView): string {
+  return `Hold ${subjectName(table, table.goal)}.`;
+}

@@ -20,6 +20,10 @@ export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
 export type WaitableView = components['schemas']['WaitableView'];
 export type StockView = components['schemas']['StockView'];
 export type RecipeView = components['schemas']['RecipeView'];
+export type RingView = components['schemas']['RingView'];
+export type NightWorkView = components['schemas']['NightWorkView'];
+export type CostsView = components['schemas']['CostsView'];
+export type ThreadingView = components['schemas']['ThreadingView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
 export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };
@@ -56,6 +60,11 @@ export function getCase(caseId: string, fetcher: typeof fetch = fetch): Promise<
   return call(fetcher, `/api/cases/${encodeURIComponent(caseId)}`);
 }
 
+/** One ring threading case as the page plays it: its places, charms and guided First, never which rings hold. */
+export function getThreading(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<ThreadingView>> {
+  return call(fetcher, `/api/threadings/${encodeURIComponent(caseId)}`);
+}
+
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
@@ -73,7 +82,7 @@ async function errorCode(response: Response): Promise<string> {
 }
 
 export async function postCommand(
-  saveId: number, after: number, kind: string, payload: Record<string, string>, fetcher: typeof fetch = fetch,
+  saveId: number, after: number, kind: string, payload: Record<string, string | readonly string[]>, fetcher: typeof fetch = fetch,
 ): Promise<Outcome> {
   try {
     const response = await fetcher(`/api/saves/${saveId}/commands`, {

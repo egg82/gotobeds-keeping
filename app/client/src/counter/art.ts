@@ -3,7 +3,7 @@
 // its own size, so the room keeps its shape and shows no broken-image icons.
 import { el } from './dom';
 
-export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'props' | 'scenery' | 'tiles';
+export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'props' | 'rings' | 'scenery' | 'tiles';
 
 export function artUrl(kind: Kind, id: string): string {
   return `/assets/${kind}/${id}.png`;
@@ -12,7 +12,8 @@ export function artUrl(kind: Kind, id: string): string {
 /** Natural size in art pixels of every cut file the counter uses (the cut set's manifest has the rest). */
 export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
-  'faces/nan': [48, 48], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
+  'faces/nan': [48, 48], 'rings/tight': [56, 72], 'rings/slack': [56, 72], 'rings/disc': [24, 24], 'rings/socket': [22, 22],
+  'rings/socket_empty': [22, 22], 'rings/socket_live': [22, 22], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
   'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
   'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],

@@ -1,0 +1,82 @@
+/* The threading surface: the work laid on the brewing table, after the mock-up's "Threading Kit's keeping". The palette,
+   the art-pixel unit and the pixel frames are the counter's (counter/counter.css, counter/talk/talk.css); the token block
+   below is copied from it, and the guide box, glow and reading strip from the diagnosis surface (diagnosis/diagnosis.css),
+   so both workings read as the same room. New here: the ring, its places and captions, and the charms. */
+.threading-layer {
+  --px: calc(var(--u) * 1px);
+  --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
+  --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
+  --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
+  --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
+  --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
+  font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
+  line-height: 1.25;
+  text-align: left;
+  place-content: start center;
+  overflow-y: auto;
+  background: var(--g1);
+  color: var(--g8);
+}
+.threading-layer[data-layout="wide"] { grid-template-columns: min(100%, 64em); }
+.threading-layer { grid-template-rows: minmax(100%, max-content); }
+.threading-layer[data-layout="tall"] { grid-template-columns: minmax(0, 1fr); }
+
+.th { position: relative; display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }
+.th.planks::before { filter: var(--grade-back); border-top: 0; }
+.th > * { position: relative; z-index: 1; min-width: 0; }
+
+.th-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .8em; padding-bottom: .4em;
+  border-bottom: calc(var(--iu) * 1px) solid var(--g4); }
+.th-head .title { font-weight: 400; font-size: 1.3em; }
+.th-head .sub { color: var(--g6); font-size: .85em; }
+
+.th-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: calc(var(--u) * 3px); align-items: start; }
+[data-layout="tall"] .th-main { grid-template-columns: minmax(0, 1fr); }
+.th-goal { --fr: var(--f-paper); margin: 0 0 calc(var(--u) * 2px); padding: .3em .7em; color: var(--g1); font-size: 1.1em;
+  border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; box-shadow: var(--lift); }
+
+/* The ring: the cord and its stretches at --iu, a place every 360/n degrees with its caption under it. */
+.th-ring { position: relative; width: calc(150px * var(--iu)); height: calc(150px * var(--iu)); margin: 0 auto calc(var(--iu) * 10px); }
+.th-ring .cord-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.spot { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; width: max-content;
+  transform: translate(-50%, calc(var(--iu) * -11px)); }
+.th .obj.place { border: 0; border-image: none; padding: 0; min-width: 0; min-height: 0; opacity: 1; }
+.th .obj.place[aria-disabled="true"] { opacity: 1; }
+.socket { display: grid; place-items: center; width: calc(22px * var(--iu)); height: calc(22px * var(--iu)); }
+.socket > .sprite { grid-area: 1 / 1; }
+.cap { font-size: .75em; line-height: 1.15; text-align: center; color: var(--g7); background: rgba(17, 23, 21, .78); padding: .1em .35em; white-space: nowrap; }
+.cap b { display: block; font-weight: 400; color: var(--g8); }
+
+.th-side { display: grid; gap: calc(var(--u) * 2px); align-content: start; }
+.th-guide { --fr: var(--f-tray); padding: .5em .8em; margin-left: calc(var(--u) * 2px); box-shadow: calc(var(--u) * -2px) 0 0 var(--amb);
+  border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; }
+.th-guide .now { margin: 0 0 .4em; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; }
+.th-guide .reason { margin: 0 0 .5em; opacity: .8; line-height: 1.35; }
+.th-guide .pips i { background: var(--g4); }
+.th-guide .pips i.on { background: var(--g7); }
+.th-guide .pips i.now { background: var(--amb); }
+.th-guide.walk .why { list-style: none; margin: 0 0 .6em; padding: 0; display: grid; gap: .4em; font-size: max(1.05em, calc(var(--u) * 2.6px * var(--ts, 1))); line-height: 1.35; }
+.th-guide.rules summary { display: inline-flex; list-style: none; }
+.th-guide.rules summary::-webkit-details-marker { display: none; }
+.th-guide.rules ul { list-style: none; margin: .5em 0 0; padding: 0; display: grid; gap: .45em; }
+.th-guide.rules li { display: grid; gap: .1em; }
+.th-guide.rules li span { color: var(--g7); }
+
+.th-charms { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: calc(var(--u) * 2px); }
+.th-charms .pick { flex-direction: column; gap: .2em; padding: .3em .5em; text-align: center; }
+/* The charm in hand stays lit while its place is the one control that acts. */
+.th-charms .pick.set, .th-charms .pick.set[aria-disabled="true"] { --fr: var(--f-live); background: var(--amb); color: var(--g0); opacity: 1; }
+.th-charms .pick.threaded { opacity: .45; }
+.th-reading { margin: 0; padding: .35em .6em; background: rgba(17, 23, 21, .8); border-left: calc(var(--u) * 1px) solid var(--amb); }
+
+.th-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: calc(var(--u) * 2px) calc(var(--u) * 3px); }
+.th-foot .back { margin-right: auto; }
+.th-foot .price { color: var(--g7); font-size: .9em; }
+.th-foot .commit { min-width: 9em; }
+
+/* The one control the guide allows glows; the rest sit dimmed and shake when tapped. */
+.th .obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: th-glow 1.8s ease-in-out infinite; }
+.th .obj.place.target { outline-offset: calc(var(--iu) * -1px); border-radius: 50%; }
+@keyframes th-glow { 50% { outline-color: var(--amb-glow); } }
+.th .obj.target.refused { animation: refuse .3s steps(4); }
+:root[data-motion="off"] .th .obj.target { animation: none; }
