@@ -1,32 +1,47 @@
-// The wall calendar as a sheet laid over the counter: opened from the edge shelf, closed by its button or Escape.
+// The wall calendar as a sheet laid over the counter: opened from the edge shelf, closed by its button or Escape. Under
+// the leaves, the waits the calendar offers (time/wait-panel.ts).
 import './counter.css';
 import type { PageState, StateStack } from '../shell/stack';
 import { drawCalendar } from './calendar';
 import { el } from './dom';
 import type { Counter } from './facts';
 import { applyScale, scaleFor } from './scale';
+import type { Send } from './talk/choices';
+import { drawWaits } from './time/wait-panel';
+import { loadOptions } from './time/waits';
 
 export class CalendarSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
+  private open = false;
 
-  constructor(private readonly stack: StateStack, private readonly counter: Counter | null) {}
+  constructor(private readonly stack: StateStack, private readonly counter: Counter | null, private readonly send: Send) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
+    this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const close = el(doc, 'button', 'obj close', 'Close');
     close.type = 'button';
     close.addEventListener('click', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Calendar'), close);
-    layer.append(el(doc, 'div', 'sheet', head, drawCalendar(doc, this.counter)));
+    const sheet = el(doc, 'div', 'sheet', head, drawCalendar(doc, this.counter));
+    layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();
+    if (this.counter !== null) void this.addWaits(doc, sheet, this.counter);
+  }
+
+  /** The rows appear once the preview of each is known, so none is offered that the rules would refuse. */
+  private async addWaits(doc: Document, sheet: HTMLElement, counter: Counter): Promise<void> {
+    const options = await loadOptions(counter.saveId);
+    if (this.open) sheet.append(drawWaits(doc, options, counter.ledger, this.send));
   }
 
   exit(): void {
+    this.open = false;
     if (this.onKey !== undefined) document.removeEventListener('keydown', this.onKey);
   }
 }

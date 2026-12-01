@@ -1,0 +1,133 @@
+{
+ "state": {
+  "save_id": 22,
+  "commands": 41,
+  "day": 20,
+  "month": 2,
+  "day_of_month": 21,
+  "weekday": "saturday",
+  "feast": null,
+  "village_names": [
+   "Chalk"
+  ],
+  "moon": "waxing_crescent",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 4,
+  "counter": null,
+  "ledger": []
+ },
+ "passed": [
+  {
+   "day": 13,
+   "month": 2,
+   "day_of_month": 14,
+   "weekday": "saturday",
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    }
+   ],
+   "closed": []
+  },
+  {
+   "day": 14,
+   "month": 2,
+   "day_of_month": 15,
+   "weekday": "sunday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": []
+  },
+  {
+   "day": 15,
+   "month": 2,
+   "day_of_month": 16,
+   "weekday": "monday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": []
+  },
+  {
+   "day": 16,
+   "month": 2,
+   "day_of_month": 17,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "new",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": []
+  },
+  {
+   "day": 17,
+   "month": 2,
+   "day_of_month": 18,
+   "weekday": "wednesday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waxing_crescent",
+   "events": [],
+   "closed": []
+  },
+  {
+   "day": 18,
+   "month": 2,
+   "day_of_month": 19,
+   "weekday": "thursday",
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": []
+  },
+  {
+   "day": 19,
+   "month": 2,
+   "day_of_month": 20,
+   "weekday": "friday",
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": []
+  }
+ ],
+ "said": [],
+ "meets": null
+}

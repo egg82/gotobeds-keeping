@@ -1,0 +1,40 @@
+{
+ "target": "carter",
+ "days": [
+  {
+   "day": 1,
+   "month": 2,
+   "day_of_month": 2,
+   "weekday": "monday",
+   "feast": {
+    "id": "candlemas",
+    "name": "Candlemas",
+    "hour": null
+   },
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": []
+  }
+ ],
+ "arrives": {
+  "day": 2,
+  "month": 2,
+  "day_of_month": 3,
+  "weekday": "tuesday",
+  "feast": null,
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "waning_gibbous",
+  "events": [
+   {
+    "id": "carter",
+    "name": "The carter",
+    "hour": null
+   }
+  ],
+  "closed": []
+ },
+ "due": []
+}

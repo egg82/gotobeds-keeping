@@ -10,6 +10,7 @@ import { drawWindow } from './window';
 
 export interface Actions extends Hands {
   openCalendar(): void;
+  endSlot(): void;
 }
 
 const CANDLE: Record<string, string> = { morning: 'candle_0', afternoon: 'candle_1', night: 'candle_3' };
@@ -76,7 +77,13 @@ function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTa
   return button;
 }
 
-function shelf(doc: Document, actions: Actions): HTMLElement {
+/** Ends the slot: always there once there is a counter, and it asks before it does. */
+function endButton(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+  if (counter === null) return shelfButton(doc, 'icons', 'taper', 'End slot', null);
+  return shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+}
+
+function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
   const bar = el(doc, 'nav', 'shelf region front');
   bar.setAttribute('aria-label', 'Edge shelf');
   bar.append(
@@ -85,6 +92,7 @@ function shelf(doc: Document, actions: Actions): HTMLElement {
     shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
+    endButton(doc, counter, actions),
     shelfButton(doc, 'props', 'door', 'Back room', null),
   );
   return bar;
@@ -94,6 +102,6 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const parts = drawParts(doc, counter, reading, actions);
   const room = el(doc, 'div', 'counter');
   for (const [name, value] of Object.entries(artVars())) room.style.setProperty(name, value);
-  room.append(topBand(doc, counter, parts), surface(doc, counter, parts), shelf(doc, actions));
+  room.append(topBand(doc, counter, parts), surface(doc, counter, parts), shelf(doc, counter, actions));
   return room;
 }
