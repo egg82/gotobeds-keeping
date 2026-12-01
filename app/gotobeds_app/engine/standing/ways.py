@@ -7,16 +7,18 @@ any grimoire entry (`standing/known.py`). The piece marked `finishes` finishes t
 the pieces written out of those still to write.
 
 `reach` says whether the way can still be finished, from `passing/reach.py`'s upper bound on its finishing piece's
-`when`: "closed" is always true. While it is open, its last chance is the visit still to settle, earliest deadline
-first, without which it could not be finished: a visit on the ledger by its due day, one still to come by its placed
-day plus `due_in_days`. A way whose page has no finishing piece yet has no reach (None): it is unknown, never guessed.
+`when`: "closed" is always true. While it is open, its last chance is the visit on the calendar (`on_calendar`),
+earliest deadline first, without which it could not be finished: a visit on the ledger by its due day, one still to
+come by its placed day plus `due_in_days`. A visit the calendar does not show yet is never named: the notes never
+know more than the calendar does (design ruling on #93). A way whose page has no finishing piece yet has no reach (None): it is unknown, never guessed.
 The API, the page and the simulator all read this one function."""
 
 from dataclasses import dataclass
 
 from ..content import Entry, When
 from ..passing.reach import placed_at, possible, to_come
-from ..passing.beat_state import standing
+from ..passing.beat_state import holds, standing
+from ..supply.schedule import WEEK_DAYS
 from ..state import State
 from ..world import World
 
@@ -27,7 +29,8 @@ class Reach:
     open: bool
     """It can still be finished (True once finished)."""
     risk: str | None = None
-    """The visit whose settling unserved would close it, earliest deadline first; None when no single one would."""
+    """The visit on the calendar whose settling unserved would close it, earliest deadline first; None when no single
+    one would, or none the calendar shows yet."""
     by: int | None = None
     """The last day `risk` can still be served."""
 
@@ -61,11 +64,21 @@ def can_finish(state: State, world: World, patron: str) -> bool | None:
     return any(x == end.id for x, _ in state.learned) or possible(state, world, end.learned)
 
 
+def on_calendar(state: State, world: World, visit: str) -> bool:
+    """`visit` is on the calendar now: pinned on the ledger, or still to come on a day the calendar shows (today and
+    the `WEEK_DAYS` from it) while its `when` holds, as the calendar expects visitors."""
+    if any(o.visit == visit for o in state.ledger):
+        return True
+    at = to_come(state, world, visit)
+    v = next((x for x in world.content.visits if x.id == visit), None)
+    return v is not None and at is not None and at[0] < state.day + WEEK_DAYS and holds(state, world, v.when)
+
+
 def _pending(state: State, world: World) -> list[tuple[int, str]]:
-    """(deadline, visit) for every visit still to settle, earliest first."""
+    """(deadline, visit) for every visit on the calendar still to settle, earliest first."""
     out = [(o.due, o.visit) for o in state.ledger]
     for v in world.content.visits:
-        if standing(state, v.id) == "unmet" and to_come(state, world, v.id) is not None:
+        if standing(state, v.id) == "unmet" and on_calendar(state, world, v.id):
             day = (placed_at(world, v.id) or (state.day, 0))[0]
             out.append((day + (v.due_in_days or 0), v.id))
     return sorted(out)

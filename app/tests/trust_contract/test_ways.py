@@ -5,7 +5,7 @@ from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.engine import (
-    Choose, EndSlot, Next, Reach, Serve, State, World, apply, counter, new_game, pieces, progress, reach, way_patrons,
+    Choose, EndSlot, Next, Reach, Serve, State, World, apply, counter, new_game, on_calendar, pieces, progress, reach, way_patrons,
 )
 from gotobeds_app.engine.content import When
 from gotobeds_app.engine.passing.reach import possible
@@ -57,6 +57,11 @@ def test_missing_both_real_problems_leaves_keeping_gran_as_the_last_chance() -> 
     early = reach(s, w, "bryony")
     assert early is not None and (early.open, early.risk) == (True, None)  # Tom's cough or Gran's keeping can make it up
     s = apply(_until(s, w, "bryony_tom_cough"), DRAUGHT, w)
+    unseen = reach(s, w, "bryony")
+    assert unseen is not None and (unseen.open, unseen.risk) == (True, None)  # Gran's visit is not on the calendar yet
+    while not on_calendar(s, w, "bryony_keep_gran"):
+        s = apply(s, Next() if counter(s, w) else EndSlot(), w)
+    assert s.day == 16  # the calendar shows a week, today included: day 22 first shows on day 16
     r = reach(s, w, "bryony")
     assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_keep_gran", 29)  # placed day 22, due in 7
 

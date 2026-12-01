@@ -172,3 +172,14 @@ def test_a_way_shown_closed_that_opens_again_or_outlives_its_last_chance_goes_re
     assert check_ways(hangs, s, world) == [] and check_ways(s, shut, world) == []
     assert check_ways(shut, start, world)  # planted: shown closed, then open again
     assert check_ways(s, replace(shut, trust=(("bryony", 9),)), world)  # planted: open past its last chance
+
+
+def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
+    world = library().world()
+    s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
+    while counter(s, world) != "bryony_tom_cough":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # Gran's visit, day 22, not shown yet
+    assert check_ways(s, s, world) == []
+    planted = replace(s, results=(*s.results, ("bryony_keep_gran", "left")))
+    assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]

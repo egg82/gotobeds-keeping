@@ -28,7 +28,8 @@ class ReachView(BaseModel):
     """Whether the way can still be finished. Every value comes true: "closed" is never shown while it could be."""
 
     status: Literal["finished", "open", "last_chance", "closed"]
-    """"last_chance": it can be finished, but not if `who`'s visit goes unserved past `by`."""
+    """"last_chance": it can be finished, but not if `who`'s visit, which the calendar shows, goes unserved past `by`.
+    "open": it can be finished and no visit the calendar shows decides it yet."""
     who: PersonView | None
     """Whose visit is the last chance; None unless `status` is "last_chance"."""
     by: DayView | None

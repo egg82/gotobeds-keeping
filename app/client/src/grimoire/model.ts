@@ -31,9 +31,9 @@ export interface PageLeaf {
   /** A villager's account-book page, copied in. */
   book: { trades: string; history: string[]; ebba: string[] } | null;
   lines: Line[];
-  /** A way's page in Ebba's notes: whether it can still be finished, said at its foot; null elsewhere, and while the
-   * way's end is not known (`reach` null) or it is simply open. */
-  reach: { state: 'finished' | 'last' | 'closed'; text: string } | null;
+  /** A way's page in Ebba's notes: whether it can still be finished, said at its foot (the date as the calendar and
+   * the ledger write one); null elsewhere, and while the way's end is not known (`reach` null). */
+  reach: { state: 'finished' | 'open' | 'last' | 'closed'; text: string } | null;
 }
 
 /** What a spread can hold. Ebba's loose sheet (#94) joins this as a second kind of leaf. */
@@ -70,7 +70,8 @@ function tagsText(tags: { name: string }[] | null, learned: { weekday: string } 
 }
 
 function reachOf(reach: WayPageView['reach']): PageLeaf['reach'] {
-  if (reach === null || reach.status === 'open') return null;
+  if (reach === null) return null;
+  if (reach.status === 'open') return { state: 'open', text: 'Still open' };
   if (reach.status === 'finished') return { state: 'finished', text: 'Finished' };
   if (reach.status === 'closed') return { state: 'closed', text: 'Too late to finish' };
   const parts = [reach.who === null ? null : reach.who.name.split(' ')[0] ?? reach.who.name, reach.by === null ? null : `by ${dayText(reach.by)}`];

@@ -226,10 +226,14 @@ Whether the way can still be finished is one engine function (`reach`), which th
 simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
 counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true, and the
-simulator fails a way shown closed that opens again. While a way is open, its page names the last chance: the visit,
-earliest deadline first, that would close it by going unserved, with the last day it can be served. The simulator fails
-a way still open after that visit went unserved. That warning is what "while there is still time to choose" means: the
-player sees the point of no return before passing it. A way whose finishing piece is not in content yet says nothing
+simulator fails a way shown closed that opens again. While a way is open, its page names the last chance: the visit on
+the calendar, earliest deadline first, that would close it by going unserved, with the last day it can be served; until
+the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+(design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, and a way
+that closes through a visit that was not on the calendar the moment before, so "Still open" never turns into "Too late
+to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
+the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
+late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
 about reach, never a guess.
 
 - **Rejected:** storing progress per way. Every piece is already a written-once grimoire entry, as trust bands and the
