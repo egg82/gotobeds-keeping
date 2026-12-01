@@ -6,7 +6,8 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Serve, Slot, State, Trade, Wait, WaitFor, Waitable, World,
+    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor, Waitable,
+    World,
     apply, counter, makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
 )
 from gotobeds_app.sim import Failure, Violation, check_cases, play
@@ -183,3 +184,12 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
     assert check_ways(s, s, world) == []
     planted = replace(s, results=(*s.results, ("bryony_keep_gran", "left")))
     assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#208: a Source's own order reads as a broken promise")
+@pytest.mark.parametrize(("seed", "day"), [(21, 7), (28, 7), (30, 74), (38, 74)])
+def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
+    """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
+    already shown certain."""
+    run = play(library(), seed, "random", day)
+    assert Source("bryony_sundew") in run.log and run.failures == ()
