@@ -74,9 +74,9 @@ Gran's fork, Wat's question about Kit, and the fair.
 |---|---|---|---|---|---|---|
 | 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built; Nan #98 |
 | 75 | Fri 17 Apr | Agnes walks up the causeway, the day after the funeral (when Bryony 3 not kept). Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept) | | | after Bryony 4, 4 | #98; Bryony built |
-| 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Her own ask: no one's trust moves | 9 | release | day | built |
+| 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Done, it meets Bryony's real problem and raises her trust | 9 | release | day | built |
 | 81 | Thu 23 Apr | Wat 3: something to let Kit grow while kept; really only a release, and Kit asked. Cobb's April count of the Saltcote children | 5 | release | day | #95; count #92, #98 |
-| 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers built; #95, #176 |
+| 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. If Gran was released, Bryony says she knows (`bryony_knows_gran_freed`). Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers built; #95, #176 |
 
 ### Summer: days 120 to 215
 

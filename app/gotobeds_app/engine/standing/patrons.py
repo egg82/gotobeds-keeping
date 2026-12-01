@@ -19,7 +19,7 @@ them so."""
 
 from dataclasses import replace
 
-from ..content import Visit
+from ..content import Reply, Visit
 from ..state import State
 from ..world import World
 
@@ -54,9 +54,10 @@ def _move(state: State, world: World, villager: str, by: int) -> State:
     return replace(state, trust=tuple(sorted(counts.items())))
 
 
-def kept(state: State, world: World, visit: Visit, meets: str) -> State:
-    """`state` after `visit` concluded with work that met `meets`."""
-    return _move(state, world, visit.villager, TRUST_FOR[meets])
+def kept(state: State, world: World, visit: Visit, reply: Reply) -> State:
+    """`state` after `visit` concluded with `reply`'s work: the trust of `reply.credits`, else of the visit's villager,
+    moves by what it met."""
+    return _move(state, world, reply.credits or visit.villager, TRUST_FOR[reply.meets])
 
 
 def record_asker(state: State, ring: str, asker: str) -> State:

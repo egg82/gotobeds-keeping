@@ -115,6 +115,6 @@ def unthread(state: State, world: World, command: Unthread) -> State:
              else _end_keeping(_sleep(after), case.ring))
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:
-        after = kept(after, world, visit, visit.on_outcome[entry.outcome].meets)
+        after = kept(after, world, visit, visit.on_outcome[entry.outcome])
     return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
                    results=(*after.results, (entry.visit, done.outcome)))
