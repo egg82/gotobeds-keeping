@@ -31,6 +31,18 @@ def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
     assert entry["id"] == "bryony_yawn" and entry["written"]["day"] == 1 and entry["who"]["id"] == "bryony"
 
 
+def test_a_concluded_diagnosis_writes_its_record_with_the_names_from_its_table(make_client: Maker):
+    play = start(make_client)
+    assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200
+    book = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()
+    [bryony] = [c for c in book["customers"] if c["villager"]["id"] == "bryony"]
+    [entry] = [e for e in bryony["entries"] if e["record"] is not None]
+    assert entry["id"] == f"case_{CASE}" and entry["written"]["day"] == 1 and entry["text"]
+    record = entry["record"]
+    assert (record["seen_to"], record["found"], record["gave"], record["real_trouble"]) == (True, "Gran's worn out", "Tonic", False)
+    assert record["went"]
+
+
 def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_be_finished(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200

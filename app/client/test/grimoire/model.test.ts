@@ -2,7 +2,7 @@
 // tags unknown until the API knows them, and the spread turning two pages at a time on a wide screen and one on a phone.
 import assert from 'node:assert/strict';
 import type { GrimoireView } from '../../src/api';
-import { LIST_TITLE, pagesLabel, sectionsOf, spreadAt, turned, type Leaf, type ListLeaf, type PageLeaf } from '../../src/grimoire/model';
+import { LIST_TITLE, NOT_SEEN_TO, REAL_TROUBLE, pagesLabel, sectionsOf, spreadAt, turned, type Leaf, type ListLeaf, type PageLeaf } from '../../src/grimoire/model';
 import dayOne from './fixtures/day_one.json';
 import saltedEel from './fixtures/salted_eel.json';
 import watTold from './fixtures/wat_told.json';
@@ -39,7 +39,15 @@ assert.equal(bryony.art?.kind, 'faces');
 
 const wat = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat'));
 assert.deepEqual(wat.lines.map((l) => [l.id, l.state]),
-  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held']], 'the gap stays, answered below it');
+  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held'], ['case_wat_kit_renewal', 'held']],
+  'the gap stays, answered below it, and the case is recorded last');
+assert.ok(wat.lines.slice(0, 3).every((l) => l.record === undefined), 'only a case record carries record lines');
+const [found, gave, went, real] = wat.lines[3]!.record ?? [];
+assert.deepEqual([found, gave, real], ["Found: Kit's asking to grow", 'Gave: Tell him what Kit wants', REAL_TROUBLE],
+  'what was named and given, then how it went, then that it met the real trouble');
+assert.ok(went !== undefined && went !== REAL_TROUBLE && wat.lines[3]!.record?.length === 4);
+const toms = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'bryony'));
+assert.deepEqual(toms.lines.map((l) => [l.id, l.record]), [['case_bryony_tom_cough', [NOT_SEEN_TO]]], 'lapsed: not seen to, and nothing more');
 
 // Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.
 const at = { section: 0, page: 0 };
