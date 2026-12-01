@@ -69,6 +69,9 @@
           "The grass woke beside the ribbon and rooted Maud, so the rings still hold her and her days."
         ]
       }
-    }
+    },
+    {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},
+    {"id": "maud_years", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_hair"},
+    {"id": "maud_whole", "ring": "maud", "frees": ["nights", "twelfth", "years", "maud"], "outcome": "maud_changing"}
   ]
 }

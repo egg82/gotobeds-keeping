@@ -9,6 +9,8 @@ from gotobeds_app.sim.main import main, target_day
 from tests.sim_contract.lib import library
 
 SEEDS = (1, 2, 3)
+MAY_FAIR_ENDS = 90
+"""The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 
 
 @pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
@@ -25,14 +27,14 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", target_day(library()))
-    assert run.readout.diagnoses == 7 and run.readout.lapsed == 0  # Bryony's two, Wat's two, Lettice's two and Abner's
-    assert run.readout.releasings == 3  # Maud's nights, the almswoman, and Gran's keeping at her asking
-    assert (run.readout.makes, run.readout.hand_overs) == (1, 1)  # the sleep tea, made and handed over
+    assert run.readout.diagnoses == 11 and run.readout.lapsed == 0  # Bryony's two, Wat's two, Lettice's two, Abner's five
+    assert run.readout.releasings == 6  # the almswoman, Gran at Nan's asking, and Maud's nights, yesterday, years and all
+    assert (run.readout.makes, run.readout.hand_overs) == (2, 2)  # the sleep tea and Maud's angelica, made and handed over
 
 
 def test_wats_visit_is_played_both_ways_with_nothing_broken():
     """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
-    told, renewed = (play(library(), 1, player, target_day(library())) for player in ("diligent", "obliging"))
+    told, renewed = (play(library(), 1, player, MAY_FAIR_ENDS) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 3  # Gran's, then the ferryman's and the girl's renewed
     assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's and all three of Mother Sedge's renewed

@@ -85,12 +85,12 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face | | | day | #101; Ivy #97 |
-| 125 | Sat 6 Jun | Abner 2: let Maud remember one yesterday by their anniversary, Friday 12 June; really a partial release | 6 | release | day | #90 |
+| 125 | Sat 6 Jun | Abner 2: `abner_maud_yesterday`, let Maud remember one yesterday by their anniversary, Friday 12 June; sage fails, and Ebba's page on Maud says a keeping lets out like a hem: really a partial release, of the twelfth | 6 | release | day | built |
 | 150 | Wed 1 Jul | Wat's offer: how to call someone back, if he trusts you; otherwise Josiah's word that he teaches in Coldhythe | | calling back (its First) | day | #95, #99 |
 | 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #99 |
-| 176 | Mon 27 Jul | Abner 3: one grey hair, one new opinion; the dropsy comes back. Due by Lammas | 5 | release | day | #90 |
-| 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate (when Abner 3 released). A regular's calling back: a lost ring | | calling back | after Abner 3, 9 | #90, #99 |
-| 215 | Fri 4 Sep | Abner's offer: Ebba's route and her last words to him, if he trusts you; otherwise Hob says he follows Maud out each morning. Amos's pear, and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | #90, #94, #99 |
+| 176 | Mon 27 Jul | Abner 3: `abner_maud_years`, one grey hair, one new opinion: a partial release of her years. Due by Lammas. Before it, the sage did nothing (`abner_sage_failed`, when Abner 2 got the sage) or Maud asks how he got the gate's latch straight (`abner_maud_remembers`, when the twelfth was released) | 5 | release | day | built |
+| 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
+| 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (trust wary or even). Amos's pear, and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; Hob #97; #94, #99 |
 
 ### Autumn: days 240 to 283
 
@@ -99,7 +99,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: Kit coughing through the keeping: Saltcote on Friday's cart, or an easy end | 4 | keeping, or counter | day | #95 |
-| 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, or give her back to the water. Due by Martinmas | 7 | release | day | #90 |
+| 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas | 7 | release, or counter | day | built |
 | 283 | Wed 11 Nov, Martinmas | The ending. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | #104, #105 to #111 |
 
 ## Where demand beats the nights
