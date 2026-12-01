@@ -21,7 +21,7 @@ def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Mak
     state = Save(make_client).state()
     assert (state["wall"], state["night_work"]) == ([], [])
     assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "walked_into_marsh": False}
-    assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0)]
+    assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0), ("lettice", 0)]
 
 
 def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_says_so(make_client: Maker) -> None:

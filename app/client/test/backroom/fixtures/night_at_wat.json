@@ -1,5 +1,5 @@
 {
- "save_id": 84,
+ "save_id": 21,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -209,6 +209,14 @@
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "trust": 0
   }

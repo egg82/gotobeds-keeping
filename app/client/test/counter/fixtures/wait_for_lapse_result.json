@@ -1,18 +1,18 @@
 {
  "state": {
-  "save_id": 82,
-  "commands": 45,
-  "day": 20,
-  "month": 2,
-  "day_of_month": 21,
+  "save_id": 19,
+  "commands": 87,
+  "day": 34,
+  "month": 3,
+  "day_of_month": 7,
   "weekday": "saturday",
   "feast": null,
   "village_names": [
    "Chalk"
   ],
-  "moon": "waxing_crescent",
+  "moon": "waning_gibbous",
   "season": "thaw",
-  "weather": "snow",
+  "weather": "rain",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -138,6 +138,14 @@
      "portrait": null
     },
     "trust": 0
+   },
+   {
+    "patron": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trust": 0
    }
   ],
   "costs": {
@@ -161,62 +169,28 @@
  },
  "passed": [
   {
-   "day": 13,
-   "month": 2,
-   "day_of_month": 14,
-   "weekday": "saturday",
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "winter",
-   "weather": "fog"
-  },
-  {
-   "day": 14,
-   "month": 2,
-   "day_of_month": 15,
-   "weekday": "sunday",
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 15,
-   "month": 2,
-   "day_of_month": 16,
+   "day": 29,
+   "month": 3,
+   "day_of_month": 2,
    "weekday": "monday",
    "feast": null,
    "village_names": [],
-   "moon": "waning_crescent",
+   "moon": "waxing_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
   },
   {
-   "day": 16,
-   "month": 2,
-   "day_of_month": 17,
+   "day": 30,
+   "month": 3,
+   "day_of_month": 3,
    "weekday": "tuesday",
    "feast": null,
    "village_names": [
     "Carter"
    ],
-   "moon": "new",
+   "moon": "full",
    "events": [
     {
      "id": "carter",
@@ -226,31 +200,31 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": "fog"
+   "weather": "rain"
   },
   {
-   "day": 17,
-   "month": 2,
-   "day_of_month": 18,
+   "day": 31,
+   "month": 3,
+   "day_of_month": 4,
    "weekday": "wednesday",
    "feast": null,
    "village_names": [],
-   "moon": "waxing_crescent",
+   "moon": "waning_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": "snow"
+   "weather": "rain"
   },
   {
-   "day": 18,
-   "month": 2,
-   "day_of_month": 19,
+   "day": 32,
+   "month": 3,
+   "day_of_month": 5,
    "weekday": "thursday",
    "feast": null,
    "village_names": [
     "Cobb"
    ],
-   "moon": "waxing_crescent",
+   "moon": "waning_gibbous",
    "events": [
     {
      "id": "cobb",
@@ -260,18 +234,18 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": "snow"
+   "weather": "rain"
   },
   {
-   "day": 19,
-   "month": 2,
-   "day_of_month": 20,
+   "day": 33,
+   "month": 3,
+   "day_of_month": 6,
    "weekday": "friday",
    "feast": null,
    "village_names": [
     "Carter"
    ],
-   "moon": "waxing_crescent",
+   "moon": "waning_gibbous",
    "events": [
     {
      "id": "carter",
@@ -281,7 +255,7 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": "snow"
+   "weather": "rain"
   }
  ],
  "said": [],

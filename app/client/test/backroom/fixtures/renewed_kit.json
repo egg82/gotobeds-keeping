@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 88,
-  "commands": 46,
+  "save_id": 25,
+  "commands": 67,
   "day": 240,
   "month": 9,
   "day_of_month": 29,
@@ -115,6 +115,14 @@
      "portrait": null
     },
     "trust": 2
+   },
+   {
+    "patron": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trust": 0
    }
   ],
   "costs": {

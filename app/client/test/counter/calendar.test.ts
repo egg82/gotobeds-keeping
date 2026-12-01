@@ -10,7 +10,7 @@ import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
 import emptyCounter from './fixtures/empty_counter.json';
 import scheduleOne from './fixtures/schedule/day_one.json';
-import scheduleThirteen from './fixtures/schedule/day_thirteen.json';
+import scheduleTwentyNine from './fixtures/schedule/day_twenty_nine.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 
 const json = (body: unknown): typeof fetch => async () => new Response(JSON.stringify(body), { status: 200 });
@@ -53,6 +53,6 @@ assert.deepEqual(later.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7, 13]);
 assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named', true, ['Bryony Teale']]);
 
 // A deadline inside the week is pinned on its square.
-const thirteen = weekOf(counterFrom(dueToday as StateView), [], scheduleThirteen as ScheduleView);
-assert.deepEqual(thirteen[0]?.pins, ['Bryony Teale', 'Wat Fenner']);
-assert.equal(thirteen.length, 7);
+const twentyNine = weekOf(counterFrom(dueToday as StateView), [], scheduleTwentyNine as ScheduleView);
+assert.deepEqual(twentyNine[0]?.pins, ['Lettice Crane']);
+assert.equal(twentyNine.length, 7);

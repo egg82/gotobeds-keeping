@@ -305,6 +305,14 @@
     "portrait": null
    },
    "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 0
   }
  ],
  "costs": {

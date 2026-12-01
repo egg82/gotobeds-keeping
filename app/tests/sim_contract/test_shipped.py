@@ -1,6 +1,9 @@
 import pytest
 
-from gotobeds_app.sim import NOT_CHECKED, check_cases, play
+from gotobeds_app.content import Library
+from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
+from gotobeds_app.sim import main as sim_main
+from gotobeds_app.sim.branches import Branch
 from gotobeds_app.sim.main import main, target_day
 from tests.sim_contract.lib import library
 
@@ -19,7 +22,7 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", target_day(library()))
-    assert run.readout.diagnoses == 3 and run.readout.lapsed == 0  # Bryony's two and Wat's
+    assert run.readout.diagnoses == 5 and run.readout.lapsed == 0  # Bryony's two, Wat's and Lettice's two
     assert (run.readout.makes, run.readout.hand_overs) == (1, 1)  # the sleep tea, made and handed over
 
 
@@ -56,8 +59,14 @@ def test_what_cannot_be_checked_yet_is_named():
     assert NOT_CHECKED == {}
 
 
-def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str]):
-    assert main(["--seeds", "1"]) == 0
+def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
+                                                           monkeypatch: pytest.MonkeyPatch):
+    """Branches are checked one per test in `branch_contract/test_sim.py`; here one stands in, to keep under the ceiling."""
+    def one_branch(lib: Library) -> tuple[Branch, ...]:
+        return check_branches(lib, frozenset({"bryony_slept"}))
+
+    monkeypatch.setattr(sim_main, "check_branches", one_branch)
+    assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.done"):
         assert f"event={event}" in out

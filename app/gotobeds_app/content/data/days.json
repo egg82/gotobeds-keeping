@@ -4,8 +4,10 @@
     {"day": 2, "morning": ["josiah_cart"], "afternoon": [], "night": ["wilf_eel_dare"], "source": "design"},
     {"day": 4, "morning": ["bryony_slept", "gran_spurns_tonic", "gran_spills_cordial", "bryony_still_waiting", "bryony_tom_cough"], "afternoon": [], "night": [], "source": "design"},
     {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "source": "design"},
-    {"day": 10, "morning": ["wat_kit_renewal"], "afternoon": [], "night": [], "source": "design"},
-    {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"}
+    {"day": 10, "morning": ["wat_kit_renewal"], "afternoon": ["bryony_jory_gossip"], "night": [], "source": "design"},
+    {"day": 15, "morning": ["lettice_dream"], "afternoon": [], "night": [], "source": "design"},
+    {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"},
+    {"after": {"beat": "lettice_dream", "days": 10}, "morning": ["lettice_coat", "lettice_coat_held"], "afternoon": [], "night": [], "source": "design"}
   ],
   "unplaced": []
 }

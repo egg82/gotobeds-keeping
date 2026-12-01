@@ -47,10 +47,10 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip: Jory went into the marsh on Lettice's wedding night | 3 | keeping | day | built; gossip #73 |
-| 15 | Mon 16 Feb | Lettice 1: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn | 6 | counter | day | #73; Hob #97 |
+| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night | 3 | keeping | day | built |
+| 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn | 6 | counter | day | built; Hob #97 |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
-| 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did | 4 | counter | after Lettice 1, 10 | #73 |
+| 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
 | 31 | Wed 4 Mar | Abner 1: make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | #80, #79 |
 | 40 | Fri 13 Mar | Wat 2: Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. Wilf's eels dead, the week after the first release (when Abner 1 released) | 2, 4, 6 | up to three keepings | day | #83; eels #80 |

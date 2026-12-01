@@ -38,5 +38,32 @@
      "tom_cough": {"meets": "request", "line": "bryony_takes_cough_draught"},
      "bryony_settled": {"meets": "neither", "line": "bryony_takes_drops"},
      "bryony_told": {"meets": "real_problem", "line": "bryony_hears_tell_him"}
+   }},
+  {"id": "lettice_dream", "villager": "lettice", "kind": "diagnosis", "source": "bible",
+   "case": "lettice_dream", "due_in_days": 6,
+   "request": ["lettice_asks_dream", "lettice_knocking", "lettice_tea_label", "lettice_not_pining"],
+   "on_outcome": {
+     "lettice_strong_tea": {"meets": "request", "line": "lettice_takes_strong_tea"},
+     "lettice_heartsease": {"meets": "neither", "line": "lettice_spurns_heartsease"},
+     "lettice_confessed": {"meets": "real_problem", "line": "lettice_bolted_door"}
+   }},
+  {"id": "lettice_coat", "villager": "lettice", "kind": "diagnosis", "source": "bible",
+   "case": "lettice_coat_let_go", "due_in_days": 4,
+   "when": {"beat": "lettice_dream", "is": ["lettice_confessed"]},
+   "opening": ["lettice_slept_since"],
+   "request": ["lettice_coat_asks", "lettice_coat_moth", "lettice_coat_fire", "lettice_coat_on_arm"],
+   "on_outcome": {
+     "coat_dried_burns": {"meets": "request", "line": "coat_dried_burns"},
+     "coat_not_held": {"meets": "neither", "line": "lettice_carried_it"},
+     "coat_burns": {"meets": "real_problem", "line": "coat_burns"}
+   }},
+  {"id": "lettice_coat_held", "villager": "lettice", "kind": "diagnosis", "source": "bible",
+   "case": "lettice_coat_held", "due_in_days": 4,
+   "when": {"beat": "lettice_dream", "is": ["none", "lettice_strong_tea", "lettice_heartsease"]},
+   "request": ["lettice_coat_asks", "lettice_coat_moth", "lettice_coat_fire", "lettice_coat_on_rail"],
+   "on_outcome": {
+     "coat_wont_dry": {"meets": "neither", "line": "coat_wont_dry"},
+     "coat_held": {"meets": "real_problem", "line": "lettice_nobody_bothers"},
+     "coat_wont_burn": {"meets": "neither", "line": "coat_wont_burn"}
    }}
 ]

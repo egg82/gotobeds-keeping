@@ -116,5 +116,58 @@
   {"id": "bryony_hears_tell_him", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tell him myself. I knew you'd say that, and I came in hoping you wouldn't."},
   {"id": "bryony_still_waiting", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I've lain awake every night since I was last in. Is my sleep tea made yet?"},
   {"id": "bryony_walks_you_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony walks you back along the causeway with your cold hand held in both of hers."},
-  {"id": "bryony_we_stay_shut", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "We'll keep the door shut till you've warmed through. Anyone who wants us can knock twice."}
+  {"id": "bryony_we_stay_shut", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "We'll keep the door shut till you've warmed through. Anyone who wants us can knock twice."},
+  {"id": "bryony_black_ribbon", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Lettice Crane has tied the black ribbon on the Five Bells sign again. She does it every February."},
+  {"id": "lettice_jory_recalled", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice keeps the Five Bells, at the end of the street. Her brother Jory walked into the marsh two winters before you came upriver."},
+  {"id": "bryony_wedding_night", "speaker": "bryony", "mood": "worried", "source": "bible", "text": "Gran says he went on Lettice's wedding night, and nobody at the Bells will say what happened."},
+  {"id": "lettice_asks_dream", "speaker": "lettice", "mood": "worried", "source": "bible", "spans": [
+    {"text": "I want something to "},
+    {"text": "stop me dreaming of Jory", "points_at": [{"kind": "condition", "id": "poor_sleep"}, {"kind": "condition", "id": "grieving"}]},
+    {"text": " before Sunday. It'll be eleven years then."}
+  ]},
+  {"id": "lettice_knocking", "speaker": "lettice", "mood": "worried", "source": "bible", "spans": [
+    {"text": "It's the same dream every night. "},
+    {"text": "He's outside the inn door, knocking", "points_at": [{"kind": "feature", "id": "dream_knocking"}]},
+    {"text": ", and I lie there listening."}
+  ]},
+  {"id": "lettice_tea_label", "speaker": "shop", "mood": "neutral", "source": "bible", "spans": [
+    {"text": "Her sleep tea is on the shelf behind you, in a jar Ebba labelled for her: "},
+    {"text": "\"Lettice. Won't help. It's the door.\"", "points_at": [{"kind": "feature", "id": "tea_fails"}]}
+  ]},
+  {"id": "lettice_not_pining", "speaker": "lettice", "mood": "cross", "source": "draft", "spans": [
+    {"text": "And don't tell me "},
+    {"text": "I'm pining for him", "points_at": [{"kind": "feature", "id": "misses_him"}]},
+    {"text": ". He was drunk more nights than not, and the Bells has been quieter without him."}
+  ]},
+  {"id": "lettice_takes_strong_tea", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "If it's twice as strong, maybe I'll sleep through his knocking."},
+  {"id": "lettice_spurns_heartsease", "speaker": "lettice", "mood": "cross", "source": "draft", "text": "Heartsease is for widows. I told you, I don't miss him."},
+  {"id": "lettice_bolted_door", "speaker": "lettice", "mood": "worried", "source": "bible", "text": "I bolted the door on him. It was my wedding night, he was drunk again, and I was sick of him. He knocked for a long while, and then he stopped."},
+  {"id": "lettice_slept_since", "speaker": "lettice", "mood": "sheepish", "source": "draft", "text": "I've slept since I told you about the door. I haven't slept well, but I've slept."},
+  {"id": "lettice_coat_asks", "speaker": "lettice", "mood": "neutral", "source": "bible", "text": "Jory's coat has hung on a peg in the back bar since the night he went. I want it gone."},
+  {"id": "lettice_coat_moth", "speaker": "lettice", "mood": "neutral", "source": "bible", "spans": [
+    {"text": "The moth has been through every blanket in the inn, and "},
+    {"text": "it won't touch that coat", "points_at": [{"kind": "feature", "id": "no_moth"}]},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_fire", "speaker": "lettice", "mood": "worried", "source": "bible", "spans": [
+    {"text": "I put it on the kitchen fire at Christmas. "},
+    {"text": "It lay on the coals all night and came out cold", "points_at": [{"kind": "feature", "id": "fire_refused"}]},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_on_arm", "speaker": "shop", "mood": "neutral", "source": "design", "spans": [
+    {"text": "She has "},
+    {"text": "carried it in over her arm", "points_at": [{"kind": "feature", "id": "came_in"}]},
+    {"text": ". She lays it across your counter, and it smells of tar and old pipe smoke."}
+  ]},
+  {"id": "lettice_coat_on_rail", "speaker": "lettice", "mood": "cross", "source": "design", "spans": [
+    {"text": "I tried to bring it in, but "},
+    {"text": "it stopped dead at your step", "points_at": [{"kind": "feature", "id": "came_in"}]},
+    {"text": ". It's hanging on your rail outside."}
+  ]},
+  {"id": "coat_burns", "speaker": "shop", "mood": "neutral", "source": "bible", "text": "You open the stove, and Lettice lays the coat on the coals herself. The collar catches first. She stays until there is nothing left of it but the buttons."},
+  {"id": "coat_dried_burns", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You dry the coat by the stove for an hour and then put it on the fire. It burns like any old coat, and Lettice watches it go with her arms folded."},
+  {"id": "lettice_carried_it", "speaker": "lettice", "mood": "cross", "source": "draft", "text": "Holding on? I carried the thing in here myself. Burn it, or give it back."},
+  {"id": "lettice_nobody_bothers", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "Somebody holding on to him? There's nobody left in Mardle who'd bother with Jory."},
+  {"id": "coat_wont_dry", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The coat won't come inside, so you build a fire in the yard and hang it over the flames. By noon the fire is ash, and the coat is as cold as when she brought it."},
+  {"id": "coat_wont_burn", "speaker": "shop", "mood": "worried", "source": "bible", "text": "Lettice lays the coat on a fire in your yard herself. The flames part around it, and when they die down it is lying there whole and cold."}
 ]

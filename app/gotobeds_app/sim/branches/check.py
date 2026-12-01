@@ -79,14 +79,16 @@ def stood(world: World, run: Run, beat: str, anchor: str) -> tuple[str, ...]:
     return ()
 
 
-def check_branches(library: Library, only: frozenset[str] | None = None) -> tuple[Branch, ...]:
-    """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats."""
+def check_branches(library: Library, only: frozenset[str] | None = None,
+                   states: frozenset[str] | None = None) -> tuple[Branch, ...]:
+    """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats, `states`
+    to those states."""
     world = library.world()
     out: list[Branch] = []
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue
-        for state in when.states:
+        for state in (x for x in when.states if states is None or x in states):
             if when.trust is not None:
                 run = play(library, SEED, f"trust:{beat}:{state}", day + 1,
                            using=steered(trust_aims(world, when.trust, state, day)))

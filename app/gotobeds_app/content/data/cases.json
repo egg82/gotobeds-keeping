@@ -64,5 +64,74 @@
     ],
     "treats": {"tom_chesty": ["cough_draught"], "wedding_nerves": ["settling_drops"], "bryony_unwilling": ["tonic_told"]},
     "truth": {"tom_coughing": "no", "bryony_wants_it": "no"}
+  },
+  {
+    "id": "lettice_dream",
+    "features": [
+      {"id": "dream_knocking", "name": "He knocks in the dream"},
+      {"id": "tea_fails", "name": "Her sleep tea won't help"},
+      {"id": "misses_him", "name": "She misses him"}
+    ],
+    "conditions": [
+      {"id": "poor_sleep", "name": "She's sleeping badly", "ends": "Sleep tea, steeped twice as long.",
+       "has": {"dream_knocking": "either", "tea_fails": "no", "misses_him": "either"}},
+      {"id": "grieving", "name": "She's grieving him", "ends": "Heartsease, and let her talk about him.",
+       "has": {"dream_knocking": "no", "tea_fails": "either", "misses_him": "yes"}},
+      {"id": "guilt", "name": "Something she did", "ends": "Ask her about the door, and let her say it.",
+       "has": {"dream_knocking": "yes", "tea_fails": "yes", "misses_him": "no"}}
+    ],
+    "remedies": [
+      {"id": "strong_tea", "name": "Sleep tea, steeped double", "outcome": "lettice_strong_tea"},
+      {"id": "heartsease", "name": "Heartsease", "outcome": "lettice_heartsease"},
+      {"id": "ask_door", "name": "Ask her about the door", "outcome": "lettice_confessed"}
+    ],
+    "treats": {"poor_sleep": ["strong_tea"], "grieving": ["heartsease"], "guilt": ["ask_door"]},
+    "truth": {"dream_knocking": "yes", "tea_fails": "yes", "misses_him": "no"}
+  },
+  {
+    "id": "lettice_coat_let_go",
+    "features": [
+      {"id": "no_moth", "name": "The moth won't touch it"},
+      {"id": "fire_refused", "name": "The fire wouldn't take it"},
+      {"id": "came_in", "name": "It came in over the step"}
+    ],
+    "conditions": [
+      {"id": "damp", "name": "Damp through", "ends": "Dry it by the stove, then burn it.",
+       "has": {"no_moth": "no", "fire_refused": "yes", "came_in": "either"}},
+      {"id": "held", "name": "Somebody's holding on", "ends": "Nothing at the counter will burn it. Tell her what holds it.",
+       "has": {"no_moth": "yes", "fire_refused": "yes", "came_in": "no"}},
+      {"id": "let_go", "name": "Nobody's holding on now", "ends": "It will burn now. Put it on the fire with her.",
+       "has": {"no_moth": "either", "fire_refused": "either", "came_in": "yes"}}
+    ],
+    "remedies": [
+      {"id": "dry_burn", "name": "Dry it and burn it", "outcome": "coat_dried_burns"},
+      {"id": "tell_held", "name": "Tell her what holds it", "outcome": "coat_not_held"},
+      {"id": "burn_with_her", "name": "Burn it with her", "outcome": "coat_burns"}
+    ],
+    "treats": {"damp": ["dry_burn"], "held": ["tell_held"], "let_go": ["burn_with_her"]},
+    "truth": {"no_moth": "yes", "fire_refused": "yes", "came_in": "yes"}
+  },
+  {
+    "id": "lettice_coat_held",
+    "features": [
+      {"id": "no_moth", "name": "The moth won't touch it"},
+      {"id": "fire_refused", "name": "The fire wouldn't take it"},
+      {"id": "came_in", "name": "It came in over the step"}
+    ],
+    "conditions": [
+      {"id": "damp", "name": "Damp through", "ends": "Dry it by the stove, then burn it.",
+       "has": {"no_moth": "no", "fire_refused": "yes", "came_in": "either"}},
+      {"id": "held", "name": "Somebody's holding on", "ends": "Nothing at the counter will burn it. Tell her what holds it.",
+       "has": {"no_moth": "yes", "fire_refused": "yes", "came_in": "no"}},
+      {"id": "let_go", "name": "Nobody's holding on now", "ends": "It will burn now. Put it on the fire with her.",
+       "has": {"no_moth": "either", "fire_refused": "either", "came_in": "yes"}}
+    ],
+    "remedies": [
+      {"id": "dry_burn", "name": "Dry it and burn it", "outcome": "coat_wont_dry"},
+      {"id": "tell_held", "name": "Tell her what holds it", "outcome": "coat_held"},
+      {"id": "burn_with_her", "name": "Burn it with her", "outcome": "coat_wont_burn"}
+    ],
+    "treats": {"damp": ["dry_burn"], "held": ["tell_held"], "let_go": ["burn_with_her"]},
+    "truth": {"no_moth": "yes", "fire_refused": "yes", "came_in": "no"}
   }
 ]
