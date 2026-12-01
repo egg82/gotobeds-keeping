@@ -9,7 +9,11 @@
     {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "lettice_dream", "days": 10}, "morning": ["lettice_coat", "lettice_coat_held"], "afternoon": [], "night": [], "source": "design"},
     {"day": 31, "morning": ["abner_maud_sleep"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 40, "morning": ["wat_sedge_rings"], "afternoon": ["wilf_eels_dead", "wilf_eels_still"], "night": [], "source": "design"}
+    {"day": 40, "morning": ["wat_sedge_rings"], "afternoon": ["wilf_eels_dead", "wilf_eels_still"], "night": [], "source": "design"},
+    {"day": 71, "morning": ["bryony_keep_cottage"], "afternoon": [], "night": [], "source": "design"},
+    {"after": {"beat": "bryony_keep_cottage", "days": 4}, "morning": ["bryony_lets_cottage_go"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 80, "morning": ["nan_undo_gran"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 89, "morning": ["bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"}
   ],
   "unplaced": []
 }

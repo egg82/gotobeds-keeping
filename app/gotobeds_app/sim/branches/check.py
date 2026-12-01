@@ -13,6 +13,7 @@ from gotobeds_app.engine import Refused, State, When, World, apply, new_game, st
 from ..run import Failure, Run, play
 from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
 from .steer import Aim, steered
+from .asked import asked_aims
 from .trust import trust_aims
 
 SEED = 1
@@ -90,14 +91,41 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue
-        for state in (x for x in when.states if states is None or x in states):
-            if when.trust is not None:
-                run = play(library, SEED, f"trust:{beat}:{state}", day + 1,
-                           using=steered(trust_aims(world, when.trust, state, day)))
-                out.append(Branch(beat, state, run, _came(run.state, beat), f"{when.trust}'s trust"))
-            elif when.hold is not None:
-                NOT_CHECKED[HOLD_UNSTEERED] = "no steered run plays the marsh's hold into a band yet"
-            elif when.beat is not None:
-                run = play(library, SEED, f"branch:{beat}:{state}", day + 1, using=steered(aims(world, when.beat, state)))
-                out.append(Branch(beat, state, run, state in stood(world, run, beat, when.beat)))
+        conds = when.conditions
+        if any(c.hold is not None for c in conds):
+            NOT_CHECKED[HOLD_UNSTEERED] = "no steered run plays the marsh's hold into a band yet"
+            continue
+        for i, c in enumerate(conds):
+            for state in (x for x in c.states if states is None or x in states):
+                aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
+                run = play(library, SEED, f"{_KIND[_kind(c)]}:{beat}:{state}", day + 1,
+                           using=steered(_together(world, aimed, day)))
+                if c.beat is not None:
+                    out.append(Branch(beat, state, run, state in stood(world, run, beat, c.beat)))
+                else:
+                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[_kind(c)].format(c.trust or c.asked)))
     return tuple(out)
+
+
+_KIND = {"beat": "branch", "trust": "trust", "asked": "asked"}
+_WANTED = {"trust": "{}'s trust", "asked": "{}'s asking"}
+
+
+def _kind(c: When) -> str:
+    return "trust" if c.trust is not None else "asked" if c.asked is not None else "beat"
+
+
+def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
+    """The aims that put condition `c` in `state`."""
+    if c.trust is not None:
+        return trust_aims(world, c.trust, state, day)
+    if c.asked is not None:
+        return asked_aims(world, c.asked, state, day)
+    return aims(world, c.beat or "", state)
+
+
+def _together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
+    """Every condition's aims, those on asking first: the steered player follows the first aim for a beat, and a trust
+    aim would let an asking visit go that the asking condition needs answered."""
+    first = sorted(aimed, key=lambda x: x[0].asked is None)
+    return tuple(a for c, s in first for a in _aims(world, c, s, day))

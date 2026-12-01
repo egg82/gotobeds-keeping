@@ -13,7 +13,7 @@ from gotobeds_app.engine import ContentFormatError
 from tests.content_contract.build import GONE, calendar, content, data, put, write
 from tests.minigames.unthread.sample import first_data
 
-RING = {"id": "r", "name": "R", "villager": "ann", "threading": "ring_a", "due": "02-05", "holders": ["ann"], "source": "draft"}
+RING = {"id": "r", "name": "R", "villager": "ann", "threading": "ring_a", "holders": ["ann"], "source": "draft"}
 
 
 def entry(**extra: Any) -> dict[str, Any]:

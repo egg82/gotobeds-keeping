@@ -1,10 +1,11 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
-never on text; or, for a `when` on `trust`, on the patron's trust band (`standing/patrons.py`); or, for a `when` on
-`hold`, on a band of the marsh's hold (`marsh/hold.py`)."""
+never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
+asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`). A
+`when` of several conditions holds while every one does."""
 
 from ..content import When
 from ..marsh.hold import hold_band
-from ..standing.patrons import band
+from ..standing.patrons import asking, band
 from ..state import State
 from ..world import World
 
@@ -22,11 +23,15 @@ def holds(state: State, world: World, when: When | None) -> bool:
     """`when` holds now; None always does."""
     if when is None:
         return True
-    if when.hold is not None:
-        at = hold_band(state, world.calendar, when.hold)
-    else:
-        at = band(state, when.trust) if when.trust is not None else standing(state, when.beat or "")
-    return at in when.states
+    return all(_at(state, world, c) in c.states for c in when.conditions)
+
+
+def _at(state: State, world: World, c: When) -> str:
+    if c.hold is not None:
+        return hold_band(state, world.calendar, c.hold)
+    if c.trust is not None:
+        return band(state, c.trust)
+    return asking(state, c.asked) if c.asked is not None else standing(state, c.beat or "")
 
 
 def when_of(world: World, beat: str) -> When | None:

@@ -8,11 +8,13 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from gotobeds_app.content import load_content
+from tests.api.seeded import seed
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
-LAST_PLAYED = max(d.day for d in load_content().content.days.played)
+WORLD = load_content().world()
+LAST_PLAYED = max(d.day for d in WORLD.content.days.played)
 
 
 def kit(wall: list[dict[str, Any]]) -> dict[str, Any]:
@@ -34,11 +36,11 @@ def at_michaelmas(make_client: Maker) -> Save:
     """Wat told his boy's keeping isn't due, the story's played days let go and Mother Sedge's rings let give way, then
     a wait to Michaelmas."""
     save = Save(make_client)
-    end_slots_until(save, lambda s: s["counter"] is not None and s["counter"]["beat"] == VISIT)
+    seed(save, lambda s: None if engine.counter(s, WORLD) == VISIT else engine.EndSlot())
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
-    end_slots_until(save, lambda s: s["day"] > LAST_PLAYED)  # past the last played day, whose rings give way on the wait
+    seed(save, lambda s: None if s.day > LAST_PLAYED else engine.EndSlot())  # past the last played day, whose rings give way on the wait
     assert save.send("wait_for", {"target": "michaelmas"}).status_code == 200
     return save
 

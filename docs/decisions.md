@@ -197,6 +197,13 @@ between. Each patron's effects are content keyed on a band, by the same `when` a
 calendar shows a day's expected visitors before trust can move, so a visit waiting on one could make the calendar
 wrong, and the content checks refuse it.
 
+An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
+on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list
+conditions that must all hold. Bryony's offer at the May fair is two scenes: Ebba's way to the sundew while she is close
+and never asked, keeping her at seventeen while she is close and has asked. Like a band, asking can still change, so
+only scenes wait on it. An offer whose work is not built yet is recorded as the scene seen, for the content that builds
+it to read.
+
 An earned bond has a floor (design doc, "Consequences"; Stardew's rule). Letting a visit go unserved moves nothing,
 and a promise left to lapse is the shop's neglect, so the floor is on broken promises: once a patron's trust reaches
 the bond, a lapsed promise lowers it no further than the bond. Below the bond, a broken promise still costs trust, as
@@ -244,17 +251,22 @@ A keeping in place is paid a year at a time (story bible, Magic rules, "The work
 the day its paid year ends, the ring's own date, then slack for four days, its due day first; renewed in those days, it
 is due when its date next comes round, and left unrenewed it gives way as the fifth day begins. A ring hung by a visit
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
-(Mother Sedge's). A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+(Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
+night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
+Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
 tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
-ends, whatever is paid. Letting go is authored on the reply where it happens, as a field. Both endings are recorded on
+ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
+the cottage in a scene the day after the funeral). Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
-days over a ring that would hang slack on one of them.
+days over a ring that would hang slack on one of them: a skip stops on the first day of the slack window, since a
+renewal is a decision and that day is worth playing (owner, 2026-12-01). It matters most for a ring dated a year out
+that falls due inside the long skip before the Nine nights ending; the simulator's chapter-skip check holds it.
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
   a ring needs tending or it doesn't.
@@ -304,6 +316,9 @@ brought. A slept-through morning is shut the way a slot the calendar closes is, 
 open asks both (`slots.is_shut`): it has no hours, it passes on its own, and its visitors come in the afternoon
 instead, ahead of the afternoon's own, so nothing is lost unannounced. A releasing that leaves nothing held ends the
 keeping and takes its ring off the wall; a partial one, "like letting out a hem" (story bible, Abner), leaves it hanging.
+The kept can ask for their own keeping undone (Gran, at the back step): an ask visit may owe a releasing, with one pick,
+since letting the visitor go is the other answer. A releasing ties no one (story bible, Magic rules, "Does releasing
+tie?"), so no asker is recorded, and a regular's ask moves no one's trust.
 For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
 does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
 

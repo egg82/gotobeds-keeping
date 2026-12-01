@@ -25,7 +25,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
-  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_due`, `missing_threading`.
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading`, and
+  `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
+  shop's own threading dates it).
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
@@ -43,6 +45,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong).
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
+  A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, `unknown_state` for a state not
+  in `engine.ASKED_STATES`, and for a visit `unsettled_state` for each. A `when` that is a list is checked condition by
+  condition, each at `<entry>.when[j]` in place of `<entry>.when`.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
   placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
   `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
@@ -70,8 +75,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `not_a_holder` there when the ring's `holders` leave out the visit's villager), an `on_outcome.<k>.pays.<id>` naming
      no ingredient, a `picks[j].lines[m]` naming no
      line, or a `when.beat` naming no visit or scene; a
-     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe) or `offers_wait` (no
-     feast or event) (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
+     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `offers_wait` (no
+     feast or event) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
+     (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
      line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
@@ -89,8 +95,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
      `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
-     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_works` at
-     `visits[i].on_outcome.<k>.works` for an entry promising no keeping. Then, per `on_outcome` entry in data order:
+     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_work` at
+     `visits[i].on_outcome.<k>.works` for an entry promising neither a keeping nor a releasing. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
      when it names `promised` but neither `hands_over` nor `works` (the line could never be said);

@@ -95,10 +95,16 @@ def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
     ({"calling_back": True}, (), [("rings[0].due", "calling_back_dated"), ("rings[0].threading", "calling_back_threaded")]),
     ({}, ("due",), [("rings[0].due", "missing_due")]),
     ({}, ("threading",), [("rings[0].threading", "missing_threading")]),
+    ({"unhung": True}, (), [("rings[0].due", "dated_unhung")]),
+    ({"unhung": True}, ("due",), []),
 ])
 def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, Any], drop: tuple[str, ...],
                                                                 problems: list[tuple[str, str]]) -> None:
+    """A ring a visit hangs was worked before and carries its date; one the shop is first to tie is dated by the night it
+    is threaded, so it carries none."""
     d = with_ring()
+    if extra.pop("unhung", False):
+        del entry(d, "visits", "ann_visit")["hangs"]
     d["rings"][0] = {k: v for k, v in ring(**extra).items() if k not in drop}
     found = check_rings(content(d), threadings_from_data(d["threadings"]))
     assert [(p.where, p.reason) for p in found] == problems

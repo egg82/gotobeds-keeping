@@ -115,11 +115,21 @@ def _record(state: State, beat: str, result: str) -> State:
     return replace(state, results=(*state.results, (beat, result)))
 
 
+def _seen(state: State, world: World, beat: str) -> State:
+    """The scene `beat` recorded `"seen"`, and its cast letting go of the ring its `lets_go` names."""
+    scene = next((s for s in world.content.scenes if s.id == beat), None)
+    after = _record(state, beat, "seen")
+    ring = scene.lets_go if scene is not None else None
+    for holder in scene.cast if scene is not None and ring is not None else ():
+        after = let_go(after, ring or "", holder)
+    return after
+
+
 def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says."""
     visit = visit_of(world, beat)
     if visit is None:
-        return _record(state, beat, "seen")
+        return _seen(state, world, beat)
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))

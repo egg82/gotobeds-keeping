@@ -25,7 +25,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
   which plays at the next year's nine nights; the ending takes every deadline in its nights, so the loader's check of
   deadlines leaves that closure out.
-- **Offers key on trust bands through `when`** (#78 adds the band), not on a trust number.
+- **Offers key on trust bands through `when`**, never on a trust number, and on whether the patron has asked for a keeping (a `when` on `asked`, listed beside the band).
 
 "Night work" says what a visit asks of the back room: a keeping, release, forgetting or calling back takes a night, and
 a release also costs the next morning. "Counter" means the real problem is met at the front counter. "Fills it" is the
@@ -63,7 +63,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday. Gran's ring fell due last night, the eve of Lady Day, and lapses unless it was renewed by then. Nan in for linctus: her knees, if kept | | | day | #91, #98, #76 |
+| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday. Nan in for linctus: her knees, if kept | | | day | #91, #98, #76 |
 | 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket. Ends the arc | 2 | counter | day | #101, #91 |
 
 ### Easter to the May fair: days 71 to 89
@@ -72,11 +72,11 @@ Gran's fork, Wat's question about Kit, and the fair.
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 71 | Mon 13 Apr | Bryony 4, not kept: Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept) | 3 | keeping | day | #91, #98 |
-| 75 | Fri 17 Apr | Agnes walks up the causeway, the day after the funeral (when Bryony 3 not kept) | | | after Bryony 4, 4 | #98 |
-| 80 | Wed 22 Apr | Bryony 4, kept: Gran at the back step, wanting it undone before the May fair (when Bryony 3 kept) | 9 | release | day | #91 |
+| 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built; Nan #98 |
+| 75 | Fri 17 Apr | Agnes walks up the causeway, the day after the funeral (when Bryony 3 not kept). Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept) | | | after Bryony 4, 4 | #98; Bryony built |
+| 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Her own ask: no one's trust moves | 9 | release | day | built |
 | 81 | Thu 23 Apr | Wat 3: something to let Kit grow while kept; really only a release, and Kit asked. Cobb's April count of the Saltcote children | 5 | release | day | #95; count #92, #98 |
-| 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. Bryony's offer, if she trusts you and never asked. Ends the arc | | | day | #91, #95 |
+| 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers built; #95, #176 |
 
 ### Summer: days 120 to 215
 
@@ -108,8 +108,8 @@ The design doc's "Commissions" wants more work offered than there are nights. Th
 and a second in autumn, and eases off in April on purpose.
 
 - **Up to Lady Day (days 40 to 51).** Mother Sedge's three rings fall due on days 42, 44 and 46 and give way on 46, 48 and 50,
-  Lettice's forgetting is due on day 51, and Gran's ring, if she was kept, falls due on day 51 too. Three of the five
-  want the nights from Wat's visit to day 50, and each keeping costs years, so Wat's diagnosis, which finds the ring kept for the wrong reason, is
+  and Lettice's forgetting is due on day 51. The three rings want the nights from Wat's visit to day 50, and each
+  keeping costs years, so Wat's diagnosis, which finds the ring kept for the wrong reason, is
   what makes room.
 - **Michaelmas to Martinmas (days 240 to 283).** Kit's ring falls due on day 240, Wat's last visit wants an answer by
   day 250, and a player on Abner's way spends autumn nights on Ebba's release.

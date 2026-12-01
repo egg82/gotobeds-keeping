@@ -4,6 +4,10 @@ from collections.abc import Callable
 
 from fastapi.testclient import TestClient
 
+from gotobeds_app import engine
+from tests.api.seeded import seed
+from tests.api.test_make_http import Save
+
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
 
@@ -64,11 +68,9 @@ def test_the_nine_nights_are_open_nights_in_year_one(make_client: Maker):
     client, save_id = start(make_client)
     refused_wait = send(client, save_id, 0, "wait_for", {"target": "nine_nights"})
     assert (refused_wait.status_code, refused_wait.json()) == (422, {"error": "played_day_between"})
-    n, night = 0, client.get(f"/api/saves/{save_id}/state").json()
-    while night["day"] < 43 or night["slot"] != "night":
-        ended = send(client, save_id, n, "end_slot", {})
-        assert ended.status_code == 200 and n < 400
-        night, n = ended.json()["state"], n + 1
-    assert night["day"] == 43  # past the last played day every slot is entered, closed or not
+    save = Save.of(client, save_id)
+    seed(save, lambda s: None if s.day >= 43 and s.slot is engine.Slot.NIGHT else engine.EndSlot())
+    night = save.state()
+    assert night["day"] == 43  # a night inside the nine nights is entered like any other
     assert (night["slot"], night["slot_closed"]) == ("night", False) and night["hours_left"] > 0
-    assert send(client, save_id, n, "wait", {"hours": 1}).status_code == 200
+    assert save.send("wait", {"hours": 1}).status_code == 200

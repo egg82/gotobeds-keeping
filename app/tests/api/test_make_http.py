@@ -14,6 +14,13 @@ class Save:
         self.id = self.client.post("/api/saves", headers=W).json()["save_id"]
         self.log = 0
 
+    @classmethod
+    def of(cls, client: TestClient, save_id: int) -> "Save":
+        """A `Save` over a save `client` already made, with nothing in its log yet."""
+        save = cls.__new__(cls)
+        save.client, save.id, save.log = client, save_id, 0
+        return save
+
     def send(self, kind: str, payload: Mapping[str, object] | None = None):
         body = {"after": self.log, "kind": kind, "payload": payload or {}}
         sent = self.client.post(f"/api/saves/{self.id}/commands", headers=W, json=body)

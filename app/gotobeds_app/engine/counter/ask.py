@@ -1,11 +1,12 @@
-"""A patron asking outright for a keeping (story bible, "Never asked, never owed"): an ask visit's opening stops short
-of the asking, and the player picks how it ends, letting the patron finish or asking for it themself.
+"""Someone asking outright for night work (story bible, "Never asked, never owed"): an ask visit's opening stops short
+of the asking, and the player picks how it ends, such as letting the patron finish or asking for a keeping themself. A
+visit may offer one pick: the other answer is letting it go.
 
 `Choose(visit, pick)`: takes the pick whose `outcome` is `pick` from the ask visit at the counter. Free, in any slot.
 The visit leaves the counter (its beat goes behind the player, its `hangs` rings go on the wall) and is owed the work
 its `on_outcome[pick]` reply promises, due `due_in_days` from today, exactly as a serve that owes it (`visits.py`):
-the reply's `asker` is recorded as having asked for the keeping, and the ring is threaded at night
-(`back_room/night.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then `unknown_pick`.
+a keeping's `asker` is recorded as having asked for it and the ring is threaded at night (`back_room/night.py`); a
+releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then `unknown_pick`.
 Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing."""
 
 from dataclasses import replace

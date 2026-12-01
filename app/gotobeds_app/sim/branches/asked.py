@@ -1,0 +1,24 @@
+"""Asking branches: for a `when` on whether a villager has asked for a keeping, a steered run plays each of that
+villager's visits placed on or before the gated beat's day so the asking lands in the state aimed at. `"asked"` takes a
+reply whose `asker` is the villager; `"never"` takes a reply that keeps the work with someone else asking (the
+shopkeeper cutting in), or lets the visit go when none does."""
+
+from gotobeds_app.engine import Visit, World
+
+from .steer import Aim
+from .trust import LET_GO, placed_before
+
+
+def _aim(visit: Visit, villager: str, state: str) -> Aim | None:
+    asked = [o for o, r in visit.on_outcome.items() if r.asker == villager]
+    if not asked:
+        return None
+    if state == "asked":
+        return (visit.id, asked[0])
+    other = next((o for o, r in visit.on_outcome.items() if r.works is not None and r.asker != villager), None)
+    return (visit.id, other or LET_GO[visit.kind])
+
+
+def asked_aims(world: World, villager: str, state: str, day: int) -> tuple[Aim, ...]:
+    """Aims for `villager`'s visits placed on or before `day` that can record them as asking."""
+    return tuple(a for v in placed_before(world, villager, day) if (a := _aim(v, villager, state)) is not None)

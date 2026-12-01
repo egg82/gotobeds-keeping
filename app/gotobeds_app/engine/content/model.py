@@ -184,6 +184,9 @@ class Scene:
     """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
     offers_wait: str | None = None
     """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
+    lets_go: str | None = None
+    """A ring every holder in the cast lets go of as the scene is seen (story bible, "It holds only while someone can't
+    let go"), or None."""
 
 
 @dataclass(frozen=True)
