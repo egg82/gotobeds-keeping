@@ -1,0 +1,171 @@
+"""Whether a `when` can still come to hold (docs/decisions.md, "A way's page shows when it can no longer be finished"),
+read from where the calendar places the beats still to come, the ledger, the recorded results and each patron's trust.
+
+It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
+reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
+engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets`
+(`standing/patrons.py`, `TRUST_FOR`) and fall by one per promise that can still break, never below the bond once
+reached; asking cannot be unsaid; the marsh's hold may stand in any band. Visits only one of which can move trust (waiting on one
+beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
+
+`gone` names visits supposed to settle unserved: what `standing/ways.py` asks to find the last chance."""
+
+from collections.abc import Iterable
+
+from ..content import Visit, When
+from ..counter.visits import slot_beats
+from ..day import ORDER, Slot
+from ..standing.patrons import BOND, TRUST_FOR, never_asked, trust
+from ..state import State
+from ..world import World
+from .beat_state import standing, when_of
+
+Pos = tuple[int, int]
+"""(day, slot index in `ORDER`)."""
+END: Pos = (1 << 30, 0)
+"""After every placed beat: a `when` with no deadline."""
+ANY = frozenset({"*"})
+"""Any state at all: what a visit that owes a keeping or a releasing can record."""
+_UNSETTLED = ("open", "owed", "unmet")
+
+
+def placed_at(world: World, beat: str) -> Pos | None:
+    """Where content places `beat`, or None when it is placed nowhere."""
+    for d in world.content.days.played:
+        for i, slot in enumerate(ORDER):
+            if beat in d.beats[slot]:
+                return d.day, i
+    return None
+
+
+def to_come(state: State, world: World, beat: str) -> Pos | None:
+    """Where `beat` still comes to the counter, or None when its slot is behind the player (a morning slept through
+    brings its beats in the afternoon)."""
+    at = placed_at(world, beat)
+    if at is None:
+        return None
+    day, i = at
+    if ORDER[i] is Slot.MORNING and state.asleep(day, Slot.MORNING):
+        i = ORDER.index(Slot.AFTERNOON)
+    here = (state.day, ORDER.index(state.slot))
+    if (day, i) != here:
+        return (day, i) if (day, i) > here else None
+    beats = slot_beats(state, world, day, ORDER[i])
+    return (day, i) if beat in beats[state.beat:] else None
+
+
+def _visit(world: World, beat: str) -> Visit | None:
+    return next((v for v in world.content.visits if v.id == beat), None)
+
+
+def _records(world: World, beat: str) -> frozenset[str]:
+    """Every state `beat` can come to stand in once it has come."""
+    visit = _visit(world, beat)
+    if visit is None:
+        return frozenset({"seen"})
+    if visit.kind == "trade":
+        return frozenset({"traded", "left"})
+    if any(r.works is not None or r.releases is not None for r in visit.on_outcome.values()):
+        return ANY
+    return frozenset({"open", "owed", "none", "left", *visit.on_outcome})
+
+
+def possible(state: State, world: World, when: When | None, before: Pos = END,
+             gone: frozenset[str] = frozenset()) -> bool:
+    """`when` can still hold at some point before `before`: an upper bound, so False is certain."""
+    return when is None or all(_cond(state, world, c, before, gone, ()) for c in when.conditions)
+
+
+def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+    if c.hold is not None:
+        return True
+    if c.asked is not None:
+        return "asked" in c.states or never_asked(state, c.asked)
+    if c.trust is not None:
+        low, high = _trust_range(state, world, c.trust, before, gone, path)
+        return any(_overlaps(band, low, high) for band in c.states)
+    return _beat(state, world, c.beat or "", frozenset(c.states), before, gone, path)
+
+
+def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
+          path: tuple[str, ...]) -> bool:
+    now = standing(state, beat)
+    if now not in _UNSETTLED or now in states:
+        return now in states
+    if beat in gone:
+        return bool(states & {"none", "left"})
+    if beat in path:
+        return True
+    reached = _records(world, beat)
+    if now != "unmet":
+        return (state.day, ORDER.index(state.slot)) < before and (reached is ANY or bool(states & reached))
+    at = to_come(state, world, beat)
+    if at is None or at >= before or not _comes(state, world, beat, at, gone, (*path, beat)):
+        return False
+    return reached is ANY or bool(states & reached)
+
+
+def _comes(state: State, world: World, beat: str, at: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+    when = when_of(world, beat)
+    return when is None or all(_cond(state, world, c, at, gone, path) for c in when.conditions)
+
+
+def _overlaps(band: str, low: int, high: int) -> bool:
+    return {"wary": low < 0, "even": low < BOND and high >= 0, "close": high >= BOND}.get(band, False)
+
+
+def _gain(visit: Visit) -> int:
+    return max((TRUST_FOR[r.meets] for r in visit.on_outcome.values()), default=0)
+
+
+def _can_break(visit: Visit) -> bool:
+    return any(r.hands_over is not None or r.works is not None or r.releases is not None
+               for r in visit.on_outcome.values())
+
+
+def _trust_range(state: State, world: World, patron: str, before: Pos, gone: frozenset[str],
+                 path: tuple[str, ...]) -> tuple[int, int]:
+    """The lowest and highest trust `patron` can stand at before `before`."""
+    now = (state.day, ORDER.index(state.slot))
+    live: list[tuple[Visit, Pos | None]] = []
+    for v in world.content.visits:
+        if v.villager != patron or v.id in gone or v.id in path:
+            continue
+        at = standing(state, v.id)
+        if at in ("open", "owed") and now < before:
+            live.append((v, None))
+        elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None and pos < before \
+                and _comes(state, world, v.id, pos, gone, (*path, v.id)):
+            live.append((v, pos))
+    gains = _alternatives(live)
+    t = trust(state, patron)
+    falls = sum(1 for v, _ in live if _can_break(v))
+    return (t if t >= BOND else t - falls), t + sum(gains)
+
+
+def _anchor(visit: Visit) -> tuple[str, frozenset[str]] | None:
+    """The beat and states `visit` waits on, when its `when` is that one condition."""
+    cs = visit.when.conditions if visit.when is not None else ()
+    return (cs[0].beat, frozenset(cs[0].states)) if len(cs) == 1 and cs[0].beat is not None else None
+
+
+def _exclusive(a: Visit, b: Visit) -> bool:
+    """`a` and `b` cannot both move trust: they wait on one beat in states the other does not name (a visit waits only
+    on settled states, so one of them never comes), or one waits on the other going unserved, when it moves nothing."""
+    x, y = _anchor(a), _anchor(b)
+    if x is not None and y is not None and x[0] == y[0] and not x[1] & y[1]:
+        return True
+    return any(w is not None and w[0] == other.id and w[1] <= {"none", "left"} for w, other in ((x, b), (y, a)))
+
+
+def _alternatives(live: Iterable[tuple[Visit, Pos | None]]) -> list[int]:
+    """The best gain of each group of visits only one of which can move trust (`_exclusive` pairwise); any other visit
+    counts on its own."""
+    groups: list[list[Visit]] = []
+    for v, _ in live:
+        home = next((g for g in groups if all(_exclusive(v, u) for u in g)), None)
+        if home is None:
+            groups.append([v])
+        else:
+            home.append(v)
+    return [max(_gain(v) for v in g) for g in groups]

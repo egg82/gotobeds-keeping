@@ -640,6 +640,8 @@ export interface components {
             ingredients: components["schemas"]["IngredientPageView"][];
             /** Customers */
             customers: components["schemas"]["CustomerPageView"][];
+            /** Ways */
+            ways: components["schemas"]["WayPageView"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -862,6 +864,19 @@ export interface components {
             pick: string;
             /** Name */
             name: string;
+        };
+        /**
+         * ReachView
+         * @description Whether the way can still be finished. Every value comes true: "closed" is never shown while it could be.
+         */
+        ReachView: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "finished" | "open" | "last_chance" | "closed";
+            who: components["schemas"]["PersonView"] | null;
+            by: components["schemas"]["DayView"] | null;
         };
         /**
          * RecipeView
@@ -1321,6 +1336,17 @@ export interface components {
             /** Items */
             items: components["schemas"]["WaitableView"][];
         };
+        /** WayPageView */
+        WayPageView: {
+            patron: components["schemas"]["PersonView"];
+            /** Pieces */
+            pieces: components["schemas"]["gotobeds_app__api__views__ways__PieceView"][];
+            /** Written */
+            written: number;
+            /** Total */
+            total: number;
+            reach: components["schemas"]["ReachView"] | null;
+        };
         /**
          * YouView
          * @description The player as the save knows them, and what a `name` command accepts.
@@ -1351,6 +1377,24 @@ export interface components {
             kind: string;
             /** Id */
             id: string;
+        };
+        /**
+         * PieceView
+         * @description One piece of a way's page: Ebba's own, on it from the start, or one the shopkeeper writes in.
+         */
+        gotobeds_app__api__views__ways__PieceView: {
+            /** Id */
+            id: string;
+            /**
+             * Hand
+             * @enum {string}
+             */
+            hand: "mine" | "ebba";
+            /** Text */
+            text: string | null;
+            written: components["schemas"]["DayView"] | null;
+            /** Finishes */
+            finishes: boolean;
         };
     };
     responses: never;

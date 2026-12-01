@@ -6,6 +6,8 @@ import { pagesLabel, sectionsOf, spreadAt, turned } from '../../src/grimoire/mod
 import dayOne from './fixtures/day_one.json';
 import saltedEel from './fixtures/salted_eel.json';
 import watTold from './fixtures/wat_told.json';
+import lastChance from './fixtures/bryony_last_chance.json';
+import tooLate from './fixtures/bryony_too_late.json';
 
 const one = sectionsOf(dayOne as GrimoireView);
 assert.deepEqual(one.map((s) => s.id), ['ingredients'], 'nobody met yet: no customers section');
@@ -17,7 +19,7 @@ assert.deepEqual(valerian.lines.map((l) => [l.state, l.note]), [['margin', null]
 assert.equal(pages.find((p) => p.id === 'salt')!.tags, 'not known yet', 'unknown, never guessed');
 
 const salted = sectionsOf(saltedEel as GrimoireView);
-assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers']);
+assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers', "Ebba's notes"]);
 const salt = salted[0]!.pages.find((p) => p.id === 'salt')!;
 assert.equal(salt.tags, 'binding (learned by use, Tue)');
 const eel = salted[0]!.pages.find((p) => p.id === 'cold_eel')!;
@@ -43,3 +45,20 @@ assert.equal(turned(one, { section: 0, page: 4 }, 1, true), null, 'the last spre
 assert.deepEqual(spreadAt(one, { section: 0, page: 3 }, true).map((l) => l.id), ['comfrey', 'sage'], 'a wide spread starts on an even page');
 assert.equal(pagesLabel(one, at, true), 'pp. 1–2 of 6');
 assert.equal(pagesLabel(one, { section: 0, page: 5 }, false), 'p. 6 of 6');
+
+// Ebba's notes: a page per way, Ebba's own line in the margin, the pieces not yet written as blank lines whose words
+// never arrive, and the foot saying whether the way can still be finished.
+const notes = (view: unknown) => sectionsOf(view as GrimoireView).find((s) => s.id === 'notes');
+assert.equal(notes(dayOne), undefined, 'no patron met yet: no notes section');
+const last = notes(lastChance)!;
+assert.equal(last.label, "Ebba's notes");
+const bryonyWay = last.pages.find((p) => p.id === 'bryony')!;
+assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'blank', 'blank', 'blank', 'blank', 'blank']);
+assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');
+assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Sunday 8 February' });
+assert.deepEqual(notes(tooLate)!.pages.find((p) => p.id === 'bryony')!.reach, { state: 'closed', text: 'Too late to finish' });
+const watWays = notes(watTold)!.pages;
+assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat'], 'in content order, each patron once met');
+const watWay = watWays.find((p) => p.id === 'wat')!;
+assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Wed'], ['blank', null]]);
+assert.equal(watWay.reach, null, "Wat's way has no end in content yet: nothing said about it");

@@ -53,6 +53,11 @@ function index(doc: Document, section: Section, at: At, wide: boolean, turns: Tu
 
 function line(doc: Document, l: Line): HTMLElement {
   if (l.state === 'margin') return el(doc, 'li', 'margin ebba', l.text);
+  if (l.state === 'blank') {
+    const blank = el(doc, 'li', 'is-blank');
+    blank.setAttribute('aria-label', 'Not written yet');
+    return blank;
+  }
   const item = el(doc, 'li', `is-${l.state}`, el(doc, 'span', 'words', l.text));
   if (l.note !== null) item.append(el(doc, 'span', 'st', l.note));
   item.dataset['entry'] = l.id;
@@ -71,6 +76,7 @@ function leaf(doc: Document, page: Leaf): HTMLElement {
     box.append(...page.book.ebba.map((label) => el(doc, 'p', 'jar-label ebba', label)));
   }
   if (page.lines.length > 0) box.append(el(doc, 'ul', 'hyp', ...page.lines.map((l) => line(doc, l))));
+  if (page.reach !== null) box.append(el(doc, 'p', `g-reach is-${page.reach.state}`, page.reach.text));
   return box;
 }
 

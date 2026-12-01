@@ -11,7 +11,7 @@ SRC = {"source": "draft"}
 TAGS = [{"id": "warming", "name": "warming"}, {"id": "binding", "name": "binding"}]
 
 
-def entry(ident: str, learned: dict[str, Any] | None = None, about: str = "salt", kind: str = "fact",
+def entry(ident: str, learned: dict[str, Any] | list[dict[str, Any]] | None = None, about: str = "salt", kind: str = "fact",
           closes: str | None = None) -> dict[str, Any]:
     e: dict[str, Any] = {"id": ident, "about": {"ingredient": about}, "hand": "mine", "kind": kind, "text": ident, **SRC}
     if learned is not None:

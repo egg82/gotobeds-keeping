@@ -1,13 +1,15 @@
 // The grimoire as pages to lay out: the API's pages grouped into sections, each entry with the state and short note the
 // page writes beside it, and which leaves a spread shows. Pure, so the tests read it from captured API output. Nothing
 // here decides what is known; the API does.
-import type { EntryView, GrimoireView } from '../api';
+import type { EntryView, GrimoireView, WayPageView } from '../api';
+import { dayText } from '../counter/facts';
 
-export type SectionId = 'ingredients' | 'customers';
+export type SectionId = 'ingredients' | 'customers' | 'notes';
 
 /** How an entry stands: `known` on the page from the start, `held` written since, `guess` and `open` (a gap) standing,
- * `struck` a guess crossed out, `answered` a gap a later entry answers, `margin` Ebba's hand. */
-export type LineState = 'known' | 'held' | 'guess' | 'open' | 'struck' | 'answered' | 'margin';
+ * `struck` a guess crossed out, `answered` a gap a later entry answers, `margin` Ebba's hand, `blank` a piece of a way
+ * not written yet (its words are not sent). */
+export type LineState = 'known' | 'held' | 'guess' | 'open' | 'struck' | 'answered' | 'margin' | 'blank';
 
 export interface Line {
   id: string;
@@ -29,6 +31,9 @@ export interface PageLeaf {
   /** A villager's account-book page, copied in. */
   book: { trades: string; history: string[]; ebba: string[] } | null;
   lines: Line[];
+  /** A way's page in Ebba's notes: whether it can still be finished, said at its foot; null elsewhere, and while the
+   * way's end is not known (`reach` null) or it is simply open. */
+  reach: { state: 'finished' | 'last' | 'closed'; text: string } | null;
 }
 
 /** What a spread can hold. Ebba's loose sheet (#94) joins this as a second kind of leaf. */
@@ -64,20 +69,42 @@ function tagsText(tags: { name: string }[] | null, learned: { weekday: string } 
   return learned === null ? names : `${names} (learned by use, ${SHORT_DAY(learned.weekday)})`;
 }
 
+function reachOf(reach: WayPageView['reach']): PageLeaf['reach'] {
+  if (reach === null || reach.status === 'open') return null;
+  if (reach.status === 'finished') return { state: 'finished', text: 'Finished' };
+  if (reach.status === 'closed') return { state: 'closed', text: 'Too late to finish' };
+  const parts = [reach.who === null ? null : reach.who.name.split(' ')[0] ?? reach.who.name, reach.by === null ? null : `by ${dayText(reach.by)}`];
+  return { state: 'last', text: `Last chance: ${parts.filter((x) => x !== null).join(', ')}` };
+}
+
+function wayOf(p: WayPageView): PageLeaf {
+  const lines: Line[] = p.pieces.map((x) => {
+    if (x.text === null) return { id: x.id, text: '', state: 'blank', note: null };
+    if (x.hand === 'ebba') return { id: x.id, text: x.text, state: 'margin', note: null };
+    return { id: x.id, text: x.text, state: 'held', note: x.written === null ? null : SHORT_DAY(x.written.weekday) };
+  });
+  return {
+    kind: 'page', section: 'notes', id: p.patron.id, title: p.patron.name,
+    art: p.patron.portrait === null ? null : { kind: 'faces', id: p.patron.portrait }, tags: null, book: null, lines,
+    reach: reachOf(p.reach),
+  };
+}
+
 /** The sections that have any page, ingredients first. */
 export function sectionsOf(view: GrimoireView): Section[] {
   const ingredients: PageLeaf[] = view.ingredients.map((p) => ({
     kind: 'page', section: 'ingredients', id: p.ingredient.id, title: p.ingredient.name,
     art: p.ingredient.icon === null ? null : { kind: 'icons', id: p.ingredient.icon },
-    tags: tagsText(p.tags, p.tags_learned), book: null, lines: p.entries.map(lineOf),
+    tags: tagsText(p.tags, p.tags_learned), book: null, lines: p.entries.map(lineOf), reach: null,
   }));
   const customers: PageLeaf[] = view.customers.map((p) => ({
     kind: 'page', section: 'customers', id: p.villager.id, title: p.villager.name,
     art: p.villager.portrait === null ? null : { kind: 'faces', id: p.villager.portrait }, tags: null,
     book: p.book === null ? null : { trades: p.book.trades, history: p.book.history, ebba: p.book.ebba },
-    lines: p.entries.map(lineOf),
+    lines: p.entries.map(lineOf), reach: null,
   }));
-  const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers }];
+  const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers },
+    { id: 'notes', label: "Ebba's notes", pages: view.ways.map(wayOf) }];
   return all.filter((s) => s.pages.length > 0);
 }
 

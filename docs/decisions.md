@@ -213,6 +213,32 @@ the story bible says.
 - **Rejected:** a floor that rises with the highest trust ever reached. It needs a stored peak, and one bond is the
   only line the effects key on.
 
+## A way's page shows when it can no longer be finished
+
+Each patron's way back to Ebba is one page of her notes, a section of the grimoire (story bible, "Committing to a way";
+design doc, "Paths, scarcity and switching"). The page is grimoire entries about that way: Ebba's own lines are on it
+from the start (half a calling-back on Wat's, Maud on Abner's, a line on Bryony's), and each other piece is written in,
+once, as the patron is served. One piece finishes the way: the patron's offer of it, so Bryony's way is finished when
+she offers Ebba's way to the sundew. A page shows once its patron is met or a piece is written; pieces not yet written
+show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
+
+Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
+simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
+ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
+counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true, and the
+simulator fails a way shown closed that opens again. While a way is open, its page names the last chance: the visit,
+earliest deadline first, that would close it by going unserved, with the last day it can be served. The simulator fails
+a way still open after that visit went unserved. That warning is what "while there is still time to choose" means: the
+player sees the point of no return before passing it. A way whose finishing piece is not in content yet says nothing
+about reach, never a guess.
+
+- **Rejected:** storing progress per way. Every piece is already a written-once grimoire entry, as trust bands and the
+  marsh's hold are already derived.
+- **Rejected:** a page finished only when every piece is written. The offer keys on trust and asking, not on each visit,
+  and a missed visit has a later one that makes up for it; a finished page can keep a blank line.
+- **Rejected:** working out whether every way can be finished together. Which ways to give up is the player's choice;
+  each page tells the truth about its own way.
+
 ## What the workings cost, and why each cost bites
 
 Nights are the scarce thing; each working's price lands where the player can't ignore it (owner, 2026-11-30):

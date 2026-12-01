@@ -1,26 +1,28 @@
 """What the grimoire can say (docs/systems.md, "Grimoire"): the tags ingredients carry, and every entry the shopkeeper or
-Ebba writes about an ingredient or a villager. Which entries a save has written is `State.learned`
+Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Which entries a save has written is `State.learned`
 (`standing/known.py`). Format, in `grimoire.json` (an optional content kind, empty when absent):
 
 ```
 grimoire: {"tags": [tag, ...], "entries": [entry, ...]}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
-entry:    {"id", "about": {"ingredient": id} | {"villager": id} (exactly one key),
+entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
-           "learned"?: learned, "closes"?: entry id, "source"}
-learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}   (as a scene's `when`)
+           "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "source"}
+learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}
+        | {"asked": villager id, "is": [...]} | [condition, ...]   (as a scene's `when`: a list must all hold)
         | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
         | {"recipe": recipe id}      (the first time making it is committed, stopped or not: a fact about the recipe)
 ```
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
-never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. A repeated tag or
+never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. `finishes`: on a
+way's page, writing this entry finishes the way. A repeated tag or
 entry id is `duplicate_id`; `about` with both or neither key is `conflicting_fields` or `missing_field`. References are
 checked by `gotobeds_app.content.check_content`. `text` and `name` are display words only."""
 
 from typing import Any
 
-from ..fields import Fault, at, choice, faults_as, listed, obj, text, unique
+from ..fields import Fault, at, choice, faults_as, flag, listed, obj, text, unique
 from .error import ContentFormatError, source
 from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Made, Tag, Used
 from .model_when import When
@@ -36,7 +38,9 @@ def _about(data: Any, where: str) -> tuple[str, str]:
 
 
 def _learned(data: Any, where: str) -> When | Used | Made:
-    head = obj(data, where, (), ("used", "recipe", "beat", "trust", "hold", "is"))
+    if isinstance(data, list):
+        return when_from_data(data, where)
+    head = obj(data, where, (), ("used", "recipe", "beat", "trust", "hold", "asked", "is"))
     if "used" in head:
         o = obj(data, where, ("used",))
         return Used(text(o["used"], at(where, "used")))
@@ -47,13 +51,14 @@ def _learned(data: Any, where: str) -> When | Used | Made:
 
 
 def _entry(data: Any, where: str) -> Entry:
-    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes"))
+    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes", "finishes"))
     return Entry(
         id=text(o["id"], at(where, "id")), about=_about(o["about"], at(where, "about")),
         hand=choice(o["hand"], at(where, "hand"), HANDS), kind=choice(o["kind"], at(where, "kind"), ENTRY_KINDS),
         text=text(o["text"], at(where, "text")),
         learned=_learned(o["learned"], at(where, "learned")) if "learned" in o else None,
         closes=text(o["closes"], at(where, "closes")) if "closes" in o else None, source=source(o, where),
+        finishes=flag(o["finishes"], at(where, "finishes")) if "finishes" in o else False,
     )
 
 

@@ -422,5 +422,146 @@
    },
    "entries": []
   }
+ ],
+ "ways": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "pieces": [
+    {
+     "id": "bryony_way_never",
+     "hand": "ebba",
+     "text": "Bryony. Never asked it for so much as a fine day, that matters.",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_post",
+     "hand": "mine",
+     "text": "At the third post she waded in after me and made me let go of Ebba's hand. She says the marsh can't hold her, because she has never asked it for anything.",
+     "written": {
+      "day": 7,
+      "month": 2,
+      "day_of_month": 8,
+      "weekday": "sunday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": null
+     },
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_sundew",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_lady_day",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_untied",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "bryony_way_offer",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": true
+    }
+   ],
+   "written": 1,
+   "total": 5,
+   "reach": {
+    "status": "last_chance",
+    "who": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "by": {
+     "day": 13,
+     "month": 2,
+     "day_of_month": 14,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    }
+   }
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "pieces": [
+    {
+     "id": "wat_way_half",
+     "hand": "ebba",
+     "text": "To call back what the water took: a bottle, and somthing of theirs they loved, packed in layers so each one holds the one under it. Seal it at the waterline, then",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "wat_way_order",
+     "hand": "mine",
+     "text": "Wat knew Mother Sedge's order without stopping to think: the tooth, then the bit, then the grass. He has stood by and watched this work done more than once.",
+     "written": {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "finishes": false
+    },
+    {
+     "id": "wat_way_rings",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    }
+   ],
+   "written": 1,
+   "total": 2,
+   "reach": null
+  }
  ]
 }
