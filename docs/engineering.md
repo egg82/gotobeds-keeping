@@ -124,7 +124,8 @@ with a planted violation proving it can fail.
 
 A single-player web game with an API, played in sittings. **A pull request's CI takes about 5 minutes of wall clock**,
 a docs-only one about a minute; each job's `timeout-minutes` is its budget. A unit test costs milliseconds. Locally,
-and in every subagent, run the tests a change touches plus the gates; CI runs the rest.
+and in every subagent, run the tests a change touches plus the gates; CI runs the rest, spread over the runner's
+cores (`-n auto`), so no test may depend on another's state or order.
 
 Test depth follows risk:
 
