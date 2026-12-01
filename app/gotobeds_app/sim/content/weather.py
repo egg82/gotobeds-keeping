@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from gotobeds_app.engine import Calendar
 
-from .violation import WEATHER_STORY, Violation
+from ..violation import WEATHER_STORY, Violation
 
 FIRST_CLEAR_DAY = 7
 FOG_WEEKS_DAYS = 14

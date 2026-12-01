@@ -6,7 +6,7 @@ from datetime import date
 from gotobeds_app.engine import Calendar
 from gotobeds_app.engine.calendar import Spell
 from gotobeds_app.engine.when import When
-from gotobeds_app.sim.weather import check_weather
+from gotobeds_app.sim.content.weather import check_weather
 from tests.sim_contract.lib import library
 
 

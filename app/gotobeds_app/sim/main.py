@@ -8,11 +8,11 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 
 from .branches import check_branches
-from .cases import check_cases
+from .content.cases import check_cases
 from .players import PLAYERS
 from .report import LOG, print_branch, print_failure, print_not_checked, print_run
 from .run import Failure, play
-from .weather import check_weather
+from .content.weather import check_weather
 
 
 def target_day(library: Library) -> int:

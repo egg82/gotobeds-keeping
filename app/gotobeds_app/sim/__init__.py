@@ -28,7 +28,7 @@ Imports the engine, the content loader and the minigame solvers through their pu
 """
 
 from .branches import Branch, check_branches
-from .cases import check_cases
+from .content.cases import check_cases
 from .readout import MINUTES_DIAGNOSIS, MINUTES_LEFT, MINUTES_SCENE, MINUTES_TRADE, Readout
 from .run import Failure, Run, play
 from .violation import NOT_CHECKED, Violation
