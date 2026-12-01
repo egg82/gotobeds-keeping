@@ -13,6 +13,9 @@ PORTRAITS: dict[str, tuple[str, int]] = {
     "josiah": ("char4", 0),
     "abner": ("char2", 6),
     "cobb": ("military2", 6),  # balding, spectacles, a white collar: the county's inspector of remedies
+    "hob": ("char8", 6),  # bald, ginger moustache: the dairyman
+    "ivy": ("char8", 4),  # a grey headcloth: the widow
+    "amos": ("char8", 2),  # grey hair and beard under a hood: the old sexton
 }
 
 

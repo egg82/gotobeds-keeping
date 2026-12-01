@@ -38,6 +38,18 @@
      "trades": "He buys nothing. He weighs what is on the shelves and writes it down.",
      "history": ["Mr Pellam Cobb is the county's inspector of remedies. He comes on Thursdays at ten with brass scales and a satchel of forms.",
                  "He is polite, punctual and ferocious about fines, and he has never laid a hand on anyone. He reads the church door on his way in."],
-     "ebba": []}
+     "ebba": []},
+    {"villager": "hob", "source": "draft",
+     "trades": "He pays for his chest syrup in butter from his dairy.",
+     "history": ["He keeps the dairy, and his paddock runs beside Wat Fenner's."],
+     "ebba": ["Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."]},
+    {"villager": "ivy", "source": "draft",
+     "trades": "She pays in eggs from her hens.",
+     "history": ["She lost her husband last year, at the end of a long illness."],
+     "ebba": []},
+    {"villager": "amos", "source": "draft",
+     "trades": "He brings a pear every autumn, because Ebba liked them.",
+     "history": ["He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."],
+     "ebba": ["Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."]}
   ]
 }

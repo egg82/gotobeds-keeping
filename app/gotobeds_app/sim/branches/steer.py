@@ -6,7 +6,7 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, EndSlot, Next, Serve, State, Trade, Visit, WaitFor, World, counter, standing,
+    TRADE_HOURS, Choose, Command, EndSlot, Next, Reply, Serve, State, Trade, Visit, WaitFor, World, counter, standing,
 )
 
 from ..players import Player, working_player
@@ -19,15 +19,25 @@ LEAVE_ALONE = frozenset({"none", "open", "owed"})
 """Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
 
 
+def _ends(library: Library, outcome: str, reply: Reply | None) -> set[str]:
+    """What a serve ending in `outcome` can leave its visit's result as: the outcome, or, when its reply owes a ring,
+    each result the ring's threading records once it holds."""
+    ring = None if reply is None or reply.works is None else next(
+        (r for r in library.content.rings if r.id == reply.works), None)
+    keeping = None if ring is None or ring.threading is None else library.threadings.get(ring.threading)
+    return {outcome, *(keeping.holds.values() if keeping is not None else ())}
+
+
 def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Serve]:
-    """The serves of `visit` the grimoire lists whose remedy ends in `outcome`, or in work owed when it is None."""
+    """The serves of `visit` the grimoire lists whose remedy ends in `outcome` (or owes a threading that records it),
+    or in work owed when it is None."""
     case = library.cases[visit.case or ""]
     for condition, remedies in case.treats.items():
         for r in remedies:
             o = case.remedy(r).outcome
             reply = visit.on_outcome.get(o)
             owes = reply is not None and (reply.hands_over is not None or reply.works is not None or reply.releases is not None)
-            if (o == outcome) if outcome is not None else owes:
+            if (outcome in _ends(library, o, reply)) if outcome is not None else owes:
                 yield Serve(visit.id, condition, r)
 
 

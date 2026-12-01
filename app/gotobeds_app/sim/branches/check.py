@@ -3,12 +3,14 @@ each state its `when` names, a steered run plays the beat it waits on into that 
 `when` of its own, the beat that one waits on into its first state, and so on up the chain) and plays on to the day
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
 and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
-(`trust.py`)."""
+(`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
+first states, and the gated beat must come while the hold stands in the band named."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Refused, State, When, World, apply, new_game, standing, when_of
+from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
 
 from ..run import Failure, Run, play
 from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
@@ -18,8 +20,6 @@ from .trust import trust_aims
 from .terms import terms_aims
 
 SEED = 1
-HOLD_UNSTEERED = "branch_reachable_hold"
-"""Named in `NOT_CHECKED` once a beat waiting on the marsh's hold is met: no run is steered into its bands yet."""
 ASSESSOR_UNSTEERED = "branch_reachable_assessor"
 """Named in `NOT_CHECKED` when content has an Assessor: no run is steered up his ladder, so the scenes that ride along
 with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
@@ -71,8 +71,8 @@ def _came(state: State, beat: str) -> bool:
     return any(b == beat for b, _ in state.results) or any(o.visit == beat for o in state.ledger)
 
 
-def stood(world: World, run: Run, beat: str, anchor: str) -> tuple[str, ...]:
-    """Where `anchor` stood just before and just after the command `beat` came in, replaying `run`; empty if it never
+def stood(world: World, run: Run, beat: str, at: Callable[[State], str]) -> tuple[str, ...]:
+    """Where `at` stood just before and just after the command `beat` came in, replaying `run`; empty if it never
     came. Both, because one command (ending a slot) can let the anchor and then the beat go."""
     state = new_game(run.seed, world)
     for command in run.log:
@@ -81,7 +81,7 @@ def stood(world: World, run: Run, beat: str, anchor: str) -> tuple[str, ...]:
         except Refused:
             return ()
         if _came(after, beat):
-            return (standing(state, anchor), standing(after, anchor))
+            return (at(state), at(after))
         state = after
     return ()
 
@@ -98,33 +98,47 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         if only is not None and beat not in only:
             continue
         conds = when.conditions
-        if any(c.hold is not None for c in conds):
-            NOT_CHECKED[HOLD_UNSTEERED] = "no steered run plays the marsh's hold into a band yet"
-            continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
                 aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
                 run = play(library, SEED, f"{_KIND[_kind(c)]}:{beat}:{state}", day + 1,
                            using=steered(_together(world, aimed, day)))
-                if c.beat is not None:
-                    out.append(Branch(beat, state, run, state in stood(world, run, beat, c.beat)))
+                if c.beat is not None or c.hold is not None:
+                    at = _anchor(world, c)
+                    out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
                 else:
                     out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[_kind(c)].format(c.trust or c.asked or c.terms)))
     return tuple(out)
 
 
-_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms"}
+_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold"}
 _WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
 
 
 def _kind(c: When) -> str:
     if c.terms is not None:
         return "terms"
-    return "trust" if c.trust is not None else "asked" if c.asked is not None else "beat"
+    return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else "beat"
+
+
+def _anchor(world: World, c: When) -> Callable[[State], str]:
+    """Where condition `c`, on a beat or the marsh's hold, stands in a state."""
+    if c.hold is not None:
+        reading = c.hold
+        return lambda s: hold_band(s, world.calendar, reading)
+    anchor = c.beat or ""
+    return lambda s: standing(s, anchor)
+
+
+def _wanted(c: When) -> str:
+    return f"the marsh's {c.hold}" if c.hold is not None else "its when beat standing"
 
 
 def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
-    """The aims that put condition `c` in `state`."""
+    """The aims that put condition `c` in `state`. None steer the marsh's hold: it is a projection of the work the other
+    conditions' aims and the diligent player do, so its band is only checked where the beat comes."""
+    if c.hold is not None:
+        return ()
     if c.trust is not None:
         return trust_aims(world, c.trust, state, day)
     if c.asked is not None:

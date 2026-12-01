@@ -6,5 +6,8 @@
   {"id": "lettice", "name": "Lettice Crane", "role": "patron", "portrait": "lettice", "source": "bible"},
   {"id": "abner", "name": "Abner Thew", "role": "patron", "portrait": "abner", "source": "bible"},
   {"id": "nan", "name": "Nan Teale", "role": "regular", "portrait": "nan", "source": "bible"},
-  {"id": "cobb", "name": "Pellam Cobb", "role": "regular", "portrait": "cobb", "source": "bible"}
+  {"id": "cobb", "name": "Pellam Cobb", "role": "regular", "portrait": "cobb", "source": "bible"},
+  {"id": "hob", "name": "Hob Dunnage", "role": "regular", "portrait": "hob", "source": "bible"},
+  {"id": "ivy", "name": "Ivy Pask", "role": "regular", "portrait": "ivy", "source": "bible"},
+  {"id": "amos", "name": "Amos Rook", "role": "regular", "portrait": "amos", "source": "bible"}
 ]
