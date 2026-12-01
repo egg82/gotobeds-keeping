@@ -6,6 +6,7 @@ export type Health = components['schemas']['Health'];
 export type SaveInfo = components['schemas']['SaveInfo'];
 export type SaveList = components['schemas']['SaveList'];
 export type StateView = components['schemas']['StateView'];
+export type YouView = components['schemas']['YouView'];
 export type CounterView = components['schemas']['CounterView'];
 export type LineView = components['schemas']['LineView'];
 export type PersonView = components['schemas']['PersonView'];

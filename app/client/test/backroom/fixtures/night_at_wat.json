@@ -1,5 +1,5 @@
 {
- "save_id": 19,
+ "save_id": 20,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -185,5 +185,15 @@
   "next_keeping_years": 3,
   "years_limit": 45,
   "walked_into_marsh": false
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
  }
 }

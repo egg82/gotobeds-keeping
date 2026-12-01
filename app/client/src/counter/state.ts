@@ -14,7 +14,8 @@ import { drawCounter } from './scene';
 import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
-import { counterFrom, type Counter } from './facts';
+import { counterFrom, needsName, type Counter } from './facts';
+import { NameSheet } from './name/sheet';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { talkFor, type Item } from './talk/talk';
@@ -100,6 +101,9 @@ export class CounterState implements PageState {
     const room = this.room;
     if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
     if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
+    if (loaded.kind === 'counter' && needsName(loaded.counter)) {
+      this.stack.push(new NameSheet(this.stack, loaded.counter, (k, p, c) => this.send(k, p, c)));
+    }
   }
 
   /** Draws the whole room from the current counter and reading. */
