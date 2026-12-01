@@ -265,8 +265,8 @@ rulings on #94, 2026-12-01):
 Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
 week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
 and a working's preview of the next chalk counts a name already written that week. Content can also key on how many
-names are written, through a `when` on `hold` with the reading `names` (`none` to `four`); the regulars' signs (the milk
-souring, a kept thing changing again) key on it. Amos explains Ebba's saying once, at his pear on day 215, whether or
+names are written, through a `when` on `hold` with the reading `names` (`none` to `four`), which is what the regulars'
+signs of it (the milk souring, a kept thing changing again) key on; none is written yet. Amos explains Ebba's saying once, at his pear on day 215, whether or
 not a name is written, since the hint matters most to a player who hasn't written one.
 
 - **Rejected:** a name counting as one releasing in its week. In a busy week the mark could stay stuck, and the bible
