@@ -86,7 +86,7 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 |---|---|---|---|---|---|---|
 | 120 | Mon 1 Jun | Lettice's offer: the two cups, if she trusts you. Ivy Pask can't picture her husband's face, when Lettice 4 was forgotten | | | day | #101, Ivy's sign with it |
 | 125 | Sat 6 Jun | Abner 2: `abner_maud_yesterday`, let Maud remember one yesterday by their anniversary, Friday 12 June; sage fails, and Ebba's page on Maud says a keeping lets out like a hem: really a partial release, of the twelfth | 6 | release | day | built |
-| 150 | Wed 1 Jul | Wat's offer: how to call someone back, if he trusts you; otherwise Josiah's word that he teaches in Coldhythe | | calling back (its First) | day | #95, #99 |
+| 150 | Wed 1 Jul | Wat's offer: how to call someone back, if he trusts you; otherwise Josiah's word that he teaches in Coldhythe | | calling back (its First, `wat_browband`, built) | day | #95 |
 | 162 | Mon 13 Jul | A regular's calling back: a dog gone into the fen (when Wat's offer taught) | | calling back | after Wat's offer, 12 | #99 |
 | 176 | Mon 27 Jul | Abner 3: `abner_maud_years`, one grey hair, one new opinion: a partial release of her years. Due by Lammas. Before it, the sage did nothing (`abner_sage_failed`, when Abner 2 got the sage) or Maud asks how he got the gate's latch straight (`abner_maud_remembers`, when the twelfth was released) | 5 | release | day | built |
 | 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
