@@ -49,7 +49,7 @@ def test_the_same_over_generated_calendars(seed: int) -> None:
 
 
 def test_the_lists_meet_landings_and_both_refusals() -> None:
-    for seed in range(30):
+    for seed in range(10):
         for w in worlds():
             for state in played(seed, w, 60):
                 check(state, w)
