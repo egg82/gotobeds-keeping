@@ -75,7 +75,12 @@ villager comes in and what they say, through seeded shuffle bags drawn from one 
 whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
 player's commands, so any save can be replayed exactly.
 
+The same goes for every working: the same ingredients and moves always give the same result. Chance appears only
+where the game says so, and then only as an upside (a chance of a bonus), never a chance of failing; the default is
+no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a missed roll feels like being cheated).
+
 - **Rejected:** dice on supply or brewing. A miss must trace to the player's scheduling or a gamble they chose.
+- **Rejected:** a chance of a working failing, however small.
 
 ## Making at the counter turns stock into a remedy; a kept thing doesn't change
 
@@ -138,6 +143,10 @@ its truth and each remedy's `outcome` id stay on the server, since ids name the 
 A solver checks every case: it has few winning answers, no shortcut, and the answers that win differ in something the
 player cares about.
 
+The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
+before the next one comes. Diagnosis is day one; the keeping is second, when Wat asks to renew Kit's. The witch
+bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
@@ -182,8 +191,11 @@ README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 
-## LLM-written lines follow Ostmere's writer rules, if any ship
+## Lines are written before they ship, never at runtime
 
-Open whether any runtime lines are generated. If they are: code makes every choice first and passes facts as
-attributes, rates come from seeded rolls in code (never "sometimes" in a prompt), a failure falls back to an authored
-line, and a daily budget caps the cost. A line ships only if it is true in every state it can fire in.
+Every line in the game is written at authoring time, by an LLM with the `writing-craft` pass, and lands in content
+data; that pass is the review. Nothing generates text while the game runs (owner, 2026-11-30). A line ships only if
+it is true in every state it can fire in.
+
+- **Rejected:** runtime generation. It would bring prompts, rates, fallbacks and a cost budget into a game whose
+  lines can all be known in advance.
