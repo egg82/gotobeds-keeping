@@ -16,10 +16,12 @@ export interface Actions extends Hands {
   openMortar(): void;
   endSlot(): void;
   toTitle(): void;
+  /** Goes through to the back room; offered at night only. */
+  openBackRoom(): void;
 }
 
 /** The label under the window: the day (weekday, the village's name, the feast, the moon) and the slot with its hours. */
-function plaque(doc: Document, counter: Counter | null): HTMLElement {
+export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   const box = el(doc, 'div', 'plaque');
   if (counter === null) return box;
   const { day, slot } = counter;
@@ -51,7 +53,7 @@ function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: 
   return wall;
 }
 
-function candle(doc: Document, hour: Hour): HTMLElement {
+export function candle(doc: Document, hour: Hour): HTMLElement {
   const flame = el(doc, 'span', `sprite candle ${hour.candle}`);
   flame.setAttribute('role', 'img');
   flame.setAttribute('aria-label', 'Candle');
@@ -79,7 +81,7 @@ function surface(doc: Document, counter: Counter | null, parts: Parts, actions: 
 /** The door is the one tall sprite on the shelf: half the icons' scale, still a whole number, so it fits the button. */
 const SHELF_SCALE: Record<string, string> = { door: 'max(1, round(down, calc(var(--su) / 2), 1))' };
 
-function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTap: ((b: HTMLElement) => void) | null): HTMLElement {
+export function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTap: ((b: HTMLElement) => void) | null): HTMLElement {
   const icon = sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)');
   const button = onTap === null ? inert(doc, 'obj', icon, el(doc, 'span', '', label)) : el(doc, 'button', 'obj', icon, el(doc, 'span', '', label));
   if (onTap !== null) {
@@ -90,10 +92,10 @@ function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTa
 }
 
 /** Ends the slot: always there once there is a counter, and it asks before it does. */
-function endButton(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+export function endButton(doc: Document, counter: Counter | null, endSlot: () => void): HTMLElement {
   const button = counter === null
     ? shelfButton(doc, 'icons', 'taper', 'End slot', null)
-    : shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+    : shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => endSlot());
   button.classList.add('end');
   return button;
 }
@@ -107,9 +109,9 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLEl
     shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, actions),
+    endButton(doc, counter, () => actions.endSlot()),
     shelfButton(doc, 'icons', 'lantern', 'Menu', () => actions.toTitle()),
-    shelfButton(doc, 'props', 'door', 'Back room', null),
+    shelfButton(doc, 'props', 'door', 'Back room', counter?.slot.id === 'night' ? () => actions.openBackRoom() : null),
   );
   return bar;
 }

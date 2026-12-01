@@ -1,0 +1,189 @@
+{
+ "save_id": 19,
+ "commands": 30,
+ "day": 10,
+ "month": 2,
+ "day_of_month": 11,
+ "weekday": "wednesday",
+ "feast": null,
+ "village_names": [],
+ "moon": "waning_crescent",
+ "slot": "night",
+ "slot_closed": false,
+ "hours_left": 6,
+ "counter": null,
+ "ledger": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "owes": null,
+   "works": null,
+   "handable": false
+  },
+  {
+   "visit": "wat_kit_renewal",
+   "villager": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "owes": null,
+   "works": "kit",
+   "handable": false
+  }
+ ],
+ "stock": [
+  {
+   "id": "bottled_stock",
+   "kind": "remedy",
+   "name": "Bottled remedies for Coldhythe",
+   "icon": "water",
+   "count": 1
+  },
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [],
+ "wall": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "due": {
+    "day": 240,
+    "month": 9,
+    "day_of_month": 29,
+    "weekday": "tuesday",
+    "feast": {
+     "id": "michaelmas",
+     "name": "Michaelmas",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "is_due": false
+  }
+ ],
+ "night_work": [
+  {
+   "visit": "wat_kit_renewal",
+   "ring": "kit",
+   "threading": "kit_keeping",
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   },
+   "hours": 6,
+   "years": 3,
+   "workable": true
+  }
+ ],
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "walked_into_marsh": false
+ }
+}

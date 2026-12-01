@@ -1,0 +1,119 @@
+// The back room as a page state pushed over the counter at night: it takes the screen alone, drawn from the API's
+// state, and sends one command of its own (`thread`, from the threading surface laid over it). Anything that ends the
+// night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
+import './backroom.css';
+import '../counter/counter.css';
+import '../counter/talk/talk.css';
+import { getState, type LineView, type Outcome, type StateView } from '../api';
+import { el, refuse } from '../counter/dom';
+import { counterFrom } from '../counter/facts';
+import { applyScale, scaleFor } from '../counter/scale';
+import { CalendarSheet } from '../counter/sheet';
+import type { Send } from '../counter/talk/choices';
+import { DOWN_LINE } from '../counter/talk/play';
+import { EndSheet } from '../counter/time/end';
+import type { PageState, StateStack } from '../shell/stack';
+import { openThreading } from '../threading/open';
+import { backRoomFrom, type WorkFacts } from './facts';
+import { drawBackRoom, type RoomActions } from './scene';
+
+export interface Links {
+  /** Keeps the counter beneath on the newest state, so the next command it sends follows on from this room's. */
+  sync(state: StateView): void;
+  /** Sends a command through the counter, which settles it, redraws, and closes this room. */
+  send: Send;
+  /** Back to the counter, which redraws from the state last synced. */
+  back(): void;
+}
+
+export class BackRoomState implements PageState {
+  readonly covers = true;
+  private layer: HTMLElement | undefined;
+  private observer: ResizeObserver | undefined;
+  private onKey: ((e: KeyboardEvent) => void) | undefined;
+  private view: StateView | null = null;
+  /** What the last threading said, read on the table until the room is redrawn from another command. */
+  private lines: LineView[] = [];
+  private sending = false;
+
+  constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly links: Links) {}
+
+  enter(layer: HTMLElement): void {
+    this.layer = layer;
+    layer.classList.add('counter-layer');
+    this.observer = new ResizeObserver(() => applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight)));
+    this.observer.observe(layer);
+    applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
+    this.onKey = (e) => { if (e.key === 'Escape' && this.stack.top() === this) this.toCounter(); };
+    layer.ownerDocument.addEventListener('keydown', this.onKey);
+    void this.load();
+  }
+
+  exit(): void {
+    this.observer?.disconnect();
+    if (this.onKey !== undefined) this.layer?.ownerDocument.removeEventListener('keydown', this.onKey);
+  }
+
+  private async load(): Promise<void> {
+    const state = await getState(this.saveId);
+    if (state.ok) {
+      this.view = state.value;
+      this.links.sync(state.value);
+    }
+    this.draw();
+  }
+
+  private actions(view: StateView): RoomActions {
+    const counter = counterFrom(view);
+    return {
+      openWork: (work, control) => this.openWork(view, work, control),
+      openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
+      endSlot: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
+      toCounter: () => this.toCounter(),
+    };
+  }
+
+  private draw(): void {
+    const layer = this.layer;
+    if (layer === undefined) return;
+    const doc = layer.ownerDocument;
+    const view = this.view;
+    if (view === null) {
+      layer.replaceChildren(el(doc, 'div', 'counter back', el(doc, 'p', 'notice', DOWN_LINE)));
+      return;
+    }
+    const focused = layer.querySelector<HTMLElement>(':focus')?.dataset['visit'];
+    layer.replaceChildren(drawBackRoom(doc, counterFrom(view), backRoomFrom(view), this.lines, this.actions(view)));
+    const again = focused === undefined ? null : layer.querySelector<HTMLElement>(`[data-visit="${focused}"]`);
+    (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
+  }
+
+  private openWork(view: StateView, work: WorkFacts, control: HTMLElement): void {
+    if (this.sending) return;
+    this.sending = true;
+    void openThreading(this.stack, { saveId: view.save_id, commands: view.commands, job: work }, (outcome) => this.settle(outcome))
+      .then((opened) => {
+        this.sending = false;
+        if (!opened) refuse(control);
+      });
+  }
+
+  /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */
+  private settle(outcome: Outcome | null): void {
+    if (outcome?.kind === 'played') {
+      this.view = outcome.result.state;
+      this.lines = outcome.result.said;
+      this.links.sync(outcome.result.state);
+      this.draw();
+    } else if (outcome?.kind === 'stale') {
+      void this.load();
+    } else {
+      this.draw();
+    }
+  }
+
+  private toCounter(): void {
+    this.stack.pop();
+    this.links.back();
+  }
+}

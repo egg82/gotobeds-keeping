@@ -1,0 +1,51 @@
+/* The back room: the counter's room (counter/counter.css: its tokens, bands, frames and shelf; the layer is a
+   .counter-layer) graded darker, after the mock-up's "The back room": the wall and wood drop to half brightness and the
+   controls, faces and labels stay as they are. New here: the band holding the wall of keepings, the rings on their pegs,
+   the years spent, and the night's work on the table. */
+.counter.back { --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46); }
+.back .wall::before, .back .planks::before, .back .front::before { filter: var(--grade-back); }
+
+.back .band-top {
+  grid-template-columns: 21% minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "win wall" "plaque wall" "years wall" ". wall";
+}
+.back .years { grid-area: years; margin: 0; align-self: start; justify-self: start; padding: .3em .6em;
+  background: rgba(17, 23, 21, .72); border-left: calc(var(--u) * 1px) solid var(--g5); color: var(--g7); font-size: .9em; }
+
+/* The wall: a planked rail with the rings hung under it, each in its own dark frame; a slack one gets amber corners. */
+.keepings { grid-area: wall; list-style: none; margin: 0; padding: calc(var(--iu) * 9px) 0 0; display: flex; align-items: flex-start;
+  gap: calc(var(--iu) * 3px); position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.keepings .rail { position: absolute; left: 0; right: 0; top: calc(var(--iu) * 3px); height: calc(var(--iu) * 6px); z-index: 0;
+  background: var(--art-planks) 0 0 / calc(32px * var(--iu)) calc(16px * var(--iu)); image-rendering: pixelated;
+  filter: var(--grade) brightness(.8); border-bottom: calc(var(--iu) * 1px) solid var(--g0); }
+.keep { --fr: var(--f-dark); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .15em;
+  padding: 0 .5em .45em; min-width: calc(64px * var(--iu)); max-width: 14em;
+  border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; }
+.keep.slack { --fr: var(--f-alert); }
+.keep .hang { position: relative; }
+.keep .med { position: absolute; left: calc(16px * var(--iu)); top: calc(15px * var(--iu)); width: calc(24px * var(--iu));
+  height: calc(24px * var(--iu)); display: grid; place-items: center; }
+.keep.slack .med { top: calc(24px * var(--iu)); left: calc(16px * var(--iu)); }
+.keep .med > .sprite { grid-area: 1 / 1; }
+.keep .med .face { clip-path: circle(46%); }
+.keep .kl { font-weight: 400; text-align: center; overflow-wrap: anywhere; }
+.keep .ks { font-size: .85em; color: var(--g6); text-align: center; }
+.keep.slack .ks { color: var(--amb); }
+.keepings .bare { position: relative; z-index: 1; align-self: center; padding: .35em .6em; background: rgba(17, 23, 21, .72); color: var(--g7); }
+
+/* The brewing table: each piece of night work as a slip with its price, and what the last working said. */
+.work-slip { flex: 0 1 17em; min-width: 0; justify-content: start; justify-items: start; }
+.work-slip .price { font-size: .85em; color: #7a4d0b; }
+.back .said { flex: 1 1 18em; min-height: 0; max-width: 30em; }
+.back .said .line { font-size: 1em; }
+.back .marsh { position: static; translate: none; white-space: normal; }
+
+[data-layout="tall"] .back .band-top {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "plaque win" "years win" "wall wall";
+}
+[data-layout="tall"] .keepings { padding-top: calc(var(--iu) * 9px); }
+[data-layout="tall"] .back .surface { align-content: flex-start; }
+[data-layout="tall"] .work-slip, [data-layout="tall"] .back .said { flex: 1 1 100%; max-width: none; }

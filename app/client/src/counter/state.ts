@@ -3,7 +3,8 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import type { Outcome } from '../api';
+import type { Outcome, StateView } from '../api';
+import { BackRoomState, type Links } from '../backroom/state';
 import type { PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { MakeSheet } from './make/sheet';
@@ -13,7 +14,7 @@ import { drawCounter } from './scene';
 import { el, refuse } from './dom';
 import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
-import type { Counter } from './facts';
+import { counterFrom, type Counter } from './facts';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { talkFor, type Item } from './talk/talk';
@@ -63,9 +64,27 @@ export class CounterState implements PageState {
       openMortar: () => { if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
       toTitle: () => this.stack.replace(this.home()),
       endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
+      openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
       advance: () => this.advance(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Record<string, string>, control: HTMLElement) => this.send(kind, payload, control),
+    };
+  }
+
+  /** How the back room, laid over the counter, keeps it on the newest state and hands back to it. */
+  private links(): Links {
+    return {
+      sync: (state: StateView) => { this.counter = counterFrom(state); },
+      send: (kind, payload, control) => this.send(kind, payload, control),
+      back: () => {
+        const layer = this.layer;
+        if (layer === undefined) return;
+        this.replies = [];
+        this.index = 0;
+        this.message = null;
+        this.show(layer.ownerDocument, layer);
+        if (this.room !== undefined) refocus(this.room);
+      },
     };
   }
 

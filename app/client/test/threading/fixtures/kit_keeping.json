@@ -1,0 +1,110 @@
+{
+ "id": "kit_keeping",
+ "places": 3,
+ "charms": [
+  {
+   "id": "tooth",
+   "name": "Milk tooth",
+   "kind": "name",
+   "names": "kit",
+   "asks": false,
+   "rule": "Names Kit to the charms beside it."
+  },
+  {
+   "id": "bit",
+   "name": "Bridle bit",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "grass",
+   "name": "Fen grass",
+   "kind": "root",
+   "names": null,
+   "asks": false,
+   "rule": "Roots what the charms beside it name. A feather can't free it."
+  },
+  {
+   "id": "feather",
+   "name": "Wren's feather",
+   "kind": "free",
+   "names": null,
+   "asks": false,
+   "rule": "Frees what the charms beside it name, even if something holds it."
+  }
+ ],
+ "subjects": [
+  {
+   "id": "kit",
+   "name": "Kit"
+  }
+ ],
+ "goal": "kit",
+ "guide": [
+  {
+   "act": "place",
+   "charm": "tooth",
+   "at": 0,
+   "lights": [
+    {
+     "kind": "charm",
+     "id": "tooth"
+    },
+    {
+     "kind": "subject",
+     "id": "kit"
+    }
+   ],
+   "do": "Thread the milk tooth.",
+   "why": "It was Kit's. It names him to the charms beside it."
+  },
+  {
+   "act": "place",
+   "charm": "bit",
+   "at": 1,
+   "lights": [
+    {
+     "kind": "charm",
+     "id": "bit"
+    },
+    {
+     "kind": "charm",
+     "id": "tooth"
+    }
+   ],
+   "do": "Thread the bridle bit beside the tooth.",
+   "why": "A bit holds what the charms beside it name, and the tooth names Kit."
+  },
+  {
+   "act": "place",
+   "charm": "grass",
+   "at": 2,
+   "lights": [
+    {
+     "kind": "charm",
+     "id": "grass"
+    },
+    {
+     "kind": "charm",
+     "id": "feather"
+    }
+   ],
+   "do": "Thread the fen grass in the last place.",
+   "why": "Every place takes a charm, and the last sits beside both. The feather would free Kit. The grass roots him."
+  },
+  {
+   "act": "commit",
+   "charm": null,
+   "at": null,
+   "lights": [],
+   "do": "Tie off the cord.",
+   "why": "Until now nothing was tied. Tying it off renews Kit's keeping, and that is when you pay."
+  }
+ ],
+ "walk": [
+  "The tooth named Kit, and the bit beside it held him.",
+  "The last place sat beside both. The feather there would have freed him, so the grass went in and rooted him."
+ ]
+}

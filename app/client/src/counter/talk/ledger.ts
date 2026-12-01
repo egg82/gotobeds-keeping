@@ -6,7 +6,8 @@ import { el } from '../dom';
 import { dayText } from '../facts';
 import type { Send } from './choices';
 
-/** What one note says and offers: `owes` is null for an undiagnosed visit, `hand` null unless it can be handed over now. */
+/** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
+ * night), null before; `hand` is null unless it can be handed over now. */
 export interface Note {
   visit: string;
   who: string;
@@ -19,7 +20,7 @@ export function noteOf(entry: LedgerView): Note {
   return {
     visit: entry.visit,
     who: entry.villager.name,
-    owes: entry.owes === null ? null : `${entry.owes.name} owed`,
+    owes: entry.owes !== null ? `${entry.owes.name} owed` : entry.works !== null ? 'Keeping owed' : null,
     due: `By ${dayText(entry.due)}`,
     hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
   };
