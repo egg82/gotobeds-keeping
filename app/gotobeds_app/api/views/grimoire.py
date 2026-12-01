@@ -1,5 +1,5 @@
 """The grimoire as the play routes show it (docs/systems.md, "Grimoire"): a page for each ingredient the shopkeeper
-knows anything about and each villager met, with the entries written on it. Built from `State.learned` and
+knows anything about and each villager met, with the entries written on it, and Ebba's notes (`ways.py`). Built from `State.learned` and
 `State.used`; the server decides what is written, the page only lays it out."""
 
 from typing import Literal
@@ -10,6 +10,7 @@ from ... import engine
 from ..counter_views import PageView
 from ..day_views import DayView, day_view
 from .items import IngredientView, PersonView, person
+from .ways import WayPageView, ways_view
 
 
 class TagView(BaseModel):
@@ -58,6 +59,8 @@ class GrimoireView(BaseModel):
     """Every ingredient whose tags are known or that has an entry written, by name."""
     customers: list[CustomerPageView]
     """Every villager the save has met, by name."""
+    ways: list[WayPageView]
+    """Ebba's notes: a page per patron's way back to her, for each patron met or with a piece written (`ways.py`)."""
 
 
 def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | None) -> PersonView | None:
@@ -110,4 +113,4 @@ def grimoire_view(state: engine.State, world: engine.World) -> GrimoireView:
     customers = [_customer(state, world, v.id) for v in world.content.villagers if v.id in met]
     return GrimoireView(
         ingredients=sorted((p for p in pages if p.tags is not None or p.entries), key=lambda p: p.ingredient.name),
-        customers=sorted(customers, key=lambda p: p.villager.name))
+        customers=sorted(customers, key=lambda p: p.villager.name), ways=ways_view(state, world))

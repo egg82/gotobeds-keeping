@@ -7,7 +7,7 @@ from ..engine import HOLD_BANDS, Content, Entry, Made, Slot, State, Used, When, 
 from ..minigames import ring
 from .unthreadings import Unthreading
 from .problem import Problem
-from .when_checks import beat_states, hold_when, trust_when
+from .when_checks import asked_when, beat_states, conditions, hold_when, trust_when
 
 _Cases = tuple[Mapping[str, ring.Case], Mapping[str, Unthreading]]
 """The threading and unthreading cases a beat's outcomes come from (`when_checks.beat_states`)."""
@@ -32,6 +32,10 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
     pages = content.ingredients if kind == "ingredient" else content.villagers
     if all(p.id != ref for p in pages):
         yield Problem(f"{where}.about.{kind}", "unknown_id")
+    elif kind == "way" and all(v.id != ref or v.role != "patron" for v in content.villagers):
+        yield Problem(f"{where}.about.way", "not_patron")
+    if e.finishes:
+        yield from _finishes(content, f"{where}.finishes", i, e)
     if isinstance(e.learned, Used):
         yield from _used(content, f"{where}.learned.used", e.learned.ingredient)
     elif isinstance(e.learned, Made):
@@ -52,18 +56,36 @@ def _used(content: Content, where: str, ingredient: str) -> Iterator[Problem]:
         yield Problem(where, "never_used")
 
 
+def _finishes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]:
+    """Only an entry on a way's page whose `learned` is a `when` can finish it, and only one per way."""
+    if e.about[0] != "way" or not isinstance(e.learned, When):
+        yield Problem(where, "cannot_finish")
+    elif any(x.finishes and x.about == e.about for x in content.grimoire.entries[:i]):
+        yield Problem(where, "duplicate_finish")
+
+
 def _when(content: Content, cases: _Cases, where: str, when: When) -> Iterator[Problem]:
-    """As a scene's `when`, and never one that already holds when the game starts: such an entry is written from the
-    start and should say so by having no `learned`."""
+    """Each condition as a scene's `when`, and never one alone that already holds when the game starts: such an entry
+    is written from the start and should say so by having no `learned`."""
+    found = list(conditions(when, where))
+    for at, c in found:
+        yield from _condition(content, cases, at, c, len(found) == 1)
+
+
+def _condition(content: Content, cases: _Cases, where: str, when: When, alone: bool) -> Iterator[Problem]:
+    if when.asked is not None:
+        yield from asked_when(content, where, when, False)
+        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if alone and x == "never")
+        return
     if when.trust is not None:
         yield from trust_when(content, where, when, False)
         start = band(_START, when.trust)
-        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if x == start)
+        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if alone and x == start)
         return
     if when.hold is not None:
         yield from hold_when(where, when, False)
         start = HOLD_BANDS.get(when.hold, ("",))[0]
-        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if x == start)
+        yield from (Problem(f"{where}.is[{j}]", "holds_at_start") for j, x in enumerate(when.states) if alone and x == start)
         return
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
     if when.beat not in beats:
@@ -73,7 +95,7 @@ def _when(content: Content, cases: _Cases, where: str, when: When) -> Iterator[P
     for j, x in enumerate(when.states):
         if x not in can:
             yield Problem(f"{where}.is[{j}]", "unknown_state")
-        elif x == "unmet":
+        elif alone and x == "unmet":
             yield Problem(f"{where}.is[{j}]", "holds_at_start")
 
 

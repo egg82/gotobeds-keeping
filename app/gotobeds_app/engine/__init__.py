@@ -176,7 +176,10 @@ The content's `grimoire` holds the tags ingredients carry and the entries writte
 (`content/parse_grimoire.py`). After the new game and every command, each entry whose `learned` holds is written onto
 `State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
 recipe it is committed for on `State.tried`, and
-`tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`).
+`tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`). A way's page is the entries about
+a patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` counts its pieces written, and
+`reach(state, world, patron) -> Reach | None` says whether it is finished, can still be, and its last chance
+(`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without the last chance.
 
 # The marsh's hold
 
@@ -221,6 +224,7 @@ from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_F
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
+from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .water import Water
 from .passing.beat_state import standing, when_of
@@ -254,5 +258,6 @@ __all__ = [
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "Reach", "can_finish", "on_calendar", "pieces", "progress", "reach", "way_patrons",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
 ]

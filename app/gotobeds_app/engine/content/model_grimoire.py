@@ -6,7 +6,7 @@ from .model_when import When
 
 HANDS = ("mine", "ebba")
 ENTRY_KINDS = ("fact", "guess", "gap")
-ABOUT = ("ingredient", "villager")
+ABOUT = ("ingredient", "villager", "way")
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,8 @@ class Made:
 class Entry:
     id: str
     about: tuple[str, str]
-    """(`"ingredient"` or `"villager"`, its id): whose page the entry is on."""
+    """(`"ingredient"`, `"villager"` or `"way"`, its id): whose page the entry is on. A way's page is a patron's way back
+    to Ebba in her notes (`standing/ways.py`), keyed by the patron's id."""
     hand: str
     """`"mine"` (the shopkeeper's) or `"ebba"` (her margins)."""
     kind: str
@@ -43,6 +44,8 @@ class Entry:
     closes: str | None
     """An earlier guess this entry crosses out, or gap it answers."""
     source: str
+    finishes: bool = False
+    """On a way's page: writing this entry finishes the way."""
 
 
 @dataclass(frozen=True)

@@ -2033,12 +2033,20 @@
             },
             "type": "array",
             "title": "Customers"
+          },
+          "ways": {
+            "items": {
+              "$ref": "#/components/schemas/WayPageView"
+            },
+            "type": "array",
+            "title": "Ways"
           }
         },
         "type": "object",
         "required": [
           "ingredients",
-          "customers"
+          "customers",
+          "ways"
         ],
         "title": "GrimoireView"
       },
@@ -2651,6 +2659,48 @@
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."
+      },
+      "ReachView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "finished",
+              "open",
+              "last_chance",
+              "closed"
+            ],
+            "title": "Status"
+          },
+          "who": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "who",
+          "by"
+        ],
+        "title": "ReachView",
+        "description": "Whether the way can still be finished. Every value comes true: \"closed\" is never shown while it could be."
       },
       "RecipeView": {
         "properties": {
@@ -4015,6 +4065,47 @@
         ],
         "title": "WaitablesView"
       },
+      "WayPageView": {
+        "properties": {
+          "patron": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "pieces": {
+            "items": {
+              "$ref": "#/components/schemas/gotobeds_app__api__views__ways__PieceView"
+            },
+            "type": "array",
+            "title": "Pieces"
+          },
+          "written": {
+            "type": "integer",
+            "title": "Written"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "reach": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReachView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "patron",
+          "pieces",
+          "written",
+          "total",
+          "reach"
+        ],
+        "title": "WayPageView"
+      },
       "YouView": {
         "properties": {
           "name": {
@@ -4097,6 +4188,57 @@
         ],
         "title": "PieceView",
         "description": "A diagnosis piece a phrase points at."
+      },
+      "gotobeds_app__api__views__ways__PieceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "hand": {
+            "type": "string",
+            "enum": [
+              "mine",
+              "ebba"
+            ],
+            "title": "Hand"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "written": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finishes": {
+            "type": "boolean",
+            "title": "Finishes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hand",
+          "text",
+          "written",
+          "finishes"
+        ],
+        "title": "PieceView",
+        "description": "One piece of a way's page: Ebba's own, on it from the start, or one the shopkeeper writes in."
       }
     }
   }
