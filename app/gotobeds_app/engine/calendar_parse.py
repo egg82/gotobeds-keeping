@@ -8,6 +8,7 @@
              "hour": int,           # optional: hour of day, 0-23
              "closes": [slot, ...]  # optional: "morning" | "afternoon" | "night", closed on the days it holds
              "closes_in_ending": str  # optional, with `closes`: the closure holds only in the ending with this id
+             "closes_after": str    # optional, with `closes_in_ending`: a feast id; the closure holds only after its first day
             }, ...],
  "moon": {"source": str,            # where the dates come from
           "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]},
@@ -104,15 +105,18 @@ def _feast(data: Any, where: str) -> Feast:
 
 
 def _event(data: Any, where: str) -> Event:
-    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes", "closes_in_ending"))
+    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes", "closes_in_ending", "closes_after"))
     village = text(o["village_name"], f"{where}.village_name") if "village_name" in o else None
     hour = _hour(o["hour"], f"{where}.hour") if "hour" in o else None
     closes = _slots(o["closes"], f"{where}.closes") if "closes" in o else frozenset[Slot]()
     ending = text(o["closes_in_ending"], f"{where}.closes_in_ending") if "closes_in_ending" in o else None
     if ending is not None and not closes:
         raise CalendarFormatError(f"{where}.closes_in_ending", "bad_value")
+    after = text(o["closes_after"], f"{where}.closes_after") if "closes_after" in o else None
+    if after is not None and ending is None:
+        raise CalendarFormatError(f"{where}.closes_after", "bad_value")
     return Event(text(o["id"], f"{where}.id"), text(o["name"], f"{where}.name"), _when(o["when"], f"{where}.when"),
-                 village, hour, closes, ending)
+                 village, hour, closes, ending, after)
 
 
 def _spells(data: Any, where: str) -> tuple[Spell, ...]:
@@ -159,6 +163,9 @@ def calendar_from_data(data: Any) -> Calendar:
         if item.id in seen:
             raise CalendarFormatError(where, "duplicate_id")
         seen.add(item.id)
+    for i, e in enumerate(events):
+        if e.closes_after is not None and not any(f.id == e.closes_after for f in feasts):
+            raise CalendarFormatError(f"events[{i}].closes_after", "bad_value")
     seasons = _spells(o.get("seasons", []), "seasons")
     _whole_year(seasons)
     return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"), seasons, _spells(o.get("weather", []), "weather"))

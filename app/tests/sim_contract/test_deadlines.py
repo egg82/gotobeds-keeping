@@ -17,8 +17,9 @@ from tests.sim_contract.lib import library
 
 WORLD = library().world()
 ENDING = "nine_nights"
-CLOSED = next(d for d in range(1, 400) if WORLD.calendar.is_closed(d, Slot.NIGHT, ENDING))
-"""The first night the Nine nights ending closes; the closing runs on from it. In year one it is an open night."""
+CLOSED = next(d for d in range(1, 800) if WORLD.calendar.is_closed(d, Slot.NIGHT, ENDING))
+"""The first night the Nine nights ending closes; the closing runs on from it. It is in the year after the first Martinmas:
+the same nights in year one are open ones."""
 RING_VISIT = "wat_kit_renewal"
 RING = WORLD.content.rings[0]
 BEFORE = new_game(1, WORLD)
@@ -65,6 +66,14 @@ def test_a_deadline_inside_the_ending_years_closed_nights_goes_red_though_year_o
     content = _ring_dated(library().content, CLOSED)
     assert check_deadlines(content, ordinary) == ()   # the control: with no closure at all, the same night is open
     assert [p.reason for p in check_deadlines(content, library().calendar)] == ["ring_no_open_night"]
+
+
+def test_a_deadline_inside_the_nine_nights_is_quiet_in_year_one_and_red_in_the_ending_year():
+    content, calendar = library().content, library().calendar
+    year_one = CLOSED - 365
+    assert not calendar.is_closed(year_one, Slot.NIGHT, ENDING) and calendar.date_of(year_one).month == 3
+    assert check_deadlines(_moved(content, year_one + 1, 3), calendar) == ()
+    assert [p.reason for p in check_deadlines(_moved(content, CLOSED + 1, 3), calendar)] == ["visit_due_closed"]
 
 
 def test_a_commission_owing_no_ring_needs_any_open_slot_and_a_commission_already_on_the_ledger_is_not_rechecked():
