@@ -12,25 +12,29 @@ from assets.edits import knotted_cord, pinned_bottle, teal_to_tan
 from assets.model import Cut, from_sheet
 from assets.source import MissingSource
 from assets.specs import all_cuts, tiles
-from tests.tools.packs import paint
+from tests.tools.packs import fake_packs, paint
 
 SIZES = {"faces": (48, 48), "icons": (16, 16)}
+ONE = {("anim", "candle_0"): (48, 32), ("anim", "fire"): (64, 32), ("tiles", "wall"): (32, 16), ("props", "cord_knots"): (16, 26)}
+KINDS = sorted({c.kind for c in all_cuts()})
 
 
-def test_every_cut_lands_at_kind_slash_id_with_its_size(packs: Path, tmp_path: Path) -> None:
-    out = tmp_path / "out"
-    result = cut.run(packs, out)
-    cuts = all_cuts()
-    assert len(cuts) > 50, "the spec is nearly empty"
+def test_the_spec_is_not_nearly_empty() -> None:
+    assert len(all_cuts()) > 50, "the spec is nearly empty"
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_every_cut_lands_at_kind_slash_id_with_its_size(kind: str, tmp_path: Path) -> None:
+    packs, out = tmp_path / "packs", tmp_path / "out"
+    packs.mkdir()
+    cuts = [c for c in all_cuts() if c.kind == kind]
+    assert cuts
+    fake_packs(packs, cuts)
+    result = cut.run(packs, out, cuts)
     for c in cuts:
-        assert (out / c.kind / f"{c.id}.png").is_file(), (c.kind, c.id)
-    sizes = {(c.kind, c.id): Image.open(out / c.kind / f"{c.id}.png").size for c in cuts}
-    assert all(s == SIZES["faces"] for (k, _), s in sizes.items() if k == "faces")
-    assert all(s == SIZES["icons"] for (k, _), s in sizes.items() if k == "icons")
-    assert sizes[("anim", "candle_0")] == (48, 32)
-    assert sizes[("anim", "fire")] == (64, 32)
-    assert sizes[("tiles", "wall")] == (32, 16)
-    assert sizes[("props", "cord_knots")] == (16, 26)
+        assert (out / kind / f"{c.id}.png").is_file(), (kind, c.id)
+        size = Image.open(out / kind / f"{c.id}.png").size
+        assert size == ONE.get((kind, c.id), SIZES.get(kind, size)), (kind, c.id)
     assert len(json.loads((out / manifest.NAME).read_text())["files"]) == len(cuts) == len(result["files"])  # type: ignore[arg-type] -- files is a list
 
 
