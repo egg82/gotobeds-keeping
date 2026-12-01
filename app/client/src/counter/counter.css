@@ -32,7 +32,7 @@
 }
 [data-layout="tall"] .counter {
   min-height: 100%;
-  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 20px);
+  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 23px);
 }
 
 .region { position: relative; min-width: 0; min-height: 0; }
@@ -134,12 +134,25 @@
   color: var(--g1); overflow-wrap: anywhere; }
 .leaf .weekday { font-weight: 400; font-size: 1.15em; }
 .leaf .village { color: var(--g4); }
-.leaf .feast { border-left: calc(var(--u) * 1px) solid var(--amb); padding-left: .4em; }
+.leaf .feast { border-left: calc(var(--iu) * 2px) solid var(--amb); padding-left: .4em; }
 .leaf .moon { color: var(--g4); font-size: .85em; }
-.leaf .item { font-size: .9em; }
 .leaf.today { color: var(--g8); }
-.leaf.today .village, .leaf.today .moon { color: var(--g7); }
-.leaf.empty { display: grid; place-content: center; color: var(--g4); }
+.leaf.today .village, .leaf.today .moon, .leaf.today .date { color: var(--g7); }
+
+/* The week: the mock-up's day squares, a pinned deadline in amber on its day. */
+.week { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--iu) * 3px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5em), 1fr)); }
+.week .leaf { min-height: 9em; padding: .3em .45em .45em; }
+.week .weekday { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
+.week .date { font-size: .85em; color: var(--g4); }
+.week .event { font-weight: 400; }
+.week .gap { display: grid; place-content: center; color: var(--g5); }
+.pin { position: relative; padding: 0 .35em 0 calc(var(--iu) * 8px); font-size: .8em; line-height: 1.25; color: var(--g1); }
+.pin::before { content: ""; position: absolute; left: calc(var(--iu) * 2px); top: calc(var(--iu) * 2px);
+  width: calc(var(--iu) * 4px); height: calc(var(--iu) * 4px); background: var(--art-pin_head) 0 0 / 100% 100%; image-rendering: pixelated; }
+[data-layout="tall"] .week { grid-template-columns: minmax(0, 1fr); }
+[data-layout="tall"] .week .leaf { min-height: 0; grid-template-columns: 5.5em minmax(0, 1fr); }
+[data-layout="tall"] .week .leaf > :not(.weekday) { grid-column: 2; }
 
 /* Phone: the mock-up's head-crop stack: customer, the day's label and the window across the top, the talk slot under. */
 [data-layout="tall"] .band-top {
@@ -153,6 +166,7 @@
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
 [data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: .66em; line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
+[data-layout="tall"] .shelf .obj.end { flex: 1.5; }
 [data-layout="tall"] .portrait.empty { display: none; }
 [data-layout="tall"] .band-top:has(.portrait.empty) { grid-template-areas: "plaque plaque win" "talk talk talk" "notes notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }

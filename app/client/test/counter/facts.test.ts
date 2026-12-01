@@ -15,7 +15,8 @@ assert.equal(counter.day.feast, 'Candlemas');
 assert.equal(counter.day.moon, 'Waning gibbous');
 assert.equal(counter.slot.label, 'Morning');
 assert.equal(counter.visit, null, 'no beat at the counter is drawn as an empty counter');
-assert.deepEqual(counter.supply, [], 'the API has no supply calendar yet');
+assert.equal(counter.day.date, '2 February');
+assert.equal(counter.day.number, 0);
 
 const bare = counterFrom({ ...base, feast: null, village_names: [], moon: null });
 assert.equal(bare.day.feast, null);

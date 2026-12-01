@@ -3,14 +3,14 @@
    control is dashed and dimmed. Each framed element names its sprite in --fr; the sheets' three-layer frame is slice 3. */
 .layer { --fw: calc(var(--iu) * 2px); --lift: 0 calc(var(--iu) * 2px) 0 rgba(0, 0, 0, .3); }
 
-.obj, .slip, .portrait, .tray, .held, .case-slot, .note, .notice, .open-shop, .leaf, .recipe, .pin, .front-note {
+.obj, .slip, .portrait, .tray, .held, .case-slot, .note, .notice, .open-shop, .leaf, .recipe, .pin {
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat;
   image-rendering: pixelated; border-radius: 0; background: none; box-shadow: none;
 }
 .obj { --fr: var(--f-live); }
 .obj:hover { --fr: var(--f-live_hi); }
 .obj[aria-disabled="true"], .obj:disabled, .obj[aria-disabled="true"]:hover { --fr: var(--f-idle); opacity: .5; cursor: default; }
-.slip, .case-slot, .note, .front-note { --fr: var(--f-paper); box-shadow: var(--lift); }
+.slip, .case-slot, .note { --fr: var(--f-paper); box-shadow: var(--lift); }
 .diagnosis-slot { --fr: var(--f-paper_live); }
 .diagnosis-slot:hover { outline: var(--fw) solid var(--amb-glow); }
 .portrait, .notice { --fr: var(--f-dark); }
@@ -28,5 +28,4 @@
 .sheet .obj:hover { outline: var(--fw) solid var(--amb-glow); }
 .recipe, .leaf { --fr: var(--f-day); }
 .leaf.today { --fr: var(--f-ink); }
-.leaf.rumour, .leaf.empty { --fr: var(--f-rumour); }
 .pin { --fr: var(--f-pin); }

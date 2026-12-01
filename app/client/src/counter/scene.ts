@@ -91,8 +91,11 @@ function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTa
 
 /** Ends the slot: always there once there is a counter, and it asks before it does. */
 function endButton(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
-  if (counter === null) return shelfButton(doc, 'icons', 'taper', 'End slot', null);
-  return shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+  const button = counter === null
+    ? shelfButton(doc, 'icons', 'taper', 'End slot', null)
+    : shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+  button.classList.add('end');
+  return button;
 }
 
 function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
