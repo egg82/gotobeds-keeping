@@ -8,5 +8,6 @@
   {"id": "gran_spurns_tonic", "cast": ["bryony"], "lines": ["gran_spurns_tonic"], "when": {"beat": "bryony_gran_tired", "is": ["gran_tonic"]}, "source": "design"},
   {"id": "gran_spills_cordial", "cast": ["bryony"], "lines": ["gran_spills_cordial"], "when": {"beat": "bryony_gran_tired", "is": ["gran_cordial"]}, "source": "design"},
   {"id": "opening", "cast": [], "lines": ["opening_upriver", "opening_ague", "opening_third_post", "opening_labels"], "source": "design"},
-  {"id": "bryony_still_waiting", "cast": ["bryony"], "lines": ["bryony_still_waiting"], "when": {"beat": "bryony_gran_tired", "is": ["owed"]}, "source": "draft"}
+  {"id": "bryony_still_waiting", "cast": ["bryony"], "lines": ["bryony_still_waiting"], "when": {"beat": "bryony_gran_tired", "is": ["owed"]}, "source": "draft"},
+  {"id": "bryony_says_we", "cast": ["bryony"], "lines": ["bryony_walks_you_back", "bryony_we_stay_shut"], "trust": {"patron": "bryony", "is": ["close"]}, "source": "bible"}
 ]

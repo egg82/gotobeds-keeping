@@ -5,7 +5,7 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import Days, Pick, PlayedDay, Reply, Scene, Unplaced, Visit, When
+from .model import Days, Pick, PlayedDay, Reply, Scene, TrustWhen, Unplaced, Visit, When
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -60,6 +60,14 @@ def _when(o: Any, where: str) -> When | None:
     return When(text(w["beat"], at(at(where, "when"), "beat")), texts(w["is"], at(at(where, "when"), "is"), 1))
 
 
+def _trust(o: Any, where: str) -> TrustWhen | None:
+    """The scene's optional `trust`."""
+    if "trust" not in o:
+        return None
+    w = obj(o["trust"], at(where, "trust"), ("patron", "is"))
+    return TrustWhen(text(w["patron"], at(at(where, "trust"), "patron")), texts(w["is"], at(at(where, "trust"), "is"), 1))
+
+
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
@@ -85,11 +93,11 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait"))
+    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait", "trust"))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
                  source(o, where), _when(o, where),
                  text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
-                 text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None)
+                 text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None, _trust(o, where))
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

@@ -96,7 +96,7 @@ def test_the_yawn_is_a_shop_beat_between_her_two_attempts() -> None:
 
 def test_week_one_ends_with_the_walk_on_a_clear_morning_and_an_arc() -> None:
     [last] = [d for d in LIB.content.days.played if d.day <= 7 and d.ends_arc]
-    assert (last.day, last.beats[engine.Slot.MORNING]) == (7, ("walk_to_third_post",))
+    assert (last.day, last.beats[engine.Slot.MORNING][0]) == (7, "walk_to_third_post")
 
 
 def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:

@@ -7,6 +7,11 @@ said aloud in the reply, earns more than doing what was asked. A promise broken 
 day) adds `BROKEN_PROMISE`. A visit let go unserved was never promised, so its lapse moves nothing: neglect changes
 what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested.
 
+Trust stands in a band (`BANDS`, read by `band`): content keys a patron's effects on the band, never on the number
+(a scene's `trust`, `passing/beat_state.py`). Trust at `BOND` or more is an earned bond, and it has a floor (design
+doc, "Consequences"): once a patron's trust reaches `BOND`, a broken promise lowers it no further than `BOND`. No peak
+is stored: every fall goes through `_move`, so trust that has reached `BOND` stays there by induction.
+
 Who asked (story bible, "Never asked, never owed"): when the shop promises a keeping, the reply's `asker` is recorded
 on `State.asked` with the ring. A villager who never asked for one is untied, which later beats read through
 `never_asked`; the shopkeeper asking in their place (`"shop"`) leaves them so."""
@@ -19,10 +24,20 @@ from ..world import World
 
 TRUST_FOR: dict[str, int] = {"real_problem": 2, "request": 1, "neither": 0}
 BROKEN_PROMISE = -1
+BOND = 3
+"""Trust at or above it is an earned bond: the `"close"` band, and the floor a broken promise cannot take it under."""
+BANDS = ("wary", "even", "close")
+"""Every band, lowest first: `"wary"` below 0, `"even"` from 0 to under `BOND`, `"close"` from `BOND`."""
 
 
 def trust(state: State, villager: str) -> int:
     return dict(state.trust).get(villager, 0)
+
+
+def band(state: State, villager: str) -> str:
+    """The band `villager`'s trust stands in (`BANDS`)."""
+    t = trust(state, villager)
+    return "wary" if t < 0 else "close" if t >= BOND else "even"
 
 
 def _patron(world: World, villager: str) -> bool:
@@ -33,7 +48,8 @@ def _move(state: State, world: World, villager: str, by: int) -> State:
     if by == 0 or not _patron(world, villager):
         return state
     counts = dict(state.trust)
-    counts[villager] = counts.get(villager, 0) + by
+    now = counts.get(villager, 0)
+    counts[villager] = max(now + by, BOND) if now >= BOND else now + by
     return replace(state, trust=tuple(sorted(counts.items())))
 
 

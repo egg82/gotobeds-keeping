@@ -1,8 +1,8 @@
-"""The checks on a beat's `when` (the reasons and their `where` paths: `content/__init__.py`)."""
+"""The checks on a beat's `when` and a scene's `trust` (the reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import CERTAIN_DAYS, Content, Visit, When
+from ..engine import BANDS, CERTAIN_DAYS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
 
@@ -56,8 +56,22 @@ def _visit_when(content: Content, where: str, beat: str, when: When, can: set[st
 
 
 def check_whens(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:
-    """Every problem with a visit's or scene's `when` states, visits first, each in data order."""
-    return tuple(_whens(content, threadings))
+    """Every problem with a visit's or scene's `when` states, visits first, each in data order; then with each scene's
+    `trust`."""
+    return (*_whens(content, threadings), *_trusts(content))
+
+
+def _trusts(content: Content) -> Iterator[Problem]:
+    roles = {v.id: v.role for v in content.villagers}
+    for i, s in enumerate(content.scenes):
+        if s.trust is None:
+            continue
+        where = f"scenes[{i}].trust"
+        if roles.get(s.trust.patron, "patron") != "patron":
+            yield Problem(f"{where}.patron", "not_patron")
+        elif s.trust.patron not in roles:
+            yield Problem(f"{where}.patron", "unknown_id")
+        yield from (Problem(f"{where}.is[{j}]", "unknown_state") for j, x in enumerate(s.trust.bands) if x not in BANDS)
 
 
 def _whens(content: Content, threadings: Mapping[str, ring.Case]) -> Iterator[Problem]:

@@ -170,6 +170,13 @@ class When:
 
 
 @dataclass(frozen=True)
+class TrustWhen:
+    """A scene comes only while patron `patron`'s trust stands in one of `bands` (`standing/patrons.py`, `BANDS`)."""
+    patron: str
+    bands: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Visit:
     """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
     `"trade"` uses `offers` and `wants`; kind `"ask"` uses `picks`, `on_outcome` and `due_in_days`. Fields of the other
@@ -249,6 +256,9 @@ class Scene:
     """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
     offers_wait: str | None = None
     """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
+    trust: TrustWhen | None = None
+    """The scene comes only while this holds too; None: always. Only a scene has one: trust moves after the calendar
+    has shown a day's visitors, so a visit gated on it could make the calendar wrong."""
 
 
 @dataclass(frozen=True)

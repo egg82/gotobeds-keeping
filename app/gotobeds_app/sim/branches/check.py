@@ -2,7 +2,7 @@
 each state its `when` names, a steered run plays the beat it waits on into that state (and, when that beat has a
 `when` of its own, the beat that one waits on into its first state, and so on up the chain) and plays on to the day
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
-and every invariant holds on the way."""
+and every invariant holds on the way. Scenes with a `trust` get one steered run per band they name (`trust.py`)."""
 
 from dataclasses import dataclass
 
@@ -12,6 +12,7 @@ from gotobeds_app.engine import Refused, State, When, World, apply, new_game, st
 from ..run import Failure, Run, play
 from ..violation import BRANCH_REACHABLE, Violation
 from .steer import Aim, steered
+from .trust import trust_aims, trust_gated
 
 SEED = 1
 
@@ -24,13 +25,15 @@ class Branch:
     """The state its `when` names that this run played toward."""
     run: Run
     came: bool
-    """The gated beat came to the counter while the beat its `when` waits on stood in `state`."""
+    """The gated beat came to the counter while the beat its `when` waits on stood in `state` (for a `trust` branch,
+    `state` is the band, which the scene needs in order to come at all)."""
+    wanted: str = "its when beat standing"
 
     @property
     def failures(self) -> tuple[Failure, ...]:
         if self.run.failures or self.came:
             return self.run.failures
-        detail = f"{self.beat} did not come with its when beat standing {self.state}"
+        detail = f"{self.beat} did not come with {self.wanted} {self.state}"
         return (Failure(self.run.seed, self.run.player, Violation(BRANCH_REACHABLE, detail), self.run.log),)
 
 
@@ -84,4 +87,13 @@ def check_branches(library: Library, only: frozenset[str] | None = None) -> tupl
         for state in when.states:
             run = play(library, SEED, f"branch:{beat}:{state}", day + 1, using=steered(aims(world, when, state)))
             out.append(Branch(beat, state, run, state in stood(world, run, beat, when.beat)))
+    for beat, day, gate in trust_gated(world):
+        if only is not None and beat not in only:
+            continue
+        when = when_of(world, beat)
+        also = aims(world, when, when.states[0]) if when is not None else ()
+        for band in gate.bands:
+            steer = steered((*trust_aims(world, gate, band, day), *also))
+            run = play(library, SEED, f"trust:{beat}:{band}", day + 1, using=steer)
+            out.append(Branch(beat, band, run, _came(run.state, beat), f"{gate.patron}'s trust"))
     return tuple(out)
