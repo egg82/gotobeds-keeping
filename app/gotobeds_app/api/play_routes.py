@@ -13,11 +13,10 @@ from .. import engine
 from ..saves.interface import Command, NotFound, Stale
 from .errors import ErrorBody
 from .counter_views import said_lines
-from .day_views import day_view
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
 from .save_views import replayed
-from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, waitables_view
+from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, Svc
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -77,10 +76,8 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
         raise Stale(len(stored.commands))
     before = replayed(stored, svc.world)
     state = engine.apply(before, command, svc.world)
-    passed = []
-    if isinstance(command, engine.WaitFor):
-        passed = [day_view(d) for d in engine.preview_wait(before, svc.world, command.target).days]
+    passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
     said, meets = said_lines(state, command, svc.world)
-    return CommandResult(state=state_view(save_id, state, svc.world), passed=passed, said=said, meets=meets)
+    return CommandResult(state=state_view(save_id, state, svc.world), passed=passed, said=said + skip_said, meets=meets)

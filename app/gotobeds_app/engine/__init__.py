@@ -37,7 +37,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). Spending a slot's
   last hour does not end it.
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
-  passed by it.
+  passed by it. Ending a night may also make a chapter skip, landing on the next played day's morning (`skip.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
@@ -58,7 +58,9 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a
   deadline opens a commission due on `due`; any other visit leaves; a scene goes unseen), `hours_unspent` the hours
   left, `next_slot` and `arrives` (the `DayFacts` of the day entered), and `lapses` (after the night only) the `Due`s
-  of the commissions that resolve to `"none"` as the day turns. `apply` of `EndSlot` takes its slot and day from it.
+  of the commissions that resolve to `"none"` as the day turns; after a night that makes a chapter skip, `skipped` (the
+  `DayFacts` of the days passed without play) and `skip_line` (the shop's line id), with `arrives` the next played day.
+  `apply` of `EndSlot` takes its slot and day from it.
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
@@ -116,6 +118,7 @@ from .state import Open, State
 from .visits import TRADE_HOURS, counter, owed
 from .world import NO_CONTENT, Diagnosis, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
+from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
@@ -124,5 +127,5 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
 ]

@@ -62,5 +62,7 @@
   "events": [],
   "closed": []
  },
- "lapses": []
+ "lapses": [],
+ "skipped": [],
+ "skip_line": null
 }

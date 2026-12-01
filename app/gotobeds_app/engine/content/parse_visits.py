@@ -57,10 +57,11 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
 
 
 def _played(data: Any, where: str) -> PlayedDay:
-    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"), ("ends_arc",))
+    o = obj(data, where, ("day", *(s.value for s in ORDER), "source"), ("ends_arc", "skip_line"))
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
-    return PlayedDay(count(o["day"], at(where, "day")), beats, ends_arc, source(o, where))
+    skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
+    return PlayedDay(count(o["day"], at(where, "day")), beats, ends_arc, source(o, where), skip_line)
 
 
 def _unplaced(data: Any, where: str) -> Unplaced:

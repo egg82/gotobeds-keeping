@@ -39,6 +39,7 @@
   {"id": "walk_ebba", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba's at the end, in the apron she wore for the jars."},
   {"id": "walk_hand", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Her hand is cold. She doesn't come."},
   {"id": "walk_cold", "speaker": "shop", "mood": "worried", "source": "draft", "text": "The cold is in your fingers now. Then your wrist."},
+  {"id": "week_one_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody knocks for a while. The fog comes back over the posts. The cold goes out of your hand a finger at a time."},
   {"id": "bryony_wades_in", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "Give me your hand. No. Mine."},
   {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Salt, like you asked. Two sacks, dry, which is more than I am."},
   {"id": "josiah_sedge_door", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Knocked at Mother Sedge's on my way out. Smoke from her chimney. She wouldn't come to the door."},

@@ -43,7 +43,10 @@ cheated of time:
 
 - **A chapter skip**, made by the game: content places it between arcs, marking the played day that ends an arc, and
   it runs only after that day and only when the ledger is empty, with no open commission, promise or deadline. While anything is open the game never skips a day.
-  The engine refuses a chapter skip with anything open, and the simulator checks that as an invariant.
+  The skip is part of ending a night: the first night at or after the arc-ending day whose dawn finds the ledger empty,
+  before any later played day, lands on the next played day's morning, and the end-slot preview shows it first. With no
+  later played day in content there is no skip. Its line is the arc-ending day's `skip_line`, in the shop's voice. The
+  engine never skips with anything open, and the simulator checks that as an invariant.
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
