@@ -1,0 +1,122 @@
+{
+  "off_one_in": 8,
+  "source": "draft",
+  "vignettes": [
+    {
+      "id": "peat_cart",
+      "line": "idle_peat_cart",
+      "source": "draft"
+    },
+    {
+      "id": "eel_boys",
+      "line": "idle_eel_boys",
+      "source": "draft"
+    },
+    {
+      "id": "buttons",
+      "line": "idle_buttons",
+      "source": "draft"
+    },
+    {
+      "id": "sieve",
+      "line": "idle_sieve",
+      "source": "draft"
+    },
+    {
+      "id": "winter_sledge",
+      "line": "idle_winter_sledge",
+      "season": "winter",
+      "source": "draft"
+    },
+    {
+      "id": "winter_stove",
+      "line": "idle_winter_stove",
+      "season": "winter",
+      "source": "draft"
+    },
+    {
+      "id": "winter_glass",
+      "line": "idle_winter_glass",
+      "season": "winter",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_drip",
+      "line": "idle_thaw_drip",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_boots",
+      "line": "idle_thaw_boots",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_geese",
+      "line": "idle_thaw_geese",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "green_hen",
+      "line": "idle_green_hen",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_frogspawn",
+      "line": "idle_green_frogspawn",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_cuckoo",
+      "line": "idle_green_cuckoo",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_barley",
+      "line": "idle_harvest_barley",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_apples",
+      "line": "idle_harvest_apples",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_scythe",
+      "line": "idle_harvest_scythe",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "off_salve",
+      "line": "idle_off_salve",
+      "off": true,
+      "source": "draft"
+    },
+    {
+      "id": "off_wet",
+      "line": "idle_off_wet",
+      "off": true,
+      "source": "draft"
+    },
+    {
+      "id": "off_dream",
+      "line": "idle_off_dream",
+      "off": true,
+      "source": "draft"
+    },
+    {
+      "id": "off_flood",
+      "line": "idle_off_flood",
+      "off": true,
+      "source": "draft"
+    }
+  ]
+}
