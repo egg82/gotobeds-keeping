@@ -5,6 +5,7 @@ the previewed one. `waitable` lists every feast and event a `WaitFor` could name
 engine's refusal."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from . import visits
 from .calendar import DayFacts
@@ -21,9 +22,9 @@ class Ahead:
 
     beat: str
     """The visit or scene id."""
-    kind: str
-    """`"diagnosis"`, `"trade"` or `"scene"`."""
-    effect: str
+    kind: Literal["diagnosis", "trade", "scene"]
+    """The beat's kind: a visit's own, or `"scene"`."""
+    effect: Literal["commission", "leaves", "unseen"]
     """`"commission"` (a diagnosis visit with a deadline: it goes onto the ledger, `due` set), `"leaves"` (a visit with
     nothing to open: the villager goes, result `"left"`) or `"unseen"` (a scene goes unseen, result `"seen"`)."""
     due: int | None
@@ -51,7 +52,7 @@ class Waitable:
     """The feast or event id: what `WaitFor.target` names."""
     name: str
     """Its display name from the calendar data."""
-    kind: str
+    kind: Literal["feast", "event"]
     """`"feast"` or `"event"`."""
     preview: WaitPreview | None
     """What `WaitFor(id)` would do, or None when the engine refuses it."""
@@ -62,7 +63,7 @@ class Waitable:
 def _ahead(before: State, world: World, beat: str) -> tuple[Ahead, State]:
     after = visits.go(before, world, beat)
     visit = visits.visit_of(world, beat)
-    kind = "scene" if visit is None else visit.kind
+    kind = "scene" if visit is None else ("diagnosis" if visit.kind == "diagnosis" else "trade")
     if len(after.ledger) > len(before.ledger):
         return Ahead(beat, kind, "commission", after.ledger[-1].due), after
     return Ahead(beat, kind, "unseen" if visit is None else "leaves", None), after
@@ -96,7 +97,8 @@ def waitable(state: State, world: World) -> tuple[Waitable, ...]:
     entry with a preview is one `apply(state, WaitFor(id), world)` commits, landing on the preview's `arrives.day`; an
     entry without one is one `apply` refuses with `refused`."""
     calendar = world.calendar
-    marks = [(f.id, f.name, "feast") for f in calendar.feasts] + [(e.id, e.name, "event") for e in calendar.events]
+    marks: list[tuple[str, str, Literal["feast", "event"]]] = [(f.id, f.name, "feast") for f in calendar.feasts]
+    marks += [(e.id, e.name, "event") for e in calendar.events]
     out: list[Waitable] = []
     for ident, name, kind in marks:
         try:

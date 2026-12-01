@@ -642,6 +642,132 @@
         }
       }
     },
+    "/api/saves/{save_id}/end-slot-preview": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get End Slot Preview",
+        "description": "What an `end_slot` command would let go and where it lands, from the save's current state. Never refused.",
+        "operationId": "get_end_slot_preview_api_saves__save_id__end_slot_preview_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndSlotPreviewView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/saves/{save_id}/waitable": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Waitable",
+        "description": "Every feast and event a `wait_for` could name from the save's current state, each with its preview or why not.",
+        "operationId": "get_waitable_api_saves__save_id__waitable_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitablesView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -779,6 +905,59 @@
   },
   "components": {
     "schemas": {
+      "AheadView": {
+        "properties": {
+          "beat": {
+            "type": "string",
+            "title": "Beat"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "diagnosis",
+              "trade",
+              "scene"
+            ],
+            "title": "Kind"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "commission",
+              "leaves",
+              "unseen"
+            ],
+            "title": "Effect"
+          },
+          "who": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Who"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "beat",
+          "kind",
+          "effect",
+          "who",
+          "due"
+        ],
+        "title": "AheadView",
+        "description": "A beat still ahead in the slot, and what letting it go does."
+      },
       "CaseView": {
         "properties": {
           "id": {
@@ -1105,6 +1284,50 @@
           "ref"
         ],
         "title": "DueView"
+      },
+      "EndSlotPreviewView": {
+        "properties": {
+          "ahead": {
+            "items": {
+              "$ref": "#/components/schemas/AheadView"
+            },
+            "type": "array",
+            "title": "Ahead"
+          },
+          "hours_unspent": {
+            "type": "integer",
+            "title": "Hours Unspent"
+          },
+          "next_slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "night"
+            ],
+            "title": "Next Slot"
+          },
+          "arrives": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "lapses": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerView"
+            },
+            "type": "array",
+            "title": "Lapses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ahead",
+          "hours_unspent",
+          "next_slot",
+          "arrives",
+          "lapses"
+        ],
+        "title": "EndSlotPreviewView",
+        "description": "What an `end_slot` command would do, exactly."
       },
       "ErrorBody": {
         "properties": {
@@ -1847,6 +2070,73 @@
         ],
         "title": "WaitPreviewView",
         "description": "What a `wait_for` command with this `target` would do, exactly."
+      },
+      "WaitableView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "feast",
+              "event"
+            ],
+            "title": "Kind"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WaitPreviewView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "preview",
+          "refused"
+        ],
+        "title": "WaitableView",
+        "description": "A feast or event a `wait_for` could name."
+      },
+      "WaitablesView": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WaitableView"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "WaitablesView"
       }
     }
   }
