@@ -241,7 +241,10 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     if any(w.visit not in avoid for w in night) or renewals(state, world):
         return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
     waits = [w for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
-    return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
+    if not (waits and rng.random() < 0.25):
+        return EndSlot()
+    lacking = any(o.owes is not None and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
+    return EndSlot() if lacking else WaitFor(rng.choice(waits).id)  # a wait would give up the afternoon that sources it
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
