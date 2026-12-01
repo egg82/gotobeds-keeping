@@ -4,7 +4,7 @@
 import './backroom.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { getState, type LineView, type Outcome, type StateView } from '../api';
+import { getState, postCommand, type LineView, type Outcome, type StateView } from '../api';
 import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -69,6 +69,7 @@ export class BackRoomState implements PageState {
     const counter = counterFrom(view);
     return {
       openWork: (work, control) => this.openWork(view, work, control),
+      stayUp: (control) => void this.stayUp(view, control),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
       endSlot: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
@@ -103,6 +104,16 @@ export class BackRoomState implements PageState {
         this.sending = false;
         if (!opened) refuse(control);
       });
+  }
+
+  /** Stays up: the command is sent here, and the room redraws from the state it returns. */
+  private async stayUp(view: StateView, control: HTMLElement): Promise<void> {
+    if (this.sending) return;
+    this.sending = true;
+    const outcome = await postCommand(view.save_id, view.commands, 'stay_up', {});
+    this.sending = false;
+    if (outcome.kind === 'refused' || outcome.kind === 'down') refuse(control);
+    else this.settle(outcome);
   }
 
   /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */

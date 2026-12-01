@@ -42,6 +42,8 @@ export interface SlotFacts {
   label: string;
   closed: boolean;
   hoursLeft: number;
+  /** How far the sleep spent shows (the API's `sleep_band`): the shop looks later at every hour, the scene clock never moves. */
+  sleepBand: number;
 }
 
 /** Everything the counter screen draws. */
@@ -64,6 +66,8 @@ export interface Counter {
   /** The afternoon's ways of bringing stock in that come today, each saying whether `source` accepts it now; empty
    * outside the afternoon. */
   sourcing: SourcingView[];
+  /** Memories spent: each is a blank label on Ebba's jars until it is relearned. */
+  memoriesSpent: number;
   /** The player, and what a name may be. */
   you: YouView;
   /** The opening, while the save waits for the player to sign the ledger; null after. */
@@ -105,6 +109,7 @@ export function counterFrom(state: StateView): Counter {
       label: SLOTS[state.slot] ?? capitalise(state.slot),
       closed: state.slot_closed,
       hoursLeft: state.hours_left,
+      sleepBand: state.costs.sleep_band,
     },
     visit: state.counter,
     ledger: state.ledger,
@@ -112,6 +117,7 @@ export function counterFrom(state: StateView): Counter {
     stock: state.stock,
     recipes: state.recipes,
     sourcing: state.sourcing,
+    memoriesSpent: state.costs.memories_spent,
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,

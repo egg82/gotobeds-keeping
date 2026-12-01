@@ -1,13 +1,13 @@
 {
- "save_id": 174,
- "commands": 102,
- "day": 35,
+ "save_id": 56,
+ "commands": 86,
+ "day": 29,
  "month": 3,
- "day_of_month": 8,
- "weekday": "sunday",
+ "day_of_month": 2,
+ "weekday": "monday",
  "feast": null,
  "village_names": [],
- "moon": "waning_gibbous",
+ "moon": "waxing_gibbous",
  "season": "thaw",
  "weather": "fog",
  "slot": "morning",
@@ -16,20 +16,20 @@
  "counter": null,
  "ledger": [
   {
-   "visit": "abner_maud_sleep",
+   "visit": "lettice_coat_held",
    "villager": {
-    "id": "abner",
-    "name": "Abner Thew",
-    "portrait": "abner"
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
    },
    "due": {
-    "day": 35,
+    "day": 29,
     "month": 3,
-    "day_of_month": 8,
-    "weekday": "sunday",
+    "day_of_month": 2,
+    "weekday": "monday",
     "feast": null,
     "village_names": [],
-    "moon": "waning_gibbous",
+    "moon": "waxing_gibbous",
     "events": [],
     "closed": [],
     "season": "thaw",
@@ -81,6 +81,7 @@
      "count": 1
     }
    ],
+   "forgotten": false,
    "hours": 2
   }
  ],
@@ -142,55 +143,11 @@
     "weather": "rain"
    },
    "renewal": null
-  },
-  {
-   "ring": "maud",
-   "name": "Maud's keeping",
-   "asked_by": {
-    "id": "abner",
-    "name": "Abner Thew",
-    "portrait": "abner"
-   },
-   "due": {
-    "day": 253,
-    "month": 10,
-    "day_of_month": 12,
-    "weekday": "monday",
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 256,
-    "month": 10,
-    "day_of_month": 15,
-    "weekday": "thursday",
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   "renewal": null
   }
  ],
  "night_work": [],
  "release_work": [],
+ "stay_up": null,
  "trust": [
   {
    "patron": {
@@ -215,14 +172,6 @@
     "portrait": "lettice"
    },
    "trust": 0
-  },
-  {
-   "patron": {
-    "id": "abner",
-    "name": "Abner Thew",
-    "portrait": "abner"
-   },
-   "trust": 0
   }
  ],
  "costs": {
@@ -230,7 +179,10 @@
   "next_keeping_years": 3,
   "years_limit": 45,
   "walked_into_marsh": false,
-  "mornings_slept": 0
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null
  },
  "you": {
   "name": null,

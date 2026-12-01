@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 180,
+  "save_id": 62,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -82,6 +82,7 @@
       "count": 1
      }
     ],
+    "forgotten": false,
     "hours": 2
    }
   ],
@@ -169,6 +170,7 @@
    }
   ],
   "release_work": [],
+  "stay_up": null,
   "trust": [
    {
     "patron": {
@@ -193,14 +195,6 @@
      "portrait": "lettice"
     },
     "trust": 0
-   },
-   {
-    "patron": {
-     "id": "abner",
-     "name": "Abner Thew",
-     "portrait": "abner"
-    },
-    "trust": 0
    }
   ],
   "costs": {
@@ -208,7 +202,10 @@
    "next_keeping_years": 3,
    "years_limit": 45,
    "walked_into_marsh": false,
-   "mornings_slept": 0
+   "mornings_slept": 0,
+   "sleep_band": 0,
+   "memories_spent": 0,
+   "next_memory": null
   },
   "you": {
    "name": null,

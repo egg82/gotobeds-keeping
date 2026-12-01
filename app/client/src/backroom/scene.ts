@@ -8,13 +8,15 @@ import { hourOf } from '../counter/room/hour';
 import { skyOf } from '../counter/room/season';
 import { candle, endButton, plaque, shelfButton } from '../counter/scene';
 import { drawWindow } from '../counter/window';
-import type { BackRoom, ReleaseFacts, RenewFacts, WorkFacts } from './facts';
+import type { BackRoom, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
 export interface RoomActions {
   /** Lays the threading surface for one piece of night work or a slack ring's renewal, or the releasing surface for an
    * owed releasing, over the room. */
   openWork(work: WorkFacts | RenewFacts | ReleaseFacts, control: HTMLElement): void;
+  /** Stays up the night: another night's hours for tomorrow's morning. */
+  stayUp(control: HTMLElement): void;
   openCalendar(): void;
   openGrimoire(): void;
   endSlot(): void;
@@ -43,6 +45,16 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts, actions: RoomAc
   return slip;
 }
 
+/** Staying up, a slip on the table beside the work: its price is said on it, and it asks once. */
+function stayUpSlip(doc: Document, stay: StayUpFacts, actions: RoomActions): HTMLElement {
+  const parts = [el(doc, 'b', '', stay.title), el(doc, 'span', 'price', stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
+  if (!stay.workable) return inert(doc, 'obj case-slot work-slip stay-up', ...parts);
+  const slip = el(doc, 'button', 'obj case-slot diagnosis-slot work-slip stay-up', ...parts);
+  slip.type = 'button';
+  slip.addEventListener('click', () => actions.stayUp(slip));
+  return slip;
+}
+
 /** What the last working said, read on the table, in the shop's voice or the visitor's. */
 function said(doc: Document, lines: LineView[]): HTMLElement[] {
   if (lines.length === 0) return [];
@@ -56,7 +68,8 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const table = el(doc, 'div', 'surface region planks');
   if (room.marsh) table.append(el(doc, 'p', 'notice marsh', 'You walked into the marsh.'));
-  table.append(...[...room.work, ...room.releases].map((w) => workSlip(doc, w, actions)), ...said(doc, lines), el(doc, 'span', 'spacer'),
+  table.append(...[...room.work, ...room.releases].map((w) => workSlip(doc, w, actions)),
+    ...(room.stayUp === null ? [] : [stayUpSlip(doc, room.stayUp, actions)]), ...said(doc, lines), el(doc, 'span', 'spacer'),
     candle(doc, hourOf(counter.slot)));
   return table;
 }

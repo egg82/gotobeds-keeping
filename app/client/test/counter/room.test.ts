@@ -52,3 +52,11 @@ assert.ok(weathered(0.5, 1, skyOf({ season: 'green', weather: 'rain' })).light <
 assert.equal(skyText(winter), 'Winter · snow');
 assert.equal(skyText(skyOf({ season: 'harvest', weather: null })), 'Harvest');
 assert.equal(skyText(skyOf({ season: null, weather: 'fog' })), null);
+
+// Sleep spent shows at every hour: the candle burns lower, the light falls, the fog thickens; the stage never moves.
+const rested = hourOf(morning);
+const weary = hourOf({ ...morning, sleepBand: 2 });
+assert.equal(weary.stage, rested.stage);
+assert.ok(weary.light < rested.light && weary.fog > rested.fog);
+assert.equal(weary.candle, 'candle_2');
+assert.equal(hourOf({ ...night, sleepBand: 3 }).candle, 'candle_3', 'the candle stops at the last strip');

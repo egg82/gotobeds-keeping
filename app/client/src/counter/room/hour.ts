@@ -31,7 +31,20 @@ export function stageOf(slot: SlotFacts | null): number {
   return 1;
 }
 
+/** What each step of sleep spent adds: the shop looks later at every hour (the candle lit earlier and burnt lower, the
+ * window darker and foggier) while the stage, the scene clock, stays where the slot puts it. */
+const BAND_LIGHT = 0.07;
+const BAND_FOG = 0.04;
+const LAST_CANDLE = 3;
+
 export function hourOf(slot: SlotFacts | null): Hour {
   const stage = stageOf(slot);
-  return { stage, fog: FOG[stage] ?? 0.38, light: LIGHT[stage] ?? 1, candle: `candle_${CANDLE[stage] ?? 0}`, dusk: stage >= 3 };
+  const band = slot?.sleepBand ?? 0;
+  return {
+    stage,
+    fog: Math.min(1, (FOG[stage] ?? 0.38) + band * BAND_FOG),
+    light: Math.max(0, (LIGHT[stage] ?? 1) - band * BAND_LIGHT),
+    candle: `candle_${Math.min(LAST_CANDLE, (CANDLE[stage] ?? 0) + band)}`,
+    dusk: stage >= 3,
+  };
 }

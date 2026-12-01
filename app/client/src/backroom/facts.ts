@@ -1,7 +1,7 @@
 // What the back room says, drawn from the API's fields: each ring on the wall, each piece of the night's work, and what
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
-import type { CostsView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView } from '../api';
+import type { LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, takesText } from '../counter/facts';
 import type { Tie } from '../threading/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
@@ -122,6 +122,23 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
   };
 }
 
+/** Staying up the night, as the table offers it: the price is said before the player commits, in the owner's words. */
+export interface StayUpFacts {
+  title: string;
+  price: string;
+  later: string;
+  workable: boolean;
+}
+
+export function stayUpFacts(offer: StayUpView): StayUpFacts {
+  return {
+    title: "Stay up: costs a night's sleep",
+    price: `Buys ${offer.hours} more hours · You'll sleep through tomorrow morning`,
+    later: laterText(offer.later.map((p) => p.name)),
+    workable: offer.workable,
+  };
+}
+
 /** "3 years spent": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
 export function yearsText(costs: CostsView): string {
   return `${plural(costs.years_spent, 'year')} spent`;
@@ -131,6 +148,8 @@ export interface BackRoom {
   rings: RingFacts[];
   work: WorkFacts[];
   releases: ReleaseFacts[];
+  /** Staying up the night; null outside the night. */
+  stayUp: StayUpFacts | null;
   years: string;
   /** The shopkeeper has spent the limit: the stub of an ending that is not built yet. */
   marsh: boolean;
@@ -141,6 +160,7 @@ export function backRoomFrom(state: StateView): BackRoom {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
     releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
+    stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
     years: yearsText(state.costs),
     marsh: state.costs.walked_into_marsh,
   };
