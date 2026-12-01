@@ -320,10 +320,11 @@ about reach, never a guess.
 
 ## The patron who trusts you most picks the ending
 
-The ending is decided on Martinmas, day 283, where `docs/year.md` puts "The ending", and is derived from the save, never
-stored (`app/gotobeds_app/engine/ending/`). The bible does not say what ends the year; Martinmas is the smallest call, since
-no patron visit is placed after it (design call on #104). Before that day no ending is reached. The rule, first that
-applies (story bible, Story tab, "Endings"):
+The ending is decided on day 284, the day after Martinmas (`app/gotobeds_app/engine/endings/`). The bible does not say
+what ends the year. Martinmas is the last day any patron's work can be done (Abner's last visit is due by it, so its
+work can still be done that night), so the next morning is the first on which nothing can change the rule's inputs
+(design call on #104). Before that day no ending is reached. The rule, first that applies, so The shop beats Everyone
+else is all right, which beats Spread thin (story bible, Story tab, "Endings"; design ruling on #104):
 
 1. **The shop**: the back room was never opened, so the save has no working.
 2. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
@@ -332,9 +333,17 @@ applies (story bible, Story tab, "Endings"):
 3. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 4. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
-   content order), and the second the most trusted of the others (ties to content order). When the second's trust is at
-   least three-quarters of the top's and the pair has a mixed ending, the mix plays; otherwise the top patron's ending
-   plays with the second at the door. The second's way need not be finished, since the bible's rule names only trust.
+   content order), and the second the most trusted of the others (ties to content order). The pair's mix plays when
+   both trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways the mix's
+   row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
+   Bryony's not, since in it the nine nights never happened (design ruling on #104). Otherwise the top patron's ending
+   plays with the second at the door.
+
+**The ending is fixed once reached.** The first command whose state reaches it writes it on `State.ending` (`fix`, run
+after every command beside the grimoire's), and from then on the ending is that value: a keeping renewed after the
+ending day changes nothing already shown. Recording it on the state is smaller than recomputing from the state as of
+the ending day, which the save does not keep, and it replays exactly, since it is written by the same deterministic
+step every replay runs.
 
 **Colouring.** Every ending but The shop is coloured by the cost paid most often: years (each keeping or calling back
 paid, renewals included), sleep (each morning slept through) or memories (each forgetting), ties in that order. It
@@ -352,12 +361,15 @@ must react to is already readable:
   #98). No ending plays after the next April's count, so none shows the number;
 - Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
   count's `agnes` child stands;
-- Abner's day-276 offers turned down, through that visit standing `declined` once declining is on main (#87).
+- Abner's day-276 offers turned down: his last visit has no played day after it but the ending's, so the ending
+  morning carries their echoes, `echo_abner_maud_changing` and `echo_abner_maud_water`, keyed on `declined` (#87), and
+  they come whichever ending plays.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `story/endings.json` names each patron's ending, each pair's mix and the three other kinds once each. The simulator
-reads out each run's ending and fails one that changes once reached or breaks the rule (The shop with a working done,
-Spread thin with a way finished, a patron's ending with no finished way, or its own patron at the door). No run is
+reads out each run's ending and fails one whose id, colouring or door changes once reached, or that broke the rule when
+reached (The shop with a working done, Spread thin with a way finished, a patron's ending with no finished way or its
+own patron at the door, a mix with a patron's trust at 0 or below or a way its row requires not standing so). No run is
 steered to an ending, so the scenes waiting on one are named as not checked.
 
 The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
@@ -366,7 +378,8 @@ hand beside Ebba's. Each other ending fills the slot in its own issue. Not built
 (the ending carries `door`), the calendar closure keyed to an ending, which Nine nights switches on, and what follows
 the last scene.
 
-- **Rejected:** a stored ending. It follows from the save, as a way's reach does.
+- **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
+  already shown, the "Every shown number comes true" failure.
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
   condition a `when` can name.
 

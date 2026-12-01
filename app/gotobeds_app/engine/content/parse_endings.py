@@ -8,12 +8,16 @@ from .model_endings import ENDING_KINDS, PATRONS_OF_KIND, EndingType, Endings
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "source"))
+    o = obj(data, where, ("id", "kind", "patrons", "source"), ("finished", "unfinished"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
         raise Fault(at(where, "patrons"), "bad_value")
-    return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where))
+    ways = {k: texts(o[k], at(where, k), 1) if k in o else () for k in ("finished", "unfinished")}
+    for k, named in ways.items():
+        if named and (kind != "mix" or not set(named) <= set(patrons)):
+            raise Fault(at(where, k), "bad_value")
+    return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"])
 
 
 @faults_as(ContentFormatError)

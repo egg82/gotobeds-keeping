@@ -1,6 +1,6 @@
 # The year
 
-Where every patron visit and regular falls, from Candlemas (day 1, a Monday) to Martinmas (day 283). It is the plan a
+Where every patron visit and regular falls, from Candlemas (day 1, a Monday) to Martinmas (day 283) and the ending the morning after. It is the plan a
 content draft fills: a visit is written for its slot here, then placed in `days.json` on the day this table gives, and
 its row's beat becomes the visit's id. `app/tests/content/test_year_plan.py` holds the two in step: a visit placed in
 `days.json` must have a row here, on the same day.
@@ -94,7 +94,7 @@ The long quiet: Abner's slow work, the offers, and the calling back taught and u
 | 185 | Wed 5 Aug | Abner can't get the words out: Maud is cross about the gate, and her dropsy is back, an ordinary diagnosis and an angelica draught, the recipe known from this morning (`abner_maud_dropsy`, when Abner 3 released). A regular's calling back: a lost ring | 3 | counter; calling back | after Abner 3, 9 | built; #99 |
 | 215 | Fri 4 Sep | Abner's offer, if he trusts you (`abner_offer`, trust close): Ebba's route, and he'll carry your work out to her; her last words to him wait on a ruling. Otherwise Hob says he follows Maud out each morning (`hob_follows_abner`, trust wary or even). Amos's pear (`amos_pear`), and what Ebba meant by her list. A regular's calling back: a voice. Ends the arc | | calling back | day | built; #99 |
 
-### Autumn: days 240 to 283
+### Autumn: days 240 to 284
 
 Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a visit.
 
@@ -102,7 +102,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, sleep tea made to ease Kit and Wat letting go as it is handed over | 4 | counter | day | built |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
-| 283 | Wed 11 Nov, Martinmas | The ending is decided (the endings content's day). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | The shop built; #105 to #111 |
+| 284 | Thu 12 Nov | The ending is decided (the endings content's day), the first morning after Abner's last visit is due. His last offers, if turned down, are echoed first (`echo_abner_maud_changing`, `echo_abner_maud_water`). The shop's last morning, when it is reached: `shop_last_morning`, one of `shop_few`, `shop_some` or `shop_many` by promises kept, `shop_kit_saltcote` if Kit went to Saltcote, `shop_new_label`. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip to 16 March cheats nothing | | | day | The shop built; #105 to #111 |
 
 ## Where demand beats the nights
 

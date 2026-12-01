@@ -1,5 +1,5 @@
-"""How the ending is coloured (`engine/ending/colour.py`) and when every real problem counts as fixed
-(`engine/ending/fixed.py`)."""
+"""How the ending is coloured (`engine/endings/colour.py`) and when every real problem counts as fixed
+(`engine/endings/fixed.py`)."""
 from dataclasses import replace
 
 from gotobeds_app.engine import LIGHT_MOST, Open, ending, payments, promises_kept

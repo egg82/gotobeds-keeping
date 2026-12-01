@@ -36,6 +36,15 @@ def test_a_kind_with_the_wrong_patrons_is_refused(kind: str, patrons: list[str])
     assert (raised.value.where, raised.value.reason) == ("endings.endings[9].patrons", "bad_value")
 
 
+@pytest.mark.parametrize(("kind", "patrons", "field", "named"), [
+    ("patron", ["a"], "finished", ["a"]), ("mix", ["a", "b"], "finished", ["c"]), ("mix", ["a", "b"], "unfinished", []),
+    ("shop", [], "unfinished", ["a"])])
+def test_a_way_a_mix_requires_names_one_of_its_patrons(kind: str, patrons: list[str], field: str, named: list[str]):
+    with pytest.raises(ContentFormatError) as raised:
+        endings_from_data(_with({"id": "x", "kind": kind, "patrons": patrons, field: named, "source": "draft"}), "endings")
+    assert (raised.value.where, raised.value.reason) == (f"endings.endings[9].{field}", "bad_value")
+
+
 def test_endings_name_patrons_once_each_on_a_played_day():
     good = replace(CONTENT, days=_placed(DAY))
     assert check_endings(good, CALENDAR) == () and check_endings(good, _keyed("shop")) == ()

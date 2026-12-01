@@ -13,7 +13,7 @@ class When:
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
     With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
-    (`ending/pick.py`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms` and `ending` is set; `also` holds further conditions, all of which must hold
+    (`endings/pick.py`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms` and `ending` is set; `also` holds further conditions, all of which must hold
     too."""
     beat: str | None
     states: tuple[str, ...]

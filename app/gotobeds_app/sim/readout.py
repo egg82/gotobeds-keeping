@@ -53,7 +53,7 @@ class Readout:
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
     ending: str | None = None
-    """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`ending/`); None
+    """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`endings/`); None
     when it never reached one."""
 
     def reach(self, state: State, world: World) -> None:

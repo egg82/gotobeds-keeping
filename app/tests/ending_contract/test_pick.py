@@ -1,4 +1,4 @@
-"""The ending rule (`engine/ending/pick.py`): the shop, Everyone else is all right, Spread thin, then the most trusted
+"""The ending rule (`engine/endings/pick.py`): the shop, Everyone else is all right, Spread thin, then the most trusted
 patron with a finished way, the mix at three-quarters, and the second at the door."""
 from gotobeds_app.engine import UNREACHED, State, ending, ending_state
 from tests.ending_contract.build import DAY, on, world
@@ -38,9 +38,25 @@ def test_the_most_trusted_patron_with_a_finished_way_decides_and_the_next_waits_
 
 
 def test_a_close_second_plays_the_pair_s_mix_and_a_far_one_does_not():
-    assert _picked(on(trust={"a": 4, "b": 3}, finished={"a": 1})) == ("ab_mix", None), "3 is three-quarters of 4"
-    assert _picked(on(trust={"a": 5, "b": 3}, finished={"a": 1})) == ("a_own", "b")
+    assert _picked(on(trust={"a": 4, "b": 3}, finished={"a": 1, "b": 2})) == ("ab_mix", None), "3 is three-quarters of 4"
+    assert _picked(on(trust={"a": 5, "b": 3}, finished={"a": 1, "b": 2})) == ("a_own", "b")
     assert _picked(on(trust={"c": 4, "a": 8}, finished={"c": 1})) == ("ac_mix", None), "the pair in either order"
+
+
+def test_a_mix_plays_only_with_the_ways_its_row_requires():
+    assert _picked(on(trust={"a": 4, "b": 3}, finished={"a": 1})) == ("a_own", "b"), "b's way is not finished"
+    assert _picked(on(trust={"c": 4, "a": 3}, finished={"c": 1, "a": 2})) == ("c_own", "a"), "a's way must not be finished"
+
+
+def test_a_mix_needs_both_patrons_trust_above_nothing():
+    assert _picked(on(trust={"a": 0, "b": 0}, finished={"a": 1, "b": 2})) == ("a_own", "b")
+    assert _picked(on(trust={"a": 1, "b": 1}, finished={"a": 1, "b": 2})) == ("ab_mix", None)
+    assert _picked(on(trust={"a": -1, "b": -1}, finished={"a": 1, "b": 2})) == ("a_own", "c"), "c and d at 0 outrank b"
+
+
+def test_the_shop_beats_everyone_else_which_beats_spread_thin():
+    assert _picked(on(workings=("releasing",))) == ("all_right", None), "no way finished, yet every real problem met"
+    assert _picked(on(workings=())) == ("shop", None)
 
 
 def test_a_close_pair_with_no_mix_plays_the_top_ending_with_the_second_at_the_door():

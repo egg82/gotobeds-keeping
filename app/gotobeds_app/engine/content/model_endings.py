@@ -1,15 +1,17 @@
 """The endings as content (docs/decisions.md, "The patron who trusts you most picks the ending"; story bible, Story tab,
-"Endings"). Which patron or pair has which ending is data; the rule that picks one is `engine/ending/pick.py`. Format, in
+"Endings"). Which patron or pair has which ending is data; the rule that picks one is `engine/endings/pick.py`. Format, in
 `story/endings.json` (an optional content kind; without it no ending is reached):
 
 ```
 endings: {"day": int >= 1 (the day the ending is decided, and the first its scenes may be placed on),
           "endings": [ending, ...], "source"}
 ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one for "patron", two for "mix", none for
-          the rest), "source"}
+          the rest), "finished"?: [patron, ...] (a mix only: whose ways must be finished for it to play),
+          "unfinished"?: [patron, ...] (a mix only: whose ways must not be), "source"}
 ```
 
-Ending ids are unique (`duplicate_id`); a kind with the wrong number of patrons is `bad_value` at `patrons`. What the
+Ending ids are unique (`duplicate_id`); a kind with the wrong number of patrons is `bad_value` at `patrons`, and
+`finished` or `unfinished` on a kind other than a mix, or naming someone not among its patrons, `bad_value` there. What the
 ids name, and that no patron, pair or kind is listed twice, is checked across kinds (`content/endings/checks.py`)."""
 
 from dataclasses import dataclass
@@ -26,6 +28,10 @@ class EndingType:
     kind: str
     patrons: tuple[str, ...]
     source: str
+    finished: tuple[str, ...] = ()
+    """A mix's patrons whose ways must be finished for it to play."""
+    unfinished: tuple[str, ...] = ()
+    """A mix's patrons whose ways must not be finished for it to play."""
 
 
 @dataclass(frozen=True)

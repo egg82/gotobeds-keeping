@@ -1,6 +1,6 @@
 """A small world for the ending rule: four patrons `a`, `b`, `c`, `d` (and a regular `r`), each with a way's page whose
 finishing piece `<p>_end` is written once beat `<p>_offer` is seen, and the endings: one per patron, the mixes `a`+`b`
-and `a`+`c`, The shop, Spread thin and Everyone else is all right, decided on day 10. A state is built directly by
+`a`+`b` (both ways finished) and `a`+`c` (`c`'s finished, `a`'s not), The shop, Spread thin and Everyone else is all right, decided on day 10. A state is built directly by
 `on`: the engine derives every ending fact from it."""
 from dataclasses import replace
 from typing import Any
@@ -12,8 +12,8 @@ PATRONS = ("a", "b", "c", "d")
 DAY = 10
 ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [
     *({"id": f"{p}_own", "kind": "patron", "patrons": [p], "source": "draft"} for p in PATRONS),
-    {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "source": "draft"},
-    {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "source": "draft"},
+    {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "finished": ["a", "b"], "source": "draft"},
+    {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "finished": ["c"], "unfinished": ["a"], "source": "draft"},
     {"id": "shop", "kind": "shop", "patrons": [], "source": "draft"},
     {"id": "thin", "kind": "spread_thin", "patrons": [], "source": "draft"},
     {"id": "all_right", "kind": "everyone_else", "patrons": [], "source": "draft"},

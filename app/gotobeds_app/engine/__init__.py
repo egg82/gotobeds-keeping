@@ -205,8 +205,8 @@ ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.p
 Ebba's figure stands at on the causeway and `seen_post(state, world)` the one the window shows her at now (`marsh/figure.py`).
 
 # Endings
-`ending(state, world) -> Reached | None` is the ending reached and its colouring (`ending/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`; `colours_of`, `payments` and `promises_kept`: `ending/colour.py`.
+`ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
+ending day on; a `when` on `ending` keys on `ending_state`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -250,8 +250,8 @@ from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spr
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
-from .ending.pick import UNREACHED, Reached, ending, ending_state
-from .ending.colour import COST_COLOURS, LIGHT_MOST, SHOP_COLOURS, colours_of, payments, promises_kept
+from .endings.pick import UNREACHED, Reached, ending, ending_state, fix
+from .endings.colour import COST_COLOURS, LIGHT_MOST, SHOP_COLOURS, colours_of, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post
 from .water import Water
 from .passing.beat_state import holds, standing, when_of
@@ -293,7 +293,7 @@ __all__ = [
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
     "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
-    "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
+    "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "fix", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette", "Decline", "DECLINED", "is_offer",
