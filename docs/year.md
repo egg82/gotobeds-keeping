@@ -48,12 +48,12 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night | 3 | keeping | day | built |
+| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night. Nan in for her linctus and her opinions, `nan_in_for_linctus` | 3 | keeping | day | built |
 | 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn, `hob_sweet_churn`, when Kit's ring was renewed | 6 | counter | day | built |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |
 | 30 | Tue 3 Mar | Lettice 3: her son sleepwalking toward the causeway; really the man in the reeds. Due by Sunday | 5 | counter | day | #101 |
-| 31 | Wed 4 Mar | Abner 1: `abner_maud_sleep`, make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning | 4 | release | day | built |
+| 31 | Wed 4 Mar | Abner 1: `abner_maud_sleep`, make Maud sleep before his Coldhythe job; really a release, the first. Its preview says it sleeps through the next morning. Nan for her linctus: at the back step with her knees quiet (`nan_back_step_knees`, when Bryony 3 kept), or in at the counter, sitting down first (`nan_in_sitting`, otherwise) | 4 | release | day | built |
 | 40 | Fri 13 Mar | Wat 2: `wat_sedge_rings`, Mother Sedge's three rings, off Friday's cart, one kept for the wrong reason. They fall due on days 42, 44 and 46 (Sun 15, Tue 17, Thu 19 Mar) and give way on 46, 48 and 50; the last two windows reach into the nine nights, which are open in this year, and the Nine nights ending takes whatever is still hanging. Wilf's eels dead, the week after the first release (`wilf_eels_dead`, when Abner 1 released; else `wilf_eels_still`) | 3 (a release); rings 46, 48, 50 | up to three keepings | day | built |
 | 41 | Sat 14 Mar | Lettice 4: make her forget her brother before her son's birthday at Lady Day | 10 | forgetting | day | #101, #100 |
 
@@ -63,7 +63,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday. Nan in for linctus: her knees, if kept | | | day | #91, #98, #76 |
+| 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday | | | day | #91, #76 |
 | 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`). Ends the arc | 2 | counter | day | #101, #91; Bryony's name built |
 
 ### Easter to the May fair: days 71 to 89
@@ -72,10 +72,10 @@ Gran's fork, Wat's question about Kit, and the fair.
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built; Nan #98 |
-| 75 | Fri 17 Apr | Agnes walks up the causeway, the day after the funeral (when Bryony 3 not kept). Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept) | | | after Bryony 4, 4 | #98; Bryony built |
+| 71 | Mon 13 Apr | Bryony 4, not kept: `bryony_keep_cottage`, Gran has died; keep the cottage as she left it through the funeral (when Bryony 3 not kept). Asking for it ties Bryony | 3 | keeping | day | built |
+| 75 | Fri 17 Apr | Bryony lets go of the cottage, `bryony_lets_cottage_go` (when it was kept). In the afternoon Agnes, Nan's daughter, walks up the causeway the day after the funeral, `agnes_walks_home` (when Bryony 3 not kept) | | | after Bryony 4, 4 | built |
 | 80 | Wed 22 Apr | Bryony 4, kept: `nan_undo_gran`, Gran at the back step asking for it undone before the May fair (when Bryony 3 kept). Done, it meets Bryony's real problem and raises her trust | 9 | release | day | built |
-| 81 | Thu 23 Apr | Wat 3: something to let Kit grow while kept; really only a release, and Kit asked. Cobb's April count of the Saltcote children | 5 | release | day | #95; count #92, #98 |
+| 81 | Thu 23 Apr | Wat 3: something to let Kit grow while kept; really only a release, and Kit asked. Cobb's April count of the Saltcote children: forty-one if Bryony 3 kept Gran, else forty, on day 89's plaque while this day is unplayed | 5 | release | day | #95; count built |
 | 89 | Fri 1 May, May Day | The May fair: Kit as he was or growing, Gran there or not. If Gran was released, Bryony says she knows (`bryony_knows_gran_freed`). Bryony's offer, if she is close: Ebba's way to the sundew if she never asked (`bryony_offers_sundew`), else keep her at seventeen (`bryony_asks_seventeen`, its commission #176). Ends the arc | | | day | offers built; #95, #176 |
 
 ### Summer: days 120 to 215
@@ -99,7 +99,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 246 | Mon 5 Oct | Wat 4: Kit coughing through the keeping: Saltcote on Friday's cart, or an easy end | 4 | keeping, or counter | day | #95 |
-| 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas | 7 | release, or counter | day | built |
+| 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
 | 283 | Wed 11 Nov, Martinmas | The ending. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | #104, #105 to #111 |
 
 ## Where demand beats the nights

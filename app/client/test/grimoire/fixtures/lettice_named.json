@@ -416,6 +416,28 @@
   },
   {
    "villager": {
+    "id": "nan",
+    "name": "Nan Teale",
+    "portrait": "nan"
+   },
+   "book": {
+    "villager": {
+     "id": "nan",
+     "name": "Nan Teale",
+     "portrait": "nan"
+    },
+    "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
+    "history": [
+     "She is Bryony's gran, and she is eighty-four."
+    ],
+    "ebba": [
+     "Nan Teale, chest linctus. She will tell you how to make it. Let her."
+    ]
+   },
+   "entries": []
+  },
+  {
+   "villager": {
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": null

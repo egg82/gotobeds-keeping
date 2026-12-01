@@ -2,10 +2,11 @@
 // counter's line when the seal leaves a visit's night work no night.
 import assert from 'node:assert/strict';
 import type { AssessorView, StateView } from '../../src/api';
-import { assessorLines, assessorTexts, bookAwayText, phoneShown, sealedText, signsText } from '../../src/counter/room/assessor';
+import { assessorLines, assessorTexts, bookAwayText, inWords, phoneShown, sealedText, signsText } from '../../src/counter/room/assessor';
 import { choiceSpecs } from '../../src/counter/talk/choices';
 import askJson from '../ask/fixtures/keep_gran_ask.json';
 import climbingJson from './fixtures/climbing.json';
+import countedJson from './fixtures/counted.json';
 import sealedJson from './fixtures/sealed.json';
 import warnedJson from './fixtures/warned.json';
 
@@ -49,3 +50,14 @@ const ask = { ...asking, picks: [], sealed_until: until };
 assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next'], 'an ask with every pick sealed out can still be let go');
 assert.equal(bookAwayText(sealed), "The county has Ebba's recipe book until Thursday 12 March. Only what you know by heart can be made.");
 assert.equal(bookAwayText(climbing), null);
+
+const counted = countedJson as AssessorView;
+assert.ok(assessorTexts(counted, 89).includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'),
+  'with Nan dead the count is said as a change, on the first played day after he took it');
+const kept = { ...counted, count: { ...counted.count!, children: 41 } };
+assert.ok(assessorTexts(kept, 89).includes('Cobb counted the Saltcote children: forty-one, as it has always been'));
+assert.ok(assessorTexts({ ...counted, count: { ...counted.count!, news: false } }, 81)
+  .includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'), 'on his own day');
+assert.ok(!assessorTexts({ ...counted, count: { ...counted.count!, news: false } }, 90).some((t) => t.includes('Saltcote')),
+  'after the day it is first seen the plaque moves on');
+assert.deepEqual([inWords(40), inWords(41), inWords(42), inWords(13), inWords(0)], ['forty', 'forty-one', 'forty-two', 'thirteen', 'none']);

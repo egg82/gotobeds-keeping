@@ -408,6 +408,7 @@ export interface components {
             warning: components["schemas"]["LineView"][];
             /** Signs */
             signs: components["schemas"]["SignView"][];
+            count: components["schemas"]["CountView"] | null;
         };
         /** BlankListView */
         BlankListView: {
@@ -524,6 +525,20 @@ export interface components {
             memories_spent: number;
             /** Next Memory */
             next_memory: string | null;
+        };
+        /**
+         * CountView
+         * @description Cobb's count of the Saltcote children kept in the shallows (`engine/marsh/saltcote.py`), from the day he takes
+         *     it; it does not change after.
+         */
+        CountView: {
+            on: components["schemas"]["DayView"];
+            /** Children */
+            children: number;
+            /** Always */
+            always: number;
+            /** News */
+            news: boolean;
         };
         /** CounterRemedyView */
         CounterRemedyView: {

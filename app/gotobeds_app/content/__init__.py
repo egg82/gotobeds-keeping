@@ -34,6 +34,12 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
+  `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
+  `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
+  `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count
+  day; and for each condition of its `stands`, `unsettled_state` for a condition that is not on a beat, or a state a
+  beat leaves again, `unknown_id` at `.beat` for no visit or scene, `unknown_state` for a state that beat can never
+  stand in, and `decided_after_count` for a beat unplaced or able to stand open on or after the count day.
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
   (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
@@ -157,9 +163,10 @@ from .unthreadings import Unthreading
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
 from .grimoire_checks import check_grimoire
+from .when_checks import check_saltcote
 from .when_checks import check_whens
 from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_saltcote", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
            "threadings_from_data", "UnthreadTable", "Unthreading", "unthread_table_hanging", "unthread_table_of"]

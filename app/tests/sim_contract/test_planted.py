@@ -14,7 +14,7 @@ from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
 from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from gotobeds_app.sim.replay import check_replay
-from gotobeds_app.sim.ways import check_ways
+from gotobeds_app.sim.story.ways import check_ways
 from tests.sim_contract.lib import day_one_world, library
 
 

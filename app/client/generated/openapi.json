@@ -1342,6 +1342,16 @@
             },
             "type": "array",
             "title": "Signs"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CountView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1354,7 +1364,8 @@
           "book_back",
           "sealed",
           "warning",
-          "signs"
+          "signs",
+          "count"
         ],
         "title": "AssessorView",
         "description": "Cobb, the county's inspector of remedies, who reads the church door each week."
@@ -1672,6 +1683,34 @@
         ],
         "title": "CostsView",
         "description": "What the workings have cost the shopkeeper."
+      },
+      "CountView": {
+        "properties": {
+          "on": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "children": {
+            "type": "integer",
+            "title": "Children"
+          },
+          "always": {
+            "type": "integer",
+            "title": "Always"
+          },
+          "news": {
+            "type": "boolean",
+            "title": "News"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "children",
+          "always",
+          "news"
+        ],
+        "title": "CountView",
+        "description": "Cobb's count of the Saltcote children kept in the shallows (`engine/marsh/saltcote.py`), from the day he takes\nit; it does not change after."
       },
       "CounterRemedyView": {
         "properties": {

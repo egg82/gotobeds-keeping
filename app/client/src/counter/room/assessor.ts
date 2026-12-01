@@ -1,5 +1,6 @@
 // Cobb in words: on the plaque the seal, the recipe book away, his last visit when nobody saw it, what his next one
-// brings (and, before Saturday's chalk, what it brings if the mark sticks) and Wat's warning; beside the church door's
+// brings (and, before Saturday's chalk, what it brings if the mark sticks), Wat's warning and his April count of the
+// Saltcote children on the day it is taken or first seen; beside the church door's
 // chalk the village's signs (design ruling on #92). The server decides every stage and day; the page only says them.
 import type { AssessorView, LineView } from '../../api';
 import { el } from '../dom';
@@ -22,6 +23,26 @@ function sealText(a: AssessorView, today: number): string | null {
   if (a.sealed === null) return null;
   const until = shortDayText(a.sealed.until);
   return a.sealed.first.day <= today ? `Back room sealed until ${until}` : `Back room sealed ${shortDayText(a.sealed.first)} to ${until}`;
+}
+
+const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+/** A count under a hundred in words, as the lines write numbers. */
+export function inWords(n: number): string {
+  if (n === 0) return 'none';
+  if (n < 20) return ONES[n]!;
+  const ones = ONES[n % 10]!;
+  return ones === '' ? TENS[Math.floor(n / 10)]! : `${TENS[Math.floor(n / 10)]!}-${ones}`;
+}
+
+function countText(a: AssessorView, today: number): string | null {
+  const c = a.count;
+  if (c === null || (c.on.day !== today && !c.news)) return null;
+  const said = c.children === c.always ? `${inWords(c.children)}, as it has always been`
+    : `${inWords(c.children)}, where it has always been ${inWords(c.always)}`;
+  return `Cobb counted the Saltcote children: ${said}`;
 }
 
 function nextText(a: AssessorView): string | null {
@@ -64,6 +85,7 @@ export function assessorLines(a: AssessorView, today: number): LawLine[] {
     a.book_back === null ? null : `Recipe book away until ${shortDayText(a.book_back)}`,
     lastName === null || last === null ? null : `Cobb came ${shortDayText(last.on)}: he ${lastName}`,
     a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes tomorrow at ten` : null,
+    countText(a, today),
   ].filter((t): t is string => t !== null).slice(0, next === null ? SHOWN : SHOWN - 1).map((text) => ({ text, next: false }))
     .concat(next === null ? [] : [{ text: next, next: true }]);
 }

@@ -404,6 +404,38 @@ Amos with his pear, has no `when`. Every sign has its day in `year.md`, so Chanc
 - **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
   every save would see Hob's churn whatever the player did.
 
+## Cobb counts the Saltcote children
+
+Forty years ago the hamlet of Saltcote had its children kept from a plague, and forty-one have stood in its shallows
+since. Every April Cobb counts them (story bible, Story tab, "The law" and "Saltcote, in every game"). Nan Teale is
+the last person holding on to her child, Agnes. Unless Nan was kept, she dies in April, and the day after the funeral
+Agnes, nine, walks up the causeway. So the count reads forty-one when Gran was kept (Bryony 3's result is `gran_kept`)
+and forty otherwise. A Gran freed later at her own asking is alive at the fair and still holds Agnes, so she still
+counts (design ruling on #98, 2026-12-01). When the count has moved, the plaque says it as a change: "forty, where it
+has always been forty-one".
+
+The count is derived, never stored: a base, plus each listed child whose `stands` (a `when`) holds. One function
+(`engine/marsh/saltcote.py`) is what the API serves, the page draws on the plaque, the simulator checks and the endings
+read. It is shown from the count day on and must not change after it, so each child's `stands` may name only beats in
+settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
+The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
+counted standing whose walk home did. Cobb counts on Thursday 23 April, a day nobody plays yet, so the count lands on
+the next played day's plaque, the way his other unplayed visits do.
+
+The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
+sent to Saltcote adds one to the count the endings read (#104). If she lives to the second winter, which falls after
+Martinmas, she knits the shopkeeper a scarf and the endings show it (#104; Nine nights is the ending that plays after
+that winter). If she died, Bryony brings the scarf half-finished in the autumn, riding along on a played day. Both key
+on the count's `agnes` child, who stands exactly while Nan lives.
+
+Nan is a regular, so her visits are scenes riding along on patrons' days. She comes in for linctus and opinions in
+February. Kept, she comes only to the back step, since nothing kept can come in, and her knees have stopped hurting.
+Not kept, she comes in and sits down before she asks.
+
+- **Rejected:** storing the count on the save. It follows from a result already recorded.
+- **Rejected:** Kit's +1 in the April count. Kit goes to Saltcote in October, after Cobb has counted, and a shown
+  count that changed afterwards would not come true.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading

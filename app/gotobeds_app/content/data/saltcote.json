@@ -1,0 +1,9 @@
+{
+  "day": 81,
+  "base": 40,
+  "always": 41,
+  "children": [
+    {"id": "agnes", "stands": {"beat": "bryony_keep_gran", "is": ["gran_kept"]}, "home": "agnes_walks_home", "source": "bible"}
+  ],
+  "source": "bible"
+}

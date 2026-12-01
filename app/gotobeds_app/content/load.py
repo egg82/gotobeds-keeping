@@ -21,7 +21,7 @@ from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
-from .when_checks import check_whens
+from .when_checks import check_saltcote, check_whens
 
 DATA = Path(__file__).with_name("data")
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
@@ -73,7 +73,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_book(content)
                 + check_whens(content, threadings, unthreadings) + check_deadlines(content, cal)
-                + check_grimoire(content, threadings, unthreadings))
+                + check_grimoire(content, threadings, unthreadings) + check_saltcote(content, cal, threadings, unthreadings))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings))
