@@ -90,3 +90,24 @@ def test_a_visit_may_wait_on_a_band_once_nothing_can_move_it_before_the_calendar
     assert _late_gate(6) == []
     assert _late_gate(9, crediting=5) == [("visits[1].when.is[0]", "unsettled_state")]
     assert _late_gate(9, crediting=4) == []
+
+
+def _lapse_gate(owes: bool) -> list[tuple[str, str]]:
+    """`reg`'s visit waits on `pat` being close, on day 6. `pat`'s visit on day 1 meets nothing whatever is served, so
+    concluding moves no trust, and it is due on day 11; with `owes`, a serve can leave a promise that lapses then."""
+    d = data()
+    d["visits"][1]["when"] = {"trust": "pat", "is": ["close"]}
+    d["visits"][0]["due_in_days"] = 10
+    replies = d["visits"][0]["on_outcome"]
+    for reply in replies.values():
+        reply["meets"] = "neither"
+    if not owes:
+        del replies["o_renew"], replies["o_tea"]
+    d["days"]["played"][0]["morning"] = ["v_pat"]
+    d["days"]["played"].append({"day": 6, "morning": ["v_reg"], "afternoon": [], "night": [], "source": "draft"})
+    return _checked(d)
+
+
+def test_a_promise_that_can_lapse_after_the_visits_day_keeps_the_band_unsettled() -> None:
+    assert _lapse_gate(owes=True) == [("visits[1].when.is[0]", "unsettled_state")]
+    assert _lapse_gate(owes=False) == []

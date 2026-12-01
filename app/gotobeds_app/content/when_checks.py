@@ -4,7 +4,7 @@ paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, Calendar, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, TRUST_FOR, Calendar, Content, Visit, When
 from ..minigames import forget, ring
 from .problem import Problem
 from .callings import BottleCalling
@@ -82,18 +82,32 @@ def check_whens(content: Content, threadings: Mapping[str, ring.Case],
     return tuple(_whens(content, threadings, unthreadings or {}, callings or {}, forgettings))
 
 
-def trust_settled(content: Content, patron: str, beat: str) -> bool:
-    """Nothing can move `patron`'s trust once the calendar could first show `beat`: every placed visit before it that can
-    (the patron's own, or one whose reply `credits` them) has settled more than `engine.CERTAIN_DAYS` before its day."""
-    days = placed_days(content)
-    if beat not in days:
-        return False
+def last_trust_move(content: Content, patron: str, day: int, beat: str | None = None) -> int | None:
+    """The last day anything can move `patron`'s trust, from the visits placed on or before day `day` other than `beat`;
+    None when nothing can. Each source counts up to its due day: a visit concluding with a reply that moves the patron's
+    trust (its `credits`, else the visit's villager, by a `meets` worth trust), and the patron's own promise left owed,
+    lapsing (`standing/patrons.py`). Terms move no trust (design ruling on #96)."""
+    days, last = placed_days(content), None
     for v in content.visits:
-        moves = v.villager == patron or any(r.credits == patron for r in v.on_outcome.values())
-        if v.id != beat and moves and days.get(v.id, days[beat] + 1) <= days[beat] \
-                and days[beat] <= last_open(content, v.id, days[v.id]) + CERTAIN_DAYS:
-            return False
-    return True
+        if v.id == beat or days.get(v.id, day + 1) > day:
+            continue
+        replies = v.on_outcome.values()
+        concludes = any((r.credits or v.villager) == patron and TRUST_FOR[r.meets] for r in replies)
+        lapses = v.villager == patron and any(r.owes_work for r in replies)
+        if concludes or lapses:
+            due = last_open(content, v.id, days[v.id])
+            last = due if last is None else max(last, due)
+    return last
+
+
+def trust_settled(content: Content, patron: str, beat: str) -> bool:
+    """Nothing can move `patron`'s trust once the calendar could first show `beat`: the last day anything can
+    (`last_trust_move`) is more than `engine.CERTAIN_DAYS` before its day."""
+    day = placed_days(content).get(beat)
+    if day is None:
+        return False
+    last = last_trust_move(content, patron, day, beat)
+    return last is None or day > last + CERTAIN_DAYS
 
 
 def trust_when(content: Content, where: str, when: When, beat: str | None) -> Iterator[Problem]:
