@@ -4,7 +4,7 @@ from gotobeds_app import engine
 from .play import CASE, VISIT_REAL, Maker, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
-WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": None}
+WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": "wilf"}
 
 
 def test_a_new_save_opens_on_bryonys_guided_diagnosis(make_client: Maker):
