@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 61,
+  "save_id": 2,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -88,6 +88,27 @@
    "years_limit": 45,
    "walked_into_marsh": false,
    "mornings_slept": 0
+  },
+  "chalk": {
+   "readings": [
+    {
+     "inches": 52,
+     "stuck": false
+    },
+    {
+     "inches": 54,
+     "stuck": false
+    },
+    {
+     "inches": 56,
+     "stuck": false
+    },
+    {
+     "inches": 58,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0
   },
   "you": {
    "name": null,

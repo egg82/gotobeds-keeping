@@ -1,5 +1,5 @@
 {
- "save_id": 83,
+ "save_id": 24,
  "commands": 30,
  "day": 10,
  "month": 2,
@@ -194,7 +194,8 @@
    },
    "hours": 6,
    "years": 3,
-   "workable": true
+   "workable": true,
+   "sticks_mark": true
   }
  ],
  "release_work": [],
@@ -238,6 +239,27 @@
   "years_limit": 45,
   "walked_into_marsh": false,
   "mornings_slept": 0
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   },
+   {
+    "inches": 59,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0
  },
  "you": {
   "name": null,

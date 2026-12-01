@@ -1,5 +1,5 @@
 {
- "save_id": 30,
+ "save_id": 45,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -168,7 +168,8 @@
      "portrait": null
     }
    ],
-   "workable": true
+   "workable": true,
+   "sticks_mark": null
   }
  ],
  "trust": [
@@ -188,6 +189,7 @@
   "walked_into_marsh": false,
   "mornings_slept": 0
  },
+ "chalk": null,
  "you": {
   "name": null,
   "gender": null,

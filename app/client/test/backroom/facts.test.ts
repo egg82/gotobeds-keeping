@@ -2,7 +2,7 @@
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, ringFacts } from '../../src/backroom/facts';
+import { backRoomFrom, markText, ringFacts } from '../../src/backroom/facts';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
 import tied from './fixtures/thread_tied.json';
@@ -17,10 +17,17 @@ assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false
   renew: null }]);
 assert.deepEqual(room.work, [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', guided: true,
-  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years', years: 3,
+  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk', years: 3,
   workable: true,
 }]);
 assert.equal(room.years, '0 years spent');
+
+// The water mark at the next chalk, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
+// still does; with no reading coming, nothing is said.
+assert.equal(markText(false, false), 'The water mark still moves at the next chalk');
+assert.equal(markText(true, true), 'The water mark still sticks at the next chalk');
+assert.equal(markText(false, true), 'The water mark moves at the next chalk');
+assert.equal(markText(null, false), null);
 assert.equal(room.marsh, false);
 
 // The price shown is the API's own: the night's hours and the next keeping's years, never worked out on the page.
@@ -42,7 +49,7 @@ assert.deepEqual(slack, {
   ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
     tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
-    due: 'Gives way after Friday 2 October', price: 'Takes 6 hours · costs 3 years', workable: true, guided: true,
+    due: 'Gives way after Friday 2 October', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk', workable: true, guided: true,
   },
 });
 const [slackRing] = slackState.wall;

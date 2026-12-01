@@ -1299,6 +1299,46 @@
         "title": "CaseView",
         "description": "One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so\nwhich condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading."
       },
+      "ChalkReadingView": {
+        "properties": {
+          "inches": {
+            "type": "integer",
+            "title": "Inches"
+          },
+          "stuck": {
+            "type": "boolean",
+            "title": "Stuck"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inches",
+          "stuck"
+        ],
+        "title": "ChalkReadingView"
+      },
+      "ChalkView": {
+        "properties": {
+          "readings": {
+            "items": {
+              "$ref": "#/components/schemas/ChalkReadingView"
+            },
+            "type": "array",
+            "title": "Readings"
+          },
+          "weeks_stuck": {
+            "type": "integer",
+            "title": "Weeks Stuck"
+          }
+        },
+        "type": "object",
+        "required": [
+          "readings",
+          "weeks_stuck"
+        ],
+        "title": "ChalkView",
+        "description": "The church door, seen through the shop window."
+      },
       "CharmView": {
         "properties": {
           "id": {
@@ -2376,6 +2416,17 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "sticks_mark": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sticks Mark"
           }
         },
         "type": "object",
@@ -2386,7 +2437,8 @@
           "due",
           "hours",
           "years",
-          "workable"
+          "workable",
+          "sticks_mark"
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
@@ -2623,6 +2675,17 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "sticks_mark": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sticks Mark"
           }
         },
         "type": "object",
@@ -2634,7 +2697,8 @@
           "hours",
           "sleeps",
           "later",
-          "workable"
+          "workable",
+          "sticks_mark"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
@@ -2682,6 +2746,17 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "sticks_mark": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sticks Mark"
           }
         },
         "type": "object",
@@ -2689,7 +2764,8 @@
           "threading",
           "hours",
           "years",
-          "workable"
+          "workable",
+          "sticks_mark"
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."
@@ -3261,6 +3337,16 @@
           "costs": {
             "$ref": "#/components/schemas/CostsView"
           },
+          "chalk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChalkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "you": {
             "$ref": "#/components/schemas/YouView"
           },
@@ -3311,6 +3397,7 @@
           "release_work",
           "trust",
           "costs",
+          "chalk",
           "you",
           "opening",
           "offered_wait"

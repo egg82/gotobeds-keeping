@@ -1,7 +1,7 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
-  CounterView, DayView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, SourcingView, StateView, StockView,
+  ChalkView, CounterView, DayView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, SourcingView, StateView, StockView,
   YouView,
 } from '../api';
 
@@ -70,6 +70,8 @@ export interface Counter {
   opening: OpeningView | null;
   /** The wait the scene at the counter offers, with its preview; null when none is offered or the rules refuse it now. */
   offeredWait: OfferedWaitView | null;
+  /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
+  chalk: ChalkView | null;
 }
 
 /** A save with no name and no commands yet: the first thing it needs is the player's name. */
@@ -115,6 +117,7 @@ export function counterFrom(state: StateView): Counter {
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,
+    chalk: state.chalk,
   };
 }
 

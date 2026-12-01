@@ -18,6 +18,9 @@ class RenewalView(BaseModel):
     """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
     workable: bool
     """`renew` would be accepted now with a ring that holds: it is night and the night has the hours."""
+    sticks_mark: bool | None
+    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
+    None when no reading comes."""
 
 
 class RingView(BaseModel):
@@ -54,6 +57,9 @@ class NightWorkView(BaseModel):
     """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
     workable: bool
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
+    sticks_mark: bool | None
+    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
+    None when no reading comes."""
 
 
 class ReleaseWorkView(BaseModel):
@@ -76,6 +82,9 @@ class ReleaseWorkView(BaseModel):
     """Who that morning would bring, in order: they come in its afternoon instead, so nothing is lost unannounced."""
     workable: bool
     """`unthread` would be accepted now with a plan that releases: it is night and the night has the hours."""
+    sticks_mark: bool | None
+    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
+    None when no reading comes."""
 
 
 class TrustView(BaseModel):
@@ -98,13 +107,14 @@ class CostsView(BaseModel):
     """Mornings slept through, paid for releasings."""
 
 
-def _renewal(r: engine.Renewal) -> RenewalView:
-    return RenewalView(threading=r.threading, hours=r.hours, years=r.years, workable=r.refused is None)
+def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
+    return RenewalView(threading=r.threading, hours=r.hours, years=r.years, workable=r.refused is None, sticks_mark=sticks)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:
     ring = next(r for r in world.content.rings if r.id == h.ring)
-    renewal = next((_renewal(r) for r in engine.renewals(state, world) if r.ring == h.ring), None)
+    sticks = engine.sticks_next(state, world.calendar, 1)
+    renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     due=day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h),
                     holds_through=day_view(world.calendar.facts(engine.holds_through(h))), renewal=renewal)
@@ -116,7 +126,8 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(world.calendar.facts(w.due)),
-                          hours=w.hours, years=w.years, workable=w.refused is None)
+                          hours=w.hours, years=w.years, workable=w.refused is None,
+                          sticks_mark=engine.sticks_next(state, world.calendar, 1))
             for w in engine.night_work(state, world)]
 
 
@@ -128,7 +139,8 @@ def _who(world: engine.World, beat: str) -> PersonView | None:
 def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseWorkView]:
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
                             hours=w.hours, sleeps=day_view(world.calendar.facts(w.sleeps)),
-                            later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None)
+                            later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
+                            sticks_mark=engine.sticks_next(state, world.calendar, -1))
             for w in engine.release_work(state, world)]
 
 

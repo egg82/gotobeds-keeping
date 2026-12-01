@@ -52,7 +52,7 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null))),
+    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null)),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,
