@@ -14,7 +14,8 @@ import { DOWN_LINE } from '../counter/talk/play';
 import { EndSheet } from '../counter/time/end';
 import type { PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
-import { backRoomFrom, type RenewFacts, type WorkFacts } from './facts';
+import { openUnthreading } from '../unthreading/open';
+import { backRoomFrom, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
 
 export interface Links {
@@ -88,10 +89,14 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  private openWork(view: StateView, work: WorkFacts | RenewFacts, control: HTMLElement): void {
+  private openWork(view: StateView, work: WorkFacts | RenewFacts | ReleaseFacts, control: HTMLElement): void {
     if (this.sending) return;
     this.sending = true;
-    void openThreading(this.stack, { saveId: view.save_id, commands: view.commands, job: work }, (outcome) => this.settle(outcome))
+    const at = { saveId: view.save_id, commands: view.commands };
+    const settle = (outcome: Outcome | null): void => this.settle(outcome);
+    const opening = 'kind' in work ? openUnthreading(this.stack, { ...at, job: work }, settle)
+      : openThreading(this.stack, { ...at, job: work }, settle);
+    void opening
       .then((opened) => {
         this.sending = false;
         if (!opened) refuse(control);

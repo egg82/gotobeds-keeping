@@ -1,0 +1,90 @@
+{
+ "id": "first",
+ "charms": [
+  {
+   "id": "thread",
+   "name": "Thread",
+   "kind": "name",
+   "names": "supper",
+   "asks": false,
+   "rule": "r"
+  },
+  {
+   "id": "brass",
+   "name": "Brass",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "r"
+  },
+  {
+   "id": "grass",
+   "name": "Grass",
+   "kind": "root",
+   "names": null,
+   "asks": false,
+   "rule": "r"
+  },
+  {
+   "id": "lead",
+   "name": "Lead",
+   "kind": "lead",
+   "names": null,
+   "asks": false,
+   "rule": "r"
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "kind": "free",
+   "names": null,
+   "asks": false,
+   "rule": "r"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "supper",
+   "name": "The harvest supper"
+  }
+ ],
+ "frees": [
+  "supper"
+ ],
+ "hours": 1,
+ "guide": [
+  {
+   "act": "take",
+   "charm": "lead",
+   "at": null,
+   "lights": [
+    {
+     "kind": "charm",
+     "id": "lead"
+    },
+    {
+     "kind": "charm",
+     "id": "feather"
+    }
+   ],
+   "do": "Pencil the lead token off.",
+   "why": "The feather frees what is named beside it, but the lead is silencing it."
+  },
+  {
+   "act": "commit",
+   "charm": null,
+   "at": null,
+   "lights": [
+    {
+     "kind": "subject",
+     "id": "supper"
+    }
+   ],
+   "do": "Unthread it.",
+   "why": "The cord closed up and the feather sits beside the thread now. Unthreading does it for real."
+  }
+ ],
+ "walk": [
+  "With the lead off, the feather sat beside the thread that names the supper, and freed it."
+ ]
+}

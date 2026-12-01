@@ -30,6 +30,8 @@ export type RingView = components['schemas']['RingView'];
 export type NightWorkView = components['schemas']['NightWorkView'];
 export type CostsView = components['schemas']['CostsView'];
 export type ThreadingView = components['schemas']['ThreadingView'];
+export type ReleaseWorkView = components['schemas']['ReleaseWorkView'];
+export type UnthreadingView = components['schemas']['UnthreadingView'];
 export type ScheduleView = components['schemas']['ScheduleView'];
 export type SupplyDayView = components['schemas']['SupplyDayView'];
 export type RumourDayView = components['schemas']['RumourDayView'];
@@ -73,6 +75,11 @@ export function getCase(caseId: string, fetcher: typeof fetch = fetch): Promise<
 /** One ring threading case as the page plays it: its places, charms and guided First, never which rings hold. */
 export function getThreading(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<ThreadingView>> {
   return call(fetcher, `/api/threadings/${encodeURIComponent(caseId)}`);
+}
+
+/** One releasing case as the page plays it: the keeping as it hangs and its guided First, never which plans release. */
+export function getUnthreading(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
+  return call(fetcher, `/api/unthreadings/${encodeURIComponent(caseId)}`);
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */

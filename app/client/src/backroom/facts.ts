@@ -1,9 +1,11 @@
 // What the back room says, drawn from the API's fields: each ring on the wall, each piece of the night's work, and what
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
-import type { CostsView, LedgerView, NightWorkView, RingView, StateView } from '../api';
+import type { CostsView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView } from '../api';
 import { dayText, takesText } from '../counter/facts';
 import type { Tie } from '../threading/state';
+import type { Job as ReleaseJob } from '../unthreading/state';
+import { laterText } from '../unthreading/words';
 
 /** Renewing a slack ring, as its frame offers it and the threading surface names it. */
 export interface RenewFacts {
@@ -97,6 +99,29 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
   };
 }
 
+/** A commission's owed releasing, as its slip offers it and the releasing surface names it. */
+export interface ReleaseFacts extends ReleaseJob {
+  kind: 'release';
+  workable: boolean;
+}
+
+/** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
+ * ruling: a slept-through morning is fine only if foreseen), and who that morning would have brought. */
+export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): ReleaseFacts {
+  return {
+    kind: 'release',
+    visit: work.visit,
+    release: work.release,
+    guided: costs.mornings_slept === 0,
+    title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
+    who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
+    due: `By ${dayText(work.due)}`,
+    price: "Takes the night · You'll sleep through tomorrow morning",
+    later: laterText(work.later.map((p) => p.name)),
+    workable: work.workable,
+  };
+}
+
 /** "3 years spent": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
 export function yearsText(costs: CostsView): string {
   return `${plural(costs.years_spent, 'year')} spent`;
@@ -105,6 +130,7 @@ export function yearsText(costs: CostsView): string {
 export interface BackRoom {
   rings: RingFacts[];
   work: WorkFacts[];
+  releases: ReleaseFacts[];
   years: string;
   /** The shopkeeper has spent the limit: the stub of an ending that is not built yet. */
   marsh: boolean;
@@ -114,6 +140,7 @@ export function backRoomFrom(state: StateView): BackRoom {
   return {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
+    releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
     years: yearsText(state.costs),
     marsh: state.costs.walked_into_marsh,
   };
