@@ -30,7 +30,7 @@ def test_wat_is_a_patron_who_comes_after_week_one_with_kits_ring() -> None:
     [wat] = [v for v in LIB.content.villagers if v.id == "wat"]
     [day] = [d for d in LIB.content.days.played if any(VISIT in beats for beats in d.beats.values())]
     visit = next(v for v in LIB.content.visits if v.id == VISIT)
-    [ring] = LIB.content.rings
+    [ring] = [r for r in LIB.content.rings if r.id == "kit"]
     assert wat.role == "patron" and day.day > 7
     assert (visit.due_in_days, visit.hangs, ring.villager, ring.threading) == (3, ("kit",), "wat", "kit_keeping")
 

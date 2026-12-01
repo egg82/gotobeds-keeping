@@ -27,8 +27,15 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
     """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
     told, renewed = (play(library(), 1, player, target_day(library())) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and told.state.keepings == 0
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and renewed.state.keepings == 1
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and told.state.keepings == 1  # Gran's alone
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and renewed.state.keepings == 2
+
+
+def test_gran_is_kept_whoever_asked():
+    for player in ("diligent", "obliging"):
+        run = play(library(), 1, player, target_day(library()))
+        assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
+        assert [ring for ring, _ in run.state.asked].count("gran") == 1
 
 
 def test_a_seed_plays_the_same_every_time():

@@ -12,7 +12,8 @@ and `reason` one of:
 - `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`,
   except in an enum field, where it is `bad_value`); a bool is not an int.
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
-  its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order.
+  its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order, two of an
+  ask visit's `picks` naming one `outcome` (reported at `picks`).
 - `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits or rings, a scene id equal to a
   visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
   ingredient id (the shop's stock counts both by id), reported at the repeat's `id`.
@@ -48,17 +49,23 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: line id, "works"?: ring id,
                                                          "off_book"?: bool (default false; the remedy is not in
-                                                         Ebba's book: the first one sold earns the player's name)}}
+                                                         Ebba's book: the first one sold earns the player's name),
+                                                         "asker"?: villager id | "shop"}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
-                                    that ring at night, when `line` is said; promised: said at that serve),
+                                    that ring at night, when `line` is said; promised: said at that serve; asker:
+                                    who asked outright for that keeping, "shop" being the shopkeeper themself),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter)
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),
                       "wants": [remedy id, ...] (at least 1)
+  kind "ask":       + "opening": [line id, ...] (at least 1; said before the picks, the asking not yet finished),
+                      "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
+                               2; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
+                               `outcome`, "due_in_days": int >= 1, "hangs"?: as a diagnosis's
 scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
-ring:       {"id", "name", "villager": id (who asked), "threading": ring threading case id, "due": "MM-DD" (the day
+ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "source"}
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
   played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
@@ -67,9 +74,9 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
 ```
 
-A field the other visit kind uses is refused as `unknown_field`. A plain `text` line parses to one span pointing at
+A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
 nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
-then each reply's line and promised line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
+each pick's lines, then each reply's line and promised line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
 playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
 `7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
 text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by
@@ -78,8 +85,8 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .error import ContentFormatError
 from .model import (
-    Content, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span, Supply, Unplaced,
-    Villager, Visit,
+    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span, Supply,
+    Unplaced, Villager, Visit,
 )
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
@@ -87,7 +94,7 @@ from .parse_entries import ingredient_from_data, line_from_data, recipe_from_dat
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Piece",
+    "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data",

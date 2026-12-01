@@ -46,6 +46,10 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.promised is not None and r.promised not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
+        yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
+                    if r.asker is not None and r.asker != "shop" and r.asker not in villagers)
+        yield from (Problem(f"{w}.picks[{j}].lines[{m}]", "unknown_id") for j, p in enumerate(v.picks)
+                    for m, x in enumerate(p.lines) if x not in lines)
         yield from (Problem(f"{w}.hangs[{j}]", "unknown_id") for j, x in enumerate(v.hangs) if x not in rings)
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
@@ -106,12 +110,21 @@ def _diagnosis(v: Visit, w: str, content: Content, case: Case) -> Iterator[Probl
         yield Problem(f"{w}.request", "guided_without_links")
 
 
+def _ask(v: Visit, w: str) -> Iterator[Problem]:
+    picked = [p.outcome for p in v.picks]
+    yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
+    yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
+    yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_works") for k, r in v.on_outcome.items() if r.works is None)
+
+
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
     ingredients = {x.id: x for x in content.ingredients}
     for i, v in enumerate(content.visits):
         w = f"visits[{i}]"
         if v.case is not None and v.case in cases:
             yield from _diagnosis(v, w, content, cases[v.case])
+        if v.kind == "ask":
+            yield from _ask(v, w)
         for j, x in enumerate(v.offers):
             ing = ingredients.get(x)
             if ing is not None and not any(s.kind == "trade" and s.ref == v.villager for s in ing.supplies):
@@ -122,6 +135,8 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
             if r.promised is not None and r.hands_over is None and r.works is None:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
+            if (r.works is None) != (r.asker is None):
+                yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")
 
 
 def _recipes(content: Content) -> Iterator[Problem]:

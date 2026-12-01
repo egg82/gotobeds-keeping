@@ -61,6 +61,9 @@ class State:
     (`standing/patrons.py`)."""
     wall: tuple[Hung, ...] = ()
     """The rings on the back-room wall, in the order they were hung (`back_room/wall.py`)."""
+    asked: tuple[tuple[str, str], ...] = ()
+    """(ring id, asker) for every keeping the shop promised, in the order promised: who asked for it outright, a
+    villager id or `"shop"` (`standing/patrons.py`). Never removed: undoing a keeping does not unsay the asking."""
 
     name: str | None = None
     """The player's own name, set once by the save's first command (`standing/you.py`); None until then."""

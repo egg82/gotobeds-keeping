@@ -15,6 +15,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
+    Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
+                 offers, by its `outcome` id (`ask.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -78,7 +80,13 @@ class Name:
     gender: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Name
+@dataclass(frozen=True)
+class Choose:
+    visit: str
+    pick: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Name | Choose
 type Payload = dict[str, object]
 
 
@@ -104,6 +112,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "thread", {"visit": visit, "charms": list(charms)}
         case Name(name=name, gender=gender):
             return "name", {"name": name, "gender": gender}
+        case Choose(visit=visit, pick=pick):
+            return "choose", {"visit": visit, "pick": pick}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -177,4 +187,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"name", "gender"}:
             raise Refused("bad_payload")
         return Name(_str(payload, "name"), _str(payload, "gender"))
+    if kind == "choose":
+        if set(payload) != {"visit", "pick"}:
+            raise Refused("bad_payload")
+        return Choose(_str(payload, "visit"), _str(payload, "pick"))
     raise Refused("unknown_command")

@@ -4,8 +4,9 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from . import visits
+from .ask import choose
 from .back_room.night import thread
-from .commands import Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
+from .commands import Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import preview_end_slot
 from .make import make
@@ -63,6 +64,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = thread(state, world, command)
         case Name():
             after = name_player(state, command)
+        case Choose():
+            after = choose(state, world, command)
     return replace(after, turn=state.turn + 1)
 
 

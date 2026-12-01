@@ -5,9 +5,9 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import Days, PlayedDay, Reply, Scene, Unplaced, Visit
+from .model import Days, Pick, PlayedDay, Reply, Scene, Unplaced, Visit
 
-VISIT_KINDS = ("diagnosis", "trade")
+VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
 _COMMON = ("id", "villager", "kind", "source")
 
@@ -19,28 +19,45 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     out: dict[str, Reply] = {}
     for key, value in o.items():
         w = at(where, str(key))
-        r = obj(value, w, ("meets", "line"), ("hands_over", "promised", "works", "off_book"))
+        r = obj(value, w, ("meets", "line"), ("hands_over", "promised", "works", "off_book", "asker"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
         works = text(r["works"], at(w, "works")) if "works" in r else None
+        asker = text(r["asker"], at(w, "asker")) if "asker" in r else None
         if hands_over is not None and works is not None:
             raise Fault(w, "conflicting_fields")
         off_book = flag(r["off_book"], at(w, "off_book")) if "off_book" in r else False
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
-                                  promised, works, off_book)
+                                  promised, works, off_book=off_book, asker=asker)
     return out
+
+
+def _picks(data: Any, where: str) -> tuple[Pick, ...]:
+    out: list[Pick] = []
+    for i, value in enumerate(listed(data, where, 2)):
+        w = f"{where}[{i}]"
+        p = obj(value, w, ("outcome", "name", "lines"))
+        out.append(Pick(text(p["outcome"], at(w, "outcome")), text(p["name"], at(w, "name")),
+                        texts(p["lines"], at(w, "lines"), 1)))
+    if len({p.outcome for p in out}) < len(out):
+        raise Fault(where, "bad_value")
+    return tuple(out)
+
+
+_FIELDS = {
+    "diagnosis": ((*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ()),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs",)),
+}
 
 
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs"))
+                                      "hangs", "picks"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
-    if kind == "diagnosis":
-        o = obj(data, where, (*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs"))
-    else:
-        o = obj(data, where, (*_COMMON, "opening", "offers", "wants"))
-    opening = texts(o.get("opening", []), at(where, "opening"), 1 if kind == "trade" else 0)
+    o = obj(data, where, *_FIELDS[kind])
+    opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
@@ -52,6 +69,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         wants=texts(o["wants"], at(where, "wants"), 1) if "wants" in o else (),
         source=source(o, where),
         hangs=texts(o["hangs"], at(where, "hangs"), 1) if "hangs" in o else (),
+        picks=_picks(o["picks"], at(where, "picks")) if "picks" in o else (),
     )
 
 

@@ -43,5 +43,18 @@
         "The last place sat beside both. The feather there would have freed him, so the grass went in and rooted him."
       ]
     }
+  },
+  {
+    "id": "gran_keeping",
+    "places": 4,
+    "charms": [
+      {"id": "button", "name": "Gran's button", "kind": "name", "names": "gran", "rule": "Names Gran to the charms beside it."},
+      {"id": "nail", "name": "Horseshoe nail", "kind": "hold", "rule": "Holds what the charms beside it name."},
+      {"id": "grass", "name": "Fen grass", "kind": "root", "rule": "Roots what the charms beside it name. A feather can't free it."},
+      {"id": "feather", "name": "Wren's feather", "kind": "free", "rule": "Frees what the charms beside it name, even if something holds it."}
+    ],
+    "subjects": [{"id": "gran", "name": "Gran"}],
+    "goal": "gran",
+    "holds": {"fast": "gran_kept"}
   }
 ]

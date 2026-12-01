@@ -115,23 +115,32 @@ or a promise to them lapses (`standing/patrons.py`). Wire form: `("thread", {"vi
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
 `not_at_start`, `bad_name`, `bad_gender`). A concluding reply with `off_book` sets `State.earned_name`; `said(state,
 span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
+
+# Asking for a keeping
+
+An ask visit stops before its patron finishes asking for a keeping; `Choose(visit, pick)` takes one of its picks and
+leaves it owed that ring's threading as a serve would (`ask.py`). Whoever a promised keeping's reply names as `asker`
+is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`standing/patrons.py`). Wire form:
+`("choose", {"visit": str, "pick": str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire
+from .commands import (
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire,
+)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span,
-    Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Scene,
+    Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.wall import is_due
 from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
-from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, trust
+from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
@@ -153,5 +162,5 @@ __all__ = [
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
-    "years_spent", "GENDERS", "NAME_MAX", "Name", "said",
+    "years_spent", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
 ]
