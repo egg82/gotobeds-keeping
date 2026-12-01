@@ -1929,7 +1929,14 @@
             "title": "Name"
           },
           "due": {
-            "$ref": "#/components/schemas/DayView"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "hours": {
             "type": "integer",

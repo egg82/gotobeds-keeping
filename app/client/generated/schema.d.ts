@@ -619,7 +619,7 @@ export interface components {
             ring: string;
             /** Name */
             name: string;
-            due: components["schemas"]["DayView"];
+            due: components["schemas"]["DayView"] | null;
             /** Hours */
             hours: number;
             /** Years */

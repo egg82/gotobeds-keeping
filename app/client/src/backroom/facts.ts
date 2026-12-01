@@ -157,7 +157,7 @@ export function callFacts(work: CallWorkView, ledger: LedgerView[], stock: State
     calling: work.calling,
     title: work.name,
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
-    due: `By ${dayText(work.due)}`,
+    due: work.due === null ? '' : `By ${dayText(work.due)}`,
     price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
     years: `Sealing it costs ${plural(work.years, 'year')}.`,
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),

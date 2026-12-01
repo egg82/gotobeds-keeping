@@ -1,8 +1,8 @@
 // What the back room says, from states captured off the running API (counter/fixtures/capture.py): Wat's night with
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
-import type { CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, markText, ringFacts } from '../../src/backroom/facts';
+import type { CallWorkView, CommandResult, StateView } from '../../src/api';
+import { backRoomFrom, callFacts, markText, ringFacts } from '../../src/backroom/facts';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
 import tied from './fixtures/thread_tied.json';
@@ -82,3 +82,7 @@ const [kit] = before.wall;
 assert.ok(kit !== undefined);
 const held = ringFacts({ ...kit, due: null, holds_through: null, is_due: false, renewal: null }, before.costs);
 assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, null]);
+
+// A lapsed calling that stays has no due day (the API sends `due` as null): its slip names no deadline.
+const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', due: null, hours: 6, years: 3, workable: true, sticks_mark: null };
+assert.equal(callFacts(stays, [], []).due, '');

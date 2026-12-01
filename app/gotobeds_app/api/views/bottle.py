@@ -86,8 +86,8 @@ class CallWorkView(BaseModel):
     """The ring a calling back hangs on the wall, with no due date: the water holds it."""
     name: str
     """That ring's name: what the calling is called on its slip and on the wall."""
-    due: DayView
-    """The last day it may be done."""
+    due: DayView | None
+    """The last day it may be done; None when the commission lapsed and the working stays on the listing."""
     hours: int
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
@@ -102,6 +102,7 @@ class CallWorkView(BaseModel):
 def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
     names = {r.id: r.name for r in world.content.rings}
     return [CallWorkView(visit=w.visit, calling=w.calling, ring=w.ring, name=names[w.ring],
-                         due=day_view(engine.day_facts(state, world, w.due)), hours=w.hours, years=w.years, workable=w.refused is None,
+                         due=None if w.due is None else day_view(engine.day_facts(state, world, w.due)), hours=w.hours,
+                         years=w.years, workable=w.refused is None,
                          sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.call_work(state, world)]
