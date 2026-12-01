@@ -163,6 +163,13 @@ export async function getJars(fetcher: typeof fetch = fetch): Promise<Answer<Ach
   return answer.ok ? { ok: true, value: answer.value.jars } : answer;
 }
 
+/** Marks the jars the shelf showed as seen, so the back room's shelf stops glinting for them. */
+export function seeJars(ids: string[], fetcher: typeof fetch = fetch): Promise<Answer<undefined>> {
+  return call(fetcher, '/api/achievements/seen', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }),
+  });
+}
+
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {
   const answer = await call<components['schemas']['WaitablesView']>(fetcher, `/api/saves/${saveId}/waitable`);
   return answer.ok ? { ok: true, value: answer.value.items } : answer;

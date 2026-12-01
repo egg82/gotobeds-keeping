@@ -5,7 +5,7 @@
 import './backroom.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { getState, postCommand, type LineView, type Outcome, type StateView } from '../api';
+import { getJars, getState, postCommand, type LineView, type Outcome, type StateView } from '../api';
 import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -42,6 +42,8 @@ export class BackRoomState implements PageState {
   /** What the last threading said, read on the table until the room is redrawn from another command. */
   private lines: LineView[] = [];
   private sending = false;
+  /** A jar lit since the shelf was last opened (the account's shelf, read when the room loads and after its commands). */
+  private glint = false;
 
   constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly links: Links) {}
 
@@ -62,12 +64,17 @@ export class BackRoomState implements PageState {
   }
 
   private async load(): Promise<void> {
-    const state = await getState(this.saveId);
+    const [state] = await Promise.all([getState(this.saveId), this.readGlint()]);
     if (state.ok) {
       this.view = state.value;
       this.links.sync(state.value);
     }
     this.draw();
+  }
+
+  private async readGlint(): Promise<void> {
+    const jars = await getJars();
+    this.glint = jars.ok && jars.value.some((j) => j.unseen);
   }
 
   private actions(view: StateView): RoomActions {
@@ -78,7 +85,7 @@ export class BackRoomState implements PageState {
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
-      openJars: () => this.stack.push(new JarSheet(this.stack)),
+      openJars: () => this.stack.push(new JarSheet(this.stack, () => { this.glint = false; this.draw(); })),
       endSlot: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
       toCounter: () => this.toCounter(),
     };
@@ -94,7 +101,7 @@ export class BackRoomState implements PageState {
       return;
     }
     const focused = layer.querySelector<HTMLElement>(':focus')?.dataset['visit'];
-    layer.replaceChildren(drawBackRoom(doc, counterFrom(view), backRoomFrom(view), this.lines, this.actions(view)));
+    layer.replaceChildren(drawBackRoom(doc, counterFrom(view), backRoomFrom(view), this.lines, this.actions(view), this.glint));
     const again = focused === undefined ? null : layer.querySelector<HTMLElement>(`[data-visit="${focused}"]`);
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
@@ -132,6 +139,7 @@ export class BackRoomState implements PageState {
       this.lines = outcome.result.said;
       this.links.sync(outcome.result.state);
       this.draw();
+      void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();
     } else {

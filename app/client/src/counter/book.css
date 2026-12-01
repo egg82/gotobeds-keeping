@@ -2,9 +2,11 @@
    is upright ink, Ebba's is slanted and violet (--ebba, the mock-up's value). Palette and frames are counter.css's and
    room/frames.css's; this file is shared by the opening's ledger and a villager's page beside them. */
 .counter-layer, .sheet-layer { --ebba: #4b3f5e; }
-/* Pixelify Sans has no italic, and base styles turn synthesis off: Ebba's hand is the one place a slant is drawn. */
-.ebba { font-synthesis: style; font-style: italic; color: var(--ebba); }
-.jar-label { --fr: var(--f-paper); justify-self: start; max-width: 22em; padding: .3em .6em; margin: .3em 0 0;
+/* Ebba's hand is Atkinson Hyperlegible, slanted: Pixelify Sans draws B almost as G at every size ("Bryony" read as
+   "Gryony"), and a name on her label must read true. Base styles turn synthesis off; this is the one place a slant is
+   drawn. Label text has a floor of 11px, the smallest size where every letter stays distinct (B/G, I/l/1, rn/m). */
+.ebba { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-synthesis: style; font-style: italic; color: var(--ebba); }
+.jar-label { --fr: var(--f-paper); justify-self: start; max-width: 22em; padding: .3em .6em; margin: .3em 0 0; font-size: max(11px, 1em);
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated;
   box-shadow: var(--lift); }
 

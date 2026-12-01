@@ -1,23 +1,23 @@
 /* The jar shelf sheet, after the screen mock-up's section 7 (.shelfrow, .ajar). Shared: the sheet's paper and buttons
    (room/frames.css), the palette and grade (counter.css), Ebba's hand and the paper label (book.css). New here: the
    shelf board under each row, the lit glow, the dust. */
-.jar-sheet { width: min(94vw, 46em); max-height: 92vh; overflow-y: auto; }
-.jar-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
+.ach-sheet { width: min(94vw, 46em); max-height: 92vh; overflow-y: auto; }
+.ach-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
   row-gap: 1.6em; }
-.jar { display: grid; grid-template-rows: auto 2.6em; justify-items: center; align-items: start; gap: .3em; padding: .4em .3em calc(var(--iu) * 7px); position: relative;
+.ach-jar { display: grid; grid-template-rows: auto 2.6em; justify-items: center; align-items: start; gap: .3em; padding: .4em .3em calc(var(--iu) * 7px); position: relative;
   text-align: center; }
 /* The board: the room's planks, graded, one strip under every jar so a row reads as one shelf. */
-.jar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--iu) * 6px);
+.ach-jar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--iu) * 6px);
   background: var(--art-planks) 0 0 / calc(var(--iu) * 32px) calc(var(--iu) * 16px); image-rendering: pixelated;
   filter: var(--grade); border-bottom: calc(var(--iu) * 1px) solid var(--g2); }
-.jar .glass { position: relative; display: grid; place-items: center; }
-.jar .sprite { image-rendering: pixelated; }
-.jar.earned .glass::before { content: ""; position: absolute; inset: -.6em; border-radius: 50%;
+.ach-jar .glass { position: relative; display: grid; place-items: center; }
+.ach-jar .sprite { image-rendering: pixelated; }
+.ach-jar.earned .glass::before { content: ""; position: absolute; inset: -.6em; border-radius: 50%;
   background: radial-gradient(circle, rgba(232, 168, 78, .32), transparent 70%); }
-.jar.earned .jar-label { position: absolute; left: 50%; top: 58%; translate: -50% -50%; margin: 0; max-width: none; width: 6.4em;
-  font-size: .8em; line-height: 1.1; text-align: center; padding: .15em .25em; }
-.jar.dusty .sprite { filter: grayscale(1) brightness(1.1) contrast(.6); opacity: .55; }
-.jar-title { font-size: .78em; line-height: 1.2; color: var(--g4); padding: 0 .3em; }
-.jar.earned .jar-title { color: var(--g1); }
-.jar.dusty .jar-title { color: var(--g5); }
-.jar-empty { color: var(--g4); }
+.ach-jar.earned .jar-label { position: absolute; left: 50%; top: 58%; translate: -50% -50%; margin: 0; max-width: none; width: 6.4em;
+  font-size: max(11px, .8em); line-height: 1.1; text-align: center; padding: .15em .25em; }
+.ach-jar.dusty .sprite { filter: grayscale(1) brightness(1.1) contrast(.6); opacity: .55; }
+.ach-title { font-size: .78em; line-height: 1.2; color: var(--g4); padding: 0 .3em; }
+.ach-jar.earned .ach-title { color: var(--g1); }
+.ach-jar.dusty .ach-title { color: var(--g5); }
+.ach-empty { color: var(--g4); }

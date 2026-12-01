@@ -5,6 +5,7 @@ import { el } from '../counter/dom';
 import type { StateStack } from '../shell/stack';
 import { begin, remove, saves } from './calls';
 import { failLine, hasRoom } from './model';
+import { JarSheet } from '../jars/sheet';
 import { row } from './saves-row';
 import { FrontSheet } from './sheet';
 import { SAVES } from './text';
@@ -45,7 +46,10 @@ export class SavesSheet extends FrontSheet {
       add.addEventListener('click', () => void this.add());
       board.append(el(doc, 'li', 'add-slot', add));
     }
-    body.append(board);
+    const jars = el(doc, 'button', 'pb jars-open', SAVES.jars);
+    jars.type = 'button';
+    jars.addEventListener('click', () => this.stack.push(new JarSheet(this.stack)));
+    body.append(board, jars);
     if (this.line !== null) body.append(el(doc, 'p', 'slipline', this.line));
   }
 
