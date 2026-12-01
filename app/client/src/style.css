@@ -36,6 +36,19 @@ html, body {
   font-variant-ligatures: none !important;
 }
 
+/* Game text reads like a game, not a web page: no highlight on drag, no I-beam. Buttons set their own pointer;
+   fields the player types in or copies from (the another-device code and link) keep selection and the text cursor. */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
 #game {
   position: relative;
   min-height: 100vh;
