@@ -106,7 +106,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         if only is not None and beat not in only:
             continue
         conds = when.conditions
-        if any(c.ending is not None for c in conds):
+        if any(c.ending is not None or c.door is not None for c in conds):
             NOT_CHECKED[ENDING_UNSTEERED] = "no steered run aims at an ending; its scenes are not checked as branches"
             continue
         for i, c in enumerate(conds):

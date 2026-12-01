@@ -204,7 +204,7 @@ Ebba's figure stands at on the causeway and `seen_post(state, world)` the one th
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`.
+ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there); `colours_of`, `payments` and `promises_kept`: `endings/colour.py`. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -249,7 +249,7 @@ from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spr
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
-from .endings.pick import UNREACHED, Reached, ending, ending_state, fix
+from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fix
 from .endings.colour import COST_COLOURS, LIGHT_MOST, SHOP_COLOURS, colours_of, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post
 from .water import Water
@@ -264,7 +264,7 @@ from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offere
 from .counter.clue import seen as clue_seen
 from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
 from .counter.decline import DECLINED, is_offer
-from .slots import enter, is_shut
+from .slots import day_facts, enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
@@ -293,8 +293,8 @@ __all__ = [
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
-    "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "fix", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
+    "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fix", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
-    "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
+    "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
 ]

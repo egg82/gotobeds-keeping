@@ -1,6 +1,6 @@
 """The ending rule (`engine/endings/pick.py`): the shop, Everyone else is all right, Spread thin, then the most trusted
 patron with a finished way, the mix at three-quarters, and the second at the door."""
-from gotobeds_app.engine import UNREACHED, State, ending, ending_state
+from gotobeds_app.engine import NO_DOOR, UNREACHED, State, door_state, ending, ending_state
 from tests.ending_contract.build import DAY, on, world
 
 W = world()
@@ -73,3 +73,10 @@ def test_a_when_on_an_ending_stands_in_its_colouring_only_once_it_is_the_one_rea
     assert ending_state(on(workings=()), W, "shop") == "few"
     assert ending_state(on(workings=()), W, "thin") == UNREACHED
     assert ending_state(on(day=DAY - 1, workings=()), W, "shop") == UNREACHED
+
+
+def test_a_when_on_an_ending_s_door_stands_on_the_patron_there_only_once_it_is_the_one_reached():
+    assert door_state(on(trust={"b": 4, "c": 4}, finished={"b": 1}), W, "b_own") == "c"
+    assert door_state(on(trust={"b": 4, "c": 4}, finished={"b": 1}), W, "c_own") == UNREACHED
+    assert door_state(on(workings=()), W, "shop") == NO_DOOR
+    assert door_state(on(day=DAY - 1, trust={"b": 4}, finished={"b": 1}), W, "b_own") == UNREACHED
