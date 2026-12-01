@@ -25,6 +25,10 @@ export type RingView = components['schemas']['RingView'];
 export type NightWorkView = components['schemas']['NightWorkView'];
 export type CostsView = components['schemas']['CostsView'];
 export type ThreadingView = components['schemas']['ThreadingView'];
+export type ScheduleView = components['schemas']['ScheduleView'];
+export type SupplyDayView = components['schemas']['SupplyDayView'];
+export type RumourDayView = components['schemas']['RumourDayView'];
+export type ArrivalView = components['schemas']['ArrivalView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
 export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };
@@ -105,6 +109,11 @@ export function getEndSlotPreview(saveId: number, fetcher: typeof fetch = fetch)
 }
 
 /** Every feast and event a wait could name now, in the calendar's order, each with its preview or the rules' refusal. */
+/** The wall calendar's week: certain supply for today and the next two days, rumours beyond, who is expected. */
+export function getSchedule(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<ScheduleView>> {
+  return call(fetcher, `/api/saves/${saveId}/schedule`);
+}
+
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {
   const answer = await call<components['schemas']['WaitablesView']>(fetcher, `/api/saves/${saveId}/waitable`);
   return answer.ok ? { ok: true, value: answer.value.items } : answer;
