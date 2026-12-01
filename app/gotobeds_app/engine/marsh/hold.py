@@ -3,9 +3,9 @@ week"): the water mark on the church door and the spread through the village, bo
 so replay gives the same answer.
 
 The water mark. On each day of the calendar water's `read_on` event the sexton reads the landing post and chalks it.
-A reading counts the workings of the nights from the reading before up to the night before it: every working but a
-releasing (`State.keepings`, renewals included) against every releasing, whole or partial (the night before each
-`State.slept` morning). It is stuck when the workings outnumber the releasings, and then shows the number before;
+A reading counts the workings of the nights from the reading before up to the night before it (`State.workings`): every
+working but a releasing (a keeping, a renewal, a forgetting) against every releasing, whole or partial. A stay-up is not
+a working. It is stuck when the workings outnumber the releasings, and then shows the number before;
 otherwise it moves by the water's `step` for its month. Nothing carries from one week to the next. Rings a visit hangs
 were worked before the save began and stick nothing. Readings before day one moved, the last of them showing the
 water's `start_inches`.
@@ -58,8 +58,9 @@ def _days(calendar: Calendar, event: str, after: int, upto: int) -> list[int]:
 def _week(state: State, since: int, day: int, extra: int = 0) -> bool:
     """The reading on `day` is stuck: the workings of the nights from `since` up to the night before outnumber the
     releasings. `extra` is one more working (1) or releasing (-1) tonight, for a preview."""
-    worked = sum(since <= d < day for d in state.keepings)
-    released = sum(since <= d - 1 < day for d in state.slept)
+    week = [kind for d, kind in state.workings if since <= d < day]
+    released = week.count("releasing")
+    worked = len(week) - released
     return worked + max(extra, 0) > released + max(-extra, 0)
 
 

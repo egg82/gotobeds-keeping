@@ -68,8 +68,10 @@ class State:
     """What the shop holds, as (ingredient or counter remedy id, count) pairs sorted by id; an id held 0 times is
     absent (`stock.py`)."""
 
-    keepings: tuple[int, ...] = ()
-    """The day of each keeping or calling back paid for, renewals included, in the order paid (`standing/costs.py`)."""
+    workings: tuple[tuple[int, str], ...] = ()
+    """(day, kind) for every working done, by the night it was done on, in order: `"keeping"` (a threading or a renewal,
+    paid in years: `standing/costs.py`), `"forgetting"` (a memory) or `"releasing"` (a morning's sleep,
+    `back_room/release.py`). A stay-up is not a working and is not listed. The marsh's hold reads it (`marsh/hold.py`)."""
     trust: tuple[tuple[str, int], ...] = ()
     """Each patron's trust, as (villager id, trust) pairs sorted by id; a patron never moved is absent and reads 0
     (`standing/patrons.py`)."""

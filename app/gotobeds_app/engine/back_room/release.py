@@ -74,7 +74,7 @@ def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
 
 
 def _sleep(state: State) -> State:
-    return replace(state, slept=(*state.slept, state.day + 1))
+    return replace(state, slept=(*state.slept, state.day + 1), workings=(*state.workings, (state.day, "releasing")))
 
 
 def _end_keeping(state: State, ring: str) -> State:

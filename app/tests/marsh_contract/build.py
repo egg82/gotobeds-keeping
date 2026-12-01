@@ -23,8 +23,9 @@ def calendar(**water: Any) -> Calendar:
     return calendar_from_data(calendar_data(**water))
 
 
-def on(day: int, keepings: tuple[int, ...] = (), released: tuple[int, ...] = ()) -> State:
-    """A state on `day` with a keeping paid on each night of `keepings` and a releasing on each night of `released`
-    (each sleeps through the next morning)."""
+def on(day: int, keepings: tuple[int, ...] = (), released: tuple[int, ...] = (), forgot: tuple[int, ...] = ()) -> State:
+    """A state on `day` with a keeping done on each night of `keepings`, a releasing on each night of `released` (each
+    sleeps through the next morning) and a forgetting on each night of `forgot`, recorded in night order."""
     start = State(seed=0, day=day, slot=Slot.NIGHT, hours_left=0, turn=0)
-    return replace(start, keepings=keepings, slept=tuple(d + 1 for d in released))
+    done = [*((d, "keeping") for d in keepings), *((d, "releasing") for d in released), *((d, "forgetting") for d in forgot)]
+    return replace(start, workings=tuple(sorted(done, key=lambda w: w[0])), slept=tuple(d + 1 for d in released))

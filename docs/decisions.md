@@ -266,8 +266,8 @@ days over a ring that would hang slack on one of them.
 Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
 keeps the last four readings one under another (story bible, "Mardle and its people", "The water mark"). A reading is
 stuck when the nights since the reading before held more workings than releasings: every working but a releasing
-counts (a keeping, a renewal, and a calling back and a forgetting once built), and each releasing, whole or partial,
-cancels one. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
+counts (a keeping, a renewal, a forgetting, and a calling back once built), and each releasing, whole or partial,
+cancels one. A stay-up costs a morning's sleep but is not a working, so it neither sticks nor loosens the mark. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
 data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the
 next. Rings a visit hangs were worked before the save began and stick nothing. Every working's preview says whether it
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming

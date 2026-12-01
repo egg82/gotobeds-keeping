@@ -115,7 +115,7 @@ past `holds_through(hung)` gives way as a day begins, and one whose last holder 
 `works` leaves the visit owed a threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing
 the ring's case as the world's `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its
 price and refusal). Each keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and
-`walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
+`walked_into_marsh(state)` read the keepings on `State.workings`, and past `YEARS_LIMIT` every command is refused
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
 or a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band
 of `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
@@ -216,7 +216,7 @@ from .back_room.release import ReleaseWork, release_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
+from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
 from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
@@ -254,5 +254,5 @@ __all__ = [
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
-    "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
+    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
 ]

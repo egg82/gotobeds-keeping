@@ -1,6 +1,7 @@
 import pytest
 
 from gotobeds_app.content import Library
+from gotobeds_app.engine import keepings_paid
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch
@@ -31,8 +32,8 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
     """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
     told, renewed = (play(library(), 1, player, target_day(library())) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and len(told.state.keepings) == 1  # Gran's alone
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and len(renewed.state.keepings) == 2  # the ferryman's falls due on day 42, after this run ends
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 1  # Gran's alone
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 2  # the ferryman's falls due on day 42, after this run ends
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():

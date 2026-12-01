@@ -76,7 +76,7 @@ def test_the_preview_says_whether_tonights_work_leaves_the_next_reading_stuck(st
 @pytest.mark.parametrize("before", [(), (2,), (1, 2)])
 def test_what_the_preview_says_is_what_the_next_reading_shows(before: tuple[int, ...], working: int) -> None:
     tonight = on(3, keepings=before)
-    after = replace(tonight, keepings=(*before, 3)) if working == 1 else replace(tonight, slept=(4,))
+    after = on(3, keepings=(*before, 3)) if working == 1 else on(3, keepings=before, released=(3,))
     mark = chalk(replace(after, day=6), CAL)
     assert mark is not None and mark.shown[-1].stuck is sticks_next(tonight, CAL, working)
 
@@ -86,3 +86,13 @@ def test_with_no_water_nothing_is_chalked_or_previewed() -> None:
     assert chalk(on(13, keepings=(3,)), bare) is None
     assert sticks_next(on(3), bare, 1) is None
     assert hold_band(on(13, keepings=(3,)), bare, "stuck") == "moving"
+
+
+def test_a_forgetting_sticks_the_mark_as_a_keeping_does() -> None:
+    assert _shown(on(6, forgot=(3,)))[-1] == (50, True)
+    assert _shown(on(6, forgot=(3,), released=(4,)))[-1] == (52, False)
+
+
+def test_a_morning_slept_without_a_releasing_loosens_nothing() -> None:
+    stayed_up = replace(on(6, keepings=(3,)), slept=(5,))
+    assert _shown(stayed_up)[-1] == (50, True)
