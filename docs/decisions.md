@@ -436,6 +436,33 @@ Not kept, she comes in and sits down before she asks.
 - **Rejected:** Kit's +1 in the April count. Kit goes to Saltcote in October, after Cobb has counted, and a shown
   count that changed afterwards would not come true.
 
+## Ebba comes up the causeway with the forbidden work
+
+On a clear morning the shop window shows Ebba as a still figure at a causeway post, the posts counted from the shop
+outward, post 1 just across the yard (story bible, Story tab, "What you see of it"; the mock-up's section 6). She
+stands at post 7, the furthest the window draws, until the forbidden work brings her nearer: every working but a
+releasing counts, whatever its kind, two to a post (`WORKINGS_PER_POST`, a placeholder under #64), from the nights
+before the day, so she moves only overnight and is never seen moving. Counter work and releasings never move her,
+either way. Post 0 is the back step, and she stays there. The pace aims at the player who never lets go: saying yes to
+every patron brings her to the back step around when the years run out, while one patron's way leaves her partway up
+the causeway. The simulator reads out each run's post at Martinmas to tune it, never as a failure. Her post is derived
+from `State.workings`, never stored.
+
+A clear day is one the calendar lists no weather for, so clear mornings are calendar data, with no roll; day 7 is the
+first. The window shows her in any daylight slot of one.
+
+Between clear mornings Bryony says which post Ebba has reached: once per post, riding along after the beats of any
+played day, unless the window has shown her there since she reached it, and never while Bryony is wary, since this is
+gossip and the gossip stops (design ruling on #102, 2026-12-01). At the back step the window can't see her, and an empty
+causeway is also the Released ending's picture, so a line saying she stands at the back step opens every morning, in
+the slot the window is first seen in, and Bryony says once that she won't cross the yard. The scenes are content
+(`figure.json`), one per post.
+
+- **Rejected:** a stored count of her post. The workings already record everything she answers to.
+- **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
+  the shopkeeper, and the bible makes the back step the end of the gauge.
+- **Not built yet:** the regulars no longer using the back door once she stands there.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading

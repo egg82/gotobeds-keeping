@@ -14,7 +14,7 @@ export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
   'faces/nan': [48, 48], 'faces/josiah': [45, 48], 'faces/wilf': [48, 48], 'rings/tight': [56, 72], 'rings/slack': [56, 72], 'rings/disc': [24, 24], 'rings/socket': [22, 22],
   'rings/socket_empty': [22, 22], 'rings/socket_live': [22, 22], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
-  'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
+  'scenery/post': [4, 12], 'scenery/figure': [17, 30], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
   'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],
   'scenery/fen_tree_winter': [26, 29], 'scenery/fen_tuft_a_winter': [9, 12], 'scenery/fen_tuft_b_winter': [13, 14],
@@ -47,7 +47,7 @@ export function sprite(doc: Document, kind: Kind, id: string, className = '', sc
 }
 
 /** The 9-slice frames CSS draws controls and panels with (`--f-<name>`), from the cut set's `frames` kind. */
-const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper', 'sheet_wood'];
+const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper', 'sheet_wood', 'wood'];
 
 /** The art CSS paints (tiles, fog, the candle strips, the window's backdrops, the frames), as custom properties. */
 export function artVars(): Record<string, string> {

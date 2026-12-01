@@ -1,7 +1,8 @@
 // The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
 // day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours, the weather and the
 // sill's piece follow the calendar's season and weather (room/season.ts). The church door at its edge carries the water mark
-// (room/chalk.ts).
+// (room/chalk.ts). On a clear morning a still figure stands at the post the server names, drawn at that post's depth so
+// the nearer fog bands drift across her; the window never says who she is.
 import type { ChalkView } from '../api';
 import { el } from './dom';
 import { sprite } from './art';
@@ -11,6 +12,13 @@ import { depths, type Depth } from './room/view';
 import { lookOf } from './room/falling';
 import { fall } from './room/weatherdraw';
 import { drawDoor } from './room/chalk';
+
+/** What the view shows besides the hour and the sky. `labelled`: each post carries its number (the window sheet). */
+export interface Outlook {
+  chalk: ChalkView | null;
+  figure: number | null;
+  labelled?: boolean;
+}
 
 function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
   for (const [name, value] of Object.entries(vars)) node.style.setProperty(`--${name}`, value.toFixed(2));
@@ -24,26 +32,35 @@ function band(doc: Document, depth: Depth): HTMLElement {
   return node;
 }
 
-function layer(doc: Document, depth: Depth, sky: Sky): HTMLElement[] {
+function layer(doc: Document, depth: Depth, sky: Sky, outlook: Outlook): HTMLElement[] {
+  const at = { b: depth.bottom, edge: depth.edge, s: depth.scale };
   const props = depth.props.map((p) => placed(sprite(doc, 'scenery', propId(p.id, sky), 'prop', 'var(--ps)'), { b: depth.bottom, dx: p.side * (depth.edge + p.out), s: depth.scale }));
-  const post = placed(sprite(doc, 'scenery', 'post', 'post', 'var(--ps)'), { b: depth.bottom, edge: depth.edge, s: depth.scale });
-  return [band(doc, depth), ...props, post];
+  const here = outlook.figure === depth.post;
+  const out = [band(doc, depth), ...props, placed(sprite(doc, 'scenery', 'post', 'post', 'var(--ps)'), at)];
+  if (outlook.labelled === true) out.push(placed(el(doc, 'span', here ? 'postn here' : 'postn', String(depth.post)), at));
+  if (here) out.push(placed(sprite(doc, 'scenery', 'figure', 'figure', 'var(--fs)'), at));
+  return out;
 }
 
-export function drawWindow(doc: Document, hour: Hour, sky: Sky, chalk: ChalkView | null = null): HTMLElement {
+/** The layered view alone, for the window's glass or the window sheet's pane. */
+export function drawView(doc: Document, hour: Hour, sky: Sky, outlook: Outlook): HTMLElement {
   const view = el(doc, 'span', hour.dusk ? 'view dusk' : 'view', el(doc, 'span', 'bd'));
   const air = weathered(hour.fog, hour.light, sky);
   view.style.setProperty('--fog', String(air.fog));
   view.style.setProperty('--light', String(air.light));
-  for (const depth of depths()) view.append(...layer(doc, depth, sky));
-  if (chalk !== null) view.append(drawDoor(doc, chalk));
+  for (const depth of depths()) view.append(...layer(doc, depth, sky, outlook));
+  if (outlook.chalk !== null) view.append(drawDoor(doc, outlook.chalk));
   const look = lookOf(sky.weather);
   if (look !== null) {
     const canvas = el(doc, 'canvas', `fall ${look.kind}`);
     view.append(canvas);
     fall(canvas, view, look);
   }
-  const win = el(doc, 'div', 'win', view, sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
+  return view;
+}
+
+export function drawWindow(doc: Document, hour: Hour, sky: Sky, outlook: Outlook = { chalk: null, figure: null }): HTMLElement {
+  const win = el(doc, 'div', 'win', drawView(doc, hour, sky, outlook), sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
   const sill = sillOf(sky);
   if (sill !== null) win.append(sprite(doc, 'scenery', sill, 'sill grade', 'var(--vk)'));
   win.dataset['stage'] = String(hour.stage);

@@ -23,6 +23,9 @@ SEED = 1
 ASSESSOR_UNSTEERED = "branch_reachable_assessor"
 """Named in `NOT_CHECKED` when content has an Assessor: no run is steered up his ladder, so the scenes that ride along
 with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
+FIGURE_UNSTEERED = "branch_reachable_figure"
+"""Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
+along (`marsh/figure.py`) are reached only as far as the seeded players' workings bring her."""
 
 
 @dataclass(frozen=True)
@@ -94,6 +97,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     out: list[Branch] = []
     if world.content.assessor is not None:
         NOT_CHECKED[ASSESSOR_UNSTEERED] = "no steered run climbs the Assessor's ladder; his scenes ride along unchecked"
+    if world.content.figure is not None:
+        NOT_CHECKED[FIGURE_UNSTEERED] = "no steered run brings Ebba up the causeway; her nearer posts' reports ride along unchecked"
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue

@@ -3,7 +3,7 @@
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
-from ..engine import Calendar, Content, Paid, Term, Visit
+from ..engine import FAR_POST, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .when_checks import conditions
@@ -185,6 +185,9 @@ def _placement(content: Content) -> Iterator[Problem]:
     if content.assessor is not None:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
+    if content.figure is not None:
+        placed += [(f"figure.reports[{i}].scene", r.scene) for i, r in enumerate(content.figure.reports)]
+        placed.append(("figure.at_step", content.figure.at_step))
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}
@@ -214,6 +217,12 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"assessor.signs[{i}].from", "unknown_id")
         if sign.line not in lines:
             yield Problem(f"assessor.signs[{i}].line", "unknown_id")
+
+
+def _figure(content: Content) -> Iterator[Problem]:
+    figure = content.figure
+    if figure is not None:
+        yield from (Problem(f"figure.reports[{i}].post", "bad_value") for i, r in enumerate(figure.reports) if r.post >= FAR_POST)
 
 
 def check_terms(content: Content) -> Iterator[Problem]:
@@ -248,7 +257,7 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, supply, sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar),
+            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content),
             *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))

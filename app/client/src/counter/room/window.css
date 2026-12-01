@@ -26,12 +26,12 @@
 /* The season tints the backdrop and the fog; the weather's fog and light are set in window.ts. The sill's piece sits on
    the pane's bottom edge, under the frame. */
 .win .sill { position: absolute; left: calc(3px * var(--wu)); bottom: calc(3px * var(--wu)); z-index: 2; image-rendering: pixelated; }
-.win[data-season="winter"] .bd { filter: hue-rotate(185deg) saturate(.8) brightness(1.1); }
-.win[data-season="thaw"] .bd { filter: saturate(.75) brightness(.97); }
-.win[data-season="green"] .bd { filter: sepia(.35) hue-rotate(55deg) saturate(1.5); }
-.win[data-season="harvest"] .bd { filter: sepia(.5) saturate(1.4) hue-rotate(-12deg); }
-.win[data-weather="snow"] .view .fog { filter: grayscale(1) brightness(1.3); }
-.win[data-weather="rain"] .view .fog { filter: grayscale(1) brightness(.78) hue-rotate(60deg); }
+:is(.win, .wv-pane)[data-season="winter"] .bd { filter: hue-rotate(185deg) saturate(.8) brightness(1.1); }
+:is(.win, .wv-pane)[data-season="thaw"] .bd { filter: saturate(.75) brightness(.97); }
+:is(.win, .wv-pane)[data-season="green"] .bd { filter: sepia(.35) hue-rotate(55deg) saturate(1.5); }
+:is(.win, .wv-pane)[data-season="harvest"] .bd { filter: sepia(.5) saturate(1.4) hue-rotate(-12deg); }
+:is(.win, .wv-pane)[data-weather="snow"] .view .fog { filter: grayscale(1) brightness(1.3); }
+:is(.win, .wv-pane)[data-weather="rain"] .view .fog { filter: grayscale(1) brightness(.78) hue-rotate(60deg); }
 
 /* Falling snow and rain (room/weatherdraw.ts): a canvas in the view's backdrop pixels, in the fog palette. */
 .view .fall { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
@@ -53,3 +53,32 @@
   position: relative; font-family: var(--pixel); font-size: calc(.68px * var(--wu)); line-height: 1; color: var(--g8);
   opacity: .92; white-space: nowrap;
 }
+
+/* The still figure (window.ts): the scenery sprite turned to silhouette, on the far verge of the causeway from its post
+   (clear of the window's middle bar even at the far post) with her feet on the post's base line (the sprite's bottom 7 rows are her ground shadow), at two fifths of the post's whole-number
+   scale, about the post's height, as the mock-up draws her. */
+.view .figure {
+  --fs: max(1, round(var(--s) * var(--vk) * .4));
+  position: absolute; translate: -50% -100%; filter: brightness(.12) opacity(.72);
+  left: calc(50% + (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px);
+  top: calc(100% - (var(--b) * var(--vk) - 7 * var(--fs)) * 1px);
+}
+
+/* The window sheet (window-sheet.ts): the view in a wooden pane, the posts numbered from the shop outward, the one she
+   stands at in amber, as in the mock-up's section 6. */
+.window-sheet { width: min(92vw, 64em); }
+.wv-pane {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 10; max-height: 70vh; background: var(--g1);
+  border: calc(var(--iu) * 4px) solid transparent; border-image: var(--f-wood) 4 / calc(var(--iu) * 4px) / 0 repeat;
+  image-rendering: pixelated;
+}
+.wv-pane .view { position: absolute; inset: 0; overflow: hidden; filter: brightness(var(--light, 1)); }
+[data-layout="tall"] .wv-pane { aspect-ratio: auto; height: 300px; }
+.view .postn {
+  --ps: max(1, round(var(--s) * var(--vk)));
+  position: absolute; z-index: 1; translate: -50% -100%;
+  left: calc(50% - (var(--edge) + 1) * var(--vk) * 1px - var(--ps) * 2px);
+  top: calc(100% - var(--b) * var(--vk) * 1px - var(--ps) * 12px - 3px);
+  font-family: var(--pixel); font-size: 11px; line-height: 1; padding: 2px 4px; color: var(--g1); background: rgb(226 231 223 / .8);
+}
+.view .postn.here { background: var(--amb); color: var(--g0); outline: 2px solid var(--g0); }

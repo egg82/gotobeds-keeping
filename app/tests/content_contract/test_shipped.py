@@ -46,6 +46,8 @@ def test_every_visit_and_scene_is_placed_exactly_once(lib: Library) -> None:
     placed += [c.book.opening.scene] if c.book.opening is not None else []
     if c.assessor is not None:
         placed += [s.scene for s in c.assessor.stages] + ([c.assessor.warning] if c.assessor.warning else [])
+    if c.figure is not None:
+        placed += [r.scene for r in c.figure.reports] + [c.figure.at_step]
     assert sorted(placed) == sorted(b.id for b in [*c.visits, *c.scenes])
 
 

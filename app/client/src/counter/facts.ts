@@ -76,6 +76,8 @@ export interface Counter {
   offeredWait: OfferedWaitView | null;
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
   chalk: ChalkView | null;
+  /** The causeway post the window shows a still figure at, counted from the shop outward; null when it shows none. */
+  figure: number | null;
   /** Cobb, who reads that door each Thursday, and what his visits do; null when nobody comes. */
   assessor: AssessorView | null;
 }
@@ -126,6 +128,7 @@ export function counterFrom(state: StateView): Counter {
     opening: state.opening,
     offeredWait: state.offered_wait,
     chalk: state.chalk,
+    figure: state.figure,
     assessor: state.assessor,
   };
 }

@@ -34,6 +34,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
+  Ebba's figure, after the Assessor: `bad_value` at `figure.reports[i].post` for a post at or past `engine.FAR_POST`,
+  where she starts. Each report's scene and `at_step` count as placed (`unknown_id` there for no scene).
   `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
   `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
   `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count

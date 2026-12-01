@@ -8,6 +8,8 @@ import { propId, sillOf, skyOf, skyText, weathered } from '../../src/counter/roo
 import { depths } from '../../src/counter/room/view';
 import bryonyState from './fixtures/bryony_state.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
+import walkScene from './fixtures/walk_scene.json';
+import { viewScale } from '../../src/counter/window-sheet';
 
 const morning = counterFrom(bryonyState as StateView).slot;
 assert.equal(stageOf(morning), 0, 'a fresh morning is the early stage');
@@ -60,3 +62,12 @@ assert.equal(weary.stage, rested.stage);
 assert.ok(weary.light < rested.light && weary.fog > rested.fog);
 assert.equal(weary.candle, 'candle_2');
 assert.equal(hourOf({ ...night, sleepBand: 3 }).candle, 'candle_3', 'the candle stops at the last strip');
+
+// The still figure: the server names her post on day 7's clear morning and none on a foggy one; the window sheet's view
+// scale is the whole number that lets the 128 px backdrop cover its pane.
+assert.equal(counterFrom(walkScene as StateView).figure, 7, 'the first clear morning shows her at the far post');
+assert.equal(counterFrom(bryonyState as StateView).figure, null, 'fog hides her');
+assert.ok(ds.some((d) => d.post === 7), 'the far post is one of the drawn depths');
+assert.equal(viewScale(600, 375), 5);
+assert.equal(viewScale(256, 300), 3, 'the taller side decides');
+assert.equal(viewScale(0, 0), 1, 'never under 1, before the pane is laid out');

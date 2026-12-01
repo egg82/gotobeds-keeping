@@ -16,6 +16,7 @@ export interface RoomActions {
   /** Stays up the night: another night's hours for tomorrow's morning. */
   stayUp(control: HTMLElement): void;
   openCalendar(): void;
+  openWindow(): void;
   openGrimoire(): void;
   endSlot(): void;
   toCounter(): void;
@@ -80,7 +81,7 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
   bar.append(
     shelfButton(doc, 'icons', 'book', 'Grimoire', () => actions.openGrimoire()),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', () => actions.openCalendar()),
-    shelfButton(doc, 'props', 'window_frame', 'Window', null),
+    shelfButton(doc, 'props', 'window_frame', 'Window', () => actions.openWindow()),
     el(doc, 'span', 'spacer'),
     endButton(doc, counter, () => actions.endSlot()),
     back,
