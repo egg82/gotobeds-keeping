@@ -9,7 +9,7 @@ from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 
-ROLES = ("patron", "regular")
+ROLES = ("patron", "regular", "keeper")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
 SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage": "villager"}
 SOURCING_KINDS = ("herb_bed", "event", "forage")

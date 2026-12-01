@@ -13,6 +13,7 @@ learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [ba
         | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
         | {"recipe": recipe id}      (the first time making it is committed, stopped or not: a fact about the recipe)
         | {"paid": term id}          (once a secret term is paid: what a patron told the shopkeeper as their terms)
+        | {"clue": shelf id}         (the first time the player sees that arranging shelf's clue)
 ```
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
@@ -26,7 +27,7 @@ from typing import Any
 
 from ..fields import Fault, at, choice, faults_as, flag, listed, obj, text, unique
 from .error import ContentFormatError, source
-from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Made, Paid, Tag, Used
+from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Found, Made, Paid, Tag, Used
 from .model_when import When
 from .parse_visits import when_from_data
 
@@ -39,10 +40,13 @@ def _about(data: Any, where: str) -> tuple[str, str]:
     return kind, text(o[kind], at(where, kind))
 
 
-def _learned(data: Any, where: str) -> When | Used | Made | Paid:
+def _learned(data: Any, where: str) -> When | Used | Made | Paid | Found:
     if isinstance(data, list):
         return when_from_data(data, where)
-    head = obj(data, where, (), ("used", "recipe", "paid", "beat", "trust", "hold", "asked", "is"))
+    head = obj(data, where, (), ("used", "recipe", "paid", "clue", "beat", "trust", "hold", "asked", "is"))
+    if "clue" in head:
+        o = obj(data, where, ("clue",))
+        return Found(text(o["clue"], at(where, "clue")))
     if "paid" in head:
         o = obj(data, where, ("paid",))
         return Paid(text(o["paid"], at(where, "paid")))

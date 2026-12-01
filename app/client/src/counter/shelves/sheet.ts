@@ -1,7 +1,8 @@
 // The arranging shelves, laid over the counter: each shelf a row of jars on a board, each jar's label crossed by a
-// piece of Ebba's pencil line. Tap a jar to lift it and another to swap the two. Nothing is sent and nothing can go
-// wrong; once the line runs unbroken, a shelf that holds a clue shows it under the board (the API's `clue`). The order
-// is kept for the rest of the page session. Closed by its button or Escape.
+// piece of Ebba's pencil line. Tap a jar to lift it and another to swap the two. Moving a jar sends nothing and nothing
+// can go wrong; once the line runs unbroken, a shelf that holds a clue shows it under the board (the API's `clue`) and,
+// the first time, tells the server it was seen (`find_clue`, which writes the grimoire entry). The order is kept for
+// the rest of the page session. Closed by its button or Escape.
 import './shelves.css';
 import type { JarView, LineView, ShelfView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
@@ -13,6 +14,8 @@ import { arranged, inOrder, stroke, swap } from './order';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const kept = new Map<string, string[]>();
+/** The clues this page session has told the server about, so a shelf put out of order and back tells it once. */
+const told = new Set<string>();
 
 function pencil(doc: Document, mark: number, count: number): SVGSVGElement {
   const { from, to } = stroke(mark, count);
@@ -38,7 +41,8 @@ class ShelfRow {
   private lifted: number | null = null;
   readonly node: HTMLElement;
 
-  constructor(private readonly doc: Document, private readonly shelf: ShelfView, private readonly key: string) {
+  constructor(private readonly doc: Document, private readonly shelf: ShelfView, private readonly key: string,
+    private readonly found: (shelf: string) => void) {
     this.jars = arranged(shelf.jars, kept.get(key));
     this.node = el(doc, 'section', 'shelf-unit');
     this.node.setAttribute('aria-label', shelf.name);
@@ -70,7 +74,13 @@ class ShelfRow {
     const done = inOrder(this.jars);
     const row = el(this.doc, 'div', done ? 'shelf-row in-order' : 'shelf-row', ...this.jars.map((j, i) => this.jar(j, i)));
     this.node.replaceChildren(el(this.doc, 'b', 'shelf-name', this.shelf.name), row);
-    if (done && this.shelf.clue.length > 0) this.node.append(clueSlip(this.doc, this.shelf.clue));
+    if (done && this.shelf.clue.length > 0) {
+      this.node.append(clueSlip(this.doc, this.shelf.clue));
+      if (!this.shelf.found && !told.has(this.key)) {
+        told.add(this.key);
+        this.found(this.shelf.id);
+      }
+    }
     if (focus !== null) row.querySelectorAll<HTMLElement>('.jar')[focus]?.focus();
   }
 }
@@ -79,7 +89,7 @@ export class ShelvesSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 
-  constructor(private readonly stack: StateStack, private readonly counter: Counter) {}
+  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly found: (shelf: string) => void) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -88,7 +98,7 @@ export class ShelvesSheet implements PageState {
     const close = el(doc, 'button', 'obj close', 'Close');
     close.type = 'button';
     close.addEventListener('click', () => this.stack.pop());
-    const rows = this.counter.shelves.map((s) => new ShelfRow(doc, s, `${this.counter.saveId}:${s.id}`).node);
+    const rows = this.counter.shelves.map((s) => new ShelfRow(doc, s, `${this.counter.saveId}:${s.id}`, this.found).node);
     layer.append(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), ...rows));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);

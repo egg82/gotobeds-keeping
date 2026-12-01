@@ -2984,12 +2984,23 @@
           "ends_slot": {
             "type": "boolean",
             "title": "Ends Slot"
+          },
+          "ends": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndSlotPreviewView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "hours",
-          "ends_slot"
+          "ends_slot",
+          "ends"
         ],
         "title": "IdleView",
         "description": "The `wait` offered to sit in the front room, with what it does to the slot before it is sent."
@@ -4178,6 +4189,10 @@
             },
             "type": "array",
             "title": "Clue"
+          },
+          "found": {
+            "type": "boolean",
+            "title": "Found"
           }
         },
         "type": "object",
@@ -4185,7 +4200,8 @@
           "id",
           "name",
           "jars",
-          "clue"
+          "clue",
+          "found"
         ],
         "title": "ShelfView"
       },

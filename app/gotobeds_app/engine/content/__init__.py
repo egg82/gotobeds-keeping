@@ -30,7 +30,7 @@ the bible) or `"draft"` (written or proposed for the game, still to review).
 Keys, with optional ones marked `?`:
 
 ```
-villager:   {"id", "name", "role": "patron" | "regular", "portrait"?: sprite id, "source"}
+villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?: sprite id, "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`), "source"}
@@ -135,7 +135,7 @@ text. The parsers check shape only; references between kinds, and against the ca
 
 from .book import Book, Opening, Page, book_from_data
 from .error import SOURCES, ContentFormatError
-from .model_grimoire import Entry, Grimoire, Made, Paid, Tag, Used
+from .model_grimoire import Entry, Found, Grimoire, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
@@ -155,7 +155,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "Figure", "Report", "figure_from_data", "Idle", "Vignette", "idle_from_data", "Entry", "Grimoire", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "Figure", "Report", "figure_from_data", "Idle", "Vignette", "idle_from_data", "Entry", "Found", "Grimoire", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",

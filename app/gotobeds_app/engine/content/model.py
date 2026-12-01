@@ -24,7 +24,7 @@ class Villager:
     id: str
     name: str
     role: str
-    """`"patron"` (keeps trust in the shopkeeper) or `"regular"`."""
+    """`"patron"` (keeps trust in the shopkeeper), `"regular"`, or `"keeper"` (Ebba, whose page is open from the start)."""
     portrait: str | None
     """A sprite id among the cut faces, or None when no owned face fits yet."""
     source: str
