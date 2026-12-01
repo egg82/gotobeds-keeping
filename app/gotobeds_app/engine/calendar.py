@@ -86,6 +86,14 @@ class Calendar:
             closed=tuple(s for s in Slot if s in closed),
         )
 
+    def next_on(self, day: int, month: int, day_of_month: int) -> int:
+        """The first game day on or after `day` whose date is that month and day (never 29 February)."""
+        on = self.date_of(day)
+        target = date(on.year, month, day_of_month)
+        if target < on:
+            target = date(on.year + 1, month, day_of_month)
+        return day + (target - on).days
+
     def is_closed(self, day: int, slot: Slot) -> bool:
         return slot in self.facts(day).closed
 

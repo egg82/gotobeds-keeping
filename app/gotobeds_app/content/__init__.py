@@ -4,11 +4,12 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 
 - `load_calendar(path=calendar.PATH) -> Calendar`: the calendar file.
 - `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` for each of `engine.CONTENT_KINDS`
-  (a list, or an object for `days`), `cases.json` (a list of diagnosis cases) and `threadings.json` (a list of ring
+  (a list, or an object for `days`), each of `engine.OPTIONAL_CONTENT_KINDS` whose file is present, `cases.json` (a list of diagnosis cases) and `threadings.json` (a list of ring
   threading cases) from `data_dir`, and checks them against `calendar` (the shipped calendar when None). `Library`
   holds `content`, `cases` (case id to `Case`, read-only), `calendar` and `threadings` (case id to `ring.Case`,
   read-only; empty when a `Library` is built without them), and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
-  `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
+  `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list; each threading case
+  wrapped to its `Keeping`: `keeping.py`; `tie` raises `Refused("slack")` for a ring that does not hold). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
   grimoire's `has` marks, remedies with the conditions they treat. The case's truth and each remedy's `outcome` id are
@@ -18,8 +19,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   the case format's own reason; `duplicate_id` at `cases[i].id`.
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
   `threadings`. `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
-  case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes. The loader
-  raises `ContentCheckError` with `check_content`'s problems followed by these.
+  case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
+  `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them. The
+  loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:
@@ -27,11 +29,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   1. References. `unknown_id` for: a line `speaker` that is neither `"shop"` nor a villager (`lines[i].speaker`); an
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
-     `offers[j]` or `wants[j]` (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no counter remedy or an
-     `on_outcome.<k>.promised` naming no line; a
+     `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
+     counter remedy, an `on_outcome.<k>.promised` naming no line or an `on_outcome.<k>.works` naming no ring; a
      scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
-     line (`days.played[i].skip_line`).
+     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
      `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`) or played day (its `skip_line`)
      says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day
@@ -45,9 +47,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (by its `kind`) of the case; `guided_without_links` at `visits[i].request` when `guided` is true and no request
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
      but has no `trade` supply naming the visit's villager. Then, per `on_outcome` entry in data order:
-     `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` when it names `hands_over` but the visit has no
+     `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
-     when it names `promised` but no `hands_over` (the line could never be said).
+     when it names `promised` but neither `hands_over` nor `works` (the line could never be said).
   4. Recipes. `missing_unchanged` at `recipes[i].unchanged` when an input is a `kept` ingredient and the recipe has no
      `unchanged` line.
   5. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail
@@ -58,7 +60,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
 
-The shipped data in `data/` is day one and the rest of week one as far as the story bible places it; each entry's
+The shipped data in `data/` is week one as far as the story bible places it and Wat's first visit; each entry's
 `source` says whether the bible gives it or it is a draft to review.
 """
 

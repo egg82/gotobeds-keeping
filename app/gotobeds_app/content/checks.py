@@ -21,6 +21,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     lines = {x.id for x in content.lines}
     ingredients = {x.id for x in content.ingredients}
     remedies = {x.id for x in content.remedies}
+    rings = {x.id for x in content.rings}
     events = {e.id for e in calendar.events}
     for i, line in enumerate(content.lines):
         if line.speaker != "shop" and line.speaker not in villagers:
@@ -43,6 +44,9 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.hands_over is not None and r.hands_over not in remedies)
         yield from (Problem(f"{w}.on_outcome.{k}.promised", "unknown_id") for k, r in v.on_outcome.items()
                     if r.promised is not None and r.promised not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
+                    if r.works is not None and r.works not in rings)
+        yield from (Problem(f"{w}.hangs[{j}]", "unknown_id") for j, x in enumerate(v.hangs) if x not in rings)
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     for i, s in enumerate(content.scenes):
@@ -55,6 +59,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"{w}.makes", "unknown_id")
         if r.unchanged is not None and r.unchanged not in lines:
             yield Problem(f"{w}.unchanged", "unknown_id")
+    yield from (Problem(f"rings[{i}].villager", "unknown_id") for i, r in enumerate(content.rings) if r.villager not in villagers)
     for i, d in enumerate(content.days.played):
         if d.skip_line is not None and d.skip_line not in lines:
             yield Problem(f"days.played[{i}].skip_line", "unknown_id")
@@ -112,9 +117,10 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             if ing is not None and not any(s.kind == "trade" and s.ref == v.villager for s in ing.supplies):
                 yield Problem(f"{w}.offers[{j}]", "not_offered_by")
         for k, r in v.on_outcome.items():
-            if r.hands_over is not None and v.due_in_days is None:
-                yield Problem(f"{w}.on_outcome.{k}.hands_over", "owes_without_due")
-            if r.promised is not None and r.hands_over is None:
+            for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
+                if owed is not None and v.due_in_days is None:
+                    yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
+            if r.promised is not None and r.hands_over is None and r.works is None:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
 
 

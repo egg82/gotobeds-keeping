@@ -11,10 +11,13 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
     Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
     HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`visits.py`).
+    Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
+                 `charms[i]` at place i, and tie it off (`back_room/night.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
 from dataclasses import dataclass
+from typing import TypeGuard
 
 from .errors import Refused
 
@@ -61,7 +64,13 @@ class HandOver:
     visit: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver
+@dataclass(frozen=True)
+class Thread:
+    visit: str
+    charms: tuple[str, ...]
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread
 type Payload = dict[str, object]
 
 
@@ -83,6 +92,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "make", {"recipe": recipe}
         case HandOver(visit=visit):
             return "hand_over", {"visit": visit}
+        case Thread(visit=visit, charms=charms):
+            return "thread", {"visit": visit, "charms": list(charms)}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -97,6 +108,20 @@ def _str(payload: Payload, key: str) -> str:
     if type(value) is not str:
         raise Refused("bad_payload")
     return value
+
+
+def _is_list(x: object) -> TypeGuard[list[object]]:
+    return isinstance(x, list)
+
+
+def _strs(payload: Payload, key: str) -> tuple[str, ...]:
+    value = payload.get(key)
+    if not _is_list(value):
+        raise Refused("bad_payload")
+    out = tuple(x for x in value if type(x) is str)
+    if len(out) != len(value):
+        raise Refused("bad_payload")
+    return out
 
 
 def from_wire(kind: str, payload: Payload) -> Command:
@@ -134,4 +159,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit"}:
             raise Refused("bad_payload")
         return HandOver(_str(payload, "visit"))
+    if kind == "thread":
+        if set(payload) != {"visit", "charms"}:
+            raise Refused("bad_payload")
+        return Thread(_str(payload, "visit"), _strs(payload, "charms"))
     raise Refused("unknown_command")

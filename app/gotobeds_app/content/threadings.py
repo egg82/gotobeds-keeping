@@ -4,7 +4,7 @@ check that every one passes the solver."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
 
-from ..engine import ContentFormatError
+from ..engine import Content, ContentFormatError
 from ..minigames import ring
 from .checks import Problem
 
@@ -28,6 +28,12 @@ def threadings_from_data(data: Any) -> dict[str, ring.Case]:
             raise ContentFormatError(f"threadings[{i}].id", "duplicate_id")
         out[case.id] = case
     return out
+
+
+def check_rings(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:
+    """`unknown_id` at `rings[i].threading` for each ring whose threading case is not in `threadings`."""
+    return tuple(Problem(f"rings[{i}].threading", "unknown_id")
+                 for i, r in enumerate(content.rings) if r.threading not in threadings)
 
 
 def check_threadings(threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:

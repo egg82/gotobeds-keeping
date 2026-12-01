@@ -1,0 +1,43 @@
+"""Each patron's trust in the shopkeeper (docs/systems.md, "Patrons"; docs/decisions.md, "Per-patron trust, no global
+meter"). Only a villager whose `role` is `"patron"` keeps trust; anyone else's visits move nothing.
+
+Trust moves when a patron's visit ends, by what the work met (`Reply.meets`): concluding it, by a serve that needs no
+further work, a hand-over or a threading, keeps the promise and adds `TRUST_FOR[meets]`, so fixing the real problem,
+said aloud in the reply, earns more than doing what was asked. A promise broken (an owed commission lapsing on its due
+day) adds `BROKEN_PROMISE`. A visit let go unserved was never promised, so its lapse moves nothing: neglect changes
+what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested."""
+
+from dataclasses import replace
+
+from ..content import Visit
+from ..state import State
+from ..world import World
+
+TRUST_FOR: dict[str, int] = {"real_problem": 2, "request": 1, "neither": 0}
+BROKEN_PROMISE = -1
+
+
+def trust(state: State, villager: str) -> int:
+    return dict(state.trust).get(villager, 0)
+
+
+def _patron(world: World, villager: str) -> bool:
+    return any(v.id == villager and v.role == "patron" for v in world.content.villagers)
+
+
+def _move(state: State, world: World, villager: str, by: int) -> State:
+    if by == 0 or not _patron(world, villager):
+        return state
+    counts = dict(state.trust)
+    counts[villager] = counts.get(villager, 0) + by
+    return replace(state, trust=tuple(sorted(counts.items())))
+
+
+def kept(state: State, world: World, visit: Visit, meets: str) -> State:
+    """`state` after `visit` concluded with work that met `meets`."""
+    return _move(state, world, visit.villager, TRUST_FOR[meets])
+
+
+def broken(state: State, world: World, visit: Visit) -> State:
+    """`state` after the work promised to `visit` lapsed undone."""
+    return _move(state, world, visit.villager, BROKEN_PROMISE)

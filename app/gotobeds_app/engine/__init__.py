@@ -98,25 +98,41 @@ whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes
 `HandOver(visit)` later takes that remedy from stock and concludes it (`visits.py`; `owed(state, visit)`).
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
 `makeable(state, world)`). Wire forms: `("make", {"recipe": str})`, `("hand_over", {"visit": str})`.
+
+# The back room, costs and trust
+
+Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due)`),
+and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A serve whose reply names
+`works` leaves the visit owed a threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing
+the ring's case as the world's `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its
+price and refusal). Each keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and
+`walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
+(`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
+or a promise to them lapses (`standing/patrons.py`). Wire form: `("thread", {"visit": str, "charms": [str, ...]})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
-from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Trade, Wait, WaitFor, from_wire, to_wire
+from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS
+from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Scene, Span, Supply,
-    Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data, recipe_from_data,
-    remedy_from_data, scene_from_data, villager_from_data, visit_from_data,
+    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Piece, PlayedDay, Recipe, Reply, Ring, Scene, Span,
+    Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    recipe_from_data, remedy_from_data, ring_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
+from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
+from .back_room.wall import is_due
+from .standing.costs import YEARS_LIMIT, keeping_price, walked_into_marsh, years_spent
+from .standing.patrons import BROKEN_PROMISE, TRUST_FOR, trust
 from .make import COUNTER_SLOTS, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
-from .state import Open, State
+from .state import Hung, Open, State
 from .visits import TRADE_HOURS, counter, owed
-from .world import NO_CONTENT, Diagnosis, World
+from .world import NO_CONTENT, Diagnosis, Keeping, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
@@ -128,4 +144,7 @@ __all__ = [
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
+    "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
+    "years_spent",
 ]

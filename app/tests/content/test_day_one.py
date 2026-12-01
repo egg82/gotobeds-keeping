@@ -19,11 +19,12 @@ LIB = load_content()
 
 
 def raw() -> dict[str, Any]:
-    return {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in (*engine.CONTENT_KINDS, "cases", "threadings")}
+    kinds = (*engine.CONTENT_KINDS, *engine.OPTIONAL_CONTENT_KINDS, "cases", "threadings")
+    return {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in kinds}
 
 
 def problems(data: dict[str, Any]) -> list[tuple[str, str]]:
-    content = engine.content_from_data({k: data[k] for k in engine.CONTENT_KINDS})
+    content = engine.content_from_data({k: data[k] for k in (*engine.CONTENT_KINDS, *engine.OPTIONAL_CONTENT_KINDS)})
     return [(p.where, p.reason) for p in check_content(content, load_calendar(), cases_from_data(data["cases"]))]
 
 
@@ -77,8 +78,8 @@ def test_the_yawn_is_in_the_text_and_the_portrait_at_once() -> None:
 
 
 def test_week_one_ends_with_the_walk_on_a_clear_morning_and_an_arc() -> None:
-    last = LIB.content.days.played[-1]
-    assert (last.day, last.beats[engine.Slot.MORNING], last.ends_arc) == (7, ("walk_to_third_post",), True)
+    [last] = [d for d in LIB.content.days.played if d.day <= 7 and d.ends_arc]
+    assert (last.day, last.beats[engine.Slot.MORNING]) == (7, ("walk_to_third_post",))
 
 
 def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:

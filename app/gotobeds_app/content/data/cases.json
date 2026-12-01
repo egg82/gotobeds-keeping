@@ -20,5 +20,27 @@
     ],
     "treats": {"gran_tired": ["tonic"], "gran_low": ["cordial"], "bryony_sleepless": ["sleep_tea"]},
     "truth": {"gran_opinions": "yes", "bryony_yawning": "yes"}
+  },
+  {
+    "id": "wat_kit_keeping",
+    "features": [
+      {"id": "knot_tight", "name": "The knot's tight"},
+      {"id": "kit_wants_out", "name": "Kit wants it to stop"}
+    ],
+    "conditions": [
+      {"id": "keeping_slack", "name": "The keeping's slipping", "ends": "Renew it before it gives.",
+       "has": {"knot_tight": "no", "kit_wants_out": "either"}},
+      {"id": "keeping_holds", "name": "It holds till Michaelmas", "ends": "Leave it. Tell him it isn't due.",
+       "has": {"knot_tight": "yes", "kit_wants_out": "no"}},
+      {"id": "kit_asking", "name": "Kit's asking to grow", "ends": "Leave it, and tell Wat what the boy wants.",
+       "has": {"knot_tight": "yes", "kit_wants_out": "yes"}}
+    ],
+    "remedies": [
+      {"id": "renew", "name": "Renew the keeping", "outcome": "wat_renew"},
+      {"id": "not_due", "name": "Tell him it isn't due", "outcome": "wat_not_due"},
+      {"id": "tell_kit", "name": "Tell him what Kit wants", "outcome": "wat_told"}
+    ],
+    "treats": {"keeping_slack": ["renew"], "keeping_holds": ["not_due"], "kit_asking": ["tell_kit"]},
+    "truth": {"knot_tight": "yes", "kit_wants_out": "yes"}
   }
 ]

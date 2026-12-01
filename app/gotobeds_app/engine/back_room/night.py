@@ -1,0 +1,85 @@
+"""The night's work in the back room (docs/decisions.md, "Time is spent, never raced" and "What the workings cost, and
+why each cost bites"): a commission owed a threading (`Open.works`) is done by threading its ring at night, which takes
+the whole night and costs the next keeping's price in years.
+
+`Thread(visit, charms)`: refusals, in order: `no_night_work` (no commission for `visit` is owed a threading),
+`not_night` (it is not the night slot), then as a `Wait` of `NIGHT_WORK_HOURS` would be (`slot_closed`,
+`not_enough_hours`), then the ring's own codes (`world.World`'s `Keeping.tie`; `slack` when the ring does not hold, so
+the player tries again for nothing). When the ring holds: the night's hours are spent, one keeping is paid for at
+`keeping_price` (`standing/costs.py`), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
+recording the ring's `outcome` id as the visit's result, and the patron's trust moves by what the promise met
+(`standing/patrons.py`).
+
+`night_work(state, world)` lists every commission owed a threading, in ledger order, with what threading it would
+cost and why `Thread` would be refused before the ring is read (None when it would be accepted given a ring that
+holds). It is the listing the page offers, and what it shows is what `Thread` does."""
+
+from dataclasses import dataclass, replace
+
+from ..commands import Thread
+from ..day import SLOT_HOURS, Slot
+from ..errors import Refused
+from ..slots import spend
+from ..standing.costs import keeping_price, pay_keeping
+from ..standing.patrons import kept
+from ..state import Open, State
+from ..visits import visit_of
+from ..world import World
+from .wall import renew, ring_of
+
+NIGHT_WORK_HOURS = SLOT_HOURS[Slot.NIGHT]
+"""A threading takes the whole night: one working a night."""
+
+
+@dataclass(frozen=True)
+class NightWork:
+    visit: str
+    ring: str
+    threading: str
+    """The ring threading case to play."""
+    due: int
+    hours: int
+    years: int
+    """What tying it off costs: the next keeping's price."""
+    refused: str | None
+    """Why `Thread` would be refused before the ring is read, or None."""
+
+
+def _owed_threading(state: State, visit: str) -> Open | None:
+    return next((o for o in state.ledger if o.visit == visit and o.works is not None), None)
+
+
+def _start(state: State, world: World, visit: str) -> tuple[Open, State]:
+    """The commission and `state` with the night's hours spent, or Refused before the ring is read."""
+    entry = _owed_threading(state, visit)
+    if entry is None:
+        raise Refused("no_night_work")
+    if state.slot is not Slot.NIGHT:
+        raise Refused("not_night")
+    return entry, spend(state, world.calendar, NIGHT_WORK_HOURS)
+
+
+def _refusal(state: State, world: World, visit: str) -> str | None:
+    try:
+        _start(state, world, visit)
+    except Refused as refused:
+        return refused.reason
+    return None
+
+
+def night_work(state: State, world: World) -> tuple[NightWork, ...]:
+    return tuple(NightWork(o.visit, o.works, ring_of(world, o.works).threading, o.due, NIGHT_WORK_HOURS,
+                           keeping_price(state), _refusal(state, world, o.visit))
+                 for o in state.ledger if o.works is not None)
+
+
+def thread(state: State, world: World, command: Thread) -> State:
+    entry, after = _start(state, world, command.visit)
+    ring = ring_of(world, entry.works or "")
+    outcome = world.keepings[ring.threading].tie(command.charms)
+    after = renew(pay_keeping(after), world, ring.id)
+    visit = visit_of(world, entry.visit)
+    if visit is not None and entry.outcome is not None:
+        after = kept(after, world, visit, visit.on_outcome[entry.outcome].meets)
+    return replace(after, ledger=tuple(o for o in after.ledger if o is not entry),
+                   results=(*after.results, (entry.visit, outcome)))
