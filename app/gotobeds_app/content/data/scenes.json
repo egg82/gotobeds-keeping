@@ -1,6 +1,6 @@
 [
   {"id": "walk_to_third_post", "cast": ["bryony"], "source": "design", "lines": ["walk_clear", "walk_window", "walk_shallows", "walk_ebba", "walk_hand", "walk_cold", "bryony_wades_in", "bryony_never_asked"]},
-  {"id": "wilf_eel_dare", "cast": ["wilf"], "lines": ["wilf_dare", "wilf_dare_lost"], "source": "bible"},
+  {"id": "wilf_eel_dare", "cast": ["wilf"], "lines": ["wilf_dare_bottle", "wilf_dare", "wilf_dare_drops", "wilf_dare_lost"], "source": "bible"},
   {"id": "sleep_tea_label", "cast": [], "lines": ["sleep_tea_label", "sleep_tea_recipe"], "guides_make": "sleep_tea", "source": "design"},
   {"id": "bryony_back_for_tea", "cast": ["bryony"], "lines": ["bryony_back_on_step"], "when": {"beat": "bryony_gran_tired", "is": ["owed"]}, "source": "design"},
   {"id": "salt_jar_empty", "cast": ["wilf"], "lines": ["salt_jar_empty"], "when": {"beat": "wilf_eels", "is": ["traded"]}, "offers_wait": "carter", "source": "design"},
