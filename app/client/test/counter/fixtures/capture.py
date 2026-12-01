@@ -178,9 +178,9 @@ save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-previe
 
 def at_bryony_with_tea():
     """Day 4's morning with Bryony's visit at the counter, a sleep tea held to pay her with: two teas made on day one
-    (the second from the herb bed's valerian), one handed over."""
+    (the second from the herb bed's valerian, made once the afternoon's hours are spent), one handed over."""
     s = play(SLEEP_TEA, END, ('make', {'recipe': 'sleep_tea'}), ('source', {'sourcing': 'herb_bed'}),
-             ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'}))
+             ('hand_over', {'visit': 'bryony_gran_tired'}), END, END, ('make', {'recipe': 'sleep_tea'}))
     return ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
 
 

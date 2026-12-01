@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 123,
+  "save_id": 42,
   "commands": 5,
   "day": 2,
   "month": 2,
@@ -147,7 +147,7 @@
       "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
      ],
      "ebba": [
-      "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
+      "Josiah, for his back when the salt sacks have strained it. Warm it in your hands before you rub it in."
      ]
     }
    ],
@@ -228,7 +228,7 @@
       "count": 1
      }
     ],
-    "hours": 1
+    "hours": 2
    }
   ],
   "sourcing": [],
