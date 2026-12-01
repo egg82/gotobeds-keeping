@@ -54,7 +54,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   expected visitors true on every certain day. A `when` on `trust` is checked in the same walk, before any of the
   above: `unknown_id` at `<entry>.when.trust` for no villager, `not_patron` there for a villager whose `role` is not
   `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
-  `unsettled_state` there for every band (trust can still move into or out of it, so the calendar could be wrong).
+  `unsettled_state` there for every band unless nothing can move that patron's trust by then (every placed visit
+  before it that can has settled more than `engine.CERTAIN_DAYS` before its day; else the calendar could be wrong).
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
   A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, `unknown_state` for a state not

@@ -75,9 +75,24 @@ def check_whens(content: Content, threadings: Mapping[str, ring.Case],
     return tuple(_whens(content, threadings, unthreadings or {}, callings or {}))
 
 
-def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
-    """A `when` on a patron's trust. A band is never settled (trust can still rise into one), so a visit may not wait on
-    one: the calendar would show it coming, or not, and be wrong."""
+def trust_settled(content: Content, patron: str, beat: str) -> bool:
+    """Nothing can move `patron`'s trust once the calendar could first show `beat`: every placed visit before it that can
+    (the patron's own, or one whose reply `credits` them) has settled more than `engine.CERTAIN_DAYS` before its day."""
+    days = placed_days(content)
+    if beat not in days:
+        return False
+    for v in content.visits:
+        moves = v.villager == patron or any(r.credits == patron for r in v.on_outcome.values())
+        if v.id != beat and moves and days.get(v.id, days[beat] + 1) <= days[beat] \
+                and days[beat] <= last_open(content, v.id, days[v.id]) + CERTAIN_DAYS:
+            return False
+    return True
+
+
+def trust_when(content: Content, where: str, when: When, beat: str | None) -> Iterator[Problem]:
+    """A `when` on a patron's trust; `beat` is the visit that waits on it, or None for anything else. A band is not
+    settled while trust can still move into or out of it, so a visit may wait on one only once `trust_settled`: else the
+    calendar would show it coming, or not, and be wrong."""
     role = next((v.role for v in content.villagers if v.id == when.trust), None)
     if role is None:
         yield Problem(f"{where}.trust", "unknown_id")
@@ -86,7 +101,7 @@ def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
     for j, x in enumerate(when.states):
         if x not in BANDS:
             yield Problem(f"{where}.is[{j}]", "unknown_state")
-        elif is_visit:
+        elif beat is not None and not trust_settled(content, when.trust or "", beat):
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
@@ -140,7 +155,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
     for w, beat, when, is_visit in gated:
         for at, c in conditions(when, f"{w}.when"):
             if c.trust is not None:
-                yield from trust_when(content, at, c, is_visit)
+                yield from trust_when(content, at, c, beat if is_visit else None)
             if c.hold is not None:
                 yield from hold_when(at, c, is_visit)
             if c.asked is not None:

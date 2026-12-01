@@ -1,7 +1,7 @@
 """A `when` on a patron's trust (`engine/content/__init__.py`, the scene format; `content/__init__.py`, `check_whens`):
 the beat comes only while that patron's trust stands in a band it names; a `when` names a beat or a patron, never both;
-and the load checks name a patron that is not one, a band that does not exist, and a visit waiting on a band, which
-the calendar could not show truly."""
+and the load checks name a patron that is not one, a band that does not exist, and a visit waiting on a band while
+something can still move that patron's trust, which the calendar could not show truly."""
 from typing import Any
 
 import pytest
@@ -69,3 +69,24 @@ def test_a_visit_may_not_wait_on_a_band() -> None:
     d = data()
     d["visits"][1]["when"] = {"trust": "pat", "is": ["close", "fond"]}
     assert _checked(d) == [("visits[1].when.is[0]", "unsettled_state"), ("visits[1].when.is[1]", "unknown_state")]
+
+
+def _late_gate(day: int, crediting: int | None = None) -> list[tuple[str, str]]:
+    """`reg`'s visit waits on `pat` being close, placed on `day`; `pat`'s own visit stays on day 1 (due day 3), and with
+    `crediting` a third visit on that day credits `pat` with what it meets."""
+    d = data()
+    d["visits"][1]["when"] = {"trust": "pat", "is": ["close"]}
+    d["days"]["played"][0]["morning"] = ["v_pat"]
+    d["days"]["played"].append({"day": day, "morning": ["v_reg"], "afternoon": [], "night": [], "source": "draft"})
+    if crediting is not None:
+        d["visits"].append({**d["visits"][1], "id": "v_cred", "on_outcome": {"o_real": {"meets": "real_problem", "line": "l", "credits": "pat"}}})
+        del d["visits"][2]["when"]
+        d["days"]["played"].insert(1, {"day": crediting, "morning": ["v_cred"], "afternoon": [], "night": [], "source": "draft"})
+    return _checked(d)
+
+
+def test_a_visit_may_wait_on_a_band_once_nothing_can_move_it_before_the_calendar_shows_it() -> None:
+    assert _late_gate(5) == [("visits[1].when.is[0]", "unsettled_state")]
+    assert _late_gate(6) == []
+    assert _late_gate(9, crediting=5) == [("visits[1].when.is[0]", "unsettled_state")]
+    assert _late_gate(9, crediting=4) == []
