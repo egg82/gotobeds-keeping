@@ -5,6 +5,12 @@ import type { components } from '../generated/schema';
 export type Health = components['schemas']['Health'];
 export type SaveInfo = components['schemas']['SaveInfo'];
 export type StateView = components['schemas']['StateView'];
+export type CounterView = components['schemas']['CounterView'];
+export type LineView = components['schemas']['LineView'];
+export type PersonView = components['schemas']['PersonView'];
+export type DayView = components['schemas']['DayView'];
+export type LedgerView = components['schemas']['LedgerView'];
+export type CommandResult = components['schemas']['CommandResult'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome. */
 export type Answer<T> = { ok: true; value: T } | { ok: false };
@@ -33,4 +39,37 @@ export function createSave(fetcher: typeof fetch = fetch): Promise<Answer<SaveIn
 
 export function getState(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<StateView>> {
   return call(fetcher, `/api/saves/${saveId}/state`);
+}
+
+/** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */
+export type Outcome =
+  | { kind: 'played'; result: CommandResult }
+  | { kind: 'stale' }
+  | { kind: 'refused'; code: string }
+  | { kind: 'down' };
+
+async function errorCode(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { error?: unknown };
+    return typeof body.error === 'string' ? body.error : 'bad_request';
+  } catch {
+    return 'bad_request';
+  }
+}
+
+export async function postCommand(
+  saveId: number, after: number, kind: string, payload: Record<string, string>, fetcher: typeof fetch = fetch,
+): Promise<Outcome> {
+  try {
+    const response = await fetcher(`/api/saves/${saveId}/commands`, {
+      method: 'POST', cache: 'no-store', credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' }, body: JSON.stringify({ after, kind, payload }),
+    });
+    if (response.ok) return { kind: 'played', result: (await response.json()) as CommandResult };
+    if (response.status === 409) return { kind: 'stale' };
+    if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
+    return { kind: 'down' };
+  } catch {
+    return { kind: 'down' };
+  }
 }

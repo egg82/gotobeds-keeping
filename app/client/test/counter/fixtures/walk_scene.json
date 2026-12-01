@@ -1,0 +1,187 @@
+{
+ "save_id": 45,
+ "commands": 21,
+ "day": 7,
+ "month": 2,
+ "day_of_month": 8,
+ "weekday": "sunday",
+ "feast": null,
+ "village_names": [],
+ "moon": "waning_gibbous",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "walk_to_third_post",
+  "kind": "scene",
+  "who": [
+   {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  ],
+  "lines": [
+   {
+    "id": "walk_clear",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "No fog this morning. You can see the posts all the way out.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "walk_window",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Someone at the window. By the time the door's open, she's out at the first post.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "walk_shallows",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "Past the third post they stand in the shallows, as far out as you can see. Not one breath shows.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "walk_ebba",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "Ebba's at the end, in the apron she wore for the jars.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "walk_hand",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Her hand is cold. She doesn't come.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "walk_cold",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "The cold is in your fingers now. Then your wrist.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "bryony_wades_in",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "cross",
+    "spans": [
+     {
+      "text": "Give me your hand. No. Mine.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "bryony_never_asked",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "Never asked, never owed.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "case": null,
+  "guided": null,
+  "trade": null
+ },
+ "ledger": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": []
+   }
+  }
+ ]
+}

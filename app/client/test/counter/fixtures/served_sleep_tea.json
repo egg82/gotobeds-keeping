@@ -1,0 +1,120 @@
+{
+ "state": {
+  "save_id": 5,
+  "commands": 1,
+  "day": 1,
+  "month": 2,
+  "day_of_month": 2,
+  "weekday": "monday",
+  "feast": {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "hour": null
+  },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 4,
+  "counter": {
+   "beat": "wilf_eels",
+   "kind": "trade",
+   "who": [
+    {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": null
+    }
+   ],
+   "lines": [
+    {
+     "id": "wilf_eels_on_step",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "glad",
+     "spans": [
+      {
+       "text": "Got you eels. Pail's on the step.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "wilf_eels_cold",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "From my trap by Thew's. They come up cold. Won't die, neither.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "wilf_wants_salve",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Swap you for some salve? The reeds have cut me up.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": null,
+   "guided": null,
+   "trade": {
+    "offers": [
+     {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": null
+     }
+    ],
+    "wants": [
+     {
+      "id": "reed_salve",
+      "name": "Salve for reed cuts"
+     }
+    ],
+    "hours": 1
+   }
+  },
+  "ledger": []
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "bryony_takes_sleep_tea",
+   "speaker": {
+    "kind": "villager",
+    "id": "bryony",
+    "name": "Bryony Teale"
+   },
+   "mood": "sheepish",
+   "spans": [
+    {
+     "text": "Me? Oh. Don't tell Gran.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "meets": "real_problem"
+}

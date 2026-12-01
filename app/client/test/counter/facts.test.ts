@@ -14,7 +14,7 @@ assert.deepEqual(counter.day.villageNames, ['Carter']);
 assert.equal(counter.day.feast, 'Candlemas');
 assert.equal(counter.day.moon, 'Waning gibbous');
 assert.equal(counter.slot.label, 'Morning');
-assert.equal(counter.visitor, null, 'the API has no visits yet');
+assert.equal(counter.visit, null, 'no beat at the counter is drawn as an empty counter');
 assert.deepEqual(counter.supply, [], 'the API has no supply calendar yet');
 
 const bare = counterFrom({ ...base, feast: null, village_names: [], moon: null });

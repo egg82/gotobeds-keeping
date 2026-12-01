@@ -1,8 +1,10 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
-import type { StateView } from '../api';
+import type { CounterView, DayView, LedgerView, StateView } from '../api';
 
 const SLOTS: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const MOONS: Record<string, string> = {
   new: 'New moon',
@@ -37,19 +39,17 @@ export interface SupplyDay {
   items: string[];
 }
 
-export interface Visitor {
-  id: string;
-  name: string;
-  /** The portrait's cut name under faces/. */
-  face: string;
-}
-
-/** Everything the counter screen draws. `visitor` and `supply` are filled once the API carries them. */
+/** Everything the counter screen draws. `supply` stays empty until the API carries a supply calendar. */
 export interface Counter {
   saveId: number;
+  /** The save's command count: the `after` of the next command. */
+  commands: number;
   day: DayFacts;
   slot: SlotFacts;
-  visitor: Visitor | null;
+  /** The beat at the counter, null when the slot's beats are all behind. */
+  visit: CounterView | null;
+  /** Open commissions, in the API's order. */
+  ledger: LedgerView[];
   supply: SupplyDay[];
 }
 
@@ -60,6 +60,7 @@ function capitalise(word: string): string {
 export function counterFrom(state: StateView): Counter {
   return {
     saveId: state.save_id,
+    commands: state.commands,
     day: {
       weekday: capitalise(state.weekday),
       villageNames: state.village_names,
@@ -72,9 +73,15 @@ export function counterFrom(state: StateView): Counter {
       closed: state.slot_closed,
       hoursLeft: state.hours_left,
     },
-    visitor: null,
+    visit: state.counter,
+    ledger: state.ledger,
     supply: [],
   };
+}
+
+/** "Saturday 14 February": a day's weekday, date and month, never a year or a count of days. */
+export function dayText(day: DayView): string {
+  return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
 }
 
 /** "4 hours left", or "Closed" for a slot the calendar closes (it has no hours). */

@@ -1,19 +1,34 @@
-// The customer at the counter, drawn large. No visits exist yet, so the portrait is an empty frame of the same size:
-// when a visitor arrives from state the layout does not move.
+// The customer at the counter, drawn large in a fixed frame so the layout never moves between visitors. A person with
+// no portrait, or whose portrait is not on the assets volume, is an empty box: the page never draws a face itself.
+import type { PersonView } from '../api';
 import { el } from './dom';
 import { sprite } from './art';
-import type { Visitor } from './facts';
 
-export function drawPortrait(doc: Document, visitor: Visitor | null): HTMLElement {
-  const frame = el(doc, 'div', visitor === null ? 'portrait empty' : 'portrait');
-  if (visitor === null) {
+/** Portrait beats the page knows how to show, keyed on a span's `cue` field. Unknown cues show nothing. */
+const CUES = new Set(['yawn']);
+
+/** The class that plays a cue on the portrait, or null for a cue the page does not know. */
+export function cueClass(cue: string | null): string | null {
+  return cue !== null && CUES.has(cue) ? `cue-${cue}` : null;
+}
+
+export function drawPortrait(doc: Document, person: PersonView | null, cue: string | null = null): HTMLElement {
+  const frame = el(doc, 'div', 'portrait');
+  const beat = cueClass(cue);
+  if (person === null || person.portrait === null) {
+    frame.classList.add('empty');
     frame.setAttribute('aria-hidden', 'true');
     frame.append(el(doc, 'span', 'sprite face-box'));
     return frame;
   }
-  const face = sprite(doc, 'faces', visitor.face, 'face');
+  const face = sprite(doc, 'faces', person.portrait, 'face');
+  face.style.width = face.style.height = 'calc(48px * var(--u))'; // every face sits in the same box, whatever its cut size
   face.setAttribute('role', 'img');
-  face.setAttribute('aria-label', visitor.name);
+  face.setAttribute('aria-label', person.name);
+  if (beat !== null) {
+    face.classList.add(beat);
+    frame.dataset['cue'] = cue ?? '';
+  }
   frame.append(face);
   return frame;
 }

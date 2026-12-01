@@ -1,0 +1,64 @@
+/* The visitor at the counter: the talk slip, the ledger notes, the choices and the card beside them. Palette and the
+   art-pixel unit (--px) are counter.css's; this file only adds to it. */
+.band-top {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "win portrait talk" "plaque portrait talk" "notes portrait talk";
+}
+[data-layout="tall"] .band-top {
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "portrait plaque win" "talk talk talk" "notes notes notes";
+}
+
+/* Talk slip: one line at a time; the box keeps its height so going on never moves what is below. */
+.slip { display: flex; flex-direction: column; padding: .55em .8em .35em; min-height: 11em; }
+[data-layout="tall"] .slip { min-height: 10em; }
+.slip .who { display: block; font-weight: 400; font-size: .85em; letter-spacing: .04em; color: var(--g4); }
+.slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px)); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
+.slip.narration .line { color: var(--g3); }
+.slip .foot { margin-top: auto; padding-top: .4em; display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+.slip .go { margin-left: auto; font-size: 1.1em; min-height: 2.8em; }
+.pips { display: inline-flex; gap: calc(var(--u) * 1px); }
+.pips i { width: calc(var(--u) * 2px); height: calc(var(--u) * 2px); background: var(--g6); }
+.pips i.on { background: var(--g2); }
+/* A span that points at diagnosis pieces: underlined in the amber used for the page's other markers. */
+.slip mark.linked {
+  background: none; color: inherit; text-decoration: underline dotted #8a5a12;
+  text-decoration-thickness: max(2px, calc(var(--u) * .4px)); text-underline-offset: .2em;
+}
+
+/* The portrait's beat: a nod of two art pixels, the frame cropping the chin, so the pixels stay whole. */
+.face.cue-yawn { animation: yawn 1.6s steps(8) 1; }
+@keyframes yawn { 20%, 75% { transform: translateY(calc(var(--u) * 2px)); } }
+.face img { object-fit: contain; object-position: 50% 100%; }
+
+/* The ledger: notes pinned to the wall under the day's label. */
+.ledger { grid-area: notes; list-style: none; margin: 0; padding: calc(var(--u) * 2px) 0 0; display: flex; flex-wrap: wrap;
+  gap: calc(var(--u) * 4px) calc(var(--u) * 3px); align-content: start; align-self: start; min-width: 0; }
+.note { position: relative; display: grid; gap: .1em; padding: calc(var(--u) * 2px + .35em) .7em .4em; min-width: 0; max-width: 100%;
+  background: var(--g7); color: var(--g1); border: var(--px) solid var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g6); }
+.note::before { content: ""; position: absolute; top: calc(var(--u) * -2px); left: calc(var(--u) * 3px);
+  width: calc(var(--u) * 3px); height: calc(var(--u) * 3px); background: var(--amb); border: var(--px) solid var(--g0); }
+.note .who { font-weight: 400; overflow-wrap: anywhere; }
+.note .due { font-size: .85em; color: var(--g3); }
+
+/* Counter top: the choices at the left, then the card they act on. */
+.choices { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 2px); width: 13em; flex: none; align-self: stretch; }
+.choices .obj { width: 100%; min-height: 2.8em; font-size: 1.1em; }
+.shop-line { margin: 0; padding: .35em .6em; background: rgba(17, 23, 21, .8); border-left: calc(var(--u) * 1px) solid var(--amb); color: var(--g8); }
+.obj[aria-disabled="true"], .obj:disabled { opacity: .5; cursor: default; box-shadow: inset 0 0 0 var(--px) var(--g4); }
+.case-slot { color: var(--g1); }
+.trade-card, .diagnosis-slot { height: auto; min-height: 4em; padding: .45em .7em; display: grid; gap: .2em; align-content: center; text-align: left; font: inherit; }
+.diagnosis-slot { border-style: dashed; cursor: default; opacity: .85; }
+.trade-card .pair { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .4em; align-items: center; }
+.trade-card .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
+.case-slot .k { color: var(--g4); font-size: .85em; }
+.case-slot .item { display: inline-flex; align-items: center; gap: .3em; }
+.trade-card .cost { font-weight: 400; color: #7a4d0b; }
+
+[data-layout="tall"] .choices { width: auto; flex: 1 1 9.5em; }
+[data-layout="tall"] .choices .obj { font-size: 1em; }
+[data-layout="tall"] .case-slot { flex: 1 1 10em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .face.cue-yawn { animation: none; transform: translateY(calc(var(--u) * 2px)); }
+}

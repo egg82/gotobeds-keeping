@@ -1,0 +1,131 @@
+{
+ "save_id": 4,
+ "commands": 0,
+ "day": 1,
+ "month": 2,
+ "day_of_month": 2,
+ "weekday": "monday",
+ "feast": {
+  "id": "candlemas",
+  "name": "Candlemas",
+  "hour": null
+ },
+ "village_names": [],
+ "moon": "waning_gibbous",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "bryony_gran_tired",
+  "kind": "diagnosis",
+  "who": [
+   {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  ],
+  "lines": [
+   {
+    "id": "bryony_asks_for_gran",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "sheepish",
+    "spans": [
+     {
+      "text": "Something ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "for Gran",
+      "points_at": [
+       {
+        "kind": "condition",
+        "id": "gran_tired"
+       },
+       {
+        "kind": "condition",
+        "id": "gran_low"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ". She's getting... ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "sorry",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "bryony_yawning"
+       }
+      ],
+      "cue": "yawn"
+     },
+     {
+      "text": ". She's ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "getting tired",
+      "points_at": [
+       {
+        "kind": "condition",
+        "id": "gran_tired"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ".",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   {
+    "id": "bryony_gran_sharp",
+    "speaker": {
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "She's ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "still got an opinion on everything",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "gran_opinions"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ", mind.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
+  ],
+  "case": "bryony_gran_tired",
+  "guided": true,
+  "trade": null
+ },
+ "ledger": []
+}
