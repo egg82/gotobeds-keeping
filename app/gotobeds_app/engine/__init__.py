@@ -83,12 +83,12 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 `Diagnosis`, which `gotobeds_app.content` builds) where the
 sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
-commands `Next`, `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
+commands `Next`, `Decline` (`counter/decline.py`), `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
 deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. A visit or scene whose `when`
 does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
 (`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
-`("next", {})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
+`("next", {})`, `("decline", {"visit": str})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
 `from_wire` refusing them as it refuses the others.
 
 # Stock, and making
@@ -176,8 +176,7 @@ from (`supply/schedule.py`).
 comes, or while its forager's visit is at the counter, for its stated hours, paid in kind with one of its `wants`
 (`supply/source.py`: its refusals, `offers(state, world)` with each one's price and refusal, `sourceable(state,
 world)`, and `stops`, which keeps a slot from passing). What a forager brings is `State.coming` until it arrives at
-dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing":
-str})`.
+dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing": str})`.
 
 # The grimoire
 
@@ -214,7 +213,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
+    Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
@@ -264,6 +263,7 @@ from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.idle import IDLE_HOURS, Sit, idles, vignette
+from .counter.decline import DECLINED, is_offer
 from .slots import enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
@@ -296,5 +296,5 @@ __all__ = [
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette", "Decline", "DECLINED", "is_offer",
 ]

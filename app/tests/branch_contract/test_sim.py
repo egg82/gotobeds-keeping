@@ -55,7 +55,21 @@ def test_the_assessor_scenes_are_named_not_checked():
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 
-@pytest.mark.parametrize(("beat", "state"), sorted(_named()))
+ECHO = "echo_bryony_tom_cough"
+"""The one decline steered per PR, the cheapest: the loader already proves each offer has its echo
+(`check_echoes`), and the nightly simulator steers every `"declined"` branch (`sim/main.py`, `check_branches`)."""
+
+
+def _per_pr() -> list[tuple[str, str]]:
+    return sorted((b, x) for b, x in _named() if x != "declined" or b == ECHO)
+
+
+def test_the_per_pr_sweep_keeps_one_decline():
+    assert [b for b, x in _per_pr() if x == "declined"] == [ECHO]
+    assert sum(x == "declined" for _, x in _named()) > 1
+
+
+@pytest.mark.parametrize(("beat", "state"), _per_pr())
 def test_every_shipped_branch_comes_with_nothing_broken(beat: str, state: str):
     branches = check_branches(library(), frozenset({beat}), frozenset({state}))
     assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())]

@@ -1,4 +1,5 @@
-"""Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused);
+"""Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused,
+declining now and then);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
 needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
 (sourcing an input it can't make it from), serves every commission
@@ -12,7 +13,7 @@ from functools import cache
 from gotobeds_app.content import Library
 from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import (
-    TRADE_HOURS, Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
+    TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
     Thread, Terms, Trade, Unthread, Visit, terms_offered,
     Wait, WaitFor, World, call_work, counter, forget_work, holds_through, makeable, night_work, offers, recipe_for,
     release_work, renewals, sourceable, waitable,
@@ -128,7 +129,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
     targets = serve_targets(state, library, world)
     kinds: dict[str, int] = {"end_slot": 3, "wait": 1, "wait_for": 1, "make": 1, "source": 1}
     if beat is not None:
-        kinds |= {"next": 4, "trade": 2}
+        kinds |= {"next": 4, "trade": 2, "decline": 1}
     if targets:
         kinds["serve"] = 5
     if picks(state, world):
@@ -146,6 +147,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return Next()
         case "trade":
             return Trade(beat or "")
+        case "decline":
+            return Decline(rng.choice([beat or "", *(o.visit for o in state.ledger)]))
         case "serve":
             return rng.choice(list(_answers(library, rng.choice(targets))))
         case "choose":

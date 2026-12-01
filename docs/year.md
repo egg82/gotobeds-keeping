@@ -117,3 +117,46 @@ and a second in autumn, and eases off in April on purpose.
   day 250, and a player on Abner's way spends autumn nights on Ebba's release.
 - **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each costs the next
   morning, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
+
+Offers already overlap where the bible dates them, and every one of them can be turned down
+(`decisions.md`, "Declining is a verb on every offer"):
+
+- Bryony's first visit (days 1 to 13) is still open when her second (days 4 to 7) and Wat's renewal (days 10 to 13)
+  arrive.
+- Bryony asking to keep Gran (days 22 to 29) overlaps Lettice's coat (days 25 to 29).
+- Lettice's son (days 30 to 35) is open when Abner's first releasing arrives (days 31 to 35).
+- In March, Mother Sedge's rings (days 40 to 46, three nights' work) meet Lettice's forgetting (days 41 to 51), with the
+  nine nights between.
+- Gran's undoing (days 80 to 89) and Wat's question about Kit (days 81 to 86) are both releases, each paid with a
+  morning.
+
+No offer was moved for this: the bible fixes the dates above, and nothing in it or the design doc places another.
+
+## Each decline's echo
+
+Each offer has an echo: a scene that comes only when the offer was turned down, placed on a played day after its due
+day (`content/when_checks.py`, `check_echoes`). Echoes ride on days that are already played, never on a day of their own:
+
+| Offer | Echo | Day |
+|---|---|---|
+| `bryony_tom_cough` | `echo_bryony_tom_cough` | 10 |
+| `bryony_gran_tired` | `echo_bryony_gran_tired` | 22 |
+| `lettice_dream` | `echo_lettice_dream`, ahead of her coat | 25 |
+| `lettice_coat`, `lettice_coat_held` | `echo_lettice_coat`, `echo_lettice_coat_held` | 31 |
+| `bryony_keep_gran` | `echo_bryony_keep_gran`, Nan | 31 |
+| `wat_kit_renewal` | `echo_wat_kit_renewal` | 40 |
+| `lettice_son_walks` | `echo_lettice_son_walks`, ahead of her forgetting | 41 |
+| `lettice_forget` | `echo_lettice_forget` | 54 |
+| `bryony_keep_cottage` | `echo_bryony_keep_cottage` | 75 |
+| `wat_sedge_rings` | `echo_wat_sedge_rings` | 81 |
+| `jory_knocks` | `echo_jory_knocks` | 81 |
+| `wat_kit_grow` | `echo_wat_kit_grow` | 89 |
+| `abner_maud_sleep` | `echo_abner_maud_sleep` | 125 |
+| `nan_undo_gran` | `echo_nan_undo_gran` | 125 |
+| `abner_maud_yesterday` | `echo_abner_maud_yesterday` | 176 |
+| `abner_maud_years`, `abner_maud_dropsy` | `echo_abner_maud_years`, `echo_abner_maud_dropsy` | 215 |
+| `wat_teaches_calling` | `echo_wat_teaches_calling`, Josiah | 215 |
+| `wat_kit_cough` | `echo_wat_kit_cough`, Bryony | 276 |
+
+Abner's last visit (`abner_maud_changing` or `abner_maud_water`, due Martinmas) has no played day after it; the endings
+read its decline (#104).

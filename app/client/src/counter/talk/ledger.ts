@@ -1,6 +1,6 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
 // diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
-// handed over in one tap: it costs no hours, so nothing asks first.
+// handed over in one tap, and one it marks `declinable` turned down: neither costs hours, so nothing asks first.
 import type { LedgerView, TermView } from '../../api';
 import { el } from '../dom';
 import { dayText } from '../facts';
@@ -14,6 +14,8 @@ export interface Note {
   owes: string | null;
   due: string;
   hand: { kind: 'hand_over'; payload: { visit: string } } | null;
+  /** Turning it down, while it is not yet promised; null otherwise. */
+  decline: { kind: 'decline'; payload: { visit: string } } | null;
   /** The term asked for the work, paid when it is done; null when none was. */
   asked: string | null;
   /** The terms still to ask, while they are being asked (work promised from the wall, until the slot ends). */
@@ -36,6 +38,7 @@ export function noteOf(entry: LedgerView): Note {
       : entry.forgets !== null ? 'Forgetting owed' : null,
     due: `By ${dayText(entry.due)}`,
     hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
+    decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
   };
@@ -53,11 +56,11 @@ function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
     button.addEventListener('click', () => send('terms', term.payload, button));
     li.append(button);
   }
-  const hand = note.hand;
-  if (hand !== null) {
-    const button = el(doc, 'button', 'obj hand', 'Hand over');
+  for (const [label, act] of [['Hand over', note.hand], ['Turn it down', note.decline]] as const) {
+    if (act === null) continue;
+    const button = el(doc, 'button', 'obj hand', label);
     button.type = 'button';
-    button.addEventListener('click', () => send(hand.kind, hand.payload, button));
+    button.addEventListener('click', () => send(act.kind, act.payload, button));
     li.append(button);
   }
   return li;
