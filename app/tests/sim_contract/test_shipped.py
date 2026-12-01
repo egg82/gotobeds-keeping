@@ -22,7 +22,8 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", target_day(library()))
-    assert run.readout.diagnoses == 6 and run.readout.lapsed == 0  # Bryony's two, Wat's two and Lettice's two
+    assert run.readout.diagnoses == 7 and run.readout.lapsed == 0  # Bryony's two, Wat's two, Lettice's two and Abner's
+    assert run.readout.releasings == 2  # Maud's nights and the almswoman
     assert (run.readout.makes, run.readout.hand_overs) == (1, 1)  # the sleep tea, made and handed over
 
 

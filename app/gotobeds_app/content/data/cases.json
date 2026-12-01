@@ -160,5 +160,27 @@
     "treats": {"ferry_wrong": ["ferry_lapse", "ferry_release"], "alms_wrong": ["alms_lapse", "alms_release"],
                "girl_wrong": ["girl_lapse", "girl_release"]},
     "truth": {"ferry_asked": "yes", "alms_for_her": "no", "girl_fever": "yes"}
+  },
+  {
+    "id": "abner_maud_sleep",
+    "features": [
+      {"id": "maud_outside", "name": "She won't come inside"},
+      {"id": "abner_sleeps", "name": "Abner sleeps well"}
+    ],
+    "conditions": [
+      {"id": "maud_restless", "name": "Maud sleeps badly", "ends": "Sleep tea at dusk, a strong cup.",
+       "has": {"maud_outside": "no", "abner_sleeps": "either"}},
+      {"id": "abner_worn", "name": "Abner's worn out", "ends": "A tonic for him, before the thatching.",
+       "has": {"maud_outside": "either", "abner_sleeps": "no"}},
+      {"id": "maud_held", "name": "Her keeping holds her awake", "ends": "No draught reaches her. Release her nights.",
+       "has": {"maud_outside": "yes", "abner_sleeps": "yes"}}
+    ],
+    "remedies": [
+      {"id": "sleep_tea_maud", "name": "Sleep tea for Maud", "outcome": "abner_sleep_tea"},
+      {"id": "tonic_abner", "name": "A tonic for Abner", "outcome": "abner_tonic"},
+      {"id": "release_nights", "name": "Release her nights", "outcome": "abner_release"}
+    ],
+    "treats": {"maud_restless": ["sleep_tea_maud"], "abner_worn": ["tonic_abner"], "maud_held": ["release_nights"]},
+    "truth": {"maud_outside": "yes", "abner_sleeps": "yes"}
   }
 ]
