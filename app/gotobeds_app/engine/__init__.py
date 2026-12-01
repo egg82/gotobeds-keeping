@@ -48,7 +48,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   (`played_day_between` included)
   and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
-  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the open commissions falling due: `visits.py`).
+  for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `visits.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
   `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `visits.py`

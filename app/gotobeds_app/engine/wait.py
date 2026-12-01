@@ -28,7 +28,7 @@ class WaitPreview:
     arrives: DayFacts
     """The day the wait ends on, at its morning."""
     due: tuple[Due, ...]
-    """What falls due on `days`, in day order."""
+    """What falls due on `days`, in day order: the ledger's commissions and the ones today's let-go beats open."""
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
@@ -49,4 +49,4 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     if visits.played_between(world, state.day, arrival):
         raise Refused("played_day_between")
     return WaitPreview(target, tuple(calendar.facts(d) for d in range(state.day, arrival)), calendar.facts(arrival),
-                       due_on(state, state.day, arrival - 1))
+                       due_on(visits.let_go_day(state, world), state.day, arrival - 1))
