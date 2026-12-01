@@ -372,7 +372,9 @@ simulator reads out.
 (`{"door": "nine_nights", "is": ["wat"]}`, `"none"` for an ending nobody stands at). A listed `when` adds the other
 conditions, so each thing the endings must react to is already readable:
 
-- what was asked of each patron, through a `when` on `terms` (design ruling on #96);
+- what was asked of each patron, through a `when` on `terms` (design ruling on #96). It reads the last job that paid,
+  so a scene answering one job names that job's result beside it: Abner's day-276 releasing, his last, is
+  `abner_maud_changing` standing `maud_changing`;
 - Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
   #98). No ending plays after the next April's count, so none shows the number;
 - Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
@@ -846,11 +848,23 @@ offered twice"). Terms are authored on the reply that promises the work. Unlike 
 because the diagnosis is already committed and they cannot give the answer away.
 
 Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
-the kind a patron was last paid in, through a `when` on `terms`. A choice nothing reacts to doesn't ship, so each
-patron's next visit after their first terms has a line that answers them. Only scenes wait on terms, as on trust. Which
-patron offers what is content, from the ruling: Bryony a sundew or nothing (her routes are the May fair's offer), Wat a
-rarity from his horse-dealing, a secret, or nothing, and Abner every kind, apologising whatever is asked. Regulars trade
-in kind and offer no terms.
+the kind a patron was last paid in, through a `when` on `terms`. Only scenes wait on terms, as on trust.
+
+Every patron night job offers terms, not only each patron's first: asked once and then gone, terms would be a mechanic
+introduced and dropped (design ruling on #96, follow-up). A choice nothing reacts to doesn't ship, so every kind of term
+a job offers is answered by a scene at that patron's next visit, keyed on the kind. After the patron's first terms job,
+the scene also keys on that job's own result: when the job lapses, the last terms paid are an earlier job's, and the
+line would answer the wrong job. A patron's last job, with no visit of theirs after it (Abner's day-276 releasing), is
+answered by the endings, which read `State.terms` through the same `when`. The loader checks that every term has one
+of these readers (`app/gotobeds_app/content/terms/readers.py`).
+
+Which patron offers what is content, from the rulings: Bryony a sundew or nothing (her routes are the May fair's
+offer), Wat a rarity from his horse-dealing, a secret, or nothing, Abner every kind, apologising whatever is asked, and
+Lettice, for her forgetting, her suppers at the inn, a secret (an innkeeper hears everything), or nothing (ruling on
+#101). Her suppers come with spirits sent up from the inn, so the pick brings something into stock; suppers alone
+would be a favour, which the ruling on #96 cut. A patron offers the same terms on every job, so a secret already paid
+is not offered again. Regulars trade in kind and offer no terms. Wat's last visit (`wat_kit_cough`) is counter work,
+and Kit's ring at Michaelmas is renewed from the wall with no commission, so neither asks terms.
 
 - **Rejected:** favours (design ruling on #96). A favour that is only recorded does nothing the player can see, and the
   #75 ruling had already folded patrons' favours into rarities.

@@ -78,6 +78,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
+  `check_term_readers(content)` (`terms/readers.py`): `term_without_reader` at `visits[i]`, `detail` the kind, for a
+  placed job offering a kind of term that no scene answers: one whose `when` names that patron's last terms in that
+  kind (and the job's own beat, after the patron's first terms job), placed after the job is settled and no later than
+  the patron's next terms job. A job with no visit of its patron placed after it is left to the endings.
   `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
   ingredient or villager, `not_patron` at `.about.way` or `.about.list` for a way's page or a name on Ebba's list whose
