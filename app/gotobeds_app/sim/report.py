@@ -44,6 +44,7 @@ def print_run(run: Run) -> None:
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
               makes=out.makes, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               years=years_spent(run.state),
-              lapsed=out.lapsed, minutes=out.minutes, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
+              lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
+              minutes=out.minutes, violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:
         print_failure(failure)

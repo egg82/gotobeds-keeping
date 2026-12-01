@@ -15,5 +15,9 @@
   {"id": "wilf_eels_still", "cast": ["wilf"], "lines": ["wilf_pail_lid", "wilf_eels_going"], "when": {"beat": "abner_maud_sleep", "is": ["none", "abner_sleep_tea", "abner_tonic"]}, "source": "design"},
   {"id": "bryony_lets_cottage_go", "cast": ["bryony"], "lines": ["bryony_after_funeral", "bryony_lets_cottage_go", "cottage_ring_off"], "when": {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}, "lets_go": "cottage", "source": "bible"},
   {"id": "bryony_offers_sundew", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_offers_sundew_way"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["never"]}], "source": "bible"},
-  {"id": "bryony_asks_seventeen", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_eighteen_soon", "bryony_keep_me"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["asked"]}], "source": "bible"}
+  {"id": "bryony_asks_seventeen", "cast": ["bryony"], "lines": ["bryony_in_from_fair", "bryony_eighteen_soon", "bryony_keep_me"], "when": [{"trust": "bryony", "is": ["close"]}, {"asked": "bryony", "is": ["asked"]}], "source": "bible"},
+  {"id": "cobb_weighs", "cast": ["cobb"], "lines": ["cobb_in_at_ten", "cobb_will_weigh", "cobb_weighs_shelf"], "source": "bible"},
+  {"id": "cobb_notice", "cast": ["cobb"], "lines": ["cobb_in_at_ten", "cobb_takes_notice", "cobb_pins_notice", "cobb_book_county"], "source": "bible"},
+  {"id": "cobb_seals", "cast": ["cobb"], "lines": ["cobb_in_at_ten", "cobb_seals_door", "cobb_sealed_order"], "source": "bible"},
+  {"id": "wat_warns_cobb", "cast": ["wat"], "lines": ["wat_drops_voice", "wat_cobb_tomorrow"], "when": {"trust": "wat", "is": ["close"]}, "source": "bible"}
 ]

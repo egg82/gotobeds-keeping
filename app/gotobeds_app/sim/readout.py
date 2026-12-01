@@ -4,7 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Command, HandOver, Make, Serve, State, Thread, Unthread, World
+from gotobeds_app.engine import Command, HandOver, Make, Serve, State, Thread, Unthread, World, level_now, sealed_nights
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -36,6 +36,10 @@ class Readout:
     """Keepings released at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
+    missed_in_seal: int = 0
+    """Of those, the ones due on a night the Assessor sealed: the player's doing, never a failure."""
+    assessor_level: int = 0
+    """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
 
     def reach(self, state: State, world: World) -> None:
@@ -44,9 +48,11 @@ class Readout:
 
     def record(self, before: State, after: State, world: World, command: Command) -> None:
         kinds = {v.id: v.kind for v in world.content.visits}
+        dues = {o.visit: o.due for o in before.ledger}
         for beat, result in after.results[len(before.results):]:
             if result == "none":
                 self.lapsed += 1
+                self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
             self.minutes += _MINUTES.get(result, MINUTES_DIAGNOSIS)
@@ -55,6 +61,8 @@ class Readout:
         self.hand_overs += isinstance(command, HandOver)
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
+        if after.day != before.day:
+            self.assessor_level = max(self.assessor_level, level_now(after, world))
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()

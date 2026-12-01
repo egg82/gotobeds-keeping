@@ -3,6 +3,7 @@
 from typing import Any
 
 from ..fields import Fault, faults_as, listed, obj, unique
+from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
 from .model_grimoire import EMPTY_GRIMOIRE
@@ -16,7 +17,7 @@ from .parse_rings import ring_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire")
+OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -37,6 +38,7 @@ def content_from_data(data: Any) -> Content:
     book = book_from_data(o["book"], "book") if "book" in o else EMPTY_BOOK
     sourcing = tuple(sourcing_from_data(v, f"sourcing[{i}]") for i, v in enumerate(listed(o.get("sourcing", []), "sourcing")))
     grimoire = grimoire_from_data(o["grimoire"], "grimoire") if "grimoire" in o else EMPTY_GRIMOIRE
+    assessor = assessor_from_data(o["assessor"], "assessor") if "assessor" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -53,4 +55,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire)
+                   grimoire, assessor)

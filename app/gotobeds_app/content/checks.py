@@ -93,6 +93,8 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
+    signs = content.assessor.signs if content.assessor is not None else ()
+    speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -177,6 +179,9 @@ def _placement(content: Content) -> Iterator[Problem]:
     placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
     if content.book.opening is not None:
         placed.append(("book.opening.scene", content.book.opening.scene))
+    if content.assessor is not None:
+        placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
+        placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}

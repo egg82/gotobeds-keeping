@@ -197,7 +197,7 @@ from .commands import (
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Book, Opening, Page, book_from_data
+from .content import Assessor, Book, Opening, Page, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Tag, Used, grimoire_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -222,15 +222,16 @@ from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
+from .marsh.assessor import Call, book_back, by_heart, calls, level_now, sealed_nights, sealed_until
 from .water import Water
 from .passing.beat_state import standing, when_of
-from .make import COUNTER_SLOTS, hours_now, known_recipes, makeable, stopped
+from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
-from .counter.visits import TRADE_HOURS, counter, owed
-from .slots import is_shut
+from .counter.visits import TRADE_HOURS, counter, night_open, owe, owed
+from .slots import enter, is_shut
 from .world import NO_CONTENT, Diagnosis, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
@@ -255,4 +256,6 @@ __all__ = [
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
+    "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
+    "night_open", "owe", "enter", "make",
 ]

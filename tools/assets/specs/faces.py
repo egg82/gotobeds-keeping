@@ -12,6 +12,7 @@ PORTRAITS: dict[str, tuple[str, int]] = {
     "wilf": ("char2", 0),
     "josiah": ("char4", 0),
     "abner": ("char2", 6),
+    "cobb": ("military2", 6),  # balding, spectacles, a white collar: the county's inspector of remedies
 }
 
 

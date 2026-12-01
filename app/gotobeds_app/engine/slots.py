@@ -4,15 +4,17 @@ from dataclasses import replace
 
 from .day import SLOT_HOURS, Slot
 from .errors import Refused
+from .marsh.assessor import sealed_nights
 from .state import State
 from .world import World
 
 
 def is_shut(state: State, world: World, day: int, slot: Slot, ending: str | None = None) -> bool:
-    """No hours can be spent in `slot` on `day`: the calendar closes it (in the `ending` being played, if any), or the
-    shopkeeper sleeps through it (`State.asleep`). Every check of whether a slot is open to the player asks this, never
-    the calendar alone."""
-    return world.calendar.is_closed(day, slot, ending) or state.asleep(day, slot)
+    """No hours can be spent in `slot` on `day`: the calendar closes it (in the `ending` being played, if any), the
+    shopkeeper sleeps through it (`State.asleep`), or it is a night the Assessor has sealed (`marsh/assessor.py`, as
+    known on `state.day`). Every check of whether a slot is open to the player asks this, never the calendar alone."""
+    return (world.calendar.is_closed(day, slot, ending) or state.asleep(day, slot)
+            or (slot is Slot.NIGHT and day in sealed_nights(state, world)))
 
 
 def enter(state: State, world: World, day: int, slot: Slot) -> State:

@@ -124,6 +124,7 @@ from .model_grimoire import Entry, Grimoire, Made, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model import Content, Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
+from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
 from .parse_entries import (
@@ -133,7 +134,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "Assessor", "Sign", "Stage", "assessor_from_data", "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",

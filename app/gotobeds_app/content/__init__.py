@@ -30,6 +30,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   shop's own threading dates it).
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
+  `check_assessor(content, calendar)` (`assessor_checks.py`): `unknown_id` at `assessor.visits_on` for no calendar event,
+  at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
+  `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
+  places them).
   `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
   (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
