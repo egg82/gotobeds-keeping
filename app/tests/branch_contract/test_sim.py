@@ -23,9 +23,9 @@ def _riders() -> set[str]:
 
 
 def _named() -> set[tuple[str, str]]:
-    named = {(s.id, x) for s in library().content.scenes if s.when is not None and s.id not in _riders()
-             for x in s.when.states}
-    return named | {(v.id, x) for v in library().content.visits if v.when is not None for x in v.when.states}
+    beats = (*library().content.scenes, *library().content.visits)
+    return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders()
+            for c in b.when.conditions for x in c.states}
 
 
 GATED = sorted({beat for beat, _, _ in gated(library().world())})
@@ -102,3 +102,16 @@ def test_a_close_run_serves_each_earlier_visit_for_the_most_trust_and_a_wary_one
     assert trust_aims(world, gate, "close", 7) == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"))
     assert trust_aims(world, gate, "wary", 7) == (("bryony_gran_tired", "owed"), ("bryony_tom_cough", "none"))
     assert trust_aims(world, gate, "even", 3) == (("bryony_gran_tired", "none"),)
+
+
+def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():
+    """Kit's ring hangs from Wat's first visit on day 10, so the spread is near from then and no keeping can make it
+    wide by day 17."""
+    near = Scene("spread_near", (), ("gran_ring_tied",), "draft", When(None, ("near",), hold="spread"))
+    [came] = check_branches(_with_scene(library(), near, 17), frozenset({"spread_near"}))
+    assert (came.state, came.came, came.failures) == ("near", True, ())
+    wide = Scene("spread_wide", (), ("gran_ring_tied",), "draft", When(None, ("wide",), hold="spread"))
+    [branch] = check_branches(_with_scene(library(), wide, 17), frozenset({"spread_wide"}))
+    assert not branch.came
+    assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
+    assert "the marsh's spread wide" in branch.failures[0].violation.detail
