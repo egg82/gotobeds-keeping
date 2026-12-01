@@ -1,0 +1,60 @@
+// The table: features down the side, conditions across, what the grimoire says in each cell. A pencil mark sits on the
+// feature; a condition a mark disagrees with is crossed out, in its column and by the cells that clash.
+import { el } from '../../counter/dom';
+import type { Piece } from '../guide/engine';
+import { control, type Ui } from './control';
+
+const SAYS: Record<string, string> = { yes: 'Yes', no: 'No', either: 'Either' };
+
+function isLit(ui: Ui, piece: Piece): boolean {
+  return ui.step?.lights.some((p) => p.kind === piece.kind && p.id === piece.id) ?? false;
+}
+
+function featureHead(doc: Document, ui: Ui, id: string, name: string): HTMLElement {
+  const mark = ui.plan.marks[id];
+  const buttons = (['yes', 'no'] as const).map((m) => {
+    const b = control(doc, ui, { kind: 'mark', feature: id, mark: m }, `mark:${id}:${m}`, `mark mark-${m}`, SAYS[m] ?? m);
+    b.setAttribute('aria-pressed', String(mark === m));
+    b.setAttribute('aria-label', `${name}: ${SAYS[m] ?? m}`);
+    if (mark === m) b.classList.add('set');
+    return b;
+  });
+  const head = el(doc, 'th', isLit(ui, { kind: 'feature', id }) ? 'feature lit' : 'feature', el(doc, 'span', 'name', name), el(doc, 'span', 'marks', ...buttons));
+  head.scope = 'row';
+  return head;
+}
+
+function conditionHead(doc: Document, ui: Ui, id: string, name: string): HTMLElement {
+  const out = ui.reading.ruledOut[id] !== undefined;
+  const classes = ['cond', out ? 'out' : '', isLit(ui, { kind: 'condition', id }) ? 'lit' : ''].filter(Boolean).join(' ');
+  const pick = control(doc, ui, { kind: 'condition', id }, `condition:${id}`, `pick${ui.plan.condition === id ? ' set' : ''}`, name);
+  pick.setAttribute('aria-pressed', String(ui.plan.condition === id));
+  const head = el(doc, 'th', classes, pick);
+  head.scope = 'col';
+  return head;
+}
+
+function cell(doc: Document, ui: Ui, conditionId: string, featureId: string, says: string): HTMLElement {
+  const clash = ui.reading.ruledOut[conditionId]?.includes(featureId) ?? false;
+  const out = ui.reading.ruledOut[conditionId] !== undefined;
+  const td = el(doc, 'td', `cell says-${says}${clash ? ' clash' : ''}${out ? ' out' : ''}`, SAYS[says] ?? says);
+  if (clash) td.setAttribute('aria-label', `${SAYS[says] ?? says}, crossed out`);
+  return td;
+}
+
+export function drawTable(doc: Document, ui: Ui): HTMLElement {
+  const { table } = ui;
+  const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
+  const rows = table.features.map((f) =>
+    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+  const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
+  return el(doc, 'div', 'dx-table-wrap', grid);
+}
+
+/** The live reading: which conditions the marks leave standing. Said after every step. */
+export function drawReading(doc: Document, ui: Ui): HTMLElement {
+  const names = ui.reading.surviving.map((id) => ui.table.conditions.find((c) => c.id === id)?.name ?? id);
+  const line = el(doc, 'p', 'dx-reading', el(doc, 'span', 'k', 'Standing'), el(doc, 'b', '', names.length === 0 ? 'Nothing' : names.join(' · ')));
+  line.setAttribute('role', 'status');
+  return line;
+}

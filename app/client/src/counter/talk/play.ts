@@ -1,6 +1,6 @@
 // Sending a command and working out what the counter shows next. The page decides nothing: it sends what the player did
 // and draws what comes back (docs/engineering.md, "Shape: API first").
-import { getState, postCommand, type DayView } from '../../api';
+import { getState, postCommand, type DayView, type Outcome } from '../../api';
 import { counterFrom, type Counter } from '../facts';
 import type { Item } from './talk';
 
@@ -27,7 +27,11 @@ async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
 export async function play(
   current: Counter, kind: string, payload: Record<string, string>, fetcher: typeof fetch = fetch,
 ): Promise<Step> {
-  const outcome = await postCommand(current.saveId, current.commands, kind, payload, fetcher);
+  return settle(current, await postCommand(current.saveId, current.commands, kind, payload, fetcher), fetcher);
+}
+
+/** What the counter shows next for what a command came to, whoever sent it (the counter, or a work surface over it). */
+export async function settle(current: Counter, outcome: Outcome, fetcher: typeof fetch = fetch): Promise<Step> {
   switch (outcome.kind) {
     case 'played': {
       const people = poolOf(current);

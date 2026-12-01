@@ -13,6 +13,7 @@ export type LedgerView = components['schemas']['LedgerView'];
 export type CommandResult = components['schemas']['CommandResult'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type DueView = components['schemas']['DueView'];
+export type CaseView = components['schemas']['CaseView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome. */
 export type Answer<T> = { ok: true; value: T } | { ok: false };
@@ -41,6 +42,11 @@ export function createSave(fetcher: typeof fetch = fetch): Promise<Answer<SaveIn
 
 export function getState(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<StateView>> {
   return call(fetcher, `/api/saves/${saveId}/state`);
+}
+
+/** One diagnosis case's public table: pieces and what the grimoire says of them, never the customer's truth. */
+export function getCase(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<CaseView>> {
+  return call(fetcher, `/api/cases/${encodeURIComponent(caseId)}`);
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */

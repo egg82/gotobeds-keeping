@@ -13,7 +13,7 @@ const labels = (specs: { label: string }[]): string[] => specs.map((s) => s.labe
 
 const bryony = counterFrom(bryonyState as StateView);
 const diagnosis = choiceSpecs(bryony, bryony.visit!);
-assert.deepEqual(labels(diagnosis), ['Not now'], 'a diagnosis can be put off; the case itself is #6');
+assert.deepEqual(labels(diagnosis), ['Not now'], 'a diagnosis can be put off; its case opens from the slot beside the choices');
 assert.deepEqual(diagnosis[0]?.command, { kind: 'next', payload: {} });
 
 const wilfState = (wilfAfterNext as CommandResult).state;

@@ -1,0 +1,2078 @@
+[
+ {
+  "table": {
+   "id": "bryony_gran_tired",
+   "features": [
+    {
+     "id": "gran_opinions",
+     "name": "Gran still has opinions"
+    },
+    {
+     "id": "bryony_yawning",
+     "name": "Bryony is yawning"
+    }
+   ],
+   "conditions": [
+    {
+     "id": "gran_tired",
+     "name": "Gran's worn out",
+     "ends": "Tonic, a spoon at breakfast. She will want two.",
+     "has": {
+      "gran_opinions": "either",
+      "bryony_yawning": "no"
+     }
+    },
+    {
+     "id": "gran_low",
+     "name": "Gran's low",
+     "ends": "Cordial, and someone to argue with.",
+     "has": {
+      "gran_opinions": "no",
+      "bryony_yawning": "either"
+     }
+    },
+    {
+     "id": "bryony_sleepless",
+     "name": "Bryony's not sleeping",
+     "ends": "Sleep tea. Ask what keeps her up.",
+     "has": {
+      "gran_opinions": "either",
+      "bryony_yawning": "yes"
+     }
+    }
+   ],
+   "remedies": [
+    {
+     "id": "tonic",
+     "name": "Tonic",
+     "treats": [
+      "gran_tired"
+     ]
+    },
+    {
+     "id": "cordial",
+     "name": "Cordial",
+     "treats": [
+      "gran_low"
+     ]
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "treats": [
+      "bryony_sleepless"
+     ]
+    }
+   ]
+  },
+  "readings": [
+   {
+    "marks": {},
+    "ruled_out": {},
+    "surviving": [
+     "gran_tired",
+     "gran_low",
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "bryony_yawning": "yes"
+    },
+    "ruled_out": {
+     "gran_tired": [
+      "bryony_yawning"
+     ]
+    },
+    "surviving": [
+     "gran_low",
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "bryony_yawning": "no"
+    },
+    "ruled_out": {
+     "bryony_sleepless": [
+      "bryony_yawning"
+     ]
+    },
+    "surviving": [
+     "gran_tired",
+     "gran_low"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "yes"
+    },
+    "ruled_out": {
+     "gran_low": [
+      "gran_opinions"
+     ]
+    },
+    "surviving": [
+     "gran_tired",
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "yes",
+     "bryony_yawning": "yes"
+    },
+    "ruled_out": {
+     "gran_tired": [
+      "bryony_yawning"
+     ],
+     "gran_low": [
+      "gran_opinions"
+     ]
+    },
+    "surviving": [
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "yes",
+     "bryony_yawning": "no"
+    },
+    "ruled_out": {
+     "gran_low": [
+      "gran_opinions"
+     ],
+     "bryony_sleepless": [
+      "bryony_yawning"
+     ]
+    },
+    "surviving": [
+     "gran_tired"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "no"
+    },
+    "ruled_out": {},
+    "surviving": [
+     "gran_tired",
+     "gran_low",
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "no",
+     "bryony_yawning": "yes"
+    },
+    "ruled_out": {
+     "gran_tired": [
+      "bryony_yawning"
+     ]
+    },
+    "surviving": [
+     "gran_low",
+     "bryony_sleepless"
+    ]
+   },
+   {
+    "marks": {
+     "gran_opinions": "no",
+     "bryony_yawning": "no"
+    },
+    "ruled_out": {
+     "bryony_sleepless": [
+      "bryony_yawning"
+     ]
+    },
+    "surviving": [
+     "gran_tired",
+     "gran_low"
+    ]
+   }
+  ]
+ },
+ {
+  "table": {
+   "id": "base",
+   "features": [
+    {
+     "id": "a",
+     "name": "Feature a"
+    },
+    {
+     "id": "b",
+     "name": "Feature b"
+    },
+    {
+     "id": "c",
+     "name": "Feature c"
+    },
+    {
+     "id": "d",
+     "name": "Feature d"
+    }
+   ],
+   "conditions": [
+    {
+     "id": "X",
+     "name": "Ex",
+     "ends": "r1 or r2.",
+     "has": {
+      "a": "yes",
+      "b": "no",
+      "c": "either",
+      "d": "either"
+     }
+    },
+    {
+     "id": "Y",
+     "name": "Why",
+     "ends": "r3.",
+     "has": {
+      "a": "yes",
+      "b": "yes",
+      "c": "yes",
+      "d": "no"
+     }
+    },
+    {
+     "id": "Z",
+     "name": "Zed",
+     "ends": "r3.",
+     "has": {
+      "a": "no",
+      "b": "no",
+      "c": "yes",
+      "d": "no"
+     }
+    },
+    {
+     "id": "W",
+     "name": "Dub",
+     "ends": "r3.",
+     "has": {
+      "a": "no",
+      "b": "yes",
+      "c": "no",
+      "d": "yes"
+     }
+    }
+   ],
+   "remedies": [
+    {
+     "id": "r1",
+     "name": "First",
+     "treats": [
+      "X"
+     ]
+    },
+    {
+     "id": "r2",
+     "name": "Second",
+     "treats": [
+      "X"
+     ]
+    },
+    {
+     "id": "r3",
+     "name": "Third",
+     "treats": [
+      "Y",
+      "Z",
+      "W"
+     ]
+    }
+   ]
+  },
+  "readings": [
+   {
+    "marks": {},
+    "ruled_out": {},
+    "surviving": [
+     "X",
+     "Y",
+     "Z",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "d": "no"
+    },
+    "ruled_out": {
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "c": "yes"
+    },
+    "ruled_out": {
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "W": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "c": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "X",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "c",
+      "d"
+     ],
+     "Z": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "Y",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "b",
+      "d"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c",
+      "d"
+     ],
+     "Z": [
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "b": "yes",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "b",
+      "c"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "b": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "W": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "W": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "W": [
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c",
+      "d"
+     ],
+     "Z": [
+      "c",
+      "d"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "b": "no",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes"
+    },
+    "ruled_out": {
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "a",
+      "d"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "a",
+      "d"
+     ],
+     "W": [
+      "a",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X",
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "a",
+      "c"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "c",
+      "d"
+     ],
+     "Z": [
+      "a",
+      "c",
+      "d"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "a",
+      "c"
+     ],
+     "W": [
+      "a",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "a",
+      "b",
+      "d"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "a",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "a",
+      "c"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "d"
+     ],
+     "Z": [
+      "a",
+      "b",
+      "d"
+     ],
+     "W": [
+      "a",
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Z": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "a",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Y"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "a",
+      "b",
+      "c"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c",
+      "d"
+     ],
+     "Z": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "W": [
+      "a"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "yes",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "b"
+     ],
+     "Y": [
+      "c"
+     ],
+     "Z": [
+      "a",
+      "b",
+      "c"
+     ],
+     "W": [
+      "a",
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "d"
+     ],
+     "Z": [
+      "a",
+      "d"
+     ],
+     "W": [
+      "a",
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "d"
+     ],
+     "Z": [
+      "a",
+      "d"
+     ],
+     "W": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b"
+     ],
+     "Z": [
+      "a"
+     ],
+     "W": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c"
+     ],
+     "Z": [
+      "a",
+      "c"
+     ],
+     "W": [
+      "a",
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c",
+      "d"
+     ],
+     "Z": [
+      "a",
+      "c",
+      "d"
+     ],
+     "W": [
+      "a",
+      "b"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "yes",
+     "b": "no",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "Y": [
+      "b",
+      "c"
+     ],
+     "Z": [
+      "a",
+      "c"
+     ],
+     "W": [
+      "a",
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "X"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a"
+     ]
+    },
+    "surviving": [
+     "Z",
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a"
+     ],
+     "W": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "c",
+      "d"
+     ],
+     "Z": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a"
+     ],
+     "Z": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a",
+      "d"
+     ],
+     "Z": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a",
+      "d"
+     ],
+     "Z": [
+      "b",
+      "d"
+     ],
+     "W": [
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a"
+     ],
+     "Z": [
+      "b"
+     ],
+     "W": [
+      "c",
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a",
+      "c"
+     ],
+     "Z": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a",
+      "c",
+      "d"
+     ],
+     "Z": [
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "W"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "yes",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a",
+      "b"
+     ],
+     "Y": [
+      "a",
+      "c"
+     ],
+     "Z": [
+      "b",
+      "c"
+     ],
+     "W": [
+      "d"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "yes",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b",
+      "d"
+     ],
+     "Z": [
+      "d"
+     ],
+     "W": [
+      "b",
+      "c"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "yes",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b"
+     ],
+     "W": [
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "surviving": [
+     "Z"
+    ]
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "no",
+     "d": "yes"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "Z": [
+      "c",
+      "d"
+     ],
+     "W": [
+      "b"
+     ]
+    },
+    "surviving": []
+   },
+   {
+    "marks": {
+     "a": "no",
+     "b": "no",
+     "c": "no",
+     "d": "no"
+    },
+    "ruled_out": {
+     "X": [
+      "a"
+     ],
+     "Y": [
+      "a",
+      "b",
+      "c"
+     ],
+     "Z": [
+      "c"
+     ],
+     "W": [
+      "b",
+      "d"
+     ]
+    },
+    "surviving": []
+   }
+  ]
+ }
+]
