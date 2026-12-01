@@ -14,6 +14,7 @@ CHAPTER_SKIP = "chapter_skip"
 NIGHT_WORK_SHOWN = "night_work_shown"
 SUPPLY_DATES = "supply_dates"
 INGREDIENT_WINDOW = "ingredient_window"
+EMPTY_SLOT = "empty_slot"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

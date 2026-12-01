@@ -85,8 +85,7 @@ def test_wait_leaves_the_beat_and_the_counter_alone() -> None:
 
 def test_a_slot_with_no_beats_has_an_empty_counter_though_the_day_is_played() -> None:
     w = b.world([(1, b.day_of(["s_one"], [], ["s_two"]))])
-    afternoon = b.to_slot(b.start(w), w, 1, "afternoon")
-    assert counter(afternoon, w) is None
+    assert counter(b.place(w, 1, "afternoon"), w) is None
 
 
 def test_a_day_that_is_not_played_has_no_beats_in_any_slot() -> None:
@@ -108,7 +107,7 @@ def test_only_the_played_day_of_the_state_gives_beats() -> None:
 
 def test_a_later_played_day_is_not_brought_forward() -> None:
     w = b.world([(3, b.day_of(["s_one"]))])
-    assert counter(b.start(w), w) is None
+    assert counter(b.place(w, 1, "morning"), w) is None
 
 
 def test_the_same_beat_may_be_placed_on_two_days() -> None:

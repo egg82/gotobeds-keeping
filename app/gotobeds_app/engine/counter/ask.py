@@ -14,7 +14,7 @@ from ..back_room.wall import hang
 from ..commands import Choose
 from ..errors import Refused
 from ..state import State
-from .visits import counter, owe, visit_of
+from .visits import behind, counter, owe, visit_of
 from ..world import World
 
 
@@ -26,4 +26,4 @@ def choose(state: State, world: World, command: Choose) -> State:
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
     after = owe(hang(state, world, visit), visit, reply, command.pick)
-    return replace(after, beat=state.beat + 1)
+    return replace(after, beat=behind(state, world))

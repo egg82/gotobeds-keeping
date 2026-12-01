@@ -70,14 +70,14 @@ def test_serving_from_the_ledger_closes_it_and_leaves_the_counter_alone(make_cli
     play.send("next")
     served = play.send("serve", SERVE).json()
     assert served["state"]["ledger"] == []
-    assert served["state"]["counter"]["beat"] == "wilf_eels"
+    assert served["state"]["counter"] is None
     assert play.state().json()["ledger"] == []
 
 
 def test_serving_at_the_counter_opens_no_commission(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", SERVE).json()["state"]["ledger"] == []
-    assert play.send("next").json()["state"]["ledger"] == []
+    assert play.send("end_slot").json()["state"]["ledger"] == []
 
 
 def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make_client: Maker):

@@ -25,10 +25,8 @@ def test_the_preview_shows_the_skip_and_the_end_slot_passes_those_days(make_clie
         sent = client.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": n, "kind": kind, "payload": payload})
         assert sent.status_code == 200
     n = len(log)
-    while (state := client.get(f"/api/saves/{save_id}/state").json())["slot"] != "night":
-        n += client.post(f"/api/saves/{save_id}/commands", headers=W,
-                         json={"after": n, "kind": "end_slot", "payload": {}}).status_code == 200
-    assert (state["day"], state["ledger"]) == (7, [])
+    state = client.get(f"/api/saves/{save_id}/state").json()
+    assert (state["day"], state["slot"], state["ledger"]) == (7, "morning", [])  # the walk; its afternoon and night pass
     preview = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
     assert [d["day"] for d in preview["skipped"]] == list(range(8, LATER)) and preview["arrives"]["day"] == LATER
     line = preview["skip_line"]

@@ -34,15 +34,27 @@ function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
   return b;
 }
 
-/** The choice buttons, and the shop's one plain line when something was refused. Empty until the lines are read. */
-export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send): HTMLElement {
+/** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
+export type Offer = { label: string; open: () => void };
+
+/** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
+ * until the lines are read. */
+export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
+  offer: Offer | null = null): HTMLElement {
   const box = el(doc, 'div', 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');
     box.append(line);
   }
-  if (ready && visit !== null) box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
+  if (!ready || visit === null) return box;
+  if (offer !== null) {
+    const b = el(doc, 'button', 'obj choice wait-offer', offer.label);
+    b.type = 'button';
+    b.addEventListener('click', () => offer.open());
+    box.append(b);
+  }
+  box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }
 

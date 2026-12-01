@@ -31,18 +31,20 @@ def test_day_one_opens_on_bryonys_guided_diagnosis(make_client: Maker):
     assert state["ledger"] == []
 
 
-def test_serving_gives_the_reply_and_leaves_the_counter_to_wilfs_trade(make_client: Maker):
+def test_serving_gives_the_reply_and_wilfs_trade_comes_that_night(make_client: Maker):
     client, save_id = start(make_client)
     served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
     body = served.json()
     assert [ln["id"] for ln in body["said"]] == ["bryony_takes_tonic"] and body["meets"] == "request"
-    counter = body["state"]["counter"]
+    assert body["state"]["counter"] is None
+    send(client, save_id, 1, "end_slot", {})
+    counter = send(client, save_id, 2, "end_slot", {}).json()["state"]["counter"]
     assert (counter["beat"], counter["kind"], counter["case"], counter["guided"]) == ("wilf_eels", "trade", None, None)
     trade = counter["trade"]
     assert [o["id"] for o in trade["offers"]] == ["cold_eel"] and [w["id"] for w in trade["wants"]] == ["reed_salve"]
     assert trade["hours"] == 1 and trade["offers"][0]["name"] and "icon" in trade["offers"][0]
-    traded = send(client, save_id, 1, "trade", {"visit": "wilf_eels"}).json()
-    assert traded["said"] == [] and traded["meets"] is None and traded["state"]["counter"] is None
+    traded = send(client, save_id, 3, "trade", {"visit": "wilf_eels"}).json()
+    assert traded["said"] == [] and traded["meets"] is None and traded["state"]["counter"]["beat"] == "salt_jar_empty"
 
 
 def test_a_commission_left_open_is_on_the_ledger_with_its_due_day(make_client: Maker):

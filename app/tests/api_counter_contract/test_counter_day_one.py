@@ -1,7 +1,8 @@
-"""Day one's counter: Bryony's guided diagnosis, then Wilf's trade, then nothing."""
+"""Day one's counter: Bryony's guided diagnosis in the morning, Ebba's label in the afternoon, Wilf's trade and the
+empty salt jar at night."""
 from gotobeds_app import engine
 
-from .play import CASE, SERVE, Maker, start
+from .play import CASE, SERVE, Maker, Play, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": "wilf"}
@@ -34,10 +35,20 @@ def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_c
         ("still got an opinion on everything", [{"kind": "feature", "id": "gran_opinions"}])]
 
 
-def test_next_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_client: Maker):
+def night(make_client: Maker) -> Play:
+    """A save at day one's night: Bryony served a tonic (nothing owed), the afternoon let go."""
     play = start(make_client)
-    counter = play.send("next").json()["state"]["counter"]
-    assert (counter["beat"], counter["kind"], counter["case"], counter["guided"]) == ("wilf_eels", "trade", None, None)
+    play.send("serve", SERVE)
+    play.send("end_slot")
+    play.send("end_slot")
+    return play
+
+
+def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_client: Maker):
+    state = night(make_client).state().json()
+    counter = state["counter"]
+    assert (state["slot"], counter["beat"], counter["kind"], counter["case"], counter["guided"]) == (
+        "night", "wilf_eels", "trade", None, None)
     assert counter["who"] == [WILF]
     assert [line["id"] for line in counter["lines"]] == ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
     assert {line["speaker"]["id"] for line in counter["lines"]} == {"wilf"}
@@ -45,24 +56,33 @@ def test_next_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_client
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
                                 "hours": engine.TRADE_HOURS, "takeable": True}
+    assert state["offered_wait"] is None
 
 
-def test_serving_bryony_brings_wilf_and_trading_empties_the_counter(make_client: Maker):
-    play = start(make_client)
-    assert play.send("serve", SERVE).json()["state"]["counter"]["beat"] == "wilf_eels"
+def test_trading_with_wilf_brings_the_empty_salt_jar_and_offers_the_wait_for_the_cart(make_client: Maker):
+    play = night(make_client)
     traded = play.send("trade", {"visit": "wilf_eels"}).json()["state"]
-    assert traded["counter"] is None
-    assert play.state().json()["counter"] is None
+    assert (traded["counter"]["beat"], traded["counter"]["who"]) == ("salt_jar_empty", [WILF])
+    offered = traded["offered_wait"]
+    assert (offered["id"], offered["name"], offered["preview"]["arrives"]["day"]) == ("carter", "The carter", 2)
+    assert play.state().json() == traded
+
+
+def test_serving_bryony_empties_the_morning_counter(make_client: Maker):
+    play = start(make_client)
+    assert play.send("serve", SERVE).json()["state"]["counter"] is None
 
 
 def test_the_counter_in_a_command_result_is_the_one_the_state_route_gives(make_client: Maker):
     play = start(make_client)
-    for kind, payload in [("next", {}), ("trade", {"visit": "wilf_eels"})]:
+    for kind, payload in [("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"})]:
         assert play.send(kind, payload).json()["state"] == play.state().json()
 
 
-def test_ending_the_slot_lets_both_beats_go_and_the_afternoon_counter_is_empty(make_client: Maker):
+def test_ending_the_morning_brings_the_afternoon_and_ebbas_label_which_guides_the_making(make_client: Maker):
     play = start(make_client)
     play.send("end_slot")
     state = play.state().json()
-    assert (state["slot"], state["counter"]) == ("afternoon", None)
+    assert (state["slot"], state["counter"]["beat"], state["counter"]["kind"]) == ("afternoon", "sleep_tea_label", "scene")
+    assert (state["counter"]["who"], state["counter"]["guides_make"]) == ([], "sleep_tea")
+    assert [r["id"] for r in state["recipes"]] == ["sleep_tea"]

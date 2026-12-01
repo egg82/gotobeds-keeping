@@ -4,8 +4,10 @@
 import { sprite, type Kind } from './art';
 import { el, inert } from './dom';
 import { hoursText, type Counter } from './facts';
+import { makeGuide, type MakeGuide } from './make/guide';
 import { drawStock } from './make/stock';
 import { drawLedger } from './talk/ledger';
+import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { hourOf, type Hour } from './room/hour';
 import { drawWindow } from './window';
@@ -60,21 +62,22 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
 }
 
-/** The mortar opens its sheet while something can be made; otherwise it is inert and says nothing. */
-function mortar(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+/** The mortar opens its sheet while something can be made; otherwise it is inert and says nothing. Making's guided
+ * First lights it as the one control that acts. */
+function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const parts = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar')];
   if (counter === null || counter.recipes.length === 0) return inert(doc, 'obj tool', ...parts);
-  const button = el(doc, 'button', 'obj tool live', ...parts);
+  const button = el(doc, 'button', guide === null ? 'obj tool live' : 'obj tool live target', ...parts);
   button.type = 'button';
   button.addEventListener('click', () => actions.openMortar());
   return button;
 }
 
-function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
+function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
   if (counter !== null) top.append(drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
-  top.append(mortar(doc, counter, actions), candle(doc, hourOf(counter?.slot ?? null)));
+  top.append(mortar(doc, counter, actions, guide), candle(doc, hourOf(counter?.slot ?? null)));
   return top;
 }
 
@@ -100,25 +103,31 @@ export function endButton(doc: Document, counter: Counter | null, endSlot: () =>
   return button;
 }
 
-function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+/** The edge shelf. While a guided First runs, every shelf control is inert: only the lit one acts. */
+function shelf(doc: Document, counter: Counter | null, actions: Actions, guided: boolean): HTMLElement {
   const bar = el(doc, 'nav', 'shelf region front');
   bar.setAttribute('aria-label', 'Edge shelf');
+  const live = (act: () => void) => (guided ? null : act);
+  const end = guided ? shelfButton(doc, 'icons', 'taper', `End ${counter?.slot.label.toLowerCase() ?? 'slot'}`, null) : endButton(doc, counter, () => actions.endSlot());
+  end.classList.add('end');
   bar.append(
     shelfButton(doc, 'icons', 'book', 'Grimoire', null),
-    shelfButton(doc, 'icons', 'calendar', 'Calendar', () => actions.openCalendar()),
+    shelfButton(doc, 'icons', 'calendar', 'Calendar', live(() => actions.openCalendar())),
     shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
     shelfButton(doc, 'props', 'window_frame', 'Window', null),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, () => actions.endSlot()),
-    shelfButton(doc, 'icons', 'lantern', 'Menu', () => actions.toTitle()),
-    shelfButton(doc, 'props', 'door', 'Back room', counter?.slot.id === 'night' ? () => actions.openBackRoom() : null),
+    end,
+    shelfButton(doc, 'icons', 'lantern', 'Menu', live(() => actions.toTitle())),
+    shelfButton(doc, 'props', 'door', 'Back room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
   return bar;
 }
 
 export function drawCounter(doc: Document, counter: Counter | null, reading: Reading, actions: Actions): HTMLElement {
   const parts = drawParts(doc, counter, reading, actions);
+  const guide = makeGuide(counter, atEnd(reading.talk, reading.index));
   const room = el(doc, 'div', 'counter');
-  room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions), shelf(doc, counter, actions));
+  room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions, guide),
+    shelf(doc, counter, actions, guide !== null));
   return room;
 }

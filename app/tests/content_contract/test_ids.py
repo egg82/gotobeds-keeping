@@ -116,6 +116,8 @@ PARSERS: list[tuple[Any, str, Data, str]] = [
     (line_from_data, "lines[7]", {"id": "a", "speaker": "x", "mood": "sad", "source": "draft", "text": "t"}, "mood"),
     (visit_from_data, "visits[7]", {"id": "a", "villager": "x", "kind": "swap", "source": "draft"}, "kind"),
     (scene_from_data, "scenes[7]", {"id": "a", "cast": [""], "lines": [], "source": "draft"}, "cast[0]"),
+    (scene_from_data, "scenes[7]", {"id": "a", "cast": [], "lines": [], "source": "draft", "when": {"beat": "b", "is": []}},
+     "when.is"),
     (days_from_data, "days", {"played": [], "unplaced": [{"beat": "a", "week": 0, "source": "draft"}]},
      "unplaced[0].week"),
 ]

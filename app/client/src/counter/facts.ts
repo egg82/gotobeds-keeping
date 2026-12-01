@@ -1,6 +1,6 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
-import type { CounterView, DayView, LedgerView, OpeningView, RecipeView, StateView, StockView, YouView } from '../api';
+import type { CounterView, DayView, LedgerView, OfferedWaitView, OpeningView, RecipeView, StateView, StockView, YouView } from '../api';
 
 const SLOTS: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
 
@@ -56,6 +56,8 @@ export interface Counter {
   you: YouView;
   /** The opening, while the save waits for the player to sign the ledger; null after. */
   opening: OpeningView | null;
+  /** The wait the scene at the counter offers, with its preview; null when none is offered or the rules refuse it now. */
+  offeredWait: OfferedWaitView | null;
 }
 
 /** A save with no name and no commands yet: the first thing it needs is the player's name. */
@@ -96,6 +98,7 @@ export function counterFrom(state: StateView): Counter {
     recipes: state.recipes,
     you: state.you,
     opening: state.opening,
+    offeredWait: state.offered_wait,
   };
 }
 

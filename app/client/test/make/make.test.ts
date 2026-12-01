@@ -34,14 +34,14 @@ assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', 'T
 // The stock readout says what the API holds, every item, with its count and icon.
 assert.deepEqual(afternoon.stock.map(heldOf), [
   { id: 'bottled_stock', name: 'Bottled remedies for Coldhythe', icon: 'water', count: '×1' },
-  { id: 'cold_eel', name: 'Eel', icon: 'fish', count: '×1' },
+  { id: 'reed_salve', name: 'Salve for reed cuts', icon: 'honey', count: '×1' },
   { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
 ]);
 assert.equal(heldOf({ ...afternoon.stock[0]!, icon: null }).icon, null, 'an item with no icon gets none');
 
 // On the counter top the stock sits in trays by its kind field, the kinds in the order the API first lists them.
 assert.deepEqual(traysOf(afternoon.stock).map((t) => [t.label, t.held.map((h) => h.id)]), [
-  ['Remedies', ['bottled_stock']], ['Ingredients', ['cold_eel', 'valerian']],
+  ['Remedies', ['bottled_stock', 'reed_salve']], ['Ingredients', ['valerian']],
 ]);
 assert.deepEqual(traysOf([]), [], 'an empty shop has no trays');
 
@@ -58,7 +58,7 @@ assert.equal(made.kind, 'moved');
 if (made.kind === 'moved') {
   assert.deepEqual(made.replies, []);
   assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 1, 'the stated hour is the hour spent');
-  assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'cold_eel', 'sleep_tea']);
+  assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve', 'sleep_tea']);
   assert.deepEqual(made.counter.recipes, [], 'no more valerian, so nothing left to make');
   assert.equal(made.counter.ledger[0]?.handable, true);
 }

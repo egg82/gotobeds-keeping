@@ -37,13 +37,16 @@ def test_a_ledger_entrys_visit_is_a_case_the_page_can_open(make_client: Maker):
 
 def test_the_speaker_and_cast_of_every_line_are_people_the_counter_names(make_client: Maker):
     play = start(make_client)
-    for _ in range(2):
+    seen = 0
+    for kind in ("next", "end_slot", "end_slot", "trade"):
         counter = play.state().json()["counter"]
-        cast = {person["id"]: person["name"] for person in counter["who"]}
-        for line in counter["lines"]:
-            speaker = line["speaker"]
-            assert speaker["kind"] == "shop" or cast[speaker["id"]] == speaker["name"]
-        play.send("next")
+        if counter is not None:
+            cast = {person["id"]: person["name"] for person in counter["who"]}
+            villagers = [line["speaker"] for line in counter["lines"] if line["speaker"]["kind"] == "villager"]
+            assert all(cast[speaker["id"]] == speaker["name"] for speaker in villagers)
+            seen += len(villagers)
+        play.send(kind, {"visit": "wilf_eels"} if kind == "trade" else {})
+    assert seen >= 5  # Bryony's two lines and Wilf's three
 
 
 def test_no_pairing_the_table_does_not_list_is_accepted_and_each_listed_pairing_is(make_client: Maker):

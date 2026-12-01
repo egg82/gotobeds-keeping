@@ -9,7 +9,7 @@ function names(beat: AheadView): string {
 
 function aheadLine(beat: AheadView): string {
   if (beat.effect === 'commission' && beat.due !== null) return `${names(beat)} leaves. The case goes to the wall as a commission, due ${dayText(beat.due)}.`;
-  if (beat.effect === 'unseen') return `The scene with ${names(beat)} goes unread.`;
+  if (beat.effect === 'unseen') return beat.who.length === 0 ? 'The scene goes unread.' : `The scene with ${names(beat)} goes unread.`;
   return beat.kind === 'trade' ? `${names(beat)} leaves, and the trade goes with them.` : `${names(beat)} leaves.`;
 }
 

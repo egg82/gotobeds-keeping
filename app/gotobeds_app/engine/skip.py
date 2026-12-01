@@ -1,11 +1,12 @@
-"""The chapter skip (docs/decisions.md, "Every played day is worth playing"): made by the game, never commanded. It is part
-of ending a night: `preview_end_slot` asks `chapter_skip` and `EndSlot` lands where the preview says.
+"""The skip (docs/decisions.md, "Every played day is worth playing"): made by the game, never commanded. Whenever the
+ledger is empty the game passes days freely to the next played day; after an arc's last day this is the chapter skip,
+ending on that day's `skip_line`. It is part of ending a night: `preview_end_slot` asks `chapter_skip` and `EndSlot`
+lands where the preview says.
 
-A night's end skips when all hold: the last played day on or before tonight has `ends_arc`; a later played day exists
-and is not tomorrow; and the ledger as tomorrow begins (after tonight's beats are let go and past-due commissions
-lapse) is empty. The skip passes every day from tomorrow through the day before that played day without play, and play
-lands on its morning. Otherwise there is no skip: with anything open, or with no later played day in content, the night
-ends on tomorrow as any night does."""
+A night's end skips when both hold: a later played day exists and is not tomorrow; and the ledger as tomorrow begins
+(after tonight's beats are let go and past-due commissions lapse) is empty. The skip passes every day from tomorrow
+through the day before that played day without play, and play lands on its morning. Otherwise there is no skip: with
+anything open, or with no later played day in content, the night ends on tomorrow as any night does."""
 
 from dataclasses import dataclass
 
@@ -20,7 +21,8 @@ class ChapterSkip:
     arrives: int
     """The next played day, whose morning play lands on."""
     line: str | None
-    """The arc-ending played day's `skip_line`, in the shop's voice (None only in content that skipped the checks)."""
+    """The `skip_line` of the last played day on or before the night, in the shop's voice, when that day ends an arc;
+    None otherwise (the page then ends the pages on its own line for days passing)."""
 
 
 def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...]) -> ChapterSkip | None:
@@ -29,6 +31,6 @@ def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...]) -> Ch
     played = world.content.days.played
     arc = next((d for d in reversed(played) if d.day <= night), None)
     ahead = next((d for d in played if d.day > night), None)
-    if arc is None or not arc.ends_arc or ahead is None or ahead.day == night + 1 or open_at_dawn:
+    if ahead is None or ahead.day == night + 1 or open_at_dawn:
         return None
-    return ChapterSkip(tuple(range(night + 1, ahead.day)), ahead.day, arc.skip_line)
+    return ChapterSkip(tuple(range(night + 1, ahead.day)), ahead.day, None if arc is None else arc.skip_line)

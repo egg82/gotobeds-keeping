@@ -63,7 +63,9 @@ def test_a_make_the_rules_refuse_is_422_with_its_code_and_writes_nothing(make_cl
 
 def test_a_trade_says_whether_it_can_be_taken(make_client: Maker):
     save = Save(make_client)
-    trade = save.send("next").json()["state"]["counter"]["trade"]
+    save.send("next")
+    save.send("end_slot")
+    trade = save.send("end_slot").json()["state"]["counter"]["trade"]
     assert trade["takeable"] is True
     after = save.send("trade", {"visit": "wilf_eels"}).json()["state"]
     assert [s["id"] for s in after["stock"]] == ["bottled_stock", "cold_eel", "valerian"]
@@ -71,7 +73,7 @@ def test_a_trade_says_whether_it_can_be_taken(make_client: Maker):
 
 def test_salting_the_kept_eel_says_the_shops_line_and_leaves_the_eel(make_client: Maker):
     save = Save(make_client)
-    for kind, payload in [("next", {}), ("trade", {"visit": "wilf_eels"}), ("end_slot", {}), ("end_slot", {}),
+    for kind, payload in [("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"}),
                           ("end_slot", {}), ("trade", {"visit": "josiah_cart"}), ("end_slot", {})]:
         assert save.send(kind, payload).status_code == 200
     assert [r["id"] for r in save.state()["recipes"]] == ["sleep_tea", "salt_eel"]

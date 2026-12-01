@@ -12,7 +12,8 @@ function list(doc: Document, heading: string, rows: string[]): HTMLElement {
   return box;
 }
 
-function detail(doc: Document, option: Option, ledger: LedgerView[], send: Send, back: () => void): HTMLElement {
+/** One wait's preview (the days that pass, what lapses) and its button, with "Back" before it. */
+export function drawWaitDetail(doc: Document, option: Option, ledger: LedgerView[], send: Send, back: () => void): HTMLElement {
   const preview = option.preview;
   const box = el(doc, 'div', 'wait-detail');
   box.append(el(doc, 'b', 'wait-title', `${option.label} · ${dayText(preview.arrives)}`), list(doc, 'Days that pass', passText(preview)));
@@ -44,7 +45,7 @@ export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[]
     box.replaceChildren(el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows));
   };
   const showDetail = (option: Option): void => {
-    box.replaceChildren(detail(doc, option, ledger, send, showList));
+    box.replaceChildren(drawWaitDetail(doc, option, ledger, send, showList));
     box.querySelector<HTMLElement>('.obj')?.focus();
   };
   showList();

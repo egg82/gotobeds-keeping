@@ -5,6 +5,7 @@ from gotobeds_app.engine import (
 )
 
 from .dates import check_end_slot_date, check_wait_dates
+from .landing import check_landing
 from .making import check_make
 from .night import attempt_thread
 from .previews import check_end_slot, check_wait
@@ -27,7 +28,7 @@ def _end_slot(state: State, world: World) -> tuple[State | None, list[Violation]
     except Refused as refused:
         return None, [Violation(END_SLOT_PREVIEW, f"ending the slot is refused as {refused.reason}")]
     found = check_end_slot(state, after, preview, world) + check_end_slot_date(state, preview, world)
-    return after, found + check_skip(state, after, preview, world)
+    return after, found + check_skip(state, after, preview, world) + check_landing(after, world)
 
 
 def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | None, list[Violation]]:
@@ -42,7 +43,8 @@ def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | Non
         return None, [Violation(WAITABLE_LISTING, f"{command.target}: listed {entry.refused or 'accepted'}, refused as {refused.reason}")]
     if entry.preview is None:
         return after, [Violation(WAITABLE_LISTING, f"{command.target}: listed refused as {entry.refused}, accepted")]
-    return after, check_wait(state, after, entry.preview, world) + check_wait_dates(state, entry.preview, world)
+    found = check_wait(state, after, entry.preview, world) + check_wait_dates(state, entry.preview, world)
+    return after, found + check_landing(after, world)
 
 
 def _make(state: State, command: Make, world: World) -> tuple[State | None, list[Violation]]:
@@ -60,7 +62,7 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
     the recipe `makeable` listed; a `Thread` against the night's work `night_work` listed; an `EndSlot` that skips days
-    against the chapter skip's rules too. Every accepted command is checked against the supply schedule shown before
+    against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`)."""
     after, found = _checked(state, command, world)
     return after, found + (check_supply(state, after, command, world) if after is not None else [])

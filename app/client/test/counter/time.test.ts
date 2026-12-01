@@ -30,21 +30,23 @@ const counterOf = (state: unknown) => counterFrom(state as StateView);
 const morning = endMorning as EndSlotPreviewView;
 assert.deepEqual(letGoLines(morning), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
-  'Wilf Saberton leaves, and the trade goes with them.',
   '4 hours go unspent.',
 ]);
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
-assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.']);
+assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['The scene goes unread.', '4 hours go unspent.'],
+  "Ebba's label is a scene with nobody in it");
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
 assert.deepEqual(lapseLines(night), ['Bryony Teale · due Saturday 14 February', 'Wat Fenner · due Saturday 14 February']);
-const wilf = morning.ahead[1];
-assert.ok(wilf !== undefined);
+const bryonyAhead = morning.ahead[0];
+assert.ok(bryonyAhead !== undefined);
+const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,
+  who: [{ id: 'wilf', name: 'Wilf Saberton', portrait: 'wilf' }] };
 const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
 assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
 assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
-assert.deepEqual(letGoLines({ ...morning, hours_unspent: 0 }).slice(-1), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
 
 // The calendar offers only the waits the rules allow now (decisions.md, "Every option works as worded"), and nothing is
 // asked of the api per target.

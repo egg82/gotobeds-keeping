@@ -8,6 +8,7 @@ import { drawSlip } from './slip';
 import { drawPage } from './page';
 import type { PageView } from '../../api';
 import type { Counter } from '../facts';
+import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
 
 const IDLE_LINE = 'No one is at the counter.';
@@ -28,6 +29,8 @@ export interface Hands {
   openCase(control: HTMLElement): void;
   /** Closes the account-book page, and the visit begins. */
   closePage(): void;
+  /** Opens the wait the scene at the counter offers (the state's `offered_wait`). */
+  openWait(): void;
 }
 
 export interface Parts {
@@ -42,18 +45,28 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const page = reading.page;
   const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
+  const guide = makeGuide(counter, ready);
+  const offer = counter?.offeredWait == null ? null : { label: waitLabel(counter.offeredWait.name), open: hands.openWait };
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
       : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE),
     work: drawWork(doc, shown, ready, hands.openCase),
-    choices: counter === null ? el(doc, 'div', 'choices') : drawChoices(doc, counter.visit, ready, reading.message, hands.send),
+    choices: counter === null ? el(doc, 'div', 'choices')
+      : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer),
   };
 }
 
-/** Puts keyboard focus back on the control that carries the player on: the next-line button, else the first choice. */
+/** "Wait for the carter": an event's name, its leading article lowered to sit mid-sentence. */
+export function waitLabel(name: string): string {
+  return `Wait for ${name.replace(/^The /, 'the ')}`;
+}
+
+/** Puts keyboard focus back on the control that carries the player on: the next-line button, else the guide's lit
+ * control, else the first choice. */
 export function refocus(room: HTMLElement): void {
-  room.querySelector<HTMLElement>('.slip .go, .choices .choice')?.focus();
+  room.querySelector<HTMLElement>('.slip .go, .obj.target, .choices .choice')?.focus();
 }
 
 /** Swaps freshly drawn parts into a drawn room, each in the place of its predecessor. Focus follows if it was in the room. */

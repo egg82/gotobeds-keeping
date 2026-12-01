@@ -4,6 +4,7 @@ cases (plain objects implementing the documented `serve` protocol, so no minigam
 Day 1 is Monday 2 February 2026. Events begin on known days: `tue` (days 2, 9), `wed` (3, 10), `thu` (4, 11), `fri` (5, 12).
 `shut` closes the morning of day 3 and `dusk` the afternoon of day 4. `ghost` happened once, long ago (no_such_day)."""
 from collections.abc import Callable, Iterable, Sequence
+from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.engine import (
@@ -170,6 +171,13 @@ def do(state: State, w: World, *commands: Command) -> State:
 
 def start(w: World, seed: int = 1) -> State:
     return new_game(seed, w)
+
+
+def place(w: World, day: int, slot: str, seed: int = 1) -> State:
+    """A new game's state put at `slot` of `day` as if play had just entered it, with nothing let go on the way. For
+    tests of rules other than passing: an empty slot is never entered by play (`engine/passing/empty.py`)."""
+    hours = 0 if w.calendar.is_closed(day, SLOT_OF[slot]) else SLOT_HOURS[SLOT_OF[slot]]
+    return replace(new_game(seed, w), day=day, slot=SLOT_OF[slot], hours_left=hours, beat=0)
 
 
 def refusal(state: State, command: Command, w: World) -> str:

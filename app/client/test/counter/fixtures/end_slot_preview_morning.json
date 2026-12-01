@@ -30,19 +30,6 @@
     ],
     "closed": []
    }
-  },
-  {
-   "beat": "wilf_eels",
-   "kind": "trade",
-   "effect": "leaves",
-   "who": [
-    {
-     "id": "wilf",
-     "name": "Wilf Saberton",
-     "portrait": "wilf"
-    }
-   ],
-   "due": null
   }
  ],
  "hours_unspent": 4,

@@ -1,7 +1,7 @@
-"""Ending a slot, and what a wait could aim at. `preview_end_slot` is the one place that says what `EndSlot` does:
-which beats go and how, what is left unspent, what lapses on the way, whether a chapter skip follows the night
-(`skip.py`) and where play lands; `apply` of an `EndSlot` takes its landing slot and day from it and lets the beats go
-through the same steps (`counter/visits.py`), so the committed command is the previewed one. `waitable` lists every feast and event a `WaitFor` could name, each with its `preview_wait` or the
+"""Ending a slot, and what a wait could aim at. `run_end_slot` is the one place that says what `EndSlot` does: which
+beats go and how, what is left unspent, what lapses on the way, whether a skip follows a night (`skip.py`), which empty
+slots then pass on their own (`passing/empty.py`) and where play lands; `preview_end_slot` is its preview and `apply`
+of an `EndSlot` commits its state, so the committed command is the previewed one. `waitable` lists every feast and event a `WaitFor` could name, each with its `preview_wait` or the
 engine's refusal."""
 
 from dataclasses import dataclass
@@ -11,7 +11,9 @@ from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
-from .skip import chapter_skip
+from .passing.empty import passes
+from .skip import ChapterSkip, chapter_skip
+from .slots import enter
 from .state import State
 from .wait import Due, WaitPreview, preview_wait
 from .world import World
@@ -39,17 +41,19 @@ class EndSlotPreview:
     hours_unspent: int
     """The hours left in the slot that go unspent: `state.hours_left` (0 in a closed slot)."""
     next_slot: Slot
-    """The slot entered: the next in order, the morning after the night."""
+    """The slot play lands in: the next in order (the morning after the night), or a later one when the slots between
+    are empty and pass on their own."""
     arrives: DayFacts
-    """The day entered: today; after the night the next day, or the next played day when a chapter skip follows."""
+    """The day play lands on: today; after a night the next day, or the next played day when a skip follows."""
     lapses: tuple[Due, ...]
-    """Only after the night: the commissions, the ones `ahead` opens included, that resolve to `"none"` as the next day is
-    entered (their `due` is before it), in ledger order. Empty in any other slot."""
+    """The commissions, the ones `ahead` opens included, that resolve to `"none"` as each new day is entered on the way
+    (their `due` is before it), in order. Empty when play lands on the same day."""
     skipped: tuple[DayFacts, ...] = ()
-    """The days a chapter skip passes without play, from the day after the night through the day before `arrives`, in
-    order; empty when no skip follows (always, outside the night)."""
+    """The days passed without play, from the day after this one through the day before `arrives`, in order; empty when
+    play lands today or tomorrow."""
     skip_line: str | None = None
-    """The line id, in the shop's voice, the skip ends on; None when `skipped` is empty."""
+    """The line id, in the shop's voice, the days end on (an arc's `skip_line`); None when `skipped` is empty or the
+    skip follows no arc's end."""
 
 
 @dataclass(frozen=True)
@@ -66,19 +70,56 @@ class Waitable:
     """The refusal code of `preview_wait` when `preview` is None; None otherwise."""
 
 
-def _ahead(before: State, world: World, beat: str) -> tuple[Ahead, State]:
-    after = visits.go(before, world, beat)
+def _ahead(before: State, after: State, world: World, beat: str) -> Ahead:
     visit = visits.visit_of(world, beat)
     kind = "scene" if visit is None else ("diagnosis" if visit.kind == "diagnosis" else "trade")
     if len(after.ledger) > len(before.ledger):
-        return Ahead(beat, kind, "commission", after.ledger[-1].due), after
-    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None), after
+        return Ahead(beat, kind, "commission", after.ledger[-1].due)
+    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None)
 
 
 def _landing(state: State) -> tuple[Slot, int]:
-    """The slot and day `EndSlot` enters: the next slot of the day, the morning of the next day after the night."""
+    """The slot and day after `state`'s: the next slot of the day, the morning of the next day after the night."""
     i = ORDER.index(state.slot)
     return (ORDER[i + 1], state.day) if i + 1 < len(ORDER) else (ORDER[0], state.day + 1)
+
+
+def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterSkip | None]:
+    """One slot ended: every beat still to come goes, the next slot is entered (after the night, the next day, or the
+    next played day when a skip follows) and what is past due lapses. Also what lapsed and the skip, if any."""
+    gone = visits.let_go_slot(state, world)
+    slot, day = _landing(state)
+    if day == state.day:
+        return enter(gone, world.calendar, day, slot), (), None
+    lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
+    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day))
+    arrives = day if skip is None else skip.arrives
+    return visits.expire(enter(gone, world.calendar, arrives, slot), world), lapses, skip
+
+
+def settle(state: State, world: World) -> State:
+    """`state`, just entered, with every empty slot after it passed on its own (`passing/empty.py`)."""
+    while passes(state, world):
+        state = _cross(state, world)[0]
+    return state
+
+
+def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
+    """What `EndSlot()` does from `state`: the preview, and the state it enters before its turn is counted. The command
+    commits exactly this state, so what the preview shows is what happens."""
+    ahead: list[Ahead] = []
+    gone = state
+    while (one := visits.let_go_one(gone, world)) is not None:
+        ahead.append(_ahead(gone, one[1], world, one[0]))
+        gone = one[1]
+    entered, lapses, skip = _cross(state, world)
+    line = None if skip is None else skip.line
+    while passes(entered, world):
+        entered, more, skip = _cross(entered, world)
+        lapses, line = lapses + more, line if skip is None or skip.line is None else skip.line
+    skipped = tuple(world.calendar.facts(d) for d in range(state.day + 1, entered.day))
+    return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, world.calendar.facts(entered.day), lapses,
+                          skipped, line if skipped else None), entered
 
 
 def preview_end_slot(state: State, world: World) -> EndSlotPreview:
@@ -88,20 +129,7 @@ def preview_end_slot(state: State, world: World) -> EndSlotPreview:
     appended to the ledger in order; and exactly the commissions of `lapses` are gone from the ledger, recording
     `"none"` in that order. When `skipped` is not empty the ledger it lands with is empty: a skip never passes open
     work."""
-    ahead: list[Ahead] = []
-    gone = state
-    for beat in visits.beats_ahead(state, world):
-        one, gone = _ahead(gone, world, beat)
-        ahead.append(one)
-    slot, day = _landing(state)
-    if day == state.day:
-        return EndSlotPreview(tuple(ahead), state.hours_left, slot, world.calendar.facts(day), ())
-    lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
-    skip = chapter_skip(world, state.day, tuple(o for o in gone.ledger if o.due >= day))
-    if skip is None:
-        return EndSlotPreview(tuple(ahead), state.hours_left, slot, world.calendar.facts(day), lapses)
-    return EndSlotPreview(tuple(ahead), state.hours_left, slot, world.calendar.facts(skip.arrives), lapses,
-                          tuple(world.calendar.facts(d) for d in skip.days), skip.line)
+    return run_end_slot(state, world)[0]
 
 
 def waitable(state: State, world: World) -> tuple[Waitable, ...]:

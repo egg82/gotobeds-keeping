@@ -21,7 +21,7 @@ def test_next_moves_the_counter_on_for_no_hours_and_says_nothing(make_client: Ma
     body = result.json()
     assert (body["said"], body["meets"], body["passed"]) == ([], None, [])
     assert body["state"]["commands"] == 1 and body["state"]["hours_left"] == before["hours_left"]
-    assert body["state"]["counter"]["beat"] == "wilf_eels"
+    assert body["state"]["counter"] is None
 
 
 @pytest.mark.parametrize("remedy", ["cordial", "tonic"])
@@ -33,7 +33,7 @@ def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: M
     assert result["said"][0]["speaker"] == {"kind": "villager", "id": "bryony", "name": "Bryony Teale"}
     assert result["meets"] == meets
     assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING]
-    assert result["state"]["counter"]["beat"] == "wilf_eels" and result["state"]["ledger"] == []
+    assert result["state"]["counter"] is None and result["state"]["ledger"] == []
 
 
 def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_handed_over(make_client: Maker):
@@ -43,9 +43,9 @@ def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_hand
     assert promised["said"][0]["speaker"]["id"] == "bryony"
     (owed,) = promised["state"]["ledger"]
     assert (owed["visit"], owed["owes"], owed["handable"]) == (CASE, {"id": "sleep_tea", "name": "Sleep tea"}, False)
-    assert promised["state"]["counter"]["beat"] == "wilf_eels"
+    assert promised["state"]["counter"] is None
     refused(play, "hand_over", {"visit": CASE}, "not_in_stock")
-    play.send("end_slot")
+    assert play.send("end_slot").json()["state"]["counter"]["beat"] == "sleep_tea_label"
     made = play.send("make", {"recipe": "sleep_tea"}).json()
     assert (made["said"], made["meets"]) == ([], None) and made["state"]["ledger"][0]["handable"] is True
     handed = play.send("hand_over", {"visit": CASE}).json()
@@ -56,13 +56,20 @@ def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_hand
     refused(play, "hand_over", {"visit": CASE}, "not_owed")
 
 
-def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
+def at_wilf(make_client: Maker) -> Play:
+    """A save with Bryony let go and day one's afternoon ended: Wilf is at the counter that night."""
     play = start(make_client)
-    play.send("next")
+    for kind in ("next", "end_slot", "end_slot"):
+        play.send(kind)
+    return play
+
+
+def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
+    play = at_wilf(make_client)
     result = play.send("trade", WILF).json()
     assert (result["said"], result["meets"]) == ([], None)
-    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING] - engine.TRADE_HOURS
-    assert result["state"]["counter"] is None
+    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.NIGHT] - engine.TRADE_HOURS
+    assert result["state"]["counter"]["beat"] == "salt_jar_empty"
 
 
 def test_the_other_commands_say_nothing_either(make_client: Maker):
@@ -98,17 +105,16 @@ def test_a_refused_command_answers_422_with_its_reason_and_writes_nothing(make_c
 
 
 def test_after_the_trade_is_taken_it_is_not_here_again_and_the_counter_is_empty(make_client: Maker):
-    play = start(make_client)
-    play.send("next")
+    play = at_wilf(make_client)
     play.send("trade", WILF)
     refused(play, "trade", WILF, "not_here")
+    play.send("next")
     refused(play, "next", {}, "nothing_here")
 
 
 def test_a_trade_with_too_few_hours_left_is_refused_and_wilf_stays_at_the_counter(make_client: Maker):
-    play = start(make_client)
-    play.send("next")
-    left = play.send("wait", {"hours": engine.SLOT_HOURS[engine.Slot.MORNING]}).json()["state"]
+    play = at_wilf(make_client)
+    left = play.send("wait", {"hours": engine.SLOT_HOURS[engine.Slot.NIGHT]}).json()["state"]
     assert (left["hours_left"], left["counter"]["beat"]) == (0, "wilf_eels")
     refused(play, "trade", WILF, "not_enough_hours")
     assert play.state().json()["counter"]["beat"] == "wilf_eels"
@@ -153,4 +159,4 @@ def test_saves_do_not_share_a_counter(make_client: Maker):
     other = another_save(play)
     play.send("next")
     assert other.state().json()["counter"]["beat"] == CASE
-    assert play.state().json()["counter"]["beat"] == "wilf_eels"
+    assert play.state().json()["counter"] is None

@@ -28,7 +28,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
 # Commands and rules
 
 - `new_game(seed, calendar) -> State`: day 1, the morning slot, with its hours (`SLOT_HOURS`), or 0 if the calendar
-  closes that slot.
+  closes that slot; with content, the first slot from there with something in it (`passing/empty.py`).
 - `apply(state, command, calendar) -> State`: the state after one command, its `turn` one higher, or `Refused` with a
   reason code; a refused command leaves nothing changed (states are immutable values).
 - Slots: morning, afternoon, night, then the next day's morning. Entering a slot gives it its full hours, except a slot
@@ -37,12 +37,14 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). Spending a slot's
   last hour does not end it.
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
-  passed by it. Ending a night may also make a chapter skip, landing on the next played day's morning (`skip.py`).
+  passed by it. Ending a night with nothing open may also skip to the next played day's morning (`skip.py`), and with
+  content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
-  next 400 days), then `played_day_between` (`counter/visits.py`). Nothing but the day, slot, hours and turn changes, except
+  next 400 days), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
+  on its own: `wait.py`). Nothing but the day, slot, hours and turn changes, except
   what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   (`played_day_between` included)
@@ -58,9 +60,9 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a
   deadline opens a commission due on `due`; any other visit leaves; a scene goes unseen), `hours_unspent` the hours
   left, `next_slot` and `arrives` (the `DayFacts` of the day entered), and `lapses` (after the night only) the `Due`s
-  of the commissions that resolve to `"none"` as the day turns; after a night that makes a chapter skip, `skipped` (the
-  `DayFacts` of the days passed without play) and `skip_line` (the shop's line id), with `arrives` the next played day.
-  `apply` of `EndSlot` takes its slot and day from it.
+  of the commissions that resolve to `"none"` as each day turns on the way; when days pass without play, `skipped` (their
+  `DayFacts`) and, after an arc's end, `skip_line` (the shop's line id). `apply` of `EndSlot` commits the state it
+  previews (`end_slot.run_end_slot`).
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire`
@@ -143,7 +145,7 @@ from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
-    Scene, Span, Supply, Unplaced, Villager, Visit, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    Scene, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data, ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
     visit_from_data,
 )
@@ -177,7 +179,7 @@ __all__ = [
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
-    "years_spent", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
+    "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met",
