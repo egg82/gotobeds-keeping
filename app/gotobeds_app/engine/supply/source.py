@@ -4,7 +4,8 @@ hours, paid in kind from stock, bringing its ingredients into stock. It makes th
 the herb bed's plants, what a calendar event (the carter) brings and what a forager brings reach stock only this way.
 
 A `"herb_bed"` or `"event"` sourcing is the afternoon's. A `"forage"` one comes while a visit by its forager (the
-supply's villager) is at the counter, in any slot: the player asks them for it there.
+supply's villager) is at the counter, in any slot: the player asks them for it there. Never during a guided visit: a
+guided First offers nothing but its own control.
 
 `Source(sourcing)` refusals, checked in this order (a refusal changes nothing):
 
@@ -12,7 +13,7 @@ supply's villager) is at the counter, in any slot: the player asks them for it t
 - `wrong_slot`: a herb-bed or event sourcing outside the afternoon; the morning is the counter's and the night the
   back room's.
 - `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds, a
-  `"herb_bed"` one every day, a `"forage"` one only while its forager's visit is at the counter.
+  `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them.
 
@@ -59,7 +60,7 @@ def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
     if sourcing.supply.kind == "forage":
         beat = counter(state, world)
         visit = None if beat is None else visit_of(world, beat)
-        return visit is not None and visit.villager == sourcing.supply.ref
+        return visit is not None and visit.villager == sourcing.supply.ref and not visit.guided
     if state.slot is not SOURCING_SLOT:
         return False
     if sourcing.supply.kind == "herb_bed":

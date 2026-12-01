@@ -5,7 +5,9 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Coming, Offer, Slot, Source, State, WaitFor, World, apply, new_game, offers, schedule
+from gotobeds_app.engine import (
+    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, new_game, offers, schedule,
+)
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
 from gotobeds_app.sim.supply import check_supply_dates
@@ -74,15 +76,17 @@ def test_a_lying_listing_fails_a_seeded_run(monkeypatch: pytest.MonkeyPatch) -> 
 
 
 def _bryony_here() -> tuple[State, World]:
+    """Day 4, Bryony's first unguided visit at the counter (her day-one visit is the guided First, which offers nothing)."""
     world = library().world()
-    start = new_game(1, world)
-    return replace(start, stock=tuple(sorted((*start.stock, ("sleep_tea", 1))))), world  # day 1: Bryony at the counter
+    here = apply(play(library(), 1, "diligent", 4).state, Next(), world)
+    return replace(here, stock=tuple(sorted((*here.stock, ("sleep_tea", 1))))), world
 
 
 def test_a_forager_bringing_later_as_shown_is_quiet() -> None:
     state, world = _bryony_here()
     after, found = attempt_source(state, Source("bryony_sundew"), world)
-    assert after is not None and found == [] and after.held("sundew") == 0 and len(after.coming) == 1
+    assert after is not None and found == [] and after.held("sundew") == state.held("sundew")
+    assert len(after.coming) == len(state.coming) + 1
 
 
 def test_a_forager_shown_bringing_on_another_day_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
