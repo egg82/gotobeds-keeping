@@ -41,20 +41,21 @@ def test_seeing_the_clue_writes_its_entry_once_and_spends_nothing() -> None:
     assert (again.clues, again.learned) == (seen.clues, seen.learned)
 
 
-def test_the_view_says_found_and_the_entry_stands_on_cobbs_page_before_he_is_met() -> None:
+def test_the_view_says_found_and_the_entry_stands_on_ebbas_page_from_the_first_morning() -> None:
     start = new_game(1, WORLD)
     assert [(v.id, v.found) for v in shelves_view(start, LIBRARY.content)] == [("front", False), ("ebba", False)]
-    assert grimoire_view(start, WORLD).customers == []
+    [page] = grimoire_view(start, WORLD).customers
+    assert (page.villager.id, page.entries) == ("ebba", []), "her page is open before anyone has come in"
     seen = apply(apply(start, FindClue("ebba"), WORLD), FindClue("ebba"), WORLD)
     assert [(v.id, v.found) for v in shelves_view(seen, LIBRARY.content)] == [("front", False), ("ebba", True)]
     [page] = grimoire_view(seen, WORLD).customers
-    assert (page.villager.id, [e.id for e in page.entries], page.book) == ("cobb", [ENTRY], None), "his account page waits"
+    assert [e.id for e in page.entries] == [ENTRY]
 
 
 def test_an_entry_keyed_on_a_shelf_with_no_clue_or_no_shelf_is_caught() -> None:
     content = LIBRARY.content
     for shelf in ("front", "nowhere"):
-        entry = Entry("x", ("villager", "cobb"), "mine", "fact", "t", Found(shelf), None, "draft")
+        entry = Entry("x", ("villager", "ebba"), "mine", "fact", "t", Found(shelf), None, "draft")
         broken = replace(content, grimoire=Grimoire(content.grimoire.tags, (*content.grimoire.entries, entry)))
         found = {(p.where, p.reason) for p in check_grimoire(broken, {}, {})}
         assert (f"grimoire.entries[{len(content.grimoire.entries)}].learned.clue", "unknown_id") in found

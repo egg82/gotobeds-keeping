@@ -55,6 +55,10 @@
      "trades": "She has never traded here. She was nine when she went into the water, and she is nine still.",
      "history": ["She is Nan Teale's daughter.",
                  "Forty years ago the hamlet of Saltcote asked for its children to be kept from a plague. She has stood in the Saltcote shallows with forty others ever since."],
+     "ebba": []},
+    {"villager": "ebba", "source": "draft",
+     "trades": "She kept this shop and traded with the whole village.",
+     "history": ["The shop was hers until the morning she left, three years ago."],
      "ebba": []}
   ]
 }

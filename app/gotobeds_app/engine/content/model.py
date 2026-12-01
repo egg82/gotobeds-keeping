@@ -19,7 +19,8 @@ from .model_when import When
 
 @dataclass(frozen=True)
 class Villager:
-    """`role` is `"patron"` (keeps trust in the shopkeeper) or `"regular"`; `portrait` a cut face's sprite id or None."""
+    """`role` is `"patron"` (keeps trust in the shopkeeper), `"regular"`, or `"keeper"` (whose shop this was: Ebba, whose grimoire page is
+    open from the start); `portrait` a cut face's sprite id or None."""
     id: str
     name: str
     role: str

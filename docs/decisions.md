@@ -150,8 +150,8 @@ Ebba's clue shows from day one, a seed for the mystery rather than a reward. It 
 number beside each, the water mark stuck for weeks and ending the week before she went (a stuck mark means the work
 was done too hard, which is how the story bible has anyone who works too long end in the marsh). Climbing numbers
 would mean the mark moved normally. Weekdays and numbers only: the bible gives no month for her going. Its entry is
-on the inspector's page, since the grimoire's pages are ingredients, villagers and ways, and a villager's page shows
-once an entry is written on it, though the account book's page for them waits until they are met.
+on her own villager page, which is open from the first morning (role `keeper`): the shopkeeper arrives knowing whose
+shop this was. Every other villager's page still shows on meeting.
 
 - **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
   save's log for no reader.

@@ -30,7 +30,7 @@ the bible) or `"draft"` (written or proposed for the game, still to review).
 Keys, with optional ones marked `?`:
 
 ```
-villager:   {"id", "name", "role": "patron" | "regular", "portrait"?: sprite id, "source"}
+villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?: sprite id, "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`), "source"}
