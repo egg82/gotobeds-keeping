@@ -2,6 +2,8 @@
 names, an ask's every ending can be steered to, and a branch nothing can reach goes red."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
@@ -25,12 +27,12 @@ def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
     return replace(lib, content=replace(content, scenes=(*content.scenes, scene), days=days))
 
 
-def test_each_ending_of_an_ask_can_be_steered_to():
+@pytest.mark.parametrize("state", ["gran_kept", "none", "left"])
+def test_each_ending_of_an_ask_can_be_steered_to(state: str):
     after = max(d.day for d in library().content.days.played) + 10
-    states = ("gran_kept", "none", "left")
-    scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", states))
-    branches = [br for br in check_branches(_with_scene(library(), scene, after)) if br.beat == "after_gran"]
-    assert [(br.state, br.came, br.failures) for br in branches] == [(s, True, ()) for s in states]
+    scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
+    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}))
+    assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
 
 
 def test_a_branch_waiting_on_a_later_beat_goes_red():
@@ -38,6 +40,6 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
     scene = Scene("too_early", (), ("gran_ring_tied",), "draft", When("walk_to_third_post", ("seen",)))
     lib = _with_scene(library(), scene, walk - 1)
     assert ("too_early", walk - 1, scene.when) in gated(lib.world())
-    [branch] = [br for br in check_branches(lib) if br.beat == "too_early"]
+    [branch] = check_branches(lib, frozenset({"too_early"}))
     assert not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
