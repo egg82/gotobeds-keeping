@@ -64,10 +64,11 @@ def test_a_closed_night_shows_in_the_state_and_refuses_wait(make_client: Maker):
     client, save_id = start(make_client)
     refused_wait = send(client, save_id, 0, "wait_for", {"target": "nine_nights"})
     assert (refused_wait.status_code, refused_wait.json()) == (422, {"error": "played_day_between"})
-    n = 0
-    while (night := client.get(f"/api/saves/{save_id}/state").json())["day"] < 43 or night["slot"] != "night":
-        assert send(client, save_id, n, "end_slot", {}).status_code == 200 and n < 400
-        n += 1
+    n, night = 0, client.get(f"/api/saves/{save_id}/state").json()
+    while night["day"] < 43 or night["slot"] != "night":
+        ended = send(client, save_id, n, "end_slot", {})
+        assert ended.status_code == 200 and n < 400
+        night, n = ended.json()["state"], n + 1
     assert night["day"] == 43  # past the last played day every slot is entered, closed or not
     assert (night["slot"], night["slot_closed"], night["hours_left"]) == ("night", True, 0)
     refused = send(client, save_id, n, "wait", {"hours": 1})
