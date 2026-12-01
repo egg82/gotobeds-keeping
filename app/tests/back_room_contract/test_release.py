@@ -83,12 +83,13 @@ def test_the_slept_morning_passes_on_its_own_and_its_visitor_comes_in_the_aftern
     assert [o.visit for o in gone.ledger] == ["v_reg"]
 
 
-def test_a_partial_releasing_leaves_the_ring_on_the_wall() -> None:
+def test_a_partial_releasing_leaves_the_ring_on_the_wall_let_out() -> None:
     w = world()
     night = owed(w, "real")
     after = apply(night, Unthread("v_pat", HEM), w)
     assert after.results[-1] == ("v_pat", "wed_freed")
     assert [h.ring for h in after.wall] == ["r"] and after.released == ()
+    assert (after.wall[0].off, after.wall[0].settled) == (HEM, ("wed",))
     assert after.slept == (2,)
 
 

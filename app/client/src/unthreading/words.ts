@@ -45,13 +45,16 @@ export interface SubjectLine {
   now: 'held' | 'freed' | 'lost';
   /** It stands where the aim wants it, or still can. */
   fine: boolean;
+  /** An earlier releasing on this keeping freed it (`settled`): met before tonight's plan starts. */
+  before: boolean;
 }
 
 export function subjectLines(table: UnthreadingView, reading: Reading): SubjectLine[] {
   return table.subjects.map((s) => {
     const aim = table.frees.includes(s.id) ? 'free' : 'keep';
     const now = reading.fates[s.id] ?? 'held';
-    return { id: s.id, name: capital(s.name), aim, now, fine: aim === 'free' ? now !== 'lost' : now === 'held' };
+    return { id: s.id, name: capital(s.name), aim, now, fine: aim === 'free' ? now !== 'lost' : now === 'held',
+      before: table.settled.includes(s.id) };
   });
 }
 

@@ -1,7 +1,8 @@
 """Releasing cases for the tests, ported from the minigame mock-up's rings. `first_data()` is its guided First (one hour,
 the lead silencing the feather); `practice_data()` its two-hour practice ring; `maud()` its nine-charm Maud's keeping,
-built directly."""
+built directly, and `let_out()` that keeping as an earlier releasing left it."""
 import copy
+from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.minigames.ring.model import Kind
@@ -76,3 +77,10 @@ def maud() -> Case:
                               _c("mother", "hold"), _c("stone", "name", "flood"))}
     return Case("maud", tuple(pool[i] for i in MAUD_CORD), (Subject("wed", "wed"), Subject("drown", "drown"),
                 Subject("flood", "flood")), ("wed",), 3, "wed_freed", None)
+
+
+def let_out() -> Case:
+    """Maud's keeping after a releasing freed the wedding morning with its lead off: the next one frees the flood too."""
+    case = maud()
+    return replace(case, id="maud_let_out", charms=tuple(c for c in case.charms if c.id != "lead"), frees=("wed", "flood"),
+                   settled=("wed",))

@@ -18,14 +18,13 @@ def main(database: str) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
     os.environ["DATABASE_URL"] = database
     from gotobeds_app.api.app import create_app
-    from gotobeds_app.content import unthread_tables_of
-    from gotobeds_app.content.unthreadings import Unthreading
+    from gotobeds_app.content import Unthreading
     from tests.back_room_contract.test_release import world
     from tests.minigames.unthread.sample import first, maud
 
     app = create_app()
-    tables = unthread_tables_of({"first": Unthreading("r", first()), "maud": Unthreading("r", maud())})
-    app.state.services = replace(app.state.services, world=world(), unthreads=tables)
+    unthreads = {"first": Unthreading("r", first()), "maud": Unthreading("r", maud())}
+    app.state.services = replace(app.state.services, world=world(), unthreads=unthreads)
     with TestClient(app, base_url="https://testserver") as client:
         save = client.post("/api/saves", headers=W).json()["save_id"]
         log = [0]
@@ -44,7 +43,7 @@ def main(database: str) -> None:
         while client.get(f"/api/saves/{save}/state").json()["slot"] != "night":
             send("end_slot")
         write("release_night", client.get(f"/api/saves/{save}/state").json())
-        write("first", client.get("/api/unthreadings/first").json())
+        write("first", client.get(f"/api/saves/{save}/unthreadings/first").json())
         write("released", send("unthread", visit="v_pat", charms=["lead"]))
 
 

@@ -70,7 +70,7 @@ class ReleaseWorkView(BaseModel):
     visit: str
     """What `unthread` names as `visit`."""
     release: str
-    """The releasing case to play, for `GET /api/unthreadings/{case_id}`."""
+    """The releasing case to play, for `GET /api/saves/{save_id}/unthreadings/{case_id}`."""
     ring: str
     """The wall ring it releases from; a releasing that leaves nothing held takes it off the wall."""
     due: DayView

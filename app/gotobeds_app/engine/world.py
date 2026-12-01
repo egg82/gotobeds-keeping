@@ -34,9 +34,11 @@ class Keeping(Protocol):
 
 @dataclass(frozen=True)
 class Released:
-    """A releasing done: the case's authored `outcome` id, and `partial` when the keeping still holds someone."""
+    """A releasing done: the case's authored `outcome` id, `partial` when the keeping still holds someone, and `frees`,
+    the subjects now freed for good (those settled before included)."""
     outcome: str
     partial: bool
+    frees: tuple[str, ...] = ()
 
 
 class Release(Protocol):
@@ -45,8 +47,9 @@ class Release(Protocol):
         """The content ring the releasing is from: a releasing that leaves nothing held ends that keeping."""
         ...
 
-    def unthread(self, charms: tuple[str, ...]) -> Released:
-        """Take `charms` off the ring in that order and unthread it. Raises `Refused` with the minigame's code for a bad step (`unknown_charm`, `charm_gone`,
+    def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
+        """Take `charms` off the ring as it hangs now (the charms in `off` already gone from the cord, the subjects in
+        `settled` already freed by an earlier releasing) in that order, and unthread it. Raises `Refused` with the minigame's code for a bad step (`unknown_charm`, `charm_gone`,
         `settled`, `out_of_hours`), or `unreleased` when the plan does not release. Pure."""
         ...
 

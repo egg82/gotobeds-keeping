@@ -1,25 +1,39 @@
-"""The content's releasing cases: a list of entries in the unthreading case format
-(`minigames.ring.unthread.case_from_data`) plus `ring`, the content ring each releases from, and the checks that tie
-them to the rings and the visits that owe them. As a case runs from the ring as it hangs, a second releasing on the
-same ring authors the ring as the first left it.
+"""The content's releasing cases (`unthreadings.json`): each content ring's cord is written once, and every case that
+releases from that ring opens it as it hangs now (docs/decisions.md, "A releasing is paid in the morning it sleeps
+through").
 
-`ContentFormatError` at `unthreadings` or `unthreadings[i]` plus the case format's path; `missing_field` at
-`unthreadings[i].ring`; `duplicate_id` at `unthreadings[i].id`. Checks, in order: `unknown_id` at
-`unthreadings[i].ring` for a ring content does not have; `case_fails` at `unthreadings.<case id>`, detail the solver's
-failure codes; then per visit reply naming `releases`, `unknown_id` at `visits[i].on_outcome.<k>.releases` for a case
-not here and `owes_without_due` there when the visit has no `due_in_days`."""
+```
+{"cords": [{"ring": ring id, "charms": [charm, ...], "subjects": [subject, ...]}, ...],
+ "cases": [{"id": str, "ring": ring id, "frees": [...], "outcome": str, "guide": {...}?}, ...]}
+```
 
-from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+A cord is the ring's whole charm list, round the cord from the top, and every subject its charms can name. A case is
+the unthreading case format (`minigames.ring.unthread.case_from_data`) without `charms`, `subjects` and `hours`: its
+cord supplies the first two, and its hours are derived (`hanging`). A releasing on a ring that an earlier one let out
+"like a hem" frees that one's subjects too, so its `frees` lists them; those already freed start settled.
+
+`ContentFormatError` at `unthreadings`, `unthreadings.cords[i]` or `unthreadings.cases[i]` plus the case format's path:
+`missing_field` at `.ring`, `duplicate_id` at `unthreadings.cords[i].ring` or `unthreadings.cases[i].id`,
+`unknown_field` for `charms`, `subjects` or `hours` on a case, `unknown_id` at `unthreadings.cases[i].ring` for a ring
+no cord is written for. The checks across kinds are `unthread_checks.py`."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+from functools import cache
 from typing import Any, TypeGuard
 
-from ..engine import Content, ContentFormatError
+from ..engine import ContentFormatError
 from ..minigames.ring import unthread
-from .problem import Problem
+
+TOP = ("cords", "cases")
+CORD = ("ring", "charms", "subjects")
+CASE = ("ring", "id", "frees", "outcome", "guide")
 
 
 @dataclass(frozen=True)
 class Unthreading:
+    """Releasing case `case` from content ring `ring`, as the ring hangs before any releasing: the whole cord, nothing
+    settled, and the fewest hours it needs."""
     ring: str
     case: unthread.Case
 
@@ -32,45 +46,74 @@ def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
     return isinstance(x, Mapping)
 
 
-def unthreadings_from_data(data: Any) -> dict[str, Unthreading]:
-    """Each entry in the list `data` by case id, or `ContentFormatError` (module docstring)."""
+@cache
+def hanging(case: unthread.Case, off: tuple[str, ...], settled: tuple[str, ...]) -> unthread.Case:
+    """`case` opened on its ring as it hangs now: the charms in `off` gone from the cord, the subjects in `settled`
+    freed by an earlier releasing, and `hours` the fewest charms a winning plan takes off from there
+    (`unthread.fewest_hours`; the whole cord when none wins, which the checks report). The preview and the command both
+    read the hours from here, so the shown number comes true. A guided First is kept only on the ring as first hung."""
+    charms = tuple(c for c in case.charms if c.id not in off)
+    opened = replace(case, charms=charms, settled=tuple(s.id for s in case.subjects if s.id in settled),
+                     hours=len(charms), guide=case.guide if not off and not settled else None)
+    return replace(opened, hours=unthread.fewest_hours(opened) or len(charms))
+
+
+def _fields(entry: Any, w: str, allowed: tuple[str, ...]) -> Mapping[str, Any]:
+    if not _is_map(entry):
+        raise ContentFormatError(w, "bad_type")
+    for name in entry:
+        if name not in allowed:
+            raise ContentFormatError(f"{w}.{name}", "unknown_field")
+    ring = entry.get("ring")
+    if not isinstance(ring, str) or not ring:
+        raise ContentFormatError(f"{w}.ring", "missing_field" if ring is None else "bad_type")
+    return entry
+
+
+def _cords(data: Any) -> dict[str, Mapping[str, Any]]:
     if not _is_list(data):
-        raise ContentFormatError("unthreadings", "bad_type")
-    out: dict[str, Unthreading] = {}
-    for i, entry in enumerate(data):
-        w = f"unthreadings[{i}]"
-        if not _is_map(entry):
-            raise ContentFormatError(w, "bad_type")
-        ring = entry.get("ring")
-        if not isinstance(ring, str) or not ring:
-            raise ContentFormatError(f"{w}.ring", "missing_field" if ring is None else "bad_type")
-        try:
-            case = unthread.case_from_data({k: v for k, v in entry.items() if k != "ring"})
-        except unthread.CaseFormatError as e:
-            raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
-        if case.id in out:
-            raise ContentFormatError(f"{w}.id", "duplicate_id")
-        out[case.id] = Unthreading(ring, case)
+        raise ContentFormatError("unthreadings.cords", "bad_type")
+    out: dict[str, Mapping[str, Any]] = {}
+    for i, given in enumerate(data):
+        entry = _fields(given, f"unthreadings.cords[{i}]", CORD)
+        if entry["ring"] in out:
+            raise ContentFormatError(f"unthreadings.cords[{i}].ring", "duplicate_id")
+        out[entry["ring"]] = entry
     return out
 
 
-def _replies(content: Content, unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
-    for i, v in enumerate(content.visits):
-        for k, r in v.on_outcome.items():
-            if r.releases is None:
-                continue
-            w = f"visits[{i}].on_outcome.{k}.releases"
-            if r.releases not in unthreadings:
-                yield Problem(w, "unknown_id")
-            if v.due_in_days is None:
-                yield Problem(w, "owes_without_due")
+def _case(given: Any, w: str, cords: Mapping[str, Mapping[str, Any]]) -> Unthreading:
+    entry = _fields(given, w, CASE)
+    cord = cords.get(entry["ring"])
+    if cord is None:
+        raise ContentFormatError(f"{w}.ring", "unknown_id")
+    whole = {**{k: v for k, v in entry.items() if k != "ring"},
+             "charms": cord.get("charms"), "subjects": cord.get("subjects"), "hours": 1}
+    try:
+        case = unthread.case_from_data(whole)
+    except unthread.CaseFormatError as e:
+        raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
+    return Unthreading(entry["ring"], hanging(case, (), ()))
 
 
-def check_unthreadings(content: Content, unthreadings: Mapping[str, Unthreading]) -> tuple[Problem, ...]:
-    """Every problem (module docstring), in order."""
-    rings = {r.id for r in content.rings}
-    found = [Problem(f"unthreadings[{i}].ring", "unknown_id") for i, u in enumerate(unthreadings.values())
-             if u.ring not in rings]
-    found += [Problem(f"unthreadings.{case_id}", "case_fails", check.failures)
-              for case_id, u in unthreadings.items() if not (check := unthread.check_case(u.case)).ok]
-    return (*found, *_replies(content, unthreadings))
+def unthreadings_from_data(data: Any) -> dict[str, Unthreading]:
+    """Each case in `data` by case id, as its ring hangs before any releasing, or `ContentFormatError` (module
+    docstring)."""
+    if not _is_map(data):
+        raise ContentFormatError("unthreadings", "bad_type")
+    for name in TOP:
+        if name not in data:
+            raise ContentFormatError(f"unthreadings.{name}", "missing_field")
+    for name in data:
+        if name not in TOP:
+            raise ContentFormatError(f"unthreadings.{name}", "unknown_field")
+    cords = _cords(data["cords"])
+    if not _is_list(data["cases"]):
+        raise ContentFormatError("unthreadings.cases", "bad_type")
+    out: dict[str, Unthreading] = {}
+    for i, entry in enumerate(data["cases"]):
+        u = _case(entry, f"unthreadings.cases[{i}]", cords)
+        if u.case.id in out:
+            raise ContentFormatError(f"unthreadings.cases[{i}].id", "duplicate_id")
+        out[u.case.id] = u
+    return out

@@ -70,10 +70,10 @@ def _status(case: Case, fates: Mapping[str, Fate]) -> Status:
 
 
 def reading(case: Case, plan: Plan) -> Reading:
-    """The reading of `plan` (module docstring): fates are settled at the start and after each charm comes off, in the
-    order taken."""
+    """The reading of `plan` (module docstring): the case's `settled` subjects start freed, and every other fate is
+    settled at the start and after each charm comes off, in the order taken."""
     left = tuple(range(len(case.charms)))
-    fates: dict[str, Fate] = {}
+    fates: dict[str, Fate] = {s: "freed" for s in case.settled}
     quiet, acts, subjects = _cord(case, left)
     _settle(fates, subjects)
     for charm in plan.taken:
