@@ -1,5 +1,5 @@
 {
- "save_id": 65,
+ "save_id": 17,
  "commands": 22,
  "day": 7,
  "month": 2,
@@ -48,7 +48,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Someone at the window. By the time the door's open, she's out at the first post.",
+      "text": "Someone is standing at the window. By the time you have the door open, she is out at the first post.",
       "points_at": [],
       "cue": null
      }
@@ -64,7 +64,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "Past the third post they stand in the shallows, as far out as you can see. Not one breath shows.",
+      "text": "Past the third post, people are standing in the shallows as far out as you can see. Not one of them shows a breath in the cold.",
       "points_at": [],
       "cue": null
      }
@@ -80,7 +80,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "Ebba's at the end, in the apron she wore for the jars.",
+      "text": "Ebba is standing at the far end, in the apron she wore to fill the jars.",
       "points_at": [],
       "cue": null
      }
@@ -96,7 +96,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Her hand is cold. She doesn't come.",
+      "text": "You take her hand, and it is cold. She will not come with you.",
       "points_at": [],
       "cue": null
      }
@@ -112,7 +112,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "The cold is in your fingers now. Then your wrist.",
+      "text": "The cold creeps into your fingers, and then up into your wrist.",
       "points_at": [],
       "cue": null
      }
@@ -128,7 +128,7 @@
     "mood": "cross",
     "spans": [
      {
-      "text": "Give me your hand. No. Mine.",
+      "text": "Let go of her hand. Take mine instead.",
       "points_at": [],
       "cue": null
      }
@@ -144,7 +144,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "Never asked, never owed.",
+      "text": "Never asked, never owed. I've never asked it for anything, so it can't hold me.",
       "points_at": [],
       "cue": null
      }

@@ -247,3 +247,20 @@ it is true in every state it can fire in.
 
 - **Rejected:** runtime generation. It would bring prompts, rates, fallbacks and a cost budget into a game whose
   lines can all be known in advance.
+
+## Lines carry the scene in full sentences, and every name is introduced
+
+The story is largely text, so its lines have to carry the scene and give the reader something to picture (owner,
+2026-11-30, carried over from Ostmere). A line is made of full sentences that read in one pass, and it says each thing
+once. Voice comes from word choice and rhythm, never from dropping words: a fragment that has to be decoded on a second
+read is a defect, however much character it has.
+
+No person or place the player hasn't met goes in a line without a phrase saying who or what it is. The shopkeeper has
+kept the shop's books for nine years and knows everyone; only the player is new. So the phrase comes through what the
+shopkeeper knows: the villager's page in the account book (shown beside them the first time they come to the counter),
+the opening, or the shopkeeper's own recall. A villager never explains themselves, and no line tells the shopkeeper
+what they would already know.
+
+- **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
+- **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
+  them for years.

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 64,
+  "save_id": 16,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -137,7 +137,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A full jar of salt over it. It's as wet and cold as when Wilf brought it.",
+     "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it.",
      "points_at": [],
      "cue": null
     }

@@ -1,5 +1,5 @@
 {
- "save_id": 49,
+ "save_id": 1,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -36,7 +36,7 @@
     "mood": "sheepish",
     "spans": [
      {
-      "text": "Something ",
+      "text": "Have you got something ",
       "points_at": [],
       "cue": null
      },
@@ -55,7 +55,7 @@
       "cue": null
      },
      {
-      "text": ". She's getting...",
+      "text": "? She's getting...",
       "points_at": [],
       "cue": null
      }
@@ -169,7 +169,7 @@
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
     "history": [
      "She is seventeen and lives with her gran, Nan Teale.",
-     "She is to marry Tom at Lady Day."
+     "She is to marry Tom Reeder at Lady Day."
     ],
     "ebba": [
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
@@ -255,7 +255,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You came upriver for one summer to keep Ebba Gotobed's books, and stayed nine years.",
+      "text": "You came upriver to Mardle for one summer to keep Ebba Gotobed's books, and stayed nine years.",
       "points_at": [],
       "cue": null
      }
@@ -310,7 +310,7 @@
     ]
    }
   ],
-  "label": "Hob. Not more than two spoons, he will try.",
+  "label": "Hob. Not more than two spoons, though he will try for three.",
   "skippable": false
  },
  "offered_wait": null

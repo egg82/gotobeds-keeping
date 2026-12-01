@@ -25,12 +25,12 @@ def test_her_lines_come_in_order_with_the_yawn_in_the_shops_voice(make_client: M
 def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_client: Maker):
     first, yawn, again, second = start(make_client).state().json()["counter"]["lines"]
     assert [("".join(span["text"] for span in line["spans"])) for line in (first, yawn, again)] == [
-        "Something for Gran. She's getting...", "Bryony yawns behind her hand, halfway through the word.", "Sorry. She's getting tired."]
+        "Have you got something for Gran? She's getting...", "Bryony yawns behind her hand, halfway through the word.", "Sorry. She's getting tired."]
     pointing = {span["text"]: (span["points_at"], span["cue"]) for span in [*first["spans"], *yawn["spans"], *again["spans"]]}
     assert pointing["for Gran"] == ([{"kind": "condition", "id": "gran_tired"}, {"kind": "condition", "id": "gran_low"}], None)
     assert pointing["yawns behind her hand"] == ([{"kind": "feature", "id": "bryony_yawning"}], "yawn")
     assert pointing["getting tired"] == ([{"kind": "condition", "id": "gran_tired"}], None)
-    assert pointing["Something "] == ([], None)
+    assert pointing["Have you got something "] == ([], None)
     assert [(span["text"], span["points_at"]) for span in second["spans"] if span["points_at"]] == [
         ("still got an opinion on everything", [{"kind": "feature", "id": "gran_opinions"}])]
 
@@ -52,7 +52,7 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
     assert counter["who"] == [WILF]
     assert [line["id"] for line in counter["lines"]] == ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
     assert {line["speaker"]["id"] for line in counter["lines"]} == {"wilf"}
-    assert counter["lines"][0]["spans"] == [{"text": "Got you eels. Pail's on the step.", "points_at": [], "cue": None}]
+    assert counter["lines"][0]["spans"] == [{"text": "I've got you some eels. The pail's out on the step.", "points_at": [], "cue": None}]
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
                                 "hours": engine.TRADE_HOURS, "takeable": True}

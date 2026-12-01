@@ -1,25 +1,25 @@
 {
   "opening": {"scene": "opening", "source": "design",
     "ebba": ["9 March. Hob Dunnage, chest syrup. Two pats of butter for it.", "11 March. Bryony brought the first nettles. I owe her honey."],
-    "label": "Hob. Not more than two spoons, he will try."},
+    "label": "Hob. Not more than two spoons, though he will try for three."},
   "pages": [
     {"villager": "bryony", "source": "draft",
      "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
-     "history": ["She is seventeen and lives with her gran, Nan Teale.", "She is to marry Tom at Lady Day."],
+     "history": ["She is seventeen and lives with her gran, Nan Teale.", "She is to marry Tom Reeder at Lady Day."],
      "ebba": ["Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."]},
     {"villager": "wilf", "source": "draft",
      "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
-     "history": ["He is twelve, and he will bet you on anything."],
+     "history": ["He is twelve, and he will bet you on anything.", "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."],
      "ebba": ["Wilf, for his hands. Look at the cuts yourself, he'll say they've healed."]},
     {"villager": "josiah", "source": "draft",
      "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
-     "history": ["Coldhythe is the next town upriver, and everything Mardle sends away goes on his cart.",
-                 "On his way out he calls at Mother Sedge's. Coldhythe went to her for the old work, the way Mardle came here to Ebba."],
-     "ebba": ["Josiah's back, after the salt sacks. Warm it in your hands first."]},
+     "history": ["Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+                 "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."],
+     "ebba": ["Josiah, for his back when the salt sacks have strained it. Warm it in your hands before you rub it in."]},
     {"villager": "wat", "source": "draft",
      "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
-     "history": ["He deals in horses from the paddock next to Hob Dunnage's. He is thirty-four; you would guess fifty.",
-                 "His boy, Kit, is nine."],
+     "history": ["He deals in horses from the paddock next to Hob Dunnage's dairy. He is thirty-four; you would guess fifty.",
+                 "His boy, Kit, is nine.", "For two years he has taken Kit to Mother Sedge in Coldhythe, who does the old work there, and not to us."],
      "ebba": ["Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."]}
   ]
 }
