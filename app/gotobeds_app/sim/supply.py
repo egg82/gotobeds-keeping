@@ -13,11 +13,9 @@ def _goods(day: SupplyDay) -> tuple[tuple[str, str, tuple[str, ...]], ...]:
     return tuple((a.by, a.ref, a.ingredients) for a in day.arrivals)
 
 
-def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: World,
-                       asked: frozenset[int] = frozenset()) -> list[Violation]:
+def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: World) -> list[Violation]:
     """Each certain day shown (`schedule(...).certain` before a command) holds in `after`: the same arrivals and visitors
-    on it, or, for a day already passed, the arrivals the world gives it and nothing a forager brings still coming. On a
-    day in `asked`, where the command itself asked a forager to bring something, her new basket is not a change."""
+    on it, or, for a day already passed, the arrivals the world gives it and nothing a forager brings still coming."""
     later = {d.day: d for d in schedule(after, world).certain}
     found: list[Violation] = []
     for shown in shown_days:
@@ -32,8 +30,6 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
                 found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what a forager was shown bringing never came"))
         else:
             goods, wanted = _goods(now), _goods(shown)
-            if shown.day in asked:
-                goods = tuple(g for g in goods if g[0] != "forage" or g in wanted)
         expected = now.expected if now is not None else expected_on(after, world, shown.day)
         if goods != wanted or expected != shown.expected:
             found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what was shown certain is not what came"))
@@ -56,6 +52,4 @@ def check_window(before: State, after: State, command: Command, world: World) ->
 
 def check_supply(before: State, after: State, command: Command, world: World) -> list[Violation]:
     """`after` is `command` accepted from `before`."""
-    asked = frozenset(c.day for c in after.coming if c not in before.coming)
-    return (check_supply_dates(schedule(before, world).certain, after, world, asked)
-            + check_window(before, after, command, world))
+    return check_supply_dates(schedule(before, world).certain, after, world) + check_window(before, after, command, world)
