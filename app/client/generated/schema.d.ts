@@ -794,6 +794,8 @@ export interface components {
             /** Skipped */
             skipped: components["schemas"]["DayView"][];
             skip_line: components["schemas"]["LineView"] | null;
+            /** Passing */
+            passing: components["schemas"]["LineView"][];
         };
         /**
          * EntryView
@@ -1675,6 +1677,8 @@ export interface components {
             arrives: components["schemas"]["DayView"];
             /** Due */
             due: components["schemas"]["DueView"][];
+            /** Passing */
+            passing: components["schemas"]["LineView"][];
         };
         /**
          * WaitableView
