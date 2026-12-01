@@ -18,10 +18,17 @@ async function counterOf(saveId: number, fetcher: typeof fetch): Promise<Loaded>
   return state.ok ? { kind: 'counter', counter: counterFrom(state.value) } : { kind: 'closed' };
 }
 
+let chosen: number | null = null;
+
+/** The save the next counter opens, picked on the title or the saves screen; null means the newest. */
+export function chooseSave(saveId: number | null): void {
+  chosen = saveId;
+}
+
 export async function loadCounter(fetcher: typeof fetch = fetch): Promise<Loaded> {
   const list = await listSaves(fetcher);
   if (!list.ok) return { kind: 'closed' };
-  const save = newestSave(list.value.saves);
+  const save = list.value.saves.find((s) => s.save_id === chosen) ?? newestSave(list.value.saves);
   return save === undefined ? { kind: 'no-save' } : counterOf(save.save_id, fetcher);
 }
 

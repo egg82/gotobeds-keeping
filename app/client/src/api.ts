@@ -4,6 +4,7 @@ import type { components } from '../generated/schema';
 
 export type Health = components['schemas']['Health'];
 export type SaveInfo = components['schemas']['SaveInfo'];
+export type SaveList = components['schemas']['SaveList'];
 export type StateView = components['schemas']['StateView'];
 export type CounterView = components['schemas']['CounterView'];
 export type LineView = components['schemas']['LineView'];
@@ -18,15 +19,16 @@ export type AheadView = components['schemas']['AheadView'];
 export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
 export type WaitableView = components['schemas']['WaitableView'];
 
-/** A call that reached the api and succeeded; `ok: false` is any other outcome. */
-export type Answer<T> = { ok: true; value: T } | { ok: false };
+/** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
+export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };
 
-async function call<T>(fetcher: typeof fetch, path: string, init?: RequestInit): Promise<Answer<T>> {
+export async function call<T>(fetcher: typeof fetch, path: string, init?: RequestInit): Promise<Answer<T>> {
   try {
     const response = await fetcher(path, { cache: 'no-store', credentials: 'same-origin', ...init });
-    return response.ok ? { ok: true, value: (await response.json()) as T } : { ok: false };
+    if (!response.ok) return { ok: false, status: response.status };
+    return { ok: true, value: (response.status === 204 ? undefined : await response.json()) as T };
   } catch {
-    return { ok: false };
+    return { ok: false, status: 0 };
   }
 }
 
@@ -35,7 +37,7 @@ export async function health(fetcher: typeof fetch = fetch): Promise<Health | nu
   return answer.ok ? answer.value : null;
 }
 
-export function listSaves(fetcher: typeof fetch = fetch): Promise<Answer<{ saves: SaveInfo[] }>> {
+export function listSaves(fetcher: typeof fetch = fetch): Promise<Answer<SaveList>> {
   return call(fetcher, '/api/saves');
 }
 

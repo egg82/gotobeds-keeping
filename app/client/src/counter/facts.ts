@@ -80,7 +80,7 @@ export function counterFrom(state: StateView): Counter {
 }
 
 /** "Saturday 14 February": a day's weekday, date and month, never a year or a count of days. */
-export function dayText(day: DayView): string {
+export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
   return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
 }
 

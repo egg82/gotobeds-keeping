@@ -1,0 +1,142 @@
+/* The title, the saves shelf and the other-device door: one fen shop front, drawn from the counter's own pieces.
+   The tokens are the counter's (counter.css, "--g0" to "--grade"), copied exactly; so are the frames, tiles and
+   `.obj` buttons, which counter.css supplies as they stand. Only what a front screen needs is new. */
+
+.front-layer {
+  --px: calc(var(--u) * 1px);
+  --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
+  --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
+  --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
+  --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
+  font-size: max(13px, calc(var(--u) * 2.2px));
+  line-height: 1.25;
+  text-align: left;
+  overflow-x: hidden;
+  overflow-y: auto;
+  place-content: stretch;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The room: the wall with its furniture, the counter's edge, the planks. */
+.front-scene {
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) calc(var(--u) * 18px) calc(var(--u) * 12px);
+  min-height: 100%;
+  background: var(--g1);
+  color: var(--g8);
+  overflow: hidden;
+}
+.front-wall {
+  display: grid;
+  gap: calc(var(--u) * 3px) calc(var(--u) * 4px);
+  padding: calc(var(--u) * 4px) calc(var(--u) * 5px) 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  grid-template-areas: "case center win" "case center ." "case center hearth";
+}
+.front-wall > .prop { align-self: end; }
+.prop.case { grid-area: case; }
+.prop.win { grid-area: win; align-self: start; justify-self: end; }
+.prop.hearth { grid-area: hearth; justify-self: end; }
+.front-center { grid-area: center; align-self: center; justify-self: center; width: min(100%, 30em); display: grid; gap: calc(var(--u) * 4px); padding-bottom: calc(var(--u) * 4px); }
+[data-layout="tall"] .front-wall {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  grid-template-areas: "win win" "center center" "case hearth";
+  padding: calc(var(--u) * 3px) calc(var(--u) * 3px) 0;
+}
+[data-layout="tall"] .prop.win { justify-self: center; align-self: center; }
+[data-layout="tall"] .prop.hearth { justify-self: end; }
+[data-layout="tall"] .prop.case { justify-self: start; }
+.front-scene[data-props="slim"] .prop.win { display: none; }
+[data-layout="tall"] .front-scene[data-props="slim"] .prop { display: none; }
+[data-layout="tall"] .front-scene[data-props="slim"] .front-wall { grid-template-areas: "center center" "center center" "center center"; }
+
+/* The sign: a board on two cords, with the candle burning beside it. */
+.sign-row { display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * 4px); }
+.sign {
+  position: relative; margin: calc(var(--u) * 6px) 0 0; padding: .45em .9em; text-align: center;
+  background: var(--g1); border: var(--px) solid var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g5);
+  white-space: nowrap; font-size: max(24px, calc(var(--u) * 4.4px)); font-weight: 400; line-height: 1.1; color: var(--g8);
+}
+.sign::before, .sign::after {
+  content: ""; position: absolute; bottom: 100%; width: var(--px); height: calc(var(--u) * 8px); background: var(--g0);
+}
+.sign::before { left: 18%; }
+.sign::after { right: 18%; }
+.page-name { margin: 0; font: inherit; }
+.page-name.small { font-size: max(18px, calc(var(--u) * 3.2px)); }
+
+/* Menu buttons: the counter's `.obj`, made roomier and stacked. */
+.title-center, .saves-center, .device-center { display: grid; gap: calc(var(--u) * 4px); }
+.menu { display: grid; gap: calc(var(--u) * 2px); }
+.menu .obj { width: 100%; justify-content: flex-start; gap: .8em; padding: .3em 1em; min-height: max(48px, calc(var(--u) * 11px)); text-align: left; }
+.menu .obj .label { display: grid; gap: 0; }
+.menu .obj .sub { color: var(--g7); font-size: .8em; }
+.menu .obj { font-size: 1.2em; box-shadow: inset 0 0 0 var(--px) var(--g4); }
+.menu .obj.first { background: var(--g3); box-shadow: inset 0 0 0 var(--px) var(--amb); }
+.menu .obj .count { margin-left: auto; color: var(--amb); }
+.menu .back { justify-content: center; min-height: 44px; }
+
+/* A plain line in the shop's voice: a paper slip with no buttons. */
+.front-note { margin: 0; padding: .5em .9em; text-align: center; background: var(--g8); color: var(--g1);
+  border: var(--px) solid var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g6); }
+
+/* The saves shelf: each save a ledger standing on a plank, with its slip beside it. */
+.shelf-board { display: grid; gap: calc(var(--u) * 2px); }
+.ledger-row {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4em calc(var(--u) * 3px);
+  align-items: end; padding: .5em .5em calc(var(--u) * 4px);
+}
+.ledger-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 3px); pointer-events: none;
+  background: var(--art-planks) 0 0 / calc(32px * var(--u)) calc(16px * var(--u)); image-rendering: pixelated;
+  filter: var(--grade); border-top: var(--px) solid var(--g0);
+}
+.ledger-row > * { position: relative; z-index: 1; }
+.ledger-row .slip { padding: .35em .7em; display: grid; gap: .1em; min-height: 3.6em; align-content: center; }
+.slip .no { font-weight: 400; }
+.slip .date, .slip .place { color: var(--g3); }
+.slip .feast { border-left: var(--px) solid var(--amb); padding-left: .4em; }
+.row-actions { grid-column: 2; display: flex; gap: calc(var(--u) * 2px); }
+.row-actions .obj { flex: 1; min-height: 44px; }
+.ledger-row.asking .slip { background: var(--g7); }
+.add-slot { background: rgba(17, 23, 21, .72); border-style: dashed; border-color: var(--g6); box-shadow: none; color: var(--g8); }
+.add-slot .plus { color: var(--g8); }
+
+/* Another device: the code on a tag, tied with a cord. */
+.tag { position: relative; display: grid; gap: .5em; justify-items: center; padding: .8em 1em; text-align: center; }
+.tag .cord { position: absolute; top: calc(var(--u) * 2px); right: calc(var(--u) * 3px); }
+.tag .section-title { color: var(--g3); }
+.code { display: flex; gap: .7em; margin: 0; font-size: max(26px, calc(var(--u) * 5.2px)); letter-spacing: .12em; line-height: 1.1; }
+.tag .until { margin: 0; color: var(--g3); }
+.tag .link-row { display: flex; gap: calc(var(--u) * 2px); width: 100%; }
+.tag .link-field {
+  flex: 1; min-width: 0; font: inherit; font-size: .9em; padding: .3em .5em; color: var(--g1); background: var(--g7);
+  border: var(--px) solid var(--g0); border-radius: 0; box-shadow: inset 0 0 0 var(--px) var(--g6);
+}
+.tag .obj { min-height: 44px; }
+.enter { display: grid; gap: calc(var(--u) * 2px); }
+.enter .field-row { display: flex; gap: calc(var(--u) * 2px); }
+.code-field {
+  flex: 1; min-width: 0; min-height: 44px; font: inherit; font-size: 1.15em; letter-spacing: .12em; text-transform: uppercase;
+  padding: 0 .7em; color: var(--g1); background: var(--g8); border: var(--px) solid var(--g0); border-radius: 0;
+  box-shadow: inset 0 0 0 var(--px) var(--g6);
+}
+.code-field:focus-visible, .link-field:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
+.choice { display: flex; gap: calc(var(--u) * 2px); }
+.choice .obj { flex: 1; min-height: 44px; }
+.obj[aria-disabled="true"] { opacity: .6; cursor: default; }
+.section-title { margin: 0; font-weight: 400; }
+.enter .section-title { justify-self: start; padding: .2em .7em; color: var(--g8); background: rgba(17, 23, 21, .72); border-left: var(--px) solid var(--amb); }
+
+@media (prefers-reduced-motion: reduce) {
+  .win .fog, .candle, .glow { animation: none; }
+}
+.ledger-row.add { grid-template-columns: minmax(0, 1fr); }
+.ledger-row.add .add-slot { width: 100%; min-height: 48px; justify-content: flex-start; }
+[data-layout="wide"] .ledger-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+[data-layout="wide"] .ledger-row.add { grid-template-columns: minmax(0, 1fr); }
+[data-layout="wide"] .row-actions { grid-column: 3; }
+[data-layout="wide"] .row-actions .obj { flex: none; min-width: 6.5em; }
+.front-scene[data-props="slim"] .front-center { width: min(100%, 40em); }
