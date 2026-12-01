@@ -9,8 +9,8 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.ring
   `CaseFormatError(where, reason)` on bad data.
 - Stepping is plan, then commit. `start(case)` is an empty ring; `place` and `lift` each return a new plan and are
   free; `reading(case, plan)` is the live ring after any of them; `commit(case, plan)` ties it off, returning an
-  `Outcome`: `held`, carrying the case's authored `outcome` id for the goal's verdict (the field a commission reads)
-  and the `years` it costs, or `slack`, which ties and costs nothing so the player retries free. Plans, cases and
+  `Outcome`: `held`, carrying the case's authored `outcome` id for the goal's verdict (the field a commission reads),
+  or `slack`, which ties nothing so the player retries free. What a held ring costs is the engine's (Costs). Plans, cases and
   outcomes are immutable; a refused step raises `Refused(reason)` and changes nothing.
 - The guided First: `current_step(guide, plan)` is the step a plan is on and `allowed(guide, plan, act)` whether an
   action is that step's one action.

@@ -19,20 +19,24 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     out: dict[str, Reply] = {}
     for key, value in o.items():
         w = at(where, str(key))
-        r = obj(value, w, ("meets", "line"), ("hands_over", "promised"))
+        r = obj(value, w, ("meets", "line"), ("hands_over", "promised", "works"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
+        works = text(r["works"], at(w, "works")) if "works" in r else None
+        if hands_over is not None and works is not None:
+            raise Fault(w, "conflicting_fields")
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
-                                  promised)
+                                  promised, works)
     return out
 
 
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
-    head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants"))
+    head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
+                                      "hangs"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     if kind == "diagnosis":
-        o = obj(data, where, (*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days"))
+        o = obj(data, where, (*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs"))
     else:
         o = obj(data, where, (*_COMMON, "opening", "offers", "wants"))
     opening = texts(o.get("opening", []), at(where, "opening"), 1 if kind == "trade" else 0)
@@ -46,6 +50,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         offers=texts(o["offers"], at(where, "offers"), 1) if "offers" in o else (),
         wants=texts(o["wants"], at(where, "wants"), 1) if "wants" in o else (),
         source=source(o, where),
+        hangs=texts(o["hangs"], at(where, "hangs"), 1) if "hangs" in o else (),
     )
 
 

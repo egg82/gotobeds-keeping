@@ -1,109 +1,136 @@
 {
- "meets": null,
- "passed": [],
- "said": [
-  {
-   "id": "eel_salt_unchanged",
-   "mood": "neutral",
-   "spans": [
-    {
-     "cue": null,
-     "points_at": [],
-     "text": "A full jar of salt over it. It's as wet and cold as when Wilf brought it."
-    }
-   ],
-   "speaker": {
-    "id": null,
-    "kind": "shop",
-    "name": null
-   }
-  }
- ],
  "state": {
+  "save_id": 37,
   "commands": 8,
-  "counter": null,
   "day": 2,
+  "month": 2,
   "day_of_month": 3,
+  "weekday": "tuesday",
   "feast": null,
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "waning_gibbous",
+  "slot": "afternoon",
+  "slot_closed": false,
   "hours_left": 3,
+  "counter": null,
   "ledger": [
    {
-    "due": {
-     "closed": [],
-     "day": 13,
-     "day_of_month": 14,
-     "events": [
-      {
-       "hour": null,
-       "id": "chalk",
-       "name": "The chalk"
-      }
-     ],
-     "feast": null,
-     "month": 2,
-     "moon": "waning_crescent",
-     "village_names": [
-      "Chalk"
-     ],
-     "weekday": "saturday"
-    },
-    "handable": false,
-    "owes": {
-     "id": "sleep_tea",
-     "name": "Sleep tea"
-    },
+    "visit": "bryony_gran_tired",
     "villager": {
      "id": "bryony",
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "visit": "bryony_gran_tired"
+    "due": {
+     "day": 13,
+     "month": 2,
+     "day_of_month": 14,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": []
+    },
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "works": null,
+    "handable": false
    }
   ],
-  "month": 2,
-  "moon": "waning_gibbous",
+  "stock": [
+   {
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel",
+    "icon": "fish",
+    "count": 1
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
+   }
+  ],
   "recipes": [
    {
-    "hours": 1,
     "id": "sleep_tea",
-    "inputs": [
-     {
-      "count": 1,
-      "ingredient": {
-       "icon": "valerian",
-       "id": "valerian",
-       "name": "Valerian"
-      }
-     }
-    ],
     "makes": {
      "id": "sleep_tea",
      "name": "Sleep tea"
-    }
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "hours": 1
    }
   ],
-  "save_id": 3,
-  "slot": "afternoon",
-  "slot_closed": false,
-  "stock": [
+  "wall": [],
+  "night_work": [],
+  "trust": [
    {
-    "count": 1,
-    "icon": "fish",
-    "id": "cold_eel",
-    "kind": "ingredient",
-    "name": "Eel"
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 0
    },
    {
-    "count": 1,
-    "icon": "valerian",
-    "id": "valerian",
-    "kind": "ingredient",
-    "name": "Valerian"
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
    }
   ],
-  "village_names": [
-   "Carter"
-  ],
-  "weekday": "tuesday"
- }
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "eel_salt_unchanged",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "A full jar of salt over it. It's as wet and cold as when Wilf brought it.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
+ "meets": null
 }

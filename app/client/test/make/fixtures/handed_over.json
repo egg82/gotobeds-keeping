@@ -1,59 +1,85 @@
 {
- "meets": "real_problem",
+ "state": {
+  "save_id": 35,
+  "commands": 5,
+  "day": 1,
+  "month": 2,
+  "day_of_month": 2,
+  "weekday": "monday",
+  "feast": {
+   "id": "candlemas",
+   "name": "Candlemas",
+   "hour": null
+  },
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "slot": "afternoon",
+  "slot_closed": false,
+  "hours_left": 3,
+  "counter": null,
+  "ledger": [],
+  "stock": [
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
+   },
+   {
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel",
+    "icon": "fish",
+    "count": 1
+   }
+  ],
+  "recipes": [],
+  "wall": [],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 2
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  }
+ },
  "passed": [],
  "said": [
   {
    "id": "bryony_takes_sleep_tea",
+   "speaker": {
+    "kind": "villager",
+    "id": "bryony",
+    "name": "Bryony Teale"
+   },
    "mood": "sheepish",
    "spans": [
     {
-     "cue": null,
+     "text": "Me? Oh. Don't tell Gran.",
      "points_at": [],
-     "text": "Me? Oh. Don't tell Gran."
+     "cue": null
     }
-   ],
-   "speaker": {
-    "id": "bryony",
-    "kind": "villager",
-    "name": "Bryony Teale"
-   }
+   ]
   }
  ],
- "state": {
-  "commands": 5,
-  "counter": null,
-  "day": 1,
-  "day_of_month": 2,
-  "feast": {
-   "hour": null,
-   "id": "candlemas",
-   "name": "Candlemas"
-  },
-  "hours_left": 3,
-  "ledger": [],
-  "month": 2,
-  "moon": "waning_gibbous",
-  "recipes": [],
-  "save_id": 2,
-  "slot": "afternoon",
-  "slot_closed": false,
-  "stock": [
-   {
-    "count": 1,
-    "icon": null,
-    "id": "bottled_stock",
-    "kind": "remedy",
-    "name": "Bottled remedies for Coldhythe"
-   },
-   {
-    "count": 1,
-    "icon": "fish",
-    "id": "cold_eel",
-    "kind": "ingredient",
-    "name": "Eel"
-   }
-  ],
-  "village_names": [],
-  "weekday": "monday"
- }
+ "meets": "real_problem"
 }

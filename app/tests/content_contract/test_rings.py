@@ -1,0 +1,100 @@
+"""Rings in content: the optional `rings` kind parses at its paths, every reference to a ring or from one resolves, a
+reply that works a ring needs a due day, and the loader hands each threading case to the engine as a `Keeping`."""
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from gotobeds_app.content import Problem, check_rings, load_content, threadings_from_data
+from gotobeds_app.engine import ContentFormatError, Refused
+from tests.content_contract.build import calendar, content, data, entry, listing, put, write
+
+
+def ring(**extra: Any) -> dict[str, Any]:
+    return {"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "source": "draft",
+            **extra}
+
+
+def with_ring(**reply: Any) -> dict[str, Any]:
+    d = data()
+    d["rings"] = [ring()]
+    visit = entry(d, "visits", "ann_visit")
+    visit["hangs"] = ["rg"]
+    visit["on_outcome"]["o_tonic"] |= reply
+    return d
+
+
+def test_a_content_set_without_rings_has_none() -> None:
+    assert content(data()).rings == ()
+
+
+def test_a_ring_parses_with_its_due_date_and_the_visit_that_hangs_it() -> None:
+    c = content(with_ring(works="rg", promised="ann_tonic"))
+    [r] = c.rings
+    assert (r.id, r.villager, r.threading, r.due) == ("rg", "ann", "ring_a", (9, 29))
+    visit = next(v for v in c.visits if v.id == "ann_visit")
+    assert visit.hangs == ("rg",) and visit.on_outcome["o_tonic"].works == "rg"
+    assert listing(with_ring(works="rg", promised="ann_tonic")) == []
+
+
+@pytest.mark.parametrize(("path", "value", "where", "reason"), [
+    (("rings", 0, "due"), "02-29", "rings[0].due", "bad_value"),
+    (("rings", 0, "due"), "9-29", "rings[0].due", "bad_value"),
+    (("rings", 0, "extra"), 1, "rings[0].extra", "unknown_field"),
+    (("rings", 0, "source"), "guess", "rings[0].source", "bad_value"),
+    (("visits", 0, "hangs"), [], "visits[0].hangs", "bad_value"),
+    (("visits", 0, "on_outcome", "o_tonic", "hands_over"), "balm", "visits[0].on_outcome.o_tonic", "conflicting_fields"),
+])
+def test_malformed_ring_data_is_refused_at_its_path(path: tuple[Any, ...], value: Any, where: str, reason: str) -> None:
+    d = put(with_ring(works="rg"), path, value)
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == (where, reason)
+
+
+def test_a_duplicate_ring_id_is_refused() -> None:
+    d = with_ring()
+    d["rings"].append(ring())
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == ("rings[1].id", "duplicate_id")
+
+
+def test_every_reference_to_or_from_a_ring_must_resolve() -> None:
+    d = with_ring(works="nope")
+    entry(d, "visits", "ann_visit")["hangs"] = ["gone"]
+    d["rings"][0]["villager"] = "nobody"
+    assert [(w, r) for w, r, _ in listing(d)] == [
+        ("visits[0].on_outcome.o_tonic.works", "unknown_id"), ("visits[0].hangs[0]", "unknown_id"),
+        ("rings[0].villager", "unknown_id")]
+
+
+def test_a_reply_that_works_a_ring_needs_a_due_day_and_may_promise() -> None:
+    d = with_ring(works="rg", promised="ann_tonic")
+    del entry(d, "visits", "ann_visit")["due_in_days"]
+    assert [(w, r) for w, r, _ in listing(d)] == [("visits[0].on_outcome.o_tonic.works", "owes_without_due")]
+
+
+def test_a_ring_whose_threading_case_is_missing_is_a_problem() -> None:
+    d = with_ring()
+    assert check_rings(content(d), threadings_from_data(d["threadings"])) == ()
+    d["rings"][0]["threading"] = "elsewhere"
+    assert check_rings(content(d), threadings_from_data(d["threadings"])) == (Problem("rings[0].threading", "unknown_id"),)
+
+
+def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
+    assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
+    d = with_ring(works="rg", promised="ann_tonic")
+    directory = write(d, tmp_path / "with")
+    (directory / "rings.json").write_text(json.dumps(d["rings"]))
+    assert [r.id for r in load_content(directory, calendar()).content.rings] == ["rg"]
+
+
+def test_the_world_ties_each_threading_case_through_the_minigame(tmp_path: Path) -> None:
+    keeping = load_content(write(data(), tmp_path), calendar()).world().keepings["ring_a"]
+    assert keeping.tie(("n", "h", "r")) == "o_kept"
+    for charms, code in ((("n", "h", "f"), "slack"), (("n", "h"), "incomplete_plan"), (("n", "x", "r"), "unknown_charm")):
+        with pytest.raises(Refused) as e:
+            keeping.tie(charms)
+        assert e.value.reason == code

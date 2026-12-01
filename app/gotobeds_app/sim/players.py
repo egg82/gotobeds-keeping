@@ -1,15 +1,17 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused);
-`diligent` hands over what it owes, makes what it owes and lacks, serves every commission with a winning answer, then
-lets the day go."""
+`diligent` threads the rings it owes, hands over what it owes, makes what it owes and lacks, serves every commission
+with a winning answer, then lets the day go; `obliging` does the same but serves what each villager asked for where a
+remedy meets the request, so it plays the back room's promised work."""
 
 import random
 from collections.abc import Callable, Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Command, EndSlot, HandOver, Make, Next, Serve, State, Trade, Visit, Wait, WaitFor, World, counter, makeable,
-    waitable,
+    TRADE_HOURS, Command, EndSlot, HandOver, Make, Next, Serve, State, Thread, Trade, Visit, Wait, WaitFor, World, counter,
+    makeable, night_work, waitable,
 )
+from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.diagnosis import winners
 
 Player = Callable[[State, Library, World, random.Random], Command]
@@ -21,7 +23,7 @@ def _visit(world: World, beat: str | None) -> Visit | None:
 
 def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
     """The diagnosis visits that can be served now: the one at the counter, then the open commissions not yet owed."""
-    ids = [b for b in (counter(state, world), *(o.visit for o in state.ledger if o.owes is None)) if b is not None]
+    ids = [b for b in (counter(state, world), *(o.visit for o in state.ledger if not o.promised)) if b is not None]
     found = [v for i in dict.fromkeys(ids) if (v := _visit(world, i)) is not None and v.kind == "diagnosis"]
     return [v for v in found if v.case in library.cases]
 
@@ -29,6 +31,17 @@ def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
 def _answers(library: Library, visit: Visit) -> Iterator[Serve]:
     case = library.cases[visit.case or ""]
     return (Serve(visit.id, c.id, r.id) for c in case.conditions for r in case.remedies)
+
+
+def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Thread]:
+    """A `Thread` per ring of each night's work listed, the holding rings first, or only those."""
+    out: list[Thread] = []
+    for work in night_work(state, world):
+        case = library.threadings[work.threading]
+        extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
+        tried = (*ring.winners(case), *extra)
+        out += [Thread(work.visit, r.charms) for r in dict.fromkeys(tried)]
+    return out
 
 
 def every_command(state: State, library: Library, world: World) -> Iterator[Command]:
@@ -40,6 +53,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     for visit in serve_targets(state, library, world):
         yield from _answers(library, visit)
     yield from (HandOver(o.visit) for o in state.ledger if o.owes is not None)
+    yield from threads(state, library, world, holding_only=False)
     yield from (Make(r.id) for r in world.content.recipes)
     yield Wait(1)
     yield from (WaitFor(w.id) for w in waitable(state, world))
@@ -56,6 +70,9 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         kinds["serve"] = 5
     if state.ledger:
         kinds["hand_over"] = 3
+    rings = threads(state, library, world, holding_only=False)
+    if rings:
+        kinds["thread"] = 3
     kind = rng.choices(list(kinds), list(kinds.values()))[0]
     match kind:
         case "next":
@@ -68,6 +85,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return Make(rng.choice(world.content.recipes).id) if world.content.recipes else EndSlot()
         case "hand_over":
             return HandOver(rng.choice(state.ledger).visit)
+        case "thread":
+            return rng.choice(rings)
         case "wait":
             return Wait(rng.randint(1, 5))
         case "wait_for":
@@ -76,8 +95,13 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return EndSlot()
 
 
-def _owed_work(state: State, world: World) -> Command | None:
-    """A hand-over the shop can make now, else a make of a remedy owed and not held that `make` would accept now."""
+def _owed_work(state: State, library: Library, world: World) -> Command | None:
+    """A holding threading the night allows now, else a hand-over the shop can make now, else a make of a remedy owed
+    and not held that `make` would accept now."""
+    ready = {w.visit for w in night_work(state, world) if w.refused is None}
+    thread = next((t for t in threads(state, library, world, holding_only=True) if t.visit in ready), None)
+    if thread is not None:
+        return thread
     owing = [o for o in state.ledger if o.owes is not None]
     handable = next((o for o in owing if state.held(o.owes or "") > 0), None)
     if handable is not None:
@@ -87,20 +111,44 @@ def _owed_work(state: State, world: World) -> Command | None:
     return Make(recipe.id) if recipe is not None else None
 
 
-def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-    work = _owed_work(state, world)
+def _asked(library: Library, visit: Visit) -> Serve | None:
+    """A serve of `visit` with a remedy whose reply meets the request, from a condition the grimoire says it treats."""
+    case = library.cases[visit.case or ""]
+    return next((Serve(visit.id, c, r) for c, remedies in case.treats.items() for r in remedies
+                 if (reply := visit.on_outcome.get(case.remedy(r).outcome)) is not None and reply.meets == "request"), None)
+
+
+def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -> Serve:
+    asked = _asked(library, visit) if obliging else None
+    if asked is not None:
+        return asked
+    answer = rng.choice(winners(library.cases[visit.case or ""]))
+    return Serve(visit.id, answer.condition, answer.remedy)
+
+
+def _working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool) -> Command:
+    work = _owed_work(state, library, world)
     if work is not None:
         return work
     targets = serve_targets(state, library, world)
     if targets:
-        answer = rng.choice(winners(library.cases[targets[0].case or ""]))
-        return Serve(targets[0].id, answer.condition, answer.remedy)
+        return _serve(library, targets[0], rng, obliging)
     beat = counter(state, world)
     if beat is not None:
         visit = _visit(world, beat)
         return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
+    if night_work(state, world):
+        return EndSlot()  # a wait would give up the nights the owed threading needs
     waits = [w for w in waitable(state, world) if w.preview is not None]
     return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
 
 
-PLAYERS: dict[str, Player] = {"random": random_player, "diligent": diligent_player}
+def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+    return _working_player(state, library, world, rng, obliging=False)
+
+
+def obliging_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+    return _working_player(state, library, world, rng, obliging=True)
+
+
+PLAYERS: dict[str, Player] = {"random": random_player, "diligent": diligent_player, "obliging": obliging_player}

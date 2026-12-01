@@ -84,14 +84,14 @@ def test_commit_refuses_a_ring_with_an_empty_place() -> None:
     assert e.value.reason == "incomplete_plan"
 
 
-def test_a_ring_that_holds_gives_its_authored_outcome_and_pays_the_years() -> None:
-    assert commit(base(), ring("feather", "grass", "hand", "ring", "tooth", "lead")) == Outcome("held", "asked", "kept_asked", 2)
-    assert commit(small(), ring("tooth", "bit", "grass")) == Outcome("held", "fast", "kept", 1)
+def test_a_ring_that_holds_gives_its_authored_outcome() -> None:
+    assert commit(base(), ring("feather", "grass", "hand", "ring", "tooth", "lead")) == Outcome("held", "asked", "kept_asked")
+    assert commit(small(), ring("tooth", "bit", "grass")) == Outcome("held", "fast", "kept")
 
 
 def test_a_ring_that_does_not_hold_is_slack_and_costs_nothing() -> None:
-    assert commit(small(), ring("tooth", "bit", "feather")) == Outcome("slack", "freed", None, 0)
-    assert commit(small(), ring("bit", "grass", "feather")) == Outcome("slack", "unheld", None, 0)
+    assert commit(small(), ring("tooth", "bit", "feather")) == Outcome("slack", "freed", None)
+    assert commit(small(), ring("bit", "grass", "feather")) == Outcome("slack", "unheld", None)
 
 
 def test_a_verdict_the_case_does_not_list_is_slack_even_when_held() -> None:

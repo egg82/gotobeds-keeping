@@ -4,12 +4,14 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from . import visits
-from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Trade, Wait, WaitFor
+from .back_room.night import thread
+from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Thread, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import preview_end_slot
 from .make import make
 from .errors import Refused
 from .slots import enter, spend
+from .standing.costs import walked_into_marsh
 from .state import State
 from .stock import opening
 from .wait import preview_wait
@@ -26,16 +28,19 @@ def new_game(seed: int, world: World) -> State:
 def _end_slot(state: State, world: World) -> State:
     preview = preview_end_slot(state, world)
     entered = enter(visits.let_go_slot(state, world), world.calendar, preview.arrives.day, preview.next_slot)
-    return visits.expire(entered) if preview.arrives.day > state.day else entered
+    return visits.expire(entered, world) if preview.arrives.day > state.day else entered
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
     arrival = preview_wait(state, world, target).arrives.day
-    return visits.expire(enter(visits.let_go_day(state, world), world.calendar, arrival, Slot.MORNING))
+    return visits.expire(enter(visits.let_go_day(state, world), world.calendar, arrival, Slot.MORNING), world)
 
 
 def apply(state: State, command: Command, world: World) -> State:
-    """The state after `command`, its turn advanced by one; Refused leaves `state` as it was."""
+    """The state after `command`, its turn advanced by one; Refused leaves `state` as it was. Once the shopkeeper has
+    walked into the marsh every command is refused (`walked_into_marsh`)."""
+    if walked_into_marsh(state):
+        raise Refused("walked_into_marsh")
     match command:
         case Wait(hours=hours):
             after = spend(state, world.calendar, hours)
@@ -50,9 +55,11 @@ def apply(state: State, command: Command, world: World) -> State:
         case Trade():
             after = visits.trade(state, world, command)
         case HandOver():
-            after = visits.hand_over(state, command)
+            after = visits.hand_over(state, world, command)
         case Make():
             after = make(state, world, command)
+        case Thread():
+            after = thread(state, world, command)
     return replace(after, turn=state.turn + 1)
 
 

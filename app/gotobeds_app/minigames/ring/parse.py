@@ -9,7 +9,6 @@
  "subjects": [{"id": str, "name": str}, ...],
  "goal":     subject id,
  "holds":    {"fast" | "asked": outcome id},        # at least one
- "cost":     {"years": int, "source": str},         # `source` says where the number comes from ("placeholder")
  "guide":    {...}}                                 # optional: the guided First (`guide.py`)
 ```
 Ids are non-empty strings, unique within their list; a case offers at least as many charms as places and at most
@@ -22,8 +21,7 @@ from .model import HOLDING, KINDS, Case, Charm, Kind, Subject
 
 MAX_PLACES = 7
 MAX_CHARMS = 8
-MAX_YEARS = 99
-TOP = ("id", "places", "charms", "subjects", "goal", "holds", "cost")
+TOP = ("id", "places", "charms", "subjects", "goal", "holds")
 
 
 def _kind(value: str) -> Kind:
@@ -95,8 +93,5 @@ def case_from_data(data: Any) -> Case:
     goal = text(top["goal"], "goal")
     if goal not in sids:
         raise CaseFormatError("goal", "unknown_id")
-    cost = obj(top["cost"], "cost", ("years", "source"))
-    years = count(cost["years"], "cost.years", 0, MAX_YEARS)
-    text(cost["source"], "cost.source")
     guide = guide_from_data(top["guide"], [c.id for c in charms], sids) if "guide" in top else None
-    return Case(text(top["id"], "id"), places, charms, subjects, goal, _holds(top["holds"]), years, guide)
+    return Case(text(top["id"], "id"), places, charms, subjects, goal, _holds(top["holds"]), guide)

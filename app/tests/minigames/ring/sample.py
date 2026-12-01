@@ -26,7 +26,6 @@ BASE: dict[str, Any] = {
     "subjects": [{"id": "kit", "name": "Kit"}],
     "goal": "kit",
     "holds": {"fast": "kept_fast", "asked": "kept_asked"},
-    "cost": {"years": 2, "source": "placeholder"},
 }
 
 SMALL: dict[str, Any] = {
@@ -36,7 +35,6 @@ SMALL: dict[str, Any] = {
     "subjects": [{"id": "kit", "name": "Kit"}],
     "goal": "kit",
     "holds": {"fast": "kept"},
-    "cost": {"years": 1, "source": "placeholder"},
     "guide": {
         "steps": [
             {"act": {"kind": "place", "charm": "tooth", "at": 0}, "lights": [{"kind": "subject", "id": "kit"}], "do": "d", "why": "w"},

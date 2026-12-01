@@ -7,7 +7,7 @@ import pytest
 from gotobeds_app.engine import ChapterSkip, EndSlot, Open, Slot, State, World, apply, new_game, preview_end_slot
 from gotobeds_app.sim import play
 from gotobeds_app.sim.skip import check_skip
-from tests.sim_contract.lib import LATER, with_later_day
+from tests.sim_contract.lib import LATER, library
 from tests.skip_contract.worlds import quiet
 from tests.visits_contract import build as b
 
@@ -47,7 +47,7 @@ def test_a_skip_against_the_rules_goes_red() -> None:
 
 
 def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken() -> None:
-    lib = with_later_day()
+    lib = library()
     run = play(lib, 1, "diligent", LATER + 1)
     assert run.failures == () and LATER in run.readout.played_days
     state, reached = new_game(1, lib.world()), set[int]()
@@ -57,15 +57,15 @@ def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken()
     assert LATER in reached and reached.isdisjoint(range(8, LATER))
 
 
-@pytest.mark.parametrize("player", ["random", "diligent"])
+@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 def test_random_and_diligent_play_over_the_skip_keep_every_invariant(player: str) -> None:
     for seed in range(1, 4):
-        assert play(with_later_day(), seed, player, LATER + 1).failures == ()
+        assert play(library(), seed, player, LATER + 1).failures == ()
 
 
 def test_an_engine_that_skips_with_work_open_fails_a_run(monkeypatch: pytest.MonkeyPatch) -> None:
     def careless(world: World, night: int, open_at_dawn: tuple[Open, ...]) -> ChapterSkip | None:
         return ChapterSkip(tuple(range(night + 1, LATER)), LATER, "week_one_quiet") if 7 <= night < LATER - 1 else None
     monkeypatch.setattr("gotobeds_app.engine.end_slot.chapter_skip", careless)
-    found = [f for seed in range(1, 8) for f in play(with_later_day(), seed, "random", LATER + 1).failures]
+    found = [f for seed in range(1, 8) for f in play(library(), seed, "random", LATER + 1).failures]
     assert found and {f.violation.invariant for f in found} == {"chapter_skip"}

@@ -1,4 +1,5 @@
-"""A diagnosis case's table, read-only: what the grimoire shows, never what is true of the customer."""
+"""The minigames' cases, read-only: a diagnosis table as the grimoire shows it, never what is true of the customer, and a
+ring threading case as the page plays it, never which rings hold."""
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -50,3 +51,70 @@ def get_case(case_id: str, account: Account, svc: Svc) -> CaseView:
     return CaseView(id=table.id, features=[FeatureView(id=f.id, name=f.name) for f in table.features],
                     conditions=[ConditionView(id=c.id, name=c.name, ends=c.ends, has=dict(c.has)) for c in table.conditions],
                     remedies=[RemedyView(id=r.id, name=r.name, treats=list(r.treats)) for r in table.remedies])
+
+
+class CharmView(BaseModel):
+    id: str
+    name: str
+    kind: str
+    """"name", "hold", "free", "root" or "lead": what the charm does to the charms beside it."""
+    names: str | None
+    """For a `name` charm, the subject id it names to its neighbours; None otherwise."""
+    asks: bool
+    """A `name` charm that asks its subject first, so a hold made through it is one the subject can undo."""
+    rule: str
+    """The charm's one shown line."""
+
+
+class SubjectView(BaseModel):
+    id: str
+    name: str
+
+
+class PieceView(BaseModel):
+    kind: str
+    """"charm" or "subject"."""
+    id: str
+
+
+class StepView(BaseModel):
+    """One guided step: only `act` is allowed while it is current."""
+
+    act: str
+    """"place" (thread `charm` at place `at`) or "commit" (tie the cord off)."""
+    charm: str | None
+    at: int | None
+    lights: list[PieceView]
+    do: str
+    why: str
+    """The rule that makes the step necessary."""
+
+
+class ThreadingView(BaseModel):
+    """A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
+    `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
+    what each would lead to, stay on the server."""
+
+    id: str
+    places: int
+    charms: list[CharmView]
+    subjects: list[SubjectView]
+    goal: str
+    """The subject id the keeping is for."""
+    guide: list[StepView]
+    """The guided First, in order; empty when the case is not guided."""
+    walk: list[str]
+    """The guided First's closing walk-through, line by line; empty when not guided."""
+
+
+@router.get("/threadings/{case_id}", response_model=ThreadingView, responses={404: {"model": ErrorBody}})
+def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
+    table = svc.rings.get(case_id)
+    if account is None or table is None:
+        raise NotFound()
+    return ThreadingView(
+        id=table.id, places=table.places, goal=table.goal, walk=list(table.walk),
+        charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
+        subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
+        guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
+                        why=s.why) for s in table.steps])

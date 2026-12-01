@@ -1,5 +1,5 @@
 """The shipped first threading case: Kit's keeping is the keeping's guided First. Exactly one ring holds, and it is
-the ring the guide threads; its result is the outcome id a commission reads; its cost is marked as a placeholder."""
+the ring the guide threads; its result is the outcome id a commission reads; what it costs is the engine's, not the case's."""
 import json
 
 from gotobeds_app.content import load_content
@@ -24,9 +24,9 @@ def test_the_one_winning_ring_is_the_guided_ring() -> None:
     assert len(rings(keeping)) == 4 and won.verdict == "fast"
     assert sorted(won.charms) == sorted(guided)
     outcome = commit(keeping, Plan(guided))
-    assert (outcome.kind, outcome.outcome, outcome.years) == ("held", "kit_kept", keeping.years)
+    assert (outcome.kind, outcome.outcome) == ("held", "kit_kept")
 
 
-def test_the_cost_is_marked_as_a_placeholder() -> None:
+def test_the_case_carries_no_cost_of_its_own() -> None:
     [entry] = [e for e in json.loads((DATA / "threadings.json").read_text(encoding="utf-8")) if e["id"] == "kit_keeping"]
-    assert entry["cost"]["source"] == "placeholder"
+    assert "cost" not in entry

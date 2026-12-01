@@ -15,7 +15,7 @@ def _case() -> Any:
               for i, c in RECORDED["charms"].items()]
     return case_from_data({
         "id": "recorded", "places": 6, "charms": charms, "subjects": [{"id": RECORDED["subject"], "name": "s"}],
-        "goal": RECORDED["subject"], "holds": {"fast": "a", "asked": "b"}, "cost": {"years": 0, "source": "test"},
+        "goal": RECORDED["subject"], "holds": {"fast": "a", "asked": "b"},
     })
 
 

@@ -45,5 +45,22 @@
   {"id": "josiah_sedge_door", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Knocked at Mother Sedge's on my way out. Smoke from her chimney. She wouldn't come to the door."},
   {"id": "josiah_sedge_age", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Forty-four, she is. My sister was at school with her. You'd say a hundred and four."},
   {"id": "eel_salt_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A full jar of salt over it. It's as wet and cold as when Wilf brought it."},
-  {"id": "josiah_wants_bottles", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Anything bottled, I'll take. Coldhythe's had nobody to go to since she shut her door."}
+  {"id": "josiah_wants_bottles", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Anything bottled, I'll take. Coldhythe's had nobody to go to since she shut her door."},
+  {"id": "wat_sedge_shut", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Sedge won't open her door to me. So it's you."},
+  {"id": "wat_asks_renewal", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Renew my boy's keeping. Tooth, bit, then grass, the way she had it."},
+  {"id": "wat_names_price", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Three years off your face, the first one. She told me. I'll not argue the price."},
+  {"id": "wat_not_waiting", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [
+    {"text": "She said "},
+    {"text": "it'd hold till Michaelmas", "points_at": [{"kind": "feature", "id": "knot_tight"}]},
+    {"text": ". I'm not waiting on Michaelmas."}
+  ]},
+  {"id": "wat_kit_grand", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [
+    {"text": "Kit's grand. "},
+    {"text": "He talks nonsense at night", "points_at": [{"kind": "feature", "id": "kit_wants_out"}]},
+    {"text": ", that's all."}
+  ]},
+  {"id": "wat_leaves_ring", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Then it's yours to do. The ring stays here."},
+  {"id": "kit_ring_tied", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the cord. On its peg, Kit's ring hangs as tight as it did this morning."},
+  {"id": "wat_hears_not_due", "speaker": "wat", "mood": "worried", "source": "draft", "text": "I know when it's due. I'd only sleep easier with it done. Michaelmas, then."},
+  {"id": "wat_hears_kit", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Michaelmas, then. As for the rest, he's nine. He doesn't know what he's asking for."}
 ]

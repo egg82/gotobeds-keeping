@@ -116,7 +116,10 @@ class Reply:
     hands_over: str | None = None
     """The counter remedy this diagnosis owes, handed over later from stock, or None when the serve concludes it."""
     promised: str | None = None
-    """What the villager says when the remedy is promised (at the serve that makes it owed), or None."""
+    """What the villager says when the work is promised (at the serve that makes it owed), or None."""
+    works: str | None = None
+    """The ring this diagnosis owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
+    `hands_over` and `works` is set."""
 
 
 @dataclass(frozen=True)
@@ -137,6 +140,8 @@ class Visit:
     wants: tuple[str, ...]
     """Counter remedy ids the villager takes for what they offer."""
     source: str
+    hangs: tuple[str, ...] = ()
+    """Ring ids the villager brings: each goes on the back-room wall once the visit leaves the counter."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
@@ -146,6 +151,19 @@ class Visit:
         """Every line id the visit can say: opening, request, then each reply's line and promised line in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised) if x is not None)
         return (*self.opening, *self.request, *replies)
+
+
+@dataclass(frozen=True)
+class Ring:
+    """A keeping in place, drawn as a ring of charms on a back-room peg. `threading` is the ring threading case that
+    ties or renews it; it falls due each year on `due`, a (month, day). `name` is display text."""
+    id: str
+    name: str
+    villager: str
+    """Who asked for the keeping."""
+    threading: str
+    due: tuple[int, int]
+    source: str
 
 
 @dataclass(frozen=True)
@@ -200,3 +218,4 @@ class Content:
     scenes: tuple[Scene, ...]
     days: Days
     recipes: tuple[Recipe, ...] = ()
+    rings: tuple[Ring, ...] = ()

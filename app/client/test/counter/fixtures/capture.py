@@ -1,0 +1,101 @@
+"""Captures the API's real answers for the counter, diagnosis and make tests: python capture.py <edge> <test dir>. Needs a
+running instance with a database; each fixture is played from a new save and written as the bare response body. Run
+again to refresh the fixtures after the contract or the content changes."""
+import json, sys, urllib.request, urllib.error
+
+EDGE, OUT = sys.argv[1], sys.argv[2]
+HOST = EDGE.split('://', 1)[1]
+
+
+class Browser:
+    def __init__(self):
+        self.cookie = None  # the session cookie is Secure, so a plain-http client holds it by hand
+
+    def call(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        headers = {'content-type': 'application/json', 'origin': f'https://{HOST}'}
+        if self.cookie is not None:
+            headers['cookie'] = self.cookie
+        req = urllib.request.Request(EDGE + path, data=data, method=method, headers=headers)
+        try:
+            r = urllib.request.urlopen(req)
+        except urllib.error.HTTPError as e:
+            r = e
+        if r.headers.get('set-cookie'):
+            self.cookie = r.headers['set-cookie'].split(';')[0]
+        raw = r.read()
+        return r.status, (json.loads(raw) if raw else None)
+
+
+B = Browser()
+
+
+class Save:
+    def __init__(self):
+        for old in B.call('GET', '/api/saves')[1]['saves']:  # an account holds only a few saves
+            B.call('DELETE', f"/api/saves/{old['save_id']}")
+        status, made = B.call('POST', '/api/saves')
+        assert status in (200, 201), status
+        self.id, self.n, self.last = made['save_id'], 0, None
+
+    def do(self, kind, **payload):
+        status, self.last = B.call('POST', f'/api/saves/{self.id}/commands', {'after': self.n, 'kind': kind, 'payload': payload})
+        self.n += status == 200
+        return status, self.last
+
+    def get(self, what):
+        status, body = B.call('GET', f'/api/saves/{self.id}/{what}')
+        assert status == 200, (what, status)
+        return body
+
+
+def save(path, body):
+    json.dump(body, open(f'{OUT}/{path}.json', 'w'), indent=1)
+    print(path)
+
+
+END, NEXT = ('end_slot',), ('next',)
+SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'})
+WEEK_TO_DAY_7 = (NEXT, NEXT, END, END, END, NEXT, END, END, END) + (END,) * 12
+
+
+def play(*commands):
+    s = Save()
+    for c in commands:
+        status, _ = s.do(c[0], **(c[1] if len(c) > 1 else {}))
+        assert status == 200, (c, status)
+    return s
+
+
+s = play()
+save('counter/fixtures/bryony_state', s.get('state'))
+save('counter/fixtures/waitable_day_one', s.get('waitable'))
+save('counter/fixtures/wait_preview_carter', s.get('wait-preview?target=carter'))
+save('counter/fixtures/end_slot_preview_morning', s.get('end-slot-preview'))
+save('counter/fixtures/wait_refused_played_day', s.do('wait_for', target='chalk')[1])
+save('diagnosis/fixtures/serve_fizzled', s.do('serve', visit='bryony_gran_tired', condition='gran_tired', remedy='sleep_tea')[1])
+save('counter/fixtures/served_tonic', play(('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})).last)
+save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
+save('counter/fixtures/wilf_after_next', play(NEXT).last)
+save('counter/fixtures/empty_counter', play(NEXT, NEXT).last)
+s = play(NEXT, NEXT, END)
+save('counter/fixtures/end_slot_result', s.last)
+save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))
+save('counter/fixtures/night_empty_counter', play(NEXT, NEXT, END, END).get('state'))
+save('counter/fixtures/josiah_day_two', play(NEXT, NEXT, END, END, END).last)
+save('counter/fixtures/wait_for_carter_result', play(NEXT, NEXT, END, END, ('wait_for', {'target': 'carter'})).last)
+tea = (SLEEP_TEA, ('trade', {'visit': 'wilf_eels'}), END)
+save('make/fixtures/tea_afternoon', play(*tea).get('state'))
+save('make/fixtures/made_tea', play(*tea, ('make', {'recipe': 'sleep_tea'})).last)
+save('make/fixtures/handed_over', play(*tea, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
+eel = (*tea, END, END, ('trade', {'visit': 'josiah_cart'}), END)
+save('make/fixtures/eel_afternoon', play(*eel).get('state'))
+save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
+save('counter/fixtures/walk_scene', play(*WEEK_TO_DAY_7).get('state'))
+day_13 = (*WEEK_TO_DAY_7, NEXT, END, END, END) + (END,) * 15
+s = play(*day_13)
+save('counter/fixtures/state_commission_due_today', s.get('state'))
+save('counter/fixtures/waitable_day_thirteen', s.get('waitable'))
+save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=chalk'))
+save('counter/fixtures/wait_for_lapse_result', play(*day_13, ('wait_for', {'target': 'chalk'})).last)
+save('counter/fixtures/end_slot_preview_night_lapse', play(*day_13, END, END).get('end-slot-preview'))

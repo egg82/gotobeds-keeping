@@ -6,15 +6,18 @@ from ..fields import Fault, faults_as, listed, obj, unique
 from .error import ContentFormatError
 from .model import Content
 from .parse_entries import ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, villager_from_data
+from .parse_rings import ring_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
+OPTIONAL_KINDS = ("rings",)
+"""Kinds a content set may leave out; each reads as empty."""
 
 
 @faults_as(ContentFormatError)
 def content_from_data(data: Any) -> Content:
     """The content `data` describes, or `ContentFormatError(where, reason)` for the first fault found."""
-    o = obj(data, "", KINDS)
+    o = obj(data, "", KINDS, OPTIONAL_KINDS)
     villagers = tuple(villager_from_data(v, f"villagers[{i}]") for i, v in enumerate(listed(o["villagers"], "villagers")))
     ingredients = tuple(ingredient_from_data(v, f"ingredients[{i}]") for i, v in enumerate(listed(o["ingredients"], "ingredients")))
     remedies = tuple(remedy_from_data(v, f"remedies[{i}]") for i, v in enumerate(listed(o["remedies"], "remedies")))
@@ -23,8 +26,9 @@ def content_from_data(data: Any) -> Content:
     visits = tuple(visit_from_data(v, f"visits[{i}]") for i, v in enumerate(listed(o["visits"], "visits")))
     scenes = tuple(scene_from_data(v, f"scenes[{i}]") for i, v in enumerate(listed(o["scenes"], "scenes")))
     days = days_from_data(o["days"], "days")
+    rings = tuple(ring_from_data(v, f"rings[{i}]") for i, v in enumerate(listed(o.get("rings", []), "rings")))
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
-                          ("recipes", recipes), ("lines", lines), ("visits", visits)):
+                          ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings)):
         unique([e.id for e in entries], kind)
     # Ingredients and counter remedies share one namespace: the shop's stock counts both by id.
     held = {x.id for x in ingredients}
@@ -37,4 +41,4 @@ def content_from_data(data: Any) -> Content:
         if s.id in seen:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
-    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes)
+    return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings)

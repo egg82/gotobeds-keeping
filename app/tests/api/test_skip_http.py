@@ -1,5 +1,5 @@
 """A chapter skip over HTTP: the end-slot preview shows the days it passes and the shop's line, and the `end_slot` that
-follows passes exactly those days and says that line. The shipped content plus a played day after the arc's end."""
+follows passes exactly those days and says that line, in the shipped content."""
 from collections.abc import Callable
 
 import pytest
@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app.engine import to_wire
 from gotobeds_app.sim import play
-from tests.sim_contract.lib import LATER, with_later_day
+from tests.sim_contract.lib import LATER, library
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -15,7 +15,7 @@ Maker = Callable[[int], TestClient]
 
 def test_the_preview_shows_the_skip_and_the_end_slot_passes_those_days(make_client: Maker,
                                                                        monkeypatch: pytest.MonkeyPatch) -> None:
-    lib = with_later_day()
+    lib = library()
     monkeypatch.setattr("gotobeds_app.services.shipped", lambda: lib)
     client = make_client(1)
     save_id = client.post("/api/saves", headers=W).json()["save_id"]

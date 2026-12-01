@@ -51,7 +51,8 @@ def test_the_night_preview_says_what_lapses_as_the_day_turns(make_client: Maker)
         assert n < 200
     body = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
     assert body["arrives"]["day"] == 14 and body["next_slot"] == "morning"
-    assert [(v["villager"]["name"], v["due"]["weekday"]) for v in body["lapses"]] == [("Bryony Teale", "saturday")]
+    assert [(v["villager"]["name"], v["due"]["weekday"]) for v in body["lapses"]] == [
+        ("Bryony Teale", "saturday"), ("Wat Fenner", "saturday")]
     gone = send(client, save_id, n, "end_slot", {}).json()["state"]
     assert gone["ledger"] == []
 

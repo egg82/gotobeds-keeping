@@ -11,5 +11,14 @@
    "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]},
   {"id": "josiah_cart", "villager": "josiah", "kind": "trade", "source": "design",
    "opening": ["josiah_salt_in", "josiah_sedge_door", "josiah_sedge_age", "josiah_wants_bottles"],
-   "offers": ["salt"], "wants": ["bottled_stock"]}
+   "offers": ["salt"], "wants": ["bottled_stock"]},
+  {"id": "wat_kit_renewal", "villager": "wat", "kind": "diagnosis", "source": "bible",
+   "case": "wat_kit_keeping", "due_in_days": 3, "hangs": ["kit"],
+   "opening": ["wat_sedge_shut"],
+   "request": ["wat_asks_renewal", "wat_names_price", "wat_not_waiting", "wat_kit_grand"],
+   "on_outcome": {
+     "wat_renew": {"meets": "request", "line": "kit_ring_tied", "works": "kit", "promised": "wat_leaves_ring"},
+     "wat_not_due": {"meets": "real_problem", "line": "wat_hears_not_due"},
+     "wat_told": {"meets": "real_problem", "line": "wat_hears_kit"}
+   }}
 ]

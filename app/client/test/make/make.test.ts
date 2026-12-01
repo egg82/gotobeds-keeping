@@ -31,12 +31,13 @@ assert.deepEqual(rowOf(day2.recipes[1]!).uses.map((u) => u.text), ['Eel', 'Salt'
 const twice = { ...day2.recipes[1]!, inputs: [{ ...day2.recipes[1]!.inputs[0]!, count: 2 }], hours: 3 };
 assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', 'Takes 3 hours'], 'more than one says how many');
 
-// The stock readout says what the API holds, every item, with its count; a remedy has no icon and gets none.
+// The stock readout says what the API holds, every item, with its count and icon.
 assert.deepEqual(afternoon.stock.map(heldOf), [
-  { id: 'bottled_stock', name: 'Bottled remedies for Coldhythe', icon: null, count: '×1' },
+  { id: 'bottled_stock', name: 'Bottled remedies for Coldhythe', icon: 'water', count: '×1' },
   { id: 'cold_eel', name: 'Eel', icon: 'fish', count: '×1' },
   { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
 ]);
+assert.equal(heldOf({ ...afternoon.stock[0]!, icon: null }).icon, null, 'an item with no icon gets none');
 
 // On the counter top the stock sits in trays by its kind field, the kinds in the order the API first lists them.
 assert.deepEqual(traysOf(afternoon.stock).map((t) => [t.label, t.held.map((h) => h.id)]), [

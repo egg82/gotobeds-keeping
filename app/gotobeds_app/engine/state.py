@@ -8,12 +8,25 @@ from .day import Slot
 @dataclass(frozen=True)
 class Open:
     """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
-    outcome that hands over a counter remedy, it is owed: `owes` names that remedy and `outcome` the diagnosis's
-    outcome id, both None until then."""
+    outcome that promises work, it is owed: `outcome` is the diagnosis's outcome id, and either `owes` names the counter
+    remedy to hand over or `works` the ring to thread at night (`back_room/night.py`); all None until then."""
     visit: str
     due: int
     owes: str | None = None
     outcome: str | None = None
+    works: str | None = None
+
+    @property
+    def promised(self) -> bool:
+        """Work was promised: a remedy to hand over or a ring to thread."""
+        return self.owes is not None or self.works is not None
+
+
+@dataclass(frozen=True)
+class Hung:
+    """A ring on the back-room wall: content ring `ring`, tight until day `due`, when it falls due for renewal."""
+    ring: str
+    due: int
 
 
 @dataclass(frozen=True)
@@ -40,6 +53,14 @@ class State:
     stock: tuple[tuple[str, int], ...] = ()
     """What the shop holds, as (ingredient or counter remedy id, count) pairs sorted by id; an id held 0 times is
     absent (`stock.py`)."""
+
+    keepings: int = 0
+    """Keepings and callings back paid for, renewals included (`standing/costs.py`)."""
+    trust: tuple[tuple[str, int], ...] = ()
+    """Each patron's trust, as (villager id, trust) pairs sorted by id; a patron never moved is absent and reads 0
+    (`standing/patrons.py`)."""
+    wall: tuple[Hung, ...] = ()
+    """The rings on the back-room wall, in the order they were hung (`back_room/wall.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

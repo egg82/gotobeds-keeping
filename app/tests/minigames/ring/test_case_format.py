@@ -10,7 +10,7 @@ from tests.minigames.ring.sample import small_data
 
 def test_a_sound_case_parses_every_field() -> None:
     case = case_from_data(small_data())
-    assert (case.id, case.places, case.goal, dict(case.holds), case.years) == ("small", 3, "kit", {"fast": "kept"}, 1)
+    assert (case.id, case.places, case.goal, dict(case.holds)) == ("small", 3, "kit", {"fast": "kept"})
     tooth = case.charm("tooth")
     assert (tooth.kind, tooth.names, tooth.asks) == ("name", "kit", False)
     assert case.charm("bit").names is None and case.charm("bit").asks is False
@@ -46,6 +46,7 @@ def drop(*path: Any) -> Callable[[dict[str, Any]], None]:
 CASES: list[tuple[Callable[[dict[str, Any]], None], str, str]] = [
     (drop("goal"), "goal", "missing_field"),
     (edit(("extra",), 1), "extra", "unknown_field"),
+    (edit(("cost",), {"years": 1}), "cost", "unknown_field"),
     (edit(("places",), 1), "places", "too_few"),
     (edit(("places",), 8), "places", "too_many"),
     (edit(("places",), True), "places", "bad_type"),
@@ -62,8 +63,6 @@ CASES: list[tuple[Callable[[dict[str, Any]], None], str, str]] = [
     (edit(("holds",), {}), "holds", "too_few"),
     (edit(("holds",), {"freed": "x"}), "holds.freed", "bad_value"),
     (edit(("holds",), {"fast": ""}), "holds.fast", "bad_type"),
-    (drop("cost", "source"), "cost.source", "missing_field"),
-    (edit(("cost", "years"), -1), "cost.years", "too_few"),
     (edit(("guide", "steps"), []), "guide.steps", "too_few"),
     (edit(("guide", "walk"), []), "guide.walk", "too_few"),
     (edit(("guide", "steps", 0, "act", "charm"), "nope"), "guide.steps[0].act.charm", "unknown_id"),
