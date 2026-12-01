@@ -168,7 +168,7 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
-def _ring_horizon(state: State) -> int:
+def ring_horizon(state: State) -> int:
     """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
     wall gives way (a ring with no due date never does)."""
     lasts = (last for h in state.wall if (last := holds_through(h)) is not None and last >= state.day)
@@ -194,7 +194,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
         return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
     if any(w.visit not in avoid for w in (*night_work(state, world), *release_work(state, world))) or renewals(state, world):
         return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
-    waits = [w for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= _ring_horizon(state)]
+    waits = [w for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
     return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
 
 
