@@ -11,7 +11,9 @@
   "village_names": [],
   "moon": "waxing_crescent",
   "events": [],
-  "closed": []
+  "closed": [],
+  "season": "thaw",
+  "weather": null
  },
  "lapses": [
   {
@@ -38,7 +40,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "owes": null,
    "works": null,
@@ -68,7 +72,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "owes": null,
    "works": null,
@@ -86,7 +92,9 @@
    "village_names": [],
    "moon": "waning_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 15,
@@ -97,7 +105,9 @@
    "village_names": [],
    "moon": "waning_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 16,
@@ -116,7 +126,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 17,
@@ -127,7 +139,9 @@
    "village_names": [],
    "moon": "waxing_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 18,
@@ -146,7 +160,9 @@
      "hour": 10
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 19,
@@ -165,7 +181,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 20,
@@ -184,7 +202,9 @@
      "hour": null
     }
    ],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   },
   {
    "day": 21,
@@ -195,7 +215,9 @@
    "village_names": [],
    "moon": "waxing_crescent",
    "events": [],
-   "closed": []
+   "closed": [],
+   "season": "thaw",
+   "weather": null
   }
  ],
  "skip_line": null

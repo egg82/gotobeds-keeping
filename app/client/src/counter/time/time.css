@@ -21,5 +21,12 @@
 @keyframes turn { from { opacity: 0; transform: perspective(40em) rotateX(-70deg); } to { opacity: 1; transform: none; } }
 .passed-sheet .shop-line { color: var(--g1); background: none; border-left-color: var(--amb); animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); }
 
+/* The season each page falls in: its name, with a mark in the window's season colours. */
+.leaf .season { color: var(--g3); font-size: .85em; border-left: calc(var(--iu) * 2px) solid var(--sc, var(--g5)); padding-left: .4em; }
+.leaf[data-season="winter"] { --sc: #8fb4c8; }
+.leaf[data-season="thaw"] { --sc: #9aa79f; }
+.leaf[data-season="green"] { --sc: #7fa05a; }
+.leaf[data-season="harvest"] { --sc: #c08a3e; }
+
 :root[data-motion="off"] :is(.leaf.turning, .passed-sheet .shop-line) { animation: none; }
 .sheet .wait-row .when { color: var(--g4); }

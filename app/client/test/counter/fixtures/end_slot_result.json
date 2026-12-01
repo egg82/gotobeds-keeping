@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 55,
+  "save_id": 7,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -13,6 +13,8 @@
   },
   "village_names": [],
   "moon": "waning_gibbous",
+  "season": "winter",
+  "weather": null,
   "slot": "afternoon",
   "slot_closed": false,
   "hours_left": 4,
@@ -86,7 +88,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": null
     },
     "owes": null,
     "works": null,

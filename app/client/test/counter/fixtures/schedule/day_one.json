@@ -14,7 +14,9 @@
     "village_names": [],
     "moon": "waning_gibbous",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "arrivals": [
     {
@@ -67,7 +69,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": "snow"
    },
    "arrivals": [
     {
@@ -126,7 +130,9 @@
     "village_names": [],
     "moon": "waning_gibbous",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": "snow"
    },
    "arrivals": [],
    "expected": []
@@ -151,7 +157,9 @@
       "hour": 10
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": "snow"
    },
    "rumours": [
     {
@@ -201,7 +209,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": "snow"
    },
    "rumours": [
     {
@@ -245,7 +255,9 @@
       "hour": null
      }
     ],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "rumours": [
     {
@@ -281,7 +293,9 @@
     "village_names": [],
     "moon": "waning_gibbous",
     "events": [],
-    "closed": []
+    "closed": [],
+    "season": "winter",
+    "weather": null
    },
    "rumours": [],
    "expected": []

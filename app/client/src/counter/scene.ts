@@ -10,6 +10,7 @@ import { drawLedger } from './talk/ledger';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { hourOf, type Hour } from './room/hour';
+import { skyOf } from './room/season';
 import { drawWindow } from './window';
 
 export interface Actions extends Hands {
@@ -46,7 +47,7 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null))),
+    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null))),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,

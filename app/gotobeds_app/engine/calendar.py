@@ -45,6 +45,14 @@ class Event:
 
 
 @dataclass(frozen=True)
+class Spell:
+    """A season or a kind of weather and the days it holds. `id` is what behaviour keys on."""
+
+    id: str
+    when: When
+
+
+@dataclass(frozen=True)
 class DayFacts:
     day: int
     month: int
@@ -61,6 +69,10 @@ class DayFacts:
     """Every event that holds, in the order the data lists them."""
     closed: tuple[Slot, ...]
     """Slots the calendar closes that day, in slot order."""
+    season: str | None = None
+    """The id of the first listed season that holds that day; the data lists seasons that cover the whole year."""
+    weather: str | None = None
+    """The id of the first listed weather that holds that day, or None for an ordinary one. Content data, never chance."""
 
 
 @dataclass(frozen=True)
@@ -69,6 +81,8 @@ class Calendar:
     feasts: tuple[Feast, ...] = ()
     events: tuple[Event, ...] = ()
     moon: MoonTable = MoonTable()
+    seasons: tuple[Spell, ...] = ()
+    weather: tuple[Spell, ...] = ()
 
     def date_of(self, day: int) -> date:
         """The date of game day `day` (1 is `first_day`). Only used to lay out weekdays and months."""
@@ -84,6 +98,8 @@ class Calendar:
             village_names=tuple(e.village_name for e in held if e.village_name is not None), moon=self.moon.on(on),
             events=tuple(Mark(e.id, e.name, e.hour) for e in held),
             closed=tuple(s for s in Slot if s in closed),
+            season=next((s.id for s in self.seasons if s.when.holds(on)), None),
+            weather=next((w.id for w in self.weather if w.when.holds(on)), None),
         )
 
     def next_on(self, day: int, month: int, day_of_month: int) -> int:

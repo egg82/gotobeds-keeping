@@ -9,7 +9,10 @@
              "closes": [slot, ...]  # optional: "morning" | "afternoon" | "night", closed on the days it holds
             }, ...],
  "moon": {"source": str,            # where the dates come from
-          "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]}}
+          "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]},
+ "seasons": [{"id": str, "when": When}, ...],   # optional; the first that holds a day is its season, and together
+                                                # they must hold every day of the year
+ "weather": [{"id": str, "when": When}, ...]}   # optional; the first that holds a day is its weather
 
 When: {"weekdays": ["monday" .. "sunday"],                     # each part is optional, at least one is given
        "each_year": [{"from": "MM-DD", "to": "MM-DD"}, ...],   # "to" optional (a single day); from <= to; no 02-29
@@ -19,10 +22,10 @@ Ids are non-empty strings, unique across feasts and events together (a wait name
 date and each is the principal phase that follows the one before it (new, first_quarter, full, last_quarter, new, ...);
 the list may be empty."""
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
-from .calendar import WEEKDAYS, Calendar, Event, Feast
+from .calendar import WEEKDAYS, Calendar, Event, Feast, Spell
 from .day import Slot
 from .fields import count, faults_as, listed, obj, text
 from .moon import PRINCIPAL, Moon, MoonTable
@@ -108,6 +111,20 @@ def _event(data: Any, where: str) -> Event:
                  village, hour, closes)
 
 
+def _spells(data: Any, where: str) -> tuple[Spell, ...]:
+    spells: list[Spell] = []
+    for i, item in enumerate(listed(data, where)):
+        o = obj(item, f"{where}[{i}]", ("id", "when"))
+        spells.append(Spell(text(o["id"], f"{where}[{i}].id"), _when(o["when"], f"{where}[{i}].when")))
+    return tuple(spells)
+
+
+def _whole_year(seasons: tuple[Spell, ...]) -> None:
+    """Every day of a leap year has a season, so a day's season is never unknown."""
+    if seasons and any(not any(s.when.holds(day) for s in seasons) for day in (date(2028, 1, 1) + timedelta(n) for n in range(366))):
+        raise CalendarFormatError("seasons", "bad_value")
+
+
 def _moon(data: Any, where: str) -> MoonTable:
     o = obj(data, where, ("source", "phases"))
     text(o["source"], f"{where}.source")
@@ -130,7 +147,7 @@ def _moon(data: Any, where: str) -> MoonTable:
 @faults_as(CalendarFormatError)
 def calendar_from_data(data: Any) -> Calendar:
     """The calendar the data describes, or `CalendarFormatError(where, reason)`."""
-    o = obj(data, "", ("first_day", "feasts", "events", "moon"))
+    o = obj(data, "", ("first_day", "feasts", "events", "moon"), ("seasons", "weather"))
     feasts = tuple(_feast(f, f"feasts[{i}]") for i, f in enumerate(listed(o["feasts"], "feasts")))
     events = tuple(_event(e, f"events[{i}]") for i, e in enumerate(listed(o["events"], "events")))
     seen: set[str] = set()
@@ -138,4 +155,6 @@ def calendar_from_data(data: Any) -> Calendar:
         if item.id in seen:
             raise CalendarFormatError(where, "duplicate_id")
         seen.add(item.id)
-    return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"))
+    seasons = _spells(o.get("seasons", []), "seasons")
+    _whole_year(seasons)
+    return Calendar(_date(o["first_day"], "first_day"), feasts, events, _moon(o["moon"], "moon"), seasons, _spells(o.get("weather", []), "weather"))

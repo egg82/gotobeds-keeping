@@ -28,6 +28,10 @@ export interface DayFacts {
   feast: string | null;
   /** Null where the calendar does not know the moon: nothing is drawn. */
   moon: string | null;
+  /** The calendar's season id ("winter", "thaw", "green", "harvest"); null when it names none. */
+  season: string | null;
+  /** The calendar's weather id ("fog", "rain", "snow"); null for an ordinary day. */
+  weather: string | null;
 }
 
 export interface SlotFacts {
@@ -72,7 +76,7 @@ function capitalise(word: string): string {
 }
 
 /** A day's facts from the API's fields for it, which a state and a calendar day name alike. */
-export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'village_names' | 'feast' | 'moon'>): DayFacts {
+export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'village_names' | 'feast' | 'moon' | 'season' | 'weather'>): DayFacts {
   return {
     number: day.day,
     weekday: capitalise(day.weekday),
@@ -80,6 +84,8 @@ export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month'
     villageNames: day.village_names,
     feast: day.feast?.name ?? null,
     moon: day.moon === null ? null : (MOONS[day.moon] ?? null),
+    season: day.season,
+    weather: day.weather,
   };
 }
 

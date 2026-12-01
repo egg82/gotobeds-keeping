@@ -16,6 +16,17 @@
     {"id": "nine_nights", "name": "The nine nights", "closes": ["night"], "when": {"each_year": [{"from": "03-16", "to": "03-24"}]}},
     {"id": "may_fair", "name": "The May fair", "when": {"each_year": [{"from": "05-01"}]}}
   ],
+  "seasons": [
+    {"id": "winter", "when": {"each_year": [{"from": "01-01", "to": "02-14"}, {"from": "12-01", "to": "12-31"}]}},
+    {"id": "thaw", "when": {"each_year": [{"from": "02-15", "to": "04-14"}]}},
+    {"id": "green", "when": {"each_year": [{"from": "04-15", "to": "07-31"}]}},
+    {"id": "harvest", "when": {"each_year": [{"from": "08-01", "to": "11-30"}]}}
+  ],
+  "weather": [
+    {"id": "snow", "when": {"each_year": [{"from": "01-03", "to": "01-06"}, {"from": "01-18", "to": "01-22"}, {"from": "02-03", "to": "02-06"}, {"from": "12-10", "to": "12-14"}, {"from": "12-27", "to": "12-29"}]}},
+    {"id": "fog", "when": {"each_year": [{"from": "02-09", "to": "02-11"}, {"from": "03-04", "to": "03-06"}, {"from": "09-12", "to": "09-14"}, {"from": "10-20", "to": "10-27"}, {"from": "11-08", "to": "11-12"}, {"from": "12-17", "to": "12-18"}]}},
+    {"id": "rain", "when": {"each_year": [{"from": "02-24", "to": "02-28"}, {"from": "03-20", "to": "03-23"}, {"from": "04-20", "to": "04-24"}, {"from": "05-12", "to": "05-15"}, {"from": "06-03", "to": "06-06"}, {"from": "06-24", "to": "06-26"}, {"from": "07-15", "to": "07-18"}, {"from": "08-10", "to": "08-13"}, {"from": "09-02", "to": "09-05"}, {"from": "10-08", "to": "10-12"}, {"from": "11-18", "to": "11-22"}]}}
+  ],
   "moon": {
     "source": "Fred Espenak, AstroPixels, Moon Phases 2001 to 2100 (https://astropixels.com/ephemeris/phasescat/phases2001.html), dates in Universal Time; principal phases for 2026 to 2028 (Meeus algorithms). The USNO API was unreachable from the build host.",
     "phases": [

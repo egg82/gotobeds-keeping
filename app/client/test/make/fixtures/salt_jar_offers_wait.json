@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 58,
+  "save_id": 10,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -13,6 +13,8 @@
   },
   "village_names": [],
   "moon": "waning_gibbous",
+  "season": "winter",
+  "weather": null,
   "slot": "night",
   "slot_closed": false,
   "hours_left": 5,
@@ -76,7 +78,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": null
     },
     "owes": null,
     "works": null,
@@ -163,7 +167,9 @@
       "village_names": [],
       "moon": "waning_gibbous",
       "events": [],
-      "closed": []
+      "closed": [],
+      "season": "winter",
+      "weather": null
      }
     ],
     "arrives": {
@@ -183,7 +189,9 @@
        "hour": null
       }
      ],
-     "closed": []
+     "closed": [],
+     "season": "winter",
+     "weather": "snow"
     },
     "due": []
    }

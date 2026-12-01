@@ -65,6 +65,10 @@ Passing days is unusual for the genre, so the game shows it plainly from the fir
 text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
 one line in the shop's voice, never a system message.
 
+The season and the weather are calendar content, read off the date: seasons that cover the year, and weather spells
+listed by date, never rolled. The server serves their ids on every day; the window picks the fen props, the sill's
+piece and the fog and light from them, and the turning pages name the season.
+
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure.

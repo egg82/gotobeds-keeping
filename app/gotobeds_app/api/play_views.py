@@ -80,6 +80,10 @@ class StateView(BaseModel):
     feast: MarkView | None
     village_names: list[str]
     moon: str | None
+    season: str | None
+    """The calendar's season id for today (`DayView.season`)."""
+    weather: str | None
+    """The calendar's weather id for today (`DayView.weather`); None for an ordinary day."""
     slot: str
     slot_closed: bool
     """The calendar closes this slot: it offers nothing, and only ending it is accepted."""
@@ -139,7 +143,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
     today = day_view(world.calendar.facts(state.day))
     return StateView(save_id=save_id, commands=state.turn, day=state.day, month=today.month,
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
-                     village_names=today.village_names, moon=today.moon, slot=state.slot.value,
+                     village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
+                     slot=state.slot.value,
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
                      counter=counter_view(state, world), ledger=ledger_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
