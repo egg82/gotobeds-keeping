@@ -18,6 +18,8 @@ export interface RoomActions {
   openCalendar(): void;
   openWindow(): void;
   openGrimoire(): void;
+  /** The account's jar shelf, across all its saves. */
+  openJars(): void;
   endSlot(): void;
   toCounter(): void;
 }
@@ -83,6 +85,7 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions): HTMLEleme
     shelfButton(doc, 'icons', 'book', 'Grimoire', () => actions.openGrimoire()),
     shelfButton(doc, 'icons', 'calendar', 'Calendar', () => actions.openCalendar()),
     shelfButton(doc, 'props', 'window_frame', 'Window', () => actions.openWindow()),
+    shelfButton(doc, 'icons', 'jar_gold', 'Jar shelf', () => actions.openJars()),
     el(doc, 'span', 'spacer'),
     endButton(doc, counter, () => actions.endSlot()),
     back,
