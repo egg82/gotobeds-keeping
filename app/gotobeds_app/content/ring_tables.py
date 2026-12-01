@@ -8,7 +8,7 @@ from types import MappingProxyType
 
 from ..minigames import ring
 from ..minigames.ring import unthread
-from .unthreadings import Unthreading
+from .unthreadings import Unthreading, hanging
 
 
 @dataclass(frozen=True)
@@ -74,6 +74,8 @@ class UnthreadTable:
     subjects: tuple[tuple[str, str], ...]
     frees: tuple[str, ...]
     """The subjects to free; every other subject must stay held."""
+    settled: tuple[str, ...]
+    """Those of `frees` an earlier releasing already freed."""
     hours: int
     """The most charms that can come off."""
     steps: tuple[RingStep, ...]
@@ -91,9 +93,10 @@ def _take_step(step: unthread.Step) -> RingStep:
 def unthread_table_of(case: unthread.Case) -> UnthreadTable:
     guide = case.guide
     return UnthreadTable(case.id, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
-                         tuple((s.id, s.name) for s in case.subjects), case.frees, case.hours,
+                         tuple((s.id, s.name) for s in case.subjects), case.frees, case.settled, case.hours,
                          () if guide is None else tuple(_take_step(s) for s in guide.steps), () if guide is None else guide.walk)
 
 
-def unthread_tables_of(unthreadings: Mapping[str, Unthreading]) -> Mapping[str, UnthreadTable]:
-    return MappingProxyType({id: unthread_table_of(u.case) for id, u in unthreadings.items()})
+def unthread_table_hanging(u: Unthreading, off: tuple[str, ...], settled: tuple[str, ...]) -> UnthreadTable:
+    """`u`'s table on its ring as it hangs now (`unthreadings.hanging`)."""
+    return unthread_table_of(hanging(u.case, off, settled))

@@ -1,0 +1,95 @@
+"""The checks that tie the releasing cases (`unthreadings.py`) to the rings and the visits that owe them, and play each
+case from every way its ring can hang when it comes.
+
+A ring's cases come in the order of the played days whose visits owe them. Before each, every earlier case on the ring
+was either missed (the ring hangs as it was) or released by one of its winning plans (those charms off, its subjects
+settled); every one of those start states is checked, so a case still solves when an earlier visit went unserved.
+`when`s on those visits are not followed, so a gated case is checked from more starts than it can meet, never fewer.
+
+Problems, in order: `unknown_id` at `unthreadings.cases[i].ring` for a ring content does not have; `case_fails` at
+`unthreadings.<case id>`, detail the solver's failure codes (plus `not_cumulative` when an earlier case on the ring
+freed a subject this one does not list in `frees`, `nothing_to_free` when they freed every one), followed for a start other than the ring as first hung by
+`off=<charm ids>` and `settled=<subject ids>`; then per visit reply naming `releases`, `unknown_id` at
+`visits[i].on_outcome.<k>.releases` for a case not here and `owes_without_due` there when the visit has no
+`due_in_days`."""
+
+from collections.abc import Iterator, Mapping
+
+from ..engine import Content
+from ..minigames.ring import unthread
+from .problem import Problem
+from .unthreadings import Unthreading, hanging
+
+NOT_CUMULATIVE = "not_cumulative"
+NOTHING_TO_FREE = "nothing_to_free"
+
+type Start = tuple[tuple[str, ...], tuple[str, ...]]
+"""(charm ids off the cord, subject ids settled), each in cord or subject order."""
+
+
+def _owing_order(content: Content, unthreadings: Mapping[str, Unthreading]) -> list[str]:
+    """Every case id, in the order of the played days whose visits owe them; cases no visit owes go last."""
+    visits = {v.id: v for v in content.visits}
+    out: list[str] = []
+    for day in sorted(content.days.played, key=lambda d: d.day):
+        for beats in day.beats.values():
+            for beat in beats:
+                visit = visits.get(beat)
+                for reply in visit.on_outcome.values() if visit else ():
+                    if reply.releases is not None and reply.releases in unthreadings and reply.releases not in out:
+                        out.append(reply.releases)
+    return out + [c for c in unthreadings if c not in out]
+
+
+def _canonical(case: unthread.Case, off: set[str], settled: set[str]) -> Start:
+    return (tuple(c.id for c in case.charms if c.id in off), tuple(s.id for s in case.subjects if s.id in settled))
+
+
+def _checked(case: unthread.Case, start: Start) -> tuple[tuple[str, ...], tuple[tuple[str, ...], ...]]:
+    """The case's failures from `start`, and its winning plans from there."""
+    off, settled = start
+    if not set(settled) <= set(case.frees):
+        return (NOT_CUMULATIVE,), ()
+    if set(case.frees) <= set(settled):
+        return (NOTHING_TO_FREE,), ()
+    check = unthread.check_case(hanging(case, off, settled))
+    return check.failures, check.winners
+
+
+def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+    starts: set[Start] = {((), ())}
+    for case_id in order:
+        case = unthreadings[case_id].case
+        reached = set(starts)
+        for start in sorted(starts):
+            failures, winners = _checked(case, start)
+            if failures:
+                where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
+                yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))
+                continue
+            for plan in winners:
+                reached.add(_canonical(case, {*start[0], *plan}, {*start[1], *case.frees}))
+        starts = reached
+
+
+def _replies(content: Content, unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+    for i, v in enumerate(content.visits):
+        for k, r in v.on_outcome.items():
+            if r.releases is None:
+                continue
+            w = f"visits[{i}].on_outcome.{k}.releases"
+            if r.releases not in unthreadings:
+                yield Problem(w, "unknown_id")
+            if v.due_in_days is None:
+                yield Problem(w, "owes_without_due")
+
+
+def check_unthreadings(content: Content, unthreadings: Mapping[str, Unthreading]) -> tuple[Problem, ...]:
+    """Every problem (module docstring), in order."""
+    rings = {r.id for r in content.rings}
+    found = [Problem(f"unthreadings.cases[{i}].ring", "unknown_id") for i, u in enumerate(unthreadings.values())
+             if u.ring not in rings]
+    order = _owing_order(content, unthreadings)
+    for ring in dict.fromkeys(unthreadings[c].ring for c in order):
+        found += _ring_cases([c for c in order if unthreadings[c].ring == ring], unthreadings)
+    return (*found, *_replies(content, unthreadings))

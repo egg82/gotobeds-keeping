@@ -123,8 +123,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
-  9. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present): an unknown ring, a case the
-     solver fails, and a reply naming an unknown releasing case or owing one with no due day.
+  9. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
+     an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
+     unknown releasing case or owing one with no due day.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's
@@ -135,7 +136,8 @@ from .calendar import load_calendar
 from .cases import cases_from_data
 from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
-from .ring_tables import RingTable, UnthreadTable, ring_table_of, ring_tables_of, unthread_table_of, unthread_tables_of
+from .ring_tables import RingTable, UnthreadTable, ring_table_of, ring_tables_of, unthread_table_hanging, unthread_table_of
+from .unthreadings import Unthreading
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
 from .grimoire_checks import check_grimoire
@@ -144,4 +146,4 @@ from .threadings import check_rings, check_threadings, threadings_from_data
 
 __all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
-           "threadings_from_data", "UnthreadTable", "unthread_table_of", "unthread_tables_of"]
+           "threadings_from_data", "UnthreadTable", "Unthreading", "unthread_table_hanging", "unthread_table_of"]

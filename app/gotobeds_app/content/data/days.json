@@ -13,7 +13,12 @@
     {"day": 71, "morning": ["bryony_keep_cottage"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "bryony_keep_cottage", "days": 4}, "morning": ["bryony_lets_cottage_go"], "afternoon": [], "night": [], "source": "design"},
     {"day": 80, "morning": ["nan_undo_gran"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 89, "morning": ["bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"}
+    {"day": 89, "morning": ["bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"},
+    {"day": 125, "morning": ["abner_maud_yesterday"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 176, "morning": ["abner_sage_failed", "abner_maud_remembers", "abner_maud_years"], "afternoon": [], "night": [], "source": "design"},
+    {"after": {"beat": "abner_maud_years", "days": 9}, "morning": ["abner_maud_dropsy"], "afternoon": [], "night": [], "source": "design"},
+    {"day": 215, "morning": ["abner_offer"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "summer_quiet", "source": "design"},
+    {"day": 276, "morning": ["abner_maud_changing", "abner_maud_water"], "afternoon": [], "night": [], "source": "design"}
   ],
   "unplaced": []
 }

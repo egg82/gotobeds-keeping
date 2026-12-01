@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from ..engine import Refused, Released
 from ..minigames import ring
 from ..minigames.ring import unthread
+from .unthreadings import hanging
 
 
 @dataclass(frozen=True)
@@ -32,16 +33,18 @@ class RingRelease:
     ring: str
     case: unthread.Case
 
-    def unthread(self, charms: tuple[str, ...]) -> Released:
-        """The releasing done: its `outcome` id and whether it is partial. The minigame's refusal codes pass through as
-        the engine's; a plan that does not release is refused `unreleased`, so it costs nothing."""
+    def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
+        """The releasing done on the ring as it hangs (`unthreadings.hanging`): its `outcome` id, whether it is partial
+        and the subjects it leaves freed. The minigame's refusal codes pass through as the engine's; a plan that does
+        not release is refused `unreleased`, so it costs nothing."""
+        case = hanging(self.case, off, settled)
         try:
-            plan = unthread.start(self.case)
+            plan = unthread.start(case)
             for charm in charms:
-                plan = unthread.take(self.case, plan, charm)
-            result = unthread.commit(self.case, plan)
+                plan = unthread.take(case, plan, charm)
+            result = unthread.commit(case, plan)
         except unthread.Refused as refused:
             raise Refused(refused.reason) from None
         if result.outcome is None:
             raise Refused("unreleased")
-        return Released(result.outcome, result.partial)
+        return Released(result.outcome, result.partial, case.frees)

@@ -1,6 +1,7 @@
 // The live reading of a releasing as the player pencils charms off, mirroring the server's unthreading rules
 // (gotobeds_app/minigames/ring/unthread/rules.py) over the case's public table: the cord closes up behind each charm
-// taken off, and each subject's fate settles for good the first time the cord stops holding it. It decides nothing:
+// taken off, and each subject's fate settles for good the first time the cord stops holding it; a subject an earlier
+// releasing freed (`settled`) starts freed. It decides nothing:
 // unthreading is the `unthread` command, and the server reads the plan again. Checked against readings the Python rules
 // generate (test/unthreading/fixtures/readings.json).
 import type { UnthreadingView } from '../api';
@@ -47,7 +48,7 @@ function statusOf(table: UnthreadingView, fates: Record<string, Fate>): Status {
 
 export function readingOf(table: UnthreadingView, plan: Plan): Reading {
   let left = table.charms.map((_, i) => i);
-  const fates: Record<string, Fate> = {};
+  const fates: Record<string, Fate> = Object.fromEntries(table.settled.map((s) => [s, 'freed' as const]));
   let cord = cordOf(table, left);
   settle(fates, cord.subjects);
   for (const charm of plan) {

@@ -13,8 +13,8 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.ring
   `outcome` id and `partial` (the keeping still holds someone), or `unreleased`, which does nothing so the player
   retries free. What a releasing costs is the engine's (Costs). A refused step raises `Refused(reason)`.
 - The guided First: `current_step(guide, plan)` and `allowed(guide, plan, act)`.
-- `plans(case)`, `winners(case)` and `check_case(case) -> Check` (`solver.py`): every authored case must pass
-  `check_case`, which also plays its guide.
+- `plans(case)`, `winners(case)`, `fewest_hours(case)` and `check_case(case) -> Check` (`solver.py`): every authored
+  case must pass `check_case`, which also plays its guide.
 """
 from ..fields import CaseFormatError
 from ..model import Charm, Commit, Piece, Subject
@@ -23,10 +23,10 @@ from .guide import allowed, check_guide, current_step
 from .model import Case, Guide, Plan, Step, Take
 from .parse import case_from_data
 from .rules import Fate, Outcome, Reading, Status, commit, reading, start, take, undo
-from .solver import Check, check_case, plans, winners
+from .solver import Check, check_case, fewest_hours, plans, winners
 
 __all__ = [
     "Act", "Case", "CaseFormatError", "Charm", "Check", "Commit", "Fate", "Guide", "Outcome", "Piece", "Plan", "Reading",
     "Refused", "Status", "Step", "Subject", "SubjectReading", "Take", "allowed", "case_from_data", "check_case",
-    "check_guide", "commit", "current_step", "plans", "reading", "start", "take", "undo", "winners",
+    "check_guide", "commit", "current_step", "fewest_hours", "plans", "reading", "start", "take", "undo", "winners",
 ]

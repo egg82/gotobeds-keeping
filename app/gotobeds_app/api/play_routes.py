@@ -12,6 +12,7 @@ from pydantic import BaseModel, JsonValue
 from .. import engine
 from ..saves.interface import Command, NotFound, Stale
 from .errors import ErrorBody
+from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
 from .counter_views import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
@@ -85,6 +86,24 @@ def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
     if account is None:
         raise NotFound()
     return grimoire_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+
+
+@router.get("/saves/{save_id}/unthreadings/{case_id}", response_model=UnthreadingView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> UnthreadingView:
+    """A releasing case opened on its keeping as the save's wall holds it: without the charms earlier releasings took
+    off, with the subjects they freed settled, and with the hours a releasing from there needs."""
+    if account is None or case_id not in svc.unthreads:
+        raise NotFound()
+    table = svc.unthread_table(case_id, replayed(svc.saves.load(account, save_id), svc.world).wall)
+    if table is None:
+        raise NotFound()
+    return UnthreadingView(
+        id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, walk=list(table.walk),
+        charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
+        subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
+        guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
+                        why=s.why) for s in table.steps])
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

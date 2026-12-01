@@ -17,17 +17,20 @@ from tests.tools.packs import fake_packs, paint
 SIZES = {"faces": (48, 48), "icons": (16, 16)}
 ONE = {("anim", "candle_0"): (48, 32), ("anim", "fire"): (64, 32), ("tiles", "wall"): (32, 16), ("props", "cord_knots"): (16, 26)}
 KINDS = sorted({c.kind for c in all_cuts()})
+PART = 20
+"""Cuts per test: a kind with more is cut in parts, so no one test grows with the art."""
+PARTS = [(k, i) for k in KINDS for i in range(0, sum(c.kind == k for c in all_cuts()), PART)]
 
 
 def test_the_spec_is_not_nearly_empty() -> None:
     assert len(all_cuts()) > 50, "the spec is nearly empty"
 
 
-@pytest.mark.parametrize("kind", KINDS)
-def test_every_cut_lands_at_kind_slash_id_with_its_size(kind: str, tmp_path: Path) -> None:
+@pytest.mark.parametrize(("kind", "start"), PARTS)
+def test_every_cut_lands_at_kind_slash_id_with_its_size(kind: str, start: int, tmp_path: Path) -> None:
     packs, out = tmp_path / "packs", tmp_path / "out"
     packs.mkdir()
-    cuts = [c for c in all_cuts() if c.kind == kind]
+    cuts = [c for c in all_cuts() if c.kind == kind][start:start + PART]
     assert cuts
     fake_packs(packs, cuts)
     result = cut.run(packs, out, cuts)
