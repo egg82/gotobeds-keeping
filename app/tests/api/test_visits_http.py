@@ -21,9 +21,7 @@ def test_a_diagnosis_is_served_and_a_bad_pairing_is_refused_and_written_nowhere(
     fizzled = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "cordial"})
     assert (fizzled.status_code, fizzled.json()) == (422, {"error": "fizzled"})
     assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
-    unmade = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"})
-    assert (unmade.status_code, unmade.json()) == (422, {"error": "not_in_stock"})
-    served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
+    served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"})
     assert served.status_code == 200 and served.json()["state"]["commands"] == 1
 
 

@@ -40,12 +40,9 @@ def test_the_whole_diagnosis_plays_through_the_engine() -> None:
     with pytest.raises(engine.Refused) as raised:
         engine.apply(state, engine.Serve("bryony_gran_tired", "gran_tired", "cordial"), WORLD)
     assert raised.value.reason == "fizzled"
-    sleep_tea = engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea")
-    with pytest.raises(engine.Refused) as raised:
-        engine.apply(state, sleep_tea, WORLD)
-    assert raised.value.reason == "not_in_stock"  # the tea is made in the afternoon
-    state = engine.apply(state, engine.Next(), WORLD)
-    assert engine.counter(state, WORLD) == "wilf_eels"
+    state = engine.apply(state, engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), WORLD)
+    assert state.results == () and engine.counter(state, WORLD) == "wilf_eels"
+    assert state.ledger == (engine.Open("bryony_gran_tired", 13, "sleep_tea", "bryony_sleep_tea"),)
     state = engine.apply(engine.apply(state, engine.EndSlot(), WORLD), engine.Make("sleep_tea"), WORLD)
-    state = engine.apply(state, sleep_tea, WORLD)
+    state = engine.apply(state, engine.HandOver("bryony_gran_tired"), WORLD)
     assert state.results[-1] == ("bryony_gran_tired", "bryony_sleep_tea") and state.ledger == ()

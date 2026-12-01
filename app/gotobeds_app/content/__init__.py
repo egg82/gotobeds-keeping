@@ -22,7 +22,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   1. References. `unknown_id` for: a line `speaker` that is neither `"shop"` nor a villager (`lines[i].speaker`); an
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
-     `offers[j]` or `wants[j]` (`visits[i].<field>`), or an `on_outcome.<k>.hands_over` naming no counter remedy; a
+     `offers[j]` or `wants[j]` (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no counter remedy or an
+     `on_outcome.<k>.promised` naming no line; a
      scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>` or `recipes[i]:<line id>` when a line
@@ -36,7 +37,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `visits[i].request[j]:<line id>.spans[k].points_at[m]` for a piece whose id is not a feature, condition or remedy
      (by its `kind`) of the case; `guided_without_links` at `visits[i].request` when `guided` is true and no request
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
-     but has no `trade` supply naming the visit's villager.
+     but has no `trade` supply naming the visit's villager. Then, per `on_outcome` entry in data order:
+     `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` when it names `hands_over` but the visit has no
+     `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
+     when it names `promised` but no `hands_over` (the line could never be said).
   4. Recipes. `missing_unchanged` at `recipes[i].unchanged` when an input is a `kept` ingredient and the recipe has no
      `unchanged` line.
   5. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail

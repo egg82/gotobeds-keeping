@@ -10,6 +10,7 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
     Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
+    HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`visits.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -55,7 +56,12 @@ class Make:
     recipe: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make
+@dataclass(frozen=True)
+class HandOver:
+    visit: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver
 type Payload = dict[str, object]
 
 
@@ -75,6 +81,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "trade", {"visit": visit}
         case Make(recipe=recipe):
             return "make", {"recipe": recipe}
+        case HandOver(visit=visit):
+            return "hand_over", {"visit": visit}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -122,4 +130,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"recipe"}:
             raise Refused("bad_payload")
         return Make(_str(payload, "recipe"))
+    if kind == "hand_over":
+        if set(payload) != {"visit"}:
+            raise Refused("bad_payload")
+        return HandOver(_str(payload, "visit"))
     raise Refused("unknown_command")

@@ -122,7 +122,9 @@
       }
      ],
      "closed": []
-    }
+    },
+    "owes": null,
+    "handable": false
    }
   ],
   "stock": [

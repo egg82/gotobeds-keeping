@@ -36,19 +36,24 @@ def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: M
     assert result["state"]["counter"]["beat"] == "wilf_eels" and result["state"]["ledger"] == []
 
 
-def test_the_sleep_tea_is_made_in_the_afternoon_then_served_from_the_ledger(make_client: Maker):
+def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_handed_over(make_client: Maker):
     play = start(make_client)
-    tea = {"visit": CASE, "condition": TREATS["sleep_tea"], "remedy": "sleep_tea"}
-    refused(play, "serve", tea, "not_in_stock")
-    play.send("next")
+    promised = play.send("serve", {"visit": CASE, "condition": TREATS["sleep_tea"], "remedy": "sleep_tea"}).json()
+    assert ([said["id"] for said in promised["said"]], promised["meets"]) == (["bryony_promised_sleep_tea"], None)
+    assert promised["said"][0]["speaker"]["id"] == "bryony"
+    (owed,) = promised["state"]["ledger"]
+    assert (owed["visit"], owed["owes"], owed["handable"]) == (CASE, {"id": "sleep_tea", "name": "Sleep tea"}, False)
+    assert promised["state"]["counter"]["beat"] == "wilf_eels"
+    refused(play, "hand_over", {"visit": CASE}, "not_in_stock")
     play.send("end_slot")
     made = play.send("make", {"recipe": "sleep_tea"}).json()
-    assert (made["said"], made["meets"]) == ([], None)
-    result = play.send("serve", tea).json()
+    assert (made["said"], made["meets"]) == ([], None) and made["state"]["ledger"][0]["handable"] is True
+    handed = play.send("hand_over", {"visit": CASE}).json()
     line, meets = SAID_FOR["sleep_tea"]
-    assert ([said["id"] for said in result["said"]], result["meets"]) == ([line], meets)
-    assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 1
-    assert result["state"]["ledger"] == []
+    assert ([said["id"] for said in handed["said"]], handed["meets"]) == ([line], meets)
+    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 1
+    assert handed["state"]["ledger"] == []
+    refused(play, "hand_over", {"visit": CASE}, "not_owed")
 
 
 def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):

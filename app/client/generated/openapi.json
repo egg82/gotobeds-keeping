@@ -1511,16 +1511,32 @@
           },
           "due": {
             "$ref": "#/components/schemas/DayView"
+          },
+          "owes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CounterRemedyView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handable": {
+            "type": "boolean",
+            "title": "Handable"
           }
         },
         "type": "object",
         "required": [
           "visit",
           "villager",
-          "due"
+          "due",
+          "owes",
+          "handable"
         ],
         "title": "LedgerView",
-        "description": "An open commission: a diagnosis visit left unserved, servable through the end of `due`."
+        "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
       },
       "LineView": {
         "properties": {

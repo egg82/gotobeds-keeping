@@ -7,9 +7,13 @@ from .day import Slot
 
 @dataclass(frozen=True)
 class Open:
-    """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`."""
+    """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
+    outcome that hands over a counter remedy, it is owed: `owes` names that remedy and `outcome` the diagnosis's
+    outcome id, both None until then."""
     visit: str
     due: int
+    owes: str | None = None
+    outcome: str | None = None
 
 
 @dataclass(frozen=True)

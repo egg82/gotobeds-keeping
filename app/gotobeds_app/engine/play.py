@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from . import visits
-from .commands import Command, EndSlot, Make, Next, Serve, Trade, Wait, WaitFor
+from .commands import Command, EndSlot, HandOver, Make, Next, Serve, Trade, Wait, WaitFor
 from .day import Slot
 from .end_slot import preview_end_slot
 from .make import make
@@ -49,6 +49,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = visits.serve(state, world, command)
         case Trade():
             after = visits.trade(state, world, command)
+        case HandOver():
+            after = visits.hand_over(state, command)
         case Make():
             after = make(state, world, command)
     return replace(after, turn=state.turn + 1)

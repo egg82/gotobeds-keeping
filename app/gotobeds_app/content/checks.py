@@ -41,6 +41,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
                     if r.hands_over is not None and r.hands_over not in remedies)
+        yield from (Problem(f"{w}.on_outcome.{k}.promised", "unknown_id") for k, r in v.on_outcome.items()
+                    if r.promised is not None and r.promised not in lines)
         yield from (Problem(f"{w}.offers[{j}]", "unknown_id") for j, x in enumerate(v.offers) if x not in ingredients)
         yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, x in enumerate(v.wants) if x not in remedies)
     for i, s in enumerate(content.scenes):
@@ -105,6 +107,11 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             ing = ingredients.get(x)
             if ing is not None and not any(s.kind == "trade" and s.ref == v.villager for s in ing.supplies):
                 yield Problem(f"{w}.offers[{j}]", "not_offered_by")
+        for k, r in v.on_outcome.items():
+            if r.hands_over is not None and v.due_in_days is None:
+                yield Problem(f"{w}.on_outcome.{k}.hands_over", "owes_without_due")
+            if r.promised is not None and r.hands_over is None:
+                yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
 
 
 def _recipes(content: Content) -> Iterator[Problem]:

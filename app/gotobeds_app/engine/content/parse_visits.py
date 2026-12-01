@@ -19,9 +19,11 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
     out: dict[str, Reply] = {}
     for key, value in o.items():
         w = at(where, str(key))
-        r = obj(value, w, ("meets", "line"), ("hands_over",))
+        r = obj(value, w, ("meets", "line"), ("hands_over", "promised"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
-        out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over)
+        promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
+        out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,
+                                  promised)
     return out
 
 

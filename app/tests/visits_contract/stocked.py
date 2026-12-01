@@ -2,7 +2,8 @@
 (on hand 1) are ingredients; `tea` (on hand 9) and `brine` (none) are counter remedies. Recipes: `brew` (2 salt, 2
 hours, makes `tea`, known from day 1's afternoon), `pickle` (1 salt and the kept eel, 1 hour, makes `brine`, its
 unchanged line `l_still`, known from day 2's morning), and `late` (1 salt, 1 hour, makes `brine`, known from day 1's
-night). Case `case_a`'s `cured_a` outcome hands over `tea`."""
+night). On case_a's visits with a due day, the `cured_a` outcome owes `tea` (promised line `l_promise`) and `worse_a`
+owes `brine` (no promised line); `slept_a` and every other visit's outcomes owe nothing."""
 from collections.abc import Sequence
 from typing import Any
 
@@ -19,7 +20,8 @@ def content_data(played: Sequence[tuple[int, dict[str, list[str]]]], tea: int = 
     ]
     d["remedies"] = [{"id": "tea", "name": "Tea", "on_hand": tea, "source": "draft"},
                      {"id": "brine", "name": "Brine", "source": "draft"}]
-    d["lines"].append({"id": "l_still", "speaker": "shop", "mood": "neutral", "text": "still", "source": "draft"})
+    for ident in ("l_still", "l_promise"):
+        d["lines"].append({"id": ident, "speaker": "shop", "mood": "neutral", "text": ident, "source": "draft"})
     d["recipes"] = [
         {"id": "brew", "inputs": {"salt": 2}, "hours": 2, "makes": "tea", "known_from": {"day": 1, "slot": "afternoon"},
          "source": "draft"},
@@ -29,8 +31,12 @@ def content_data(played: Sequence[tuple[int, dict[str, list[str]]]], tea: int = 
          "source": "draft"},
     ]
     for visit in d["visits"]:
-        if visit["kind"] == "diagnosis" and visit["case"] == "case_a":
-            visit["on_outcome"] = {"cured_a": {"meets": "real_problem", "line": "l_out", "hands_over": "tea"}}
+        if visit["kind"] == "diagnosis" and visit["case"] == "case_a" and "due_in_days" in visit:
+            visit["on_outcome"] = {
+                "cured_a": {"meets": "real_problem", "line": "l_out", "hands_over": "tea", "promised": "l_promise"},
+                "worse_a": {"meets": "neither", "line": "l_out", "hands_over": "brine"},
+                "slept_a": {"meets": "request", "line": "l_out"},
+            }
     return d
 
 

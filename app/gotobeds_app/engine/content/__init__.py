@@ -40,8 +40,10 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
 visit:      {"id", "villager", "kind", "source", ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
-                                                         "line": line id, "hands_over"?: counter remedy id}}
-                                    (at least 1 entry; hands_over: the serve takes it from stock),
+                                                         "line": line id, "hands_over"?: counter remedy id,
+                                                         "promised"?: line id}}
+                                    (at least 1 entry; hands_over: the serve leaves it owed, handed over later
+                                    from stock, when `line` is said; promised: said at that serve),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),
                       "wants": [remedy id, ...] (at least 1)
@@ -54,7 +56,7 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
 
 A field the other visit kind uses is refused as `unknown_field`. A plain `text` line parses to one span pointing at
 nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
-then each reply's line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
+then each reply's line and promised line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
 playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
 `7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
 text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by

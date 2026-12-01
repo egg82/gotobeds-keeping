@@ -112,7 +112,9 @@ class Reply:
     meets: str
     line: str
     hands_over: str | None = None
-    """The counter remedy id this serve takes from stock and hands over, or None when it needs none."""
+    """The counter remedy this diagnosis owes, handed over later from stock, or None when the serve concludes it."""
+    promised: str | None = None
+    """What the villager says when the remedy is promised (at the serve that makes it owed), or None."""
 
 
 @dataclass(frozen=True)
@@ -139,8 +141,9 @@ class Visit:
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, then replies in data order."""
-        return (*self.opening, *self.request, *(r.line for r in self.on_outcome.values()))
+        """Every line id the visit can say: opening, request, then each reply's line and promised line in data order."""
+        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised) if x is not None)
+        return (*self.opening, *self.request, *replies)
 
 
 @dataclass(frozen=True)

@@ -482,13 +482,16 @@ export interface components {
         JsonValue: unknown;
         /**
          * LedgerView
-         * @description An open commission: a diagnosis visit left unserved, servable through the end of `due`.
+         * @description An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`.
          */
         LedgerView: {
             /** Visit */
             visit: string;
             villager: components["schemas"]["PersonView"];
             due: components["schemas"]["DayView"];
+            owes: components["schemas"]["CounterRemedyView"] | null;
+            /** Handable */
+            handable: boolean;
         };
         /**
          * LineView
