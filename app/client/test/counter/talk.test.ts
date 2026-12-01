@@ -5,7 +5,7 @@ import { counterFrom } from '../../src/counter/facts';
 import { cueClass } from '../../src/counter/portrait';
 import { atEnd, cueOf, personOf, pointsOf, talkFor, type Item } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
-import sleepTea from './fixtures/served_sleep_tea.json';
+import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
@@ -41,12 +41,12 @@ assert.equal(personOf(wilfTalk.items[0] as Item)?.portrait ?? null, null);
 assert.equal(personOf(wilfTalk.items[0] as Item)?.name, 'Wilf Saberton');
 
 // A reply from the visitor who just left is read first, drawn with that visitor, and ends before the next visit's lines.
-const served = sleepTea as CommandResult;
+const served = servedTonic as CommandResult;
 const people = [...(bryony.visit?.who ?? [])];
 const replies = served.said.map((line): Item => ({ line, people }));
 const afterServe = talkFor(counterFrom(served.state).visit, replies);
 assert.equal(afterServe.items.length, replies.length + (counterFrom(served.state).visit?.lines.length ?? 0));
-assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_sleep_tea');
+assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_tonic');
 assert.equal(personOf(afterServe.items[0] as Item)?.id, 'bryony');
 assert.equal(atEnd(afterServe, replies.length - 1), false, 'the next visit is not offered while the reply is read');
 

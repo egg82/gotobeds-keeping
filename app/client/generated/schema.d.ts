@@ -449,6 +449,12 @@ export interface components {
             /** Icon */
             icon: string | null;
         };
+        /** InputView */
+        InputView: {
+            ingredient: components["schemas"]["IngredientView"];
+            /** Count */
+            count: number;
+        };
         /** JoinBody */
         JoinBody: {
             /** Code */
@@ -532,6 +538,19 @@ export interface components {
             kind: string;
             /** Id */
             id: string;
+        };
+        /**
+         * RecipeView
+         * @description A recipe the `make` command accepts now.
+         */
+        RecipeView: {
+            /** Id */
+            id: string;
+            makes: components["schemas"]["CounterRemedyView"];
+            /** Inputs */
+            inputs: components["schemas"]["InputView"][];
+            /** Hours */
+            hours: number;
         };
         /** RemedyView */
         RemedyView: {
@@ -641,6 +660,29 @@ export interface components {
             counter: components["schemas"]["CounterView"] | null;
             /** Ledger */
             ledger: components["schemas"]["LedgerView"][];
+            /** Stock */
+            stock: components["schemas"]["StockView"][];
+            /** Recipes */
+            recipes: components["schemas"]["RecipeView"][];
+        };
+        /**
+         * StockView
+         * @description Something the shop holds.
+         */
+        StockView: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ingredient" | "remedy";
+            /** Name */
+            name: string;
+            /** Icon */
+            icon: string | null;
+            /** Count */
+            count: number;
         };
         /**
          * TradeView
@@ -653,6 +695,8 @@ export interface components {
             wants: components["schemas"]["CounterRemedyView"][];
             /** Hours */
             hours: number;
+            /** Takeable */
+            takeable: boolean;
         };
         /** TransferCode */
         TransferCode: {

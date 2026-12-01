@@ -43,7 +43,7 @@ def test_next_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_client
     assert counter["lines"][0]["spans"] == [{"text": "Got you eels. Pail's on the step.", "points_at": [], "cue": None}]
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
-                                "hours": engine.TRADE_HOURS}
+                                "hours": engine.TRADE_HOURS, "takeable": True}
 
 
 def test_serving_bryony_brings_wilf_and_trading_empties_the_counter(make_client: Maker):

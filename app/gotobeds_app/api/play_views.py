@@ -7,6 +7,7 @@ from .. import engine
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView
+from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
 
 class StateView(BaseModel):
@@ -29,6 +30,10 @@ class StateView(BaseModel):
     """The beat at the counter, or None when the slot's beats are all behind."""
     ledger: list[LedgerView]
     """The open commissions, in the order they opened."""
+    stock: list[StockView]
+    """What the shop holds, sorted by id."""
+    recipes: list[RecipeView]
+    """The recipes `make` accepts now, each with its hours, in content order; empty when none can be made."""
 
 
 class DueView(BaseModel):
@@ -53,8 +58,9 @@ class CommandResult(BaseModel):
     passed: list[DayView]
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for`; empty for any other command."""
     said: list[LineView]
-    """What the command made the villager say: a successful `serve`'s reply line, empty for any other command. The
-    beat has left the counter by then, so this is the only place the page learns the reply."""
+    """What the command made someone say: a successful `serve`'s reply line, or a `make` stopped by a kept input's
+    unchanged line in the shop's voice; empty for any other command. The beat has left the counter by then, so this is
+    the only place the page learns the reply."""
     meets: str | None
     """What a `serve`'s remedy met: "real_problem", "request" or "neither"; None for any other command."""
 
@@ -65,7 +71,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World) -> StateV
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
                      village_names=today.village_names, moon=today.moon, slot=state.slot.value,
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
-                     counter=counter_view(state, world), ledger=ledger_view(state, world))
+                     counter=counter_view(state, world), ledger=ledger_view(state, world),
+                     stock=stock_view(state, world.content), recipes=recipes_view(state, world))
 
 
 def preview_view(preview: engine.WaitPreview) -> WaitPreviewView:

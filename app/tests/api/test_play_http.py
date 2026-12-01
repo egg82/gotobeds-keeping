@@ -23,6 +23,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == []  # day one's counter: test_counter_http.py
+    assert state.pop("recipes") == [] and state.pop("stock")  # day one's stock: test_make_http.py
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
                      "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
                      "moon": "waning_gibbous", "slot": "morning", "slot_closed": False,

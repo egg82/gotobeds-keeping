@@ -1,5 +1,5 @@
 {
- "save_id": 45,
+ "save_id": 8,
  "commands": 21,
  "day": 7,
  "month": 2,
@@ -182,6 +182,49 @@
     ],
     "closed": []
    }
+  }
+ ],
+ "stock": [
+  {
+   "id": "bottled_stock",
+   "kind": "remedy",
+   "name": "Bottled remedies for Coldhythe",
+   "icon": null,
+   "count": 1
+  },
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": null,
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "hours": 1
   }
  ]
 }

@@ -4,7 +4,7 @@ import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { DOWN_LINE, play } from '../../src/counter/talk/play';
 import bryonyState from './fixtures/bryony_state.json';
-import sleepTea from './fixtures/served_sleep_tea.json';
+import servedTonic from './fixtures/served_tonic.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
 const bryony = counterFrom(bryonyState as StateView);
@@ -23,14 +23,14 @@ function serving(commands: Response, state?: Response): { fetcher: typeof fetch;
 
 // Played: the body names the log length the page saw; the counter is the state that came back; the reply is kept, drawn
 // with the visitor who was at the counter.
-const sent = serving(json(sleepTea));
-const played = await play(bryony, 'serve', { visit: 'bryony_gran_tired', condition: 'bryony_sleepless', remedy: 'sleep_tea' }, sent.fetcher);
-assert.deepEqual(sent.calls, [`POST /api/saves/${bryony.saveId}/commands {"after":0,"kind":"serve","payload":{"visit":"bryony_gran_tired","condition":"bryony_sleepless","remedy":"sleep_tea"}}`]);
+const sent = serving(json(servedTonic));
+const played = await play(bryony, 'serve', { visit: 'bryony_gran_tired', condition: 'gran_tired', remedy: 'tonic' }, sent.fetcher);
+assert.deepEqual(sent.calls, [`POST /api/saves/${bryony.saveId}/commands {"after":0,"kind":"serve","payload":{"visit":"bryony_gran_tired","condition":"gran_tired","remedy":"tonic"}}`]);
 assert.equal(played.kind, 'moved');
 if (played.kind === 'moved') {
   assert.equal(played.counter.visit?.beat, 'wilf_eels');
-  assert.equal(played.counter.commands, (sleepTea as CommandResult).state.commands);
-  assert.deepEqual(played.replies.map((r) => r.line.id), ['bryony_takes_sleep_tea']);
+  assert.equal(played.counter.commands, (servedTonic as CommandResult).state.commands);
+  assert.deepEqual(played.replies.map((r) => r.line.id), ['bryony_takes_tonic']);
   assert.equal(played.replies[0]?.people[0]?.id, 'bryony');
 }
 

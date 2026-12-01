@@ -106,7 +106,8 @@
       "name": "Bottled remedies for Coldhythe"
      }
     ],
-    "hours": 1
+    "hours": 1,
+    "takeable": true
    }
   },
   "ledger": [
@@ -136,6 +137,49 @@
      ],
      "closed": []
     }
+   }
+  ],
+  "stock": [
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": null,
+    "count": 1
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": null,
+    "count": 1
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1
+   }
+  ],
+  "recipes": [
+   {
+    "id": "sleep_tea",
+    "makes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "hours": 1
    }
   ]
  },
