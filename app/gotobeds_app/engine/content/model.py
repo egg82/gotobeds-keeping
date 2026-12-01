@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 from ..day import Slot
 from .book import EMPTY_BOOK, Book
+from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
 from .model_when import When
 
@@ -229,3 +230,4 @@ class Content:
     rumours: tuple[Rumour, ...] = ()
     book: Book = EMPTY_BOOK
     sourcing: tuple[Sourcing, ...] = ()
+    grimoire: Grimoire = EMPTY_GRIMOIRE

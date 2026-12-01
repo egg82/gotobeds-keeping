@@ -10,7 +10,8 @@ one counter remedy.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's `hours` refused as a `Wait` of that many would be.
 - `not_in_stock`: some input is held fewer times than the recipe takes.
 
-Otherwise it spends `hours` and takes every input from stock, then puts one `makes` remedy in stock, except when any
+Otherwise it spends `hours` and takes every input from stock, recording each input it uses up on `State.used` the
+first time (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
 says (`stopped` is true). Whether it is stopped keys on the `kept` field alone.
@@ -21,6 +22,7 @@ from .content import Recipe
 from .day import ORDER, Slot
 from .errors import Refused
 from .slots import spend
+from .standing.known import use
 from .state import State
 from .stock import put, take
 from .world import World
@@ -50,8 +52,9 @@ def make(state: State, world: World, command: Make) -> State:
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")
     after = take(spend(state, world.calendar, recipe.hours), recipe.inputs)
+    kept = {x.id for x in world.content.ingredients if x.kept}
+    after = use(after, tuple(x for x, _ in recipe.inputs if x not in kept))
     if stopped(world, recipe):
-        kept = {x.id for x in world.content.ingredients if x.kept}
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
     return put(after, ((recipe.makes, 1),))
 

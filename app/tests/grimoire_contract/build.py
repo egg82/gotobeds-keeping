@@ -1,0 +1,35 @@
+"""Worlds for the grimoire contract tests: the make contract's world (`make_contract/build.py`) with salt brought by
+trade instead of the herb bed, so its tags are learned only by use, and a grimoire of the given entries."""
+from typing import Any
+
+from gotobeds_app.engine import World, content_from_data
+
+from tests.make_contract import build as mb
+from tests.visits_contract import build as vb
+
+SRC = {"source": "draft"}
+TAGS = [{"id": "warming", "name": "warming"}, {"id": "binding", "name": "binding"}]
+
+
+def entry(ident: str, learned: dict[str, Any] | None = None, about: str = "salt", kind: str = "fact",
+          closes: str | None = None) -> dict[str, Any]:
+    e: dict[str, Any] = {"id": ident, "about": {"ingredient": about}, "hand": "mine", "kind": kind, "text": ident, **SRC}
+    if learned is not None:
+        e["learned"] = learned
+    if closes is not None:
+        e["closes"] = closes
+    return e
+
+
+def content_data(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    data = mb.content_data()
+    for x in data["ingredients"]:
+        x["tags"] = ["warming"]
+        if x["id"] == "salt":
+            x["from"] = [{"kind": "trade", "villager": "wilf"}]
+    data["grimoire"] = {"tags": TAGS, "entries": entries}
+    return data
+
+
+def world(*entries: dict[str, Any]) -> World:
+    return World(vb.calendar(), content_from_data(content_data(list(entries))), vb.cases())

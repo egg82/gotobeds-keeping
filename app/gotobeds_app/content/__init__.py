@@ -43,8 +43,15 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   placed visit with no open slot its work needs from its beat's slot through its due day (its played day plus
   `due_in_days`; the night when any reply works a ring, else any slot), and `ring_no_open_night` at `rings[i].due` for a
   ring with no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
-  `detail` is the due day. The loader
-  raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
+  `detail` is the due day.
+  `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
+  grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
+  ingredient or villager; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
+  there for one that is kept or that no recipe takes; for a `learned` on a beat or trust, the `when` checks above as
+  for a scene (`unknown_id` at `.learned.beat` for no beat), and `holds_at_start` at `.learned.is[j]` for `unmet` or
+  the band trust starts in, since that entry would be on the page from the start; `unknown_id` at `.closes` for no
+  entry, `cannot_close` there unless the entry has a `learned` and closes an earlier guess or gap on the same page.
+  The loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:
@@ -119,9 +126,10 @@ from .load import ContentCheckError, Library, load_content
 from .ring_tables import RingTable, UnthreadTable, ring_table_of, ring_tables_of, unthread_table_of, unthread_tables_of
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
+from .grimoire_checks import check_grimoire
 from .when_checks import check_whens
 from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_grimoire", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
            "threadings_from_data", "UnthreadTable", "unthread_table_of", "unthread_tables_of"]

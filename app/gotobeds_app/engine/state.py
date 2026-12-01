@@ -95,6 +95,12 @@ class State:
     earned_name: bool = False
     """The first off-book remedy has been sold: from here lines may call the player by `name`."""
 
+    learned: tuple[tuple[str, int], ...] = ()
+    """(grimoire entry id, day) for every entry written, in the order written: the first time its `learned` held
+    (`standing/known.py`). Never removed. An entry with no `learned` is on the page from the start and is not listed."""
+    used: tuple[tuple[str, int], ...] = ()
+    """(ingredient id, day) for each ingredient the first time making something used it up, in that order."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

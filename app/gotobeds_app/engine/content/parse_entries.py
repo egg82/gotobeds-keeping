@@ -4,7 +4,7 @@ one frozen entry out."""
 from typing import Any
 
 from ..day import ORDER, Slot
-from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
@@ -38,13 +38,14 @@ def _supply(data: Any, where: str) -> Supply:
 
 @faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
-    o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon"))
+    o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon", "tags"))
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
     return Ingredient(
         id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supplies=supplies,
         kept=flag(o["kept"], at(where, "kept")) if "kept" in o else False,
         on_hand=count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0,
         icon=text(o["icon"], at(where, "icon")) if "icon" in o else None, source=source(o, where),
+        tags=texts(o["tags"], at(where, "tags"), 1) if "tags" in o else (),
     )
 
 
