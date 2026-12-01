@@ -13,7 +13,7 @@ from gotobeds_app.engine import Content, content_from_data
 from tests.calendar_contract.build import cal, event, feast
 
 Data = dict[str, Any]
-WHAT = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days", "cases")
+WHAT = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days", "cases", "threadings")
 
 
 def case() -> Data:
@@ -55,9 +55,19 @@ def line(ident: str, speaker: str, text: str | None = "words", mood: str = "neut
     return out
 
 
+def threading() -> Data:
+    """A solvable ring threading case: three places, a namer, a hold, a root and a free; one ring of four holds."""
+    def charm(ident: str, kind: str, **extra: Any) -> Data:
+        return {"id": ident, "name": ident, "kind": kind, "rule": "r", **extra}
+    return {"id": "ring_a", "places": 3, "subjects": [{"id": "s", "name": "S"}], "goal": "s",
+            "charms": [charm("n", "name", names="s"), charm("h", "hold"), charm("r", "root"), charm("f", "free")],
+            "holds": {"fast": "o_kept"}, "cost": {"years": 1, "source": "placeholder"}}
+
+
 def data() -> Data:
     """A fresh valid content set: two villagers, a diagnosis visit (guided, with linked request lines) and a trade visit,
-    one scene, both visits placed on day 1 and the scene unplaced in week 1, plus the case the diagnosis visit uses.
+    one scene, both visits placed on day 1 and the scene unplaced in week 1, plus the case the diagnosis visit uses
+    and one ring threading case.
     The calendar is `calendar()`; `carter` is one of its events."""
     return copy.deepcopy({
         "villagers": [
@@ -103,6 +113,7 @@ def data() -> Data:
             "unplaced": [{"beat": "dusk", "week": 1, "source": "draft"}],
         },
         "cases": [case()],
+        "threadings": [threading()],
     })
 
 
@@ -113,7 +124,7 @@ def calendar() -> Calendar:
 
 
 def kinds(d: Data) -> Data:
-    return {k: v for k, v in d.items() if k != "cases"}
+    return {k: v for k, v in d.items() if k not in ("cases", "threadings")}
 
 
 def content(d: Data) -> Content:

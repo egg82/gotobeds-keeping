@@ -4,9 +4,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 
 - `load_calendar(path=calendar.PATH) -> Calendar`: the calendar file.
 - `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` for each of `engine.CONTENT_KINDS`
-  (a list, or an object for `days`) and `cases.json` (a list of cases) from `data_dir`, and checks them against
-  `calendar` (the shipped calendar when None). `Library` holds `content`, `cases` (case id to `Case`, read-only) and
-  `calendar`, and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
+  (a list, or an object for `days`), `cases.json` (a list of diagnosis cases) and `threadings.json` (a list of ring
+  threading cases) from `data_dir`, and checks them against `calendar` (the shipped calendar when None). `Library`
+  holds `content`, `cases` (case id to `Case`, read-only), `calendar` and `threadings` (case id to `ring.Case`,
+  read-only; empty when a `Library` is built without them), and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
   `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
@@ -15,6 +16,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
   the case format's own reason; `duplicate_id` at `cases[i].id`.
+- `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
+  `threadings`. `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
+  case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes. The loader
+  raises `ContentCheckError` with `check_content`'s problems followed by these.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:
@@ -62,5 +67,7 @@ from .cases import cases_from_data
 from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
 from .tables import CaseTable, table_of, tables_of
+from .threadings import check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "load_calendar", "load_content", "table_of", "tables_of"]
+__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "check_threadings",
+           "load_calendar", "load_content", "table_of", "tables_of", "threadings_from_data"]
