@@ -25,7 +25,7 @@ def at_wat(make_client: Maker) -> Save:
 def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Maker) -> None:
     state = Save(make_client).state()
     assert (state["wall"], state["night_work"]) == ([], [])
-    assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "walked_into_marsh": False,
+    assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "takes_last_years": False,
                               "mornings_slept": 0, "sleep_band": 0, "memories_spent": 0, "next_memory": None}
     assert state["release_work"] == [] and state["stay_up"] is None
     assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0), ("lettice", 0), ("abner", 0)]

@@ -29,6 +29,7 @@ from ..stock import take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from .wall import hung, ring_of
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,8 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 
 def call_work(state: State, world: World) -> tuple[CallWork, ...]:
+    if frozen(state):
+        return ()
     return tuple(CallWork(o.visit, o.calls, world.callings[o.calls].ring, o.due, NIGHT_WORK_HOURS, keeping_price(state),
                           _refusal(state, world, o.visit))
                  for o in state.ledger if o.calls is not None)

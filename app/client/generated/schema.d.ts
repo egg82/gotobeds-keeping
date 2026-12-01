@@ -729,8 +729,8 @@ export interface components {
             next_keeping_years: number;
             /** Years Limit */
             years_limit: number;
-            /** Walked Into Marsh */
-            walked_into_marsh: boolean;
+            /** Takes Last Years */
+            takes_last_years: boolean;
             /** Mornings Slept */
             mornings_slept: number;
             /** Sleep Band */
@@ -1086,7 +1086,8 @@ export interface components {
         JsonValue: unknown;
         /**
          * LedgerView
-         * @description An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`.
+         * @description An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
+         *     is listed once an ending is fixed.
          */
         LedgerView: {
             /** Visit */

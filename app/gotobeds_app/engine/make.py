@@ -33,6 +33,7 @@ from .standing.known import tried, use
 from .state import State
 from .stock import put, take
 from .world import World
+from .endings.after import frozen
 
 COUNTER_SLOTS = (Slot.MORNING, Slot.AFTERNOON)
 
@@ -84,6 +85,8 @@ def make(state: State, world: World, command: Make) -> State:
 
 def makeable(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes `Make` would accept now, in data order: the page offers these and no others."""
+    if frozen(state):
+        return ()
     out: list[Recipe] = []
     for recipe in world.content.recipes:
         try:

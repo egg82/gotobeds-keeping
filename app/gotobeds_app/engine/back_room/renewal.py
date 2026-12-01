@@ -22,6 +22,7 @@ from ..state import State
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night, tie
 from .wall import hung, is_due, threading_of
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,8 @@ def _refusal(state: State, world: World, ring_id: str) -> str | None:
 
 
 def renewals(state: State, world: World) -> tuple[Renewal, ...]:
+    if frozen(state):
+        return ()
     return tuple(Renewal(h.ring, threading_of(world, h.ring), NIGHT_WORK_HOURS, keeping_price(state),
                          _refusal(state, world, h.ring))
                  for h in state.wall if is_due(state, h))

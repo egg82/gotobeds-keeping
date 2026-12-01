@@ -5,7 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Hung, Open, Slot, State, apply, counter, new_game, preview_end_slot, years_spent
+from gotobeds_app.api.back_room_views import wall_view
+from gotobeds_app.api.counter_views import ledger_view
+from gotobeds_app.api.views.front import shelves_view
+from gotobeds_app.engine import (EndSlot, Hung, Open, Refused, Renew, Slot, State, apply, counter, new_game, night_work,
+                                 preview_end_slot, renewals, stay_up_offer, years_spent)
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
 CROSSING_NIGHT = 30
@@ -18,7 +22,6 @@ def crossing() -> State:
     return replace(new_game(1, w), day=CROSSING_NIGHT, slot=Slot.NIGHT, hours_left=6, workings=workings)
 
 
-@pytest.mark.xfail(strict=True, reason="#217: the engine refuses the night's end its preview offers")
 def test_the_night_that_crosses_the_limit_ends_where_its_preview_says() -> None:
     w, state = shipped_world(), crossing()
     assert years_spent(state) > 45
@@ -27,7 +30,6 @@ def test_the_night_that_crosses_the_limit_ends_where_its_preview_says() -> None:
     assert (after.day, after.slot) == (preview.arrives.day, preview.next_slot) == (CROSSING_NIGHT + 1, Slot.MORNING)
 
 
-@pytest.mark.xfail(strict=True, reason="#217: the walk is not an ending yet")
 def test_the_walk_is_the_ending_fixed_at_the_next_dawn() -> None:
     w = shipped_world()
     after = apply(crossing(), EndSlot(), w)
@@ -35,13 +37,27 @@ def test_the_walk_is_the_ending_fixed_at_the_next_dawn() -> None:
     assert counter(after, w) == "marsh_dawn"
 
 
-@pytest.mark.xfail(strict=True, reason="#217: a dawn after the ending still lapses commissions and gives rings way")
-def test_after_the_ending_a_dawn_lapses_nothing() -> None:
-    w, fixed = shipped_world(), walk()
+def frozen_night() -> State:
+    """The ending day's night, with a commission due today and Kit's ring slack and due to give way."""
+    fixed = walk()
     assert fixed.ending is not None
-    state = replace(fixed, slot=Slot.NIGHT, hours_left=6, beat=0, ledger=(Open("bryony_gran_tired", fixed.day),),
-                    wall=(Hung("kit", fixed.day - 3, ("bryony",)),))
+    return replace(fixed, slot=Slot.NIGHT, hours_left=6, beat=0, ledger=(Open("bryony_gran_tired", fixed.day),),
+                   wall=(Hung("kit", fixed.day - 3, ("bryony",)),))
+
+
+def test_after_the_ending_a_dawn_lapses_nothing() -> None:
+    w, state = shipped_world(), frozen_night()
     preview = preview_end_slot(state, w)
     after = apply(state, EndSlot(), w)
     assert preview.lapses == ()
     assert (after.ledger, after.wall) == (state.ledger, state.wall)
+
+
+def test_after_the_ending_no_work_is_offered_or_accepted_and_no_deadline_is_shown() -> None:
+    w, state = shipped_world(), frozen_night()
+    assert (renewals(state, w), night_work(state, w), stay_up_offer(state, w)) == ((), (), None)
+    with pytest.raises(Refused) as refused:
+        apply(state, Renew("kit", ("tooth", "bit", "grass")), w)
+    assert refused.value.reason == "ending_reached"
+    assert ledger_view(state, w) == [] and shelves_view(state, w.content) == []
+    assert [(r.due, r.holds_through, r.is_due, r.renewal) for r in wall_view(state, w)] == [(None, None, False, None)]

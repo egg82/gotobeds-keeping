@@ -69,7 +69,6 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 
 function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const table = el(doc, 'div', 'surface region planks');
-  if (room.marsh) table.append(el(doc, 'p', 'notice marsh', 'You walked into the marsh.'));
   table.append(...[...room.work, ...room.releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
     ...(room.stayUp === null ? [] : [stayUpSlip(doc, room.stayUp, actions)]), ...said(doc, lines), el(doc, 'span', 'spacer'),
     candle(doc, hourOf(counter.slot)));

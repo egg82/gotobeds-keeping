@@ -1,0 +1,55 @@
+"""Play once an ending is fixed on `State.ending` (docs/decisions.md, "Once an ending is fixed, play is its own scenes"):
+that ending's own scenes, and the days passing to reach them. Nothing else changes the save: `apply` accepts only the
+commands of `STILL` (`refusal`), every listing of work, making, sourcing or sitting offers nothing (`frozen`), and a dawn
+lapses no commission, gives no ring way and brings no sourcing (`passing/dawn.py`), so the ledger and the wall stand as
+they stood when the ending was fixed.
+
+Which beats come (`beats_on`): on the walk's dawn (`standing/costs.py`, `walk_day`) the marsh ending's `scenes` come in
+the morning and nothing else comes that day, the shop being empty; on any day after the one the ending was fixed on,
+only the beats whose `when` names that ending (`ending` or `door`); before then, every beat placed."""
+
+from ..commands import Command, EndSlot, Next, WaitFor
+from ..day import Slot
+from ..passing.beat_state import when_of
+from ..standing.costs import walk_day
+from ..state import State
+from ..world import World
+
+STILL = (Next, EndSlot, WaitFor)
+"""The commands accepted once an ending is fixed: a scene stepped through, and the days passed to the next."""
+ENDING_REACHED = "ending_reached"
+
+
+def frozen(state: State) -> bool:
+    """An ending is fixed: nothing but its scenes and the days passing changes the save."""
+    return state.ending is not None
+
+
+def refusal(state: State, command: Command) -> str | None:
+    """`ENDING_REACHED` for a command outside `STILL` once an ending is fixed; None otherwise."""
+    return ENDING_REACHED if frozen(state) and not isinstance(command, STILL) else None
+
+
+def _fixed_on(state: State, world: World) -> int | None:
+    """The day the ending was fixed: the walk's dawn for the marsh, the content's ending day for any other."""
+    if state.ending is None:
+        return None
+    endings = world.content.endings
+    return walk_day(state) if state.ending.kind == "marsh" else None if endings is None else endings.day
+
+
+def _names(world: World, beat: str, ending_id: str) -> bool:
+    when = when_of(world, beat)
+    return when is not None and any(ending_id in (c.ending, c.door) for c in when.conditions)
+
+
+def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str, ...]) -> tuple[str, ...]:
+    """What of `beats`, those placed in `slot` on `day` with their riders, comes there."""
+    endings = world.content.endings
+    marsh = None if endings is None else endings.of_kind("marsh")
+    if marsh is not None and day == walk_day(state) and (state.ending is None or state.ending.kind == "marsh"):
+        return marsh.scenes if slot is Slot.MORNING else ()
+    fixed = _fixed_on(state, world)
+    if state.ending is None or fixed is None or day <= fixed:
+        return beats
+    return tuple(b for b in beats if _names(world, b, state.ending.id))

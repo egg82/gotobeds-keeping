@@ -57,5 +57,6 @@ def by_counter(state: State, world: World) -> str:
 
 
 def colours_of(kind: str) -> tuple[str, ...]:
-    """Every colouring an ending of `kind` can have."""
-    return SHOP_COLOURS if kind == "shop" else COST_COLOURS
+    """Every colouring an ending of `kind` can have. The marsh is never light: the years alone that it takes are more
+    payments than `LIGHT_MOST`."""
+    return SHOP_COLOURS if kind == "shop" else COSTS if kind == "marsh" else COST_COLOURS

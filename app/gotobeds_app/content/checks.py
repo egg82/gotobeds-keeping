@@ -192,6 +192,9 @@ def _placement(content: Content) -> Iterator[Problem]:
     if content.figure is not None:
         placed += [(f"figure.reports[{i}].scene", r.scene) for i, r in enumerate(content.figure.reports)]
         placed.append(("figure.at_step", content.figure.at_step))
+    if content.endings is not None:
+        placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
+                   for j, s in enumerate(e.scenes)]
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}

@@ -137,5 +137,11 @@
   {"id": "honest_door_bryony", "cast": ["bryony"], "lines": ["honest_door_bryony"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["bryony"]}], "source": "draft"},
   {"id": "honest_door_abner", "cast": ["abner"], "lines": ["honest_door_abner"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["abner"]}], "source": "draft"},
   {"id": "honest_door_lettice", "cast": ["lettice"], "lines": ["honest_door_lettice"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"door": "honest_prices", "is": ["lettice"]}], "source": "draft"},
-  {"id": "honest_step", "cast": [], "lines": ["honest_step_out", "honest_step_room"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"}
+  {"id": "honest_step", "cast": [], "lines": ["honest_step_out", "honest_step_room"], "when": {"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
+  {"id": "marsh_dawn", "cast": [], "lines": ["marsh_dawn_door", "marsh_dawn_shop"], "when": {"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, "source": "draft"},
+  {"id": "marsh_years", "cast": [], "lines": ["marsh_years_grey"], "when": {"ending": "into_the_marsh", "is": ["years"]}, "source": "draft"},
+  {"id": "marsh_sleep", "cast": [], "lines": ["marsh_sleep_lamp"], "when": {"ending": "into_the_marsh", "is": ["sleep"]}, "source": "draft"},
+  {"id": "marsh_memories", "cast": [], "lines": ["marsh_memories_labels"], "when": {"ending": "into_the_marsh", "is": ["memories"]}, "source": "draft"},
+  {"id": "marsh_figure", "cast": [], "lines": ["marsh_figure_post"], "when": {"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, "source": "draft"},
+  {"id": "marsh_list", "cast": [], "lines": ["marsh_list_names"], "when": [{"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, {"hold": "names", "is": ["one", "two", "three", "four"]}], "source": "draft"}
 ]

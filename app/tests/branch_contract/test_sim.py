@@ -39,7 +39,10 @@ GATED = sorted({beat for beat, _, _ in gated(library().world())})
 
 
 def test_every_shipped_when_is_on_a_placed_beat():
-    assert GATED and set(GATED) == {beat for beat, _ in _named()} | _on_ending()
+    endings = library().content.endings
+    at_the_walk: set[str] = set() if endings is None else {s for e in endings.endings for s in e.scenes}
+    assert at_the_walk, "the walk's scenes come at its dawn, placed by the ending, not a played day"
+    assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending()) - at_the_walk
 
 
 def test_the_beats_on_an_ending_are_named_not_checked():
@@ -106,13 +109,14 @@ def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
 
 
 def _after_bryony() -> int:
-    """Ten days past Bryony's last beat before the endings: late enough for every band and ending of hers, without playing
-    the whole year."""
+    """Ten days past Bryony's last beat before the endings, or the day before the ending day if that comes first (after it
+    only an ending's own scenes come): late enough for every band and ending of hers, without playing the whole year."""
     content = library().content
     hers = {v.id for v in content.visits if v.villager == "bryony"} | {s.id for s in content.scenes if "bryony" in s.cast}
     last = content.endings.day if content.endings is not None else None
-    return max(d.day for d in content.days.played for beats in d.beats.values()
-               if hers & set(beats) and (last is None or d.day < last)) + 10
+    after = max(d.day for d in content.days.played for beats in d.beats.values()
+                if hers & set(beats) and (last is None or d.day < last)) + 10
+    return after if last is None else min(after, last - 1)
 
 
 @pytest.mark.parametrize("state", ["gran_kept", "none", "left"])

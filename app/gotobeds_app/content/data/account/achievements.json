@@ -16,5 +16,6 @@
   {"id": "ending_boots_that_fit", "title": "Boots that fit", "label": "Bryony and Wat", "earned_by": {"ending": "boots_that_fit"}, "spoiler": true, "source": "draft"},
   {"id": "ending_the_shop", "title": "The shop", "label": "The shop, kept", "earned_by": {"ending": "the_shop"}, "spoiler": true, "source": "draft"},
   {"id": "ending_spread_thin", "title": "Spread thin", "label": "No page finished", "earned_by": {"ending": "spread_thin"}, "spoiler": true, "source": "draft"},
-  {"id": "ending_everyone_else", "title": "Everyone else is all right", "label": "Everyone all right", "earned_by": {"ending": "everyone_else"}, "spoiler": true, "source": "draft"}
+  {"id": "ending_everyone_else", "title": "Everyone else is all right", "label": "Everyone all right", "earned_by": {"ending": "everyone_else"}, "spoiler": true, "source": "draft"},
+  {"id": "ending_into_the_marsh", "title": "Into the marsh", "label": "Out past the third post", "earned_by": {"ending": "into_the_marsh"}, "spoiler": true, "source": "draft"}
 ]

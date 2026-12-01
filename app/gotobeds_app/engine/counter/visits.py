@@ -65,6 +65,7 @@ from ..marsh.figure import at_dawn, reports
 from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
+from ..endings.after import beats_on
 from ..passing.beat_state import comes
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -99,12 +100,14 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
-    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats."""
+    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats. Around an ending,
+    what of them comes is `endings/after.py`'s."""
     if state.asleep(day, slot):
         return ()
     if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
-        return _with_riders(state, world, day, Slot.MORNING) + placed(world, day, slot)
-    return _with_riders(state, world, day, slot)
+        return (beats_on(state, world, day, Slot.MORNING, _with_riders(state, world, day, Slot.MORNING))
+                + beats_on(state, world, day, slot, placed(world, day, slot)))
+    return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
 
 
 def _at(state: State, world: World) -> tuple[int, str] | None:

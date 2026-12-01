@@ -1,8 +1,10 @@
-"""The previews come true: the state after a committed wait or end of slot is the one the preview described."""
+"""The previews come true: the state after a committed wait or end of slot is the one the preview described. Once an
+ending is fixed the ledger and the wall are frozen, so nothing past its day is owed or hanging any more."""
 
 from dataclasses import replace
 
-from gotobeds_app.engine import SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through, is_shut
+from gotobeds_app.engine import (SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through,
+                                 is_shut)
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
@@ -26,7 +28,7 @@ def _rings_gave_way(before: State, after: State, shown: tuple[Due, ...], invaria
     want = [d.ref for d in shown if d.kind == "ring"]
     got = [ring for ring, how in after.released[len(before.released):] if how == "lapsed"]
     found = [] if got == want else [Violation(invariant, f"{len(want)} rings previewed to give way {want}, {got} did")]
-    if any((last := holds_through(h)) is not None and last < after.day for h in after.wall):
+    if after.ending is None and any((last := holds_through(h)) is not None and last < after.day for h in after.wall):
         found.append(Violation(invariant, "a ring past its last day still hangs on the wall"))
     return found
 
@@ -38,7 +40,7 @@ def check_wait(before: State, after: State, preview: WaitPreview, world: World) 
     due = sorted(d.ref for d in preview.due if d.kind == "commission")
     if sorted(_lapsed(before, after)) != due:
         found.append(Violation(WAIT_PREVIEW, f"{len(due)} previewed to fall due {due}, lapsed {sorted(_lapsed(before, after))}"))
-    if any(o.due < after.day for o in after.ledger):
+    if after.ending is None and any(o.due < after.day for o in after.ledger):
         found.append(Violation(WAIT_PREVIEW, "a commission past its day is still on the ledger"))
     return found + _rings_gave_way(before, after, preview.due, WAIT_PREVIEW)
 

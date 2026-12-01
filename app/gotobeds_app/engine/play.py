@@ -22,8 +22,8 @@ from .make import make
 from .passing.dawn import dawn
 from .errors import Refused
 from .slots import enter
-from .standing.costs import walked_into_marsh
 from .standing.known import write
+from .endings.after import refusal
 from .endings.pick import fix
 from .standing.you import name_player
 from .state import State
@@ -47,10 +47,11 @@ def _wait_for(state: State, world: World, target: str) -> State:
 
 def apply(state: State, command: Command, world: World) -> State:
     """The state after `command`, its turn advanced by one, any grimoire entry it makes true written
-    (`standing/known.py`) and the ending fixed once reached (`endings/pick.py`); Refused leaves `state` as it was. Once the shopkeeper has walked into the marsh every command
-    is refused (`walked_into_marsh`)."""
-    if walked_into_marsh(state):
-        raise Refused("walked_into_marsh")
+    (`standing/known.py`) and the ending fixed once reached (`endings/pick.py`); Refused leaves `state` as it was. Once an
+    ending is fixed only its scenes and the days passing are accepted (`endings/after.py`, `refusal`)."""
+    refused = refusal(state, command)
+    if refused is not None:
+        raise Refused(refused)
     match command:
         case Wait(hours=hours):
             after = wait(state, world, hours)

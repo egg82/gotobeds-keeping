@@ -83,7 +83,8 @@ class CounterView(BaseModel):
 
 
 class LedgerView(BaseModel):
-    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."""
+    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
+    is listed once an ending is fixed."""
 
     visit: str
     villager: PersonView
@@ -207,7 +208,8 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
-    return [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
+    """The open commissions; none once an ending is fixed, when the ledger is frozen and nothing on it falls due."""
+    return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,

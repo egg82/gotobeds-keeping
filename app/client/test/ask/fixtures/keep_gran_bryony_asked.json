@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 120,
+  "save_id": 30,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -346,7 +346,7 @@
    "years_spent": 0,
    "next_keeping_years": 3,
    "years_limit": 45,
-   "walked_into_marsh": false,
+   "takes_last_years": false,
    "mornings_slept": 0,
    "sleep_band": 0,
    "memories_spent": 0,
