@@ -100,7 +100,7 @@ Kit's ring falls due at Michaelmas (29 September, day 240) on the wall, not as a
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, Wat letting go at the counter | 4 | counter | day | built |
+| 246 | Mon 5 Oct | Wat 4: `wat_kit_cough`, Kit coughing again since Michaelmas (when Wat 3 did not release him): Saltcote on Friday's cart, recorded as the visit's result for the endings, or an easy end, sleep tea made to ease Kit and Wat letting go as it is handed over | 4 | counter | day | built |
 | 276 | Wed 4 Nov | Abner 4: let Maud keep changing for good, the whole release (`abner_maud_changing`, when Abner 3 released), or give her back to the water, Abner letting go at the counter (`abner_maud_water`, otherwise). Due by Martinmas. In the afternoon Bryony brings Gran's scarf half-finished (`bryony_brings_scarf`, when Bryony 3 not kept) | 7 | release, or counter | day | built |
 | 283 | Wed 11 Nov, Martinmas | The ending. "Nine nights" instead plays at the next year's nine nights: an ending leaves the ledger empty, so the chapter skip from Martinmas to 16 March cheats nothing | | | day | #104, #105 to #111 |
 

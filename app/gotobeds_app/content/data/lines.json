@@ -387,5 +387,6 @@
   {"id": "wat_kit_asked_again", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [{"text": "He asked me again last night to let him go", "points_at": [{"kind": "feature", "id": "kit_asked_stop"}]}, {"text": ", the same as he asked me last Christmas. This time I didn't tell him I'd misheard."}]},
   {"id": "wat_takes_linctus", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Linctus. It never touched that cough before, but he can have it at night."},
   {"id": "wat_takes_kit_saltcote", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Saltcote, then. I'll have him on Josiah's cart on Friday in his good boots, and I'll go down on Sundays and stand on the bank."},
-  {"id": "wat_lets_kit_go", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Then I'll take him home and sit up with him, and I'll not argue with him any more."}
+  {"id": "wat_easy_promised", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Something to let him sleep through the coughing, then. Make it up, and I'll come back for it."},
+  {"id": "wat_lets_kit_go", "speaker": "wat", "mood": "worried", "source": "draft", "text": "I'll take it home and sit up with him tonight. I'll not argue with him any more."}
 ]

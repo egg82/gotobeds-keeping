@@ -30,7 +30,8 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         releases = text(r["releases"], at(w, "releases")) if "releases" in r else None
         calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
         forgets = text(r["forgets"], at(w, "forgets")) if "forgets" in r else None
-        if sum(x is not None for x in (hands_over, works, lets_go, releases, calls, forgets)) > 1:
+        night = (works, releases, calls, forgets)
+        if sum(x is not None for x in (hands_over, *night)) > 1 or (lets_go is not None and any(night)):
             raise Fault(w, "conflicting_fields")
         off_book = flag(r["off_book"], at(w, "off_book")) if "off_book" in r else False
         out[text(key, w)] = Reply(choice(r["meets"], at(w, "meets"), MEETS), text(r["line"], at(w, "line")), hands_over,

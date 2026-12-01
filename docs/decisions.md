@@ -195,11 +195,16 @@ Trust shows along the way through bands, not the number: below 0 a patron is war
 between. Each patron's effects are content keyed on a band, by the same `when` a beat waits on another beat with
 (`{"trust": "bryony", "is": ["close"]}`), so Bryony says "we" about the shop once close. The calendar shows a day's
 expected visitors before trust can move, so a visit waiting on a band could make the calendar wrong, and the content
-checks refuse one unless nothing can move that patron's trust by then: every placed visit before it that can (the
-patron's own, or one whose reply credits them) settles more than the calendar's certain days before its day. Anything
-else waits on a band only as a scene. Wat's offer on day 150 is such a visit, since his last visit before it settles in
-April: while he is close he comes and teaches the calling back, a commission owing its guided First, and otherwise
-Josiah, in a scene, says Wat is teaching someone in Coldhythe.
+checks refuse one unless nothing can move that patron's trust by then. One function says the last day anything can
+move it before the visit's day, and every source feeds it, each counted at its due day: a visit concluding with a reply
+that moves that patron (their own, or one whose reply credits them), and a promise of theirs left owed, lapsing. Terms
+move no trust ("Patrons pay on terms"), so they are not a source. The visit may wait on the band only when that last day
+is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. Wat's offer on
+day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
+calling back, a commission owing its guided First, and otherwise Josiah, in a scene, says Wat is teaching someone in
+Coldhythe (learning it there instead is #202).
+
+Superseded 2026-12-01 (design ruling on #95): only scenes waited on a band, since a visit could make the calendar wrong.
 
 An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
 on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list
@@ -266,8 +271,8 @@ rulings on #94, 2026-12-01):
   shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
   result). That last covers the hardest route, which has no keeping in it.
 - Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
-  or, kept through the summer, an easy end at his fourth, Wat letting go at the counter (`wat_kit_cough`,
-  `wat_easy_end`).
+  or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
+  over (`wat_kit_cough`, `wat_easy_end`).
 - The shopkeeper's line: only the hardest ending writes it, on the morning the causeway is empty (#110 adds its entry).
 
 Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
@@ -330,7 +335,8 @@ ingredient for the renewal can always arrive in time. It is still a tuning numbe
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
-the cottage in a scene the day after the funeral). Both endings are recorded on
+the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
+that concludes it (Wat takes the sleep tea home for Kit); it never sits beside night work. Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips

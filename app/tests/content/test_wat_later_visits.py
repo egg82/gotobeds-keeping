@@ -7,8 +7,8 @@ from dataclasses import replace
 
 from gotobeds_app.content import load_content
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, Hung, Next, Serve, Slot, State, Terms, Unthread, apply, counter, holds,
-    when_of,
+    SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, apply, counter,
+    holds, when_of,
 )
 from gotobeds_app.engine.standing.ways import reach
 
@@ -79,11 +79,14 @@ def test_saltcote_is_the_visits_result_and_leaves_the_ring_where_it_was() -> Non
     assert state.wall == (renewed,) and "list_wat_easy_end" not in dict(state.learned)
 
 
-def test_an_easy_end_lets_kit_go_and_writes_wats_name_whether_or_not_his_ring_still_hung() -> None:
+def test_an_easy_end_owes_sleep_tea_and_its_hand_over_lets_kit_go_whether_or_not_his_ring_still_hung() -> None:
     for wall in ((replace(KIT, due=240 + 365),), ()):
-        state = serve(morning(246, results=(("wat_kit_grow", "none"),), wall=wall), "wat_kit_cough", "easy_end_kit")
+        start = morning(246, results=(("wat_kit_grow", "none"),), wall=wall, stock=(("sleep_tea", 1),))
+        owed = serve(start, "wat_kit_cough", "easy_end_kit")
+        assert [o.owes for o in owed.ledger] == ["sleep_tea"] and owed.wall == wall
+        state = apply(owed, HandOver("wat_kit_cough"), WORLD)
         assert dict(state.results)["wat_kit_cough"] == "wat_easy_end" and "list_wat_easy_end" in dict(state.learned)
-        assert state.wall == () and (bool(wall) == (("kit", "let_go") in state.released))
+        assert state.wall == () and (bool(wall) == (("kit", "let_go") in state.released)) and state.held("sleep_tea") == 0
 
 
 def test_a_trusted_wat_teaches_the_calling_back_and_that_finishes_his_way() -> None:
