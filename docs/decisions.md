@@ -736,6 +736,17 @@ because it was hers, since a calling back works only on what the asker loves. It
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
 case, as on every content entry).
 
+The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, went into the fen after a strayed heifer.
+Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once Wat's offer has taught the
+calling back, a `when` on `wat_teaches_calling` standing `browband_called` or `none`, the two states the grimoire's
+`wat_way_taught` is written in once the First's due day has passed. A First sealed or let lapse both taught; a declined
+or never-made offer did not. Hob is a regular, and regulars offer no terms ("Patrons pay on terms"). Its bottle
+carries the sundew teach. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
+same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
+in stock, the afternoon's four hours still cover the herb bed, a sleep tea and the asking (2 + 1 + 1 once sleep tea has
+been made before; a shop that never made it still holds the opening valerian, so 2 + 1), and the sundew arrives two
+days before the calling falls due.
+
 - **Rejected:** recording what was called back on its own list beside the wall. One state, one representation: a
   called-back thing is kept, and every keeping is a ring.
 - **Rejected:** sundew acting on the call beneath it, as every other layer does. The ruling has it beneath the call.
@@ -793,7 +804,10 @@ The forager is Bryony (owner, 2026-12-01). While one of her visits is at the cou
 ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy
 she needs, a sleep tea), paid when asked. She brings it two days later: the calendar shows her basket on that day, and
 the plant is in stock from that day's dawn. A content check keeps the delay within the days the calendar shows for
-certain, so the date shown always comes true. She forages whatever her trust, as the bible says, so the asking does not
+certain, so the date shown always comes true. A visit of hers placed so that she can be asked may carry a `when`,
+trade visits included, so it never earns a played day on its own; the calendar shows a gated trade visitor's goods only
+on a save the `when` holds for, decided before the day is certain as any `when` is, and never counts them toward the
+ingredient guarantee. She forages whatever her trust, as the bible says, so the asking does not
 key on a band. The price and the two days are placeholders, tuned with the other costs.
 
 A patron's favour is not a verb of its own: patrons pay for commissions in rarities, so a rarity is a commission's

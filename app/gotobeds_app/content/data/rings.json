@@ -6,5 +6,6 @@
   {"id": "sedge_girl", "name": "The miller's girl's keeping", "villager": "wat", "threading": "girl_keeping", "due": "03-19", "holders": ["wat"], "source": "draft"},
   {"id": "maud", "name": "Maud's keeping", "villager": "abner", "calling_back": true, "holders": ["abner"], "source": "design"},
   {"id": "browband", "name": "The mare's browband", "villager": "wat", "calling_back": true, "holders": ["wat"], "source": "draft"},
+  {"id": "moss", "name": "Moss, Hob's dog", "villager": "hob", "calling_back": true, "holders": ["hob"], "source": "draft"},
   {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"}
 ]
