@@ -23,19 +23,16 @@
      "walk": ["The water called the browband up, and the honey on top made the call gentle.",
               "Honey at the bottom would have done nothing: there was no call beneath it yet."]
    }},
-  {"ring": "moss", "source": "draft", "id": "hob_moss", "layers": 4, "outcome": "moss_called",
+  {"ring": "moss", "source": "draft", "id": "hob_moss", "layers": 3, "outcome": "moss_called",
    "items": [
      {"id": "sundew", "name": "Sundew", "kind": "reach", "ingredient": "sundew",
       "rule": "The call laid over it reaches the taken in the fen, out past the third post."},
-     {"id": "ditch", "name": "Water from the drove ditch", "kind": "call", "calls": ["moss", "heifer"],
-      "rule": "Calls up what the drove ditch took: Moss, and the heifer she went in after. Whatever it calls comes angry."},
-     {"id": "coat", "name": "A tuft of Moss's coat", "kind": "narrow", "calls": ["moss"],
-      "rule": "Narrows the call beneath it to Moss alone."},
+     {"id": "ditch", "name": "Water from the drove ditch", "kind": "call", "calls": ["moss"],
+      "rule": "Calls up what the drove ditch took. Whatever it calls comes angry."},
      {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
      {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
    ],
-   "subjects": [{"id": "moss", "name": "Moss, Hob's dog", "living": false, "fen": true},
-                {"id": "heifer", "name": "the red heifer", "living": false, "fen": true}],
+   "subjects": [{"id": "moss", "name": "Moss, Hob's dog", "living": false, "fen": true}],
    "goal": {"comes": ["moss"], "gentle": true},
    "guide": {
      "steps": [

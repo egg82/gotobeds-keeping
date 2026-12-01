@@ -753,11 +753,12 @@ ring like any other, and the step before the seal names the price. Its lines are
 case, as on every content entry).
 
 The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, went into the fen after a strayed heifer.
-Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once Wat's offer has taught the
-calling back, a `when` on `wat_teaches_calling` standing `browband_called` or `none`, the two states the grimoire's
-`wat_way_taught` is written in once the First's due day has passed. A First sealed or let lapse both taught; a declined
-or never-made offer did not. Hob is a regular, and regulars offer no terms ("Patrons pay on terms"). Its bottle
-carries the sundew teach. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
+Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
+`when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
+used the bottle, and a minigame's first use is simple and fully guided). Hob is a regular, and regulars offer no terms
+("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call, honey over
+it and salt as the distractor, as in the First, with sundew beneath and the one-step sundew teach. Narrowing waits for
+the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
 same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
 in stock, the afternoon's four hours still cover the herb bed, a sleep tea and the asking (2 + 1 + 1 once sleep tea has
 been made before; a shop that never made it still holds the opening valerian, so 2 + 1), and the sundew arrives two

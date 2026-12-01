@@ -13,7 +13,7 @@ from gotobeds_app.minigames import bottle
 LIB = shipped()
 WORLD = LIB.world()
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
-BOTTLE = ("sundew", "ditch", "coat", "honey")
+BOTTLE = ("sundew", "ditch", "honey")
 
 
 def at(day: int, slot: Slot = Slot.MORNING, **fields: object) -> State:
@@ -28,14 +28,14 @@ def test_hob_and_bryony_come_on_day_162_only_once_wats_offer_taught_the_calling(
     assert (DAYS["hob_moss"], DAYS["bryony_reed_cuts"], DAYS["echo_hob_moss"]) == (162, 162, 176)
     def afternoon(result: str) -> str | None:
         return counter(taught(result, Slot.AFTERNOON), WORLD)
-    for result in ("browband_called", "none"):
+    for result in ("browband_called",):
         assert (counter(taught(result), WORLD), afternoon(result)) == ("hob_moss", "bryony_reed_cuts")
-    for result in ("declined", "unmet"):
+    for result in ("none", "declined", "unmet"):
         assert (counter(taught(result), WORLD), afternoon(result)) == (None, None), result
 
 
 def test_the_calendar_shows_bryonys_valerian_on_day_162_only_on_a_save_she_comes_to() -> None:
-    for result, comes in (("browband_called", True), ("none", True), ("declined", False)):
+    for result, comes in (("browband_called", True), ("none", False), ("declined", False)):
         [day] = [d for d in schedule(at(160, results=(("wat_teaches_calling", result),)), WORLD).certain if d.day == 162]
         shown = [(a.ref, a.ingredients) for a in day.arrivals if a.by == "visit"]
         assert (shown == [("bryony_reed_cuts", ("valerian",))], "bryony" in day.expected) == (comes, comes), result
@@ -44,7 +44,7 @@ def test_the_calendar_shows_bryonys_valerian_on_day_162_only_on_a_save_she_comes
 def test_the_bottle_teaches_the_sundew_under_a_call_into_the_fen() -> None:
     case = LIB.callings["hob_moss"].case
     assert case.guide is not None and bottle.is_teach(case.guide) and [s.act for s in case.guide.steps] == [bottle.Add("sundew")]
-    assert case.subject("moss").fen and set(bottle.winners(case)) >= {BOTTLE}
+    assert case.subject("moss").fen and bottle.winners(case) == (BOTTLE,)
 
 
 def test_a_shop_with_no_sundew_or_sleep_tea_gets_both_from_bryony_and_seals_hobs_bottle() -> None:
