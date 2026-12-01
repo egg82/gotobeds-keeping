@@ -51,7 +51,8 @@
    "trade": null,
    "picks": null,
    "pages": [],
-   "guides_make": null
+   "guides_make": null,
+   "terms": null
   },
   "ledger": [
    {
@@ -85,7 +86,9 @@
     "owes": null,
     "works": null,
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [

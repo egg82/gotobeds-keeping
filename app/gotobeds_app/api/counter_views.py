@@ -93,8 +93,9 @@ class LedgerView(BaseModel):
     handable: bool
     """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
     terms: list[TermView]
-    """What may still be asked for its night work, each taken by a `terms` command; empty unless its terms are being
-    asked (until the slot ends)."""
+    """What may still be asked for its night work, each taken by a `terms` command, when it was promised from the wall:
+    empty unless its terms are being asked (until the slot ends), and while its visit is at the counter, which offers
+    them (`CounterView.terms`)."""
     taken: TermView | None
     """The term asked for its night work, paid when the work is done; None when none was asked."""
 
@@ -173,7 +174,8 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due)),
                       owes=owes, works=works, releases=releases,
                       handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
-                      terms=offered_terms(state, world, visit_id) or [], taken=taken_term(state, world, visit_id))
+                      terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
+                      taken=taken_term(state, world, visit_id))
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

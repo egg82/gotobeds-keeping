@@ -5,5 +5,5 @@
    "known_from": {"day": 2, "slot": "afternoon"}, "source": "design"},
   {"id": "angelica_draught", "inputs": {"angelica": 1}, "hours": [2, 1], "makes": "angelica_draught", "known_from": {"day": 185, "slot": "morning"}, "source": "draft"},
   {"id": "chestnut_bottle", "inputs": {"horse_chestnut": 1, "spirits": 1}, "hours": [2, 1], "makes": "bottled_stock",
-   "known_from": {"day": 10, "slot": "afternoon"}, "source": "design"}
+   "known_from": {"day": 1, "slot": "afternoon"}, "source": "design"}
 ]

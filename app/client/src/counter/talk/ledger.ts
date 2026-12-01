@@ -1,7 +1,7 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
 // diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
 // handed over in one tap: it costs no hours, so nothing asks first.
-import type { LedgerView } from '../../api';
+import type { LedgerView, TermView } from '../../api';
 import { el } from '../dom';
 import { dayText } from '../facts';
 import type { Send } from './choices';
@@ -20,6 +20,14 @@ export interface Note {
   terms: { label: string; payload: { visit: string; term: string } }[];
 }
 
+/** What the patron owes for the work once it is done, from the term's fields: the rarity's items, the secret's page, or
+ * nothing asked. */
+export function askedText(term: TermView): string {
+  if (term.kind === 'rarity') return `Owes you ${term.brings.map((h) => `${h.held_after - h.held_now} ${h.name}`).join(', ')}`;
+  if (term.kind === 'secret') return `Owes you a page in the grimoire: ${term.page ?? ''}`;
+  return 'Asked nothing';
+}
+
 export function noteOf(entry: LedgerView): Note {
   return {
     visit: entry.visit,
@@ -27,7 +35,7 @@ export function noteOf(entry: LedgerView): Note {
     owes: entry.owes !== null ? `${entry.owes.name} owed` : entry.works !== null ? 'Keeping owed' : null,
     due: `By ${dayText(entry.due)}`,
     hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
-    asked: entry.taken === null ? null : `Asked: ${entry.taken.name}`,
+    asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
   };
 }

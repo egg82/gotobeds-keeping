@@ -126,7 +126,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
-  9. Terms (`terms_checks.py`), per reply's `terms` in visit order: `terms_without_night_work` at
+  9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
      `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;
      `duplicate_id` at `.terms[j].id` for a term id used elsewhere for a different term (one term may be

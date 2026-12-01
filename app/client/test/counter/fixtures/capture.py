@@ -127,7 +127,12 @@ def at_wat_night():
     s = Save()
     while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
         assert s.do('end_slot')[0] == 200
-    assert s.do('serve', visit='wat_kit_renewal', condition='keeping_slack', remedy='renew')[0] == 200
+    code, asked = s.do('serve', visit='wat_kit_renewal', condition='keeping_slack', remedy='renew')
+    assert code == 200
+    save('terms/fixtures/wat_terms_asked', asked)
+    code, taken = s.do('terms', visit='wat_kit_renewal', term='wat_chestnuts')
+    assert code == 200
+    save('terms/fixtures/wat_terms_taken', taken)
     while s.get('state')['slot'] != 'night':
         assert s.do('end_slot')[0] == 200
     return s

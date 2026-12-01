@@ -30,7 +30,8 @@ def drive(serve: Mapping[str, str], until: int) -> tuple[State, list[int]]:
     while state.day < until:
         beat = counter(state, world)
         if beat is not None:
-            state = apply(state, Serve(beat, _condition(beat, serve[beat]), serve[beat]) if beat in serve else Next(), world)
+            served = beat in serve and all(o.visit != beat for o in state.ledger)  # once served, Next asks no terms
+            state = apply(state, Serve(beat, _condition(beat, serve[beat]), serve[beat]) if served else Next(), world)
             continue
         work = [w for w in release_work(state, world) if w.refused is None]
         if work:

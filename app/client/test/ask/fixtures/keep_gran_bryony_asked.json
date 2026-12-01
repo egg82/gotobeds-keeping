@@ -14,7 +14,84 @@
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
-  "counter": null,
+  "counter": {
+   "beat": "bryony_keep_gran",
+   "kind": "ask",
+   "who": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ],
+   "lines": [
+    {
+     "id": "bryony_asks_keep_gran",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "Keep Gran just as she is till the wedding. There, I've said it.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "gran_button_cold",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "She presses a button from Gran's coat into your hand, and her fingers are cold.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": null,
+   "guided": null,
+   "trade": null,
+   "picks": null,
+   "pages": [],
+   "guides_make": null,
+   "terms": [
+    {
+     "term": "bryony_sundew",
+     "kind": "rarity",
+     "name": "Ask her for a sundew",
+     "brings": [
+      {
+       "id": "sundew",
+       "name": "Sundew",
+       "kind": "ingredient",
+       "held_now": 0,
+       "held_after": 1,
+       "used_in": [],
+       "label": null,
+       "owed": []
+      }
+     ],
+     "page": null
+    },
+    {
+     "term": "bryony_nothing",
+     "kind": "nothing",
+     "name": "Ask for nothing",
+     "brings": [],
+     "page": null
+    }
+   ]
+  },
   "ledger": [
    {
     "visit": "bryony_keep_gran",
@@ -39,7 +116,9 @@
     "owes": null,
     "works": "gran",
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [
@@ -86,7 +165,57 @@
     "hours": 2
    }
   ],
-  "sourcing": [],
+  "sourcing": [
+   {
+    "id": "bryony_sundew",
+    "name": "Ask Bryony for sundew",
+    "comes_with": null,
+    "brought_by": "Bryony Teale",
+    "arrives": {
+     "day": 24,
+     "month": 2,
+     "day_of_month": 25,
+     "weekday": "wednesday",
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "snow"
+    },
+    "hours": 1,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "sundew",
+       "name": "Sundew",
+       "icon": null
+      },
+      "count": 1
+     }
+    ],
+    "wants": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea"
+     }
+    ],
+    "takeable": false,
+    "holdings": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "owed": []
+     }
+    ]
+   }
+  ],
   "wall": [
    {
     "ring": "kit",

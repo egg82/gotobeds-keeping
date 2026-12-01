@@ -1,12 +1,11 @@
-"""The checks on a beat's `when`, on a beat's state, a patron's trust, the marsh's hold or a villager's asking, each
+"""The checks on a beat's `when`, on a beat's state, a patron's trust or last terms, the marsh's hold or a villager's asking, each
 condition of a `when` checked alone (the reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, Content, Visit, When
 from ..minigames import ring
 from .problem import Problem
-from .terms_checks import terms_when
 from .unthreadings import Unthreading
 
 UNSETTLED = frozenset({"unmet", "open", "owed"})
@@ -112,6 +111,17 @@ def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
         yield Problem(f"{where}.hold", "unknown_id")
     for j, x in enumerate(when.states):
         if bands is not None and x not in bands:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
+def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on a patron's last terms. Terms are still to be taken, so a visit may not wait on them (as on trust)."""
+    if all(v.id != when.terms or v.role != "patron" for v in content.villagers):
+        yield Problem(f"{where}.terms", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in TERM_KINDS:
             yield Problem(f"{where}.is[{j}]", "unknown_state")
         elif is_visit:
             yield Problem(f"{where}.is[{j}]", "unsettled_state")

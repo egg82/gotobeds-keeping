@@ -1,6 +1,6 @@
 {
  "save_id": 24,
- "commands": 30,
+ "commands": 31,
  "day": 10,
  "month": 2,
  "day_of_month": 11,
@@ -46,7 +46,9 @@
    "owes": null,
    "works": null,
    "releases": null,
-   "handable": false
+   "handable": false,
+   "terms": [],
+   "taken": null
   },
   {
    "visit": "wat_kit_renewal",
@@ -79,7 +81,31 @@
    "owes": null,
    "works": "kit",
    "releases": null,
-   "handable": false
+   "handable": false,
+   "terms": [],
+   "taken": {
+    "term": "wat_chestnuts",
+    "kind": "rarity",
+    "name": "Ask for some of his horse chestnuts",
+    "brings": [
+     {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 2,
+      "used_in": [
+       {
+        "id": "bottled_stock",
+        "name": "Bottled remedies for Coldhythe"
+       }
+      ],
+      "label": null,
+      "owed": []
+     }
+    ],
+    "page": null
+   }
   }
  ],
  "stock": [

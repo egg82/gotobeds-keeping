@@ -404,18 +404,48 @@ before the work: replies differ by outcome, and outcomes name the answer.
 
 ## Trade is in kind; there is no coin
 
-Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities, favours or
-secrets, as the story bible has it (owner, 2026-11-30).
+Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities or secrets, as
+the story bible has it (owner, 2026-11-30).
+
+Superseded 2026-12-01: this section listed favours beside rarities and secrets; the design ruling on #96 cut them.
 
 - **Rejected:** a coin purse. It would be a second currency with no job the trades don't already do, and money is
   never the threat (the design doc cut bills).
+
+## Patrons pay on terms
+
+Setting a price is a short story choice, never haggling (design doc, "Trade: terms, not haggling"): when night work
+is promised, a keeping or a releasing, the patron is asked what they will pay. The answers are a rarity, a secret, or
+nothing, and what the player asks for says who they are becoming. The patron stays at the counter while the terms are
+asked. "Nothing" is a choice of its own, and letting the patron go, or ending the slot, without choosing asks nothing.
+The terms are paid when the work is done. A job that lapses pays nothing (design ruling on #96, 2026-12-01).
+
+A rarity goes into stock, and a recipe the shop knows must use it: an ingredient nothing uses would be a payment that
+lies. A secret is a fact about the village or the marsh, never the patron's own secret. It has to help in play, so it is
+a grimoire entry keyed on being paid (`{"paid": term}`), and an entry about an ingredient teaches that ingredient's tags
+without it being used up. It is offered only while its entry is unwritten ("Every option works as worded, and none is
+offered twice"). Terms are authored on the reply that promises the work. Unlike `pays`, they show before the work,
+because the diagnosis is already committed and they cannot give the answer away.
+
+Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
+the kind a patron was last paid in, through a `when` on `terms`. A choice nothing reacts to doesn't ship, so each
+patron's next visit after their first terms has a line that answers them. Only scenes wait on terms, as on trust. Which
+patron offers what is content, from the ruling: Bryony a sundew or nothing (her routes are the May fair's offer), Wat a
+rarity from his horse-dealing, a secret, or nothing, and Abner every kind, apologising whatever is asked. Regulars trade
+in kind and offer no terms.
+
+- **Rejected:** favours (design ruling on #96). A favour that is only recorded does nothing the player can see, and the
+  #75 ruling had already folded patrons' favours into rarities.
+- **Rejected:** coin (owner on #84, "Trade is in kind; there is no coin").
+- **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are.
 
 ## What the shopkeeper knows is written once
 
 The grimoire records a fact the first time it becomes true, with the day, and nothing removes it; a later entry may
 cross out a guess or answer a gap, but the earlier entry stays on the page. An ingredient's tags are known from the
 start for the herb bed's plants, which is all the shopkeeper knows on arrival (the story bible), and otherwise learned
-the first time a making uses the ingredient up; a kept input is never "used". A tag not yet known shows as unknown,
+the first time a making uses the ingredient up, or once a patron's paid secret about it is written ("Patrons pay on
+terms"); a kept input is never "used". A tag not yet known shows as unknown,
 never guessed. An entry keys on what it teaches: a fact about an ingredient is written when making first uses it
 up, a fact about a recipe when that recipe is first made, a stopped make included (owner, 2026-12-01). Ebba's hand
 misspells lightly, in a few ordinary words alike across her labels and margins, never in a name, a number or

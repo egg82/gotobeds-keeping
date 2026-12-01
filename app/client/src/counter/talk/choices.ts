@@ -85,12 +85,13 @@ export function itemBlock(doc: Document, holding: HoldingView | undefined, icon:
 export function bringsBlock(doc: Document, term: TermView): HTMLElement[] {
   if (term.kind === 'rarity') return term.brings.map((h) => itemBlock(doc, h, null, h.name));
   if (term.kind === 'secret') return [el(doc, 'span', 'item', el(doc, 'span', 'what', `A page in the grimoire: ${term.page ?? ''}`))];
-  return [el(doc, 'span', 'item', el(doc, 'span', 'what', 'Nothing'))];
+  return [el(doc, 'span', 'item', el(doc, 'span', 'what', 'Nothing comes in'))];
 }
 
 function termsCard(doc: Document, terms: TermView[]): HTMLElement {
   const card = el(doc, 'div', 'case-slot trade-card terms-card');
-  card.append(...terms.map((t) => pair(doc, t.name, ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
+  const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
+  card.append(...terms.map((t) => pair(doc, kinds[t.kind], ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
   return card;
 }
 

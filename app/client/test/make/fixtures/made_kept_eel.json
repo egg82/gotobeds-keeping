@@ -52,7 +52,9 @@
     },
     "works": null,
     "releases": null,
-    "handable": false
+    "handable": false,
+    "terms": [],
+    "taken": null
    }
   ],
   "stock": [
@@ -260,7 +262,12 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 0,
-      "used_in": [],
+      "used_in": [
+       {
+        "id": "bottled_stock",
+        "name": "Bottled remedies for Coldhythe"
+       }
+      ],
       "label": null,
       "owed": []
      },

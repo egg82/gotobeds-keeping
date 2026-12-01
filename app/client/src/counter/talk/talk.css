@@ -69,5 +69,7 @@
 [data-layout="tall"] .choices { grid-template-columns: minmax(0, 1fr); }
 [data-layout="tall"] .choices .obj { font-size: 1em; }
 [data-layout="tall"] .case-slot { flex: 1 1 10em; }
+/* A patron's terms: one row per term, so on a phone the card takes the counter top's whole width to stay short. */
+[data-layout="tall"] .terms-card { flex-basis: 100%; }
 
 :root[data-motion="off"] .face.cue-yawn { animation: none; transform: translateY(calc(var(--u) * 2px)); }
