@@ -1,12 +1,11 @@
-"""The checks on the grimoire: ingredients' tags, and each entry's page, `learned` and `closes` (the reasons and their
-`where` paths: `content/__init__.py`)."""
+"""The checks on the grimoire: ingredients' tags, each entry's page, `learned` and `closes`, and case records (the
+reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Content, Entry, Found, Made, Slot, State, Used, When, band
+from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Slot, State, Used, When, band
 from ..minigames import forget, ring
 from .callings import BottleCalling
-from .case_record_checks import check_case_records
 from .unthreadings import Unthreading
 from .problem import Problem
 from .when_checks import NO_FORGETTINGS, asked_when, beat_states, conditions, hold_when, trust_when
@@ -24,7 +23,7 @@ def check_grimoire(content: Content, threadings: Mapping[str, ring.Case],
     cases = (threadings, unthreadings, callings or {}, forgettings)
     return (*_tags(content), *(p for i, e in enumerate(content.grimoire.entries)
                                for p in _entry(content, cases, f"grimoire.entries[{i}]", i, e)),
-            *check_case_records(content))
+            *_case_records(content))
 
 
 def _tags(content: Content) -> Iterator[Problem]:
@@ -131,6 +130,38 @@ def _closes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]
     t = entries[target]
     if e.learned is None or target >= i or t.kind == "fact" or t.about != e.about:
         yield Problem(where, "cannot_close")
+
+
+def _case_records(content: Content) -> Iterator[Problem]:
+    """Each entry's record, in data order; then, once the grimoire has any record, each diagnosis visit with none."""
+    recorded: set[str] = set()
+    for i, e in enumerate(content.grimoire.entries):
+        where = f"grimoire.entries[{i}]"
+        if isinstance(e.learned, Concluded):
+            yield from _record(content, where, e, e.learned.visit in recorded)
+            recorded.add(e.learned.visit)
+        elif e.went:
+            yield Problem(f"{where}.went", "went_without_case")
+    if recorded:
+        yield from (Problem(f"visits[{i}]", "missing_record") for i, v in enumerate(content.visits)
+                    if v.kind == "diagnosis" and v.id not in recorded)
+
+
+def _record(content: Content, where: str, e: Entry, again: bool) -> Iterator[Problem]:
+    """A record is the shopkeeper's fact on its visit's villager's page, one per visit, saying how every outcome went."""
+    visit = next((v for v in content.visits if isinstance(e.learned, Concluded) and v.id == e.learned.visit), None)
+    if visit is None or visit.kind != "diagnosis":
+        yield Problem(f"{where}.learned.case", "unknown_id" if visit is None else "not_diagnosis")
+        return
+    if again:
+        yield Problem(f"{where}.learned.case", "duplicate_record")
+    if e.about != ("villager", visit.villager):
+        yield Problem(f"{where}.about", "wrong_page")
+    if e.hand != "mine" or e.kind != "fact":
+        yield Problem(f"{where}.hand" if e.hand != "mine" else f"{where}.kind", "bad_value")
+    went = [k for k, _ in e.went]
+    yield from (Problem(f"{where}.went", "missing_outcome", (o,)) for o in visit.on_outcome if o not in went)
+    yield from (Problem(f"{where}.went.{k}", "unknown_outcome") for k in went if k not in visit.on_outcome)
 
 
 def check_achievements(content: Content) -> tuple[Problem, ...]:
