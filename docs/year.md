@@ -64,7 +64,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday. Nan in for linctus: her knees, if kept | | | day | #91, #98, #76 |
-| 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket. Ends the arc | 2 | counter | day | #101, #91 |
+| 54 | Fri 27 Mar | Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; sober him by Sunday for the cart (when Lettice 4 forgotten). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`). Ends the arc | 2 | counter | day | #101, #91; Bryony's name built |
 
 ### Easter to the May fair: days 71 to 89
 
