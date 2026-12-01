@@ -19,6 +19,16 @@ class StageView(BaseModel):
     seal_nights: int
 
 
+class SignView(BaseModel):
+    """A sign that the village is turning, shown beside the church door's chalk."""
+
+    id: str
+    label: str
+    """A few words for beside the chalk: display text only."""
+    line: LineView
+    """The sign in full."""
+
+
 class VisitView(BaseModel):
     on: DayView
     stage: str | None
@@ -65,7 +75,7 @@ class AssessorView(BaseModel):
     """The back room's seal that holds tonight or comes later; None when no sealed night is known."""
     warning: list[LineView]
     """Wat's warning, the day before a visit that acts, when he gives it; empty otherwise."""
-    signs: list[LineView]
+    signs: list[SignView]
     """The village's signs of turning at today's stage, in content order."""
 
 
@@ -131,4 +141,5 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
         last_visit=_last(state, world), next_visit=_next(world, nxt),
         book_back=None if back is None else _day(world, back), sealed=_seal(state, world),
         warning=_warning(state, world, law, nxt),
-        signs=[line_view(world.content, g.line, state) for g in law.signs if g.start in reached])
+        signs=[SignView(id=g.id, label=g.label, line=line_view(world.content, g.line, state))
+               for g in law.signs if g.start in reached])

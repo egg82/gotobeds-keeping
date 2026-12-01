@@ -2,7 +2,7 @@
 // counter's line when the seal leaves a visit's night work no night.
 import assert from 'node:assert/strict';
 import type { AssessorView, StateView } from '../../src/api';
-import { assessorTexts, sealedText } from '../../src/counter/room/assessor';
+import { assessorTexts, sealedText, signsText } from '../../src/counter/room/assessor';
 import { choiceSpecs } from '../../src/counter/talk/choices';
 import askJson from '../ask/fixtures/keep_gran_ask.json';
 import climbingJson from './fixtures/climbing.json';
@@ -14,11 +14,12 @@ assert.deepEqual(assessorTexts(sealed, 33), [
   'Back room sealed until Tue 10 Mar',
   'Recipe book away until Thu 12 Mar',
   "Cobb, Thu 12 Mar: seals the back room if Saturday's mark sticks",
-], 'the most pressing three: the signs wait');
-assert.deepEqual(assessorTexts({ ...sealed, sealed: null, book_back: null, next_visit: null }, 33), [
-  'Mr Cobb no longer takes a cup of tea when you offer one.',
-  'A child ran up and touched your step for a dare, then ran off shrieking.',
-]);
+], 'the most pressing three');
+assert.deepEqual(assessorTexts({ ...sealed, sealed: null, book_back: null, next_visit: null }, 33), [], 'the signs are not the plaque\'s');
+assert.equal(signsText(sealed), 'Cobb takes no tea · A child dared your step', 'the signs go beside the church door');
+assert.equal(sealed.signs[0]?.line.spans.map((s) => s.text).join(''), 'Mr Cobb no longer takes a cup of tea when you offer one.');
+assert.equal(signsText(climbingJson as AssessorView), null, 'no signs below his first stage');
+assert.equal(signsText(null), null);
 
 const warned = warnedJson as AssessorView;
 const said = assessorTexts(warned, 31);

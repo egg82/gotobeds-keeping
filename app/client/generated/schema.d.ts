@@ -403,7 +403,7 @@ export interface components {
             /** Warning */
             warning: components["schemas"]["LineView"][];
             /** Signs */
-            signs: components["schemas"]["LineView"][];
+            signs: components["schemas"]["SignView"][];
         };
         /** BringView */
         BringView: {
@@ -1055,6 +1055,17 @@ export interface components {
         SealView: {
             first: components["schemas"]["DayView"];
             until: components["schemas"]["DayView"];
+        };
+        /**
+         * SignView
+         * @description A sign that the village is turning, shown beside the church door's chalk.
+         */
+        SignView: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            line: components["schemas"]["LineView"];
         };
         /**
          * SourcingView

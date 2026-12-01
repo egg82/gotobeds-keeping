@@ -312,7 +312,8 @@ Everything is seen coming. A visit's stage is certain once the Saturday before i
 stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
 book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
 village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
-suspicion follows the chalk the village can see. His visits earn no played day: on a Thursday already played his scene
+suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
+and on a narrow screen with the reading in the day strip (design ruling on #92). His visits earn no played day: on a Thursday already played his scene
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 

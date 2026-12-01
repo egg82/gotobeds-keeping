@@ -1317,7 +1317,7 @@
           },
           "signs": {
             "items": {
-              "$ref": "#/components/schemas/LineView"
+              "$ref": "#/components/schemas/SignView"
             },
             "type": "array",
             "title": "Signs"
@@ -3230,6 +3230,29 @@
           "until"
         ],
         "title": "SealView"
+      },
+      "SignView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "line"
+        ],
+        "title": "SignView",
+        "description": "A sign that the village is turning, shown beside the church door's chalk."
       },
       "SourcingView": {
         "properties": {

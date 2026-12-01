@@ -243,36 +243,44 @@
  ],
  "signs": [
   {
-   "id": "sign_no_tea",
-   "speaker": {
-    "kind": "shop",
-    "id": null,
-    "name": null
-   },
-   "mood": "worried",
-   "spans": [
-    {
-     "text": "Mr Cobb no longer takes a cup of tea when you offer one.",
-     "points_at": [],
-     "cue": null
-    }
-   ]
+   "id": "no_tea",
+   "label": "Cobb takes no tea",
+   "line": {
+    "id": "sign_no_tea",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "Mr Cobb no longer takes a cup of tea when you offer one.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
   },
   {
-   "id": "sign_child_step",
-   "speaker": {
-    "kind": "shop",
-    "id": null,
-    "name": null
-   },
-   "mood": "worried",
-   "spans": [
-    {
-     "text": "A child ran up and touched your step for a dare, then ran off shrieking.",
-     "points_at": [],
-     "cue": null
-    }
-   ]
+   "id": "child_dare",
+   "label": "A child dared your step",
+   "line": {
+    "id": "sign_child_step",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "A child ran up and touched your step for a dare, then ran off shrieking.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   }
   }
  ]
 }

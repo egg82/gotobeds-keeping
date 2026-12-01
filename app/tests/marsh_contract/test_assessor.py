@@ -12,7 +12,7 @@ from tests.marsh_contract.build import calendar_data, on
 
 LAW = Assessor("cobb", (Stage("weighs", "weighs", 2, "weighs", "draft"), Stage("notice", "notice", 3, "notice", "draft", book_away_days=14),
                         Stage("seal", "seals", 4, "seal", "draft", seal_nights=5)),
-               (Sign("tea", "weighs", "no_tea", "draft"),), "draft", warning="warn")
+               (Sign("tea", "weighs", "no_tea", "No tea", "draft"),), "draft", warning="warn")
 STUCK_FOUR = (2, 8, 15, 22)
 """A keeping in each of the first four weeks: the readings on days 6, 13, 20 and 27 stick."""
 

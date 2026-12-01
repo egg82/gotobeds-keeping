@@ -78,6 +78,15 @@
 [data-layout="tall"] .plaque .water { display: inline; }
 /* The Assessor's news (room/assessor.ts): what the law does next, said in words on every screen. */
 .plaque .law { color: var(--g7); font-size: .8em; }
+/* A phone's day strip shares its column with the signs: it keeps his two most pressing lines. */
+[data-layout="tall"] .plaque .law.third { display: none; }
+/* The village's signs (room/assessor.ts): under the window beside the church door's chalk on a wide screen, and with the
+   water mark in the day strip on a narrow one, where the window is too small to caption. */
+.win-slot .signs { margin: .2em 0 0; justify-self: end; max-width: 100%; text-align: right; color: var(--g7);
+  font-size: .75em; line-height: 1.2; }
+[data-layout="tall"] .win-slot .signs { display: none; }
+.plaque .sign { display: none; color: var(--g7); font-size: .8em; }
+[data-layout="tall"] .plaque .sign { display: inline; }
 
 
 .portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--fw);

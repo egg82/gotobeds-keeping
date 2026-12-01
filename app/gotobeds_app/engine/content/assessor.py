@@ -11,7 +11,8 @@ stage:    {"id", "name": str (what a visit at this stage does, as the page says 
            riding along on a played visit day; its lines are what the state's block quotes),
            "book_away_days"?: int (Ebba's recipe book goes to the county for this many days),
            "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own), "source"}
-sign:     {"id", "from": stage id (shown while he stands at that stage or higher), "line": line id, "source"}
+sign:     {"id", "from": stage id (shown while he stands at that stage or higher), "line": line id,
+           "label": str (a few words for beside the chalk: display text only), "source"}
 ```
 
 Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`. What the ids name is
@@ -45,6 +46,8 @@ class Sign:
     id: str
     start: str
     line: str
+    label: str
+    """A few words, shown beside the church door's chalk; the line says it in full."""
     source: str
 
 
@@ -66,9 +69,9 @@ def _stage(data: Any, where: str) -> Stage:
 
 
 def _sign(data: Any, where: str) -> Sign:
-    o = obj(data, where, ("id", "from", "line", "source"))
+    o = obj(data, where, ("id", "from", "line", "label", "source"))
     return Sign(text(o["id"], at(where, "id")), text(o["from"], at(where, "from")), text(o["line"], at(where, "line")),
-                source(o, where))
+                text(o["label"], at(where, "label")), source(o, where))
 
 
 @faults_as(ContentFormatError)

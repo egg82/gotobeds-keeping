@@ -1,7 +1,8 @@
-// Cobb in words beside the water mark: the seal, the recipe book away, his last visit when nobody saw it, what his next
-// one brings (and, before Saturday's chalk, what it brings if the mark sticks), Wat's warning and the village's signs.
-// The server decides every stage and day; the page only says them.
+// Cobb in words: on the plaque the seal, the recipe book away, his last visit when nobody saw it, what his next one
+// brings (and, before Saturday's chalk, what it brings if the mark sticks) and Wat's warning; beside the church door's
+// chalk the village's signs (design ruling on #92). The server decides every stage and day; the page only says them.
 import type { AssessorView, LineView } from '../../api';
+import { el } from '../dom';
 import { dayText, shortDayText } from '../facts';
 
 /** The plaque has room for this many of his lines; the rest wait until the more pressing ones are gone. */
@@ -43,8 +44,26 @@ export function assessorTexts(a: AssessorView, today: number): string[] {
     lastName === null || last === null ? null : `Cobb came ${shortDayText(last.on)}: he ${lastName}`,
     a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes tomorrow at ten` : null,
     nextText(a),
-    ...a.signs.map(lineText),
   ].filter((t): t is string => t !== null).slice(0, SHOWN);
+}
+
+/** The village's signs of turning in a few words each, joined for one line beside the chalk; null while there are none. */
+export function signsText(a: AssessorView | null): string | null {
+  return a === null || a.signs.length === 0 ? null : a.signs.map((s) => s.label).join(' · ');
+}
+
+/** The signs under the window, beside the church door's chalk, each saying itself in full to a pointer or a screen
+ * reader; null while there are none. */
+export function drawSigns(doc: Document, a: AssessorView | null): HTMLElement | null {
+  if (a === null || a.signs.length === 0) return null;
+  const box = el(doc, 'p', 'signs');
+  a.signs.forEach((s, i) => {
+    const sign = el(doc, 'span', 'sign', s.label);
+    sign.title = lineText(s.line);
+    sign.setAttribute('aria-label', lineText(s.line));
+    box.append(...(i === 0 ? [] : [' · ']), sign);
+  });
+  return box;
 }
 
 /** What a visit at the counter says when the seal leaves no night for its work. */

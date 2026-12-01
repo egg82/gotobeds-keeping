@@ -15,7 +15,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
-import { assessorTexts } from './room/assessor';
+import { assessorTexts, drawSigns, signsText } from './room/assessor';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -31,8 +31,8 @@ export interface Actions extends Hands {
   openBackRoom(): void;
 }
 
-/** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, and
- * the Assessor's news (room/assessor.ts). */
+/** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, the
+ * water mark and the village's signs in words on a narrow screen, and the Assessor's news (room/assessor.ts). */
 export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   const box = el(doc, 'div', 'plaque');
   if (counter === null) return box;
@@ -44,7 +44,9 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
   const water = counter.chalk === null ? null : waterText(counter.chalk);
   if (water !== null) box.append(el(doc, 'span', 'water', water));
-  if (counter.assessor !== null) box.append(...assessorTexts(counter.assessor, day.number).map((t) => el(doc, 'span', 'law', t)));
+  const signs = signsText(counter.assessor);
+  if (signs !== null) box.append(el(doc, 'span', 'sign', signs));
+  if (counter.assessor !== null) box.append(...assessorTexts(counter.assessor, day.number).map((t, i) => el(doc, 'span', i < 2 ? 'law' : 'law third', t)));
   return box;
 }
 
@@ -56,10 +58,19 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
   return el(doc, 'div', 'talk', say, choices);
 }
 
+/** The window, and under it, beside the church door's chalk, the village's signs (wide screens; the day strip has them on
+ * a narrow one). */
+export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
+  const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null));
+  const signs = drawSigns(doc, counter?.assessor ?? null);
+  if (signs !== null) slot.append(signs);
+  return slot;
+}
+
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null), counter?.chalk ?? null)),
+    winSlot(doc, counter),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,
