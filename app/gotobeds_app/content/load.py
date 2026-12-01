@@ -68,7 +68,7 @@ def _read(path: Path) -> Any:
 
 def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Library:
     """The content in `data_dir` (one `<kind>.json` per kind, an optional kind's file read only when present, plus
-    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json` and `forgettings.json` when present), checked against `calendar` (the shipped one when None). Raises
+    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json` and `workings/forgettings.json` when present), checked against `calendar` (the shipped one when None). Raises
     `ContentFormatError` for malformed data, `ContentCheckError` when checks fail."""
     cal = calendar if calendar is not None else load_calendar()
     files = {kind: data_dir / f"{kind}.json" for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}
@@ -80,7 +80,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     callings_file = data_dir / "callings.json"
     callings = callings_from_data(_read(callings_file)) if callings_file.exists() else {}
-    forgettings_file = data_dir / "forgettings.json"
+    forgettings_file = data_dir / "workings" / "forgettings.json"
     forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_book(content)

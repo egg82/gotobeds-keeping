@@ -1,4 +1,4 @@
-"""The content's forgetting cases (`forgettings.json`, a list in the case format of `minigames.forget.case_from_data`),
+"""The content's forgetting cases (`data/workings/forgettings.json`, a list in the case format of `minigames.forget.case_from_data`),
 their checks, and each case as the engine's `Forgetting`: the only place the two meet.
 
 `check_forgettings(content, forgettings)`: `case_fails` at `forgettings.<case id>` for a case `forget.check_case` does

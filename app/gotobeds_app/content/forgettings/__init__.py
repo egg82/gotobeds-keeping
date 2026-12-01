@@ -1,4 +1,4 @@
-"""The content's forgetting cases, read from `forgettings.json` when present: each case, its checks and the engine's
+"""The content's forgetting cases, read from `data/workings/forgettings.json` when present: each case, its checks and the engine's
 `Forgetting` built from it (`cases.py`), and each as the page may see it (`table.py`)."""
 
 from .cases import HearthForgetting, check_forgettings, forgettings_from_data

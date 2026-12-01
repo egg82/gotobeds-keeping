@@ -140,12 +140,10 @@ its bottle at night through the world's `Calling`, at `keeping_price` years, han
 
 `StayUp()` at night buys another night's hours and costs tomorrow's morning, slept through as a releasing's is
 (`back_room/stay_up.py`; `stay_up_offer(state, world)` is what the page shows before the player chooses). Wire form:
-`("stay_up", {})`. A serve whose reply names `forgets` leaves the visit owed a forgetting (`Open.forgets`);
-`Burn(visit, light, wet, cut)` burns its bundle at night, playing the case as the world's `Forgetting`
-(`back_room/forgetting.py`; `forget_work(state, world)` lists what is owed, with the labels it would blank), and spends
-a memory per herb burnt: a recipe on `State.forgotten` (`standing/costs.py`: `forget`, `memories_at_stake`), relearned
-by making it again. Wire form: `("burn", {"visit": str, "light": str, "wet": str | null, "cut": str | null})`. A stay-up
-and a releasing exclude each other: the second is refused `already_asleep`.
+`("stay_up", {})`. A stay-up and a releasing exclude each other: the second is refused `already_asleep`. A reply's
+`forgets` leaves the visit owed a forgetting (`Open.forgets`), burnt at night by `Burn(visit, light, wet, cut)` through
+the world's `Forgetting` (`back_room/forgetting.py`, `forget_work`), each herb burnt a recipe on `State.forgotten`
+(`standing/costs.py`: `forget`, `memories_at_stake`). Wire form: `("burn", {"visit", "light", "wet", "cut"})`.
 
 # The player's name
 
@@ -217,8 +215,7 @@ from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
     Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
-    Unthread, Wait,
-    WaitFor, from_wire, to_wire,
+    Unthread, Wait, WaitFor, from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS

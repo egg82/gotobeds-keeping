@@ -7,7 +7,7 @@ import { readingOf, type Plan, type Reading } from '../../src/forgetting/reading
 import generated from './fixtures/readings.json';
 
 type Expected = Reading & { plan: Plan };
-const cases = generated as unknown as { table: ForgettingView; readings: Expected[] }[];
+const cases = generated as { table: ForgettingView; readings: Expected[] }[];
 
 let checked = 0;
 for (const { table, readings } of cases) {

@@ -1,4 +1,4 @@
-"""`forgettings.json`: the loader reads the forgetting cases when the file is there, refuses malformed ones at their path,
+"""`workings/forgettings.json`: the loader reads the forgetting cases when the file is there, refuses malformed ones at their path,
 and reports a case the solver fails and a reply naming an unknown case or owing a forgetting with no due day. The
 shipped file holds Lettice's guided First, placed for the visit that asks her to forget her brother."""
 import json
@@ -22,7 +22,8 @@ def forgetting(d: dict[str, object], key: str = "o_tea", case: str = "first") ->
 def test_the_loader_reads_forgetting_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "none"), calendar()).forgettings == {}
     directory = write(forgetting(data()), tmp_path / "some")
-    (directory / "forgettings.json").write_text(json.dumps([first_data()]))
+    (directory / "workings").mkdir()
+    (directory / "workings" / "forgettings.json").write_text(json.dumps([first_data()]))
     lib = load_content(directory, calendar())
     assert list(lib.forgettings) == ["first"] and lib.world().forgettings["first"].fewest == 1
 
@@ -58,7 +59,8 @@ def test_a_case_the_solver_fails_is_reported() -> None:
 
 def test_the_loader_raises_what_the_check_finds(tmp_path: Path) -> None:
     directory = write(forgetting(data(), case="nope"), tmp_path)
-    (directory / "forgettings.json").write_text(json.dumps([first_data()]))
+    (directory / "workings").mkdir()
+    (directory / "workings" / "forgettings.json").write_text(json.dumps([first_data()]))
     with pytest.raises(ContentCheckError) as e:
         load_content(directory, calendar())
     assert Problem("visits[0].on_outcome.o_tea.forgets", "unknown_id") in e.value.problems
