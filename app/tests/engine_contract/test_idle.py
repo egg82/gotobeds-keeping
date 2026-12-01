@@ -9,7 +9,7 @@ import pytest
 
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import (IDLE_HOURS, NO_CONTENT, ContentFormatError, Days, EndSlot, Idle, PlayedDay, Refused,
-                                 Scene, Slot, State, Vignette, Wait, World, apply, calendar_from_data, counter, idles,
+                                 Scene, Sit, Slot, State, Vignette, Wait, World, apply, calendar_from_data, counter, idles,
                                  new_game, replay, vignette)
 from gotobeds_app.engine.content import idle_from_data
 
@@ -109,6 +109,13 @@ def test_the_wait_is_offered_only_in_an_open_front_slot_with_nobody_at_the_count
     assert not idles(at(), world(None))
     with_visitor = world(beats=("visitor",))
     assert counter(at(), with_visitor) == "visitor" and not idles(at(), with_visitor)
+
+
+def test_the_wait_says_before_it_is_sat_when_it_spends_the_slot_s_last_hour() -> None:
+    assert idles(at(hours=IDLE_HOURS + 1), world()) == Sit(IDLE_HOURS, ends_slot=False)
+    last = idles(at(hours=IDLE_HOURS), world())
+    assert last == Sit(IDLE_HOURS, ends_slot=True)
+    assert apply(at(hours=IDLE_HOURS), Wait(IDLE_HOURS), world()).hours_left == 0
 
 
 def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:

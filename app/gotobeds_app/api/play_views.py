@@ -15,6 +15,7 @@ from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
 from .views.assessor import AssessorView, assessor_view
+from .views.front import IdleView, ShelfView, idle_view, shelves_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
@@ -139,9 +140,11 @@ class StateView(BaseModel):
     offered_wait: OfferedWaitView | None
     """The wait the scene at the counter offers (`wait_for` with this `id`), when the rules allow it now; None
     otherwise."""
-    idle_hours: int | None
-    """The hours of the `wait` offered now, to sit in the front room with nobody at the counter (it says a vignette in
+    idle: IdleView | None
+    """The `wait` offered now, to sit in the front room with nobody at the counter (it says a vignette in
     `CommandResult.said`); None when none is offered."""
+    shelves: list[ShelfView]
+    """The front room's arranging shelves, in content order."""
 
 
 class CommandResult(BaseModel):
@@ -191,7 +194,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      offered_wait=offered_wait(state, world),
-                     idle_hours=engine.IDLE_HOURS if engine.idles(state, world) else None)
+                     idle=idle_view(state, world), shelves=shelves_view(state, world.content))
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:

@@ -7,6 +7,7 @@ import { talkFor } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
 import idleWait from './fixtures/idle/wait_result.json';
+import idleLastHour from './fixtures/idle/last_hour.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
 import josiah from './fixtures/josiah_day_two.json';
 import walkScene from './fixtures/walk_scene.json';
@@ -51,12 +52,16 @@ assert.equal(counterFrom((emptyCounter as CommandResult).state).visit, null);
 assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1, 'the commission stays on the wall with the counter empty');
 
 // Sitting in the front room: offered only with nobody at the counter, by the hours the API names, and what it says
-// comes back as the shop's own line, read like any reply.
+// comes back as the shop's own line, read like any reply. The slot's last hour says it sits the slot out.
 const idle = counterFrom((emptyCounter as CommandResult).state);
-assert.equal(idle.idleHours, 1);
-assert.deepEqual(idleSpec(idle.idleHours!), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
-assert.equal(bryony.idleHours, null, 'nobody sits by the window while Bryony waits at the counter');
-assert.equal(counterFrom(nightEmpty as StateView).idleHours, null, 'the back room at night offers no front-room wait');
+assert.deepEqual(idle.idle, { hours: 1, ends_slot: false });
+assert.deepEqual(idleSpec(idle.idle!, idle.slot.label), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
+const last = counterFrom((idleLastHour as CommandResult).state);
+assert.equal(last.slot.hoursLeft, 1);
+assert.deepEqual(last.idle, { hours: 1, ends_slot: true });
+assert.deepEqual(idleSpec(last.idle!, last.slot.label), { label: 'Sit out the morning', command: { kind: 'wait', payload: { hours: 1 } } });
+assert.equal(bryony.idle, null, 'nobody sits by the window while Bryony waits at the counter');
+assert.equal(counterFrom(nightEmpty as StateView).idle, null, 'the back room at night offers no front-room wait');
 const waited = idleWait as CommandResult;
 assert.equal(waited.said.length, 1);
 assert.equal(waited.said[0]?.speaker.kind, 'shop');

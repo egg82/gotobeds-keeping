@@ -74,7 +74,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
-- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `idles(state, world)`: a wait of `IDLE_HOURS` is offered.
+- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `idles(state, world)`: the `Sit` of `IDLE_HOURS` offered, or None.
 
 # Content
 
@@ -260,7 +260,7 @@ from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind
-from .counter.idle import IDLE_HOURS, idles, vignette
+from .counter.idle import IDLE_HOURS, Sit, idles, vignette
 from .counter.terms import asking as asking_terms
 from .counter.terms import offered as terms_offered
 from .counter.terms import taken as term_taken
@@ -296,5 +296,5 @@ __all__ = [
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Vignette", "idles", "vignette",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette",
 ]

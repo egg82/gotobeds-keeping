@@ -944,6 +944,16 @@ export interface components {
             /** Owed */
             owed: components["schemas"]["OwedView"][];
         };
+        /**
+         * IdleView
+         * @description The `wait` offered to sit in the front room, with what it does to the slot before it is sent.
+         */
+        IdleView: {
+            /** Hours */
+            hours: number;
+            /** Ends Slot */
+            ends_slot: boolean;
+        };
         /** IngredientPageView */
         IngredientPageView: {
             ingredient: components["schemas"]["IngredientView"];
@@ -967,6 +977,17 @@ export interface components {
             ingredient: components["schemas"]["IngredientView"];
             /** Count */
             count: number;
+        };
+        /** JarView */
+        JarView: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Icon */
+            icon: string;
+            /** Mark */
+            mark: number;
         };
         /** JoinBody */
         JoinBody: {
@@ -1329,6 +1350,17 @@ export interface components {
             first: components["schemas"]["DayView"];
             until: components["schemas"]["DayView"];
         };
+        /** ShelfView */
+        ShelfView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Jars */
+            jars: components["schemas"]["JarView"][];
+            /** Clue */
+            clue: components["schemas"]["LineView"][];
+        };
         /**
          * SignView
          * @description A sign that the village is turning, shown beside the church door's chalk.
@@ -1464,8 +1496,9 @@ export interface components {
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
-            /** Idle Hours */
-            idle_hours: number | null;
+            idle: components["schemas"]["IdleView"] | null;
+            /** Shelves */
+            shelves: components["schemas"]["ShelfView"][];
         };
         /**
          * StayUpView
