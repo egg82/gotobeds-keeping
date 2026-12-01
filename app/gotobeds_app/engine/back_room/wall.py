@@ -17,6 +17,7 @@ keeping also ends when its last holder lets go (`let_go`), recorded `"let_go"`; 
 nothing on the wall (docs/decisions.md, "A keeping slackens, then gives way")."""
 
 from dataclasses import replace
+from datetime import date
 
 from ..content import Ring, Visit
 from ..errors import Refused
@@ -69,6 +70,13 @@ def _date(world: World, day: int) -> tuple[int, int]:
     return (3, 1) if (on.month, on.day) == (2, 29) else (on.month, on.day)
 
 
+def _year_on(world: World, day: int) -> int:
+    """The game day a year after `day`, on its date (1 March for 29 February)."""
+    on = world.calendar.date_of(day)
+    month, of = _date(world, day)
+    return day + (date(on.year + 1, month, of) - on).days
+
+
 def renew(state: State, world: World, ring_id: str) -> State:
     """`state` after the ring is tied tonight. Tied fresh, it is hung due on tonight's date a year on, held by its content
     `holders`; tied again, it is due when its own date next comes round, its holders as they were."""
@@ -77,7 +85,7 @@ def renew(state: State, world: World, ring_id: str) -> State:
         raise Refused("no_renewal")
     current = hung(state, ring_id)
     if current is None:
-        due = world.calendar.next_on(state.day + 1, *_date(world, state.day))
+        due = _year_on(world, state.day)
         return replace(state, wall=(*state.wall, Hung(ring_id, due, ring.holders)))
     due = state.day if current.due is None else world.calendar.next_on(state.day + 1, *_date(world, current.due))
     return replace(state, wall=tuple(replace(h, due=due) if h is current else h for h in state.wall))

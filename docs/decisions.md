@@ -251,7 +251,9 @@ A keeping in place is paid a year at a time (story bible, Magic rules, "The work
 the day its paid year ends, the ring's own date, then slack for four days, its due day first; renewed in those days, it
 is due when its date next comes round, and left unrenewed it gives way as the fifth day begins. A ring hung by a visit
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
-(Mother Sedge's). A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+(Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
+night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
+Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
 tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.

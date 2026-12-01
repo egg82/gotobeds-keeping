@@ -1,7 +1,7 @@
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import keepings_paid
+from gotobeds_app.engine import keepings_paid, when_of
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch
@@ -17,14 +17,16 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
     run = play(library(), seed, player, target_day(library()))
     assert run.failures == ()
     assert run.state.day >= target_day(library())
-    assert len(run.readout.played_days) == len(library().content.days.played)
+    days = library().content.days.played
+    ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
+    assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
     assert run.readout.total() and run.readout.minutes > 0
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", target_day(library()))
     assert run.readout.diagnoses == 7 and run.readout.lapsed == 0  # Bryony's two, Wat's two, Lettice's two and Abner's
-    assert run.readout.releasings == 2  # Maud's nights and the almswoman
+    assert run.readout.releasings == 3  # Maud's nights, the almswoman, and Gran's keeping at her asking
     assert (run.readout.makes, run.readout.hand_overs) == (1, 1)  # the sleep tea, made and handed over
 
 
@@ -32,15 +34,15 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
     """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
     told, renewed = (play(library(), 1, player, target_day(library())) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 1  # Gran's alone
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 2  # the ferryman's falls due on day 42, after this run ends
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 3  # Gran's, then the ferryman's and the girl's renewed
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's and all three of Mother Sedge's renewed
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
     """The diligent player releases the almswoman, the one the chart shows kept for the wrong reason, and renews the
     other two inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
     run = play(library(), 1, "diligent", 47)
-    assert run.failures == () and 47 <= run.state.day <= 60
+    assert run.failures == () and 47 <= run.state.day <= 80  # the skip after the crunch lands on Gran's visit
     assert dict(run.state.results)["wat_sedge_rings"] == "almswoman_freed"
     assert ("sedge_alms", "released") in run.state.released
     assert {h.ring for h in run.state.wall if h.due is not None and h.due > 60} >= {"sedge_ferry", "sedge_girl"}
