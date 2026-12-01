@@ -11,11 +11,13 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Refused, State, When, World, apply, new_game, standing, when_of
 
 from ..run import Failure, Run, play
-from ..violation import BRANCH_REACHABLE, Violation
+from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
 from .steer import Aim, steered
 from .trust import trust_aims
 
 SEED = 1
+HOLD_UNSTEERED = "branch_reachable_hold"
+"""Named in `NOT_CHECKED` once a beat waiting on the marsh's hold is met: no run is steered into its bands yet."""
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 run = play(library, SEED, f"trust:{beat}:{state}", day + 1,
                            using=steered(trust_aims(world, when.trust, state, day)))
                 out.append(Branch(beat, state, run, _came(run.state, beat), f"{when.trust}'s trust"))
+            elif when.hold is not None:
+                NOT_CHECKED[HOLD_UNSTEERED] = "no steered run plays the marsh's hold into a band yet"
             elif when.beat is not None:
                 run = play(library, SEED, f"branch:{beat}:{state}", day + 1, using=steered(aims(world, when.beat, state)))
                 out.append(Branch(beat, state, run, state in stood(world, run, beat, when.beat)))

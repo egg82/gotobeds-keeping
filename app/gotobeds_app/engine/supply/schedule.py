@@ -107,7 +107,7 @@ def offered(world: World, ingredient: str, day: int) -> bool:
 
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
     visits = {v.id: v for v in world.content.visits}
-    who = [visits[b].villager for b in _placed(world, day) if b in visits and holds(state, visits[b].when)]
+    who = [visits[b].villager for b in _placed(world, day) if b in visits and holds(state, world, visits[b].when)]
     return tuple(dict.fromkeys(who))
 
 

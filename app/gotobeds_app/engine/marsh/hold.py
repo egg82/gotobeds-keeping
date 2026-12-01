@@ -1,0 +1,114 @@
+"""The marsh's hold (docs/systems.md, "The marsh's hold"; docs/decisions.md, "Workings stick the water mark, week by
+week"): the water mark on the church door and the spread through the village, both derived from the save, never stored,
+so replay gives the same answer.
+
+The water mark. On each day of the calendar water's `read_on` event the sexton reads the landing post and chalks it.
+A reading counts the workings of the nights from the reading before up to the night before it: every working but a
+releasing (`State.keepings`, renewals included) against every releasing, whole or partial (the night before each
+`State.slept` morning). It is stuck when the workings outnumber the releasings, and then shows the number before;
+otherwise it moves by the water's `step` for its month. Nothing carries from one week to the next. Rings a visit hangs
+were worked before the save began and stick nothing. Readings before day one moved, the last of them showing the
+water's `start_inches`.
+
+The spread is the keepings in place: the rings on the wall (`State.wall`), hung by a visit or tied by the shop. It
+grows with each ring hung and shrinks when one ends, released, lapsed or let go.
+
+Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS` and `STUCK_BANDS`."""
+
+from dataclasses import dataclass
+
+from ..calendar import Calendar
+from ..state import State
+
+SHOWN = 4
+"""Readings the door keeps chalked, one under another, so a stuck run reads as one number repeated."""
+SPREAD_BANDS = (("none", 0), ("near", 1), ("wide", 3))
+"""(band, the fewest keepings in place it needs), lowest first: placeholders under #64."""
+STUCK_BANDS = ("moving", "one", "two", "three", "four")
+"""Weeks stuck as a band: `"moving"` when the latest reading moved, then one per week, `"four"` for four or more."""
+HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS}
+"""What a `when` on `hold` may name, each with the bands it stands in."""
+
+
+@dataclass(frozen=True)
+class Reading:
+    day: int
+    """The game day it was chalked; 0 or below for the readings before the save began."""
+    inches: int
+    stuck: bool
+
+
+@dataclass(frozen=True)
+class Chalk:
+    shown: tuple[Reading, ...]
+    """The last `SHOWN` readings chalked on the door, oldest first; the last is the mark as it stands."""
+    weeks_stuck: int
+    """Readings in a row, up to the latest, that were stuck."""
+
+
+def _days(calendar: Calendar, event: str, after: int, upto: int) -> list[int]:
+    out: list[int] = []
+    day = calendar.next_start(after, event)
+    while day is not None and day <= upto:
+        out.append(day)
+        day = calendar.next_start(day, event)
+    return out
+
+
+def _week(state: State, since: int, day: int, extra: int = 0) -> bool:
+    """The reading on `day` is stuck: the workings of the nights from `since` up to the night before outnumber the
+    releasings. `extra` is one more working (1) or releasing (-1) tonight, for a preview."""
+    worked = sum(since <= d < day for d in state.keepings)
+    released = sum(since <= d - 1 < day for d in state.slept)
+    return worked + max(extra, 0) > released + max(-extra, 0)
+
+
+def chalk(state: State, calendar: Calendar) -> Chalk | None:
+    """The water mark as it stands on `state.day`; None when the calendar has no water."""
+    water = calendar.water
+    if water is None:
+        return None
+    before = _days(calendar, water.read_on, -7 * SHOWN, 0)
+    inches = water.start_inches - sum(water.step(calendar.date_of(d).month) for d in before[1:])
+    readings = [Reading(before[0], inches, False)] if before else []
+    stuck, since = 0, 0
+    for day in [*before[1:], *_days(calendar, water.read_on, 0, state.day)]:
+        if day > 0 and _week(state, since, day):
+            stuck += 1
+        else:
+            inches, stuck = inches + water.step(calendar.date_of(day).month), 0
+        readings.append(Reading(day, inches, stuck > 0))
+        since = max(day, 0)
+    return Chalk(tuple(readings[-SHOWN:]), stuck)
+
+
+def sticks_next(state: State, calendar: Calendar, working: int) -> bool | None:
+    """Whether the next reading after today will be stuck if tonight brings one more working (`working` 1) or one more
+    releasing (-1), given this week's so far; None when the calendar has no water or no reading comes."""
+    water = calendar.water
+    nxt = None if water is None else calendar.next_start(state.day, water.read_on)
+    if water is None or nxt is None:
+        return None
+    last = _days(calendar, water.read_on, state.day - 7, state.day)
+    return _week(state, max(last[-1], 0) if last else 0, nxt, working)
+
+
+def spread(state: State) -> int:
+    """How many keepings are in place."""
+    return len(state.wall)
+
+
+def spread_band(state: State) -> str:
+    n = spread(state)
+    return [band for band, least in SPREAD_BANDS if n >= least][-1]
+
+
+def stuck_band(state: State, calendar: Calendar) -> str:
+    mark = chalk(state, calendar)
+    weeks = 0 if mark is None else mark.weeks_stuck
+    return STUCK_BANDS[min(weeks, len(STUCK_BANDS) - 1)]
+
+
+def hold_band(state: State, calendar: Calendar, reading: str) -> str:
+    """The band `reading` (a key of `HOLD_BANDS`) stands in."""
+    return spread_band(state) if reading == "spread" else stuck_band(state, calendar)

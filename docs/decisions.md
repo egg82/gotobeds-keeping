@@ -261,6 +261,29 @@ days over a ring that would hang slack on one of them.
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
+## Workings stick the water mark, week by week
+
+Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
+keeps the last four readings one under another (story bible, "Mardle and its people", "The water mark"). A reading is
+stuck when the nights since the reading before held more workings than releasings: every working but a releasing
+counts (a keeping, a renewal, and a calling back and a forgetting once built), and each releasing, whole or partial,
+cancels one. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
+data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the
+next. Rings a visit hangs were worked before the save began and stick nothing. Every working's preview says whether it
+will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
+(design ruling on #89, 2026-12-01).
+
+The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
+shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
+spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
+for four or more. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
+placeholders under #64.
+
+- **Rejected:** two readings per keeping, stacked. The March content added up to a certain four-week seal for any player
+  who took it on, and a mark that stays stuck after the player stops working gives them nothing to act on.
+- **Rejected:** inherited rings sticking the mark. Cobb's ladder would run from the first week.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading

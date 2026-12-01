@@ -2,7 +2,7 @@
 ingredients' tags it knows.
 
 An entry with no `learned` is on its page from the start. Any other is written, onto `State.learned` with the day, after
-the first command (or the new game) that leaves its `learned` holding: a `when` on a beat or a trust band, read as a
+the first command (or the new game) that leaves its `learned` holding: a `when` on a beat, a trust band or the hold, read as a
 scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making something has used that ingredient up
 (`State.used`); or `Made(recipe)`, true once a `Make` of that recipe has been committed, stopped by a kept input or not
 (`State.tried`). `make.py` records both. A written entry is never removed, whatever happens after.
@@ -18,12 +18,12 @@ from ..state import State
 from ..world import World
 
 
-def _holds(state: State, learned: When | Used | Made) -> bool:
+def _holds(state: State, world: World, learned: When | Used | Made) -> bool:
     if isinstance(learned, Used):
         return any(x == learned.ingredient for x, _ in state.used)
     if isinstance(learned, Made):
         return any(x == learned.recipe for x, _ in state.tried)
-    return holds(state, learned)
+    return holds(state, world, learned)
 
 
 def write(state: State, world: World) -> State:
@@ -31,7 +31,7 @@ def write(state: State, world: World) -> State:
     data order."""
     done = {x for x, _ in state.learned}
     new = tuple((e.id, state.day) for e in world.content.grimoire.entries
-                if e.learned is not None and e.id not in done and _holds(state, e.learned))
+                if e.learned is not None and e.id not in done and _holds(state, world, e.learned))
     return replace(state, learned=state.learned + new) if new else state
 
 
