@@ -10,8 +10,8 @@ class Open:
     """A commission on the ledger: diagnosis visit `visit`, servable until the end of day `due`. Once diagnosed with an
     outcome that promises work, it is owed: `outcome` is the diagnosis's outcome id, and one of `owes` names the counter
     remedy to hand over, `works` the ring to thread at night (`back_room/night.py`), `releases` the unthreading case to
-    release at night (`back_room/release.py`) or `calls` the calling case to seal at night (`back_room/call.py`); all None
-    until then."""
+    release at night (`back_room/release.py`), `calls` the calling case to seal at night (`back_room/call.py`) or
+    `forgets` the forgetting case to burn at night (`back_room/forgetting.py`); all None until then."""
     visit: str
     due: int
     owes: str | None = None
@@ -19,14 +19,16 @@ class Open:
     works: str | None = None
     releases: str | None = None
     calls: str | None = None
+    forgets: str | None = None
     asking: bool = False
     """Its terms are being asked (`counter/terms.py`): promised night work whose reply has terms, none taken yet; until
     the visit leaves the counter or the slot ends. What was taken is `State.terms`."""
 
     @property
     def at_night(self) -> bool:
-        """The work owed is done at night: a ring to thread, a keeping to release or a calling back to seal."""
-        return self.works is not None or self.releases is not None or self.calls is not None
+        """The work owed is done at night: a ring to thread, a keeping to release, a calling back to seal or a bundle to
+        burn."""
+        return self.works is not None or self.releases is not None or self.calls is not None or self.forgets is not None
 
     @property
     def promised(self) -> bool:

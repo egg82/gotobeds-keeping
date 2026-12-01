@@ -1,0 +1,46 @@
+/* The forgetting surface: the threading surface's frames and guide (threading/threading.css, imported first by the
+   working state) on its own ground, after the mock-up's "Burning Lettice's bundle": a soot-black hearth instead of planks
+   or paper, the frames the cut set draws for it (sheet_hearth, herb, char, wet, lit), herbs laid loose and bound in black
+   thread, and the only warm colour the fire and what it would burn. */
+.th.hearth { color: var(--g8); background: radial-gradient(ellipse at 50% 120%, rgba(232, 168, 78, .16), transparent 60%), #0d100f;
+  border: calc(var(--iu) * 4px) solid transparent; border-image: var(--f-sheet_hearth) 4 fill / calc(var(--iu) * 4px) / 0 repeat;
+  image-rendering: pixelated; }
+.th.hearth .th-head { border-color: #2d3632; }
+.th.hearth .th-goal { --fr: var(--f-hearth); color: var(--g8); }
+.th.hearth .th-guide { --fr: var(--f-hearth); }
+.th.hearth .th-foot .memories { display: block; color: var(--amb); }
+.th.hearth .th-guide .price { color: var(--amb); opacity: 1; }
+
+/* The bundle: herbs at their places, the threads under them, a knot at each thread's middle. */
+.fg-bundle { position: relative; width: min(100%, 28em); height: calc(var(--rows) * 10em); margin: 0 auto calc(var(--u) * 2px); }
+.fg-ties { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fg-ties .tie { stroke: #050605; stroke-width: calc(var(--iu) * 2.5px); vector-effect: non-scaling-stroke; }
+.fg-ties .tie.fire { stroke: var(--amb); }
+.fg-ties .tie.cut { stroke-dasharray: 4 5; opacity: .55; }
+.fg-ties .way { fill: var(--g5); }
+.fg-ties .way.fire { fill: var(--amb); }
+
+.th .obj.fg-knot { position: absolute; z-index: 3; translate: -50% -50%; min-width: 0; min-height: 0; padding: 0;
+  width: calc(var(--iu) * 9px); height: calc(var(--iu) * 9px); border-radius: 50%; border: calc(var(--iu) * 1.5px) solid var(--g5);
+  border-image: none; background: #050605; color: var(--amb); line-height: 1; font-size: .9em; }
+.th .obj.fg-knot.cut { border-color: var(--amb); }
+
+.fg-herb { position: absolute; z-index: 2; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: max-content; }
+.fg-pad { --fr: var(--f-herb); position: relative; display: grid; place-items: center; width: calc(var(--iu) * 20px); height: calc(var(--iu) * 20px);
+  border: calc(var(--iu) * 2px) solid transparent; border-image: var(--fr) 2 fill / calc(var(--iu) * 2px) / 0 repeat; }
+.fg-pad.char { --fr: var(--f-char); }
+.fg-pad.char .fg-icon { filter: brightness(.38) sepia(.7) saturate(.6); }
+.fg-pad.wet { --fr: var(--f-wet); }
+.fg-pad.wet .fg-icon { filter: brightness(.6); }
+.fg-pad.lit { --fr: var(--f-lit); }
+.fg-fire { position: absolute; left: 50%; bottom: 35%; translate: -50% 0; width: calc(16px * var(--iu)); height: calc(32px * var(--iu));
+  background: var(--art-fire) 0 0 / calc(64px * var(--iu)) calc(32px * var(--iu)); image-rendering: pixelated;
+  animation: fg-flame .6s steps(4) infinite; pointer-events: none; }
+@keyframes fg-flame { to { background-position: calc(-64px * var(--iu)) 0; } }
+:root[data-motion="off"] .fg-fire { animation: none; }
+.fg-herb .cap { background: rgba(0, 0, 0, .6); }
+.fg-herb.burns .cap { color: var(--amb); }
+.fg-tools { display: flex; gap: 2px; }
+.th .obj.fg-do { --fr: var(--f-hearth); min-width: 0; min-height: 0; padding: .1em .4em; font-size: .7em; }
+.th .obj.fg-do.set { --fr: var(--f-hearth_live); color: var(--g0); background: var(--amb); }

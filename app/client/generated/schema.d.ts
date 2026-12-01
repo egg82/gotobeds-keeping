@@ -360,6 +360,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/forgettings/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Forgetting */
+        get: operations["get_forgetting_api_forgettings__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -512,6 +529,24 @@ export interface components {
             ingredient: components["schemas"]["IngredientView"];
             /** Count */
             count: number;
+        };
+        /**
+         * BurnStepView
+         * @description One guided step: only `act` is allowed while it is current.
+         */
+        BurnStepView: {
+            /** Act */
+            act: string;
+            /** Herb */
+            herb: string | null;
+            /** Tie */
+            tie: string | null;
+            /** Lights */
+            lights: components["schemas"]["gotobeds_app__api__views__forgetting__PieceView"][];
+            /** Do */
+            do: string;
+            /** Why */
+            why: string;
         };
         /**
          * CallWorkView
@@ -798,6 +833,53 @@ export interface components {
             /** Name */
             name: string;
         };
+        /**
+         * ForgetWorkView
+         * @description A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview.
+         */
+        ForgetWorkView: {
+            /** Visit */
+            visit: string;
+            /** Forgetting */
+            forgetting: string;
+            due: components["schemas"]["DayView"];
+            /** Hours */
+            hours: number;
+            /** Fewest */
+            fewest: number;
+            /** Blanks */
+            blanks: string[];
+            /** Workable */
+            workable: boolean;
+            /** Short Of Memories */
+            short_of_memories: boolean;
+            /** Sticks Mark */
+            sticks_mark: boolean | null;
+        };
+        /**
+         * ForgettingView
+         * @description A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot
+         *     cross it, so that every herb in `burn` burns and none in `spare` does. The `burn` command sends the plan. It carries
+         *     no answer: which plans forget, and what each would lead to, stay on the server.
+         */
+        ForgettingView: {
+            /** Id */
+            id: string;
+            /** Herbs */
+            herbs: components["schemas"]["HerbView"][];
+            /** Ties */
+            ties: components["schemas"]["TieView"][];
+            /** Burn */
+            burn: string[];
+            /** Spare */
+            spare: string[];
+            /** Wish */
+            wish: string | null;
+            /** Guide */
+            guide: components["schemas"]["BurnStepView"][];
+            /** Walk */
+            walk: string[];
+        };
         /** GrimoireView */
         GrimoireView: {
             /** Ingredients */
@@ -819,6 +901,23 @@ export interface components {
             status: string;
             /** Version */
             version: string;
+        };
+        /** HerbView */
+        HerbView: {
+            /** Id */
+            id: string;
+            /** Short */
+            short: string;
+            /** Memory */
+            memory: string | null;
+            /** Kind */
+            kind: string;
+            /** Catches From */
+            catches_from: string | null;
+            /** Passes To */
+            passes_to: string | null;
+            /** Rule */
+            rule: string;
         };
         /**
          * HoldingView
@@ -910,6 +1009,8 @@ export interface components {
             releases: string | null;
             /** Calls */
             calls: string | null;
+            /** Forgets */
+            forgets: string | null;
             /** Handable */
             handable: boolean;
             /** Terms */
@@ -1350,6 +1451,8 @@ export interface components {
             release_work: components["schemas"]["ReleaseWorkView"][];
             /** Call Work */
             call_work: components["schemas"]["CallWorkView"][];
+            /** Forget Work */
+            forget_work: components["schemas"]["ForgetWorkView"][];
             stay_up: components["schemas"]["StayUpView"] | null;
             /** Trust */
             trust: components["schemas"]["TrustView"][];
@@ -1477,6 +1580,13 @@ export interface components {
             guide: components["schemas"]["StepView"][];
             /** Walk */
             walk: string[];
+        };
+        /** TieView */
+        TieView: {
+            /** Id */
+            id: string;
+            /** Herbs */
+            herbs: string[];
         };
         /**
          * TradeView
@@ -1630,6 +1740,13 @@ export interface components {
          * @description A diagnosis piece a phrase points at.
          */
         gotobeds_app__api__line_views__PieceView: {
+            /** Kind */
+            kind: string;
+            /** Id */
+            id: string;
+        };
+        /** PieceView */
+        gotobeds_app__api__views__forgetting__PieceView: {
             /** Kind */
             kind: string;
             /** Id */
@@ -2582,6 +2699,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BottleView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_forgetting_api_forgettings__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForgettingView"];
                 };
             };
             /** @description Not Found */

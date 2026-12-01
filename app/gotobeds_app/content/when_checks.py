@@ -4,25 +4,30 @@ paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, Calendar, Content, Visit, When
-from ..minigames import ring
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, TRUST_FOR, Calendar, Content, Visit, When
+from ..minigames import forget, ring
 from .problem import Problem
 from .callings import BottleCalling
 from .unthreadings import Unthreading
+
+NO_FORGETTINGS: Mapping[str, forget.Case] = {}
 
 UNSETTLED = frozenset({"unmet", "open", "owed"})
 """States a beat leaves again: a visit's `when` may not name them, or the calendar could show it coming and be wrong."""
 
 
 def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-             visit: Visit, callings: Mapping[str, BottleCalling]) -> set[str]:
+             visit: Visit, callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> set[str]:
     """The outcomes `visit` can record: a reply's own outcome; for a reply owing a keeping, each outcome its ring's
     threading case holds with (`engine/back_room/night.py` records that); for one owing a releasing, its case's
-    outcome (`engine/back_room/release.py`); for one owing a calling back, its case's outcome (`engine/back_room/call.py`)."""
+    outcome (`engine/back_room/release.py`); for one owing a calling back, its case's outcome (`engine/back_room/call.py`);
+    for one owing a forgetting, each of its case's outcomes (`engine/back_room/forgetting.py`)."""
     rings = {r.id: r.threading or "" for r in content.rings}
     out: set[str] = set()
     for key, reply in visit.on_outcome.items():
-        if reply.releases is not None:
+        if reply.forgets is not None:
+            out |= set(c.outcomes.values()) if (c := forgettings.get(reply.forgets)) is not None else set()
+        elif reply.releases is not None:
             out |= {u.case.outcome for u in (unthreadings.get(reply.releases),) if u is not None}
         elif reply.calls is not None:
             out |= {c.case.outcome for c in (callings.get(reply.calls),) if c is not None}
@@ -34,14 +39,15 @@ def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings
 
 
 def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-                beat: str, callings: Mapping[str, BottleCalling] | None = None) -> set[str]:
+                beat: str, callings: Mapping[str, BottleCalling] | None = None,
+                forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> set[str]:
     """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         return {"unmet", "seen"}
     if visit.kind == "trade":
         return {"unmet", "traded", "left"}
-    results = _results(content, threadings, unthreadings, visit, callings or {})
+    results = _results(content, threadings, unthreadings, visit, callings or {}, forgettings)
     if visit.kind == "ask":
         return {"unmet", "left", "none", "owed", *results}
     owes = any(r.owes_work for r in visit.on_outcome.values())
@@ -70,14 +76,44 @@ def _visit_when(content: Content, where: str, beat: str, anchor: str, states: tu
 
 def check_whens(content: Content, threadings: Mapping[str, ring.Case],
                 unthreadings: Mapping[str, Unthreading] | None = None,
-                callings: Mapping[str, BottleCalling] | None = None) -> tuple[Problem, ...]:
+                callings: Mapping[str, BottleCalling] | None = None,
+                forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> tuple[Problem, ...]:
     """Every problem with a visit's or scene's `when`, visits first, each in data order."""
-    return tuple(_whens(content, threadings, unthreadings or {}, callings or {}))
+    return tuple(_whens(content, threadings, unthreadings or {}, callings or {}, forgettings))
 
 
-def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
-    """A `when` on a patron's trust. A band is never settled (trust can still rise into one), so a visit may not wait on
-    one: the calendar would show it coming, or not, and be wrong."""
+def last_trust_move(content: Content, patron: str, day: int, beat: str | None = None) -> int | None:
+    """The last day anything can move `patron`'s trust, from the visits placed on or before day `day` other than `beat`;
+    None when nothing can. Each source counts up to its due day: a visit concluding with a reply that moves the patron's
+    trust (its `credits`, else the visit's villager, by a `meets` worth trust), and the patron's own promise left owed,
+    lapsing (`standing/patrons.py`). Terms move no trust (design ruling on #96)."""
+    days, last = placed_days(content), None
+    for v in content.visits:
+        if v.id == beat or days.get(v.id, day + 1) > day:
+            continue
+        replies = v.on_outcome.values()
+        concludes = any((r.credits or v.villager) == patron and TRUST_FOR[r.meets] for r in replies)
+        lapses = v.villager == patron and any(r.owes_work for r in replies)
+        if concludes or lapses:
+            due = last_open(content, v.id, days[v.id])
+            last = due if last is None else max(last, due)
+    return last
+
+
+def trust_settled(content: Content, patron: str, beat: str) -> bool:
+    """Nothing can move `patron`'s trust once the calendar could first show `beat`: the last day anything can
+    (`last_trust_move`) is more than `engine.CERTAIN_DAYS` before its day."""
+    day = placed_days(content).get(beat)
+    if day is None:
+        return False
+    last = last_trust_move(content, patron, day, beat)
+    return last is None or day > last + CERTAIN_DAYS
+
+
+def trust_when(content: Content, where: str, when: When, beat: str | None) -> Iterator[Problem]:
+    """A `when` on a patron's trust; `beat` is the visit that waits on it, or None for anything else. A band is not
+    settled while trust can still move into or out of it, so a visit may wait on one only once `trust_settled`: else the
+    calendar would show it coming, or not, and be wrong."""
     role = next((v.role for v in content.villagers if v.id == when.trust), None)
     if role is None:
         yield Problem(f"{where}.trust", "unknown_id")
@@ -86,7 +122,7 @@ def trust_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
     for j, x in enumerate(when.states):
         if x not in BANDS:
             yield Problem(f"{where}.is[{j}]", "unknown_state")
-        elif is_visit:
+        elif beat is not None and not trust_settled(content, when.trust or "", beat):
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
@@ -133,14 +169,14 @@ def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
 
 
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-           callings: Mapping[str, BottleCalling]) -> Iterator[Problem]:
+           callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
     gated = [(f"visits[{i}]", v.id, v.when, True) for i, v in enumerate(content.visits)]
     gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
     for w, beat, when, is_visit in gated:
         for at, c in conditions(when, f"{w}.when"):
             if c.trust is not None:
-                yield from trust_when(content, at, c, is_visit)
+                yield from trust_when(content, at, c, beat if is_visit else None)
             if c.hold is not None:
                 yield from hold_when(at, c, is_visit)
             if c.asked is not None:
@@ -149,7 +185,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from terms_when(content, at, c, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue
-            can = beat_states(content, threadings, unthreadings, c.beat, callings)
+            can = beat_states(content, threadings, unthreadings, c.beat, callings, forgettings)
             yield from (Problem(f"{at}.is[{j}]", "unknown_state") for j, x in enumerate(c.states) if x not in can)
             if is_visit:
                 yield from _visit_when(content, at, beat, c.beat, c.states, can)

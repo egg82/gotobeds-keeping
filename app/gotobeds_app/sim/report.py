@@ -50,6 +50,7 @@ def print_run(run: Run) -> None:
     logs.info(LOG, "sim.run", seed=run.seed, player=run.player, target_day=run.target_day, final_day=run.state.day,
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
               makes=out.makes, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
+              forgettings=out.forgettings,
               years=years_spent(run.state),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
               minutes=out.minutes, ebba_post=post_on(run.state, run.state.day),

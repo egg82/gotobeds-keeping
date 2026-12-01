@@ -141,9 +141,10 @@ its bottle at night through the world's `Calling`, at `keeping_price` years, han
 
 `StayUp()` at night buys another night's hours and costs tomorrow's morning, slept through as a releasing's is
 (`back_room/stay_up.py`; `stay_up_offer(state, world)` is what the page shows before the player chooses). Wire form:
-`("stay_up", {})`. A memory spent is a recipe on `State.forgotten` (`standing/costs.py`: `forget`, `memory_at_stake`,
-`memories_spent`); making it again relearns it at its first-make hours. A stay-up and a releasing exclude each other:
-the second is refused `already_asleep`.
+`("stay_up", {})`. A stay-up and a releasing exclude each other: the second is refused `already_asleep`. A reply's
+`forgets` leaves the visit owed a forgetting (`Open.forgets`), burnt at night by `Burn(visit, light, wet, cut)` through
+the world's `Forgetting` (`back_room/forgetting.py`, `forget_work`), each herb burnt a recipe on `State.forgotten`
+(`standing/costs.py`: `forget`, `memories_at_stake`). Wire form: `("burn", {"visit", "light", "wet", "cut"})`.
 
 # The player's name
 
@@ -214,15 +215,15 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade, Unthread, Wait,
-    WaitFor, from_wire, to_wire,
+    Burn, CallBack, Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
+    Unthread, Wait, WaitFor, from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Assessor, Book, Child, Figure, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
-    Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
+    SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
@@ -236,10 +237,11 @@ from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.call import CallWork, call_work
 from .back_room.release import ReleaseWork, release_work
+from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
+from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
@@ -264,13 +266,13 @@ from .counter.terms import asking as asking_terms
 from .counter.terms import offered as terms_offered
 from .counter.terms import taken as term_taken
 from .slots import enter, is_shut
-from .world import NO_CONTENT, Called, Calling, Diagnosis, Keeping, Release, Released, World
+from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
@@ -295,4 +297,5 @@ __all__ = [
     "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake",
 ]

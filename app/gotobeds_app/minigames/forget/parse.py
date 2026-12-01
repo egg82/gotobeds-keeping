@@ -1,0 +1,136 @@
+"""The forgetting case format: a JSON-shaped dict in, a `Case` out. Unknown and missing fields are refused at every
+level.
+
+```
+{"id": str,
+ "herbs":    [{"id": str, "short": str, "kind": "reed" | "myrtle" | "moss", "rule": str,
+               "memory": str,                       # required unless moss: what the herb holds
+               "catches_from": herb id,             # required for myrtle, refused otherwise
+               "passes_to": herb id}, ...],         # optional, myrtle only
+ "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
+ "burn":     [herb id, ...],                        # at least one, none of them moss
+ "spare":    [herb id, ...],                        # not in burn
+ "wish":     herb id,                               # optional: not moss, not in burn or spare
+ "outcomes": {"done": outcome id} | {"wish_kept": outcome id, "wish_lost": outcome id},
+ "guide":    {...}}                                 # optional: the guided First (`guide.py`)
+```
+Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HERBS` herbs. Besides the shared codes
+(`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with no `memory` (each herb burnt costs the
+worker one memory of their own, so every herb that can burn must be one of the asker's), `never_burns` for moss in
+`burn` or as the `wish`, `not_tied` for a myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a
+tie binding a herb to itself, and `bad_value` for a herb in both `burn` and `spare`, or a wish in either.
+"""
+from typing import Any
+
+from ..ring.fields import CaseFormatError, choice, mapping, obj, rows, text, unique
+from .guide import guide_from_data
+from .model import KINDS, Case, Herb, Kind, Tie
+
+MAX_HERBS = 9
+TOP = ("id", "herbs", "ties", "burn", "spare", "outcomes")
+
+
+def _kind(value: str) -> Kind:
+    for k in ("reed", "myrtle", "moss"):
+        if value == k:
+            return k
+    raise ValueError(value)
+
+
+def _herb(row: Any, w: str, ids: list[str]) -> Herb:
+    r = obj(row, w, ("id", "short", "kind", "rule"), ("memory", "catches_from", "passes_to"))
+    kind = _kind(choice(r["kind"], w + ".kind", KINDS))
+    if kind != "moss" and "memory" not in r:
+        raise CaseFormatError(w + ".memory", "not_a_memory")
+    ends: dict[str, str | None] = {"catches_from": None, "passes_to": None}
+    for end in ends:
+        if end in r and kind != "myrtle":
+            raise CaseFormatError(f"{w}.{end}", "unknown_field")
+        if end in r:
+            ends[end] = text(r[end], f"{w}.{end}")
+            if ends[end] not in ids:
+                raise CaseFormatError(f"{w}.{end}", "unknown_id")
+    if kind == "myrtle" and ends["catches_from"] is None:
+        raise CaseFormatError(w + ".catches_from", "missing_field")
+    memory = text(r["memory"], w + ".memory") if "memory" in r else None
+    return Herb(text(r["id"], w + ".id"), text(r["short"], w + ".short"), memory, kind, ends["catches_from"],
+                ends["passes_to"], text(r["rule"], w + ".rule"))
+
+
+def _tie(row: Any, w: str, ids: list[str]) -> Tie:
+    r = obj(row, w, ("id", "herbs"))
+    ends = rows(r["herbs"], w + ".herbs")
+    if len(ends) != 2:
+        raise CaseFormatError(w + ".herbs", "too_few" if len(ends) < 2 else "too_many")
+    a, b = (text(e, f"{w}.herbs[{i}]") for i, e in enumerate(ends))
+    for i, e in enumerate((a, b)):
+        if e not in ids:
+            raise CaseFormatError(f"{w}.herbs[{i}]", "unknown_id")
+    if a == b:
+        raise CaseFormatError(w + ".herbs", "self_tie")
+    return Tie(text(r["id"], w + ".id"), (a, b))
+
+
+def _ids(data: Any, w: str, herbs: tuple[Herb, ...], burnable: bool) -> tuple[str, ...]:
+    out = tuple(text(x, f"{w}[{i}]") for i, x in enumerate(rows(data, w)))
+    for i, x in enumerate(out):
+        found = next((h for h in herbs if h.id == x), None)
+        if found is None:
+            raise CaseFormatError(f"{w}[{i}]", "unknown_id")
+        if burnable and found.kind == "moss":
+            raise CaseFormatError(f"{w}[{i}]", "never_burns")
+    unique(list(out), w)
+    return out
+
+
+def _check_tied(herbs: tuple[Herb, ...], ties: tuple[Tie, ...]) -> None:
+    pairs = {frozenset(t.herbs) for t in ties}
+    if len(pairs) != len(ties):
+        raise CaseFormatError("ties", "duplicate_id")
+    for i, h in enumerate(herbs):
+        for end, other in (("catches_from", h.catches_from), ("passes_to", h.passes_to)):
+            if other is not None and frozenset((h.id, other)) not in pairs:
+                raise CaseFormatError(f"herbs[{i}].{end}", "not_tied")
+
+
+def _wish(top: Any, herbs: tuple[Herb, ...], burn: tuple[str, ...], spare: tuple[str, ...]) -> str | None:
+    if "wish" not in top:
+        return None
+    wish = _ids([top["wish"]], "wish", herbs, True)[0]
+    if wish in burn or wish in spare:
+        raise CaseFormatError("wish", "bad_value")
+    return wish
+
+
+def _outcomes(data: Any, wish: str | None) -> dict[str, str]:
+    m = mapping(data, "outcomes")
+    keys = ("wish_kept", "wish_lost") if wish is not None else ("done",)
+    obj(m, "outcomes", keys)
+    return {k: text(m[k], f"outcomes.{k}") for k in keys}
+
+
+def case_from_data(data: Any) -> Case:
+    """The `Case` that `data` describes, or `CaseFormatError`."""
+    top = obj(data, "", TOP, ("wish", "guide"))
+    given = rows(top["herbs"], "herbs")
+    if len(given) < 2:
+        raise CaseFormatError("herbs", "too_few")
+    if len(given) > MAX_HERBS:
+        raise CaseFormatError("herbs", "too_many")
+    ids = [text(mapping(h, f"herbs[{i}]").get("id"), f"herbs[{i}].id") for i, h in enumerate(given)]
+    unique(ids, "herbs")
+    herbs = tuple(_herb(row, f"herbs[{i}]", ids) for i, row in enumerate(given))
+    ties = tuple(_tie(row, f"ties[{i}]", ids) for i, row in enumerate(rows(top["ties"], "ties")))
+    if not ties:
+        raise CaseFormatError("ties", "too_few")
+    unique([t.id for t in ties], "ties")
+    _check_tied(herbs, ties)
+    burn = _ids(top["burn"], "burn", herbs, True)
+    if not burn:
+        raise CaseFormatError("burn", "too_few")
+    spare = _ids(top["spare"], "spare", herbs, False)
+    if any(s in burn for s in spare):
+        raise CaseFormatError("spare", "bad_value")
+    wish = _wish(top, herbs, burn, spare)
+    guide = guide_from_data(top["guide"], ids, [t.id for t in ties]) if "guide" in top else None
+    return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide)

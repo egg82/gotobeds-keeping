@@ -8,7 +8,7 @@ from types import MappingProxyType
 from typing import Any
 
 from ..engine import CONTENT_KINDS, OPTIONAL_CONTENT_KINDS, Calendar, Content, World, content_from_data
-from ..minigames import ring
+from ..minigames import forget, ring
 from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .callings import BottleCalling, callings_from_data, check_callings
@@ -18,6 +18,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
+from .forgettings import HearthForgetting, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthread_checks import check_unthreadings
@@ -28,6 +29,7 @@ DATA = Path(__file__).with_name("data")
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
 NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})
 NO_CALLINGS: Mapping[str, BottleCalling] = MappingProxyType({})
+NO_FORGETTINGS: Mapping[str, forget.Case] = MappingProxyType({})
 
 
 class ContentCheckError(ValueError):
@@ -41,21 +43,23 @@ class ContentCheckError(ValueError):
 @dataclass(frozen=True)
 class Library:
     """The checked content, its diagnosis cases by id, the calendar it was checked against, and its ring threading
-    cases by id, its releasing cases by id and its calling cases by id (none unless given)."""
+    cases by id, its releasing cases by id, its calling cases by id and its forgetting cases by id (none unless given)."""
     content: Content
     cases: Mapping[str, Case]
     calendar: Calendar
     threadings: Mapping[str, ring.Case] = NO_THREADINGS
     unthreadings: Mapping[str, Unthreading] = NO_UNTHREADINGS
     callings: Mapping[str, BottleCalling] = NO_CALLINGS
+    forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS
 
     def world(self) -> World:
         """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
-        each threading case as its `Keeping`, each releasing case as its `Release` and each calling case as its
-        `Calling`."""
+        each threading case as its `Keeping`, each releasing case as its `Release`, each calling case as its `Calling`
+        and each forgetting case as its `Forgetting`."""
         return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
-                     {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings)
+                     {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
+                     {id: HearthForgetting(case) for id, case in self.forgettings.items()})
 
 
 def _read(path: Path) -> Any:
@@ -64,7 +68,7 @@ def _read(path: Path) -> Any:
 
 def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Library:
     """The content in `data_dir` (one `<kind>.json` per kind, an optional kind's file read only when present, plus
-    `cases.json`, `threadings.json`, and `unthreadings.json` and `callings.json` when present), checked against `calendar` (the shipped one when None). Raises
+    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json` and `workings/forgettings.json` when present), checked against `calendar` (the shipped one when None). Raises
     `ContentFormatError` for malformed data, `ContentCheckError` when checks fail."""
     cal = calendar if calendar is not None else load_calendar()
     files = {kind: data_dir / f"{kind}.json" for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}
@@ -76,13 +80,15 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     callings_file = data_dir / "callings.json"
     callings = callings_from_data(_read(callings_file)) if callings_file.exists() else {}
+    forgettings_file = data_dir / "workings" / "forgettings.json"
+    forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_book(content)
-                + check_callings(content, callings)
-                + check_whens(content, threadings, unthreadings, callings) + check_deadlines(content, cal)
-                + check_grimoire(content, threadings, unthreadings, callings)
+                + check_callings(content, callings) + check_forgettings(content, forgettings)
+                + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
+                + check_grimoire(content, threadings, unthreadings, callings, forgettings)
                 + check_saltcote(content, cal, threadings, unthreadings))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings),
-                   MappingProxyType(callings))
+                   MappingProxyType(callings), MappingProxyType(forgettings))

@@ -78,11 +78,13 @@ class Reply:
     """What the villager says when the work is promised (at the serve that makes it owed), or None."""
     works: str | None = None
     """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
-    `hands_over`, `works`, `releases` and `calls` is set."""
+    `hands_over`, `works`, `releases`, `calls` and `forgets` is set."""
     releases: str | None = None
     """The unthreading case this outcome owes a releasing of, done at night (`back_room/release.py`), or None."""
     calls: str | None = None
     """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
+    forgets: str | None = None
+    """The forgetting case this outcome owes, burnt at the hearth at night (`back_room/forgetting.py`), or None."""
     off_book: bool = False
     """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
     own name (`standing/you.py`)."""
@@ -91,7 +93,8 @@ class Reply:
     `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""
     lets_go: str | None = None
     """A ring the visit's villager lets go of as the visit concludes (story bible, "It holds only while someone can't
-    let go"), or None. Never set beside `works` or `hands_over`."""
+    let go"), or None. Beside `hands_over` it happens at the hand-over, which concludes the visit; never beside night
+    work."""
     credits: str | None = None
     """The patron whose trust this reply's work moves when it concludes, in place of the visit's villager (Gran's
     releasing is Bryony's real problem met), or None. A promise broken still falls on the visit's villager."""
@@ -104,8 +107,9 @@ class Reply:
 
     @property
     def at_night(self) -> bool:
-        """This outcome owes work done in the back room at night: a threading, a releasing or a calling back."""
-        return self.works is not None or self.releases is not None or self.calls is not None
+        """This outcome owes work done in the back room at night: a threading, a releasing, a calling back or a
+        forgetting."""
+        return self.works is not None or self.releases is not None or self.calls is not None or self.forgets is not None
 
     @property
     def owes_work(self) -> bool:

@@ -1,0 +1,182 @@
+{
+ "save_id": 1,
+ "commands": 4,
+ "day": 1,
+ "month": 2,
+ "day_of_month": 2,
+ "weekday": "monday",
+ "feast": null,
+ "village_names": [],
+ "moon": null,
+ "season": null,
+ "weather": null,
+ "slot": "night",
+ "slot_closed": false,
+ "hours_left": 6,
+ "counter": null,
+ "ledger": [
+  {
+   "visit": "v_pat",
+   "villager": {
+    "id": "pat",
+    "name": "Pat",
+    "portrait": null
+   },
+   "due": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": null,
+    "events": [
+     {
+      "id": "wed",
+      "name": "Wed",
+      "hour": null
+     },
+     {
+      "id": "shut",
+      "name": "Shut",
+      "hour": null
+     }
+    ],
+    "closed": [
+     "morning"
+    ],
+    "season": null,
+    "weather": null
+   },
+   "owes": null,
+   "works": null,
+   "releases": null,
+   "calls": null,
+   "forgets": "first",
+   "handable": false,
+   "terms": [],
+   "taken": null
+  }
+ ],
+ "stock": [
+  {
+   "id": "leaf",
+   "kind": "ingredient",
+   "name": "Leaf",
+   "icon": null,
+   "count": 8
+  },
+  {
+   "id": "tea",
+   "kind": "remedy",
+   "name": "Tea",
+   "icon": null,
+   "count": 1
+  }
+ ],
+ "recipes": [],
+ "sourcing": [],
+ "wall": [],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [
+  {
+   "visit": "v_pat",
+   "forgetting": "first",
+   "due": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": null,
+    "events": [
+     {
+      "id": "wed",
+      "name": "Wed",
+      "hour": null
+     },
+     {
+      "id": "shut",
+      "name": "Shut",
+      "hour": null
+     }
+    ],
+    "closed": [
+     "morning"
+    ],
+    "season": null,
+    "weather": null
+   },
+   "hours": 6,
+   "fewest": 1,
+   "blanks": [
+    "Tea"
+   ],
+   "workable": true,
+   "short_of_memories": false,
+   "sticks_mark": null
+  }
+ ],
+ "stay_up": {
+  "hours": 6,
+  "sleeps": {
+   "day": 2,
+   "month": 2,
+   "day_of_month": 3,
+   "weekday": "tuesday",
+   "feast": null,
+   "village_names": [],
+   "moon": null,
+   "events": [
+    {
+     "id": "tue",
+     "name": "Tue",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": null,
+   "weather": null
+  },
+  "later": [],
+  "workable": true
+ },
+ "trust": [
+  {
+   "patron": {
+    "id": "pat",
+    "name": "Pat",
+    "portrait": null
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "walked_into_marsh": false,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": "Tea"
+ },
+ "chalk": null,
+ "figure": null,
+ "assessor": null,
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "offered_wait": null
+}

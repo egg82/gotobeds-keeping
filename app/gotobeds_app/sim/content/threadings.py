@@ -1,9 +1,9 @@
-"""Every ring threading and releasing case solves: the solver's verdict reused, and a guided First played the way the
-page will play it, one allowed action at a time."""
+"""Every ring threading, releasing and forgetting case solves: the solver's verdict reused, and a guided First played the
+way the page will play it, one allowed action at a time."""
 
 from collections.abc import Mapping
 
-from gotobeds_app.minigames import ring
+from gotobeds_app.minigames import forget, ring
 from gotobeds_app.minigames.ring import unthread
 
 from ..violation import CASE_SOLVES, Violation
@@ -64,5 +64,40 @@ def check_unthreadings(cases: Mapping[str, unthread.Case]) -> list[Violation]:
         if not verdict.ok:
             found.append(Violation(CASE_SOLVES, f"{case_id} fails {','.join(verdict.failures)}"))
         if case.guide is not None and (why := _plays_release_guide(case, case.guide)) is not None:
+            found.append(Violation(CASE_SOLVES, f"{case_id}: {why}"))
+    return found
+
+
+def _plays_burn_guide(case: forget.Case, guide: forget.Guide) -> str | None:
+    """Why following `guide` step by step does not end in a forgetting, or None when it does."""
+    plan = forget.start(case)
+    for _ in guide.steps:
+        step = forget.current_step(guide, plan)
+        if step is None or not forget.allowed(guide, plan, step.act):
+            return "the guide stops before its commit"
+        try:
+            match step.act:
+                case forget.Commit():
+                    return None if forget.commit(case, plan).kind == "forgotten" else "the guided plan does not forget"
+                case forget.Light(herb=h):
+                    plan = forget.light(case, plan, h)
+                case forget.Wet(herb=h):
+                    plan = forget.wet(case, plan, h)
+                case forget.Cut(tie=t):
+                    plan = forget.cut(case, plan, t)
+        except forget.Refused as refused:
+            return f"the guide's step is refused as {refused.reason}"
+    return "the guide never commits"
+
+
+def check_forgettings(cases: Mapping[str, forget.Case]) -> list[Violation]:
+    """A violation per forgetting case failing `check_case` and per guided First that does not play through to a
+    forgetting."""
+    found: list[Violation] = []
+    for case_id, case in cases.items():
+        verdict = forget.check_case(case)
+        if not verdict.ok:
+            found.append(Violation(CASE_SOLVES, f"{case_id} fails {','.join(verdict.failures)}"))
+        if case.guide is not None and (why := _plays_burn_guide(case, case.guide)) is not None:
             found.append(Violation(CASE_SOLVES, f"{case_id}: {why}"))
     return found

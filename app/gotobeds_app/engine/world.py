@@ -75,6 +75,32 @@ class Calling(Protocol):
 
 
 @dataclass(frozen=True)
+class Forgotten:
+    """A forgetting done: the case's authored `outcome` id and `memories`, the herbs burnt: the worker pays a memory of
+    their own for each."""
+    outcome: str
+    memories: int
+
+
+class Forgetting(Protocol):
+    @property
+    def fewest(self) -> int:
+        """The fewest memories any plan that forgets the case burns: the least it can be done for."""
+        ...
+
+    @property
+    def herbs(self) -> int:
+        """How many herbs the bundle holds: the most memories a plan can burn."""
+        ...
+
+    def burn(self, light: str, wet: str | None, cut: str | None) -> Forgotten:
+        """Light the bundle at `light`, with `wet` wetted and `cut` cut (None: none). Raises `Refused` with the
+        minigame's code for a bad step (`unknown_herb`, `unknown_tie`, `never_burns`), or `unforgotten` when the plan
+        does not forget. Pure."""
+        ...
+
+
+@dataclass(frozen=True)
 class World:
     calendar: Calendar
     content: Content = NO_CONTENT
@@ -86,9 +112,12 @@ class World:
     """Unthreading case id to case; every `Reply.releases` in `content` is a key (the content checks guarantee it)."""
     callings: Mapping[str, Calling] = field(default_factory=dict[str, Calling])
     """Calling case id to case; every `Reply.calls` in `content` is a key (the content checks guarantee it)."""
+    forgettings: Mapping[str, Forgetting] = field(default_factory=dict[str, Forgetting])
+    """Forgetting case id to case; every `Reply.forgets` in `content` is a key (the content checks guarantee it)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cases", MappingProxyType(dict(self.cases)))
         object.__setattr__(self, "keepings", MappingProxyType(dict(self.keepings)))
         object.__setattr__(self, "releases", MappingProxyType(dict(self.releases)))
         object.__setattr__(self, "callings", MappingProxyType(dict(self.callings)))
+        object.__setattr__(self, "forgettings", MappingProxyType(dict(self.forgettings)))
