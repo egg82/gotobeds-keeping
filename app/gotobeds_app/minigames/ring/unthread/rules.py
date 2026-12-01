@@ -12,11 +12,12 @@ and no root does), else `lost`. Either is for good, whatever comes off after. Th
 
 Places keep the numbers they had on the whole cord, so a reading names the same place however many charms are off.
 """
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Literal
 
 from ..rules import Act, Refused, SubjectReading, read_cord
+from ..model import Charm
 from .model import Case, Plan
 
 Fate = Literal["freed", "lost"]
@@ -51,9 +52,10 @@ def start(case: Case) -> Plan:
     return Plan(())
 
 
-def _cord(case: Case, left: tuple[int, ...]) -> tuple[tuple[int, ...], tuple[Act, ...], Mapping[str, SubjectReading]]:
+def _cord(case: Case, left: tuple[int, ...], charm: Callable[[str], Charm]
+          ) -> tuple[tuple[int, ...], tuple[Act, ...], Mapping[str, SubjectReading]]:
     """The reading of the places `left`, closed up, with places numbered as on the whole cord."""
-    quiet, acts, subjects = read_cord(case.charm, (s.id for s in case.subjects), tuple(case.charms[i].id for i in left))
+    quiet, acts, subjects = read_cord(charm, (s.id for s in case.subjects), tuple(case.charms[i].id for i in left))
     return (tuple(left[i] for i in quiet), tuple(Act(left[a.by], left[a.on], a.subject, a.kind) for a in acts), subjects)
 
 
@@ -73,12 +75,13 @@ def reading(case: Case, plan: Plan) -> Reading:
     """The reading of `plan` (module docstring): the case's `settled` subjects start freed, and every other fate is
     settled at the start and after each charm comes off, in the order taken."""
     left = tuple(range(len(case.charms)))
+    by_id = {c.id: c for c in case.charms}.__getitem__  # read_cord looks charms up thousands of times in a solve
     fates: dict[str, Fate] = {s: "freed" for s in case.settled}
-    quiet, acts, subjects = _cord(case, left)
+    quiet, acts, subjects = _cord(case, left, by_id)
     _settle(fates, subjects)
     for charm in plan.taken:
         left = tuple(i for i in left if case.charms[i].id != charm)
-        quiet, acts, subjects = _cord(case, left)
+        quiet, acts, subjects = _cord(case, left, by_id)
         _settle(fates, subjects)
     return Reading(left, quiet, acts, subjects, fates, _status(case, fates))
 

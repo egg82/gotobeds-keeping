@@ -45,13 +45,15 @@ def _canonical(case: unthread.Case, off: set[str], settled: set[str]) -> Start:
     return (tuple(c.id for c in case.charms if c.id in off), tuple(s.id for s in case.subjects if s.id in settled))
 
 
-def _failures(case: unthread.Case, start: Start) -> tuple[str, ...]:
+def _checked(case: unthread.Case, start: Start) -> tuple[tuple[str, ...], tuple[tuple[str, ...], ...]]:
+    """The case's failures from `start`, and its winning plans from there."""
     off, settled = start
     if not set(settled) <= set(case.frees):
-        return (NOT_CUMULATIVE,)
+        return (NOT_CUMULATIVE,), ()
     if set(case.frees) <= set(settled):
-        return (NOTHING_TO_FREE,)
-    return unthread.check_case(hanging(case, off, settled)).failures
+        return (NOTHING_TO_FREE,), ()
+    check = unthread.check_case(hanging(case, off, settled))
+    return check.failures, check.winners
 
 
 def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
@@ -60,12 +62,12 @@ def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> It
         case = unthreadings[case_id].case
         reached = set(starts)
         for start in sorted(starts):
-            failures = _failures(case, start)
+            failures, winners = _checked(case, start)
             if failures:
                 where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
                 yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))
                 continue
-            for plan in unthread.winners(hanging(case, *start)):
+            for plan in winners:
                 reached.add(_canonical(case, {*start[0], *plan}, {*start[1], *case.frees}))
         starts = reached
 

@@ -40,9 +40,16 @@ def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
     return replace(lib, content=replace(content, scenes=(*content.scenes, scene), days=days))
 
 
+def _after_bryony() -> int:
+    """Ten days past Bryony's last beat: late enough for every band and ending of hers, without playing the whole year."""
+    content = library().content
+    hers = {v.id for v in content.visits if v.villager == "bryony"} | {s.id for s in content.scenes if "bryony" in s.cast}
+    return max(d.day for d in content.days.played for beats in d.beats.values() if hers & set(beats)) + 10
+
+
 @pytest.mark.parametrize("state", ["gran_kept", "none", "left"])
 def test_each_ending_of_an_ask_can_be_steered_to(state: str):
-    after = max(d.day for d in library().content.days.played) + 10
+    after = _after_bryony()
     scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
     branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}))
     assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
@@ -60,7 +67,7 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
 
 @pytest.mark.parametrize("band", ["wary", "even", "close"])
 def test_each_band_of_a_patron_can_be_steered_to(band: str):
-    after = max(d.day for d in library().content.days.played) + 10
+    after = _after_bryony()
     scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", When(None, (band,), trust="bryony"))
     [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}))
     assert (branch.state, branch.came, branch.failures) == (band, True, ())
