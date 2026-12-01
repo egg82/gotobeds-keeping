@@ -7,6 +7,7 @@ from ..engine import Calendar, Content, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .supply_checks import check_supply
+from .when_checks import check_whens
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -142,27 +143,6 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
                 yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")
 
 
-def _states(content: Content, beat: str) -> set[str]:
-    """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
-    visit = next((v for v in content.visits if v.id == beat), None)
-    if visit is None:
-        return {"unmet", "seen"}
-    if visit.kind == "trade":
-        return {"unmet", "traded", "left"}
-    owes = any(r.hands_over is not None or r.works is not None for r in visit.on_outcome.values())
-    return {"unmet", "open", "none", *visit.on_outcome, *(["owed"] if owes else []),
-            *(["left"] if visit.due_in_days is None else [])}
-
-
-def _scenes(content: Content) -> Iterator[Problem]:
-    beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-    for i, s in enumerate(content.scenes):
-        if s.when is None or s.when.beat not in beats:
-            continue
-        can = _states(content, s.when.beat)
-        yield from (Problem(f"scenes[{i}].when.is[{j}]", "unknown_state") for j, x in enumerate(s.when.states) if x not in can)
-
-
 def _recipes(content: Content) -> Iterator[Problem]:
     kept = {x.id for x in content.ingredients if x.kept}
     for i, r in enumerate(content.recipes):
@@ -201,5 +181,5 @@ def _placement(content: Content) -> Iterator[Problem]:
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, scene states, recipes, cases, placement,
     supply); empty means sound."""
-    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *_scenes(content),
+    return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *check_whens(content),
             *_recipes(content), *_cases(cases), *_placement(content), *check_supply(content, calendar))
