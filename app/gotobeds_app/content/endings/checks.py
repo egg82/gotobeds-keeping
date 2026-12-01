@@ -1,0 +1,62 @@
+"""The checks on the endings (`engine/content/model_endings.py`) across kinds, and on a `when` that keys on an ending.
+
+`check_endings(content, calendar)`, with endings content: `not_played_day` at `endings.day` for a day no played day is on; `unknown_id` at
+`calendar.events.<id>.closes_in_ending` for a calendar closure keyed to no ending; per ending, `unknown_id` at
+`endings.endings[i].patrons[j]` for no villager and `not_patron` there for one who is not a patron; `duplicate_ending`
+at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
+Everyone else is all right, one ending per patron and one mix per pair).
+
+`ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`: `unknown_id` at `<where>.ending` for no
+such ending; `unknown_state` at `<where>.is[j]` for a colouring that ending's kind does not have (`engine.colours_of`);
+for a visit `unsettled_state` there, since the ending is not decided until its day; and `before_ending` at `<where>`
+for a beat placed before the ending day, where it could never come."""
+
+from collections.abc import Iterator
+
+from ...engine import Calendar, Content, When, colours_of
+from ..problem import Problem
+
+
+def check_endings(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
+    return tuple(_endings(content, calendar))
+
+
+def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    endings = content.endings
+    if endings is None:
+        return
+    ids = {e.id for e in endings.endings}
+    for event in calendar.events:
+        if event.closes_in_ending is not None and event.closes_in_ending not in ids:
+            yield Problem(f"calendar.events.{event.id}.closes_in_ending", "unknown_id")
+    if all(d.day != endings.day for d in content.days.played):
+        yield Problem("endings.day", "not_played_day")
+    roles = {v.id: v.role for v in content.villagers}
+    seen: set[tuple[str, frozenset[str]]] = set()
+    for i, e in enumerate(endings.endings):
+        where = f"endings.endings[{i}]"
+        for j, p in enumerate(e.patrons):
+            if p not in roles:
+                yield Problem(f"{where}.patrons[{j}]", "unknown_id")
+            elif roles[p] != "patron":
+                yield Problem(f"{where}.patrons[{j}]", "not_patron")
+        key = (e.kind, frozenset(e.patrons))
+        if key in seen:
+            yield Problem(where, "duplicate_ending")
+        seen.add(key)
+
+
+def ending_when(content: Content, where: str, when: When, beat: str, is_visit: bool) -> Iterator[Problem]:
+    endings = content.endings
+    kind = next((e.kind for e in endings.endings if e.id == when.ending), None) if endings is not None else None
+    if endings is None or kind is None:
+        yield Problem(f"{where}.ending", "unknown_id")
+        return
+    for j, x in enumerate(when.states):
+        if x not in colours_of(kind):
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+    placed = next((d.day for d in content.days.played for beats in d.beats.values() if beat in beats), None)
+    if placed is not None and placed < endings.day:
+        yield Problem(where, "before_ending")

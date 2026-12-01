@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from .day import Slot
+from .endings.reached import Reached
 
 
 @dataclass(frozen=True)
@@ -131,6 +132,8 @@ class State:
     terms: tuple[tuple[str, str], ...] = ()
     """(visit id, term id) for each night job's terms as the asking closed, in order: the term taken, or the reply's
     `"nothing"` term when none was (`counter/terms.py`). Never removed; paid only if the work concludes."""
+    ending: Reached | None = None
+    """The ending, fixed by the first command that reached it (`endings/pick.py`, `fix`); None until then."""
     tried: tuple[tuple[str, int], ...] = ()
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""
