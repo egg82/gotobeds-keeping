@@ -51,7 +51,7 @@ def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_hand
     handed = play.send("hand_over", {"visit": CASE}).json()
     line, meets = SAID_FOR["sleep_tea"]
     assert ([said["id"] for said in handed["said"]], handed["meets"]) == ([line], meets)
-    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 1
+    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 2
     assert handed["state"]["ledger"] == []
     refused(play, "hand_over", {"visit": CASE}, "not_owed")
 

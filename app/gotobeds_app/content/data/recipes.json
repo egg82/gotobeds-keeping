@@ -1,6 +1,6 @@
 [
-  {"id": "sleep_tea", "inputs": {"valerian": 1}, "hours": 1, "makes": "sleep_tea",
-   "known_from": {"day": 1, "slot": "afternoon"}, "source": "draft"},
-  {"id": "salt_eel", "inputs": {"cold_eel": 1, "salt": 1}, "hours": 1, "makes": "salted_eel", "unchanged": "eel_salt_unchanged",
-   "known_from": {"day": 2, "slot": "afternoon"}, "source": "draft"}
+  {"id": "sleep_tea", "inputs": {"valerian": 1}, "hours": [2, 1], "makes": "sleep_tea",
+   "known_from": {"day": 1, "slot": "afternoon"}, "source": "design"},
+  {"id": "salt_eel", "inputs": {"cold_eel": 1, "salt": 1}, "hours": [2, 1], "makes": "salted_eel", "unchanged": "eel_salt_unchanged",
+   "known_from": {"day": 2, "slot": "afternoon"}, "source": "design"}
 ]

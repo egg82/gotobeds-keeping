@@ -34,7 +34,7 @@ def test_day_ones_afternoon_makes_the_tea_from_valerian_and_hands_it_to_bryony()
     assert [r.id for r in engine.makeable(afternoon, WORLD)] == ["sleep_tea"]
     made = engine.apply(afternoon, engine.Make("sleep_tea"), WORLD)
     assert (made.held("valerian"), made.held("sleep_tea")) == (0, 1)
-    assert made.hours_left == afternoon.hours_left - 1
+    assert made.hours_left == afternoon.hours_left - 2
     handed = engine.apply(made, engine.HandOver("bryony_gran_tired"), WORLD)
     assert handed.results[-1] == ("bryony_gran_tired", "bryony_sleep_tea")
     assert handed.held("sleep_tea") == 0 and handed.ledger == ()

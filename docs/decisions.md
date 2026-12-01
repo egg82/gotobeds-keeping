@@ -104,6 +104,10 @@ A known recipe is made at the front counter (morning or afternoon) as one commit
 player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
 brings in what it offers. A recipe is known from the day and slot the content places it.
 
+Mastery is felt as free time: a recipe's hours fall with the times it has been made (a list in its data, the last entry
+holding after that, never rising), and the sheet states the hours the next make costs. A make that a kept input stops
+does not count.
+
 Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
 chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
 its remedy too), and the villager answers what was promised. Handing it over later is free, takes the remedy from

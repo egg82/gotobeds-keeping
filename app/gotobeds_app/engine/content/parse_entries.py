@@ -65,6 +65,17 @@ def _inputs(data: Any, where: str) -> tuple[tuple[str, int], ...]:
     return tuple((text(k, at(where, str(k))), count(v, at(where, str(k)))) for k, v in o.items())
 
 
+def _hours(data: Any, where: str) -> tuple[int, ...]:
+    """Hours by times made: a list of ints >= 1 that never rises, or one int standing for a list of one."""
+    if isinstance(data, list):
+        out = tuple(count(x, f"{where}[{i}]") for i, x in enumerate(listed(data, where, 1)))
+        for i in range(1, len(out)):
+            if out[i] > out[i - 1]:
+                raise Fault(f"{where}[{i}]", "bad_value")
+        return out
+    return (count(data, where),)
+
+
 @faults_as(ContentFormatError)
 def recipe_from_data(data: Any, where: str = "") -> Recipe:
     o = obj(data, where, ("id", "inputs", "hours", "makes", "known_from", "source"), ("unchanged",))
@@ -73,7 +84,7 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
     slot = choice(known["slot"], at(kw, "slot"), tuple(s.value for s in ORDER))
     return Recipe(
         id=text(o["id"], at(where, "id")), inputs=_inputs(o["inputs"], at(where, "inputs")),
-        hours=count(o["hours"], at(where, "hours")), makes=text(o["makes"], at(where, "makes")),
+        hours=_hours(o["hours"], at(where, "hours")), makes=text(o["makes"], at(where, "makes")),
         unchanged=text(o["unchanged"], at(where, "unchanged")) if "unchanged" in o else None,
         known_day=count(known["day"], at(kw, "day")), known_slot=Slot(slot), source=source(o, where),
     )

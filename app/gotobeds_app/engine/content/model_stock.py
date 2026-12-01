@@ -50,11 +50,12 @@ class CounterRemedy:
 @dataclass(frozen=True)
 class Recipe:
     """A known remedy the front counter makes: `inputs` (ingredient id, count) pairs in data order, taken from stock,
-    for `hours` of the slot, giving one `makes` counter remedy. `unchanged` is the shop's line when an input is kept
+    for `hours` of the slot, giving one `makes` counter remedy. `hours[n]` is the cost once it has been made `n` times,
+    the last entry holding after that; never rising (mastery shortens a known brew). `unchanged` is the shop's line when an input is kept
     (and nothing is made), or None. Makeable from `known_day`'s `known_slot` onward."""
     id: str
     inputs: tuple[tuple[str, int], ...]
-    hours: int
+    hours: tuple[int, ...]
     makes: str
     unchanged: str | None
     known_day: int
