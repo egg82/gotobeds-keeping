@@ -541,6 +541,40 @@ its ring like any other, and the step before the seal names the price.
   called-back thing is kept, and every keeping is a ring.
 - **Rejected:** sundew acting on the call beneath it, as every other layer does. The ruling has it beneath the call.
 
+## A forgetting is a bundle burnt, paid a memory per herb
+
+A forgetting is fire spreading through a bound bundle at the hearth (design doc, the minigames paragraph; the mock-up's
+"Burning Lettice's bundle"), burnt at night for a commission whose reply `forgets` a forgetting case. Each herb holds
+one of the asker's memories. Dry reed burns and passes fire along every thread tied to it; bog myrtle burns one way,
+catching only from the herb behind it and passing only to the herb ahead; damp moss never burns. Before lighting, the
+player may wet one herb, which will not catch, and cut one thread, which fire cannot cross. Every herb that burns is
+forgotten. The case says which memories must go, which must stay and, if there is one, which the asker would rather
+keep. The reading says what the fire would do after every pencilled choice, so trying costs nothing; a plan that does
+not forget (lit on moss or the wetted herb, burning a memory that must stay, or leaving one that must go) is never
+offered and costs nothing. It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
+reads as a cord.
+
+It costs one of the shopkeeper's memories for each memory removed (story bible, Magic rules, "The worker pays"): one
+per herb burnt, each the recipe made most often, ties to the latest, applied in turn ("What the workings cost, and why
+each cost bites"). It takes the whole night and counts as one working on the water mark however many memories it burns.
+The listing says the fewest memories the case can be done for, which the solver works out, and the commit preview names
+every label the pencilled plan blanks, in order, from the function the command pays by. A burn needing more memories
+than the recipes the shopkeeper has made is refused, and when even the fewest is too many the slip is greyed with the
+reason before the bundle is opened (design rulings on #100, 2026-12-01). Since the price is one per herb burnt, every
+herb that can burn must be one of the asker's memories: the case format refuses one that is not. The solver holds a
+guided First to the fewest memories the case allows.
+
+A forgetting is not letting go, so it never writes a name on Ebba's list ("A name on Ebba's list is written once, and
+the water mark moves"); the content checks refuse a list entry keyed on a forgetting's outcome.
+
+The guided First is Lettice's, her fourth ask on day 41 (#101 places the visit; the case is `lettice_brother`):
+three herbs, light the door, cut its thread to her boy, and the wedding, in moss, stops the fire. It costs one memory,
+named on the step before it is lit.
+
+- **Rejected:** the prototype's spoilt bundles, a count of retries a smouldering plan used up. A plan that does not
+  forget is refused at no cost, as a slack ring and an unreleased plan are.
+- **Rejected:** a working per memory on the water mark. One night's forgetting is one working.
+
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
