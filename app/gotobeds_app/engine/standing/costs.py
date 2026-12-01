@@ -7,12 +7,22 @@ the shopkeeper walks into the marsh, and `apply` refuses every later command wit
 follows is not built yet.
 
 Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
-`mornings_slept` counts them, the measure an ending reads. Memories arrive with the working that costs them."""
+`mornings_slept` counts them, the measure an ending reads. A stay-up (`back_room/stay_up.py`) is paid the same way.
+
+Sleep also shows standing: `sleep_band` is how many of `SLEEP_BANDS` the mornings slept have reached, and the page draws
+the shop later at every hour by it (placeholders, tuned with the other costs).
+
+Memories: a forgetting spends one by rule, never by choice: the recipe made most often so far, ties to the one made most
+recently (`memory_at_stake`, which a forgetting's preview names). `forget` puts it on `State.forgotten`, a blank jar
+label, and resets its mastery count; making it again relearns it at its first-make hours (`make.py`). `memories_spent`
+counts the blank labels. No content calls `forget` yet."""
 
 from dataclasses import replace
 
 from ..state import State
 
+SLEEP_BANDS = (1, 3, 6)
+"""Mornings slept at which the shop looks one step later."""
 PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45
@@ -33,6 +43,34 @@ def years_spent(state: State) -> int:
 def mornings_slept(state: State) -> int:
     """Mornings slept through, paid for releasings."""
     return len(state.slept)
+
+
+def sleep_band(state: State) -> int:
+    """How many of `SLEEP_BANDS` the mornings slept have reached: 0 for a well-rested shopkeeper."""
+    return sum(mornings_slept(state) >= n for n in SLEEP_BANDS)
+
+
+def memories_spent(state: State) -> int:
+    """Memories spent: each blanks one jar label."""
+    return len(state.forgotten)
+
+
+def memory_at_stake(state: State) -> str | None:
+    """The recipe a forgetting would take: the one made most often, ties to the most recently made; None when nothing
+    has been made."""
+    counts = dict(state.made)
+    order = {r: i for i, r in enumerate(state.last_made)}
+    made = [r for r, n in counts.items() if n > 0]
+    return max(made, key=lambda r: (counts[r], order.get(r, -1)), default=None)
+
+
+def forget(state: State) -> State:
+    """`state` with `memory_at_stake` spent: blanked, and its mastery count reset. Unchanged when nothing has been made."""
+    recipe = memory_at_stake(state)
+    if recipe is None:
+        return state
+    return replace(state, forgotten=(*state.forgotten, recipe), made=tuple((r, n) for r, n in state.made if r != recipe),
+                   last_made=tuple(r for r in state.last_made if r != recipe))
 
 
 def walked_into_marsh(state: State) -> bool:

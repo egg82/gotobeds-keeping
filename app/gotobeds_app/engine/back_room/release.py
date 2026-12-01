@@ -2,7 +2,8 @@
 releasing is paid in the morning it sleeps through"): a commission owed a releasing (`Open.releases`) is done at night
 by unthreading charms off its ring, which takes the whole night and costs the next morning's sleep.
 
-`Unthread(visit, charms)`: refusals, in order: `no_release` (no commission for `visit` is owed a releasing), then as
+`Unthread(visit, charms)`: refusals, in order: `no_release` (no commission for `visit` is owed a releasing),
+`already_asleep` (a stay-up already pays tomorrow's morning: a night spends at most one), then as
 `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`), then the case's own codes
 (`world.World`'s `Release.unthread`; `unreleased` when the plan does not release, so the player tries again for
 nothing). When it releases: the night's hours are spent; tomorrow's morning is slept through (`State.slept`, so the
@@ -53,6 +54,8 @@ def _start(state: State, world: World, visit: str) -> tuple[Open, State]:
     entry = _owed(state, visit)
     if entry is None:
         raise Refused("no_release")
+    if state.day + 1 in state.slept:
+        raise Refused("already_asleep")
     return entry, spend_night(state, world)
 
 

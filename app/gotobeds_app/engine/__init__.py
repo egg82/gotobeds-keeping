@@ -132,6 +132,14 @@ releasing costs the next morning: `State.slept` records it, `State.asleep(day, s
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
 off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
 
+# Staying up and forgetting
+
+`StayUp()` at night buys another night's hours and costs tomorrow's morning, slept through as a releasing's is
+(`back_room/stay_up.py`; `stay_up_offer(state, world)` is what the page shows before the player chooses). Wire form:
+`("stay_up", {})`. A memory spent is a recipe on `State.forgotten` (`standing/costs.py`: `forget`, `memory_at_stake`,
+`memories_spent`); making it again relearns it at its first-make hours. A stay-up and a releasing exclude each other:
+the second is refused `already_asleep`.
+
 # The player's name
 
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
@@ -175,7 +183,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Unthread, Wait, WaitFor,
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade, Unthread, Wait, WaitFor,
     from_wire, to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
@@ -197,8 +205,9 @@ from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.release import ReleaseWork, release_work
 from .back_room.renewal import Renewal, renewals
+from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, keeping_price, mornings_slept, walked_into_marsh, years_spent
+from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
 from .standing.patrons import BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
@@ -231,6 +240,7 @@ __all__ = [
     "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
-    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work",
+    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
+    "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
 ]

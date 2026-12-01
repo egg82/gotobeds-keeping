@@ -1,5 +1,5 @@
 {
- "save_id": 87,
+ "save_id": 104,
  "commands": 96,
  "day": 240,
  "month": 9,
@@ -157,6 +157,24 @@
  ],
  "night_work": [],
  "release_work": [],
+ "stay_up": {
+  "hours": 6,
+  "sleeps": {
+   "day": 241,
+   "month": 9,
+   "day_of_month": 30,
+   "weekday": "wednesday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "harvest",
+   "weather": "fog"
+  },
+  "later": [],
+  "workable": true
+ },
  "trust": [
   {
    "patron": {
@@ -196,7 +214,10 @@
   "next_keeping_years": 3,
   "years_limit": 45,
   "walked_into_marsh": false,
-  "mornings_slept": 0
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null
  },
  "you": {
   "name": null,

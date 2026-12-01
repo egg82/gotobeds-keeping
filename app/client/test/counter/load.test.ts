@@ -8,7 +8,7 @@ assert.equal(newestSave([save(1, '2026-11-02T00:00:00Z'), save(2, '2026-11-03T00
 
 const STATE = {
   save_id: 2, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday', feast: null, village_names: [],
-  moon: null, slot: 'night', slot_closed: true, hours_left: 0,
+  moon: null, slot: 'night', slot_closed: true, hours_left: 0, costs: { memories_spent: 0, sleep_band: 0 },
 };
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const serving = (routes: Record<string, Response>): typeof fetch => async (input, init) => {

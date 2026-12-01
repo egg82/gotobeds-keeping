@@ -6,8 +6,8 @@ const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
   feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous', season: 'winter', weather: null,
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [], sourcing: [],
-  wall: [], night_work: [], release_work: [], trust: [],
-  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, walked_into_marsh: false, mornings_slept: 0 },
+  wall: [], night_work: [], release_work: [], stay_up: null, trust: [],
+  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, walked_into_marsh: false, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null },
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   offered_wait: null,
 };

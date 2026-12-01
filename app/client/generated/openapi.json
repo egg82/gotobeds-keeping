@@ -1462,6 +1462,25 @@
           "mornings_slept": {
             "type": "integer",
             "title": "Mornings Slept"
+          },
+          "sleep_band": {
+            "type": "integer",
+            "title": "Sleep Band"
+          },
+          "memories_spent": {
+            "type": "integer",
+            "title": "Memories Spent"
+          },
+          "next_memory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Memory"
           }
         },
         "type": "object",
@@ -1470,7 +1489,10 @@
           "next_keeping_years",
           "years_limit",
           "walked_into_marsh",
-          "mornings_slept"
+          "mornings_slept",
+          "sleep_band",
+          "memories_spent",
+          "next_memory"
         ],
         "title": "CostsView",
         "description": "What the workings have cost the shopkeeper."
@@ -2574,6 +2596,10 @@
             "type": "array",
             "title": "Inputs"
           },
+          "forgotten": {
+            "type": "boolean",
+            "title": "Forgotten"
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -2584,6 +2610,7 @@
           "id",
           "makes",
           "inputs",
+          "forgotten",
           "hours"
         ],
         "title": "RecipeView",
@@ -3251,6 +3278,16 @@
             "type": "array",
             "title": "Release Work"
           },
+          "stay_up": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StayUpView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "trust": {
             "items": {
               "$ref": "#/components/schemas/TrustView"
@@ -3309,6 +3346,7 @@
           "wall",
           "night_work",
           "release_work",
+          "stay_up",
           "trust",
           "costs",
           "you",
@@ -3316,6 +3354,37 @@
           "offered_wait"
         ],
         "title": "StateView"
+      },
+      "StayUpView": {
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "sleeps": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "later": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Later"
+          },
+          "workable": {
+            "type": "boolean",
+            "title": "Workable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hours",
+          "sleeps",
+          "later",
+          "workable"
+        ],
+        "title": "StayUpView",
+        "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."
       },
       "StepView": {
         "properties": {

@@ -470,6 +470,12 @@ export interface components {
             walked_into_marsh: boolean;
             /** Mornings Slept */
             mornings_slept: number;
+            /** Sleep Band */
+            sleep_band: number;
+            /** Memories Spent */
+            memories_spent: number;
+            /** Next Memory */
+            next_memory: string | null;
         };
         /** CounterRemedyView */
         CounterRemedyView: {
@@ -848,6 +854,8 @@ export interface components {
             makes: components["schemas"]["CounterRemedyView"];
             /** Inputs */
             inputs: components["schemas"]["InputView"][];
+            /** Forgotten */
+            forgotten: boolean;
             /** Hours */
             hours: number;
         };
@@ -1083,12 +1091,26 @@ export interface components {
             night_work: components["schemas"]["NightWorkView"][];
             /** Release Work */
             release_work: components["schemas"]["ReleaseWorkView"][];
+            stay_up: components["schemas"]["StayUpView"] | null;
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
+        };
+        /**
+         * StayUpView
+         * @description Staying up the night, done in the back room by the `stay_up` command: its commit preview.
+         */
+        StayUpView: {
+            /** Hours */
+            hours: number;
+            sleeps: components["schemas"]["DayView"];
+            /** Later */
+            later: components["schemas"]["PersonView"][];
+            /** Workable */
+            workable: boolean;
         };
         /**
          * StepView

@@ -41,3 +41,9 @@
 .make-guide, .choices.make-guide { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .3em; }
 .make-guide .now { margin: 0; font-size: 1.05em; }
 .make-guide .reason { margin: 0; opacity: .8; line-height: 1.35; }
+
+/* Ebba's jars: a blank paper label (book.css's .jar-label) for each memory spent, in a row along the back of the counter. */
+.surface { position: relative; }
+.blanks { position: absolute; top: calc(var(--u) * 2px); left: 3%; display: flex; flex-wrap: wrap; gap: .3em; z-index: 1; }
+.jar-label.blank { display: inline-block; min-width: 4.5em; min-height: 1.3em; margin: 0; }
+.recipe.forgotten .jar-label.blank { justify-self: start; }

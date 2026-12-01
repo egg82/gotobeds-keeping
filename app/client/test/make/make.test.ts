@@ -20,7 +20,7 @@ assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is 
 // Day one's afternoon: the tea, from the one valerian, for its stated hour.
 const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map(rowOf), [{
-  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours',
+  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
 }]);
 

@@ -9,6 +9,7 @@ import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
 import { drawGuideWords, type MakeGuide } from './guide';
+import { blankLabel } from './labels';
 import { rowOf, type Row } from './rows';
 
 /** `lit`: true for the guided recipe, false for any other while a guide runs (inert), null with no guide. */
@@ -17,10 +18,11 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLEle
     el(doc, 'span', 'item', use.icon === null ? '' : sprite(doc, 'icons', use.icon, 'icon grade', 'var(--su)'), use.text));
   const make = lit === false ? inert(doc, 'obj make-go', 'Make') : el(doc, 'button', lit ? 'obj make-go target' : 'obj make-go', 'Make');
   make.type = 'button';
-  make.setAttribute('aria-label', `Make ${row.makes.toLowerCase()}`);
+  make.setAttribute('aria-label', row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`);
   if (lit !== false) make.addEventListener('click', () => send(row.command.kind, row.command.payload, make));
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
-  return el(doc, 'li', 'recipe', el(doc, 'b', 'makes', row.makes), pair, el(doc, 'b', 'cost', row.cost), make);
+  const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', 'makes', row.makes);
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, el(doc, 'b', 'cost', row.cost), make);
 }
 
 export class MakeSheet implements PageState {

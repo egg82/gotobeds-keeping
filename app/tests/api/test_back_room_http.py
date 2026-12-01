@@ -21,8 +21,8 @@ def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Mak
     state = Save(make_client).state()
     assert (state["wall"], state["night_work"]) == ([], [])
     assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "walked_into_marsh": False,
-                              "mornings_slept": 0}
-    assert state["release_work"] == []
+                              "mornings_slept": 0, "sleep_band": 0, "memories_spent": 0, "next_memory": None}
+    assert state["release_work"] == [] and state["stay_up"] is None
     assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0), ("lettice", 0), ("abner", 0)]
 
 
@@ -74,3 +74,18 @@ def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make
     sent = save.send("choose", {"visit": "bryony_keep_gran", "pick": "you_asked"}).json()
     assert [line["id"] for line in sent["said"]] == ["you_ask_keep_gran", "bryony_not_finished"] and sent["meets"] is None
     assert [(w["ring"], w["years"]) for w in sent["state"]["night_work"]] == [("gran", 3)]
+
+
+def test_staying_up_is_priced_before_it_is_chosen_and_then_does_what_it_said(make_client: Maker) -> None:
+    save = Save(make_client)
+    while save.state()["slot"] != "night":
+        save.send("end_slot")
+    before = save.state()
+    offer = before["stay_up"]
+    assert (offer["hours"], offer["workable"], offer["sleeps"]["day"]) == (6, True, before["day"] + 1)
+    after = save.send("stay_up", {}).json()["state"]
+    assert after["hours_left"] == before["hours_left"] + offer["hours"] and after["costs"]["mornings_slept"] == 1
+    assert after["stay_up"]["workable"] is False
+    assert save.send("stay_up", {}).json() == {"error": "already_asleep"}
+    morning = save.send("end_slot").json()["state"]
+    assert (morning["day"], morning["slot"]) == (before["day"] + 1, "afternoon") and morning["costs"]["sleep_band"] == 1

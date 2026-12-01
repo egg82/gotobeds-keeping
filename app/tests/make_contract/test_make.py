@@ -1,7 +1,7 @@
 """Make: refusal order, what a success spends and takes, and the kept-input rule."""
 from dataclasses import replace
 
-from gotobeds_app.engine import EndSlot, Make, State, Wait, apply, hours_now, makeable
+from gotobeds_app.engine import EndSlot, Make, State, Wait, Recipe, apply, forget, hours_now, makeable, memory_at_stake
 
 from gotobeds_app.api.stock_views import recipes_view
 
@@ -159,3 +159,27 @@ def test_the_listing_the_page_draws_states_the_hours_the_next_make_costs() -> No
     after = apply(state, Make("r_mastery"), W)
     assert (first, shown(after)) == (3, 2)
     assert shown(after) == after.hours_left - apply(after, Make("r_mastery"), W).hours_left
+
+
+
+def test_forgetting_blanks_the_most_made_recipe_and_making_it_again_relearns_it_at_first_make_hours() -> None:
+    once = apply(day_one(), Make("r_mastery"), W)
+    twice = apply(apply(once, EndSlot(), W), Make("r_mastery"), W)
+    state = twice
+    assert (hours_now(state, recipe("r_mastery")), memory_at_stake(state)) == (1, "r_mastery")
+    gone = replace(forget(state), hours_left=4)
+    assert gone.forgotten == ("r_mastery",) and hours_now(gone, recipe("r_mastery")) == 3 and gone.made == ()
+    assert "r_mastery" in [r.id for r in makeable(gone, W)]
+    back = apply(gone, Make("r_mastery"), W)
+    assert back.forgotten == () and dict(back.made) == {"r_mastery": 1}
+    assert forget(day_one()) == day_one()
+
+
+def test_a_tie_in_times_made_goes_to_the_most_recently_made() -> None:
+    state = replace(day_one(), made=(("r_mastery", 1), ("r_tonic", 1)), last_made=("r_tonic", "r_mastery"))
+    assert memory_at_stake(state) == "r_mastery"
+    assert memory_at_stake(replace(state, last_made=("r_mastery", "r_tonic"))) == "r_tonic"
+
+
+def recipe(ident: str) -> Recipe:
+    return next(r for r in W.content.recipes if r.id == ident)

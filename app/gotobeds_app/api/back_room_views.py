@@ -78,6 +78,19 @@ class ReleaseWorkView(BaseModel):
     """`unthread` would be accepted now with a plan that releases: it is night and the night has the hours."""
 
 
+class StayUpView(BaseModel):
+    """Staying up the night, done in the back room by the `stay_up` command: its commit preview."""
+
+    hours: int
+    """Hours of work it buys: stated before the player commits, and exactly what it gives."""
+    sleeps: DayView
+    """The day whose morning it costs: always tomorrow."""
+    later: list[PersonView]
+    """Who that morning would bring, in order: they come in its afternoon instead, so nothing is lost unannounced."""
+    workable: bool
+    """`stay_up` would be accepted now."""
+
+
 class TrustView(BaseModel):
     patron: PersonView
     trust: int
@@ -95,7 +108,14 @@ class CostsView(BaseModel):
     walked_into_marsh: bool
     """The limit is reached: every command is refused (the ending is not built yet)."""
     mornings_slept: int
-    """Mornings slept through, paid for releasings."""
+    """Mornings slept through, paid for releasings and staying up."""
+    sleep_band: int
+    """How far the sleep spent shows, 0 for none: the shop looks later at every hour by it."""
+    memories_spent: int
+    """Memories spent: each one a blank label on Ebba's jars until the recipe is made again."""
+    next_memory: str | None
+    """The remedy whose label the next forgetting blanks (the one made most often, ties to the latest); None when nothing
+    has been made."""
 
 
 def _renewal(r: engine.Renewal) -> RenewalView:
@@ -132,13 +152,26 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
             for w in engine.release_work(state, world)]
 
 
+def stay_up_view(state: engine.State, world: engine.World) -> StayUpView | None:
+    offer = engine.stay_up_offer(state, world)
+    if offer is None:
+        return None
+    return StayUpView(hours=offer.hours, sleeps=day_view(world.calendar.facts(offer.sleeps)),
+                      later=[p for b in offer.later if (p := _who(world, b)) is not None], workable=offer.refused is None)
+
+
 def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:
     """Every patron in content order, 0 for one never moved."""
     return [TrustView(patron=person(world.content, v.id), trust=engine.trust(state, v.id))
             for v in world.content.villagers if v.role == "patron"]
 
 
-def costs_view(state: engine.State) -> CostsView:
+def costs_view(state: engine.State, world: engine.World) -> CostsView:
+    at_stake = engine.memory_at_stake(state)
+    recipe = next((r for r in world.content.recipes if r.id == at_stake), None)
+    next_memory = None if recipe is None else next(r.name for r in world.content.remedies if r.id == recipe.makes)
     return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
                      years_limit=engine.YEARS_LIMIT, walked_into_marsh=engine.walked_into_marsh(state),
-                     mornings_slept=engine.mornings_slept(state))
+                     mornings_slept=engine.mornings_slept(state),
+                     sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
+                     next_memory=next_memory)
