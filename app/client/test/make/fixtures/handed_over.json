@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 73,
+  "save_id": 167,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -17,7 +17,7 @@
   "weather": "fog",
   "slot": "afternoon",
   "slot_closed": false,
-  "hours_left": 3,
+  "hours_left": 2,
   "counter": {
    "beat": "sleep_tea_label",
    "kind": "scene",

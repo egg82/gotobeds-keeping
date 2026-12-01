@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 75,
+  "save_id": 169,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -15,7 +15,7 @@
   "weather": "fog",
   "slot": "afternoon",
   "slot_closed": false,
-  "hours_left": 3,
+  "hours_left": 2,
   "counter": null,
   "ledger": [
    {
@@ -88,7 +88,7 @@
       "count": 1
      }
     ],
-    "hours": 1
+    "hours": 2
    }
   ],
   "sourcing": [
