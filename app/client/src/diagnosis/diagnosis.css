@@ -24,8 +24,7 @@
 
 .dx-request { display: flex; gap: calc(var(--u) * 3px); align-items: flex-start; }
 .dx-request .portrait { flex: none; align-self: flex-start; }
-.dx-request .said { flex: 1; min-width: 0; display: grid; gap: .3em; padding: .55em .8em; background: var(--g8); color: var(--g1);
-  border: var(--px) solid var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g6); }
+.dx-request .said { --fr: var(--f-paper); flex: 1; min-width: 0; display: grid; gap: .3em; padding: .55em .8em; color: var(--g1); }
 .dx-request .line { margin: 0; font-size: max(1.05em, calc(var(--u) * 2.6px * var(--ts, 1))); line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
 .dx-request mark.linked { background: none; color: inherit; text-decoration: underline dotted #8a5a12;
   text-decoration-thickness: max(2px, calc(var(--u) * .4px)); text-underline-offset: .2em; }
@@ -35,8 +34,7 @@
 [data-layout="wide"] .dx-request .portrait .face { width: calc(48px * var(--su)) !important; height: calc(48px * var(--su)) !important; }
 [data-layout="tall"] .dx-request .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); }
 
-.dx-guide, .dx-rules { padding: .5em .8em; background: var(--g2); border: var(--px) solid var(--g0);
-  border-left: calc(var(--u) * 2px) solid var(--amb); box-shadow: inset 0 0 0 var(--px) var(--g4); }
+.dx-guide, .dx-rules { --fr: var(--f-tray); padding: .5em .8em; margin-left: calc(var(--u) * 2px); box-shadow: calc(var(--u) * -2px) 0 0 var(--amb); }
 .dx-guide .now { margin: 0 0 .4em; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; }
 .dx-guide .reason { margin: 0 0 .5em; opacity: .8; line-height: 1.35; }
 .dx-guide .pips i { background: var(--g4); }
@@ -56,15 +54,15 @@
 .dx-table .cond .obj { width: 100%; height: 100%; min-height: 3.2em; padding: .2em .3em; line-height: 1.2; overflow-wrap: break-word; text-align: center; }
 [data-layout="tall"] .dx-table .cond .obj { font-size: .88em; }
 [data-layout="tall"] .dx-table .corner { width: 28%; }
-.dx-table .feature { background: var(--g2); border: var(--px) solid var(--g0); display: table-cell; text-align: left; }
+.dx-table .feature { --fr: var(--f-tray); display: table-cell; text-align: left; }
 .dx-table .feature .name { display: block; margin-bottom: .35em; overflow-wrap: anywhere; }
 .dx-table .feature .marks { display: flex; gap: calc(var(--u) * 2px); }
 .dx-table .feature .obj { flex: 1; min-width: 0; padding: .1em .3em; }
-.dx-table .feature.lit { border-left: calc(var(--u) * 2px) solid var(--amb); background: var(--g3); }
+.dx-table .feature.lit { --fr: var(--f-live); }
 .dx-table .cond.lit .obj, .dx-remedies .remedy.lit { background: var(--g3); box-shadow: inset 0 0 0 var(--px) var(--amb); }
-.dx-table .cell { text-align: center; background: var(--g7); color: var(--g1); border: var(--px) solid var(--g0); }
+.dx-table .cell { --fr: var(--f-paper); text-align: center; color: var(--g1); }
 .dx-table .cell.says-either { color: var(--g4); }
-.dx-table .cell.clash { background: repeating-linear-gradient(135deg, var(--g5) 0 var(--px), var(--g6) var(--px) calc(var(--px) * 3)); color: var(--g1); text-decoration: line-through; }
+.dx-table .cell.clash { --fr: var(--f-rumour); background: repeating-linear-gradient(135deg, var(--g5) 0 var(--px), var(--g6) var(--px) calc(var(--px) * 3)); color: var(--g1); text-decoration: line-through; }
 .dx-table .cond.out .obj, .dx-table .cell.out { opacity: .6; }
 .dx-table .cond.out .obj { text-decoration: line-through; }
 .dx-table .obj.set { background: var(--amb); color: var(--g0); }
