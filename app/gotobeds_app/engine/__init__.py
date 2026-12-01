@@ -244,7 +244,8 @@ from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_F
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
-from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
+from .standing.pages import pieces, progress, way_patrons
+from .standing.ways import Reach, can_finish, on_calendar, reach
 from .standing.blank_list import ListName, list_lines, list_names
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
@@ -259,11 +260,8 @@ from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
-from .counter.terms import TERM_KINDS, last_kind
+from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.idle import IDLE_HOURS, Sit, idles, vignette
-from .counter.terms import asking as asking_terms
-from .counter.terms import offered as terms_offered
-from .counter.terms import taken as term_taken
 from .slots import enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable

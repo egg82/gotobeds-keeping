@@ -15,12 +15,13 @@ The API, the page and the simulator all read this one function."""
 
 from dataclasses import dataclass
 
-from ..content import Entry, When
+from ..content import When
 from ..passing.reach import placed_at, possible, to_come
 from ..passing.beat_state import holds, standing
 from ..supply.schedule import WEEK_DAYS
 from ..state import State
 from ..world import World
+from .pages import finishing_piece as _finish
 
 
 @dataclass(frozen=True)
@@ -33,27 +34,6 @@ class Reach:
     one would, or none the calendar shows yet."""
     by: int | None = None
     """The last day `risk` can still be served."""
-
-
-def way_patrons(world: World) -> tuple[str, ...]:
-    """Every patron with a way's page, in the order their first entry is listed."""
-    return tuple(dict.fromkeys(e.about[1] for e in world.content.grimoire.entries if e.about[0] == "way"))
-
-
-def pieces(world: World, patron: str) -> tuple[Entry, ...]:
-    """The entries on `patron`'s way's page, in data order."""
-    return tuple(e for e in world.content.grimoire.entries if e.about == ("way", patron))
-
-
-def progress(state: State, world: World, patron: str) -> tuple[int, int]:
-    """(pieces written, pieces to write in all) on `patron`'s page; Ebba's own count in neither."""
-    written = {x for x, _ in state.learned}
-    todo = [e for e in pieces(world, patron) if e.learned is not None]
-    return sum(1 for e in todo if e.id in written), len(todo)
-
-
-def _finish(world: World, patron: str) -> Entry | None:
-    return next((e for e in pieces(world, patron) if e.finishes), None)
 
 
 def can_finish(state: State, world: World, patron: str) -> bool | None:
