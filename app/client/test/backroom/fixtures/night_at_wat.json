@@ -1,5 +1,5 @@
 {
- "save_id": 24,
+ "save_id": 25,
  "commands": 31,
  "day": 10,
  "month": 2,
@@ -50,7 +50,9 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "nights": 1,
+   "declinable": true
   },
   {
    "visit": "wat_kit_renewal",
@@ -109,7 +111,9 @@
      }
     ],
     "page": null
-   }
+   },
+   "nights": 1,
+   "declinable": false
   }
  ],
  "stock": [
@@ -224,6 +228,7 @@
    },
    "hours": 6,
    "years": 3,
+   "nights": 1,
    "workable": true,
    "sticks_mark": true
   }

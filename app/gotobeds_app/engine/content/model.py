@@ -105,6 +105,9 @@ class Reply:
     terms: tuple["Term", ...] = ()
     """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
     (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
+    nights: int = 1
+    """How many night workings the work owes, each a whole night ("about two nights"): only a threading owes more than
+    one (`back_room/night.py`)."""
 
     @property
     def at_night(self) -> bool:
@@ -170,6 +173,11 @@ class Visit:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
+
+    @property
+    def is_offer(self) -> bool:
+        """It offers work the player may turn down: a diagnosis visit with a due day, or an ask visit."""
+        return self.kind == "ask" or (self.kind == "diagnosis" and self.due_in_days is not None)
 
     @property
     def lines(self) -> tuple[str, ...]:

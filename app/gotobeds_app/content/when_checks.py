@@ -1,10 +1,13 @@
 """The checks on a beat's `when`, on a beat's state, a patron's trust or last terms, the marsh's hold or a villager's asking, each
-condition of a `when` checked alone, and on the `when` each Saltcote child stands by (the reasons and their `where`
-paths: `content/__init__.py`)."""
+condition of a `when` checked alone, on the `when` each Saltcote child stands by, and on every offer having its echo
+(docs/decisions.md, "Declining is a verb on every offer": a beat whose `when` is the offer standing `"declined"` and
+nothing else, placed after the last day it can still be turned down, so it always comes once it has been; an offer with
+no played day after that day leaves its decline to the endings) (the reasons and their `where` paths:
+`content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, HOLD_BANDS, TERM_KINDS, TRUST_FOR, Calendar, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, TRUST_FOR, Calendar, Content, Visit, When
 from ..minigames import forget, ring
 from .problem import Problem
 from .callings import BottleCalling
@@ -49,10 +52,10 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
         return {"unmet", "traded", "left"}
     results = _results(content, threadings, unthreadings, visit, callings or {}, forgettings)
     if visit.kind == "ask":
-        return {"unmet", "left", "none", "owed", *results}
+        return {"unmet", "left", "none", "owed", DECLINED, *results}
     owes = any(r.owes_work for r in visit.on_outcome.values())
     return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
-            *(["left"] if visit.due_in_days is None else [])}
+            *(["left"] if visit.due_in_days is None else [DECLINED])}
 
 
 def placed_days(content: Content) -> dict[str, int]:
@@ -228,3 +231,30 @@ def _saltcote(content: Content, calendar: Calendar, threadings: Mapping[str, rin
                     yield Problem(f"{at}.is[{j}]", "unsettled_state")
             if c.beat not in days or last_open(content, c.beat, days[c.beat]) >= law.day:
                 yield Problem(at, "decided_after_count")
+
+
+def check_echoes(content: Content) -> tuple[Problem, ...]:
+    """`decline_without_echo` at `visits[i]` for a placed offer with a played day after its last open day and no echo
+    placed after it."""
+    return tuple(_echoes(content))
+
+
+def _echo_days(content: Content, days: dict[str, int]) -> dict[str, list[int]]:
+    """Each offer an echo answers, with the days its echoes are placed on."""
+    out: dict[str, list[int]] = {}
+    for entry in (*content.visits, *content.scenes):
+        when = entry.when
+        if when is not None and not when.also and when.beat is not None and when.states == (DECLINED,) and entry.id in days:
+            out.setdefault(when.beat, []).append(days[entry.id])
+    return out
+
+
+def _echoes(content: Content) -> Iterator[Problem]:
+    days = placed_days(content)
+    echoes = _echo_days(content, days)
+    for i, v in enumerate(content.visits):
+        if not v.is_offer or v.id not in days:
+            continue
+        settled = last_open(content, v.id, days[v.id])
+        if any(d.day > settled for d in content.days.played) and not any(d > settled for d in echoes.get(v.id, ())):
+            yield Problem(f"visits[{i}]", "decline_without_echo")

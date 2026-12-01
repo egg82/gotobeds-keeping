@@ -23,6 +23,9 @@ class Open:
     asking: bool = False
     """Its terms are being asked (`counter/terms.py`): promised night work whose reply has terms, none taken yet; until
     the visit leaves the counter or the slot ends. What was taken is `State.terms`."""
+    nights: int = 1
+    """Night workings still owed for it (`Reply.nights`): a threading that owes more than one is done one night at a
+    time, and only the last concludes the visit (`back_room/night.py`)."""
 
     @property
     def at_night(self) -> bool:

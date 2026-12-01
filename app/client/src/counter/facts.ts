@@ -146,6 +146,13 @@ export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'mo
   return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}`.trim();
 }
 
+const NIGHT_WORDS = ['', 'one', 'two', 'three', 'four'];
+
+/** "About two nights": night work that takes more than one whole night, from its `nights` field; "A night" for one. */
+export function nightsText(nights: number): string {
+  return nights === 1 ? 'A night' : `About ${NIGHT_WORDS[nights] ?? String(nights)} nights`;
+}
+
 /** "Takes 1 hour": what a commitment costs, said on its card before the button that spends it. */
 export function takesText(hours: number): string {
   return `Takes ${hours} ${hours === 1 ? 'hour' : 'hours'}`;

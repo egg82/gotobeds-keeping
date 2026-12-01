@@ -725,6 +725,8 @@ export interface components {
             /** Terms */
             terms: components["schemas"]["TermView"][] | null;
             sealed_until: components["schemas"]["DayView"] | null;
+            /** Declinable */
+            declinable: boolean;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1016,6 +1018,10 @@ export interface components {
             /** Terms */
             terms: components["schemas"]["TermView"][];
             taken: components["schemas"]["TermView"] | null;
+            /** Nights */
+            nights: number;
+            /** Declinable */
+            declinable: boolean;
         };
         /**
          * LineView
@@ -1080,6 +1086,8 @@ export interface components {
             hours: number;
             /** Years */
             years: number;
+            /** Nights */
+            nights: number;
             /** Workable */
             workable: boolean;
             /** Sticks Mark */
@@ -1155,6 +1163,8 @@ export interface components {
             pick: string;
             /** Name */
             name: string;
+            /** Nights */
+            nights: number;
         };
         /**
          * ReachView

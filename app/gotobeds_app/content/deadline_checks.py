@@ -1,6 +1,6 @@
 """No deadline leaves the player no slot to act in (docs/decisions.md, "A deadline falls where the player can act"): from
 the slot a commission is taken through its due day, and through a ring's slack window, some slot its work needs is
-open. A closure keyed to an ending (the Nine nights') is
+open, and work that owes several nights has that many open nights. A closure keyed to an ending (the Nine nights') is
 left out: that ending resolves the deadlines inside it. The reasons and their `where` paths: `content/__init__.py`. The simulator checks the same rule on the dates a run reaches
 (`sim/deadlines.py`)."""
 
@@ -20,15 +20,21 @@ def acting_slots(visit: Visit) -> tuple[Slot, ...]:
     return (Slot.NIGHT,) if night else tuple(Slot)
 
 
+def nights_owed(visit: Visit) -> int:
+    """The most night workings any outcome of `visit` owes ("about two nights"): how many open nights its deadline
+    needs. 1 when it owes none."""
+    return max((r.nights for r in visit.on_outcome.values() if r.at_night), default=1)
+
+
 def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: tuple[Slot, ...],
-            shut: Callable[[int, Slot], bool] | None = None) -> bool:
-    """Some slot of `slots` is open from `start` (a day and slot) through the end of `last_day`, counting only closures
-    that hold in every ending. `shut(day, slot)` says whether a slot is closed: the calendar's own closings by default;
-    the simulator passes the engine's `is_shut`, which adds the mornings a releasing sleeps through."""
+            shut: Callable[[int, Slot], bool] | None = None, need: int = 1) -> bool:
+    """At least `need` slots of `slots` are open from `start` (a day and slot) through the end of `last_day`, counting
+    only closures that hold in every ending. `shut(day, slot)` says whether a slot is closed: the calendar's own closings
+    by default; the simulator passes the engine's `is_shut`, which adds the mornings a releasing sleeps through."""
     day, first = start
     closed = shut if shut is not None else calendar.is_closed
-    return any(not closed(d, s) for d in range(day, last_day + 1) for s in slots
-               if d > day or list(Slot).index(s) >= list(Slot).index(first))
+    return sum(not closed(d, s) for d in range(day, last_day + 1) for s in slots
+               if d > day or list(Slot).index(s) >= list(Slot).index(first)) >= need
 
 
 def ring_window(due: int) -> tuple[tuple[int, Slot], int]:
@@ -46,8 +52,8 @@ def ring_dues(calendar: Calendar, due: tuple[int, int]) -> Iterator[int]:
 
 
 def check_deadlines(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
-    """`visit_due_closed` at `visits[i].due_in_days` for a placed visit with no open acting slot from its beat's slot
-    through its due day; `ring_no_open_night` at `rings[i].due` for a ring with no open night in its slack window in some
+    """`visit_due_closed` at `visits[i].due_in_days` for a placed visit with too few open acting slots (one, or a night for
+    each night working it can owe) from its beat's slot through its due day; `ring_no_open_night` at `rings[i].due` for a ring with no open night in its slack window in some
     year checked (the first is named)."""
     return tuple(_problems(content, calendar))
 
@@ -57,7 +63,7 @@ def _problems(content: Content, calendar: Calendar) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         if v.due_in_days is not None and v.id in placed:
             day, slot = placed[v.id]
-            if not can_act(calendar, (day, slot), day + v.due_in_days, acting_slots(v)):
+            if not can_act(calendar, (day, slot), day + v.due_in_days, acting_slots(v), need=nights_owed(v)):
                 yield Problem(f"visits[{i}].due_in_days", "visit_due_closed", (str(day + v.due_in_days),))
     for i, r in enumerate(content.rings):
         if r.due is None:

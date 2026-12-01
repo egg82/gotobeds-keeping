@@ -1,5 +1,5 @@
 {
- "save_id": 25,
+ "save_id": 26,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -79,17 +79,20 @@
   "picks": [
    {
     "pick": "bryony_asked",
-    "name": "Let her finish"
+    "name": "Let her finish",
+    "nights": 1
    },
    {
     "pick": "you_asked",
-    "name": "Ask for it yourself"
+    "name": "Ask for it yourself",
+    "nights": 1
    }
   ],
   "pages": [],
   "guides_make": null,
   "terms": null,
-  "sealed_until": null
+  "sealed_until": null,
+  "declinable": true
  },
  "ledger": [],
  "stock": [

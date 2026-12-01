@@ -23,7 +23,7 @@ from .grimoire_checks import check_grimoire
 from .threadings import check_rings, check_threadings, threadings_from_data
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
-from .when_checks import check_saltcote, check_whens
+from .when_checks import check_echoes, check_saltcote, check_whens
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json")}
@@ -94,7 +94,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_callings(content, callings) + check_forgettings(content, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings)
-                + check_saltcote(content, cal, threadings, unthreadings))
+                + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings),

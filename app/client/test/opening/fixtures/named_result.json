@@ -181,7 +181,8 @@
    ],
    "guides_make": null,
    "terms": null,
-   "sealed_until": null
+   "sealed_until": null,
+   "declinable": true
   },
   "ledger": [],
   "stock": [

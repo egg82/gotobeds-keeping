@@ -16,8 +16,11 @@ const labels = (specs: { label: string }[]): string[] => specs.map((s) => s.labe
 
 const bryony = counterFrom(bryonyState as StateView);
 const diagnosis = choiceSpecs(bryony.visit!);
-assert.deepEqual(labels(diagnosis), ['Not now'], 'a diagnosis can be put off; its case opens from the slot beside the choices');
+assert.deepEqual(labels(diagnosis), ['Not now', 'Turn it down'], 'a diagnosis can be put off or turned down; its case opens from the slot beside the choices');
 assert.deepEqual(diagnosis[0]?.command, { kind: 'next', payload: {} });
+assert.deepEqual(diagnosis[1]?.command, { kind: 'decline', payload: { visit: 'bryony_gran_tired' } });
+const undeclinable = { ...bryony.visit!, declinable: false };
+assert.deepEqual(labels(choiceSpecs(undeclinable)), ['Not now'], 'an offer the API says cannot be declined offers no decline');
 
 const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);

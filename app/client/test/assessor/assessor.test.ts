@@ -47,7 +47,7 @@ assert.equal(sealedText(until), 'The back room is sealed until Tuesday 10 March.
 const asking = (askJson as StateView).counter;
 assert.ok(asking !== null && asking.kind === 'ask');
 const ask = { ...asking, picks: [], sealed_until: until };
-assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next'], 'an ask with every pick sealed out can still be let go');
+assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next', 'decline'], 'an ask with every pick sealed out can still be let go or turned down');
 assert.equal(bookAwayText(sealed), "The county has Ebba's recipe book until Thursday 12 March. Only what you know by heart can be made.");
 assert.equal(bookAwayText(climbing), null);
 

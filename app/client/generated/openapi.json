@@ -2269,6 +2269,10 @@
                 "type": "null"
               }
             ]
+          },
+          "declinable": {
+            "type": "boolean",
+            "title": "Declinable"
           }
         },
         "type": "object",
@@ -2284,7 +2288,8 @@
           "pages",
           "guides_make",
           "terms",
-          "sealed_until"
+          "sealed_until",
+          "declinable"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -3211,6 +3216,14 @@
                 "type": "null"
               }
             ]
+          },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
+          },
+          "declinable": {
+            "type": "boolean",
+            "title": "Declinable"
           }
         },
         "type": "object",
@@ -3225,7 +3238,9 @@
           "forgets",
           "handable",
           "terms",
-          "taken"
+          "taken",
+          "nights",
+          "declinable"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
@@ -3418,6 +3433,10 @@
             "type": "integer",
             "title": "Years"
           },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
+          },
           "workable": {
             "type": "boolean",
             "title": "Workable"
@@ -3442,6 +3461,7 @@
           "due",
           "hours",
           "years",
+          "nights",
           "workable",
           "sticks_mark"
         ],
@@ -3605,12 +3625,17 @@
           "name": {
             "type": "string",
             "title": "Name"
+          },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
           }
         },
         "type": "object",
         "required": [
           "pick",
-          "name"
+          "name",
+          "nights"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

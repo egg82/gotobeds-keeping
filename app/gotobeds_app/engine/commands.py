@@ -6,6 +6,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     WaitFor(target)  ("wait_for", {"target": str}): give up the rest of today and pass days until the feast or event
                  with id `target` next begins; any string is a valid payload (`apply` refuses an unknown one).
     Next()       ("next", {}): let the beat at the counter go without acting on it (`counter/visits.py`).
+    Decline(visit)  ("decline", {"visit": str}): turn down the offer at the counter or an open commission
+                 (`counter/decline.py`).
     Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
@@ -60,6 +62,11 @@ class WaitFor:
 @dataclass(frozen=True)
 class Next:
     pass
+
+
+@dataclass(frozen=True)
+class Decline:
+    visit: str
 
 
 @dataclass(frozen=True)
@@ -144,7 +151,7 @@ class Terms:
     term: str
 
 
-type Command = (Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
+type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
                 | Unthread | StayUp | Terms | CallBack | Burn)
 type Payload = dict[str, object]
 
@@ -159,6 +166,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "wait_for", {"target": target}
         case Next():
             return "next", {}
+        case Decline(visit=visit):
+            return "decline", {"visit": visit}
         case Serve(visit=visit, condition=condition, remedy=remedy):
             return "serve", {"visit": visit, "condition": condition, "remedy": remedy}
         case Trade(visit=visit):
@@ -226,6 +235,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "end_slot": (frozenset(), lambda p: EndSlot()),
     "wait_for": (frozenset({"target"}), lambda p: WaitFor(_str(p, "target"))),
     "next": (frozenset(), lambda p: Next()),
+    "decline": (frozenset({"visit"}), lambda p: Decline(_str(p, "visit"))),
     "serve": (frozenset({"visit", "condition", "remedy"}),
               lambda p: Serve(_str(p, "visit"), _str(p, "condition"), _str(p, "remedy"))),
     "trade": (frozenset({"visit"}), lambda p: Trade(_str(p, "visit"))),
@@ -252,6 +262,6 @@ def from_wire(kind: str, payload: Payload) -> Command:
     if kind not in _FIELDS:
         raise Refused("unknown_command")
     keys, build = _FIELDS[kind]
-    if set(payload) != keys:
+    if frozenset(payload) != keys:
         raise Refused("bad_payload")
     return build(payload)

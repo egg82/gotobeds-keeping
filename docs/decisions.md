@@ -532,9 +532,41 @@ needs a night, so a commission that can owe a ring needs an open night between t
 and a ring needs an open night in its slack window; serving or handing over needs any open slot. Not every closed slot on
 a due day counts, only the slots the action needs. A player who lets open nights pass by choice is not a placement
 fault. A closure keyed to an ending does not count: that ending is where every deadline in its nights goes by. The content loader refuses a placement with no such slot; the simulator checks each commission taken and each
-ring hung or renewed in the runs it plays.
+ring hung or renewed in the runs it plays, and each offer as it comes to the counter: taken alone, it must be finishable
+by its due day.
+
+Work that takes "about two nights" (the design doc, "Commissions") owes two night workings, each a whole night and each
+listed in the night's work, so its deadline needs two open nights; the same check counts them (ruling on #87). The
+reply says so in `nights`. Only a threading may owe more than one: each night ties the ring and pays a keeping, and
+only the last concludes the visit, so nothing is half-done and hours never carry over. A releasing, calling back or
+forgetting changes what the next night would work on, so a second night of one has nothing well-defined to do. The
+shop refuses work that owes more nights than the seal and the calendar leave open before it falls due. No shipped job
+owes two nights yet: none in the bible or the design doc is named as one. The count shows wherever the job does: on an
+ask's pick before it is taken, on the ledger note, and on the night's work.
 
 - **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
+
+## Declining is a verb on every offer
+
+More work is asked for than there are nights (the design doc, "Commissions": "New requests are offers you can turn
+down, never forced jobs"). An offer is a visit that asks for work: a diagnosis visit with a due day, or an ask visit.
+Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
+promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
+is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
+does, so declining is how the player clears the wall of work they will not do.
+
+Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
+echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
+could still be turned down, so it always comes once it has been. A line in it refers back to the refusal. The content
+loader refuses an offer with a played day after its due day and no such echo. An offer with no played day after it
+leaves its decline to the endings, as terms do when no visit follows. Wherever a `when` names the not-done branch of an
+offer (`"none"`, or `"left"` on an ask), it names `"declined"` beside it: turning Lettice's dream down sends her back
+with the coat she never confessed about.
+
+- **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
+  the player to take every job, which is the opposite of "the real decision is which to accept".
+- **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
+  keys on what happened, and the sim already steers a run into each state a `when` names.
 
 ## A releasing is paid in the morning it sleeps through
 

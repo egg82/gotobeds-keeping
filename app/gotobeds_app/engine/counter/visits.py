@@ -32,7 +32,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
-  Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
+  Assessor's seal leaves fewer open nights than it owes before its due day: nothing is given and the player may choose again).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
   commission from the ledger, records its `outcome` as the result and moves the patron's trust by that outcome's
   `meets`. Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
@@ -209,9 +209,9 @@ def played_between(world: World, today: int, arrival: int) -> bool:
     return any(today < d.day < arrival for d in world.content.days.played)
 
 
-def night_open(state: State, world: World, due: int) -> bool:
-    """Some night from today's through `due`'s is open: work owed at night can still be done."""
-    return any(not is_shut(state, world, d, Slot.NIGHT) for d in range(state.day, due + 1))
+def night_open(state: State, world: World, due: int, nights: int = 1) -> bool:
+    """At least `nights` nights from today's through `due`'s are open: work owing that many can still be done."""
+    return sum(not is_shut(state, world, d, Slot.NIGHT) for d in range(state.day, due + 1)) >= nights
 
 
 def due_of(state: State, visit: Visit) -> int:
@@ -223,13 +223,14 @@ def due_of(state: State, visit: Visit) -> int:
 def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) -> State:
     """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
     from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
-    the Assessor's seal leaves no open night before it falls due: the shop never takes work it cannot do."""
+    the Assessor's seal leaves fewer open nights than it owes before it falls due: the shop never takes work it cannot
+    do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, visit)
-    if reply.at_night and not night_open(state, world, due):
+    if reply.at_night and not night_open(state, world, due, reply.nights):
         raise Refused("back_room_sealed")
     owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, reply.forgets,
-                asking=bool(reply.terms))
+                asking=bool(reply.terms), nights=reply.nights)
     if reply.works is not None and reply.asker is not None:
         state = record_asker(state, reply.works, reply.asker)
     if opened is None:

@@ -1,12 +1,13 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
 // let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene, or, once night work is
-// promised, ask one of the patron's terms for it. A trade shows its hours before the button that spends them,
+// promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down, and an
+// ask's pick says how many nights its work takes when that is more than one. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
 import type { CounterView, HoldingView, TermView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { takesText } from '../facts';
+import { nightsText, takesText } from '../facts';
 import { holdsText, labelText, owedTexts, usedText } from './holdings';
 import { sealedText } from '../room/assessor';
 
@@ -18,7 +19,8 @@ export type Send = (kind: string, payload: Payload, control: HTMLElement) => voi
 export type Spec = { label: string; command: { kind: string; payload: Payload } };
 
 /** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go; an
- * ask offers its picks alone, in order, as the API lists them, or only letting it go when the seal leaves none. */
+ * ask offers its picks, in order, as the API lists them, or letting it go when the seal leaves none; a declinable offer
+ * adds turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
   if (visit.terms != null) {
@@ -28,11 +30,15 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
     return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
   }
+  const decline: Spec[] = visit.declinable ? [{ label: 'Turn it down', command: { kind: 'decline', payload: { visit: visit.beat } } }] : [];
   if (visit.kind === 'ask') {
-    const picks = (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
-    return picks.length > 0 ? picks : [next('Let them go')];
+    const picks = (visit.picks ?? []).map((p) => ({
+      label: p.nights > 1 ? `${p.name}: ${nightsText(p.nights).toLowerCase()}` : p.name,
+      command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } },
+    }));
+    return [...(picks.length > 0 ? picks : [next('Let them go')]), ...decline];
   }
-  return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue')];
+  return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue'), ...decline];
 }
 
 function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {

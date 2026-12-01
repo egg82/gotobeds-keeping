@@ -1,4 +1,5 @@
-"""The visit commands over HTTP: the app's world carries the shipped content, so day one's counter plays."""
+"""The visit commands over HTTP: the app's world carries the shipped content, so day one's counter plays. The counter and
+the ledger say when a `decline` is accepted, and it is."""
 from collections.abc import Callable
 
 from fastapi.testclient import TestClient
@@ -36,3 +37,18 @@ def test_the_next_beat_trades_and_a_wait_over_the_story_is_refused(make_client: 
     assert send(client, save_id, 5, "next", {}).json() == {"error": "nothing_here"}
     due = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "nine_nights"})
     assert (due.status_code, due.json()) == (422, {"error": "played_day_between"})
+
+
+def test_the_offer_at_the_counter_and_a_note_on_the_ledger_say_they_can_be_declined(make_client: Maker):
+    client, save_id = start(make_client)
+    state = client.get(f"/api/saves/{save_id}/state").json()
+    assert (state["counter"]["beat"], state["counter"]["declinable"]) == ("bryony_gran_tired", True)
+    let_go = send(client, save_id, 0, "next", {}).json()["state"]
+    [note] = let_go["ledger"]
+    assert (note["visit"], note["declinable"], note["nights"]) == ("bryony_gran_tired", True, 1)
+    assert let_go["counter"] is None or let_go["counter"]["declinable"] is False
+    declined = send(client, save_id, 1, "decline", {"visit": "bryony_gran_tired"})
+    assert declined.status_code == 200 and declined.json()["state"]["ledger"] == []
+    again = client.post(f"/api/saves/{save_id}/commands", headers=W,
+                        json={"after": 2, "kind": "decline", "payload": {"visit": "bryony_gran_tired"}})
+    assert (again.status_code, again.json()) == (422, {"error": "not_here"})

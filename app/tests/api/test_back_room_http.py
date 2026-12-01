@@ -71,8 +71,8 @@ def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make
     seed(save, lambda s: None if engine.counter(s, WORLD) == "bryony_keep_gran" else engine.EndSlot())
     counter = save.state()["counter"]
     assert counter["kind"] == "ask" and counter["case"] is None and counter["trade"] is None
-    assert counter["picks"] == [{"pick": "bryony_asked", "name": "Let her finish"},
-                                {"pick": "you_asked", "name": "Ask for it yourself"}]
+    assert counter["picks"] == [{"pick": "bryony_asked", "name": "Let her finish", "nights": 1},
+                                {"pick": "you_asked", "name": "Ask for it yourself", "nights": 1}]
     refused = save.send("choose", {"visit": "bryony_keep_gran", "pick": "nobody"})
     assert (refused.status_code, refused.json()) == (422, {"error": "unknown_pick"})
     sent = save.send("choose", {"visit": "bryony_keep_gran", "pick": "you_asked"}).json()

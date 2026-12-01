@@ -43,6 +43,8 @@ class PickView(BaseModel):
     pick: str
     """What a `choose` command names as `pick`."""
     name: str
+    nights: int
+    """How many night workings the work it promises owes, each a whole night: shown before it is taken."""
 
 
 class CounterView(BaseModel):
@@ -78,6 +80,8 @@ class CounterView(BaseModel):
     """Set when this visit's work can be a night's and the Assessor's seal leaves no open night before it falls due:
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
     out every pick that owes it. None otherwise."""
+    declinable: bool
+    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
 
 
 class LedgerView(BaseModel):
@@ -106,6 +110,10 @@ class LedgerView(BaseModel):
     them (`CounterView.terms`)."""
     taken: TermView | None
     """The term asked for its night work, paid when the work is done; None when none was asked."""
+    nights: int
+    """Night workings still owed for its promised night work, each a whole night; 1 for any other commission."""
+    declinable: bool
+    """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
 
 
 def pages_view(state: engine.State, content: engine.Content, who: tuple[str, ...]) -> list[PageView]:
@@ -145,7 +153,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None,
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
                            pages=pages_view(state, content, scene.cast))
     diagnosis = visit.kind == "diagnosis"
     asking = engine.asking_terms(state, visit.id)
@@ -153,19 +161,25 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
-    picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks
-             if shut is None or not _night(visit.on_outcome.get(p.outcome))] if visit.kind == "ask" and asking is None else None
+    picks = [PickView(pick=p.outcome, name=p.name, nights=visit.on_outcome[p.outcome].nights) for p in visit.picks
+             if _workable(state, world, visit, visit.on_outcome[p.outcome])] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
+                       declinable=_accepted(state, engine.Decline(visit.id), world),
                        pages=pages_view(state, content, (visit.villager,)))
 
 
 def _night(reply: engine.Reply | None) -> bool:
     return reply is not None and reply.at_night
+
+
+def _workable(state: engine.State, world: engine.World, visit: engine.Visit, reply: engine.Reply) -> bool:
+    """`reply`'s work is not a night's, or the seal leaves it the nights it owes before it falls due."""
+    return not reply.at_night or engine.night_open(state, world, engine.due_of(state, visit), reply.nights)
 
 
 def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit) -> DayView | None:
@@ -197,7 +211,8 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
-                      taken=taken_term(state, world, visit_id))
+                      taken=taken_term(state, world, visit_id), nights=1 if entry is None else entry.nights,
+                      declinable=_accepted(state, engine.Decline(visit_id), world))
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

@@ -20,11 +20,11 @@ followed, so a gated forager counts as coming."""
 from functools import cache
 
 from gotobeds_app.content.callings import BottleCalling
-from gotobeds_app.content.deadline_checks import acting_slots, can_act, ring_window
-from gotobeds_app.engine import Open, Slot, Sourcing, State, World, is_shut
+from gotobeds_app.content.deadline_checks import acting_slots, can_act, nights_owed, ring_window
+from gotobeds_app.engine import Open, Slot, Sourcing, State, World, counter, due_of, is_offer, is_shut
 from gotobeds_app.minigames import bottle
 
-from .violation import CALLING_STOCK, DEADLINE_CLOSED, NOT_CHECKED, SEALED_WORK_TAKEN, Violation
+from .violation import CALLING_STOCK, DEADLINE_CLOSED, NOT_CHECKED, OFFER_IMPOSSIBLE, SEALED_WORK_TAKEN, Violation
 
 
 def _night_work(o: Open) -> bool:
@@ -47,15 +47,30 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
     start = (after.day, after.slot)
     for o in after.ledger:
         if o.visit in visits and o.visit not in known and not can_act(
-                world.calendar, start, o.due, acting_slots(visits[o.visit]), unsealed):
-            found.append(Violation(DEADLINE_CLOSED, f"{o.visit} falls due on day {o.due} with no open slot to act in"))
-        elif _night_work(o) and o.visit not in owed and not can_act(world.calendar, start, o.due, (Slot.NIGHT,), shut):
-            found.append(Violation(SEALED_WORK_TAKEN, f"{o.visit} owes night work due day {o.due} with every night sealed"))
+                world.calendar, start, o.due, acting_slots(visits[o.visit]), unsealed, nights_owed(visits[o.visit])):
+            found.append(Violation(DEADLINE_CLOSED, f"{o.visit} falls due on day {o.due} with too few open slots to act in"))
+        elif _night_work(o) and o.visit not in owed and not can_act(world.calendar, start, o.due, (Slot.NIGHT,), shut, o.nights):
+            found.append(Violation(SEALED_WORK_TAKEN, f"{o.visit} owes {o.nights} night(s) due day {o.due} with too few unsealed"))
     before = {h.ring: h.due for h in state.wall}
     for h in after.wall:
         if h.due is not None and before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due), (Slot.NIGHT,), unsealed):
             found.append(Violation(DEADLINE_CLOSED, f"ring {h.ring} has no open night from day {h.due} through its slack"))
     return found
+
+
+def check_offer(state: State, after: State, world: World) -> list[Violation]:
+    """An offer newly at the counter that, taken alone, could not be finished by its due day: too few open slots its
+    work needs (a night for each night working it can owe), counting the calendar's closings and slept mornings but not
+    the seal, which is the player's doing."""
+    beat = counter(after, world)
+    if beat is None or beat == counter(state, world) or not is_offer(world, beat):
+        return []
+    visit = next(v for v in world.content.visits if v.id == beat)
+    due = due_of(after, visit)
+    if can_act(world.calendar, (after.day, after.slot), due, acting_slots(visit),
+               lambda d, s: world.calendar.is_closed(d, s) or after.asleep(d, s), nights_owed(visit)):
+        return []
+    return [Violation(OFFER_IMPOSSIBLE, f"{beat}: {nights_owed(visit)} night(s) of work cannot be done by day {due}")]
 
 
 CALLING_WANTS = "calling_stock_wants"

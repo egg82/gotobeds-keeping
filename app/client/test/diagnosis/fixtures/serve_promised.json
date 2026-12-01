@@ -58,7 +58,9 @@
     "forgets": null,
     "handable": false,
     "terms": [],
-    "taken": null
+    "taken": null,
+    "nights": 1,
+    "declinable": false
    }
   ],
   "stock": [
