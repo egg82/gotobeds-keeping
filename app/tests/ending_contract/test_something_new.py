@@ -1,0 +1,89 @@
+"""The Something new ending in the shipped content: at dusk on the ending day Abner comes back from the third post with
+the cord, Ebba walks in over the back step ageing again and is cross about the back room; Maud's fate is read in every
+colouring, Abner's terms for her whole release are answered, then the colouring, the patron at the door and the night."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
+from tests.ending_contract.shipped_walk import shipped_world, walk
+
+ENDING_DAY = 284
+"""Thursday 12 November."""
+OPENING = ["new_carried", "new_walks_in", "new_cross"]
+CHANGING = ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")
+
+
+def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, str], ...] = (),
+        terms: tuple[tuple[str, str], ...] = ()) -> State:
+    """The walked save with Something new fixed on it, coloured so, with `door` at the door."""
+    state = walk()
+    return replace(state, ending=Reached("something_new", "patron", colouring, door, ("bryony", "abner")),
+                   results=(*state.results, *results), terms=(*state.terms, *terms))
+
+
+def _seen(state: State) -> list[tuple[Slot, str]]:
+    """Every beat seen from `state` to the end of the ending day, with its slot."""
+    w, seen = shipped_world(), list[tuple[Slot, str]]()
+    while state.day == ENDING_DAY:
+        beat = counter(state, w)
+        if beat is not None:
+            seen.append((state.slot, beat))
+        state = apply(state, EndSlot() if beat is None else Next(), w)
+    return seen
+
+
+def _ours(state: State) -> list[str]:
+    return [b for _, b in _seen(state) if b.startswith("new_")]
+
+
+def test_ebba_walks_in_at_dusk_on_the_ending_day():
+    seen = _seen(_in())
+    assert [(s, b) for s, b in seen if b in OPENING] == [(Slot.AFTERNOON, b) for b in OPENING]
+
+
+@pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
+                                                         ("years", "new_years", "new_night"),
+                                                         ("light", "new_light", "new_night")])
+def test_the_colouring_comes_before_the_door_and_she_sleeps_that_night(colouring: str, scene: str, night: str):
+    assert _ours(_in(colouring)) == [*OPENING, "new_maud_same", scene, "new_door_wat", night]
+
+
+def test_in_the_sleep_version_she_sits_up_with_you_instead():
+    assert _ours(_in("sleep"))[-2:] == ["new_door_wat", "new_sleep"]
+
+
+@pytest.mark.parametrize(("results", "scene"), [
+    (CHANGING, "new_maud_changing"),
+    ((("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "declined")), "new_maud_grey"),
+    ((("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "none")), "new_maud_grey"),
+    ((("abner_maud_water", "abner_let_go"),), "new_maud_water"),
+    ((("abner_maud_water", "declined"),), "new_maud_same"),
+])
+@pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
+def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], ...], scene: str, colouring: str):
+    maud = [b for b in _ours(_in(colouring, results=results)) if b.startswith("new_maud_")]
+    assert maud == [scene]
+
+
+@pytest.mark.parametrize(("term", "scene"), [("abner_sundew", "new_terms_sundew"), ("abner_salt", "new_terms_salt"),
+                                             ("abner_nothing", "new_terms_nothing")])
+def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: str):
+    paid = _in("years", results=CHANGING, terms=(("abner_maud_changing", term),))
+    assert _ours(paid)[3:5] == ["new_maud_changing", scene]
+
+
+def test_terms_from_an_earlier_job_are_not_answered_here():
+    earlier = _in("years", results=(("abner_maud_sleep", "maud_sleeps"),), terms=(("abner_maud_sleep", "abner_salt"),))
+    assert not any(b.startswith("new_terms_") for b in _ours(earlier))
+
+
+@pytest.mark.parametrize("door", ["bryony", "wat", "lettice"])
+def test_the_second_patron_comes_by_before_the_night(door: str):
+    assert _ours(_in("memories", door))[-2:] == [f"new_door_{door}", "new_night"]
+
+
+def test_another_ending_shows_none_of_it():
+    ours = {s.id for s in shipped_world().content.scenes
+            if s.when is not None and any(c.ending == "something_new" for c in s.when.conditions)}
+    assert "new_walks_in" in ours and not ours & {b for _, b in _seen(walk())}

@@ -421,6 +421,23 @@ comes to the step alone; and the patron at the door, a scene each for Bryony, Ab
 (draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
 bible gives no date and the years, sleep and three parishes all need time to pass.
 
+Something new is built, on the ending day alone. At dusk (day 284, afternoon) Abner comes back from the third post with
+the cord he carried out for Ebba that morning, as he has every morning since the autumn, because she wasn't there; then
+Ebba walks in at the back door, over the step, grey at the temples and coughing, ageing again from the March morning she
+left, and is cross about the back room. The carrying is told in the scene, not played, since no working is done after
+the ending. Then Maud's fate, the colouring, the patron at the door, and the night: she sleeps on the sleep you gave up,
+except in the sleep version, where you don't sleep at all and she sits up with you at the counter (story bible, Story
+tab, "Something new"). What it reads, each through a `when`: Maud's fate, in every colouring (Abner brings a new pie
+from her when she was released whole, `abner_maud_changing` standing `maud_changing`; she waits at the yard gate no
+greyer than at Martinmas when she was let out only to the grey hair; she waits there unchanged when she was neither
+released nor let go; Abner comes alone when he let her go to the water, `abner_maud_water` standing `abner_let_go`);
+Abner's terms for her whole release, the job no visit of his answers; and the patron at the door, a scene each for
+Bryony, Wat and Lettice. The bible's light-version pie from Maud is her fate clause, so it shows whenever she was
+released whole and never when she went back to the water; the light version's warmth is you and Ebba looking the same
+age. Ebba's last words to Abner (#90) are not in it. Smallest calls (draft): the ending day's dusk, since the bible says
+only "in November" and the ending day is 12 November; one played day; the colouring before the door and the night after
+it.
+
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
