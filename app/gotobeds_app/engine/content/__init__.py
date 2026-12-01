@@ -3,7 +3,7 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
 "lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`, plus optionally
-`"rings": [...]`, `"rumours": [...]` and `"book": {...}`, each empty when absent; the book's format is in `book.py`). Each entry kind also has its own parser,
+`"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]` and `"book": {...}`, each empty when absent; the book's format is in `book.py`). Each entry kind also has its own parser,
 `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -15,7 +15,7 @@ and `reason` one of:
   its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order (after
   `after` is resolved), a played day's `after.beat` that no earlier played day places, two of an
   ask visit's `picks` naming one `outcome` (reported at `picks`).
-- `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits, rings or rumours, a scene id equal to a
+- `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits, rings, rumours or sourcing, a scene id equal to a
   visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
   ingredient id (the shop's stock counts both by id), reported at the repeat's `id`.
 - `conflicting_fields`: a line has both `text` and `spans`, reported at the line; a reply has both `hands_over` and
@@ -38,6 +38,10 @@ remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day 
 recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1, "makes": remedy id,
              "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,
              "source"}   unchanged: the shop's line when an input is kept, so nothing is made
+sourcing:   {"id", "name", "from": supply ("herb_bed" or "event" only), "hours": int >= 1,
+             "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1), "source"}
+            an afternoon's way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the
+            shop holds
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn",
@@ -101,19 +105,21 @@ text. The parsers check shape only; references between kinds, and against the ca
 from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
 from .model import (
-    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Span, Supply,
+    Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Sourcing, Span,
+    Supply,
     Unplaced, Villager, Visit, When,
 )
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
 from .parse_entries import (
-    ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, villager_from_data,
+    ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
+    villager_from_data,
 )
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]

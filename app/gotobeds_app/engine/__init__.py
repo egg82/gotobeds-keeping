@@ -139,20 +139,28 @@ is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`stan
 (the content's `rumours` placed on them, and who is expected), never with arrivals. `arrivals_on`, `offered`,
 `expected_on` and `short_between` (a remedy's recipe inputs with no offering between two days) are the rules it is built
 from (`supply/schedule.py`).
+
+# Sourcing in the afternoon
+
+`Source(sourcing)` brings stock in by one of the content's `sourcing` entries: in the afternoon, on a day its supply
+comes, for its stated hours, paid in kind with one of its `wants` (`supply/source.py`: its refusals, `offers(state,
+world)` with each one's price and refusal, `sourceable(state, world)`, and `stops`, which keeps a slot from passing).
+Wire form: `("source", {"sourcing": str})`.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Thread, Trade, Wait, WaitFor, from_wire, to_wire,
+    Choose, Command, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, Thread, Trade, Wait, WaitFor, from_wire,
+    to_wire,
 )
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
-    Scene, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data, ingredient_from_data, line_from_data,
+    Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data, ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
     visit_from_data,
 )
@@ -160,6 +168,7 @@ from .supply.schedule import (
     CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_on, expected_on, offered, recipe_for, schedule,
     short_between,
 )
+from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
@@ -193,4 +202,5 @@ __all__ = [
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
+    "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable",
 ]

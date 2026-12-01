@@ -19,6 +19,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  night, `charms[i]` at place i, and tie it off (`back_room/renewal.py`).
     Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
                  offers, by its `outcome` id (`counter/ask.py`).
+    Source(sourcing)  ("source", {"sourcing": str}): bring stock in by the afternoon's sourcing with that id
+                 (`supply/source.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -94,7 +96,12 @@ class Choose:
     pick: str
 
 
-type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose
+@dataclass(frozen=True)
+class Source:
+    sourcing: str
+
+
+type Command = Wait | EndSlot | WaitFor | Next | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
 type Payload = dict[str, object]
 
 
@@ -124,6 +131,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "name", {"name": name, "gender": gender}
         case Choose(visit=visit, pick=pick):
             return "choose", {"visit": visit, "pick": pick}
+        case Source(sourcing=sourcing):
+            return "source", {"sourcing": sourcing}
 
 
 def _int(payload: Payload, key: str) -> int:
@@ -205,4 +214,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         if set(payload) != {"visit", "pick"}:
             raise Refused("bad_payload")
         return Choose(_str(payload, "visit"), _str(payload, "pick"))
+    if kind == "source":
+        if set(payload) != {"sourcing"}:
+            raise Refused("bad_payload")
+        return Source(_str(payload, "sourcing"))
     raise Refused("unknown_command")

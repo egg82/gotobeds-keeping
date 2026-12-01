@@ -89,6 +89,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      ingredient ids in recipe order, when the visit is on a played day and some input of the first recipe making that
      remedy is offered (`engine.offered`) on no day from that played day through its due day: work accepted at the
      counter always has its ingredients offered in time.
+  8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
+     calendar event has, at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter
+     remedy; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
+     supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed` or `event`
+     supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

@@ -75,6 +75,20 @@ class Recipe:
 
 
 @dataclass(frozen=True)
+class Sourcing:
+    """An afternoon's way of bringing stock in without leaving the shop: on a day its `supply` comes (the herb bed any
+    day, a calendar event on the days it holds) it takes `hours`, one of the first `wants` counter remedy the shop holds
+    (nothing when `wants` is empty), and puts each `brings` (ingredient id, count) in stock. `name` is display text."""
+    id: str
+    name: str
+    supply: Supply
+    hours: int
+    brings: tuple[tuple[str, int], ...]
+    wants: tuple[str, ...]
+    source: str
+
+
+@dataclass(frozen=True)
 class Piece:
     """A diagnosis piece a phrase points at: `kind` is `"feature"`, `"condition"` or `"remedy"`."""
     kind: str
@@ -283,3 +297,4 @@ class Content:
     rings: tuple[Ring, ...] = ()
     rumours: tuple[Rumour, ...] = ()
     book: Book = EMPTY_BOOK
+    sourcing: tuple[Sourcing, ...] = ()
