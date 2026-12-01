@@ -16,7 +16,8 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   offered before its due day;
   the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
   lands on the next played day and is the one the end-slot preview showed; no softlock, the target day is reached; the
-  log replays to the state. `NOT_CHECKED` names what cannot be checked yet and why.
+  log replays to the state; no commission on the ledger falls due, and no ring on the wall holds slack through a day,
+  that closes the slot its work is done in (`deadlines.py`). `NOT_CHECKED` names what cannot be checked yet and why.
 - `check_branches(library)` (`branches/`): every visit or scene with a `when` comes to the counter in a run steered to
   each state its `when` names, and every scene with a `when` on trust comes in a run steered to each band it names (the
   patron's earlier visits served for the most trust, left owed to lapse, or let go), with every invariant above checked

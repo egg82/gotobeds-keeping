@@ -6,6 +6,7 @@ from gotobeds_app.engine import (
 )
 
 from .dates import check_end_slot_date, check_wait_dates
+from .deadlines import check_deadlines
 from .landing import check_landing
 from .making import check_make
 from .night import attempt_thread
@@ -66,9 +67,11 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     the recipe `makeable` listed; a `Thread` or `Renew` against the night's work `night_work` or `renewals` listed; a `Source`
     against what `offers` listed (`sourcing.py`); an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
-    it (`supply.py`)."""
+    it (`supply.py`), and for no commission due or ring slack through a closed slot its work needs (`deadlines.py`)."""
     after, found = _checked(state, command, world)
-    return after, found + (check_supply(state, after, command, world) if after is not None else [])
+    if after is None:
+        return after, found
+    return after, found + check_supply(state, after, command, world) + check_deadlines(after, world)
 
 
 def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:

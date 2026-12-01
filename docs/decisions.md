@@ -243,6 +243,15 @@ days over a ring that would hang slack on one of them.
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
+## A deadline falls where the player can act
+
+A commission's due day and a ring's last slack day never fall where the slot its work is done in is closed: a promised
+ring is threaded at night, so its commission may not fall due, nor a ring give out its last slack day, in the nine
+nights. Serving and handing over are free in any slot, so a commission that owes no ring has no closed-slot rule to
+break. The content loader refuses such a placement; the simulator checks the dates its runs reach.
+
+- **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
+
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
