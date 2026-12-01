@@ -182,7 +182,19 @@ says but never takes earned trust away.
 Superseded 2026-11-30: this section said "count" and "the patron served most"; the story bible names it trust and
 gives the ending more to read.
 
+Trust shows along the way through bands, not the number: below 0 a patron is wary, from 3 (the bond) close, and even
+between. Each patron's effects are content keyed on a band (a scene's `trust`), so Bryony says "we" about the shop
+once close. Only scenes key on trust: the calendar shows a day's expected visitors before trust can move, so a visit
+gated on it could make the calendar wrong.
+
+An earned bond has a floor (design doc, "Consequences"; Stardew's rule). Letting a visit go unserved moves nothing,
+and a promise left to lapse is the shop's neglect, so the floor is on broken promises: once a patron's trust reaches
+the bond, a lapsed promise lowers it no further than the bond. Below the bond, a broken promise still costs trust, as
+the story bible says.
+
 - **Rejected:** a global good/evil meter. It rewards one pole instead of reacting to each relationship.
+- **Rejected:** a floor that rises with the highest trust ever reached. It needs a stored peak, and one bond is the
+  only line the effects key on.
 
 ## What the workings cost, and why each cost bites
 
