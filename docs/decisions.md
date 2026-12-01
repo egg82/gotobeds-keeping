@@ -338,34 +338,38 @@ about reach, never a guess.
 The ending is decided on day 284, the day after Martinmas (`app/gotobeds_app/engine/endings/`). The bible does not say
 what ends the year. Martinmas is the last day any patron's work can be done (Abner's last visit is due by it, so its
 work can still be done that night), so the next morning is the first on which nothing can change the rule's inputs
-(design call on #104). Before that day no ending is reached. The rule, first that applies, so The shop beats Everyone
-else is all right, which beats Spread thin (story bible, Story tab, "Endings"; design ruling on #104):
+(design call on #104). Before that day no ending is reached, unless the shopkeeper walks into the marsh. The rule,
+first that applies, so The shop beats Everyone else is all right, which beats Spread thin (story bible, Story tab,
+"Endings"; design rulings on #104 and #217):
 
-1. **The shop**: the back room was never opened, so the save has no working.
-2. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
+1. **Into the marsh**: from the dawn after the night of the working that brought the years spent to 45, whatever the
+   day and whatever any patron's trust ("no patron's trust stops the work taking you"). It can only come before the
+   ending day, since no working is done after it.
+2. **The shop**: the back room was never opened, so the save has no working.
+3. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
    problem concluded meeting it. A regular's visit whose real-problem reply credits a patron counts as that patron's
    (Gran's releasing is Bryony's), and a releasing counts by its case's outcome. A visit that never came asks nothing.
-3. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
+4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
-4. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
+5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
    content order), and the second the most trusted of the others (ties to content order). The pair's mix plays when
    both trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways the mix's
    row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
    Bryony's not, since in it the nine nights never happened (design ruling on #104). Otherwise the top patron's ending
    plays with the second at the door.
 
-**The ending is fixed once reached.** The first command whose state reaches it writes it on `State.ending` (`fix`, run
-after every command beside the grimoire's), and from then on the ending is that value: a keeping renewed after the
-ending day changes nothing already shown. Recording it on the state is smaller than recomputing from the state as of
-the ending day, which the save does not keep, and it replays exactly, since it is written by the same deterministic
-step every replay runs.
+**The ending is fixed once reached.** The dawn that reaches it (the ending day's, or the walk's) writes it on
+`State.ending` (`fix`, run at every dawn after what it finds past due, and after every command beside the grimoire's),
+so the rest of that day is played with it fixed, and from then on the ending is that value. Recording it on the state is
+smaller than recomputing from the state as of the ending day, which the save does not keep, and it replays exactly,
+since it is written by the same deterministic step every replay runs.
 
-**Colouring.** Every ending but The shop is coloured by the cost paid most often: years (each keeping or calling back
-paid, renewals included), sleep (each morning slept through) or memories (each forgetting), ties in that order. It
-counts payments, not units, because a forgetting burns several memories at once. At most `LIGHT_MOST` payments in all
-gives the light version. The shop is coloured by promises kept at the counter, the diagnosis and ask visits concluded
-there with one of their outcomes: few, some or many customers on the last morning. Every threshold is a placeholder the
-simulator reads out.
+**Colouring.** Every ending but The shop is coloured by the cost paid most often (the marsh too, never light, since its
+years alone are more payments than `LIGHT_MOST`): years (each keeping or calling back paid, renewals included), sleep
+(each morning slept through) or memories (each forgetting), ties in that order. It counts payments, not units, because a
+forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. The shop is
+coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
+some or many customers on the last morning. Every threshold is a placeholder the simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
 (`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
@@ -384,29 +388,36 @@ conditions, so each thing the endings must react to is already readable:
   they come whichever ending plays.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
-`story/endings.json` names each patron's ending, each pair's mix and the three other kinds once each. The simulator
+`story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
 reads out each run's ending and fails one whose id, colouring or door changes once reached, or that broke the rule when
-reached (The shop with a working done, Spread thin with a way finished, a patron's ending with no finished way or its
-own patron at the door, a mix with a patron's trust at 0 or below or a way its row requires not standing so). No run is
-steered to an ending, so the scenes waiting on one are named as not checked.
+reached (the marsh before the walk's dawn or any other ending after it, The shop with a working done, Spread thin with
+a way finished, a patron's ending with no finished way or its own patron at the door, a mix with a patron's trust at 0
+or below or a way its row requires not standing so). No run is steered to an ending, so the scenes waiting on one are
+named as not checked.
+
+Into the marsh is built (draft lines from canon): at dawn the back door open and the fog in as far as the brewing table,
+the shop not opened; the colouring (grey long before your time, the lamp still lit, the blank labels); on the next clear
+morning a figure on the causeway where Ebba stood; and, when Ebba's list holds names (a `when` on the hold's `names`),
+the list pinned beside her notes with them on it. Its scenes are the ending row's `scenes`, which come that morning and
+nothing else that day, since the walk falls on whatever dawn follows the night the years run out, which no played day
+can name.
 
 The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
 on time), its customers by colouring, Wat at the window if Kit went to Saltcote, and a new label in the shopkeeper's
 hand beside Ebba's.
 
-Nine nights is built, and plays at the next year's nine nights, since the water is lowest then. An ending leaves the
-ledger empty, so the chapter skip from the ending day lands on the first of them, Tuesday 16 March (day 408), unless a
-ring comes slack first. At dusk Bryony sets out along Ebba's way to the sundew, the route the bible gives her; the lamp
-goes in the window and the back room stays dark, because the calendar closes those nights in this ending. A ring
-falling due inside them gives way, as every job due in those nights goes unmet. The nights pass in one skip to Lady Day
-(day 417), the ninth morning: Bryony's reports at the back door, then Ebba in, muddy to the knee, then the colouring,
-then the patron at the door. What it reads, each through a `when`: Nan alive (her finished scarf at dusk, and in the
-light version Bryony's answer when Ebba asks after her), Bryony's terms for Gran's keeping (a sundew, from this same
-route, or nothing), and the patron at the door, a scene each for Wat, Abner and Lettice. Its two played days come in
-every save, but their beats wait on the ending, so another ending passes them with nothing shown. Smallest calls
-(draft): two played days rather than one per morning, with the reports gathered on the ninth; the dusk in the
-afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only job Bryony can have paid
-terms on (asking for the cottage ties her, which closes her way).
+Nine nights is built, and plays at the next year's nine nights, since the water is lowest then. Once the ending is fixed
+the ledger and the wall are frozen, so the chapter skip from the ending day lands on the first of them, Tuesday 16 March
+(day 408), with nothing passing but the dates. At dusk Bryony sets out along Ebba's way to the sundew, the route the
+bible gives her; the lamp goes in the window and the back room stays dark, because the calendar closes those nights in
+this ending. The nights pass in one skip to Lady Day (day 417), the ninth morning: Bryony's reports at the back door,
+then Ebba in, muddy to the knee, then the colouring, then the patron at the door. What it reads, each through a `when`:
+Nan alive (her finished scarf at dusk, and in the light version Bryony's answer when Ebba asks after her), Bryony's
+terms for Gran's keeping (a sundew, from this same route, or nothing), and the patron at the door, a scene each for Wat,
+Abner and Lettice. Its two played days come in every save, but their beats wait on the ending, so another ending passes
+them with nothing shown. Smallest calls (draft): two played days rather than one per morning, with the reports gathered
+on the ninth; the dusk in the afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only
+job Bryony can have paid terms on (asking for the cottage ties her, which closes her way).
 
 Honest prices is built, on two played days. At dusk on the ending day Wat brings a bottle and honey, the shopkeeper
 seals the calling at the waterline with something of Ebba's, and she comes up the causeway exactly as she went and stops
@@ -425,8 +436,28 @@ Each other ending fills the slot in its own issue. Not built yet: what follows t
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
   already shown, the "Every shown number comes true" failure.
+- **Rejected:** refusing every command once the years reach 45. The previews still offered the night's end, and the
+  walk had no scene (#217).
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
   condition a `when` can name.
+
+## Once an ending is fixed, play is its own scenes
+
+The year after Martinmas exists only to reach the nine nights' dates (design ruling on #105 and #217, 2026-12-01). Once
+`State.ending` is set, `apply` accepts only `Next`, `EndSlot` and `WaitFor` (anything else is refused
+`ending_reached`), and every listing of work, making, sourcing, staying up or sitting offers nothing, so no preview
+offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
+the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
+`when` names that ending come; the riders (Ebba at the back step, the Assessor, her post's report) do not.
+
+The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
+nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
+the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
+skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
+on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
+the time (day, slot, hours, beat, turn) and the scenes it records seen. The page shows no commission and no shelf to put
+in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
+clue is offered that could not be recorded.
 
 ## A name on Ebba's list is written once, and the water mark moves
 
@@ -469,7 +500,10 @@ Nights are the scarce thing; each working's price lands where the player can't i
 - **Years** (a keeping or a calling back): the k-th one costs k + 2 years (3, 4, 5…), and a renewal counts as one,
   so renewing early wastes years. At 45 years spent the shopkeeper walks into the marsh, as the bible says everyone
   who does the work too long does. On the way, the cost shows on the shopkeeper's own body: greying in the portrait
-  and the mirror, and buying the same tonic as Bryony.
+  and the mirror, and buying the same tonic as Bryony. The working that reaches 45 is never refused: its price says so
+  before the player commits ("This working takes your last years. At dawn you walk into the marsh."), the night goes on
+  as any night, and the walk is the next dawn, an ending of its own (design ruling on #217, "The patron who trusts you
+  most picks the ending").
 - **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
   works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
   player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30). A stay-up is offered at night, once a night, buying a
