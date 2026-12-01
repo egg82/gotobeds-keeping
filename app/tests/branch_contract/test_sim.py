@@ -14,13 +14,23 @@ from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
 
-def test_every_shipped_branch_comes_with_nothing_broken():
-    branches = check_branches(library())
+def _named() -> set[tuple[str, str]]:
     named = {(s.id, x) for s in library().content.scenes if s.when is not None for x in s.when.states}
-    named |= {(v.id, x) for v in library().content.visits if v.when is not None for x in v.when.states}
+    return named | {(v.id, x) for v in library().content.visits if v.when is not None for x in v.when.states}
+
+
+GATED = sorted({beat for beat, _, _ in gated(library().world())})
+
+
+def test_every_shipped_when_is_on_a_placed_beat():
+    assert GATED and set(GATED) == {beat for beat, _ in _named()}
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
-    assert {(br.beat, br.state) for br in branches} == named
-    assert all(br.came and br.failures == () for br in branches)
+
+
+@pytest.mark.parametrize(("beat", "state"), sorted(_named()))
+def test_every_shipped_branch_comes_with_nothing_broken(beat: str, state: str):
+    branches = check_branches(library(), frozenset({beat}), frozenset({state}))
+    assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())]
 
 
 def _with_scene(lib: Library, scene: Scene, day: int) -> Library:

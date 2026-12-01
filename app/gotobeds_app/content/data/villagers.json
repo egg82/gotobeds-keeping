@@ -2,5 +2,6 @@
   {"id": "bryony", "name": "Bryony Teale", "role": "patron", "portrait": "bryony", "source": "bible"},
   {"id": "wilf", "name": "Wilf Saberton", "role": "regular", "portrait": "wilf", "source": "bible"},
   {"id": "josiah", "name": "Josiah Thurlow", "role": "regular", "portrait": "josiah", "source": "bible"},
-  {"id": "wat", "name": "Wat Fenner", "role": "patron", "source": "bible"}
+  {"id": "wat", "name": "Wat Fenner", "role": "patron", "source": "bible"},
+  {"id": "lettice", "name": "Lettice Crane", "role": "patron", "portrait": "lettice", "source": "bible"}
 ]

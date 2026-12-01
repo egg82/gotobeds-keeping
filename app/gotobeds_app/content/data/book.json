@@ -20,6 +20,10 @@
      "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
      "history": ["He deals in horses from the paddock next to Hob Dunnage's dairy. He is thirty-four; you would guess fifty.",
                  "His boy, Kit, is nine.", "For two years he has taken Kit to Mother Sedge in Coldhythe, who does the old work there, and not to us."],
-     "ebba": ["Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."]}
+     "ebba": ["Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."]},
+    {"villager": "lettice", "source": "draft",
+     "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
+     "history": ["She keeps the Five Bells, the inn at the end of the street.", "Her boy is named Jory, after her brother."],
+     "ebba": ["Lettice, bitters for the Bells. Her ale needs them more than she will admit."]}
   ]
 }
