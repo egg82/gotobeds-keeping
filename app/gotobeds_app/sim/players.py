@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, EndSlot, HandOver, Make, Next, Renew, Serve, Source, State, Thread, Trade, Visit, Wait,
-    WaitFor, World, counter, makeable, night_work, recipe_for, renewals, sourceable, waitable,
+    WaitFor, World, counter, makeable, night_work, offers, recipe_for, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import ring
 from gotobeds_app.minigames.diagnosis import winners
@@ -105,7 +105,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "hand_over":
             return HandOver(rng.choice(state.ledger).visit)
         case "source":
-            return Source(rng.choice(world.content.sourcing).id) if world.content.sourcing else EndSlot()
+            here = [o.sourcing for o in offers(state, world)] or list(world.content.sourcing)
+            return Source(rng.choice(here).id) if here else EndSlot()
         case "thread":
             return rng.choice(rings)
         case "wait":

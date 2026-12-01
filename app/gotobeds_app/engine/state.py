@@ -33,6 +33,15 @@ class Hung:
 
 
 @dataclass(frozen=True)
+class Coming:
+    """What a sourcing asked for brings, due at the dawn of day `day` (`supply/source.py`). `arrived`: it is in stock;
+    kept through that day so the day's calendar still shows it, then dropped."""
+    day: int
+    sourcing: str
+    arrived: bool = False
+
+
+@dataclass(frozen=True)
 class State:
     seed: int
     day: int
@@ -67,6 +76,8 @@ class State:
     asked: tuple[tuple[str, str], ...] = ()
     """(ring id, asker) for every keeping the shop promised, in the order promised: who asked for it outright, a
     villager id or `"shop"` (`standing/patrons.py`). Never removed: undoing a keeping does not unsay the asking."""
+    coming: tuple[Coming, ...] = ()
+    """What sourcings asked for bring on a later day, in the order asked (`supply/source.py`)."""
     released: tuple[tuple[str, str], ...] = ()
     """(ring id, how) for every keeping that ended, in order: `"lapsed"` (left slack past its last day) or `"let_go"`
     (its last holder let go); its ring is off the wall (`back_room/wall.py`)."""

@@ -6,6 +6,7 @@ import type { ArrivalView, DayView, LedgerView, PersonView, RumourDayView, Sched
 import { sprite } from './art';
 import { dayFactsOf, type Counter, type DayFacts } from './facts';
 import { el } from './dom';
+import { firstName } from './source/rows';
 import type { Option } from './time/waits';
 
 /** Someone the API expects at the counter that day, and what they bring when they come to trade. */
@@ -15,7 +16,7 @@ export interface Who {
   brings: string[];
 }
 
-/** A calendar event's goods on a certain day, and whose owed work they can supply. */
+/** A calendar event's goods, or what a forager was asked for, on a certain day, and whose owed work they can supply. */
 export interface Goods {
   text: string;
   icon: string | null;
@@ -67,10 +68,10 @@ function whoOf(people: PersonView[], arrivals: ArrivalView[]): Who[] {
 
 function certainSquare(d: SupplyDayView, today: number): Square {
   const square = blank(d.day, 'certain', d.day.day === today);
-  const brought = d.arrivals.filter((a) => a.by === 'event');
-  square.events = d.day.events.filter((e) => !brought.some((a) => a.ref === e.id)).map((e) => e.name);
+  const brought = d.arrivals.filter((a) => a.by !== 'visit');
+  square.events = d.day.events.filter((e) => !brought.some((a) => a.by === 'event' && a.ref === e.id)).map((e) => e.name);
   square.goods = brought.map((a) => ({
-    text: `${a.name}: ${names(a.ingredients).join(', ')}`, icon: a.ingredients[0]?.icon ?? null, wantedBy: a.wanted_by.map((p) => p.name),
+    text: `${a.by === 'forage' ? `${firstName(a.name)}'s basket` : a.name}: ${names(a.ingredients).join(', ')}`, icon: a.ingredients[0]?.icon ?? null, wantedBy: a.wanted_by.map((p) => p.name),
   }));
   square.who = whoOf(d.expected, d.arrivals);
   return square;

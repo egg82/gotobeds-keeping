@@ -268,9 +268,21 @@ While work is open, a sourcing the player could do keeps an afternoon from passi
 it comes with the carter, so a wait for the cart lands where the cart can be used. The herb bed alone never stops a
 day the story does not fill, and with nothing open nothing stops ("Every played day is worth playing").
 
-- **Rejected:** a delivery queue (order now, arrive on the next cart day). More state, and no decision it adds.
-- **Not built yet:** Bryony's foraging and a patron's favour. The bible gives neither an afternoon verb, a price nor
-  a rhythm; Bryony's basket on the step when her trust falls is #78.
+The forager is Bryony (owner, 2026-12-01). While one of her visits is at the counter, in whatever slot, the player can
+ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy
+she needs, a sleep tea), paid when asked. She brings it two days later: the calendar shows her basket on that day, and
+the plant is in stock from that day's dawn. A content check keeps the delay within the days the calendar shows for
+certain, so the date shown always comes true. She forages whatever her trust, as the bible says, so the asking does not
+key on a band. The price and the two days are placeholders, tuned with the other costs.
+
+A patron's favour is not a verb of its own: patrons pay for commissions in rarities, so a rarity is a commission's
+reward, authored on the reply it comes with (`pays`) and put in stock as the visit concludes. A reward is never shown
+before the work: replies differ by outcome, and outcomes name the answer.
+
+- **Rejected:** a delivery queue for the cart (order now, arrive on the next cart day). More state, and no decision it
+  adds. The forager's two days are the exception the owner ruled for: asking ahead is the decision.
+- **Not built yet:** Bryony's basket on the step when her trust falls (#78). Her basket arrives at dawn with no beat
+  at the counter, and the gossip it would stop is not in content; it needs a delivery beat first.
 
 ## Trade is in kind; there is no coin
 

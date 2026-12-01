@@ -1079,7 +1079,8 @@
             "type": "string",
             "enum": [
               "event",
-              "visit"
+              "visit",
+              "forage"
             ],
             "title": "By"
           },
@@ -1126,7 +1127,7 @@
           "wanted_by"
         ],
         "title": "ArrivalView",
-        "description": "Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer."
+        "description": "Something that comes to the shop on a certain day: a calendar event's goods, a placed trade visitor's offer, or\nwhat the player asked a forager for."
       },
       "BringView": {
         "properties": {
@@ -2605,6 +2606,27 @@
             ],
             "title": "Comes With"
           },
+          "brought_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brought By"
+          },
+          "arrives": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -2640,6 +2662,8 @@
           "id",
           "name",
           "comes_with",
+          "brought_by",
+          "arrives",
           "hours",
           "brings",
           "wants",
@@ -2647,7 +2671,7 @@
           "holdings"
         ],
         "title": "SourcingView",
-        "description": "A way of bringing stock in without leaving the shop, open this afternoon."
+        "description": "A way of bringing stock in without leaving the shop, open now."
       },
       "SpanView": {
         "properties": {

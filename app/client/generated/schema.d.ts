@@ -328,14 +328,15 @@ export interface components {
         };
         /**
          * ArrivalView
-         * @description Something that comes to the shop on a certain day: a calendar event's goods or a placed trade visitor's offer.
+         * @description Something that comes to the shop on a certain day: a calendar event's goods, a placed trade visitor's offer, or
+         *     what the player asked a forager for.
          */
         ArrivalView: {
             /**
              * By
              * @enum {string}
              */
-            by: "event" | "visit";
+            by: "event" | "visit" | "forage";
             /** Ref */
             ref: string;
             /** Name */
@@ -878,7 +879,7 @@ export interface components {
         };
         /**
          * SourcingView
-         * @description A way of bringing stock in without leaving the shop, open this afternoon.
+         * @description A way of bringing stock in without leaving the shop, open now.
          */
         SourcingView: {
             /** Id */
@@ -887,6 +888,9 @@ export interface components {
             name: string;
             /** Comes With */
             comes_with: string | null;
+            /** Brought By */
+            brought_by: string | null;
+            arrives: components["schemas"]["DayView"] | null;
             /** Hours */
             hours: number;
             /** Brings */

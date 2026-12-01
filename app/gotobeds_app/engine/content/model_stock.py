@@ -61,9 +61,10 @@ class Recipe:
 
 @dataclass(frozen=True)
 class Sourcing:
-    """An afternoon's way of bringing stock in without leaving the shop: on a day its `supply` comes (the herb bed any
-    day, a calendar event on the days it holds) it takes `hours`, one of the first `wants` counter remedy the shop holds
-    (nothing when `wants` is empty), and puts each `brings` (ingredient id, count) in stock. `name` is display text."""
+    """A way of bringing stock in without leaving the shop: while its `supply` comes (the herb bed any afternoon, a
+    calendar event in the afternoon of the days it holds, a forager while a visit of theirs is at the counter) it takes
+    `hours`, one of the first `wants` counter remedy the shop holds (nothing when `wants` is empty), and puts each
+    `brings` (ingredient id, count) in stock `arrives_in_days` later (at once when 0). `name` is display text."""
     id: str
     name: str
     supply: Supply
@@ -71,3 +72,5 @@ class Sourcing:
     brings: tuple[tuple[str, int], ...]
     wants: tuple[str, ...]
     source: str
+    arrives_in_days: int = 0
+    """Days after the asking that what it brings reaches stock, at that day's dawn (`passing/dawn.py`); 0: at once."""

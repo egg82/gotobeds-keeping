@@ -1,0 +1,317 @@
+{
+ "state": {
+  "save_id": 31,
+  "commands": 16,
+  "day": 4,
+  "month": 2,
+  "day_of_month": 5,
+  "weekday": "thursday",
+  "feast": null,
+  "village_names": [
+   "Cobb"
+  ],
+  "moon": "waning_gibbous",
+  "season": "winter",
+  "weather": "snow",
+  "slot": "morning",
+  "slot_closed": false,
+  "hours_left": 3,
+  "counter": {
+   "beat": "bryony_tom_cough",
+   "kind": "diagnosis",
+   "who": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ],
+   "lines": [
+    {
+     "id": "bryony_asks_tom_cough",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Can you make up a draught to give Tom ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "a cough",
+       "points_at": [
+        {
+         "kind": "condition",
+         "id": "tom_chesty"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": "? A bad one, bad enough to put the wedding off.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "tom_reeder_recalled",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Tom Reeder is the man she is to marry at Lady Day, in the last week of March.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_tom_never_ill",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Mind, he's ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "never had so much as a sniffle",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "tom_coughing"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ", so it'll want to be a strong one.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_who_wants_it",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "Gran wants this wedding, and so does his mam, and so does half the village.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_counts_them",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "She counts them off on her fingers, and ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "she never once counts herself",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "bryony_wants_it"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": "bryony_tom_cough",
+   "guided": false,
+   "trade": null,
+   "picks": null,
+   "pages": [],
+   "guides_make": null
+  },
+  "ledger": [],
+  "stock": [
+   {
+    "id": "angelica",
+    "kind": "ingredient",
+    "name": "Angelica",
+    "icon": "angelica",
+    "count": 1
+   },
+   {
+    "id": "bog_myrtle",
+    "kind": "ingredient",
+    "name": "Bog myrtle",
+    "icon": "myrtle",
+    "count": 1
+   },
+   {
+    "id": "bottled_stock",
+    "kind": "remedy",
+    "name": "Bottled remedies for Coldhythe",
+    "icon": "water",
+    "count": 1
+   },
+   {
+    "id": "comfrey",
+    "kind": "ingredient",
+    "name": "Comfrey",
+    "icon": "comfrey",
+    "count": 1
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1
+   },
+   {
+    "id": "sage",
+    "kind": "ingredient",
+    "name": "Sage",
+    "icon": "sage",
+    "count": 1
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": null,
+    "count": 1
+   }
+  ],
+  "recipes": [],
+  "sourcing": [
+   {
+    "id": "bryony_sundew",
+    "name": "Ask Bryony for sundew",
+    "comes_with": null,
+    "brought_by": "Bryony Teale",
+    "arrives": {
+     "day": 6,
+     "month": 2,
+     "day_of_month": 7,
+     "weekday": "saturday",
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": null
+    },
+    "hours": 1,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "sundew",
+       "name": "Sundew",
+       "icon": null
+      },
+      "count": 1
+     }
+    ],
+    "wants": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea"
+     }
+    ],
+    "takeable": false,
+    "holdings": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "owed": []
+     }
+    ]
+   }
+  ],
+  "wall": [],
+  "night_work": [],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 2
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "walked_into_marsh": false
+  },
+  "you": {
+   "name": null,
+   "gender": null,
+   "genders": [
+    "she",
+    "he",
+    "they"
+   ],
+   "name_max": 24
+  },
+  "opening": null,
+  "offered_wait": null
+ },
+ "passed": [],
+ "said": [],
+ "meets": null
+}

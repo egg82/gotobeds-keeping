@@ -1,11 +1,12 @@
-// What the afternoon's sheet says of each way of bringing stock in the API lists: its name, when it comes, what it
+// What the supplies sheet says of each way of bringing stock in the API lists: its name, when it comes, what it
 // brings and takes, its hours, and the command. The numbers and refusals are the server's; the page only words them.
 import type { SourcingView } from '../../api';
-import { takesText } from '../facts';
+import { dayText, takesText } from '../facts';
 
 export interface SourceRow {
   name: string;
-  /** "With the carter today"; null for the herb bed, which is always there. */
+  /** "With the carter today", or "In Bryony's basket on Thursday 5 February" for what a forager brings later; null for
+   * the herb bed, which is always there. */
   when: string | null;
   /** "Takes 2 hours". */
   cost: string;
@@ -19,10 +20,23 @@ function midSentence(name: string): string {
   return name.startsWith('The ') ? `the ${name.slice(4)}` : name;
 }
 
+/** "Bryony" from "Bryony Teale": the shop knows its forager by her first name. */
+export function firstName(name: string): string {
+  return name.split(' ')[0] ?? name;
+}
+
+function whenText(view: SourcingView): string | null {
+  if (view.arrives !== null) {
+    const basket = view.brought_by === null ? 'In the basket' : `In ${firstName(view.brought_by)}'s basket`;
+    return `${basket} on ${dayText(view.arrives)}`;
+  }
+  return view.comes_with === null ? null : `With ${midSentence(view.comes_with)} today`;
+}
+
 export function sourceRowOf(view: SourcingView): SourceRow {
   return {
     name: view.name,
-    when: view.comes_with === null ? null : `With ${midSentence(view.comes_with)} today`,
+    when: whenText(view),
     cost: takesText(view.hours),
     takeable: view.takeable,
     command: { kind: 'source', payload: { sourcing: view.id } },
@@ -34,7 +48,7 @@ export function countText(count: number): string {
   return count === 1 ? '' : ` ×${count}`;
 }
 
-/** The counter object opens the sheet while anything comes this afternoon, takeable or not. */
+/** The counter object opens the sheet while anything comes now, takeable or not. */
 export function hasSourcing(sourcing: SourcingView[]): boolean {
   return sourcing.length > 0;
 }

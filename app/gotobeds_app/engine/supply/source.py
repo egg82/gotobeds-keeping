@@ -1,19 +1,25 @@
-"""Sourcing in the afternoon without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
-"Where your stock comes from"; docs/decisions.md, "Time is spent, never raced"): one command per content `sourcing`,
-costing its stated hours, paid in kind from stock, bringing its ingredients into stock. It makes the supply calendar's
-shown supplies real: the herb bed's plants and what a calendar event (the carter) brings reach stock only this way.
+"""Sourcing without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's "Where your stock
+comes from"; docs/decisions.md, "Time is spent, never raced"): one command per content `sourcing`, costing its stated
+hours, paid in kind from stock, bringing its ingredients into stock. It makes the supply calendar's shown supplies real:
+the herb bed's plants, what a calendar event (the carter) brings and what a forager brings reach stock only this way.
+
+A `"herb_bed"` or `"event"` sourcing is the afternoon's. A `"forage"` one comes while a visit by its forager (the
+supply's villager) is at the counter, in any slot: the player asks them for it there.
 
 `Source(sourcing)` refusals, checked in this order (a refusal changes nothing):
 
 - `unknown_sourcing`: no sourcing has that id.
-- `wrong_slot`: sourcing is the afternoon's; the morning is the counter's and the night the back room's.
-- `not_today`: its supply does not come today: an `"event"` sourcing comes only on a day its calendar event holds;
-  a `"herb_bed"` one comes every day.
+- `wrong_slot`: a herb-bed or event sourcing outside the afternoon; the morning is the counter's and the night the
+  back room's.
+- `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds, a
+  `"herb_bed"` one every day, a `"forage"` one only while its forager's visit is at the counter.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them.
 
 Otherwise it spends `hours`, takes one of the first `wants` remedy the shop holds (none when `wants` is empty) and puts
-each `brings` (ingredient, count) in stock.
+each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+`Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
+(`schedule.py`) and `arrive` puts in stock as that day is entered.
 
 `offers(state, world)` is every sourcing whose supply comes now, each with what it would take and the refusal code or
 None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
@@ -23,14 +29,15 @@ nothing to source for, so an empty ledger never stops (an arc's last afternoon p
 herb bed alone never stops a day the story does not fill: a small thing never earns a day (docs/decisions.md, "Every
 played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..commands import Source
 from ..content import Sourcing
+from ..counter.visits import counter, visit_of
 from ..day import Slot
 from ..errors import Refused
 from ..slots import spend
-from ..state import State
+from ..state import Coming, State
 from ..stock import put, take
 from ..world import World
 
@@ -49,6 +56,12 @@ class Offer:
 
 
 def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
+    if sourcing.supply.kind == "forage":
+        beat = counter(state, world)
+        visit = None if beat is None else visit_of(world, beat)
+        return visit is not None and visit.villager == sourcing.supply.ref
+    if state.slot is not SOURCING_SLOT:
+        return False
     if sourcing.supply.kind == "herb_bed":
         return True
     return any(m.id == sourcing.supply.ref for m in world.calendar.facts(state.day).events)
@@ -63,7 +76,7 @@ def source(state: State, world: World, command: Source) -> State:
     sourcing = next((s for s in world.content.sourcing if s.id == command.sourcing), None)
     if sourcing is None:
         raise Refused("unknown_sourcing")
-    if state.slot is not SOURCING_SLOT:
+    if sourcing.supply.kind != "forage" and state.slot is not SOURCING_SLOT:
         raise Refused("wrong_slot")
     if not _comes(state, world, sourcing):
         raise Refused("not_today")
@@ -73,7 +86,22 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
-    return put(after, sourcing.brings)
+    if sourcing.arrives_in_days == 0:
+        return put(after, sourcing.brings)
+    return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))
+
+
+def arrive(state: State, world: World) -> State:
+    """`state`, just entered on a new day, with everything coming by today put in stock in the order asked. What
+    arrives today stays on `coming`, marked arrived, so today's calendar still shows it; anything from an earlier day
+    is dropped."""
+    brings = {s.id: s.brings for s in world.content.sourcing}
+    after = state
+    for c in state.coming:
+        if not c.arrived and c.day <= state.day:
+            after = put(after, brings[c.sourcing])
+    kept = tuple(replace(c, arrived=c.day <= state.day) for c in state.coming if c.day >= state.day)
+    return replace(after, coming=kept)
 
 
 def _refusal(state: State, world: World, sourcing: Sourcing) -> str | None:
@@ -85,9 +113,7 @@ def _refusal(state: State, world: World, sourcing: Sourcing) -> str | None:
 
 
 def offers(state: State, world: World) -> tuple[Offer, ...]:
-    """Every sourcing whose supply comes today, in content order, while it is the afternoon; empty in any other slot."""
-    if state.slot is not SOURCING_SLOT:
-        return ()
+    """Every sourcing whose supply comes now, in content order."""
     return tuple(Offer(s, price(state, s), _refusal(state, world, s))
                  for s in world.content.sourcing if _comes(state, world, s))
 

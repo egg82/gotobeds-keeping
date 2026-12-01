@@ -129,6 +129,8 @@
     "id": "herb_bed",
     "name": "Tend Ebba's herb bed",
     "comes_with": null,
+    "brought_by": null,
+    "arrives": null,
     "hours": 2,
     "brings": [
      {

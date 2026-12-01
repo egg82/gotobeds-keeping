@@ -174,3 +174,18 @@ while s.get('state')['day'] < s.get('state')['wall'][0]['holds_through']['day']:
 while s.get('state')['slot'] != 'night':
     assert s.do('end_slot')[0] == 200
 save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))
+
+
+def at_bryony_with_tea():
+    """Day 4's morning with Bryony's visit at the counter, a sleep tea held to pay her with: two teas made on day one
+    (the second from the herb bed's valerian), one handed over."""
+    s = play(SLEEP_TEA, END, ('make', {'recipe': 'sleep_tea'}), ('source', {'sourcing': 'herb_bed'}),
+             ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'}))
+    return ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
+
+
+save('source/fixtures/bryony_at_counter', at_bryony_with_tea().get('state'))
+s = at_bryony_with_tea()
+save('source/fixtures/asked_bryony', s.do('source', sourcing='bryony_sundew')[1])
+save('source/fixtures/asked_bryony_schedule', s.get('schedule'))
+save('source/fixtures/sundew_arrived', ended_until(s, lambda st: (st['day'], st['slot']) == (6, 'morning')).get('state'))

@@ -15,7 +15,7 @@ def _goods(day: SupplyDay) -> tuple[tuple[str, str, tuple[str, ...]], ...]:
 
 def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: World) -> list[Violation]:
     """Each certain day shown (`schedule(...).certain` before a command) holds in `after`: the same arrivals and visitors
-    on it, or, for a day already passed, the arrivals the world gives it."""
+    on it, or, for a day already passed, the arrivals the world gives it and nothing a forager brings still coming."""
     later = {d.day: d for d in schedule(after, world).certain}
     found: list[Violation] = []
     for shown in shown_days:
@@ -23,9 +23,15 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
         if now is None and shown.day >= after.day:
             found.append(Violation(SUPPLY_DATES, f"day {shown.day} was shown certain and is no longer"))
             continue
-        goods = _goods(now) if now is not None else tuple((a.by, a.ref, a.ingredients) for a in arrivals_on(world, shown.day))
+        if now is None:
+            goods = tuple((a.by, a.ref, a.ingredients) for a in arrivals_on(world, shown.day))
+            wanted = tuple(g for g in _goods(shown) if g[0] != "forage")
+            if any(c.day == shown.day and not c.arrived for c in after.coming):
+                found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what a forager was shown bringing never came"))
+        else:
+            goods, wanted = _goods(now), _goods(shown)
         expected = now.expected if now is not None else expected_on(after, world, shown.day)
-        if goods != _goods(shown) or expected != shown.expected:
+        if goods != wanted or expected != shown.expected:
             found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what was shown certain is not what came"))
     return found
 

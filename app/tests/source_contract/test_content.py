@@ -40,7 +40,7 @@ def test_format_faults() -> None:
     assert _fault(brings={}) == ("sourcing[0].brings", "bad_value")
     assert _fault(wants=[]) == ("sourcing[0].wants", "bad_value")
     assert _fault(**{"from": {"kind": "trade", "villager": "wilf"}}) == ("sourcing[0].from.kind", "bad_value")
-    assert _fault(**{"from": {"kind": "forage", "villager": "wilf"}}) == ("sourcing[0].from.kind", "bad_value")
+    assert _fault(arrives_in_days=-1) == ("sourcing[0].arrives_in_days", "bad_value")
     assert _fault(colour="red") == ("sourcing[0].colour", "unknown_field")
 
 

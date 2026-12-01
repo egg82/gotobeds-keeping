@@ -1,7 +1,8 @@
-// The afternoon's supplies, from the API's captured answers: what each card says, and that what it showed is what
+// The supplies sheet, from the API's captured answers: what each card says, and that what it showed is what
 // the command did.
 import assert from 'node:assert/strict';
-import type { CommandResult, StateView } from '../../src/api';
+import type { CommandResult, ScheduleView, StateView } from '../../src/api';
+import { weekOf } from '../../src/counter/calendar';
 import { counterFrom } from '../../src/counter/facts';
 import { countText, hasSourcing, sourceRowOf } from '../../src/counter/source/rows';
 import bryonyState from '../counter/fixtures/bryony_state.json';
@@ -10,6 +11,10 @@ import teaAfternoon from '../make/fixtures/tea_afternoon.json';
 import cartAfternoon from './fixtures/cart_afternoon.json';
 import orderedCart from './fixtures/ordered_cart.json';
 import tendedBed from './fixtures/tended_bed.json';
+import askedBryony from './fixtures/asked_bryony.json';
+import askedSchedule from './fixtures/asked_bryony_schedule.json';
+import bryonyAtCounter from './fixtures/bryony_at_counter.json';
+import sundewArrived from './fixtures/sundew_arrived.json';
 
 // Tuesday afternoon with the bottles still held: the herb bed and Josiah's cart, both takeable.
 const tuesday = counterFrom(cartAfternoon as StateView);
@@ -40,6 +45,23 @@ const tend = monday.sourcing.find((s) => s.id === 'herb_bed')!;
 const tended = (tendedBed as CommandResult).state;
 for (const h of tend.holdings) assert.equal(tended.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
 
-// The morning has no supplies: the counter object stays inert.
-assert.equal(hasSourcing(counterFrom(bryonyState as StateView).sourcing), false);
+// Day one's morning, Bryony at the counter: her card is there, refused, with no sleep tea to pay her.
+const dayOne = counterFrom(bryonyState as StateView).sourcing;
+assert.deepEqual(dayOne.map((s) => [s.id, s.takeable]), [['bryony_sundew', false]]);
+assert.equal(hasSourcing(dayOne), true);
+
+// Day four, a tea held: asking her says when her basket comes, takes the tea now and brings nothing yet.
+const ask = counterFrom(bryonyAtCounter as StateView).sourcing.find((s) => s.id === 'bryony_sundew')!;
+assert.deepEqual([sourceRowOf(ask).when, sourceRowOf(ask).cost, ask.takeable],
+  ['In Bryony\'s basket on Saturday 7 February', 'Takes 1 hour', true]);
+assert.deepEqual(ask.holdings.map((h) => h.id), ['sleep_tea'], 'nothing brought later is shown moving now');
+const asked = (askedBryony as CommandResult).state;
+const heldIn = (st: StateView, id: string): number => st.stock.find((s) => s.id === id)?.count ?? 0;
+for (const h of ask.holdings) assert.equal(heldIn(asked, h.id), h.held_after, h.id);
+assert.equal(heldIn(asked, 'sundew'), heldIn(bryonyAtCounter as StateView, 'sundew'));
+
+// The calendar shows the basket on the day the card named, and it comes that dawn.
+const square = weekOf(counterFrom(asked), [], askedSchedule as ScheduleView).find((s) => s.number === ask.arrives!.day)!;
+assert.deepEqual(square.goods.map((g) => g.text), ['Bryony\'s basket: sundew']);
+assert.equal(heldIn(sundewArrived as StateView, 'sundew'), heldIn(asked, 'sundew') + 1);
 assert.deepEqual([countText(1), countText(2)], ['', ' ×2']);
