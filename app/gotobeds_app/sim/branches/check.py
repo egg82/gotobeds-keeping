@@ -81,8 +81,8 @@ def stood(world: World, run: Run, beat: str, anchor: str) -> tuple[str, ...]:
 
 def check_branches(library: Library, only: frozenset[str] | None = None,
                    states: frozenset[str] | None = None) -> tuple[Branch, ...]:
-    """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats, `states` to those
-    states."""
+    """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats, `states`
+    to those states."""
     world = library.world()
     out: list[Branch] = []
     for beat, day, when in gated(world):
