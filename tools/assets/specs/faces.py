@@ -9,6 +9,8 @@ PORTRAITS: dict[str, tuple[str, int]] = {
     "lettice": ("char3", 6),
     "coldhythe": ("char2", 3),
     "nan": ("char3", 1),  # the set's own older face, unedited: a hand-aged young face read as scarred
+    "wilf": ("char2", 0),
+    "josiah": ("char4", 0),
 }
 
 

@@ -31,8 +31,11 @@ assert.equal(cueClass('yawn'), 'cue-yawn');
 assert.equal(cueClass('levitate'), null, 'a cue the page has no beat for shows nothing');
 assert.equal(cueClass(null), null);
 
-// A trade visitor with no portrait on file is drawn as an empty box, never another person's face.
-const wilf = counterFrom((wilfAfterNext as CommandResult).state);
+// A visitor with no portrait on file is drawn as an empty box, never another person's face: Wilf's fixture with his
+// portrait taken off.
+const noPortrait = structuredClone((wilfAfterNext as CommandResult).state);
+for (const w of noPortrait.counter?.who ?? []) w.portrait = null;
+const wilf = counterFrom(noPortrait);
 const wilfTalk = talkFor(wilf.visit, []);
 assert.equal(personOf(wilfTalk.items[0] as Item)?.portrait ?? null, null);
 assert.equal(personOf(wilfTalk.items[0] as Item)?.name, 'Wilf Saberton');
