@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, HoldingView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { holdsText, usedText } from '../../src/counter/talk/holdings';
+import { holdsText, labelText, owedTexts, usedText } from '../../src/counter/talk/holdings';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
 const trade = counterFrom((wilfAfterNext as CommandResult).state).visit!.trade!;
@@ -17,3 +17,9 @@ assert.equal(usedText(salve!), null, 'a counter remedy has no use line');
 const known: HoldingView = { ...eel!, used_in: [{ id: 'salted_eel', name: 'Salted eel' }, { id: 'sleep_tea', name: 'Sleep tea' }] };
 assert.equal(usedText(known), 'Used in: Salted eel, Sleep tea');
 assert.equal(holdsText({ ...eel!, held_now: 2, held_after: 2 }), 'Holds 2, unchanged', 'a trade that cannot be taken changes nothing');
+
+assert.equal(labelText(salve!), "Ebba's label: For reed cuts on the hands.");
+assert.equal(labelText(eel!), null, 'an ingredient has no label');
+assert.deepEqual(owedTexts(salve!), [], 'the captured trade owes nothing');
+const owing: HoldingView = { ...salve!, owed: [{ villager: { id: 'bryony', name: 'Bryony', portrait: null }, left_after: 0 }] };
+assert.equal(owedTexts(owing).join(), "Bryony's Salve for reed cuts is owed: 0 left after");

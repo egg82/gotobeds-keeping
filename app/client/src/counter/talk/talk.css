@@ -63,6 +63,7 @@
 .trade-card .item { display: grid; gap: .05em; align-items: start; }
 .trade-card .what { display: inline-flex; align-items: center; gap: .3em; }
 .trade-card .hold, .trade-card .used { color: var(--g4); font-size: .85em; }
+.trade-card .owed { color: #7a4d0b; font-size: .85em; }
 .trade-card .cost { font-weight: 400; color: #7a4d0b; }
 
 [data-layout="tall"] .choices { grid-template-columns: minmax(0, 1fr); }

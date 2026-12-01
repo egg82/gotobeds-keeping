@@ -1722,6 +1722,24 @@
             },
             "type": "array",
             "title": "Used In"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "owed": {
+            "items": {
+              "$ref": "#/components/schemas/OwedView"
+            },
+            "type": "array",
+            "title": "Owed"
           }
         },
         "type": "object",
@@ -1731,7 +1749,9 @@
           "kind",
           "held_now",
           "held_after",
-          "used_in"
+          "used_in",
+          "label",
+          "owed"
         ],
         "title": "HoldingView",
         "description": "What the shop holds of one thing a trade moves, now and once the trade is taken."
@@ -2076,6 +2096,24 @@
         ],
         "title": "OpeningView",
         "description": "What a new game shows before its first morning: the account book open on the counter, where the player signs\ntheir name (the `name` command), then the opening's lines in the shop's voice. Content may leave all of it empty;\nthe signing is always there."
+      },
+      "OwedView": {
+        "properties": {
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "left_after": {
+            "type": "integer",
+            "title": "Left After"
+          }
+        },
+        "type": "object",
+        "required": [
+          "villager",
+          "left_after"
+        ],
+        "title": "OwedView",
+        "description": "A commission on the ledger that handing a remedy over would leave short."
       },
       "PageView": {
         "properties": {

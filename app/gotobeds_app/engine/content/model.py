@@ -55,6 +55,8 @@ class CounterRemedy:
     icon: str | None
     """A sprite id among the cut icons, or None when no owned icon fits yet."""
     source: str
+    label: str | None = None
+    """Ebba's label for it: what it treats and for whom, shown wherever the remedy is offered; None when she left none."""
 
 
 @dataclass(frozen=True)

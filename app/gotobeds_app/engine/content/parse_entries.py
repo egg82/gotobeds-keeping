@@ -47,10 +47,11 @@ def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
 
 @faults_as(ContentFormatError)
 def remedy_from_data(data: Any, where: str = "") -> CounterRemedy:
-    o = obj(data, where, ("id", "name", "source"), ("on_hand", "icon"))
+    o = obj(data, where, ("id", "name", "source"), ("on_hand", "icon", "label"))
     on_hand = count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0
     icon = text(o["icon"], at(where, "icon")) if "icon" in o else None
-    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), on_hand, icon, source(o, where))
+    label = text(o["label"], at(where, "label")) if "label" in o else None
+    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), on_hand, icon, source(o, where), label)
 
 
 def _inputs(data: Any, where: str) -> tuple[tuple[str, int], ...]:
