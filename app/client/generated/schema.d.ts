@@ -1013,6 +1013,7 @@ export interface components {
             hours: number;
             /** Ends Slot */
             ends_slot: boolean;
+            ends: components["schemas"]["EndSlotPreviewView"] | null;
         };
         /** IngredientPageView */
         IngredientPageView: {
@@ -1427,6 +1428,8 @@ export interface components {
             jars: components["schemas"]["JarView"][];
             /** Clue */
             clue: components["schemas"]["LineView"][];
+            /** Found */
+            found: boolean;
         };
         /**
          * SignView

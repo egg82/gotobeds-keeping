@@ -286,6 +286,26 @@
   },
   {
    "villager": {
+    "id": "ebba",
+    "name": "Ebba",
+    "portrait": null
+   },
+   "book": {
+    "villager": {
+     "id": "ebba",
+     "name": "Ebba",
+     "portrait": null
+    },
+    "trades": "She kept this shop and traded with the whole village.",
+    "history": [
+     "The shop was hers until the morning she left, three years ago."
+    ],
+    "ebba": []
+   },
+   "entries": []
+  },
+  {
+   "villager": {
     "id": "josiah",
     "name": "Josiah Thurlow",
     "portrait": "josiah"

@@ -60,14 +60,14 @@ class GrimoireView(BaseModel):
     ingredients: list[IngredientPageView]
     """Every ingredient whose tags are known or that has an entry written, by name."""
     customers: list[CustomerPageView]
-    """Every villager the save has met, by name."""
+    """Every villager the save has met, and the shop's keeper from the start, by name."""
     ways: list[WayPageView]
     """Ebba's notes: a page per patron's way back to her, for each patron met or with a piece written (`ways.py`)."""
     blank_list: BlankListView | None
     """Her list headed "if nobody minded", among the notes once they show or once a name is written (`blank_list.py`)."""
 
 
-def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | engine.Paid | None) -> PersonView | None:
+def _who(world: engine.World, learned: engine.When | engine.Used | engine.Made | engine.Paid | engine.Found | None) -> PersonView | None:
     if isinstance(learned, engine.Paid):
         teller = next((v.villager for v in world.content.visits for r in v.on_outcome.values() for t in r.terms
                        if t.id == learned.term), None)
@@ -118,7 +118,7 @@ def _customer(state: engine.State, world: engine.World, villager: str) -> Custom
 def grimoire_view(state: engine.State, world: engine.World) -> GrimoireView:
     pages = [_ingredient(state, world, x) for x in world.content.ingredients]
     met = engine.met(state, world.content)
-    customers = [_customer(state, world, v.id) for v in world.content.villagers if v.id in met]
+    customers = [_customer(state, world, v.id) for v in world.content.villagers if v.id in met or v.role == "keeper"]
     ways = ways_view(state, world)
     return GrimoireView(
         ingredients=sorted((p for p in pages if p.tags is not None or p.entries), key=lambda p: p.ingredient.name),

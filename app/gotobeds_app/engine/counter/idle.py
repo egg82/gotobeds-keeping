@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from ..chance import draw
 from ..content.kinds.idle import Vignette
 from ..day import Slot
+from ..end_slot import EndSlotPreview, preview_end_slot, run_end_slot
 from ..slots import is_shut, spend
 from ..state import State
 from ..world import World
@@ -45,11 +46,26 @@ def vignette(state: State, world: World) -> Vignette | None:
     return None if drawn is None else drawn.vignette
 
 
+def _last(state: State, world: World, spent: State) -> bool:
+    """`spent` is `state` after the front-room wait on offer (`idles`) took the slot's last hours."""
+    return spent.hours_left == 0 and idles(state, world) is not None
+
+
 def wait(state: State, world: World, hours: int) -> State:
-    """`Wait(hours)`: spend them (refused as `slots.spend` refuses), then count the vignette's draws."""
+    """`Wait(hours)`: spend them (refused as `slots.spend` refuses), then count the vignette's draws. Spending the front
+    room's last hours, when a wait is on offer (`idles`), ends the slot as `EndSlot()` does, from the state with the draws
+    counted."""
     spent = spend(state, world, hours)
     drawn = _draw(spent, world)
-    return spent if drawn is None else drawn.state
+    after = spent if drawn is None else drawn.state
+    return run_end_slot(after, world)[1] if _last(state, world, spent) else after
+
+
+def sit_end(state: State, world: World, hours: int) -> EndSlotPreview | None:
+    """What ending the slot lets go when `Wait(hours)` spends its last hours, the same preview `EndSlot()` gives from the
+    state after them; None when the wait leaves hours or is no front-room wait. Refused as `wait` is."""
+    spent = spend(state, world, hours)
+    return preview_end_slot(spent, world) if _last(state, world, spent) else None
 
 
 @dataclass(frozen=True)

@@ -34,6 +34,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Burn(visit, light, wet, cut)  ("burn", {"visit": str, "light": str, "wet": str | null, "cut": str | null}): burn the
                  bundle a commission owes at night, lit at `light`, with `wet` wetted and `cut` cut (null: none)
                  (`back_room/forgetting.py`).
+    FindClue(shelf)  ("find_clue", {"shelf": str}): see the clue of the arranging shelf `shelf` once it is in order; it
+                 takes no time (`counter/clue.py`).
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -151,8 +153,13 @@ class Terms:
     term: str
 
 
+@dataclass(frozen=True)
+class FindClue:
+    shelf: str
+
+
 type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms | CallBack | Burn)
+                | Unthread | StayUp | Terms | CallBack | Burn | FindClue)
 type Payload = dict[str, object]
 
 
@@ -194,6 +201,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "stay_up", {}
         case Terms(visit=visit, term=term):
             return "terms", {"visit": visit, "term": term}
+        case FindClue(shelf=shelf):
+            return "find_clue", {"shelf": shelf}
         case Burn(visit=visit, light=light, wet=wet, cut=cut):
             return "burn", {"visit": visit, "light": light, "wet": wet, "cut": cut}
 
@@ -250,6 +259,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "call_back": (frozenset({"visit", "layers"}), lambda p: CallBack(_str(p, "visit"), _strs(p, "layers"))),
     "stay_up": (frozenset(), lambda p: StayUp()),
     "terms": (frozenset({"visit", "term"}), lambda p: Terms(_str(p, "visit"), _str(p, "term"))),
+    "find_clue": (frozenset({"shelf"}), lambda p: FindClue(_str(p, "shelf"))),
     "burn": (frozenset({"visit", "light", "wet", "cut"}),
              lambda p: Burn(_str(p, "visit"), _str(p, "light"), _maybe_str(p, "wet"), _maybe_str(p, "cut"))),
 }

@@ -34,8 +34,8 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
 - Slots: morning, afternoon, night, then the next day's morning. Entering a slot gives it its full hours, except a slot
   the calendar closes on that day, which has 0.
 - `Wait(hours)` spends `hours` of the current slot. Refusal codes, checked in this order: `bad_hours` (hours < 1),
-  `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). Spending a slot's
-  last hour does not end it. In the front room it draws the vignette `vignette(state, world)` names (`counter/idle.py`).
+  `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). In the front room it draws
+  `vignette(state, world)` and, on the slot's last hour, ends the slot as `EndSlot()` does (`sit_end` previews it, `counter/idle.py`).
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
   passed by it. Ending a night with nothing open may also skip to the next played day's morning (`skip.py`), and with
   content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`).
@@ -182,11 +182,10 @@ dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). 
 The content's `grimoire` holds the tags ingredients carry and the entries written about ingredients and villagers
 (`content/parse_grimoire.py`). After the new game and every command, each entry whose `learned` holds is written onto
 `State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
-recipe it is committed for on `State.tried`, and
-`tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`). A way's page is the entries about
-a patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` counts its pieces written, and
-`reach(state, world, patron) -> Reach | None` says whether it is finished, can still be, and its last chance
-(`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without the last chance.
+recipe it is committed for on `State.tried`; `FindClue(shelf)` a shelf's clue on `State.clues` (`counter/clue.py`); and
+`tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`). A way's page is the entries about a
+patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` counts its pieces written, and `reach(state, world,
+patron) -> Reach | None` says whether it is finished, can still be, and its last chance (`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without it.
 Ebba's list (`standing/blank_list.py`): `list_names(state, world) -> tuple[ListName, ...]` the names written on it, one per patron
 in the order written, each by the grimoire entry `about` that patron's line written first; `list_lines(world)` its lines, the
 shopkeeper's last. `earned(state, world)` is the ids of the shelf's jars the save has earned (`standing/achievements.py`).
@@ -212,12 +211,12 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
+    Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
-from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
+from .content import Entry, Found, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -262,7 +261,8 @@ from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State
 from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
-from .counter.idle import IDLE_HOURS, Sit, idles, vignette
+from .counter.clue import seen as clue_seen
+from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
 from .counter.decline import DECLINED, is_offer
 from .slots import enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
@@ -272,7 +272,7 @@ from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
-    "Days", "Due", "EndSlot", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
+    "Days", "Due", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply",
     "Scene", "Slot", "Span", "State", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
@@ -287,7 +287,7 @@ __all__ = [
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
-    "Entry", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "Entry", "Found", "Grimoire", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
@@ -296,5 +296,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "Reached", "ending", "ending_state", "fix", "COST_COLOURS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "payments", "promises_kept",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette", "Decline", "DECLINED", "is_offer",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
 ]

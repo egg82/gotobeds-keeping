@@ -17,14 +17,15 @@ def test_day_one_knows_the_herb_bed_and_nobody_yet(make_client: Maker):
     assert pages["salt"]["tags"] is None  # not from the herb bed, never used: unknown
     smell = next(e for e in pages["valerian"]["entries"] if e["id"] == "valerian_smell")
     assert (smell["hand"], smell["written"], smell["who"], smell["closed_by"]) == ("ebba", None, None, None)
-    assert book["customers"] == [] and book["ways"] == [] and book["blank_list"] is None
+    assert [c["villager"]["id"] for c in book["customers"]] == ["ebba"], "only the keeper, until someone is met"
+    assert book["ways"] == [] and book["blank_list"] is None
 
 
 def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", SLEEP_TEA).status_code == 200
     book = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()
-    [bryony] = book["customers"]
+    [bryony] = [c for c in book["customers"] if c["villager"]["id"] != "ebba"]
     assert bryony["villager"]["id"] == "bryony" and bryony["book"]["villager"]["id"] == "bryony"
     [entry] = bryony["entries"]
     assert entry["id"] == "bryony_yawn" and entry["written"]["day"] == 1 and entry["who"]["id"] == "bryony"

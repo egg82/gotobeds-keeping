@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from .counter import visits
 from .counter.ask import ask_terms, choose
+from .counter.clue import find_clue
 from .counter.idle import wait
 from .counter.decline import decline
 from .back_room.call import call_back
@@ -13,7 +14,7 @@ from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
+from .commands import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -89,6 +90,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = ask_terms(state, world, command)
         case Burn():
             after = burn(state, world, command)
+        case FindClue():
+            after = find_clue(state, world, command)
     return fix(write(replace(after, turn=state.turn + 1), world), world)
 
 

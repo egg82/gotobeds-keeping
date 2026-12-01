@@ -1,7 +1,9 @@
 """Days, closed slots and the wait over HTTP: the state view carries the day's calendar facts, the preview is read-only,
-and a committed wait passes exactly the days the preview named."""
+and a committed wait passes exactly the days the preview named. Also the front room: the last-hour sit ends the slot as
+its preview says, and `find_clue` records a shelf's clue."""
 from collections.abc import Callable
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
@@ -81,8 +83,54 @@ def test_a_front_room_wait_is_offered_with_the_counter_empty_and_says_its_vignet
     first = client.get(f"/api/saves/{save_id}/state").json()
     assert first["counter"] is not None and first["idle"] is None, "nobody sits by the window while Bryony waits"
     empty = send(client, save_id, 0, "next", {}).json()["state"]
-    assert empty["counter"] is None and empty["idle"] == {"hours": engine.IDLE_HOURS, "ends_slot": False}
+    assert empty["counter"] is None and empty["idle"] == {"hours": engine.IDLE_HOURS, "ends_slot": False, "ends": None}
     waited = send(client, save_id, 1, "wait", {"hours": empty["idle"]["hours"]}).json()
     assert waited["state"]["hours_left"] == empty["hours_left"] - engine.IDLE_HOURS and waited["passed"] == []
     [line] = waited["said"]
     assert line["speaker"]["kind"] == "shop" and line["id"].startswith("idle_")
+
+def at_the_last_hour(make_client: Maker) -> Save:
+    save = Save(make_client)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    world = app.state.services.world
+
+    def step(s: engine.State) -> engine.Command | None:
+        if engine.counter(s, world) is not None:
+            return engine.Next()
+        return engine.Wait(s.hours_left - 1) if s.hours_left > engine.IDLE_HOURS else None
+
+    seed(save, step)
+    save.log = save.state()["commands"]
+    return save
+
+
+def test_the_last_hour_sit_is_offered_as_ending_the_slot_and_ends_it_as_its_preview_says(make_client: Maker):
+    save = at_the_last_hour(make_client)
+    before = save.state()
+    shown = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
+    assert shown["hours_unspent"] == engine.IDLE_HOURS and before["hours_left"] == engine.IDLE_HOURS
+    assert before["idle"] == {"hours": engine.IDLE_HOURS, "ends_slot": True, "ends": {**shown, "hours_unspent": 0}}, \
+        "the sit's preview is the end-slot preview, with the hour spent"
+    sat = save.send("wait", {"hours": engine.IDLE_HOURS})
+    assert sat.status_code == 200
+    after = sat.json()["state"]
+    assert (after["slot"], after["day"]) == (shown["next_slot"], shown["arrives"]["day"])
+    assert after["hours_left"] > 0 and after["slot"] != before["slot"]
+    assert sat.json()["passed"] == shown["skipped"]
+    [line] = sat.json()["said"]
+    assert line["id"].startswith("idle_"), "the vignette it drew is still said"
+
+
+def test_find_clue_records_the_clue_once_and_refuses_what_has_none(make_client: Maker):
+    save = Save(make_client)
+    assert [(s["id"], s["found"]) for s in save.state()["shelves"]] == [("front", False), ("ebba", False)]
+    assert save.send("find_clue", {"shelf": "front"}).json() == {"error": "no_clue"}
+    assert save.send("find_clue", {"shelf": "nowhere"}).json() == {"error": "unknown_shelf"}
+    first = save.send("find_clue", {"shelf": "ebba"}).json()["state"]
+    again = save.send("find_clue", {"shelf": "ebba"}).json()["state"]
+    assert [(s["id"], s["found"]) for s in again["shelves"]] == [("front", False), ("ebba", True)]
+    assert (again["slot"], again["hours_left"]) == (first["slot"], first["hours_left"])
+    grimoire = save.client.get(f"/api/saves/{save.id}/grimoire").json()
+    entries = [e["id"] for p in grimoire["customers"] for e in p["entries"]]
+    assert entries.count("ebba_mark_stuck") == 1

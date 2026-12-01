@@ -31,6 +31,8 @@ export interface Hands {
   closePage(): void;
   /** Opens the wait the scene at the counter offers (the state's `offered_wait`). */
   openWait(): void;
+  /** Opens the confirmation of the last-hour sit, which ends the slot (the state's `idle`). */
+  sitOut(): void;
 }
 
 export interface Parts {
@@ -54,7 +56,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     work: drawWork(doc, shown, ready, hands.openCase),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label)),
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut)),
   };
 }
 

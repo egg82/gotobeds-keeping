@@ -137,6 +137,8 @@ class State:
     tried: tuple[tuple[str, int], ...] = ()
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""
+    clues: tuple[tuple[str, int], ...] = ()
+    """(shelf id, day) for each shelf's clue the first time the player saw it, in that order (`counter/clue.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
