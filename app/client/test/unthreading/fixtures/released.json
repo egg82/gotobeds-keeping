@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 45,
+  "save_id": 35,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -22,6 +22,36 @@
   "wall": [],
   "night_work": [],
   "release_work": [],
+  "stay_up": {
+   "hours": 6,
+   "sleeps": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [],
+    "moon": null,
+    "events": [
+     {
+      "id": "tue",
+      "name": "Tue",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": null,
+    "weather": null
+   },
+   "later": [
+    {
+     "id": "reg",
+     "name": "Reg",
+     "portrait": null
+    }
+   ],
+   "workable": false
+  },
   "trust": [
    {
     "patron": {
@@ -37,7 +67,10 @@
    "next_keeping_years": 3,
    "years_limit": 45,
    "walked_into_marsh": false,
-   "mornings_slept": 1
+   "mornings_slept": 1,
+   "sleep_band": 1,
+   "memories_spent": 0,
+   "next_memory": null
   },
   "chalk": null,
   "you": {

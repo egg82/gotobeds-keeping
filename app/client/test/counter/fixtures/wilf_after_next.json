@@ -202,6 +202,38 @@
   "wall": [],
   "night_work": [],
   "release_work": [],
+  "stay_up": {
+   "hours": 6,
+   "sleeps": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "later": [
+    {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    }
+   ],
+   "workable": true
+  },
   "trust": [
    {
     "patron": {
@@ -241,7 +273,10 @@
    "next_keeping_years": 3,
    "years_limit": 45,
    "walked_into_marsh": false,
-   "mornings_slept": 0
+   "mornings_slept": 0,
+   "sleep_band": 0,
+   "memories_spent": 0,
+   "next_memory": null
   },
   "chalk": {
    "readings": [
