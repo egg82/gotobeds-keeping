@@ -8,8 +8,9 @@ import type { Item } from './talk';
 export const DOWN_LINE = 'The shop is closed for now.';
 
 export type Step =
-  /** The counter changed: draw `counter`, reading `replies` before its own lines. `passed` is the days a wait went through. */
-  | { kind: 'moved'; counter: Counter; replies: Item[]; passed: DayView[] }
+  /** The counter changed: draw `counter`, reading `replies` before its own lines. `passed` is the days a wait or a chapter
+   * skip went through, and `passing` the shop's own lines that came with them, shown on the turning pages, not as replies. */
+  | { kind: 'moved'; counter: Counter; replies: Item[]; passed: DayView[]; passing: LineView[] }
   /** Nothing changed: keep what is drawn. A refusal has no `message` (the control that sent it shakes); only `DOWN_LINE` does. */
   | { kind: 'held'; message: string | null };
 
@@ -24,7 +25,7 @@ function peopleFor(counter: Counter, line: LineView): PersonView[] {
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
   const state = await getState(current.saveId, fetcher);
   if (!state.ok) return { kind: 'held', message: DOWN_LINE };
-  return { kind: 'moved', counter: counterFrom(state.value), replies: [], passed: [] };
+  return { kind: 'moved', counter: counterFrom(state.value), replies: [], passed: [], passing: [] };
 }
 
 export async function play(
@@ -37,8 +38,10 @@ export async function play(
 export async function settle(current: Counter, outcome: Outcome, fetcher: typeof fetch = fetch): Promise<Step> {
   switch (outcome.kind) {
     case 'played': {
-      const replies = outcome.result.said.map((line): Item => ({ line, people: peopleFor(current, line) }));
-      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies, passed: outcome.result.passed };
+      const { said, passed } = outcome.result;
+      const onPages = (line: LineView): boolean => passed.length > 0 && line.speaker.kind === 'shop';
+      const replies = said.filter((l) => !onPages(l)).map((line): Item => ({ line, people: peopleFor(current, line) }));
+      return { kind: 'moved', counter: counterFrom(outcome.result.state), replies, passed, passing: said.filter(onPages) };
     }
     case 'stale':
       return reload(current, fetcher);

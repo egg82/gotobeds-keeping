@@ -144,7 +144,7 @@ export class CounterState implements PageState {
       const focused = layer.contains(layer.ownerDocument.activeElement);
       this.show(layer.ownerDocument, layer);
       if (focused && this.room !== undefined) refocus(this.room);
-      if (step.passed.length > 0) this.stack.push(new PassedSheet(this.stack, step.passed));
+      if (step.passed.length > 0) this.stack.push(new PassedSheet(this.stack, step.passed, step.passing));
     } else if (step.message === null) {
       refuse(control);
     } else {

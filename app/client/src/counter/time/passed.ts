@@ -1,6 +1,6 @@
 // Days passing, shown plainly: the calendar's pages turn one by one for each day a wait went through, then one line in
 // the shop's voice. Never a system message; the player closes it, nothing here is timed.
-import type { DayView } from '../../api';
+import type { DayView, LineView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import { dayText } from '../facts';
@@ -12,7 +12,9 @@ export const SHOP_LINES = {
   several: 'The candle is changed more than once. The fog stays on the lane the whole while.',
 } as const;
 
-export function shopLine(passed: DayView[]): string {
+/** The line under the pages: the content's own (a chapter skip's) when the command brought one, else by the count. */
+export function shopLine(passed: DayView[], passing: LineView[] = []): string {
+  if (passing.length > 0) return passing.map((l) => l.spans.map((s) => s.text).join('')).join(' ');
   return passed.length === 1 ? SHOP_LINES.one : SHOP_LINES.several;
 }
 
@@ -28,7 +30,7 @@ export class PassedSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 
-  constructor(private readonly stack: StateStack, private readonly passed: DayView[]) {}
+  constructor(private readonly stack: StateStack, private readonly passed: DayView[], private readonly passing: LineView[] = []) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -36,7 +38,7 @@ export class PassedSheet implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const pages = el(doc, 'ol', 'wallcal passed', ...this.passed.map((day, i) => page(doc, day, i)));
     pages.setAttribute('aria-label', 'Days gone by');
-    const line = el(doc, 'p', 'shop-line passing', shopLine(this.passed));
+    const line = el(doc, 'p', 'shop-line passing', shopLine(this.passed, this.passing));
     line.style.setProperty('--i', String(this.passed.length));
     const on = el(doc, 'button', 'obj', 'Go on');
     on.type = 'button';
