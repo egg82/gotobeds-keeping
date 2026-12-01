@@ -1,7 +1,6 @@
 """The walk into the marsh under the simulator's checks: from the night the years run out, ending the night, the walk's
-scenes and the days after it break no invariant, and play lands past the last played day with the walk fixed. The
-seeded players reach the limit only after the ending day, where no working is offered, so this is the run that keeps
-the walk checked per pull request."""
+scenes and the days after it break no invariant, and play lands past the last played day with the walk fixed. A seeded
+player walks in too, but only while the tuning takes it there; this run keeps the walk checked whatever the tuning."""
 from gotobeds_app.engine import EndSlot, Next, counter
 from gotobeds_app.sim.step import attempt
 from tests.ending_contract.shipped_walk import shipped_world
