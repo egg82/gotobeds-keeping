@@ -10,7 +10,7 @@
   "village_names": [],
   "moon": "waxing_crescent",
   "season": "thaw",
-  "weather": null,
+  "weather": "fog",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -34,7 +34,7 @@
      "events": [],
      "closed": [],
      "season": "thaw",
-     "weather": null
+     "weather": "fog"
     },
     "owes": null,
     "works": "gran",
@@ -117,7 +117,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "fog"
     },
     "is_due": false,
     "holds_through": {
@@ -139,7 +139,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "rain"
     },
     "renewal": null
    }
@@ -160,7 +160,7 @@
      "events": [],
      "closed": [],
      "season": "thaw",
-     "weather": null
+     "weather": "fog"
     },
     "hours": 6,
     "years": 3,

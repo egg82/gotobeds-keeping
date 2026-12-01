@@ -11,7 +11,7 @@
  ],
  "moon": "waning_gibbous",
  "season": "winter",
- "weather": "snow",
+ "weather": "fog",
  "slot": "afternoon",
  "slot_closed": false,
  "hours_left": 4,
@@ -43,7 +43,7 @@
     ],
     "closed": [],
     "season": "winter",
-    "weather": null
+    "weather": "fog"
    },
    "owes": {
     "id": "sleep_tea",

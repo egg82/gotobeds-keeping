@@ -12,7 +12,7 @@
   ],
   "moon": "waxing_crescent",
   "season": "thaw",
-  "weather": null,
+  "weather": "snow",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
@@ -94,7 +94,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "fog"
     },
     "is_due": false,
     "holds_through": {
@@ -116,7 +116,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "rain"
     },
     "renewal": null
    }
@@ -179,7 +179,7 @@
    ],
    "closed": [],
    "season": "winter",
-   "weather": null
+   "weather": "fog"
   },
   {
    "day": 14,
@@ -192,7 +192,7 @@
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "fog"
   },
   {
    "day": 15,
@@ -205,7 +205,7 @@
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "fog"
   },
   {
    "day": 16,
@@ -226,7 +226,7 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "fog"
   },
   {
    "day": 17,
@@ -239,7 +239,7 @@
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "snow"
   },
   {
    "day": 18,
@@ -260,7 +260,7 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "snow"
   },
   {
    "day": 19,
@@ -281,7 +281,7 @@
    ],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "snow"
   }
  ],
  "said": [],
