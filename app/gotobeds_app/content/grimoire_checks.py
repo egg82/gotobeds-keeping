@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Content, Entry, Found, Made, Slot, State, Used, When, band
 from ..minigames import forget, ring
 from .callings import BottleCalling
+from .case_record_checks import check_case_records
 from .unthreadings import Unthreading
 from .problem import Problem
 from .when_checks import NO_FORGETTINGS, asked_when, beat_states, conditions, hold_when, trust_when
@@ -22,7 +23,8 @@ def check_grimoire(content: Content, threadings: Mapping[str, ring.Case],
     """Every problem with the grimoire: ingredients' tags first, then each entry in data order."""
     cases = (threadings, unthreadings, callings or {}, forgettings)
     return (*_tags(content), *(p for i, e in enumerate(content.grimoire.entries)
-                               for p in _entry(content, cases, f"grimoire.entries[{i}]", i, e)))
+                               for p in _entry(content, cases, f"grimoire.entries[{i}]", i, e)),
+            *check_case_records(content))
 
 
 def _tags(content: Content) -> Iterator[Problem]:

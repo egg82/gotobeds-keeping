@@ -1970,6 +1970,61 @@
         "title": "CallWorkView",
         "description": "A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."
       },
+      "CaseRecordView": {
+        "properties": {
+          "seen_to": {
+            "type": "boolean",
+            "title": "Seen To"
+          },
+          "found": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Found"
+          },
+          "gave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gave"
+          },
+          "went": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Went"
+          },
+          "real_trouble": {
+            "type": "boolean",
+            "title": "Real Trouble"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seen_to",
+          "found",
+          "gave",
+          "went",
+          "real_trouble"
+        ],
+        "title": "CaseRecordView",
+        "description": "What a diagnosis came to. The entry's `text` is what was asked; this is the rest."
+      },
       "CaseView": {
         "properties": {
           "id": {
@@ -2728,6 +2783,16 @@
               }
             ],
             "title": "Closed By"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CaseRecordView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2738,7 +2803,8 @@
           "text",
           "written",
           "who",
-          "closed_by"
+          "closed_by",
+          "record"
         ],
         "title": "EntryView",
         "description": "One entry on a page. Nothing on it changes once written; a later entry can only cross it out (`closed_by`)."

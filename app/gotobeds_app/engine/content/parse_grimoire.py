@@ -7,28 +7,30 @@ grimoire: {"tags": [tag, ...], "entries": [entry, ...]}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
 entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
-           "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "source"}
+           "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "went"?: {outcome id: text, ...}, "source"}
 learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}
         | {"asked": villager id, "is": [...]} | [condition, ...]   (as a scene's `when`: a list must all hold)
         | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
         | {"recipe": recipe id}      (the first time making it is committed, stopped or not: a fact about the recipe)
         | {"paid": term id}          (once a secret term is paid: what a patron told the shopkeeper as their terms)
         | {"clue": shelf id}         (the first time the player sees that arranging shelf's clue)
+        | {"case": visit id}         (once that diagnosis visit has a result: its case record)
 ```
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
 never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. `finishes`: on a
 way's page, writing this entry finishes the way. An entry about `list` writes that patron's name on Ebba's list; its
-`text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. A repeated tag or
+`text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. An
+entry learned by `case` is that visit's record: its `text` is what was asked and `went` says how each outcome went. A
+repeated tag or
 entry id is `duplicate_id`; `about` with both or neither key is `conflicting_fields` or `missing_field`. References are
 checked by `gotobeds_app.content.check_content`. `text` and `name` are display words only."""
 
 from typing import Any
 
-from ..fields import Fault, at, choice, faults_as, flag, listed, obj, text, unique
+from ..fields import Fault, at, choice, faults_as, flag, listed, mapping, obj, text, unique
 from .error import ContentFormatError, source
-from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Entry, Grimoire, Found, Made, Paid, Tag, Used
-from .model_when import When
+from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Concluded, Entry, Grimoire, Found, Learned, Made, Paid, Tag, Used
 from .parse_visits import when_from_data
 
 
@@ -40,10 +42,13 @@ def _about(data: Any, where: str) -> tuple[str, str]:
     return kind, text(o[kind], at(where, kind))
 
 
-def _learned(data: Any, where: str) -> When | Used | Made | Paid | Found:
+def _learned(data: Any, where: str) -> Learned:
     if isinstance(data, list):
         return when_from_data(data, where)
-    head = obj(data, where, (), ("used", "recipe", "paid", "clue", "beat", "trust", "hold", "asked", "is"))
+    head = obj(data, where, (), ("used", "recipe", "paid", "clue", "case", "beat", "trust", "hold", "asked", "is"))
+    if "case" in head:
+        o = obj(data, where, ("case",))
+        return Concluded(text(o["case"], at(where, "case")))
     if "clue" in head:
         o = obj(data, where, ("clue",))
         return Found(text(o["clue"], at(where, "clue")))
@@ -60,7 +65,7 @@ def _learned(data: Any, where: str) -> When | Used | Made | Paid | Found:
 
 
 def _entry(data: Any, where: str) -> Entry:
-    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes", "finishes"))
+    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes", "finishes", "went"))
     return Entry(
         id=text(o["id"], at(where, "id")), about=_about(o["about"], at(where, "about")),
         hand=choice(o["hand"], at(where, "hand"), HANDS), kind=choice(o["kind"], at(where, "kind"), ENTRY_KINDS),
@@ -68,7 +73,15 @@ def _entry(data: Any, where: str) -> Entry:
         learned=_learned(o["learned"], at(where, "learned")) if "learned" in o else None,
         closes=text(o["closes"], at(where, "closes")) if "closes" in o else None, source=source(o, where),
         finishes=flag(o["finishes"], at(where, "finishes")) if "finishes" in o else False,
+        went=_went(o["went"], at(where, "went")) if "went" in o else (),
     )
+
+
+def _went(data: Any, where: str) -> tuple[tuple[str, str], ...]:
+    o = mapping(data, where)
+    if not o:
+        raise Fault(where, "bad_value")
+    return tuple((text(k, where), text(v, at(where, str(k)))) for k, v in o.items())
 
 
 def _tag(data: Any, where: str) -> Tag:
