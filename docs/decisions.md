@@ -257,7 +257,7 @@ A deadline must leave at least one open slot, on or before it, in which the acti
 needs a night, so a commission that can owe a ring needs an open night between the slot it was taken in and its due day,
 and a ring needs an open night in its slack window; serving or handing over needs any open slot. Not every closed slot on
 a due day counts, only the slots the action needs. A player who lets open nights pass by choice is not a placement
-fault. The content loader refuses a placement with no such slot; the simulator checks each commission taken and each
+fault. A closure keyed to an ending does not count: that ending is where every deadline in its nights goes by. The content loader refuses a placement with no such slot; the simulator checks each commission taken and each
 ring hung or renewed in the runs it plays.
 
 - **Rejected:** moving the nine nights. They fall on their dates whatever else is promised (the calendar).
