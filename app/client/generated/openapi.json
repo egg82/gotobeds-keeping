@@ -1255,6 +1255,38 @@
           }
         }
       }
+    },
+    "/api/achievements": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Achievements",
+        "description": "The account's jar shelf, across all its saves; a browser with no account has earned none.",
+        "operationId": "get_achievements_api_achievements_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gotobeds_app__api__views__achievements__ShelfView"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3082,34 +3114,6 @@
         ],
         "title": "InputView"
       },
-      "JarView": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "label": {
-            "type": "string",
-            "title": "Label"
-          },
-          "icon": {
-            "type": "string",
-            "title": "Icon"
-          },
-          "mark": {
-            "type": "integer",
-            "title": "Mark"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "label",
-          "icon",
-          "mark"
-        ],
-        "title": "JarView"
-      },
       "JoinBody": {
         "properties": {
           "code": {
@@ -4145,40 +4149,6 @@
         ],
         "title": "SealView"
       },
-      "ShelfView": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "jars": {
-            "items": {
-              "$ref": "#/components/schemas/JarView"
-            },
-            "type": "array",
-            "title": "Jars"
-          },
-          "clue": {
-            "items": {
-              "$ref": "#/components/schemas/LineView"
-            },
-            "type": "array",
-            "title": "Clue"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "name",
-          "jars",
-          "clue"
-        ],
-        "title": "ShelfView"
-      },
       "SignView": {
         "properties": {
           "id": {
@@ -4646,7 +4616,7 @@
           },
           "shelves": {
             "items": {
-              "$ref": "#/components/schemas/ShelfView"
+              "$ref": "#/components/schemas/gotobeds_app__api__views__front__ShelfView"
             },
             "type": "array",
             "title": "Shelves"
@@ -5470,6 +5440,57 @@
         "title": "PieceView",
         "description": "A diagnosis piece a phrase points at."
       },
+      "gotobeds_app__api__views__achievements__JarView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "earned": {
+            "type": "boolean",
+            "title": "Earned"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "earned",
+          "label"
+        ],
+        "title": "JarView"
+      },
+      "gotobeds_app__api__views__achievements__ShelfView": {
+        "properties": {
+          "jars": {
+            "items": {
+              "$ref": "#/components/schemas/gotobeds_app__api__views__achievements__JarView"
+            },
+            "type": "array",
+            "title": "Jars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jars"
+        ],
+        "title": "ShelfView"
+      },
       "gotobeds_app__api__views__forgetting__PieceView": {
         "properties": {
           "kind": {
@@ -5487,6 +5508,68 @@
           "id"
         ],
         "title": "PieceView"
+      },
+      "gotobeds_app__api__views__front__JarView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "mark": {
+            "type": "integer",
+            "title": "Mark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "icon",
+          "mark"
+        ],
+        "title": "JarView"
+      },
+      "gotobeds_app__api__views__front__ShelfView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "jars": {
+            "items": {
+              "$ref": "#/components/schemas/gotobeds_app__api__views__front__JarView"
+            },
+            "type": "array",
+            "title": "Jars"
+          },
+          "clue": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Clue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "jars",
+          "clue"
+        ],
+        "title": "ShelfView"
       },
       "gotobeds_app__api__views__ways__PieceView": {
         "properties": {

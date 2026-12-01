@@ -377,6 +377,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/achievements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Achievements
+         * @description The account's jar shelf, across all its saves; a browser with no account has earned none.
+         */
+        get: operations["get_achievements_api_achievements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -978,17 +998,6 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** JarView */
-        JarView: {
-            /** Id */
-            id: string;
-            /** Label */
-            label: string;
-            /** Icon */
-            icon: string;
-            /** Mark */
-            mark: number;
-        };
         /** JoinBody */
         JoinBody: {
             /** Code */
@@ -1350,17 +1359,6 @@ export interface components {
             first: components["schemas"]["DayView"];
             until: components["schemas"]["DayView"];
         };
-        /** ShelfView */
-        ShelfView: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Jars */
-            jars: components["schemas"]["JarView"][];
-            /** Clue */
-            clue: components["schemas"]["LineView"][];
-        };
         /**
          * SignView
          * @description A sign that the village is turning, shown beside the church door's chalk.
@@ -1498,7 +1496,7 @@ export interface components {
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
             idle: components["schemas"]["IdleView"] | null;
             /** Shelves */
-            shelves: components["schemas"]["ShelfView"][];
+            shelves: components["schemas"]["gotobeds_app__api__views__front__ShelfView"][];
         };
         /**
          * StayUpView
@@ -1780,12 +1778,50 @@ export interface components {
             /** Id */
             id: string;
         };
+        /** JarView */
+        gotobeds_app__api__views__achievements__JarView: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Earned */
+            earned: boolean;
+            /** Label */
+            label: string | null;
+        };
+        /** ShelfView */
+        gotobeds_app__api__views__achievements__ShelfView: {
+            /** Jars */
+            jars: components["schemas"]["gotobeds_app__api__views__achievements__JarView"][];
+        };
         /** PieceView */
         gotobeds_app__api__views__forgetting__PieceView: {
             /** Kind */
             kind: string;
             /** Id */
             id: string;
+        };
+        /** JarView */
+        gotobeds_app__api__views__front__JarView: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Icon */
+            icon: string;
+            /** Mark */
+            mark: number;
+        };
+        /** ShelfView */
+        gotobeds_app__api__views__front__ShelfView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Jars */
+            jars: components["schemas"]["gotobeds_app__api__views__front__JarView"][];
+            /** Clue */
+            clue: components["schemas"]["LineView"][];
         };
         /**
          * PieceView
@@ -2792,6 +2828,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_achievements_api_achievements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["gotobeds_app__api__views__achievements__ShelfView"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };

@@ -61,3 +61,10 @@ save_commands = Table(
     Column("kind", Text, nullable=False),
     Column("payload", JSONB, nullable=False),
 )
+
+achievements = Table(
+    "achievements", metadata,
+    Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),
+    Column("achievement", Text, primary_key=True),
+    Column("earned_at", DateTime(timezone=True), nullable=False),
+)

@@ -10,6 +10,7 @@ from .assessor import Assessor
 from .figure import Figure
 from .idle import Idle
 from .shelves import Shelf
+from .achievements import Achievement
 from .model_saltcote import Saltcote
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
@@ -290,3 +291,4 @@ class Content:
     """What a wait in the front room says; None: it says nothing."""
     shelves: tuple[Shelf, ...] = ()
     """The front room's arranging shelves; empty: there are none."""
+    achievements: tuple[Achievement, ...] = ()

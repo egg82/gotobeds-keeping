@@ -1,0 +1,10 @@
+[
+  {"id": "way_bryony", "title": "From the May fair", "label": "Bryony, at the fair", "earned_by": {"way": "bryony"}, "source": "draft"},
+  {"id": "way_wat", "title": "The other half-page", "label": "Wat's half", "earned_by": {"way": "wat"}, "source": "draft"},
+  {"id": "way_abner", "title": "Something to carry", "label": "Abner carries it", "earned_by": {"way": "abner"}, "source": "draft"},
+  {"id": "way_lettice", "title": "Two cups", "label": "Lettice's cups", "earned_by": {"way": "lettice"}, "source": "draft"},
+  {"id": "first_name", "title": "If nobody minded", "label": "A name, written", "earned_by": {"named": "any"}, "source": "draft"},
+  {"id": "saltcote_moved", "title": "Cobb's count", "label": "The count moved", "earned_by": {"saltcote": "changed"}, "source": "draft"},
+  {"id": "first_release", "title": "Letting out a hem", "label": "Undone, once", "earned_by": {"working": "releasing"}, "source": "draft"},
+  {"id": "real_trouble", "title": "Not what they asked for", "label": "The real trouble", "earned_by": {"met": "real_problem"}, "source": "draft"}
+]

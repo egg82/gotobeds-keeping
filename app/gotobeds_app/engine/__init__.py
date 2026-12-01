@@ -84,8 +84,7 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 # The world, and visits
 
 `new_game`, `apply`, `replay` and `preview_wait` take a `World(calendar, content, cases)` (`world.py`; a case is a
-`Diagnosis`, which `gotobeds_app.content` builds) where the
-sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
+`Diagnosis`, which `gotobeds_app.content` builds) where the sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
 deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. A visit or scene whose `when`
@@ -194,8 +193,8 @@ a patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` count
 `reach(state, world, patron) -> Reach | None` says whether it is finished, can still be, and its last chance
 (`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without the last chance.
 Ebba's list (`standing/blank_list.py`): `list_names(state, world) -> tuple[ListName, ...]` the names written on it, one per patron
-in the order written, each by the grimoire entry `about` that patron's line that was written first; `list_lines(world)` its
-lines, the shopkeeper's last.
+in the order written, each by the grimoire entry `about` that patron's line written first; `list_lines(world)` its lines, the
+shopkeeper's last. `earned(state, world)` is the ids of the shelf's jars the save has earned (`standing/achievements.py`).
 
 # The marsh's hold
 
@@ -218,7 +217,7 @@ from .commands import (
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS
 from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
+from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data
 from .content import Entry, Grimoire, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
@@ -239,13 +238,14 @@ from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
+from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
 from .standing.ways import Reach, can_finish, on_calendar, pieces, progress, reach, way_patrons
 from .standing.blank_list import ListName, list_lines, list_names
+from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now)
@@ -291,9 +291,9 @@ __all__ = [
     "Reach", "can_finish", "on_calendar", "pieces", "progress", "reach", "way_patrons",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
-    "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
-    "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
+    "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted",
     "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post",
     "night_open", "owe", "enter", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "vignette",

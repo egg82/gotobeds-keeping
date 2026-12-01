@@ -3,7 +3,7 @@
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import HOLD_BANDS, Content, Entry, Made, Slot, State, Used, When, band
+from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Content, Entry, Made, Slot, State, Used, When, band
 from ..minigames import forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
@@ -126,3 +126,18 @@ def _closes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]
     t = entries[target]
     if e.learned is None or target >= i or t.kind == "fact" or t.about != e.about:
         yield Problem(where, "cannot_close")
+
+
+def check_achievements(content: Content) -> tuple[Problem, ...]:
+    """What each jar's `earned_by` names (`engine/content/achievements.py`), in data order."""
+    return tuple(p for i, a in enumerate(content.achievements) for p in _achievement(content, f"achievements[{i}].earned_by.{a.by}", a))
+
+
+def _achievement(content: Content, where: str, a: Achievement) -> Iterator[Problem]:
+    finishing = {e.about[1] for e in content.grimoire.entries if e.about[0] == "way" and e.finishes}
+    listed = {e.about[1] for e in content.grimoire.entries if e.about[0] == "list"}
+    none: set[str] = set()
+    known: dict[str, set[str]] = {"way": finishing, "named": listed | {"any"}, "saltcote": {"changed"} if content.saltcote else none,
+             "working": set(WORKING_KINDS), "met": set(TRUST_FOR)}
+    if a.of not in known[a.by]:
+        yield Problem(where, "unknown_id")

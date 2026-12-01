@@ -11,6 +11,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from .. import logs
+from ..accounts.achievements import PgAchievements
 from ..accounts.service import PgAccounts
 from ..build_header import name_every_answer
 from ..clock import Clock, system
@@ -18,7 +19,7 @@ from ..db.engine import Database, from_env
 from ..saves.service import PgSaves
 from ..services import Services
 from . import accounts_routes, case_routes, errors, play_routes, saves_routes
-from .views import forgetting
+from .views import achievements, forgetting
 from .origin import OriginCheck
 
 SERVER_PREFIXES = ("/api/",)
@@ -45,7 +46,8 @@ def wire(database: Database | None, clock: Clock) -> Services:
     rate_key = os.environ.get("GOTOBEDS_RATE_KEY", "").encode()
     (logs.info if rate_key else logs.warning)(logging.getLogger("gotobeds.api"), "api.rate_key",
                                               state="set" if rate_key else "missing")
-    return Services(accounts=PgAccounts(database.engine, clock, key, rate_key), saves=PgSaves(database.engine, clock, release))
+    return Services(accounts=PgAccounts(database.engine, clock, key, rate_key), saves=PgSaves(database.engine, clock, release),
+                    achievements=PgAchievements(database.engine, clock))
 
 
 def create_app(clock: Clock = system) -> FastAPI:
@@ -78,4 +80,5 @@ def create_app(clock: Clock = system) -> FastAPI:
     app.include_router(play_routes.router)
     app.include_router(case_routes.router)
     app.include_router(forgetting.router)
+    app.include_router(achievements.router)
     return app

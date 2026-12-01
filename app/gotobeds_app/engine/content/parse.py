@@ -3,6 +3,7 @@
 from typing import Any
 
 from ..fields import Fault, faults_as, listed, obj, unique
+from .achievements import achievements_from_data
 from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
@@ -21,7 +22,8 @@ from .parse_saltcote import saltcote_from_data
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
-OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves")
+OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
+                  "achievements")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -47,6 +49,7 @@ def content_from_data(data: Any) -> Content:
     figure = figure_from_data(o["figure"], "figure") if "figure" in o else None
     idle = idle_from_data(o["idle"], "idle") if "idle" in o else None
     shelves = shelves_from_data(o["shelves"], "shelves") if "shelves" in o else ()
+    achievements = achievements_from_data(o.get("achievements", []), "achievements")
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -63,4 +66,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure, idle, shelves)
+                   grimoire, assessor, saltcote, figure, idle, shelves, achievements)
