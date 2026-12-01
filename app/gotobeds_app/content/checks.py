@@ -2,18 +2,11 @@
 
 from collections import Counter
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
 
 from ..engine import Calendar, Content, Visit
 from ..minigames.diagnosis import Case, check_case
-
-
-@dataclass(frozen=True)
-class Problem:
-    where: str
-    reason: str
-    detail: tuple[str, ...] = ()
-    """For `case_fails`, the `check_case` failure codes; otherwise empty."""
+from .problem import Problem
+from .supply_checks import check_supply
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -67,6 +60,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     for i, d in enumerate(content.days.played):
         if d.skip_line is not None and d.skip_line not in lines:
             yield Problem(f"days.played[{i}].skip_line", "unknown_id")
+    yield from (Problem(f"rumours[{i}].line", "unknown_id") for i, r in enumerate(content.rumours) if r.line not in lines)
 
 
 def _speech(content: Content) -> Iterator[Problem]:
@@ -77,6 +71,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
+    speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -173,7 +168,7 @@ def _placement(content: Content) -> Iterator[Problem]:
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
-    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement); empty means
-    sound."""
+    """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, supply); empty
+    means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases), *_recipes(content),
-            *_cases(cases), *_placement(content))
+            *_cases(cases), *_placement(content), *check_supply(content, calendar))

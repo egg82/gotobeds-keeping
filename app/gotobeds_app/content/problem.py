@@ -1,0 +1,12 @@
+"""A load-time check's finding (the reasons and their `where` paths: `content/__init__.py`)."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Problem:
+    where: str
+    reason: str
+    detail: tuple[str, ...] = ()
+    """For `case_fails`, the `check_case` failure codes; for `not_offered_in_time`, the ingredient ids short; otherwise
+    empty."""

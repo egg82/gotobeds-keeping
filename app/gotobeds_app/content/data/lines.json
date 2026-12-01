@@ -70,5 +70,9 @@
   {"id": "you_ask_keep_gran", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You say it before she can: keep Gran as she is till the wedding."},
   {"id": "bryony_not_finished", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "I was about to say that myself. Here, take this. It's a button off her good coat."},
   {"id": "gran_ring_tied", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the cord and hang Gran's ring on its own peg."},
-  {"id": "wat_hears_kit", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Michaelmas, then. As for the rest, he's nine. He doesn't know what he's asking for."}
+  {"id": "wat_hears_kit", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Michaelmas, then. As for the rest, he's nine. He doesn't know what he's asking for."},
+  {"id": "rumour_eels_lode", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Lode's up past the second post. If it stays up, I'll have eels for you."},
+  {"id": "rumour_fog_lifts", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Gran says the fog lifts by the end of the week. Her knees are never wrong, she says."},
+  {"id": "rumour_coldhythe_crossing", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Coldhythe folk are talking of coming over the causeway, now nobody there will open a door."},
+  {"id": "rumour_wat_asking", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Wat Fenner's been asking after Mother Sedge all up the drove."}
 ]

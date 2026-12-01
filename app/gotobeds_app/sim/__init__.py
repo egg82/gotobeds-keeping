@@ -10,7 +10,9 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   ring threading alike; a threading's guided First plays through one allowed action at a time.
 - Invariants checked while playing: a wait's and an end of slot's preview comes true; an accepted make spends the
   hours its listed recipe showed and leaves a kept input's stock as it was; a threading is accepted only when the night's
-  work listed it open, and spends the hours and years it showed; every calendar date shown holds;
+  work listed it open, and spends the hours and years it showed; every calendar date shown holds; every certain supply
+  day shown holds the same arrivals and visitors when it comes, and work accepted at the counter has every input
+  offered before its due day;
   the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
   lands on the next played day and is the one the end-slot preview showed; no softlock, the target day is reached; the
   log replays to the state. `NOT_CHECKED` names what cannot be checked yet and why.

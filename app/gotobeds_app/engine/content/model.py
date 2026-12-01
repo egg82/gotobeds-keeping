@@ -189,6 +189,20 @@ class Ring:
 
 
 @dataclass(frozen=True)
+class Rumour:
+    """Something customers say about a day ahead: shown on that day only while it lies beyond the certain days, and
+    never as a promise (it may not come true)."""
+    id: str
+    day: int
+    """The game day it is about."""
+    line: str
+    """The line it is told in; any villager may speak it."""
+    icon: str | None
+    """A sprite id among the cut icons, or None."""
+    source: str
+
+
+@dataclass(frozen=True)
 class Scene:
     """A story moment away from the counter, or one no customer brings."""
     id: str
@@ -241,3 +255,4 @@ class Content:
     days: Days
     recipes: tuple[Recipe, ...] = ()
     rings: tuple[Ring, ...] = ()
+    rumours: tuple[Rumour, ...] = ()

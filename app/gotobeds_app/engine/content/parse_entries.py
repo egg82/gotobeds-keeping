@@ -1,12 +1,12 @@
-"""Parsers for villagers, ingredients, counter remedies, recipes and lines: one JSON-shaped dict in, one frozen entry
-out."""
+"""Parsers for villagers, ingredients, counter remedies, recipes, lines and rumours: one JSON-shaped dict in, one
+frozen entry out."""
 
 from typing import Any
 
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text
 from .error import ContentFormatError, source
-from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Span, Supply, Villager
+from .model import CounterRemedy, Ingredient, Line, Piece, Recipe, Rumour, Span, Supply, Villager
 
 ROLES = ("patron", "regular")
 SUPPLY_KINDS = ("herb_bed", "event", "trade", "forage")
@@ -104,3 +104,11 @@ def line_from_data(data: Any, where: str = "") -> Line:
         raise Fault(at(where, "text"), "missing_field")
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
                 choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where))
+
+
+@faults_as(ContentFormatError)
+def rumour_from_data(data: Any, where: str = "") -> Rumour:
+    o = obj(data, where, ("id", "day", "line", "source"), ("icon",))
+    icon = text(o["icon"], at(where, "icon")) if "icon" in o else None
+    return Rumour(text(o["id"], at(where, "id")), count(o["day"], at(where, "day")), text(o["line"], at(where, "line")),
+                  icon, source(o, where))

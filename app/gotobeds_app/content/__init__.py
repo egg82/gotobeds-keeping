@@ -37,11 +37,12 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, or a `picks[j].lines[m]` naming no line; a
      scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
-     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`).
+     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`); a rumour's `line` (`rumours[i].line`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
      `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`) or played day (its `skip_line`)
      says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day
-     has none, so only the shop); a visit naming an unknown villager so reports every line it says. Then, per line in
+     has none, so only the shop; a rumour, `rumours[i]:<line id>`, may be told by any villager or the shop); a visit
+     naming an unknown villager so reports every line it says. Then, per line in
      data order: `unused_line` at `lines[i]` when none of those says it; otherwise `links_outside_request` at
      `lines[i]` when it has any `points_at` and is not in the `request` of some diagnosis visit.
   3. Visits. For a diagnosis visit whose case exists: `missing_outcome` at `visits[i].on_outcome`, detail
@@ -68,6 +69,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
+  7. Supply (`supply_checks.py`). `not_offered_in_time` at `visits[i].on_outcome.<k>.hands_over`, detail the short
+     ingredient ids in recipe order, when the visit is on a played day and some input of the first recipe making that
+     remedy is offered (`engine.offered`) on no day from that played day through its due day: work accepted at the
+     counter always has its ingredients offered in time.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's
