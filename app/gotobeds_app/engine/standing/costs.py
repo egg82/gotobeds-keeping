@@ -2,7 +2,7 @@
 each cost bites").
 
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
-`State.keepings` is k so far; the years spent are derived from it, never stored beside it. At `YEARS_LIMIT` years spent
+`State.keepings` lists the k paid so far, each by its day; the years spent are derived from it, never stored beside it. At `YEARS_LIMIT` years spent
 the shopkeeper walks into the marsh, and `apply` refuses every later command with `walked_into_marsh`; the ending that
 follows is not built yet.
 
@@ -31,12 +31,12 @@ YEARS_LIMIT = 45
 
 def keeping_price(state: State) -> int:
     """The years the next keeping or calling back costs."""
-    return state.keepings + 1 + PRICE_OVER_COUNT
+    return len(state.keepings) + 1 + PRICE_OVER_COUNT
 
 
 def years_spent(state: State) -> int:
     """Years paid so far: the sum of k + `PRICE_OVER_COUNT` over the keepings paid."""
-    k = state.keepings
+    k = len(state.keepings)
     return k * (k + 1) // 2 + PRICE_OVER_COUNT * k
 
 
@@ -78,5 +78,5 @@ def walked_into_marsh(state: State) -> bool:
 
 
 def pay_keeping(state: State) -> State:
-    """`state` with one more keeping paid for, at `keeping_price(state)`."""
-    return replace(state, keepings=state.keepings + 1)
+    """`state` with one more keeping paid for today, at `keeping_price(state)`."""
+    return replace(state, keepings=(*state.keepings, state.day))
