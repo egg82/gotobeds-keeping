@@ -16,7 +16,7 @@ class StockView(BaseModel):
     kind: Literal["ingredient", "remedy"]
     name: str
     icon: str | None
-    """An ingredient's cut icon sprite id, or None (always None for a counter remedy)."""
+    """The item's cut icon sprite id, or None."""
     count: int
     """How many the shop holds; at least 1 (nothing held is not listed)."""
 
@@ -48,7 +48,7 @@ def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
             i = ingredients[item]
             out.append(StockView(id=item, kind="ingredient", name=i.name, icon=i.icon, count=n))
         else:
-            out.append(StockView(id=item, kind="remedy", name=remedies[item].name, icon=None, count=n))
+            out.append(StockView(id=item, kind="remedy", name=remedies[item].name, icon=remedies[item].icon, count=n))
     return out
 
 

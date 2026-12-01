@@ -49,7 +49,7 @@ def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
 
 def test_every_portrait_is_a_cut_face_and_every_icon_a_cut_icon() -> None:
     assert {v.portrait for v in LIB.content.villagers if v.portrait} <= set(PORTRAITS)
-    assert {i.icon for i in LIB.content.ingredients if i.icon} <= set(PICKS)
+    assert {i.icon for i in (*LIB.content.ingredients, *LIB.content.remedies) if i.icon} <= set(PICKS)
 
 
 def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
