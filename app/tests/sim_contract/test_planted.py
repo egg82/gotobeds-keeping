@@ -186,7 +186,7 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
     assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(21, 7), (28, 7), (30, 74), (38, 74)])
+@pytest.mark.parametrize(("seed", "day"), [(131, 7), (134, 7), (2, 74), (38, 74)])
 def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
     """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
     already shown certain."""

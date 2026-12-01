@@ -1,5 +1,5 @@
 {
- "save_id": 105,
+ "save_id": 22,
  "commands": 24,
  "day": 7,
  "month": 2,
@@ -160,7 +160,8 @@
   "pages": [],
   "guides_make": null,
   "terms": null,
-  "sealed_until": null
+  "sealed_until": null,
+  "declinable": false
  },
  "ledger": [
   {
@@ -198,7 +199,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   },
   {
    "visit": "bryony_tom_cough",
@@ -227,7 +229,8 @@
    "forgets": null,
    "handable": false,
    "terms": [],
-   "taken": null
+   "taken": null,
+   "declinable": true
   }
  ],
  "stock": [

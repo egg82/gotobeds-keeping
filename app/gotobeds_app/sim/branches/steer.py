@@ -1,12 +1,14 @@
 """A steered player: the `diligent` player, except that each aimed beat is played into the state it aims at (an outcome
-id, `"none"`, `"left"`, `"traded"`, `"seen"`, `"open"` or `"owed"`; `engine.standing`), and it never waits."""
+id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"` or `"owed"`; `engine.standing`), and it never
+waits."""
 
 import random
 from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, EndSlot, Next, Reply, Serve, State, Trade, Visit, WaitFor, World, counter, standing,
+    DECLINED, TRADE_HOURS, Choose, Command, Decline, EndSlot, Next, Reply, Serve, State, Trade, Visit, WaitFor, World,
+    counter, standing,
 )
 
 from ..players import Player, working_player
@@ -47,6 +49,8 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
         return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
     at_counter = counter(state, world) == visit.id
     now = standing(state, visit.id)
+    if aim == DECLINED:
+        return Decline(visit.id) if now in ("unmet", "open") and (at_counter or now == "open") else None
     if visit.kind == "trade":
         return (Trade(visit.id) if aim == "traded" and state.hours_left >= TRADE_HOURS else Next()) if at_counter else None
     if visit.kind == "ask":

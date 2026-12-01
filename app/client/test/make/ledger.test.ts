@@ -11,10 +11,10 @@ import handedOver from './fixtures/handed_over.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
 
-// Put off undiagnosed: the villager and the date, nothing owed and nothing to hand over.
+// Put off undiagnosed: the villager and the date, nothing owed and nothing to hand over; it can still be turned down.
 const putOff = noteOf((wilfAfterNext as CommandResult).state.ledger[0]!);
 assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, due: 'By Saturday 14 February', hand: null,
-  asked: null, terms: [] });
+  decline: { kind: 'decline', payload: { visit: 'bryony_gran_tired' } }, asked: null, terms: [] });
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);
@@ -25,7 +25,7 @@ assert.deepEqual(noteOf((teaAfternoon as StateView).ledger[0]!).hand, null, 'sti
 const ready = noteOf((madeTea as CommandResult).state.ledger[0]!);
 assert.deepEqual(ready, {
   visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', due: 'By Saturday 14 February',
-  hand: { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } }, asked: null, terms: [],
+  hand: { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } }, decline: null, asked: null, terms: [],
 });
 
 // Handing over from the wall while Ebba's label (a scene with nobody in it) is at the counter: the hours stay, the note

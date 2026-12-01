@@ -6,7 +6,7 @@ from gotobeds_app.engine import (
 )
 
 from .dates import check_end_slot_date, check_wait_dates
-from .deadlines import check_calling_stock, check_deadlines
+from .deadlines import check_calling_stock, check_deadlines, check_offer
 from .landing import check_landing
 from .making import check_make
 from .night import attempt_thread
@@ -72,13 +72,14 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
     it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
     way's shown point of no return coming true (`story/ways.py`), for the Saltcote count coming true
-    (`story/saltcote.py`), and for a calling back owed with its sundew out of reach (`deadlines.py`)."""
+    (`story/saltcote.py`), for a calling back owed with its sundew out of reach, and for an offer at the counter that
+    could not be finished by its due day if taken alone (`deadlines.py`)."""
     after, found = _checked(state, command, world)
     if after is None:
         return after, found
     found += check_supply(state, after, command, world) + check_deadlines(state, after, world)
     return (after, found + check_ways(state, after, world) + check_count(state, after, world)
-            + check_calling_stock(state, after, world))
+            + check_calling_stock(state, after, world) + check_offer(state, after, world))
 
 
 def _checked(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:

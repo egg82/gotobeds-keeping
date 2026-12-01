@@ -78,6 +78,8 @@ class CounterView(BaseModel):
     """Set when this visit's work can be a night's and the Assessor's seal leaves no open night before it falls due:
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
     out every pick that owes it. None otherwise."""
+    declinable: bool
+    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
 
 
 class LedgerView(BaseModel):
@@ -106,6 +108,8 @@ class LedgerView(BaseModel):
     them (`CounterView.terms`)."""
     taken: TermView | None
     """The term asked for its night work, paid when the work is done; None when none was asked."""
+    declinable: bool
+    """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
 
 
 def pages_view(state: engine.State, content: engine.Content, who: tuple[str, ...]) -> list[PageView]:
@@ -145,7 +149,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None,
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
                            pages=pages_view(state, content, scene.cast))
     diagnosis = visit.kind == "diagnosis"
     asking = engine.asking_terms(state, visit.id)
@@ -161,6 +165,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
+                       declinable=_accepted(state, engine.Decline(visit.id), world),
                        pages=pages_view(state, content, (visit.villager,)))
 
 
@@ -197,7 +202,8 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
-                      taken=taken_term(state, world, visit_id))
+                      taken=taken_term(state, world, visit_id),
+                      declinable=_accepted(state, engine.Decline(visit_id), world))
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
