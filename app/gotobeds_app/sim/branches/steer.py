@@ -1,0 +1,64 @@
+"""A steered player: the `diligent` player, except that each aimed beat is played into the state it aims at (an outcome
+id, `"none"`, `"left"`, `"traded"`, `"seen"`, `"open"` or `"owed"`; `engine.standing`), and it never waits."""
+
+import random
+from collections.abc import Iterator
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import (
+    TRADE_HOURS, Choose, Command, EndSlot, Next, Serve, State, Trade, Visit, WaitFor, World, counter, standing,
+)
+
+from ..players import Player, working_player
+
+Aim = tuple[str, str]
+"""(beat id, the state to play it into)."""
+
+LEAVE_ALONE = frozenset({"none", "open", "owed"})
+"""Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
+
+
+def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Serve]:
+    """The serves of `visit` the grimoire lists whose remedy ends in `outcome`, or in work owed when it is None."""
+    case = library.cases[visit.case or ""]
+    for condition, remedies in case.treats.items():
+        for r in remedies:
+            o = case.remedy(r).outcome
+            reply = visit.on_outcome.get(o)
+            owes = reply is not None and (reply.hands_over is not None or reply.works is not None)
+            if (o == outcome) if outcome is not None else owes:
+                yield Serve(visit.id, condition, r)
+
+
+def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
+    """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
+    at_counter = counter(state, world) == visit.id
+    now = standing(state, visit.id)
+    if visit.kind == "trade":
+        return (Trade(visit.id) if aim == "traded" and state.hours_left >= TRADE_HOURS else Next()) if at_counter else None
+    if visit.kind == "ask":
+        if not at_counter:
+            return None
+        pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
+        return Next() if aim == "left" else Choose(visit.id, pick)
+    if now not in ("unmet", "open") or (now == "unmet" and not at_counter):
+        return None
+    if aim in ("none", "open", "left"):
+        return Next() if at_counter else None
+    return next(_serves(library, visit, None if aim == "owed" else aim), None)
+
+
+def steered(aims: tuple[Aim, ...]) -> Player:
+    """A player that plays each aimed beat into its state and otherwise plays as `diligent` does."""
+    avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
+
+    def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        for beat, aim in aims:
+            visit = next((v for v in world.content.visits if v.id == beat), None)
+            command = _toward(state, library, world, visit, aim) if visit is not None else None
+            if command is not None:
+                return command
+        command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
+        return EndSlot() if isinstance(command, WaitFor) else command  # a wait lets an aimed beat go unplayed
+
+    return player

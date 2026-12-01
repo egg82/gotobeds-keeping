@@ -12,14 +12,15 @@ and `reason` one of:
 - `bad_type`: wrong JSON type. Every string must be non-empty (an empty string is `bad_type`,
   except in an enum field, where it is `bad_value`); a bool is not an int.
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
-  its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order, two of an
+  its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order (after
+  `after` is resolved), a played day's `after.beat` that no earlier played day places, two of an
   ask visit's `picks` naming one `outcome` (reported at `picks`).
 - `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits, rings or rumours, a scene id equal to a
   visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
   ingredient id (the shop's stock counts both by id), reported at the repeat's `id`.
 - `conflicting_fields`: a line has both `text` and `spans`, reported at the line; a reply has both `hands_over` and
-  `works`, reported at the reply. A line with neither is
-  `missing_field` at `lines[i].text`.
+  `works`, reported at the reply; a played day has both `day` and `after`, reported at the played day. A line with
+  neither is `missing_field` at `lines[i].text`, a played day with neither at `days.played[i].day`.
 
 Every entry carries `source`: `"bible"` (taken from the story bible), `"design"` (decided by the design session, not in
 the bible) or `"draft"` (written or proposed for the game, still to review).
@@ -58,13 +59,14 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     who asked outright for that keeping, "shop" being the shopkeeper themself),
                       "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
-                                the counter)
+                                the counter), "when"?: as a scene's (the visit comes only while it holds)
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),
                       "wants": [remedy id, ...] (at least 1)
   kind "ask":       + "opening": [line id, ...] (at least 1; said before the picks, the asking not yet finished),
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                2; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
-                               `outcome`, "due_in_days": int >= 1, "hangs"?: as a diagnosis's
+                               `outcome`, "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
+                               diagnosis's
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`),
@@ -75,9 +77,12 @@ ring:       {"id", "name", "villager": id (the patron whose keeping it is), "thr
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
              "icon"?: sprite id, "source"}   shown only while its day lies beyond the certain days, never as a promise
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
-  played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
+  played day: {"day": int >= 1 | "after": {"beat": beat id, "days": int >= 1} (exactly one of the two),
+               "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
                (default false; true marks a day that closes an arc, whose skip ends on its line),
                "skip_line"?: line id (the shop's line the days skipped after this day end on), "source"}
+               after: the day falls `days` after the day of the earlier played day (in data order) that places
+               `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
 ```
 

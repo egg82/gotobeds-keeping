@@ -1,6 +1,7 @@
-"""Where a beat stands, for a scene's `when` (`content.When`): keyed on the ledger and the recorded results, never on
-text."""
+"""Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
+never on text."""
 
+from ..content import When
 from ..state import State
 from ..world import World
 
@@ -14,9 +15,18 @@ def standing(state: State, beat: str) -> str:
     return next((r for b, r in reversed(state.results) if b == beat), "unmet")
 
 
+def holds(state: State, when: When | None) -> bool:
+    """`when` holds now; None always does."""
+    return when is None or standing(state, when.beat) in when.states
+
+
+def when_of(world: World, beat: str) -> When | None:
+    """The `when` of the visit or scene `beat`, or None."""
+    entry = next((v for v in world.content.visits if v.id == beat), None) or next(
+        (s for s in world.content.scenes if s.id == beat), None)
+    return None if entry is None else entry.when
+
+
 def comes(state: State, world: World, beat: str) -> bool:
-    """`beat` comes to the counter now: it is a visit, or a scene with no `when`, or one whose `when` holds."""
-    scene = next((s for s in world.content.scenes if s.id == beat), None)
-    if scene is None or scene.when is None:
-        return True
-    return standing(state, scene.when.beat) in scene.when.states
+    """`beat` comes to the counter now: it has no `when`, or its `when` holds."""
+    return holds(state, when_of(world, beat))

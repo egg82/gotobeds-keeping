@@ -25,8 +25,18 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them.
   `check_book(content)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
-  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one. The loader raises
-  `ContentCheckError` with `check_content`'s problems followed by these, in that order.
+  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one.
+  `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
+  `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
+  (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
+  when it has no due day; an ask visit `unmet`, `left`, `none`, `owed`; a trade `unmet`, `traded`, `left`; a scene
+  `unmet`, `seen`; and a diagnosis or ask visit each outcome it can record: a reply's own key, or for a reply owing a
+  keeping each `holds` outcome of its ring's threading case). For a visit's `when` also: `unsettled_state` at
+  `visits[i].when.is[j]` for a state the beat can stand in but leaves again (`unmet`, `open`, `owed`); `when_too_soon`
+  at `visits[i].when` when both beats are on played days and the visit's day is not more than `engine.CERTAIN_DAYS`
+  after the last day its beat can stand open (its day plus its `due_in_days`). Together these keep the calendar's
+  expected visitors true on every certain day. The loader raises `ContentCheckError` with `check_content`'s problems
+  followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
   check walking its entries in data order:
@@ -36,7 +46,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
      counter remedy, an `on_outcome.<k>.promised` naming no line, an `on_outcome.<k>.works` naming no ring, an
-     `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, or a `picks[j].lines[m]` naming no line; a
+     `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, a `picks[j].lines[m]` naming no line, or a
+     `when.beat` naming no visit or scene; a
      scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe) or `offers_wait` (no
      feast or event) (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
@@ -62,10 +73,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
      when it names `promised` but neither `hands_over` nor `works` (the line could never be said);
      `works_without_asker` or `asker_without_works` at `visits[i].on_outcome.<k>.asker` when only one of the two is
-     set (a promised keeping always records who asked for it). Then, per scene whose `when` names a known beat:
-     `unknown_state` at `scenes[i].when.is[j]` for a state that beat can never stand in (`engine/passing/beat_state.py`:
-     a diagnosis or ask visit `unmet`, `open`, `none`, its outcome ids, `owed` when an outcome owes work, `left` when it
-     has no due day; a trade `unmet`, `traded`, `left`; a scene `unmet`, `seen`).
+     set (a promised keeping always records who asked for it).
   4. Recipes. `missing_unchanged` at `recipes[i].unchanged` when an input is a `kept` ingredient and the recipe has no
      `unchanged` line.
   5. Cases. `case_fails` at `cases.<case id>` for each case `minigames.diagnosis.check_case` does not pass, detail
@@ -93,8 +101,9 @@ from .load import ContentCheckError, Library, load_content
 from .ring_tables import RingTable, ring_table_of, ring_tables_of
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
+from .when_checks import check_whens
 from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "check_book", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "check_book", "check_whens", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "RingTable", "ring_table_of", "ring_tables_of", "table_of", "tables_of",
            "threadings_from_data"]

@@ -113,5 +113,6 @@
   ]},
   {"id": "bryony_takes_cough_draught", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "That'll do it. He'll be coughing in a day or two, and I'll not have to say a word to anyone."},
   {"id": "bryony_takes_drops", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'll take them. It isn't nerves, though."},
-  {"id": "bryony_hears_tell_him", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tell him myself. I knew you'd say that, and I came in hoping you wouldn't."}
+  {"id": "bryony_hears_tell_him", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tell him myself. I knew you'd say that, and I came in hoping you wouldn't."},
+  {"id": "bryony_still_waiting", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I've lain awake every night since I was last in. Is my sleep tea made yet?"}
 ]

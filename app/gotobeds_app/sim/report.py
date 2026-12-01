@@ -5,6 +5,7 @@ import logging
 from .. import logs
 from gotobeds_app.engine import Command, to_wire, years_spent
 
+from .branches import Branch
 from .run import Failure, Run
 from .violation import NOT_CHECKED
 
@@ -26,6 +27,13 @@ def print_failure(failure: Failure) -> None:
                detail=failure.violation.detail, commands=len(failure.log))
     for i, command in enumerate(failure.log):
         logs.error(LOG, "sim.log", seed=failure.seed, player=failure.player, step=i, command=command_text(command))
+
+
+def print_branch(branch: Branch) -> None:
+    logs.info(LOG, "sim.branch", beat=branch.beat, state=branch.state, came=branch.came, final_day=branch.run.state.day,
+              commands=len(branch.run.log), violations=len(branch.failures))
+    for failure in branch.failures:
+        print_failure(failure)
 
 
 def print_run(run: Run) -> None:

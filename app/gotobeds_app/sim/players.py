@@ -106,14 +106,14 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return EndSlot()
 
 
-def _owed_work(state: State, library: Library, world: World) -> Command | None:
+def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
     """A holding threading the night allows now, else a hand-over the shop can make now, else a make of a remedy owed
-    and not held that `make` would accept now."""
-    ready = {w.visit for w in night_work(state, world) if w.refused is None}
+    and not held that `make` would accept now; none of them for a visit in `avoid`."""
+    ready = {w.visit for w in night_work(state, world) if w.refused is None} - avoid
     thread = next((t for t in threads(state, library, world, holding_only=True) if t.visit in ready), None)
     if thread is not None:
         return thread
-    owing = [o for o in state.ledger if o.owes is not None]
+    owing = [o for o in state.ledger if o.owes is not None and o.visit not in avoid]
     handable = next((o for o in owing if state.held(o.owes or "") > 0), None)
     if handable is not None:
         return HandOver(handable.visit)
@@ -137,11 +137,14 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
-def _working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool) -> Command:
-    work = _owed_work(state, library, world)
+def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
+                   avoid: frozenset[str] = frozenset()) -> Command:
+    """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
+    or threaded, and let go when it is at the counter."""
+    work = _owed_work(state, library, world, avoid)
     if work is not None:
         return work
-    targets = serve_targets(state, library, world)
+    targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
     if targets:
         return _serve(library, targets[0], rng, obliging)
     choices = picks(state, world)
@@ -151,18 +154,18 @@ def _working_player(state: State, library: Library, world: World, rng: random.Ra
     if beat is not None:
         visit = _visit(world, beat)
         return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
-    if night_work(state, world):
+    if any(w.visit not in avoid for w in night_work(state, world)):
         return EndSlot()  # a wait would give up the nights the owed threading needs
     waits = [w for w in waitable(state, world) if w.preview is not None]
     return WaitFor(rng.choice(waits).id) if waits and rng.random() < 0.25 else EndSlot()
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-    return _working_player(state, library, world, rng, obliging=False)
+    return working_player(state, library, world, rng, obliging=False)
 
 
 def obliging_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-    return _working_player(state, library, world, rng, obliging=True)
+    return working_player(state, library, world, rng, obliging=True)
 
 
 PLAYERS: dict[str, Player] = {"random": random_player, "diligent": diligent_player, "obliging": obliging_player}

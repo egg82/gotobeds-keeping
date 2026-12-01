@@ -45,12 +45,12 @@ def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a
     assert (scenes["salt_jar_empty"].when, scenes["salt_jar_empty"].offers_wait) == (engine.When("wilf_eels", ("traded",)), "carter")
 
 
-def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to() -> None:
+def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to_or_the_tea_still_owed() -> None:
     day = next(d for d in LIB.content.days.played if d.day == 4)
     visit = next(v for v in LIB.content.visits if v.id == "bryony_gran_tired")
     scenes = {s.id: s for s in LIB.content.scenes}
     whens = [scenes[b].when for b in day.beats[engine.Slot.MORNING] if b in scenes]
-    assert sorted(o for w in whens if w is not None for o in w.states) == sorted(visit.on_outcome)
+    assert sorted(o for w in whens if w is not None for o in w.states) == sorted([*visit.on_outcome, "owed"])
     assert all(w is not None and w.beat == visit.id for w in whens)
 
 
@@ -143,7 +143,6 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),
     ("placed twice", plant(["days", "played", 0, "afternoon"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
     ("when beat", plant(["scenes", 3, "when", "beat"], "nobody"), ("scenes[3].when.beat", "unknown_id")),
-    ("when state", plant(["scenes", 3, "when", "is"], ["traded"]), ("scenes[3].when.is[0]", "unknown_state")),
     ("guides make", plant(["scenes", 2, "guides_make"], "nothing"), ("scenes[2].guides_make", "unknown_id")),
     ("offers wait", plant(["scenes", 4, "offers_wait"], "nobody"), ("scenes[4].offers_wait", "unknown_id")),
     ("unplaced", plant(["days", "played", 1, "night"], []), ("scenes[1]", "unplaced")),

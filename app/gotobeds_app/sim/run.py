@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Command, State, new_game
 
-from .players import PLAYERS, every_command
+from .players import PLAYERS, Player, every_command
 from .readout import Readout
 from .replay import check_replay
 from .step import attempt
@@ -40,10 +40,10 @@ class Run:
     """Commands the engine refused along the way (not an invariant: the player is allowed to try)."""
 
 
-def _advance(state: State, library: Library, player: str, rng: random.Random) -> tuple[Command | None, State | None, list[Violation], int]:
+def _advance(state: State, library: Library, player: Player, rng: random.Random) -> tuple[Command | None, State | None, list[Violation], int]:
     world = library.world()
     refused = 0
-    choices = (PLAYERS[player](state, library, world, rng) for _ in range(RETRIES))
+    choices = (player(state, library, world, rng) for _ in range(RETRIES))
     for command in (*choices, *every_command(state, library, world)):
         after, bad = attempt(state, command, world)
         if after is not None or bad:
@@ -52,9 +52,12 @@ def _advance(state: State, library: Library, player: str, rng: random.Random) ->
     return None, None, [Violation(NO_SOFTLOCK, f"no command is accepted on day {state.day} {state.slot.value}")], refused
 
 
-def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS) -> Run:
+def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS,
+         using: Player | None = None) -> Run:
     """`player` plays from a new game with `seed` until `target_day` is reached or a check fails. Deterministic: the same
-    arguments give the same run. Reaching the target within `max_steps` is itself the progress invariant."""
+    arguments give the same run. Reaching the target within `max_steps` is itself the progress invariant. `using`, when
+    given, chooses the commands in place of `PLAYERS[player]`, and `player` only names the run."""
+    chooser = using if using is not None else PLAYERS[player]
     world = library.world()
     rng = random.Random(f"{seed}:{player}")
     state = new_game(seed, world)
@@ -65,7 +68,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     for _ in range(max_steps):
         if state.day >= target_day or found:
             break
-        command, after, found, spent = _advance(state, library, player, rng)
+        command, after, found, spent = _advance(state, library, chooser, rng)
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)

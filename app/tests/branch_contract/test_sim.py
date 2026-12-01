@@ -1,0 +1,45 @@
+"""The simulator's branch check: every gated beat in the shipped content comes in a run steered to each state its `when`
+names, an ask's every ending can be steered to, and a branch nothing can reach goes red."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
+from gotobeds_app.sim import check_branches
+from gotobeds_app.sim.branches import gated
+from gotobeds_app.sim.violation import BRANCH_REACHABLE
+from tests.sim_contract.lib import library
+
+
+def test_every_shipped_branch_comes_with_nothing_broken():
+    branches = check_branches(library())
+    named = {(s.id, x) for s in library().content.scenes if s.when is not None for x in s.when.states}
+    named |= {(v.id, x) for v in library().content.visits if v.when is not None for x in v.when.states}
+    assert {(br.beat, br.state) for br in branches} == named
+    assert all(br.came and br.failures == () for br in branches)
+
+
+def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
+    content = lib.content
+    played = PlayedDay(day, {Slot.MORNING: (scene.id,), Slot.AFTERNOON: (), Slot.NIGHT: ()}, False, "draft")
+    days = Days(tuple(sorted((*content.days.played, played), key=lambda d: d.day)), content.days.unplaced)
+    return replace(lib, content=replace(content, scenes=(*content.scenes, scene), days=days))
+
+
+@pytest.mark.parametrize("state", ["gran_kept", "none", "left"])
+def test_each_ending_of_an_ask_can_be_steered_to(state: str):
+    after = max(d.day for d in library().content.days.played) + 10
+    scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
+    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}))
+    assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
+
+
+def test_a_branch_waiting_on_a_later_beat_goes_red():
+    walk = next(d.day for d in library().content.days.played if any("walk_to_third_post" in b for b in d.beats.values()))
+    scene = Scene("too_early", (), ("gran_ring_tied",), "draft", When("walk_to_third_post", ("seen",)))
+    lib = _with_scene(library(), scene, walk - 1)
+    assert ("too_early", walk - 1, scene.when) in gated(lib.world())
+    [branch] = check_branches(lib, frozenset({"too_early"}))
+    assert not branch.came
+    assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]

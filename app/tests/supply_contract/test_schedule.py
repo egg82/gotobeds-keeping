@@ -68,11 +68,12 @@ def test_a_trade_visit_brings_its_offer_on_the_day_it_is_placed() -> None:
 
 def test_who_is_expected_is_each_placed_visits_villager_in_slot_order() -> None:
     w = world()
-    assert expected_on(w, 1) == ("ann", "bo")
-    assert all(expected_on(w, d) == () for d in range(2, 15))
+    assert expected_on(new_game(1, w), w, 1) == ("ann", "bo")
+    assert all(expected_on(new_game(1, w), w, d) == () for d in range(2, 15))
     swapped = put(put(supplied(), ("days", "played", 0, "morning"), ["bo_visit"]), ("days", "played", 0, "night"), ["ann_visit"])
     put(swapped, ("days", "played", 0, "afternoon"), [])
-    assert expected_on(world(swapped), 1) == ("bo", "ann")
+    sw = world(swapped)
+    assert expected_on(new_game(1, sw), sw, 1) == ("bo", "ann")
 
 
 def test_an_arrival_names_the_owed_commissions_it_can_supply_while_they_are_open() -> None:

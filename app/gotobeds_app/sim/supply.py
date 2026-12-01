@@ -24,7 +24,7 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
             found.append(Violation(SUPPLY_DATES, f"day {shown.day} was shown certain and is no longer"))
             continue
         goods = _goods(now) if now is not None else tuple((a.by, a.ref, a.ingredients) for a in arrivals_on(world, shown.day))
-        expected = now.expected if now is not None else expected_on(world, shown.day)
+        expected = now.expected if now is not None else expected_on(after, world, shown.day)
         if goods != _goods(shown) or expected != shown.expected:
             found.append(Violation(SUPPLY_DATES, f"day {shown.day}: what was shown certain is not what came"))
     return found

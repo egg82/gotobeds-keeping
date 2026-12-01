@@ -17,6 +17,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping
 from .book_checks import check_book
 from .threadings import check_rings, check_threadings, threadings_from_data
+from .when_checks import check_whens
 
 DATA = Path(__file__).with_name("data")
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
@@ -61,7 +62,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     cases = cases_from_data(_read(data_dir / "cases.json"))
     threadings = threadings_from_data(_read(data_dir / "threadings.json"))
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_book(content))
+                + check_book(content) + check_whens(content, threadings))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings))

@@ -144,6 +144,15 @@ class Pick:
 
 
 @dataclass(frozen=True)
+class When:
+    """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
+    (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
+    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`)."""
+    beat: str
+    states: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Visit:
     """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
     `"trade"` uses `offers` and `wants`; kind `"ask"` uses `picks`, `on_outcome` and `due_in_days`. Fields of the other
@@ -166,6 +175,8 @@ class Visit:
     """Ring ids the villager brings: each goes on the back-room wall once the visit leaves the counter."""
     picks: tuple[Pick, ...] = ()
     """An ask visit's choices, offered after its opening, in data order."""
+    when: When | None = None
+    """A diagnosis or ask visit comes only while this holds; None: always. A trade visit never has one."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
@@ -203,15 +214,6 @@ class Rumour:
     icon: str | None
     """A sprite id among the cut icons, or None."""
     source: str
-
-
-@dataclass(frozen=True)
-class When:
-    """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
-    (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
-    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`)."""
-    beat: str
-    states: tuple[str, ...]
 
 
 @dataclass(frozen=True)
