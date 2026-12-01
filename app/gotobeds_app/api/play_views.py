@@ -56,10 +56,11 @@ class WaitPreviewView(BaseModel):
 class CommandResult(BaseModel):
     state: StateView
     passed: list[DayView]
-    """The days the command passed, as `WaitPreviewView.days` for a `wait_for`; empty for any other command."""
+    """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
+    `end_slot` that makes a chapter skip; empty otherwise."""
     said: list[LineView]
-    """What the command made someone say: a successful `serve`'s reply line, or a `make` stopped by a kept input's
-    unchanged line in the shop's voice; empty for any other command. The beat has left the counter by then, so this is
+    """What the command made someone say: a successful `serve`'s reply line, a `make` stopped by a kept input's
+    unchanged line in the shop's voice, or an `end_slot`'s chapter skip line in the shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
     """What a `serve`'s remedy met: "real_problem", "request" or "neither"; None for any other command."""

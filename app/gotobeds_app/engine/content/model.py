@@ -166,6 +166,9 @@ class PlayedDay:
     ends_arc: bool
     """The day closes an arc: a chapter skip may follow it (docs/decisions.md, "Every played day is worth playing")."""
     source: str
+    skip_line: str | None = None
+    """The line id, in the shop's voice, that a chapter skip after this day ends on; checked content gives one exactly
+    when `ends_arc` is true."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))

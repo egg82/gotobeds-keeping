@@ -8,8 +8,9 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
 - `check_cases(library)`: every case solves with no shortcut (content checks and the solver, reused).
 - Invariants checked while playing: a wait's and an end of slot's preview comes true; an accepted make spends the
   hours its listed recipe showed and leaves a kept input's stock as it was; every calendar date shown holds;
-  the engine's waitable listing matches what it accepts; no softlock, the target day is reached; the log replays to the
-  state. `NOT_CHECKED` names what cannot be checked yet and why.
+  the engine's waitable listing matches what it accepts; a chapter skip runs only from an arc's end with nothing open,
+  lands on the next played day and is the one the end-slot preview showed; no softlock, the target day is reached; the
+  log replays to the state. `NOT_CHECKED` names what cannot be checked yet and why.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, both players, to day D (default: the day after
   the last played day), prints logfmt readouts and exits 1 on a violation.
 

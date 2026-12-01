@@ -55,6 +55,9 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"{w}.makes", "unknown_id")
         if r.unchanged is not None and r.unchanged not in lines:
             yield Problem(f"{w}.unchanged", "unknown_id")
+    for i, d in enumerate(content.days.played):
+        if d.skip_line is not None and d.skip_line not in lines:
+            yield Problem(f"days.played[{i}].skip_line", "unknown_id")
 
 
 def _speech(content: Content) -> Iterator[Problem]:
@@ -64,6 +67,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
+    speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -140,6 +144,11 @@ def _placement(content: Content) -> Iterator[Problem]:
     yield from (Problem(w, "unknown_id") for w, b in placed if b not in known)
     yield from (Problem(w, "placed_twice") for w, b in beats if times[b] > 1)
     yield from (Problem(w, "unplaced") for w, b in beats if times[b] == 0)
+    for i, d in enumerate(content.days.played):
+        if d.ends_arc and d.skip_line is None:
+            yield Problem(f"days.played[{i}]", "missing_skip_line")
+        if not d.ends_arc and d.skip_line is not None:
+            yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
 
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:

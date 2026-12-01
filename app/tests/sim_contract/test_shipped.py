@@ -38,7 +38,7 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    assert set(NOT_CHECKED) == {"chapter_skip", "ingredient_window"}
+    assert set(NOT_CHECKED) == {"ingredient_window"}
 
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str]):

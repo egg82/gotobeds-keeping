@@ -5,6 +5,7 @@ from gotobeds_app.engine import Command, EndSlot, Make, Refused, State, WaitFor,
 from .dates import check_end_slot_date, check_wait_dates
 from .making import check_make
 from .previews import check_end_slot, check_wait
+from .skip import check_skip
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
@@ -21,7 +22,8 @@ def _end_slot(state: State, world: World) -> tuple[State | None, list[Violation]
         after = apply(state, EndSlot(), world)
     except Refused as refused:
         return None, [Violation(END_SLOT_PREVIEW, f"ending the slot is refused as {refused.reason}")]
-    return after, check_end_slot(state, after, preview, world) + check_end_slot_date(state, preview, world)
+    found = check_end_slot(state, after, preview, world) + check_end_slot_date(state, preview, world)
+    return after, found + check_skip(state, after, preview, world)
 
 
 def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | None, list[Violation]]:
@@ -53,7 +55,7 @@ def _make(state: State, command: Make, world: World) -> tuple[State | None, list
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     """The state after `command` (None when the engine refuses it) and the invariants it broke, if any. `EndSlot` and
     `WaitFor` are checked against their previews and, for a wait, the engine's own `waitable` listing; `Make` against
-    the recipe `makeable` listed."""
+    the recipe `makeable` listed; an `EndSlot` that skips days against the chapter skip's rules too."""
     match command:
         case EndSlot():
             return _end_slot(state, world)

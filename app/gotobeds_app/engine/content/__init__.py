@@ -50,7 +50,8 @@ visit:      {"id", "villager", "kind", "source", ...}
 scene:      {"id", "cast": [villager id, ...] (at least 1), "lines": [line id, ...], "source"}
 days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
   played day: {"day": int >= 1, "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
-               (default false; true marks a day that closes an arc, after which a chapter skip may follow), "source"}
+               (default false; true marks a day that closes an arc, after which a chapter skip may follow),
+               "skip_line"?: line id (the shop's line a chapter skip after this day ends on), "source"}
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
 ```
 

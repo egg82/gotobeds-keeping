@@ -415,6 +415,9 @@ export interface components {
             arrives: components["schemas"]["DayView"];
             /** Lapses */
             lapses: components["schemas"]["LedgerView"][];
+            /** Skipped */
+            skipped: components["schemas"]["DayView"][];
+            skip_line: components["schemas"]["LineView"] | null;
         };
         /** ErrorBody */
         ErrorBody: {

@@ -92,6 +92,7 @@ BAD_TYPE: list[Case] = [
     (("days", "played", 0, "day"), True, "days.played[0].day", "bad_type"),
     (("days", "played", 0, "day"), "1", "days.played[0].day", "bad_type"),
     (("days", "played", 0, "ends_arc"), 1, "days.played[0].ends_arc", "bad_type"),
+    (("days", "played", 0, "skip_line"), "", "days.played[0].skip_line", "bad_type"),
     (("days", "played", 0, "morning"), "ann_visit", "days.played[0].morning", "bad_type"),
     (("days", "unplaced", 0, "week"), True, "days.unplaced[0].week", "bad_type"),
     (("days", "unplaced", 0, "beat"), "", "days.unplaced[0].beat", "bad_type"),

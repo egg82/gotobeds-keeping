@@ -25,11 +25,13 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `offers[j]` or `wants[j]` (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no counter remedy or an
      `on_outcome.<k>.promised` naming no line; a
      scene's `cast[j]` or `lines[j]` (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
-     `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`).
-  2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>` or `recipes[i]:<line id>` when a line
-     the visit, scene or recipe (its `unchanged`) says is spoken by neither `"shop"` nor its villager (a visit) or one
-     of its cast (a scene; a recipe has none, so only the shop); a visit naming an unknown villager so reports every
-     line it says. Then, per line in data order: `unused_line` at `lines[i]` when no visit, scene or recipe says it; otherwise `links_outside_request` at
+     `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
+     line (`days.played[i].skip_line`).
+  2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
+     `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`) or played day (its `skip_line`)
+     says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day
+     has none, so only the shop); a visit naming an unknown villager so reports every line it says. Then, per line in
+     data order: `unused_line` at `lines[i]` when none of those says it; otherwise `links_outside_request` at
      `lines[i]` when it has any `points_at` and is not in the `request` of some diagnosis visit.
   3. Visits. For a diagnosis visit whose case exists: `missing_outcome` at `visits[i].on_outcome`, detail
      `(outcome id,)`, for each `outcome` id of the case's remedies with no entry (sorted by id); `unknown_outcome` at
@@ -48,7 +50,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   6. Placement. Each visit and scene must appear exactly once across every played day's slots and `unplaced`.
      `unknown_id` at `days.played[i].<slot>[j]` or `days.unplaced[i].beat` for a beat id no visit or scene has;
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
-     `scenes[i]` for one placed nowhere.
+     `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
+     `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
 
 The shipped data in `data/` is day one and the rest of week one as far as the story bible places it; each entry's
 `source` says whether the bible gives it or it is a draft to review.

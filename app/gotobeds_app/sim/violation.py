@@ -10,9 +10,9 @@ CALENDAR_DATES = "calendar_dates"
 NO_SOFTLOCK = "no_softlock"
 REPLAY = "replay"
 MAKE_SHOWN = "make_shown"
+CHAPTER_SKIP = "chapter_skip"
 
 NOT_CHECKED: dict[str, str] = {
-    "chapter_skip": "the engine has no chapter skip command yet (a played day's `ends_arc` mark is data only)",
     "ingredient_window": "there is no supply calendar yet, so no ingredient has a window to arrive in",
 }
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

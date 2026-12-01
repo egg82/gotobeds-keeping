@@ -1316,6 +1316,23 @@
             },
             "type": "array",
             "title": "Lapses"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/DayView"
+            },
+            "type": "array",
+            "title": "Skipped"
+          },
+          "skip_line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1324,7 +1341,9 @@
           "hours_unspent",
           "next_slot",
           "arrives",
-          "lapses"
+          "lapses",
+          "skipped",
+          "skip_line"
         ],
         "title": "EndSlotPreviewView",
         "description": "What an `end_slot` command would do, exactly."

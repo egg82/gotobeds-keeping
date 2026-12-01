@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from .. import engine
 from .counter_views import LedgerView, PersonView, ledger_entry, person
 from .day_views import DayView, day_view
+from .line_views import LineView, line_view
 from .play_views import WaitPreviewView, preview_view
 
 
@@ -32,10 +33,15 @@ class EndSlotPreviewView(BaseModel):
     hours_unspent: int
     next_slot: Literal["morning", "afternoon", "night"]
     arrives: DayView
-    """The day entered: today, or the next day after the night."""
+    """The day entered: today, or the next day after the night, or the next played day when a chapter skip follows."""
     lapses: list[LedgerView]
     """After the night only: the commissions that resolve to nothing as the day turns, ledger ones and those `ahead`
     opens alike; empty in any other slot."""
+    skipped: list[DayView]
+    """The days a chapter skip passes without play, the day after the night through the day before `arrives`; empty
+    when no skip follows. The game makes a skip only from an arc's end with nothing left open."""
+    skip_line: LineView | None
+    """The line in the shop's voice the skip ends on; None when `skipped` is empty."""
 
 
 class WaitableView(BaseModel):
@@ -73,9 +79,23 @@ def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerV
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
+    line = None if preview.skip_line is None else line_view(world.content, preview.skip_line)
     return EndSlotPreviewView(ahead=[_ahead(a, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
-                              lapses=[_lapse(d, state, world) for d in preview.lapses])
+                              lapses=[_lapse(d, state, world) for d in preview.lapses],
+                              skipped=[day_view(d) for d in preview.skipped], skip_line=line)
+
+
+def passing(before: engine.State, command: engine.Command, world: engine.World) -> tuple[list[DayView], list[LineView]]:
+    """The days a command passes and the shop's line on them, from the preview it takes its result from: a `wait_for`'s
+    days, or an `end_slot`'s chapter skip and its line; nothing for any other command or an end of slot with no skip."""
+    if isinstance(command, engine.WaitFor):
+        return [day_view(d) for d in engine.preview_wait(before, world, command.target).days], []
+    if not isinstance(command, engine.EndSlot):
+        return [], []
+    preview = engine.preview_end_slot(before, world)
+    line = [] if preview.skip_line is None else [line_view(world.content, preview.skip_line)]
+    return [day_view(d) for d in preview.skipped], line
 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
