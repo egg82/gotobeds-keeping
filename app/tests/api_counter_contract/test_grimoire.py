@@ -30,7 +30,7 @@ def test_a_diagnosis_writes_its_entry_on_the_villagers_page(make_client: Maker):
     assert entry["id"] == "bryony_yawn" and entry["written"]["day"] == 1 and entry["who"]["id"] == "bryony"
 
 
-def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_its_last_chance(make_client: Maker):
+def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_be_finished(make_client: Maker):
     play = start(make_client)
     assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200
     [way] = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()["ways"]
@@ -38,8 +38,7 @@ def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_its_last_chance(
     assert way["pieces"][0]["hand"] == "ebba" and way["pieces"][0]["text"]
     assert all(p["text"] is None and p["written"] is None for p in way["pieces"][1:])  # blanks: words never sent ahead
     assert way["pieces"][-1]["finishes"]
-    reach = way["reach"]
-    assert (reach["status"], reach["who"]["id"], reach["by"]["day"]) == ("last_chance", "bryony", 7)
+    assert way["reach"] == {"status": "open", "who": None, "by": None}  # Tom's cough or Gran's keeping can make it up
 
 
 def test_another_accounts_save_is_not_found(make_client: Maker):

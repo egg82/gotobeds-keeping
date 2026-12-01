@@ -343,6 +343,53 @@
   },
   {
    "villager": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "book": {
+    "villager": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
+    "history": [
+     "She keeps the Five Bells, the inn at the end of the street.",
+     "Her boy is named Jory, after her brother."
+    ],
+    "ebba": [
+     "Lettice, bitters for the Bells. Her ale needs them more than she will admit."
+    ]
+   },
+   "entries": []
+  },
+  {
+   "villager": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "book": {
+    "villager": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
+    "history": [
+     "He deals in horses from the paddock next to Hob Dunnage's dairy. He is thirty-four; you would guess fifty.",
+     "His boy, Kit, is nine.",
+     "For two years he has taken Kit to Mother Sedge in Coldhythe, who does the old work there, and not to us."
+    ],
+    "ebba": [
+     "Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."
+    ]
+   },
+   "entries": []
+  },
+  {
+   "villager": {
     "id": "wilf",
     "name": "Wilf Saberton",
     "portrait": "wilf"
@@ -383,8 +430,20 @@
     {
      "id": "bryony_way_post",
      "hand": "mine",
-     "text": null,
-     "written": null,
+     "text": "At the third post she waded in after me and made me let go of Ebba's hand. She says the marsh can't hold her, because she has never asked it for anything.",
+     "written": {
+      "day": 7,
+      "month": 2,
+      "day_of_month": 8,
+      "weekday": "sunday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": null
+     },
      "finishes": false
     },
     {
@@ -404,8 +463,20 @@
     {
      "id": "bryony_way_untied",
      "hand": "mine",
-     "text": null,
-     "written": null,
+     "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked it for nothing.",
+     "written": {
+      "day": 22,
+      "month": 2,
+      "day_of_month": 23,
+      "weekday": "monday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waxing_crescent",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
      "finishes": false
     },
     {
@@ -416,13 +487,72 @@
      "finishes": true
     }
    ],
-   "written": 0,
+   "written": 2,
    "total": 5,
    "reach": {
     "status": "closed",
     "who": null,
     "by": null
    }
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "pieces": [
+    {
+     "id": "wat_way_half",
+     "hand": "ebba",
+     "text": "To call back what the water took: a bottle, and somthing of theirs they loved, packed in layers so each one holds the one under it. Seal it at the waterline, then",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "wat_way_order",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "wat_way_rings",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    }
+   ],
+   "written": 0,
+   "total": 2,
+   "reach": null
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "pieces": [
+    {
+     "id": "lettice_way_never",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "lettice_way_coat",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    }
+   ],
+   "written": 0,
+   "total": 2,
+   "reach": null
   }
  ]
 }

@@ -161,13 +161,14 @@ def test_a_make_listed_with_the_wrong_hours_fails_a_run(monkeypatch: pytest.Monk
 def test_a_way_shown_closed_that_opens_again_or_outlives_its_last_chance_goes_red():
     world = library().world()
     start = new_game(1, world)
-    cordial = apply(start, Serve("bryony_gran_tired", "gran_low", "cordial"), world)  # last chance: Tom's cough
-    s = cordial
+    s = apply(start, Serve("bryony_gran_tired", "gran_low", "cordial"), world)
     while counter(s, world) != "bryony_tom_cough":
         s = apply(s, Next() if counter(s, world) else EndSlot(), world)
-    shut = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)
-    assert check_ways(cordial, s, world) == [] and check_ways(s, shut, world) == []
+    hangs = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # last chance: keeping Gran
+    s = hangs
+    while counter(s, world) != "bryony_keep_gran":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    shut = apply(s, Next(), world)
+    assert check_ways(hangs, s, world) == [] and check_ways(s, shut, world) == []
     assert check_ways(shut, start, world)  # planted: shown closed, then open again
-    lapsed = replace(s, results=(*s.results, ("bryony_tom_cough", "none")), ledger=())
-    assert check_ways(s, lapsed, world) == []
-    assert check_ways(s, replace(lapsed, trust=(("bryony", 9),)), world)  # planted: open past its last chance
+    assert check_ways(s, replace(shut, trust=(("bryony", 9),)), world)  # planted: open past its last chance

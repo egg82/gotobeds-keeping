@@ -207,9 +207,10 @@ def wat_told():
 
 
 save('grimoire/fixtures/wat_told', wat_told().get('grimoire'))
-GRAN_TONIC = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})
 GRAN_CORDIAL = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_low', 'remedy': 'cordial'})
-save('grimoire/fixtures/bryony_last_chance', play(GRAN_TONIC).get('grimoire'))  # her way now hangs on Tom's cough
 s = ended_until(play(GRAN_CORDIAL), lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
 assert s.do('serve', visit='bryony_tom_cough', condition='tom_chesty', remedy='cough_draught')[0] == 200
-save('grimoire/fixtures/bryony_too_late', s.get('grimoire'))  # neither visit met: her trust can't reach the bond
+save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # neither real problem met: it hangs on keeping Gran
+s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_keep_gran')
+assert s.do('next')[0] == 200
+save('grimoire/fixtures/bryony_too_late', s.get('grimoire'))  # Gran's keeping let go: her trust can't reach the bond

@@ -2,18 +2,22 @@
 shipped content: its pieces fill as the patron is served, and `reach` says whether it can still be finished, names the
 last chance while there is one, and never calls a way closed that a player can still finish."""
 from dataclasses import replace
+from typing import Any
 
 from gotobeds_app.engine import (
-    Choose, EndSlot, Next, Serve, State, World, apply, counter, new_game, pieces, progress, reach, way_patrons,
+    Choose, EndSlot, Next, Reach, Serve, State, World, apply, counter, new_game, pieces, progress, reach, way_patrons,
 )
 from gotobeds_app.engine.content import When
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.sim import play
 from gotobeds_app.sim.main import target_day
 from tests.sim_contract.lib import library
+from tests.trust_contract.build import data, with_trust
+from tests.trust_contract.build import world as trust_world
 
 TONIC = Serve("bryony_gran_tired", "gran_tired", "tonic")
 CORDIAL = Serve("bryony_gran_tired", "gran_low", "cordial")
+DRAUGHT = Serve("bryony_tom_cough", "tom_chesty", "cough_draught")
 
 
 def _world() -> World:
@@ -47,18 +51,20 @@ def test_at_the_start_the_way_is_open_and_no_one_visit_decides_it() -> None:
     assert r is not None and (r.finished, r.open, r.risk, r.by) == (False, True, None, None)
 
 
-def test_doing_only_what_she_asked_leaves_toms_cough_as_the_last_chance() -> None:
+def test_missing_both_real_problems_leaves_keeping_gran_as_the_last_chance() -> None:
     w = _world()
-    r = reach(apply(new_game(1, w), TONIC, w), w, "bryony")
-    assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_tom_cough", 7)  # placed day 4, due in 3
+    s = apply(new_game(1, w), CORDIAL, w)
+    early = reach(s, w, "bryony")
+    assert early is not None and (early.open, early.risk) == (True, None)  # Tom's cough or Gran's keeping can make it up
+    s = apply(_until(s, w, "bryony_tom_cough"), DRAUGHT, w)
+    r = reach(s, w, "bryony")
+    assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_keep_gran", 29)  # placed day 22, due in 7
 
 
-def test_missing_the_real_problem_twice_closes_it() -> None:
+def test_letting_gran_go_unkept_then_closes_it() -> None:
     w = _world()
-    s = _until(apply(new_game(1, w), CORDIAL, w), w, "bryony_tom_cough")
-    before = reach(s, w, "bryony")
-    assert before is not None and (before.open, before.risk) == (True, "bryony_tom_cough")
-    shut = reach(apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), w), w, "bryony")
+    s = _until(apply(_until(apply(new_game(1, w), CORDIAL, w), w, "bryony_tom_cough"), DRAUGHT, w), w, "bryony_keep_gran")
+    shut = reach(apply(s, Next(), w), w, "bryony")
     assert shut is not None and (shut.finished, shut.open) == (False, False)
 
 
@@ -95,3 +101,33 @@ def test_a_beat_settled_elsewhere_can_no_longer_stand_where_a_when_wants_it() ->
     assert not possible(served, w, When("bryony_gran_tired", ("bryony_sleep_tea",)))
     assert possible(served, w, When("bryony_gran_tired", ("gran_cordial",)))
     assert possible(new_game(1, w), w, When("bryony_gran_tired", ("bryony_sleep_tea",)))
+
+
+def _pat_world(*later: tuple[str, dict[str, Any] | None]) -> World:
+    """The trust contract's world with `pat`'s visit on day 1, each of `later` (id, `when`) a copy of it on day 5, and a
+    way for `pat` finished by `s_close`, which comes on day 9 only while `pat` is close."""
+    d = data()
+    base = {k: x for k, x in next(v for v in d["visits"] if v["id"] == "v_pat").items() if k != "hangs"}
+    d["visits"] += [{**base, "id": ident, **({"when": when} if when else {})} for ident, when in later]
+    d["days"]["played"] = [
+        {"day": 1, "morning": ["v_pat"], "afternoon": [], "night": [], "source": "draft"},
+        {"day": 5, "morning": [ident for ident, _ in later], "afternoon": [], "night": [], "source": "draft"},
+        {"day": 9, "morning": ["s_close"], "afternoon": [], "night": [], "source": "draft"}]
+    d["grimoire"] = {"tags": [], "entries": [{"id": "fin", "about": {"way": "pat"}, "hand": "mine", "kind": "fact",
+                                              "text": "t", "learned": {"beat": "s_close", "is": ["seen"]},
+                                              "finishes": True, "source": "draft"}]}
+    return trust_world(d)
+
+
+def test_visits_only_one_of_which_can_come_count_once() -> None:
+    w = _pat_world(("v_a", {"beat": "v_pat", "is": ["o_real"]}), ("v_b", {"beat": "v_pat", "is": ["o_odd", "none"]}))
+    start = new_game(1, w)
+    assert reach(with_trust(start, -1), w, "pat") == Reach(finished=False, open=True, risk="v_pat", by=3)
+    assert reach(with_trust(start, -2), w, "pat") == Reach(finished=False, open=False)  # 2 + 2 at most, never 2 + 2 + 2
+
+
+def test_a_visit_that_only_moves_trust_can_be_the_last_chance() -> None:
+    w = _pat_world(("v_c", None))
+    start = new_game(1, w)
+    assert reach(with_trust(start, 1), w, "pat") == Reach(finished=False, open=True)
+    assert reach(with_trust(start, -1), w, "pat") == Reach(finished=False, open=True, risk="v_pat", by=3)

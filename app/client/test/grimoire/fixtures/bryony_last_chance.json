@@ -95,6 +95,50 @@
   },
   {
    "ingredient": {
+    "id": "cold_eel",
+    "name": "Eel",
+    "icon": "fish"
+   },
+   "tags": null,
+   "tags_learned": null,
+   "entries": [
+    {
+     "id": "eel_drops",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Three of Ebba's sleeping drops, and the eel stayed awake while a finger of candle burned down.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "ingredient": {
     "id": "sage",
     "name": "Sage",
     "icon": "sage"
@@ -204,6 +248,120 @@
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
     ]
    },
+   "entries": [
+    {
+     "id": "bryony_wedding",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She wanted Tom given a cough bad enough to put the wedding off. She counted everyone who wants it but herself.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "josiah",
+    "name": "Josiah Thurlow",
+    "portrait": "josiah"
+   },
+   "book": {
+    "villager": {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    },
+    "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
+    "history": [
+     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
+    ],
+    "ebba": [
+     "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
+    ]
+   },
+   "entries": [
+    {
+     "id": "josiah_sedge",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Mother Sedge has shut her door on Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "wilf",
+    "name": "Wilf Saberton",
+    "portrait": "wilf"
+   },
+   "book": {
+    "villager": {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    },
+    "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+    "history": [
+     "He is twelve, and he will bet you on anything.",
+     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
+    ],
+    "ebba": [
+     "Wilf, for his hands. Look at the cuts yourself, he'll say they've heeled."
+    ]
+   },
    "entries": []
   }
  ],
@@ -268,17 +426,17 @@
      "portrait": "bryony"
     },
     "by": {
-     "day": 7,
-     "month": 2,
-     "day_of_month": 8,
-     "weekday": "sunday",
+     "day": 29,
+     "month": 3,
+     "day_of_month": 2,
+     "weekday": "monday",
      "feast": null,
      "village_names": [],
-     "moon": "waning_gibbous",
+     "moon": "waxing_gibbous",
      "events": [],
      "closed": [],
-     "season": "winter",
-     "weather": null
+     "season": "thaw",
+     "weather": "fog"
     }
    }
   }

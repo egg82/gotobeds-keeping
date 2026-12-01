@@ -3,8 +3,8 @@ read from where the calendar places the beats still to come, the ledger, the rec
 
 It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
-engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets`
-(`standing/patrons.py`, `TRUST_FOR`) and fall by one per promise that can still break, never below the bond once
+engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
+(`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's) and fall by one per promise that can still break, never below the bond once
 reached; asking cannot be unsaid; the marsh's hold may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
 
@@ -114,8 +114,9 @@ def _overlaps(band: str, low: int, high: int) -> bool:
     return {"wary": low < 0, "even": low < BOND and high >= 0, "close": high >= BOND}.get(band, False)
 
 
-def _gain(visit: Visit) -> int:
-    return max((TRUST_FOR[r.meets] for r in visit.on_outcome.values()), default=0)
+def _gain(visit: Visit, patron: str) -> int:
+    """The most `visit` concluding can add to `patron`'s trust: a reply moves its `credits`, else the visit's villager."""
+    return max((TRUST_FOR[r.meets] for r in visit.on_outcome.values() if (r.credits or visit.villager) == patron), default=0)
 
 
 def _can_break(visit: Visit) -> bool:
@@ -129,7 +130,7 @@ def _trust_range(state: State, world: World, patron: str, before: Pos, gone: fro
     now = (state.day, ORDER.index(state.slot))
     live: list[tuple[Visit, Pos | None]] = []
     for v in world.content.visits:
-        if v.villager != patron or v.id in gone or v.id in path:
+        if v.id in gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
             continue
         at = standing(state, v.id)
         if at in ("open", "owed") and now < before:
@@ -137,9 +138,9 @@ def _trust_range(state: State, world: World, patron: str, before: Pos, gone: fro
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None and pos < before \
                 and _comes(state, world, v.id, pos, gone, (*path, v.id)):
             live.append((v, pos))
-    gains = _alternatives(live)
+    gains = _alternatives(live, patron)
     t = trust(state, patron)
-    falls = sum(1 for v, _ in live if _can_break(v))
+    falls = sum(1 for v, _ in live if v.villager == patron and _can_break(v))
     return (t if t >= BOND else t - falls), t + sum(gains)
 
 
@@ -158,7 +159,7 @@ def _exclusive(a: Visit, b: Visit) -> bool:
     return any(w is not None and w[0] == other.id and w[1] <= {"none", "left"} for w, other in ((x, b), (y, a)))
 
 
-def _alternatives(live: Iterable[tuple[Visit, Pos | None]]) -> list[int]:
+def _alternatives(live: Iterable[tuple[Visit, Pos | None]], patron: str) -> list[int]:
     """The best gain of each group of visits only one of which can move trust (`_exclusive` pairwise); any other visit
     counts on its own."""
     groups: list[list[Visit]] = []
@@ -168,4 +169,4 @@ def _alternatives(live: Iterable[tuple[Visit, Pos | None]]) -> list[int]:
             groups.append([v])
         else:
             home.append(v)
-    return [max(_gain(v) for v in g) for g in groups]
+    return [max(_gain(v, patron) for v in g) for g in groups]

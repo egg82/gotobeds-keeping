@@ -55,7 +55,7 @@ assert.equal(last.label, "Ebba's notes");
 const bryonyWay = last.pages.find((p) => p.id === 'bryony')!;
 assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'blank', 'blank', 'blank', 'blank', 'blank']);
 assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');
-assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Sunday 8 February' });
+assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Monday 2 March' });
 assert.deepEqual(notes(tooLate)!.pages.find((p) => p.id === 'bryony')!.reach, { state: 'closed', text: 'Too late to finish' });
 const watWays = notes(watTold)!.pages;
 assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat'], 'in content order, each patron once met');

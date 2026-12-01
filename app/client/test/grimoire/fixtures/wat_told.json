@@ -489,33 +489,9 @@
    "written": 1,
    "total": 5,
    "reach": {
-    "status": "last_chance",
-    "who": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "by": {
-     "day": 13,
-     "month": 2,
-     "day_of_month": 14,
-     "weekday": "saturday",
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    }
+    "status": "open",
+    "who": null,
+    "by": null
    }
   },
   {
