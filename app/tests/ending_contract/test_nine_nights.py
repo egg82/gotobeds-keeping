@@ -1,0 +1,95 @@
+"""The Nine nights ending in the shipped content: the calendar closes the next year's nine nights only once it is the
+ending fixed on the save; Bryony sets out at dusk on the first of them, and Ebba comes in on the ninth morning, coloured
+by what was spent, with Nan, Bryony's terms and the patron at the door each read through a `when`."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
+                                 preview_end_slot)
+from tests.ending_contract.shipped_walk import beats, shipped_world, walk
+
+FIRST, NINTH = 408, 417
+"""Tuesday 16 March of the next year, the first of the nine nights; Thursday 25 March, Lady Day, the ninth morning."""
+YEAR_ONE = range(43, 52)
+"""The same nine nights in the first year, worked like any others."""
+
+
+def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, str], ...] = (),
+        terms: tuple[tuple[str, str], ...] = ()) -> State:
+    """The walked save with Nine nights fixed on it, coloured so, with `door` at the door."""
+    state = walk()
+    return replace(state, ending=Reached("nine_nights", "patron", colouring, door, ("bryony",)),
+                   results=(*state.results, *results), terms=(*state.terms, *terms))
+
+
+def _play(state: State, until: int) -> tuple[State, list[tuple[int, str]]]:
+    """`state` played on to the day after `until`, every beat seen; with each beat seen after the ending day."""
+    w, seen = shipped_world(), list[tuple[int, str]]()
+    while state.day <= until:
+        beat = counter(state, w)
+        if beat is not None and state.day > 284:
+            seen.append((state.day, beat))
+        state = apply(state, EndSlot() if beat is None else Next(), w)
+    return state, seen
+
+
+def _at(state: State, day: int) -> list[str]:
+    return [b for d, b in _play(state, day)[1] if d == day]
+
+
+def _dusk() -> State:
+    """The Nine nights save at dusk on the first night, Bryony at the counter."""
+    w, state = shipped_world(), _in()
+    while state.day < FIRST or counter(state, w) is None:
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    return state
+
+
+def test_the_nine_nights_close_only_in_this_ending_and_only_the_year_after():
+    w, nine, shop = shipped_world(), _in(), walk()
+    assert shop.ending is not None and shop.ending.id == "the_shop"
+    assert all(is_shut(nine, w, d, Slot.NIGHT) for d in range(FIRST, NINTH))
+    assert not any(is_shut(nine, w, d, Slot.NIGHT) for d in (*YEAR_ONE, FIRST - 1, NINTH))
+    assert not any(is_shut(shop, w, d, Slot.NIGHT) for d in range(FIRST, NINTH))
+    assert not is_shut(nine, w, FIRST, Slot.AFTERNOON), "only the nights close"
+
+
+def test_bryony_sets_out_at_dusk_and_the_skip_passes_the_dark_nights_to_the_ninth_morning():
+    w, state = shipped_world(), _dusk()
+    assert (state.day, state.slot) == (FIRST, Slot.AFTERNOON) and beats(state) == ["nine_dusk"]
+    state = apply(state, Next(), w)
+    assert day_facts(state, w, FIRST).closed == (Slot.NIGHT,) and w.calendar.facts(FIRST).closed == ()
+    preview = preview_end_slot(state, w)
+    assert [d.day for d in preview.skipped] == list(range(FIRST + 1, NINTH))
+    assert all(d.closed == (Slot.NIGHT,) for d in preview.skipped) and preview.arrives.day == NINTH
+    assert (apply(state, EndSlot(), w).day, preview.next_slot) == (NINTH, Slot.MORNING)
+
+
+@pytest.mark.parametrize(("colouring", "scene"), [("memories", "nine_memories"), ("sleep", "nine_sleep"),
+                                                  ("years", "nine_years")])
+def test_ebba_comes_in_on_the_ninth_morning_coloured_by_what_was_spent(colouring: str, scene: str):
+    assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat"]
+
+
+def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
+    assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat"]
+    kept = _in(results=(("bryony_keep_gran", "gran_kept"),))
+    assert _at(kept, NINTH)[2:4] == ["nine_light", "nine_light_gran_alive"]
+
+
+@pytest.mark.parametrize("door", ["wat", "abner", "lettice"])
+def test_the_second_patron_stands_at_the_door_in_the_last_scene(door: str):
+    assert _at(_in("years", door), NINTH)[-1] == f"nine_door_{door}"
+
+
+def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
+    gran = ("bryony_keep_gran", "gran_kept")
+    assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),)), FIRST) == [
+        "nine_dusk", "nine_scarf", "nine_sundew_paid"]
+    assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),)), FIRST) == [
+        "nine_dusk", "nine_scarf", "nine_nothing_paid"]
+
+
+def test_another_ending_passes_the_nine_nights_with_nothing_shown():
+    assert _play(walk(), NINTH)[1] == []

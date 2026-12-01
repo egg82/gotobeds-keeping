@@ -53,7 +53,7 @@ def save_info(info: Info, summary: SaveSummary | None) -> SaveInfo:
 
 
 def summary_of(state: engine.State, world: engine.World) -> SaveSummary:
-    today = day_view(world.calendar.facts(state.day))
+    today = day_view(engine.day_facts(state, world, state.day))
     return SaveSummary(day=today.day, weekday=today.weekday, day_of_month=today.day_of_month, month=today.month,
                        feast=today.feast, village_names=today.village_names)
 
