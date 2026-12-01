@@ -1,10 +1,11 @@
 // What the back room says, drawn from the API's fields: each ring on the wall, each piece of the night's work, and what
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
-import type { CallWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
+import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, takesText } from '../counter/facts';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
+import type { Job as ForgetJob } from '../forgetting/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
 
@@ -40,8 +41,8 @@ function dayName(day: NonNullable<RingView['due']>): string {
   return day.feast?.name ?? dayText(day);
 }
 
-function plural(n: number, one: string): string {
-  return `${n} ${n === 1 ? one : `${one}s`}`;
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
 /** What a night's work does to the water mark at the next chalk, from the API's `sticks_mark`, so the Assessor's
@@ -164,6 +165,33 @@ export function callFacts(work: CallWorkView, ledger: LedgerView[], stock: State
   };
 }
 
+/** A commission's owed forgetting, as its slip offers it and the forgetting surface names it. */
+export interface ForgetFacts extends ForgetJob {
+  kind: 'forget';
+  /** "You have too few memories to give for it.": said on the slip when even the fewest is more than the recipes
+   * made, so the bundle is greyed before it is opened (the API's `short_of_memories`); empty otherwise. */
+  short: string;
+  workable: boolean;
+}
+
+/** The night's slip for a forgetting: its price is the night and the fewest memories it can cost, from the API. */
+export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetFacts {
+  const who = ledger.find((e) => e.visit === work.visit)?.villager.name ?? '';
+  return {
+    kind: 'forget',
+    visit: work.visit,
+    forgetting: work.forgetting,
+    title: 'A forgetting',
+    who,
+    due: `By ${dayText(work.due)}`,
+    price: priced(['Takes the night', `costs at least ${plural(work.fewest, 'memory', 'memories')}`,
+      markText(work.sticks_mark, false)]),
+    blanks: work.blanks,
+    short: work.short_of_memories ? 'You have too few memories to give for it.' : '',
+    workable: work.workable,
+  };
+}
+
 /** Staying up the night, as the table offers it: the price is said before the player commits, in the owner's words. */
 export interface StayUpFacts {
   title: string;
@@ -191,6 +219,7 @@ export interface BackRoom {
   work: WorkFacts[];
   releases: ReleaseFacts[];
   callings: CallFacts[];
+  forgettings: ForgetFacts[];
   /** Staying up the night; null outside the night. */
   stayUp: StayUpFacts | null;
   years: string;
@@ -204,6 +233,7 @@ export function backRoomFrom(state: StateView): BackRoom {
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
     releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
     callings: state.call_work.map((w) => callFacts(w, state.ledger, state.stock)),
+    forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
     years: yearsText(state.costs),
     marsh: state.costs.walked_into_marsh,

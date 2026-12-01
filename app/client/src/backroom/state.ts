@@ -1,6 +1,6 @@
 // The back room as a page state pushed over the counter at night: it takes the screen alone, drawn from the API's
 // state, and sends the night's workings of its own (`thread` and `renew` from the threading surface laid over it,
-// `unthread` and `call_back` from theirs). Anything that ends the
+// `unthread`, `call_back` and `burn` from theirs). Anything that ends the
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
 import './backroom.css';
 import '../counter/counter.css';
@@ -19,7 +19,8 @@ import type { PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
 import { openBottle } from '../bottle/open';
-import { backRoomFrom, type CallFacts, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
+import { openForgetting } from '../forgetting/open';
+import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
 
 export interface Links {
@@ -96,14 +97,15 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  private openWork(view: StateView, work: WorkFacts | RenewFacts | ReleaseFacts | CallFacts, control: HTMLElement): void {
+  private openWork(view: StateView, work: WorkFacts | RenewFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void {
     if (this.sending) return;
     this.sending = true;
     const at = { saveId: view.save_id, commands: view.commands };
     const settle = (outcome: Outcome | null): void => this.settle(outcome);
     const opening = !('kind' in work) ? openThreading(this.stack, { ...at, job: work }, settle)
       : work.kind === 'release' ? openUnthreading(this.stack, { ...at, job: work }, settle)
-        : openBottle(this.stack, { ...at, job: work }, settle);
+        : work.kind === 'call' ? openBottle(this.stack, { ...at, job: work }, settle)
+          : openForgetting(this.stack, { ...at, job: work }, settle);
     void opening
       .then((opened) => {
         this.sending = false;

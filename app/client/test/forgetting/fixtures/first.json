@@ -1,0 +1,103 @@
+{
+ "id": "first",
+ "herbs": [
+  {
+   "id": "wed",
+   "short": "Wed",
+   "memory": null,
+   "kind": "moss",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "r"
+  },
+  {
+   "id": "door",
+   "short": "Door",
+   "memory": "the door",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "r"
+  },
+  {
+   "id": "son",
+   "short": "Son",
+   "memory": "the son",
+   "kind": "myrtle",
+   "catches_from": "door",
+   "passes_to": null,
+   "rule": "r"
+  }
+ ],
+ "ties": [
+  {
+   "id": "door_son",
+   "herbs": [
+    "door",
+    "son"
+   ]
+  },
+  {
+   "id": "door_wed",
+   "herbs": [
+    "door",
+    "wed"
+   ]
+  }
+ ],
+ "burn": [
+  "door"
+ ],
+ "spare": [
+  "son"
+ ],
+ "wish": null,
+ "guide": [
+  {
+   "act": "light",
+   "herb": "door",
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "door"
+    }
+   ],
+   "do": "Light the door.",
+   "why": "She asked to lose the door."
+  },
+  {
+   "act": "cut",
+   "herb": null,
+   "tie": "door_son",
+   "lights": [
+    {
+     "kind": "tie",
+     "id": "door_son"
+    },
+    {
+     "kind": "herb",
+     "id": "son"
+    }
+   ],
+   "do": "Cut the tie between the door and her boy.",
+   "why": "Reed passes fire to everything tied to it."
+  },
+  {
+   "act": "commit",
+   "herb": null,
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "wed"
+    }
+   ],
+   "do": "Light it.",
+   "why": "The wedding is moss and never burns, so only the door will go."
+  }
+ ],
+ "walk": [
+  "The door burned. The cut tie kept her boy safe, and the fire stopped at the moss."
+ ]
+}

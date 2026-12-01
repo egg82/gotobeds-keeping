@@ -1,0 +1,76 @@
+// The forgetting surface's rules and words, and the back room's slip for it, from answers captured off the real API over
+// the back-room forgetting fixture (fixtures/capture.py): the night with the guided First owed, its public table, and
+// the state after it is burnt.
+import assert from 'node:assert/strict';
+import type { CommandResult, ForgettingView, StateView } from '../../src/api';
+import { backRoomFrom } from '../../src/backroom/facts';
+import { oneWay, placeOf } from '../../src/forgetting/draw/bundle';
+import { after, allows, currentStep, isTarget, type Hand } from '../../src/forgetting/guide';
+import { readingOf, type Plan } from '../../src/forgetting/reading';
+import { captionOf, goalOf, priceOf, statusOf } from '../../src/forgetting/words';
+import tableJson from './fixtures/first.json';
+import nightJson from './fixtures/forget_night.json';
+import forgottenJson from './fixtures/forgotten.json';
+
+const table = tableJson as ForgettingView;
+const night = nightJson as StateView;
+const forgotten = forgottenJson as CommandResult;
+const NONE: Plan = { light: null, wet: null, cut: null };
+
+function hand(plan: Plan, guided: boolean): Hand {
+  return { plan, reading: readingOf(table, plan), guided, locked: false, memories: 1,
+    step: guided ? currentStep(table.guide, plan) : null };
+}
+
+// The slip names the night and the fewest memories, and opens while the rules allow.
+const [slip] = backRoomFrom(night).forgettings;
+assert.deepEqual(slip, {
+  kind: 'forget', visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: 'By Wednesday 4 February',
+  price: 'Takes the night · costs at least 1 memory', blanks: ['Tea'], short: '', workable: true,
+});
+assert.deepEqual(backRoomFrom(forgotten.state).forgettings, [], 'burnt: the slip leaves the table');
+assert.equal(forgotten.state.costs.memories_spent, 1);
+const greyed = { ...night, forget_work: night.forget_work.map((w) => ({ ...w, workable: false, short_of_memories: true })) };
+assert.deepEqual(backRoomFrom(greyed).forgettings.map((f) => [f.workable, f.short]),
+  [[false, 'You have too few memories to give for it.']], 'too few memories greys the slip, saying why');
+
+// Guided: light the door, cut its tie to her boy, then light the bundle; nothing else acts.
+const start = hand(NONE, true);
+assert.ok(allows(table, start, { kind: 'light', herb: 'door' }) && isTarget(start, { kind: 'light', herb: 'door' }));
+assert.ok(!allows(table, start, { kind: 'light', herb: 'son' }) && !allows(table, start, { kind: 'commit' }));
+const lit = hand({ ...NONE, light: 'door' }, true);
+assert.ok(allows(table, lit, { kind: 'cut', tie: 'door_son' }) && !allows(table, lit, { kind: 'cut', tie: 'door_wed' }));
+assert.ok(!allows(table, lit, { kind: 'commit' }) && !allows(table, lit, { kind: 'clear' }));
+const ready = hand({ light: 'door', wet: null, cut: 'door_son' }, true);
+assert.equal(currentStep(table.guide, ready.plan)?.act, 'commit');
+assert.ok(allows(table, ready, { kind: 'commit' }));
+assert.ok(!allows(table, { ...ready, memories: 0 }, { kind: 'commit' }), 'no memory to give: lighting is not offered');
+assert.ok(!allows(table, hand({ ...NONE, light: 'door' }, false), { kind: 'commit' }), 'a plan that burns her boy is not offered');
+
+// Unguided: any herb lights and any tie cuts; moss is never wetted; tapping again takes it back.
+const free = hand(NONE, false);
+assert.ok(allows(table, free, { kind: 'light', herb: 'wed' }) && !allows(table, free, { kind: 'wet', herb: 'wed' }));
+assert.ok(!allows(table, free, { kind: 'commit' }) && !allows(table, free, { kind: 'clear' }));
+assert.deepEqual(after(after(NONE, { kind: 'light', herb: 'door' }), { kind: 'light', herb: 'door' }), NONE);
+assert.ok(!allows(table, { ...free, locked: true }, { kind: 'light', herb: 'door' }));
+
+// The words: each herb's caption, the goal, the verdict and the price naming the labels that go blank.
+const uncut = readingOf(table, { ...NONE, light: 'door' });
+assert.deepEqual(table.herbs.map((h) => captionOf(table, { ...NONE, light: 'door' }, uncut, h.id)), ['kept', 'lit · burns', 'burns']);
+assert.deepEqual(table.herbs.map((h) => captionOf(table, NONE, readingOf(table, NONE), h.id)), ['never burns', '', '']);
+assert.equal(goalOf(table), 'Forget the door. Keep the son.');
+assert.equal(statusOf(table, uncut), 'The son would burn.');
+assert.equal(statusOf(table, readingOf(table, ready.plan)), 'Lighting this forgets the door.');
+assert.equal(statusOf(table, readingOf(table, { ...NONE, light: 'wed' })), "It won't catch: moss and a wetted herb never burn.");
+assert.equal(priceOf(1, ['Tea']), 'Costs a memory: the label on Tea goes blank');
+assert.equal(priceOf(2, ['Tea', 'Salve', 'Broth']), 'Costs 2 memories: the labels on Tea and Salve go blank');
+assert.equal(priceOf(3, ['Tea']), 'Costs 3 memories, and you have only 1 to give');
+assert.equal(priceOf(0, ['Tea']), 'Costs a memory of your own for each herb that burns');
+
+// The drawing: herbs never sit on one another, and a myrtle's thread is one-way from the herb it catches from.
+const places = table.herbs.map((_, i) => placeOf(i, table.herbs.length).join());
+assert.equal(new Set(places).size, places.length);
+const [doorSon] = table.ties;
+assert.ok(doorSon !== undefined);
+assert.deepEqual(oneWay(table, doorSon), ['door', 'son']);
+assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
