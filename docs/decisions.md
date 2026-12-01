@@ -177,7 +177,8 @@ never its condition. No hint the design depends on lives only in an achievement.
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
 In-game text uses the pixel font Pixelify Sans, frames are pixel-square, and keepings are drawn as charm rings on pegs.
-The bought art never enters git or a public image (`docs/engineering.md`, "Assets").
+The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
+README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 

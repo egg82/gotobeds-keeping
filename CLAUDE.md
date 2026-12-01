@@ -26,7 +26,8 @@ Extend that system or combine the two; build a new one only when none fits, and 
 Rules that must hold even if nothing else was read:
 
 - **The bought art never enters git, the image or any public place**; this repo and its image are public. It is
-  served from each site's assets volume (`docs/engineering.md`, "Assets").
+  served from each site's assets volume (`docs/engineering.md`, "Assets"). Screenshots of the game for the README are
+  the one exception (owner, 2026-11-30); the art files themselves never are.
 - **Every line the player sees gets a `writing-craft` pass before it ships** (UI text, characters' lines, the README):
   no LLM tells, one voice across the UI, each character in their own voice from the story bible. The owner judges the
   bible, not the lines: that pass is the review, so don't queue lines for him.
