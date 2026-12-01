@@ -177,7 +177,7 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
     if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, visit)):
         return None
     until = engine.sealed_until(state, world, state.day) or state.day
-    return day_view(world.calendar.facts(until))
+    return day_view(engine.day_facts(state, world, until))
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:
@@ -198,7 +198,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     entry = next((o for o in state.ledger if o.visit == visit_id), None)
     works, releases, calls, forgets = ((None, None, None, None) if entry is None
                                        else (entry.works, entry.releases, entry.calls, entry.forgets))
-    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(world.calendar.facts(due)),
+    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],

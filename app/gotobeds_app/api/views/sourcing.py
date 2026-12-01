@@ -48,7 +48,7 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     after = engine.apply(state, engine.Source(s.id), world) if offer.refused is None else state
     event = next((e.name for e in world.calendar.events if e.id == s.supply.ref), None) if s.supply.kind == "event" else None
     forager = next((v.name for v in world.content.villagers if v.id == s.supply.ref), None) if s.supply.kind == "forage" else None
-    arrives = day_view(world.calendar.facts(state.day + s.arrives_in_days)) if s.arrives_in_days > 0 else None
+    arrives = day_view(engine.day_facts(state, world, state.day + s.arrives_in_days)) if s.arrives_in_days > 0 else None
     return SourcingView(
         id=s.id, name=s.name, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
         takeable=offer.refused is None,

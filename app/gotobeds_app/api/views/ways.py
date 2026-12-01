@@ -48,25 +48,25 @@ class WayPageView(BaseModel):
     """None while content has no piece that finishes this way: unknown, never guessed."""
 
 
-def _reach(world: engine.World, r: engine.Reach | None) -> ReachView | None:
+def _reach(state: engine.State, world: engine.World, r: engine.Reach | None) -> ReachView | None:
     if r is None:
         return None
     if r.finished or not r.open or r.risk is None or r.by is None:
         status: Literal["finished", "open", "closed"] = "finished" if r.finished else "open" if r.open else "closed"
         return ReachView(status=status, who=None, by=None)
     visit = next(v for v in world.content.visits if v.id == r.risk)
-    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_view(world.calendar.facts(r.by)))
+    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_view(engine.day_facts(state, world, r.by)))
 
 
 def _page(state: engine.State, world: engine.World, patron: str) -> WayPageView:
     days = dict(state.learned)
     pieces = [PieceView(id=e.id, hand="ebba" if e.hand == "ebba" else "mine",
                         text=e.text if e.learned is None or e.id in days else None,
-                        written=day_view(world.calendar.facts(days[e.id])) if e.id in days else None, finishes=e.finishes)
+                        written=day_view(engine.day_facts(state, world, days[e.id])) if e.id in days else None, finishes=e.finishes)
               for e in engine.pieces(world, patron)]
     written, total = engine.progress(state, world, patron)
     return WayPageView(patron=person(world.content, patron), pieces=pieces, written=written, total=total,
-                       reach=_reach(world, engine.reach(state, world, patron)))
+                       reach=_reach(state, world, engine.reach(state, world, patron)))
 
 
 def ways_view(state: engine.State, world: engine.World) -> list[WayPageView]:

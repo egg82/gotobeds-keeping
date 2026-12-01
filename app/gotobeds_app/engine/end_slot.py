@@ -16,7 +16,7 @@ from .marsh.figure import arrival_day, passed
 from .passing.dawn import dawn
 from .passing.empty import passes
 from .skip import ChapterSkip, chapter_skip
-from .slots import enter
+from .slots import day_facts, enter
 from .state import State
 from .wait import Due, WaitPreview, preview_wait
 from .world import World
@@ -128,8 +128,8 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     while passes(entered, world):
         entered, more, skip = _cross(entered, world)
         lapses, line = lapses + more, line if skip is None or skip.line is None else skip.line
-    skipped = tuple(world.calendar.facts(d) for d in range(state.day + 1, entered.day))
-    return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, world.calendar.facts(entered.day), lapses,
+    skipped = tuple(day_facts(state, world, d) for d in range(state.day + 1, entered.day))
+    return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, day_facts(state, world, entered.day), lapses,
                           skipped, line if skipped else None, passed(state, world, range(state.day + 1, entered.day))), entered
 
 

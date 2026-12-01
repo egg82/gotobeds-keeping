@@ -102,6 +102,6 @@ class CallWorkView(BaseModel):
 def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
     names = {r.id: r.name for r in world.content.rings}
     return [CallWorkView(visit=w.visit, calling=w.calling, ring=w.ring, name=names[w.ring],
-                         due=day_view(world.calendar.facts(w.due)), hours=w.hours, years=w.years, workable=w.refused is None,
+                         due=day_view(engine.day_facts(state, world, w.due)), hours=w.hours, years=w.years, workable=w.refused is None,
                          sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.call_work(state, world)]

@@ -138,8 +138,8 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingV
     renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
     through = engine.holds_through(h)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
-                    due=None if h.due is None else day_view(world.calendar.facts(h.due)), is_due=engine.is_due(state, h),
-                    holds_through=None if through is None else day_view(world.calendar.facts(through)), renewal=renewal)
+                    due=None if h.due is None else day_view(engine.day_facts(state, world, h.due)), is_due=engine.is_due(state, h),
+                    holds_through=None if through is None else day_view(engine.day_facts(state, world, through)), renewal=renewal)
 
 
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
@@ -147,7 +147,7 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 
 
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
-    return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(world.calendar.facts(w.due)),
+    return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_view(engine.day_facts(state, world, w.due)),
                           hours=w.hours, years=w.years, workable=w.refused is None,
                           sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.night_work(state, world)]
@@ -159,8 +159,8 @@ def _who(world: engine.World, beat: str) -> PersonView | None:
 
 
 def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseWorkView]:
-    return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(world.calendar.facts(w.due)),
-                            hours=w.hours, sleeps=day_view(world.calendar.facts(w.sleeps)),
+    return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(engine.day_facts(state, world, w.due)),
+                            hours=w.hours, sleeps=day_view(engine.day_facts(state, world, w.sleeps)),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
                             sticks_mark=engine.sticks_next(state, world, -1))
             for w in engine.release_work(state, world)]
@@ -170,7 +170,7 @@ def stay_up_view(state: engine.State, world: engine.World) -> StayUpView | None:
     offer = engine.stay_up_offer(state, world)
     if offer is None:
         return None
-    return StayUpView(hours=offer.hours, sleeps=day_view(world.calendar.facts(offer.sleeps)),
+    return StayUpView(hours=offer.hours, sleeps=day_view(engine.day_facts(state, world, offer.sleeps)),
                       later=[p for b in offer.later if (p := _who(world, b)) is not None], workable=offer.refused is None)
 
 
