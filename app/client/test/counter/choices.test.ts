@@ -6,7 +6,7 @@ import { choiceSpecs, idleSpec } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
-import idleWait from './fixtures/idle_wait_result.json';
+import idleWait from './fixtures/idle/wait_result.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
 import josiah from './fixtures/josiah_day_two.json';
 import walkScene from './fixtures/walk_scene.json';
