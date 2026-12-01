@@ -42,7 +42,7 @@
      ],
      "closed": [],
      "season": "winter",
-     "weather": null
+     "weather": "fog"
     },
     "owes": null,
     "works": null,
@@ -106,7 +106,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "fog"
     },
     "is_due": false,
     "holds_through": {
@@ -128,7 +128,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "rain"
     },
     "renewal": null
    }

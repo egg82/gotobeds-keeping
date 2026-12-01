@@ -12,7 +12,7 @@
     "events": [],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "fog"
    },
    "arrivals": [],
    "expected": []
@@ -37,7 +37,7 @@
     ],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "rain"
    },
    "arrivals": [
     {
@@ -74,7 +74,7 @@
     "events": [],
     "closed": [],
     "season": "thaw",
-    "weather": "fog"
+    "weather": "rain"
    },
    "arrivals": [],
    "expected": []
@@ -101,7 +101,7 @@
     ],
     "closed": [],
     "season": "thaw",
-    "weather": "fog"
+    "weather": "rain"
    },
    "rumours": [],
    "expected": []
@@ -126,7 +126,7 @@
     ],
     "closed": [],
     "season": "thaw",
-    "weather": "fog"
+    "weather": "rain"
    },
    "rumours": [],
    "expected": []
@@ -151,7 +151,7 @@
     ],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "rain"
    },
    "rumours": [],
    "expected": []
@@ -168,7 +168,7 @@
     "events": [],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "fog"
    },
    "rumours": [],
    "expected": []

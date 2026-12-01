@@ -16,7 +16,7 @@
   ],
   "moon": "waning_gibbous",
   "season": "harvest",
-  "weather": null,
+  "weather": "fog",
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
@@ -71,7 +71,7 @@
      "events": [],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "fog"
     },
     "is_due": false,
     "holds_through": {
@@ -93,7 +93,7 @@
      ],
      "closed": [],
      "season": "harvest",
-     "weather": null
+     "weather": "rain"
     },
     "renewal": null
    }

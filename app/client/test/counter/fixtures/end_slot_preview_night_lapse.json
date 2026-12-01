@@ -21,7 +21,7 @@
   ],
   "closed": [],
   "season": "thaw",
-  "weather": null
+  "weather": "rain"
  },
  "lapses": [
   {
@@ -42,7 +42,7 @@
     "events": [],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "fog"
    },
    "owes": null,
    "works": null,
