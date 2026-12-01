@@ -69,7 +69,7 @@ from .cases import cases_from_data
 from .checks import Problem, check_content
 from .load import ContentCheckError, Library, load_content
 from .tables import CaseTable, table_of, tables_of
-from .threadings import check_threadings, threadings_from_data
+from .threadings import check_rings, check_threadings, threadings_from_data
 
-__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "check_threadings",
+__all__ = ["CaseTable", "ContentCheckError", "Library", "Problem", "cases_from_data", "check_content", "check_rings", "check_threadings",
            "load_calendar", "load_content", "table_of", "tables_of", "threadings_from_data"]

@@ -2,10 +2,10 @@
 peg, tight until the day it falls due, so the player reads upkeep off the wall instead of remembering it.
 
 A visit's `hangs` rings go on the wall as the visit leaves the counter (served, let go, or let go with the slot), due
-on the first day on or after that day that is the ring's `due` date. A renewal tied on or after a ring's due day makes
-it due a year on, the next time its date comes round after today. A renewal tied before then changes nothing on the
-wall: the year it pays for is already paid, so its years buy nothing (docs/decisions.md, "What the workings cost, and
-why each cost bites")."""
+on the first day on or after that day that is the ring's `due` date. A renewal makes the ring due the next time its date
+comes round after today: tied on or after the due day, that is a year on; tied before it, it is the day the ring was
+already due, so an early renewal changes nothing on the wall and its years buy nothing (docs/decisions.md, "What the
+workings cost, and why each cost bites")."""
 
 from dataclasses import replace
 
@@ -35,12 +35,9 @@ def hang(state: State, world: World, visit: Visit) -> State:
 
 
 def renew(state: State, world: World, ring_id: str) -> State:
-    """`state` after the ring is tied again tonight: hung if it was not on the wall, and due a year on if it was due."""
-    ring = ring_of(world, ring_id)
+    """`state` after the ring is tied again tonight: hung if it was not on the wall, due when its date next comes round."""
     current = hung(state, ring_id)
-    if current is not None and not is_due(state, current):
-        return state
-    renewed = Hung(ring_id, world.calendar.next_on(state.day + 1, *ring.due))
+    renewed = Hung(ring_id, world.calendar.next_on(state.day + 1, *ring_of(world, ring_id).due))
     if current is None:
         return replace(state, wall=(*state.wall, renewed))
     return replace(state, wall=tuple(renewed if h is current else h for h in state.wall))
