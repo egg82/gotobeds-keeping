@@ -1,24 +1,22 @@
 /* Making at the counter: the mortar, the stock beside it, the mortar's sheet, and the hand-over on a ledger note. Palette,
    frames and the sheet are counter.css's and talk.css's; this file only adds to them. */
-.tool.live { opacity: 1; }
-
-/* The stock: a label card on the counter top, in the plaque's look. */
-.stock { align-self: center; display: grid; gap: .25em; padding: .35em .6em; max-width: 15em; min-width: 9em;
-  background: rgba(17, 23, 21, .72); border-left: calc(var(--u) * 1px) solid var(--amb); }
-.stock .k { color: var(--g6); font-weight: 400; font-size: .8em; letter-spacing: .04em; }
-.held-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .15em; }
-.held { display: grid; grid-template-columns: calc(16px * var(--su)) minmax(0, 1fr) auto; align-items: center; gap: .45em;
-  font-size: .9em; color: var(--g8); }
-.held .name { overflow-wrap: anywhere; }
-.held .count { color: var(--amb); }
-.held.none { display: block; color: var(--g6); }
+/* The stock: the mock-up's trays, one per kind, each thing a dark tile with its icon, name and count. */
+.trays { display: flex; gap: calc(var(--iu) * 4px); min-width: 0; align-items: stretch; flex: 0 1 auto; }
+.tray { display: grid; gap: calc(var(--iu) * 2px); align-content: start; padding: 0 calc(var(--iu) * 2px) calc(var(--iu) * 2px); min-width: 0; }
+.tray-h { font-weight: 400; font-size: .7em; letter-spacing: .08em; text-transform: uppercase; color: var(--g7); }
+.held-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: calc(var(--iu) * 2px); }
+.held { display: flex; flex-direction: column; align-items: center; gap: calc(var(--iu) * 1px);
+  min-width: calc(32px * var(--iu)); max-width: 8em; padding: calc(var(--iu) * 1px) calc(var(--iu) * 3px); font-size: .82em;
+  color: var(--g8); text-align: center; }
+.held .name { overflow-wrap: anywhere; line-height: 1.15; }
+.held .count { font-size: .85em; line-height: 1; color: var(--amb); }
+.held-none { color: var(--g6); font-size: .9em; }
 
 /* The mortar's sheet: one card per recipe, what it uses and its hours before its button. */
 .make-sheet { width: min(92vw, 34em); }
 .recipes { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
-.recipe { display: grid; gap: .35em; align-content: start; padding: .5em .7em .6em; min-width: 0;
-  background: var(--g7); color: var(--g1); border: var(--px) solid var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g6); }
+.recipe { display: grid; gap: .35em; align-content: start; padding: .5em .7em .6em; min-width: 0; color: var(--g1); }
 .recipe .makes { font-weight: 400; font-size: 1.15em; }
 .recipe .pair { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: .4em; align-items: center; }
 .recipe .k { color: var(--g4); font-size: .85em; }
@@ -33,4 +31,4 @@
 .note .owes { font-size: .9em; }
 .note .hand { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
-[data-layout="tall"] .stock { flex: 0 1 auto; max-width: 100%; order: 5; }
+[data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }

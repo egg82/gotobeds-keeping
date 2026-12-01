@@ -1,4 +1,5 @@
 import './style.css';
+import { applyArt } from './counter/art';
 import { TitleScreen } from './front/title';
 import { StateStack } from './shell/stack';
 
@@ -9,5 +10,6 @@ try {
 }
 const root = document.getElementById('game');
 if (root === null) throw new Error('index.html has no #game');
+applyArt(document.documentElement);
 const stack = new StateStack(root);
 stack.push(new TitleScreen(stack));

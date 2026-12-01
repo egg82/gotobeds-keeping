@@ -26,18 +26,22 @@ export class CalendarSheet implements PageState {
     close.type = 'button';
     close.addEventListener('click', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Calendar'), close);
-    const sheet = el(doc, 'div', 'sheet', head, drawCalendar(doc, this.counter));
+    const week = this.counter === null ? el(doc, 'ol', 'week') : drawCalendar(doc, this.counter, []);
+    const sheet = el(doc, 'div', 'sheet', head, week);
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();
-    if (this.counter !== null) void this.addWaits(doc, sheet, this.counter);
+    if (this.counter !== null) void this.addWaits(doc, sheet, week, this.counter);
   }
 
-  /** The rows appear once the preview of each is known, so none is offered that the rules would refuse. */
-  private async addWaits(doc: Document, sheet: HTMLElement, counter: Counter): Promise<void> {
+  /** The rows appear once the preview of each is known, so none is offered that the rules would refuse; the days they
+  name join the week then. */
+  private async addWaits(doc: Document, sheet: HTMLElement, week: HTMLElement, counter: Counter): Promise<void> {
     const options = await loadOptions(counter.saveId);
-    if (this.open) sheet.append(drawWaits(doc, options, counter.ledger, this.send));
+    if (!this.open) return;
+    week.replaceWith(drawCalendar(doc, counter, options));
+    sheet.append(drawWaits(doc, options, counter.ledger, this.send));
   }
 
   exit(): void {

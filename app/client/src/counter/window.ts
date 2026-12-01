@@ -1,33 +1,35 @@
-// The window onto the causeway: a flat sky, fen props from the outdoor tileset, and fog drifting between them, under
-// the window frame sprite. The light follows the slot (explicit id), never the wall clock.
+// The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
+// day or dusk backdrop follow the hour (room/hour.ts), never the wall clock.
 import { el } from './dom';
 import { sprite } from './art';
+import type { Hour } from './room/hour';
+import { depths, type Depth } from './room/view';
 
-const LIGHT: Record<string, string> = { morning: 'bright', afternoon: 'dim', night: 'dark' };
-
-function fog(doc: Document, depth: 'far' | 'mid' | 'near'): HTMLElement {
-  return el(doc, 'span', `fog ${depth}`);
-}
-
-function placed(node: HTMLElement, left: string, bottom: string): HTMLElement {
-  node.style.left = left;
-  node.style.bottom = bottom;
+function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
+  for (const [name, value] of Object.entries(vars)) node.style.setProperty(`--${name}`, value.toFixed(2));
   return node;
 }
 
-export function drawWindow(doc: Document, slotId: string | null): HTMLElement {
-  const glass = el(doc, 'span', 'glass');
-  glass.append(
-    placed(sprite(doc, 'scenery', 'fen_tree', 'prop', 'var(--su)'), '12%', '34%'),
-    fog(doc, 'far'),
-    placed(sprite(doc, 'scenery', 'post', 'prop', 'var(--su)'), '58%', '30%'),
-    placed(sprite(doc, 'scenery', 'fen_stump_a', 'prop', 'var(--su)'), '72%', '22%'),
-    fog(doc, 'mid'),
-    placed(sprite(doc, 'scenery', 'post', 'prop', 'var(--su)'), '40%', '14%'),
-    placed(sprite(doc, 'scenery', 'fen_tuft_a', 'prop', 'var(--su)'), '8%', '4%'),
-    fog(doc, 'near'),
-  );
-  const win = el(doc, 'div', `win ${LIGHT[slotId ?? ''] ?? 'bright'}`, glass, sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
+function band(doc: Document, depth: Depth): HTMLElement {
+  const f = depth.fog;
+  const node = placed(el(doc, 'span', `fog ${f.layer}`), { b: f.bottom, h: f.height, w: f.weight });
+  node.style.animationDuration = `${f.seconds}s`;
+  return node;
+}
+
+function layer(doc: Document, depth: Depth): HTMLElement[] {
+  const props = depth.props.map((p) => placed(sprite(doc, 'scenery', p.id, 'prop', 'var(--ps)'), { b: depth.bottom, dx: p.side * (depth.edge + p.out), s: depth.scale }));
+  const post = placed(sprite(doc, 'scenery', 'post', 'post', 'var(--ps)'), { b: depth.bottom, edge: depth.edge, s: depth.scale });
+  return [band(doc, depth), ...props, post];
+}
+
+export function drawWindow(doc: Document, hour: Hour): HTMLElement {
+  const view = el(doc, 'span', hour.dusk ? 'view dusk' : 'view', el(doc, 'span', 'bd'));
+  view.style.setProperty('--fog', String(hour.fog));
+  view.style.setProperty('--light', String(hour.light));
+  for (const depth of depths()) view.append(...layer(doc, depth));
+  const win = el(doc, 'div', 'win', view, sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
+  win.dataset['stage'] = String(hour.stage);
   win.setAttribute('role', 'img');
   win.setAttribute('aria-label', 'The window, onto the fen');
   return win;

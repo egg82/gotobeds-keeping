@@ -1,5 +1,7 @@
 /* The counter. One art pixel is --u CSS pixels (an integer set by state.ts), so every sprite stays crisp.
    Palette ramp and amber accent are the screen mock-up's (game-design/ui-v2). */
+@import './room/frames.css';
+@import './room/window.css';
 .counter-layer, .sheet-layer {
   --px: calc(var(--u) * 1px);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
@@ -30,7 +32,7 @@
 }
 [data-layout="tall"] .counter {
   min-height: 100%;
-  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 20px);
+  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 23px);
 }
 
 .region { position: relative; min-width: 0; min-height: 0; }
@@ -39,14 +41,6 @@
 .sprite.missing { outline: 2px dashed rgba(151, 165, 156, .25); outline-offset: -2px; }
 .grade img { filter: var(--grade); }
 .face img { filter: saturate(.7) brightness(.96); }
-
-/* Pixel-square frames: a dark line outside, a lighter one inside, both one art pixel thick. */
-.plaque, .portrait, .obj, .slip, .case-slot, .notice, .leaf, .sheet, .open-shop {
-  border: var(--px) solid var(--g0);
-  box-shadow: inset 0 0 0 var(--px) var(--g4);
-  background: var(--g2);
-  border-radius: 0;
-}
 
 /* Wall, planks and counter edge: tiled art at whole-number scale, pulled into fog green by one grade. */
 .wall::before, .planks::before, .front::before {
@@ -80,46 +74,26 @@
 .plaque .feast, .plaque .moon { color: var(--g7); font-size: .85em; }
 .plaque .hours { color: var(--amb); font-size: .85em; }
 
-.win { position: relative; width: calc(14px * var(--wu)); height: calc(14px * var(--wu)); }
-.win .glass {
-  position: absolute; inset: calc(1px * var(--wu)); overflow: hidden; z-index: 1;
-  background: linear-gradient(#8fa39a, #b4c2b8 70%, #92a69b);
-}
-.win.dim .glass { background: linear-gradient(#5d6e68, #7d8d84 70%, #627269); }
-.win.dark .glass { background: linear-gradient(#222d2b, #34413d 70%, #26312e); }
-.win .glass .prop { position: absolute; filter: var(--grade); }
-.win .frame { position: absolute; inset: 0; z-index: 3; }
-.win .fog {
-  position: absolute; left: 0; right: 0; z-index: 2; height: 38%; opacity: .7;
-  background: var(--art-fog1) 0 50% / calc(176px * var(--wu) / 10) auto repeat-x;
-  filter: grayscale(1) brightness(1.08);
-  animation: drift 50s linear infinite;
-  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
-}
-.win .fog.far { bottom: 36%; animation-duration: 70s; opacity: .55; }
-.win .fog.mid { bottom: 16%; background-image: var(--art-fog2); animation-duration: 55s; }
-.win .fog.near { bottom: -4%; animation-duration: 38s; }
-@keyframes drift { to { background-position-x: calc(176px * var(--wu) / 10); } }
 
-.portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--px); background: var(--g1);
+.portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--fw);
   width: calc(48px * var(--u)); height: calc(48px * var(--u)); box-sizing: content-box; overflow: hidden; }
-.portrait.empty { background: var(--g1); border-color: var(--g0); box-shadow: inset 0 0 0 var(--px) var(--g2); }
-.portrait .face-box { display: block; width: 100%; height: 100%; }
+.portrait.empty { visibility: hidden; }
 
 .talk { grid-area: talk; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); }
-.slip { background: var(--g8); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6); }
-.slip.empty { min-height: 11em; }
+.slip { color: var(--g1); }
 
 /* Counter top: the case card's slot, the mortar, the candle. */
 .surface { display: flex; align-items: center; gap: 2.4%; padding: 1.4% 3%; }
 .surface .spacer, .shelf .spacer { flex: 1; }
-.case-slot { width: 17em; height: 4em; background: var(--g8); box-shadow: inset 0 0 0 var(--px) var(--g6); opacity: .85; }
-.tool { flex-direction: column; opacity: .55; }
+.case-slot { width: 17em; }
+.case-slot.none { display: none; }
+.tool { flex-direction: column; }
 .candle-slot { position: relative; display: grid; justify-items: center; align-self: flex-end; }
 .candle { width: calc(16px * var(--cu)); height: calc(32px * var(--cu)); background-size: calc(48px * var(--cu)) calc(32px * var(--cu));
   background-repeat: no-repeat; image-rendering: pixelated; animation: flame .6s steps(3) infinite; }
 .candle.candle_0 { background-image: var(--art-candle_0); }
 .candle.candle_1 { background-image: var(--art-candle_1); }
+.candle.candle_2 { background-image: var(--art-candle_2); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
 @keyframes flame { to { background-position: calc(-48px * var(--cu)) 0; } }
 .glow {
@@ -134,9 +108,9 @@
 .shelf { display: flex; align-items: center; gap: 1.4%; padding: 0 3%; }
 .obj {
   min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  padding: .15em .7em; color: var(--g8); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 var(--px) var(--amb);
+  padding: .15em .7em; color: var(--g8); font: inherit; cursor: pointer;
 }
-.shelf .obj { height: calc(100% - 10px); max-height: 52px; }
+.shelf .obj { height: 64%; }
 .obj:focus-visible, .open-shop:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
 .obj.refused { animation: refuse .3s steps(4); }
 @keyframes refuse { 25% { translate: calc(var(--u) * -2px) 0; } 75% { translate: calc(var(--u) * 2px) 0; } }
@@ -145,30 +119,40 @@
   position: absolute; left: 50%; top: 40%; translate: -50% -50%; margin: 0; z-index: 3;
   padding: .6em 1.2em; color: var(--g8); font: inherit; white-space: nowrap;
 }
-.open-shop { cursor: pointer; box-shadow: inset 0 0 0 var(--px) var(--amb); min-height: 44px; }
+.open-shop { cursor: pointer; min-height: 44px; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
 /* The calendar sheet, laid over the counter. */
 .sheet-layer { place-content: center; background: rgba(9, 13, 11, .6); }
-.sheet { background: var(--g8); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6);
-  padding: 1em; width: min(92vw, 56em); display: grid; gap: 1em; }
+.sheet { color: var(--g1); padding: 1em; width: min(92vw, 56em); display: grid; gap: 1em; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; }
-.sheet .close { color: var(--g8); }
 .wallcal {
   list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
   grid-template-columns: 1.5fr 1fr 1fr;
 }
 .leaf { min-width: 0; padding: .4em .6em .6em; display: grid; gap: .3em; align-content: start; min-height: 8em;
-  background: var(--g7); color: var(--g1); box-shadow: inset 0 0 0 var(--px) var(--g6); overflow-wrap: anywhere; }
+  color: var(--g1); overflow-wrap: anywhere; }
 .leaf .weekday { font-weight: 400; font-size: 1.15em; }
 .leaf .village { color: var(--g4); }
-.leaf .feast { border-left: calc(var(--u) * 1px) solid var(--amb); padding-left: .4em; }
+.leaf .feast { border-left: calc(var(--iu) * 2px) solid var(--amb); padding-left: .4em; }
 .leaf .moon { color: var(--g4); font-size: .85em; }
-.leaf .item { font-size: .9em; }
-.leaf.today { background: var(--g2); color: var(--g8); box-shadow: inset 0 0 0 var(--px) var(--amb); }
-.leaf.today .village, .leaf.today .moon { color: var(--g7); }
-.leaf.empty { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--g5);
-  display: grid; place-content: center; color: var(--g4); }
+.leaf.today { color: var(--g8); }
+.leaf.today .village, .leaf.today .moon, .leaf.today .date { color: var(--g7); }
+
+/* The week: the mock-up's day squares, a pinned deadline in amber on its day. */
+.week { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--iu) * 3px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5em), 1fr)); }
+.week .leaf { min-height: 9em; padding: .3em .45em .45em; }
+.week .weekday { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
+.week .date { font-size: .85em; color: var(--g4); }
+.week .event { font-weight: 400; }
+.week .gap { display: grid; place-content: center; color: var(--g5); }
+.pin { position: relative; padding: 0 .35em 0 calc(var(--iu) * 8px); font-size: .8em; line-height: 1.25; color: var(--g1); }
+.pin::before { content: ""; position: absolute; left: calc(var(--iu) * 2px); top: calc(var(--iu) * 2px);
+  width: calc(var(--iu) * 4px); height: calc(var(--iu) * 4px); background: var(--art-pin_head) 0 0 / 100% 100%; image-rendering: pixelated; }
+[data-layout="tall"] .week { grid-template-columns: minmax(0, 1fr); }
+[data-layout="tall"] .week .leaf { min-height: 0; grid-template-columns: 5.5em minmax(0, 1fr); }
+[data-layout="tall"] .week .leaf > :not(.weekday) { grid-column: 2; }
 
 /* Phone: the mock-up's head-crop stack: customer, the day's label and the window across the top, the talk slot under. */
 [data-layout="tall"] .band-top {
@@ -178,15 +162,16 @@
   gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); align-items: start; align-content: start;
 }
 [data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); justify-self: start; }
-[data-layout="tall"] .slip.empty { min-height: 10em; }
 [data-layout="tall"] .surface { flex-wrap: wrap; padding: calc(var(--u) * 3px); align-content: flex-end; }
-[data-layout="tall"] .case-slot { flex: 1; min-width: 8em; width: auto; }
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
-[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 2px; font-size: .72em; min-width: 0; height: calc(100% - 8px); max-height: none; }
+[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: .66em; line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
+[data-layout="tall"] .shelf .obj.end { flex: 1.5; }
+[data-layout="tall"] .portrait.empty { display: none; }
+[data-layout="tall"] .band-top:has(.portrait.empty) { grid-template-areas: "plaque plaque win" "talk talk talk" "notes notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
 @media (prefers-reduced-motion: reduce) {
-  .win .fog, .candle, .glow { animation: none; }
+  .view .fog, .candle, .glow { animation: none; }
 }
 .plaque:empty { visibility: hidden; }

@@ -1,50 +1,58 @@
-// The wall calendar: today's page plus the next two days' supply, which the API does not carry yet. Pages with no
-// facts are drawn as empty leaves, never filled in.
+// The wall calendar as the mock-up's paper page: a square for each day the API names (today, the days a wait would pass
+// or arrive on, the day each commission is due), in order, with what the calendar says of it. A commission's deadline is
+// an amber pin on its day. The API has no rumours yet, so no square is drawn as one; a day it names nothing for is not
+// drawn at all, and a jump between days is marked rather than filled in.
+import type { DayView, LedgerView } from '../api';
+import { dayFactsOf, type Counter, type DayFacts } from './facts';
 import { el } from './dom';
-import type { Counter } from './facts';
+import type { Option } from './time/waits';
 
-export type Leaf =
-  | { kind: 'today'; weekday: string; villageNames: string[]; feast: string | null; moon: string | null }
-  | { kind: 'supply'; weekday: string; items: string[] }
-  | { kind: 'empty' };
-
-/** The supply days the calendar certainly knows: today's page, then two more. Absent facts leave empty leaves. */
-const CERTAIN_DAYS = 2;
-
-export function leavesFor(counter: Counter | null): Leaf[] {
-  if (counter === null) return [{ kind: 'empty' }, { kind: 'empty' }, { kind: 'empty' }];
-  const today: Leaf = { kind: 'today', ...counter.day };
-  const supply: Leaf[] = counter.supply.slice(0, CERTAIN_DAYS).map((d) => ({ kind: 'supply', ...d }));
-  while (supply.length < CERTAIN_DAYS) supply.push({ kind: 'empty' });
-  return [today, ...supply];
+export interface Square extends DayFacts {
+  today: boolean;
+  /** Events falling on the day, by name (the API's `events`). */
+  events: string[];
+  /** Commissions due that day: "Bryony Teale · Sleep tea". */
+  pins: string[];
+  /** Days the calendar names nothing for lie between this square and the one before. */
+  afterGap: boolean;
 }
 
-function todayLeaf(doc: Document, leaf: Extract<Leaf, { kind: 'today' }>): HTMLElement {
-  const page = el(doc, 'li', 'leaf today');
-  page.append(el(doc, 'b', 'weekday', leaf.weekday));
-  if (leaf.villageNames.length > 0) page.append(el(doc, 'span', 'village', leaf.villageNames.join(', ')));
-  if (leaf.feast !== null) page.append(el(doc, 'span', 'feast', leaf.feast));
-  if (leaf.moon !== null) page.append(el(doc, 'span', 'moon', leaf.moon));
-  return page;
+/** One week's worth of squares at most. */
+const SHOWN = 7;
+
+function pinOf(entry: LedgerView): string {
+  return entry.owes === null ? entry.villager.name : `${entry.villager.name} · ${entry.owes.name}`;
 }
 
-function supplyLeaf(doc: Document, leaf: Extract<Leaf, { kind: 'supply' }>): HTMLElement {
-  const page = el(doc, 'li', 'leaf supply', el(doc, 'b', 'weekday', leaf.weekday));
-  for (const item of leaf.items) page.append(el(doc, 'span', 'item', item));
-  return page;
+export function weekOf(counter: Counter, options: Option[]): Square[] {
+  const named = new Map<number, DayView>();
+  for (const day of options.flatMap((o) => [...o.preview.days, o.preview.arrives])) named.set(day.day, day);
+  for (const entry of counter.ledger) named.set(entry.due.day, entry.due);
+  named.delete(counter.day.number);
+  const later = [...named.values()].filter((d) => d.day > counter.day.number).sort((a, b) => a.day - b.day);
+  const today: Square = { ...counter.day, today: true, events: [], pins: [], afterGap: false };
+  const squares = [today, ...later.map((d): Square => ({ ...dayFactsOf(d), today: false, events: d.events.map((e) => e.name), pins: [], afterGap: false }))];
+  for (let i = 1; i < squares.length; i++) squares[i]!.afterGap = squares[i]!.number - squares[i - 1]!.number > 1;
+  for (const entry of counter.ledger) squares.find((s) => s.number === entry.due.day)?.pins.push(pinOf(entry));
+  return squares.slice(0, SHOWN);
 }
 
-function emptyLeaf(doc: Document): HTMLElement {
-  const page = el(doc, 'li', 'leaf empty', el(doc, 'span', 'dash', '—'));
-  page.setAttribute('aria-label', 'Nothing shown yet');
-  return page;
+function square(doc: Document, s: Square): HTMLElement {
+  const li = el(doc, 'li', s.today ? 'leaf today' : 'leaf', el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
+  if (s.feast !== null) li.append(el(doc, 'span', 'feast', s.feast));
+  for (const name of s.events) li.append(el(doc, 'span', 'event', name));
+  if (s.moon !== null) li.append(el(doc, 'span', 'moon', s.moon));
+  for (const pin of s.pins) li.append(el(doc, 'span', 'pin', pin));
+  li.dataset['day'] = String(s.number);
+  return li;
 }
 
-export function drawCalendar(doc: Document, counter: Counter | null): HTMLElement {
-  const list = el(doc, 'ol', 'wallcal');
+export function drawCalendar(doc: Document, counter: Counter, options: Option[]): HTMLElement {
+  const list = el(doc, 'ol', 'week');
   list.setAttribute('aria-label', 'Calendar');
-  for (const leaf of leavesFor(counter)) {
-    list.append(leaf.kind === 'today' ? todayLeaf(doc, leaf) : leaf.kind === 'supply' ? supplyLeaf(doc, leaf) : emptyLeaf(doc));
+  for (const s of weekOf(counter, options)) {
+    if (s.afterGap) list.append(el(doc, 'li', 'gap', '…'));
+    list.append(square(doc, s));
   }
   return list;
 }

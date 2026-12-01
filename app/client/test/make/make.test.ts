@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { heldOf, rowOf } from '../../src/counter/make/rows';
+import { heldOf, rowOf, traysOf } from '../../src/counter/make/rows';
 import { play } from '../../src/counter/talk/play';
 import { personOf, talkFor } from '../../src/counter/talk/talk';
 import bryonyState from '../counter/fixtures/bryony_state.json';
@@ -37,6 +37,12 @@ assert.deepEqual(afternoon.stock.map(heldOf), [
   { id: 'cold_eel', name: 'Eel', icon: 'fish', count: '×1' },
   { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
 ]);
+
+// On the counter top the stock sits in trays by its kind field, the kinds in the order the API first lists them.
+assert.deepEqual(traysOf(afternoon.stock).map((t) => [t.label, t.held.map((h) => h.id)]), [
+  ['Remedies', ['bottled_stock']], ['Ingredients', ['cold_eel', 'valerian']],
+]);
+assert.deepEqual(traysOf([]), [], 'an empty shop has no trays');
 
 // Making the tea: the body names the recipe and the log length the page saw; the counter is redrawn from what came back,
 // with nothing to read, the hour spent, the tea in stock and Bryony's note ready to hand over.

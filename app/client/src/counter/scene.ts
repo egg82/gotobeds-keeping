@@ -1,12 +1,13 @@
 // The counter as a fixed viewpoint, in the mock-up's three bands: the wall (window and the day's label, the customer,
 // the talk slot), the counter top as the work surface, and the drawer front as the edge shelf. `counter` is null before
 // there is a save to draw from: the same room, with no facts.
-import { artVars, sprite, type Kind } from './art';
+import { sprite, type Kind } from './art';
 import { el, inert } from './dom';
 import { hoursText, type Counter } from './facts';
 import { drawStock } from './make/stock';
 import { drawLedger } from './talk/ledger';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
+import { hourOf, type Hour } from './room/hour';
 import { drawWindow } from './window';
 
 export interface Actions extends Hands {
@@ -16,8 +17,6 @@ export interface Actions extends Hands {
   endSlot(): void;
   toTitle(): void;
 }
-
-const CANDLE: Record<string, string> = { morning: 'candle_0', afternoon: 'candle_1', night: 'candle_3' };
 
 /** The label under the window: the day (weekday, the village's name, the feast, the moon) and the slot with its hours. */
 function plaque(doc: Document, counter: Counter | null): HTMLElement {
@@ -32,27 +31,28 @@ function plaque(doc: Document, counter: Counter | null): HTMLElement {
   return box;
 }
 
-/** The talk area is a polite live region, so a screen reader hears each line as the slip swaps it in. */
-function talk(doc: Document, slip: HTMLElement): HTMLElement {
-  const area = el(doc, 'div', 'talk', slip);
-  area.setAttribute('aria-live', 'polite');
-  return area;
+/** The slip over the choices. The slip's holder is a polite live region, so a screen reader hears each line as the
+slip swaps it in, and not the buttons. */
+function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLElement {
+  const say = el(doc, 'div', 'say', slip);
+  say.setAttribute('aria-live', 'polite');
+  return el(doc, 'div', 'talk', say, choices);
 }
 
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
-    el(doc, 'div', 'win-slot', drawWindow(doc, counter?.slot.id ?? null)),
+    el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null))),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send),
     parts.portrait,
-    talk(doc, parts.slip),
+    talk(doc, parts.slip, parts.choices),
   );
   return wall;
 }
 
-function candle(doc: Document, slotId: string | null): HTMLElement {
-  const flame = el(doc, 'span', `sprite candle ${CANDLE[slotId ?? ''] ?? 'candle_0'}`);
+function candle(doc: Document, hour: Hour): HTMLElement {
+  const flame = el(doc, 'span', `sprite candle ${hour.candle}`);
   flame.setAttribute('role', 'img');
   flame.setAttribute('aria-label', 'Candle');
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
@@ -70,14 +70,17 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions): HTMLE
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const top = el(doc, 'div', 'surface region planks');
-  top.append(parts.choices, parts.work, el(doc, 'span', 'spacer'));
   if (counter !== null) top.append(drawStock(doc, counter.stock));
-  top.append(mortar(doc, counter, actions), candle(doc, counter?.slot.id ?? null));
+  top.append(parts.work, el(doc, 'span', 'spacer'));
+  top.append(mortar(doc, counter, actions), candle(doc, hourOf(counter?.slot ?? null)));
   return top;
 }
 
+/** The door is the one tall sprite on the shelf: half the icons' scale, still a whole number, so it fits the button. */
+const SHELF_SCALE: Record<string, string> = { door: 'max(1, round(down, calc(var(--su) / 2), 1))' };
+
 function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTap: ((b: HTMLElement) => void) | null): HTMLElement {
-  const icon = sprite(doc, kind, art, 'icon grade', 'var(--su)');
+  const icon = sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)');
   const button = onTap === null ? inert(doc, 'obj', icon, el(doc, 'span', '', label)) : el(doc, 'button', 'obj', icon, el(doc, 'span', '', label));
   if (onTap !== null) {
     button.type = 'button';
@@ -88,8 +91,11 @@ function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTa
 
 /** Ends the slot: always there once there is a counter, and it asks before it does. */
 function endButton(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
-  if (counter === null) return shelfButton(doc, 'icons', 'taper', 'End slot', null);
-  return shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+  const button = counter === null
+    ? shelfButton(doc, 'icons', 'taper', 'End slot', null)
+    : shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => actions.endSlot());
+  button.classList.add('end');
+  return button;
 }
 
 function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
@@ -111,7 +117,6 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions): HTMLEl
 export function drawCounter(doc: Document, counter: Counter | null, reading: Reading, actions: Actions): HTMLElement {
   const parts = drawParts(doc, counter, reading, actions);
   const room = el(doc, 'div', 'counter');
-  for (const [name, value] of Object.entries(artVars())) room.style.setProperty(name, value);
   room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions), shelf(doc, counter, actions));
   return room;
 }

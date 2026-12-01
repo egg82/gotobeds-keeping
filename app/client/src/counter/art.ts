@@ -3,7 +3,7 @@
 // its own size, so the room keeps its shape and shows no broken-image icons.
 import { el } from './dom';
 
-export type Kind = 'anim' | 'faces' | 'icons' | 'props' | 'scenery' | 'tiles';
+export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'props' | 'scenery' | 'tiles';
 
 export function artUrl(kind: Kind, id: string): string {
   return `/assets/${kind}/${id}.png`;
@@ -13,8 +13,9 @@ export function artUrl(kind: Kind, id: string): string {
 export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
   'faces/nan': [48, 48], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/window_frame': [14, 14],
-   'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
+  'scenery/post': [4, 12], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
+  'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],
 };
 
 /** A sprite at `scale` (a CSS length multiplier on its art pixels, e.g. "var(--u)"), or its empty box if absent. */
@@ -35,17 +36,28 @@ export function sprite(doc: Document, kind: Kind, id: string, className = '', sc
   return holder;
 }
 
-/** The art CSS paints (tiles, fog, the candle strips), as custom properties for the room that uses them. */
+/** The 9-slice frames CSS draws controls and panels with (`--f-<name>`), from the cut set's `frames` kind. */
+const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'paper_live', 'pb', 'pb_idle', 'ink', 'day', 'rumour', 'pin', 'sheet_paper'];
+
+/** The art CSS paints (tiles, fog, the candle strips, the window's backdrops, the frames), as custom properties. */
 export function artVars(): Record<string, string> {
   const css = (kind: Kind, id: string): string => `url(${artUrl(kind, id)})`;
-  return {
+  const vars: Record<string, string> = {
     '--art-wall': css('tiles', 'wall'),
     '--art-planks': css('tiles', 'planks'),
     '--art-front': css('tiles', 'counter_front'),
     '--art-fog1': css('scenery', 'fog1'),
     '--art-fog2': css('scenery', 'fog2'),
-    '--art-candle_0': css('anim', 'candle_0'),
-    '--art-candle_1': css('anim', 'candle_1'),
-    '--art-candle_3': css('anim', 'candle_3'),
+    '--art-view_day': css('scenery', 'view_day'),
+    '--art-view_dusk': css('scenery', 'view_dusk'),
+    '--art-pin_head': css('frames', 'pin_head'),
   };
+  for (const n of [0, 1, 2, 3]) vars[`--art-candle_${n}`] = css('anim', `candle_${n}`);
+  for (const name of FRAMES) vars[`--f-${name}`] = css('frames', name);
+  return vars;
+}
+
+/** Sets the art's custom properties on an element, once for the whole page: every layer and sheet inherits them. */
+export function applyArt(root: HTMLElement): void {
+  for (const [name, value] of Object.entries(artVars())) root.style.setProperty(name, value);
 }

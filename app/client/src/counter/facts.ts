@@ -18,7 +18,11 @@ const MOONS: Record<string, string> = {
 };
 
 export interface DayFacts {
+  /** The save's day number: the key the calendar orders and matches days by. */
+  number: number;
   weekday: string;
+  /** "2 February". */
+  date: string;
   /** The village's names for today, beside the weekday. */
   villageNames: string[];
   feast: string | null;
@@ -33,13 +37,7 @@ export interface SlotFacts {
   hoursLeft: number;
 }
 
-/** One of the next days' supply facts. The API has no supply calendar yet, so none is ever built. */
-export interface SupplyDay {
-  weekday: string;
-  items: string[];
-}
-
-/** Everything the counter screen draws. `supply` stays empty until the API carries a supply calendar. */
+/** Everything the counter screen draws. */
 export interface Counter {
   saveId: number;
   /** The save's command count: the `after` of the next command. */
@@ -54,23 +52,29 @@ export interface Counter {
   stock: StockView[];
   /** The recipes `make` accepts now; empty when nothing can be made. */
   recipes: RecipeView[];
-  supply: SupplyDay[];
 }
 
 function capitalise(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
+/** A day's facts from the API's fields for it, which a state and a calendar day name alike. */
+export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'village_names' | 'feast' | 'moon'>): DayFacts {
+  return {
+    number: day.day,
+    weekday: capitalise(day.weekday),
+    date: `${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim(),
+    villageNames: day.village_names,
+    feast: day.feast?.name ?? null,
+    moon: day.moon === null ? null : (MOONS[day.moon] ?? null),
+  };
+}
+
 export function counterFrom(state: StateView): Counter {
   return {
     saveId: state.save_id,
     commands: state.commands,
-    day: {
-      weekday: capitalise(state.weekday),
-      villageNames: state.village_names,
-      feast: state.feast?.name ?? null,
-      moon: state.moon === null ? null : (MOONS[state.moon] ?? null),
-    },
+    day: dayFactsOf(state),
     slot: {
       id: state.slot,
       label: SLOTS[state.slot] ?? capitalise(state.slot),
@@ -81,7 +85,6 @@ export function counterFrom(state: StateView): Counter {
     ledger: state.ledger,
     stock: state.stock,
     recipes: state.recipes,
-    supply: [],
   };
 }
 
