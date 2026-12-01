@@ -164,16 +164,12 @@ class Pick:
 class When:
     """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
     (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
-    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`)."""
-    beat: str
+    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`). With `trust` set instead, `beat` is None and `states` are
+    bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`)."""
+    beat: str | None
     states: tuple[str, ...]
-
-
-@dataclass(frozen=True)
-class TrustWhen:
-    """A scene comes only while patron `patron`'s trust stands in one of `bands` (`standing/patrons.py`, `BANDS`)."""
-    patron: str
-    bands: tuple[str, ...]
+    trust: str | None = None
+    """The patron whose trust band `states` names, or None for a `when` on a beat."""
 
 
 @dataclass(frozen=True)
@@ -256,9 +252,6 @@ class Scene:
     """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
     offers_wait: str | None = None
     """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
-    trust: TrustWhen | None = None
-    """The scene comes only while this holds too; None: always. Only a scene has one: trust moves after the calendar
-    has shown a day's visitors, so a visit gated on it could make the calendar wrong."""
 
 
 @dataclass(frozen=True)

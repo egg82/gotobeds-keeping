@@ -75,11 +75,11 @@ visit:      {"id", "villager", "kind", "source", ...}
                                diagnosis's
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
-                      that beat stands in one of these: `When`),
+                      that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
+                      (at least 1)} (only while that patron's trust stands in one of these bands); exactly one of
+                      `beat` and `trust`, else `conflicting_fields` at `when`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
-             "offers_wait"?: feast or event id (the scene offers waiting for it),
-             "trust"?: {"patron": villager id, "is": [band, ...] (at least 1)} (the scene comes only while that
-                       patron's trust stands in one of these bands, and its `when` holds: `TrustWhen`)}
+             "offers_wait"?: feast or event id (the scene offers waiting for it)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
@@ -108,7 +108,7 @@ from .book import Book, Opening, Page, book_from_data
 from .error import ContentFormatError
 from .model import (
     Content, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour, Scene, Sourcing, Span,
-    Supply, TrustWhen, Unplaced, Villager, Visit, When,
+    Supply, Unplaced, Villager, Visit, When,
 )
 from .parse import KINDS, OPTIONAL_KINDS, content_from_data
 from .parse_rings import ring_from_data
@@ -122,5 +122,5 @@ __all__ = [
     "Book", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
-    "villager_from_data", "visit_from_data", "When", "TrustWhen",
+    "villager_from_data", "visit_from_data", "When",
 ]

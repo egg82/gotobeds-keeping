@@ -1,12 +1,12 @@
 """The simulator's branch check: every gated beat in the shipped content comes in a run steered to each state its `when`
-names, and every trust-gated scene in one steered to each band its `trust` names; an ask's every ending and each band
-can be steered to, and a branch nothing can reach goes red."""
+names (a band, for a `when` on a patron's trust); an ask's every ending and each band can be steered to, and a branch
+nothing can reach goes red."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, TrustWhen, When
+from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
 from gotobeds_app.sim.branches.trust import trust_aims
@@ -18,8 +18,7 @@ def test_every_shipped_branch_comes_with_nothing_broken():
     branches = check_branches(library())
     named = {(s.id, x) for s in library().content.scenes if s.when is not None for x in s.when.states}
     named |= {(v.id, x) for v in library().content.visits if v.when is not None for x in v.when.states}
-    named |= {(s.id, x) for s in library().content.scenes if s.trust is not None for x in s.trust.bands}
-    assert any(s.trust is not None for s in library().content.scenes), "no shipped trust gate to check"
+    assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
     assert {(br.beat, br.state) for br in branches} == named
     assert all(br.came and br.failures == () for br in branches)
 
@@ -52,13 +51,13 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
 @pytest.mark.parametrize("band", ["wary", "even", "close"])
 def test_each_band_of_a_patron_can_be_steered_to(band: str):
     after = max(d.day for d in library().content.days.played) + 10
-    scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", trust=TrustWhen("bryony", (band,)))
+    scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", When(None, (band,), trust="bryony"))
     [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}))
     assert (branch.state, branch.came, branch.failures) == (band, True, ())
 
 
 def test_a_band_out_of_reach_by_its_day_goes_red():
-    scene = Scene("too_soon_wary", ("bryony",), ("bryony_slept",), "draft", trust=TrustWhen("bryony", ("wary",)))
+    scene = Scene("too_soon_wary", ("bryony",), ("bryony_slept",), "draft", When(None, ("wary",), trust="bryony"))
     [branch] = check_branches(_with_scene(library(), scene, 3), frozenset({"too_soon_wary"}))
     assert not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
@@ -67,7 +66,7 @@ def test_a_band_out_of_reach_by_its_day_goes_red():
 
 def test_a_close_run_serves_each_earlier_visit_for_the_most_trust_and_a_wary_one_leaves_a_promise_to_lapse():
     world = library().world()
-    gate = TrustWhen("bryony", ("close",))
+    gate = "bryony"
     assert trust_aims(world, gate, "close", 7) == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"))
     assert trust_aims(world, gate, "wary", 7) == (("bryony_gran_tired", "owed"), ("bryony_tom_cough", "none"))
     assert trust_aims(world, gate, "even", 3) == (("bryony_gran_tired", "none"),)

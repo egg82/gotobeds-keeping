@@ -117,7 +117,7 @@ price and refusal). Each keeping or calling back paid costs `keeping_price(state
 `walked_into_marsh(state)` read `State.keepings`, and past `YEARS_LIMIT` every command is refused
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
 or a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band
-of `BANDS` it stands in, which a scene's `trust` keys on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
+of `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
 "charms": [str, ...]})`, `("renew", {"ring": str, "charms": [str, ...]})`.
 
 # The player's name
@@ -161,7 +161,7 @@ from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import Book, Opening, Page, book_from_data
 from .content import (
     Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
-    Scene, Sourcing, Span, Supply, TrustWhen, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
+    Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
     visit_from_data,
@@ -202,7 +202,7 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band", "TrustWhen",
+    "Book", "Opening", "Page", "book_from_data", "met", "standing", "when_of", "BANDS", "BOND", "band",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable",
 ]

@@ -1,4 +1,4 @@
-"""`back_room_contract`'s world plus two scenes on day 1's afternoon, each keyed on the patron `pat`'s trust band:
+"""`back_room_contract`'s world plus two scenes on day 1's afternoon, each with a `when` on the patron `pat`'s trust:
 `s_close` comes only while it is `"close"`, `s_low` only while it is `"wary"`. A test sets the starting trust with
 `with_trust`, since one visit alone cannot carry a patron to a bond."""
 from dataclasses import replace
@@ -12,8 +12,8 @@ from tests.visits_contract.build import calendar, do, place
 def data() -> dict[str, Any]:
     d = content_data()
     d["scenes"] = [
-        {"id": "s_close", "cast": ["pat"], "lines": ["l"], "trust": {"patron": "pat", "is": ["close"]}, "source": "draft"},
-        {"id": "s_low", "cast": ["pat"], "lines": ["l"], "trust": {"patron": "pat", "is": ["wary"]}, "source": "draft"},
+        {"id": "s_close", "cast": ["pat"], "lines": ["l"], "when": {"trust": "pat", "is": ["close"]}, "source": "draft"},
+        {"id": "s_low", "cast": ["pat"], "lines": ["l"], "when": {"trust": "pat", "is": ["wary"]}, "source": "draft"},
     ]
     d["days"]["played"][0]["afternoon"] = ["s_close", "s_low"]
     return d

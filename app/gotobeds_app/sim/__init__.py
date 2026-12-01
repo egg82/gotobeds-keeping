@@ -18,7 +18,7 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   lands on the next played day and is the one the end-slot preview showed; no softlock, the target day is reached; the
   log replays to the state. `NOT_CHECKED` names what cannot be checked yet and why.
 - `check_branches(library)` (`branches/`): every visit or scene with a `when` comes to the counter in a run steered to
-  each state its `when` names, and every scene with a `trust` comes in a run steered to each band it names (the
+  each state its `when` names, and every scene with a `when` on trust comes in a run steered to each band it names (the
   patron's earlier visits served for the most trust, left owed to lapse, or let go), with every invariant above checked
   on the way; a `Branch` per run, its `failures` empty when it came.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, every player, to day D (default: the day after

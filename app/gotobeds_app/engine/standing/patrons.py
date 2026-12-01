@@ -8,7 +8,7 @@ day) adds `BROKEN_PROMISE`. A visit let go unserved was never promised, so its l
 what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested.
 
 Trust stands in a band (`BANDS`, read by `band`): content keys a patron's effects on the band, never on the number
-(a scene's `trust`, `passing/beat_state.py`). Trust at `BOND` or more is an earned bond, and it has a floor (design
+(a `when` on `trust`, `passing/beat_state.py`). Trust at `BOND` or more is an earned bond, and it has a floor (design
 doc, "Consequences"): once a patron's trust reaches `BOND`, a broken promise lowers it no further than `BOND`. No peak
 is stored: every fall goes through `_move`, so trust that has reached `BOND` stays there by induction.
 
