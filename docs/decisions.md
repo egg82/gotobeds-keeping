@@ -107,6 +107,8 @@ With nobody at the counter and an hour left in the morning or afternoon, the pla
 a `wait` of one hour. It spends the hour and shows one short vignette in the shop's voice: a neighbour passing, or
 something in the shop itself. It changes nothing else, so idling is never worth optimising. It is offered only in a
 slot the player is already in, and an empty slot still passes on its own, so a wait never makes a day worth playing.
+It trades an hour for a vignette, so it is as honest as any commitment: when the hour is the slot's last, the offer
+says so before it is sent (`ends_slot`), and the page reads "Sit out the morning" (design session on #112).
 
 Most vignettes are ordinary village life. One in every `off_one_in` waits (content data, `front/idle.json`) is an off
 customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is a
@@ -114,10 +116,33 @@ shuffle bag drawn through Chance, so every run of that many waits holds exactly 
 which wait it is. A second bag per season picks the vignette, so a winter day never says a harvest line, and no
 vignette repeats before its season's pool has come round. A wait at night draws nothing.
 
+The vignettes are read again and again across a year, so each season's bag is sized for a player who waits often: one
+who sits once in every slot that offers it. The simulator plays that player each seed and prints, per season, the
+waits sat, the repeats and the pool (`sim.vignettes`), a readout and never a failure. When content grows the year, that
+readout says which bag to grow. A line read that often leans on no tic: no twist ending on every line, no appended
+beat after the sentence is done.
+
 - **Rejected:** a rate as an independent roll per wait. It allows long droughts and streaks; a bag keeps the off
   customer rare and evenly spaced.
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
+
+## A shelf is put in order in page state; its clue is the server's
+
+The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label
+carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
+between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
+spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
+(`front/shelves.json`), never drawn by chance.
+
+What a shelf shows once it is in order, and whether it shows anything, is the server's: the state view serves each
+shelf's clue lines (`clue`, empty on a shelf that holds none), and the page only draws them. Finding a clue is not
+recorded, since nothing reads it yet; a clue that a later beat or a grimoire entry must key on becomes a command then.
+
+- **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
+  save's log for no reader.
+- **Rejected:** a seeded shuffle for the order. An authored order can say something (her order, her clue); a drawn one
+  says nothing.
 
 ## Making at the counter turns stock into a remedy; a kept thing doesn't change
 
