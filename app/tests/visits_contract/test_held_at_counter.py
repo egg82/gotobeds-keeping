@@ -2,9 +2,8 @@
 brings that beat after the one at the counter, never in its place, so nothing comes to the counter twice
 (docs/decisions.md, "A beat at the counter stays until it goes"). Here `s_two` comes only once `d_three` is cured, which
 happens when its owed tea is handed over from the ledger."""
+from dataclasses import replace
 from typing import Any
-
-import pytest
 
 from gotobeds_app.engine import EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter
 
@@ -12,7 +11,6 @@ from tests.visits_contract import build as b
 from tests.visits_contract import stocked as s
 
 CURED = Serve("d_three", "c1", "r1")  # cured_a: owes tea, nine held
-XFAIL = pytest.mark.xfail(strict=True, reason="#352: a passed-over beat takes the counter's place")
 
 
 def held_world(morning: list[str]) -> World:
@@ -32,7 +30,6 @@ def at_counter(state: State, w: World) -> list[str]:
     return out
 
 
-@XFAIL
 def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_after_it() -> None:
     w = held_world(["d_three", "s_two", "s_one", "t_one"])
     served = apply(b.start(w), CURED, w)
@@ -42,7 +39,6 @@ def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_afte
     assert at_counter(handed, w) == ["s_one", "s_two", "t_one"]
 
 
-@XFAIL
 def test_a_visit_at_the_counter_stays_too_and_trading_with_it_brings_the_next() -> None:
     w = held_world(["d_three", "s_two", "t_one"])
     handed = apply(apply(b.start(w), CURED, w), HandOver("d_three"), w)
@@ -52,7 +48,6 @@ def test_a_visit_at_the_counter_stays_too_and_trading_with_it_brings_the_next() 
     assert at_counter(traded, w) == ["s_two"]
 
 
-@XFAIL
 def test_ending_the_slot_lets_the_held_beat_go_first_and_the_one_brought_after_it() -> None:
     w = held_world(["d_three", "s_two", "s_one"])
     handed = apply(apply(b.start(w), CURED, w), HandOver("d_three"), w)
@@ -65,3 +60,19 @@ def test_a_beat_passed_over_that_never_comes_stays_behind_once_a_later_one_goes(
     w = held_world(["d_three", "s_two", "s_one"])
     gone = apply(apply(b.start(w), CURED, w), Next(), w)
     assert counter(apply(gone, HandOver("d_three"), w), w) is None
+
+
+def test_a_beat_held_from_an_earlier_command_stays_too_when_one_queued_ahead_of_it_comes_back() -> None:
+    w = held_world(["d_three", "t_one"])
+    served = apply(b.start(w), CURED, w)
+    queued = replace(served, next_up=("s_two", "s_one"))  # s_two waits on the cure; s_one is at the counter
+    assert counter(queued, w) == "s_one"
+    handed = apply(queued, HandOver("d_three"), w)
+    assert at_counter(handed, w) == ["s_one", "s_two", "t_one"]
+
+
+def test_one_queued_that_does_not_come_goes_behind_with_the_beat_after_it() -> None:
+    w = held_world(["d_three", "t_one", "s_one"])
+    queued = replace(apply(b.start(w), CURED, w), next_up=("s_two",))  # s_two waits on the cure
+    gone = apply(queued, Next(), w)  # t_one goes, and s_two with it
+    assert at_counter(apply(gone, HandOver("d_three"), w), w) == ["s_one"]

@@ -56,7 +56,7 @@ from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
-from .order import behind, counter, showing
+from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State
@@ -103,7 +103,7 @@ def go(state: State, world: World, beat: str) -> State:
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
     """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
     at = showing(state, world)
-    return None if at is None else (at[1], replace(go(state, world, at[1]), beat=at[0] + 1))
+    return None if at is None else (at[1], gone(go(state, world, at[1]), at))
 
 
 def next_beat(state: State, world: World) -> State:
@@ -191,7 +191,7 @@ def serve(state: State, world: World, command: Serve) -> State:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after
     stays = terms.asking(after, visit.id) is not None
-    return replace(after, beat=behind(state, world)) if at_counter and not stays else after
+    return behind(after, state, world) if at_counter and not stays else after
 
 
 def owed(state: State, visit: str) -> Open | None:
@@ -220,4 +220,4 @@ def trade(state: State, world: World, command: Trade) -> State:
     if price is None:
         raise Refused("not_in_stock")
     after = put(take(after, ((price, 1),)), tuple((x, 1) for x in visit.offers))
-    return replace(_record(after, visit.id, "traded"), beat=behind(state, world))
+    return behind(_record(after, visit.id, "traded"), state, world)

@@ -76,6 +76,8 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
         i = ORDER.index(Slot.AFTERNOON)
     if (day, i) < here(state)[:2] or frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
         return None
+    if beat in state.next_up and (day, i) == here(state)[:2]:
+        return here(state)
     beats = slot_beats(state, world, day, ORDER[i])
     k = beats.index(beat) if beat in beats else -1
     return (day, i, k) if k >= 0 and (day, i, k) >= here(state) else None

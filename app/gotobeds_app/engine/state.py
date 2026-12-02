@@ -82,6 +82,9 @@ class State:
 
     beat: int = 0
     """How many of the current slot's beats are behind the player; the next is the one at the counter (`counter/order.py`)."""
+    next_up: tuple[str, ...] = ()
+    """Beats that come ahead of the slot's beats not yet behind: the beat that was at the counter when a command made a
+    beat passed over earlier in the slot come, then the ones it made come (`counter/order.py`). Empty on entering a slot."""
     ledger: tuple["Open", ...] = ()
     """Open commissions, in the order they opened."""
     results: tuple[tuple[str, str], ...] = ()

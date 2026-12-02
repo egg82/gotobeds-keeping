@@ -6,8 +6,6 @@ Josiah, or, if his trust is close by his fourth visit's day, offers it then (the
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
@@ -151,7 +149,6 @@ def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_h
     assert way_open(start) and way_open(owed)
 
 
-@pytest.mark.xfail(strict=True, reason="#352: Wat's second offer takes the place of Ebba's report, which comes again")
 def test_handing_over_the_sleep_tea_during_ebbas_report_brings_his_offer_after_it_and_the_report_once() -> None:
     reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (46, "keeping"), (125, "releasing"),
                 (176, "releasing"), (240, "keeping"))  # the seed 1 run's workings: her fifth post's report is due

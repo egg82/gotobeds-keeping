@@ -34,7 +34,7 @@ def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
 def enter(state: State, world: World, day: int, slot: Slot) -> State:
     """`state` at the start of `slot` on `day`: its full hours, or none when the slot is shut, and no beat behind."""
     hours = 0 if is_shut(state, world, day, slot) else SLOT_HOURS[slot]
-    return replace(state, day=day, slot=slot, hours_left=hours, beat=0)
+    return replace(state, day=day, slot=slot, hours_left=hours, beat=0, next_up=())
 
 
 def spend(state: State, world: World, hours: int) -> State:

@@ -16,8 +16,6 @@ in any slot. If the visit is at the counter its beat goes behind the player. Ref
 `visit` is asking terms), then `unknown_term` (`term` is not among those `offered` now)."""
 
 
-from dataclasses import replace
-
 from ..back_room.wall import hang
 from ..commands import Choose, Terms
 from ..errors import Refused
@@ -38,7 +36,7 @@ def choose(state: State, world: World, command: Choose) -> State:
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
     after = owe(hang(state, world, visit), world, visit, reply, command.pick)
-    return after if reply.terms else replace(after, beat=behind(state, world))
+    return after if reply.terms else behind(after, state, world)
 
 
 def ask_terms(state: State, world: World, command: Terms) -> State:
@@ -48,4 +46,4 @@ def ask_terms(state: State, world: World, command: Terms) -> State:
     if all(t.id != command.term for t in terms.offered(state, world, entry)):
         raise Refused("unknown_term")
     after = terms.take(state, entry, command.term)
-    return replace(after, beat=behind(state, world)) if counter(state, world) == command.visit else after
+    return behind(after, state, world) if counter(state, world) == command.visit else after

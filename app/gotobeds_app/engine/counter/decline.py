@@ -42,4 +42,4 @@ def decline(state: State, world: World, command: Decline) -> State:
     after = hang(state, world, visit) if at_counter else state
     after = replace(after, ledger=tuple(o for o in after.ledger if o.visit != visit.id),
                     results=(*after.results, (visit.id, DECLINED)))
-    return replace(after, beat=behind(state, world)) if at_counter else after
+    return behind(after, state, world) if at_counter else after

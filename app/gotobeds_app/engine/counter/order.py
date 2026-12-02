@@ -7,7 +7,16 @@ back later, ahead of the afternoon's own. `State.beat` counts the current slot's
 any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
 that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
 the counter is empty. A slot the calendar
-closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours."""
+closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
+
+A beat at the counter stays there until it goes (docs/decisions.md, "A beat at the counter stays until it goes"). When
+a command that lets nothing go makes a beat passed over earlier in the slot come while another is at the counter, the
+one at the counter stays, and the beats the command made come follow it, ahead of the slot's beats still to come:
+`State.next_up` holds them, in that order, and comes first. A beat goes behind the player with everything ahead of it in
+that order, so the ones passed over that still do not come stay behind."""
+
+from dataclasses import replace
+
 
 from ..day import Slot
 from ..endings.after import beats_on
@@ -57,12 +66,17 @@ _last_showing: list[tuple[State, World, tuple[int, str] | None]] = []
 
 
 def showing(state: State, world: World) -> tuple[int, str] | None:
-    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now. Kept
-    for the state asked about last: a player asks the same state's counter many times over."""
+    """The beat at the counter and where it stands: the first of `State.next_up` whose `when` holds now, at its index
+    counted back from the end of `next_up` (below 0), or else the first of the slot's beats not behind the player whose
+    `when` holds, at its index in the slot. Kept for the state asked about last: a player asks the same state's counter
+    many times over."""
     if _last_showing and _last_showing[0][0] is state and _last_showing[0][1] is world:
         return _last_showing[0][2]
-    beats = slot_beats(state, world, state.day, state.slot)
-    at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    queue = state.next_up
+    at = next(((k - len(queue), b) for k, b in enumerate(queue) if comes(state, world, b)), None)
+    if at is None:
+        beats = slot_beats(state, world, state.day, state.slot)
+        at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
     _last_showing[:] = [(state, world, at)]
     return at
 
@@ -74,7 +88,32 @@ def counter(state: State, world: World) -> str | None:
     return None if at is None else at[1]
 
 
-def behind(state: State, world: World) -> int:
-    """`State.beat` once the beat at the counter is behind the player."""
+def gone(after: State, at: tuple[int, str]) -> State:
+    """`after` with the beat `showing` found at `at` behind the player, and everything ahead of it with it."""
+    if at[0] < 0:
+        return replace(after, next_up=after.next_up[len(after.next_up) + at[0] + 1:])
+    return replace(after, beat=at[0] + 1, next_up=())
+
+
+def behind(after: State, state: State, world: World) -> State:
+    """`after` with the beat at the counter in `state` behind the player; `after` itself when the counter was empty."""
     at = showing(state, world)
-    return state.beat if at is None else at[0] + 1
+    return after if at is None else gone(after, at)
+
+
+def hold(before: State, after: State, world: World) -> State:
+    """`after`, the state a command reached from `before`, with the beat at the counter in `before` still there when the
+    command let nothing go and yet another beat, passed over ahead of it, came to the counter in its place."""
+    was, now = showing(before, world), showing(after, world)
+    moved = (after.day, after.slot, after.beat, after.next_up) != (before.day, before.slot, before.beat, before.next_up)
+    if was is None or now is None or now == was or moved or not comes(after, world, was[1]):
+        return after
+    queue = after.next_up
+    if was[0] < 0:
+        k = len(queue) + was[0]
+        return replace(after, next_up=(was[1], *(b for b in queue[:k] if comes(after, world, b)), *queue[k + 1:]))
+    beats = slot_beats(after, world, after.day, after.slot)
+    if was[0] >= len(beats) or beats[was[0]] != was[1]:
+        return after
+    passed = (*queue, *beats[after.beat:was[0]])
+    return replace(after, beat=was[0] + 1, next_up=(was[1], *(b for b in passed if comes(after, world, b))))
