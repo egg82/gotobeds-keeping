@@ -134,6 +134,31 @@ async function stoveClear(browser, size, plant) {
   return out;
 }
 
+/** The reasons the water mark is not told where this width tells it: in the day strip on a phone, whose window is too small
+ * to read the door, and on the church door of a wide screen's window. Both come from the state's `chalk`. */
+async function markTold(browser, size, plant) {
+  const page = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
+  await stub(page);
+  await page.goto('http://gb.test/');
+  await page.click('[data-plate="door"]');
+  await page.waitForSelector('.portrait .face img');
+  if (plant) await page.addStyleTag({ content: plant });
+  const got = await page.evaluate(() => {
+    const shown = (e) => e !== null && e.offsetParent !== null && e.getClientRects().length > 0;
+    const water = document.querySelector('.plaque .water');
+    const door = document.querySelector('.win .church-door');
+    return { water: shown(water) ? water.textContent : null, marks: shown(door) ? [...door.querySelectorAll('.mark')].map((m) => m.textContent) : null };
+  });
+  await page.close();
+  const feet = (i) => `${Math.floor(i / 12)}\u2032${i % 12}\u2033`;
+  const readings = state.chalk.readings.map((r) => feet(r.inches));
+  const out = [];
+  if (size[0] < DESKTOP[0]) {
+    if (got.water === null || !got.water.startsWith(`Water mark ${readings[readings.length - 1]}`)) out.push('the day strip does not say the water mark');
+  } else if (got.marks === null || got.marks.join() !== readings.join()) out.push('the church door does not show the readings');
+  return out;
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 for (const size of WIDTHS) {
@@ -165,6 +190,13 @@ for (const size of [...WIDTHS, DESKTOP]) {
   console.log(`${size[0]} wide, plant "stove not drawn": ${hidden.length > 0 ? 'caught' : 'MISSED'}`);
   console.log(`${size[0]} wide, plant "stove over the portrait and window": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (real.length > 0 || caught.length === 0 || flush.length === 0 || hidden.length === 0) failed = true;
+}
+for (const size of [WIDTHS[1], DESKTOP]) {
+  const real = await markTold(browser, size);
+  console.log(`${size[0]} wide, the water mark told: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  const caught = await markTold(browser, size, size[0] < DESKTOP[0] ? '.plaque .water { display: none !important; }' : '.church-door { display: none !important; }');
+  console.log(`${size[0]} wide, plant "water mark not shown": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+  if (real.length > 0 || caught.length === 0) failed = true;
 }
 await browser.close();
 process.exit(failed ? 1 : 0);
