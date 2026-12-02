@@ -91,7 +91,6 @@ def bad_shape(save: Served, which: str) -> dict[str, object]:
     }[which]
 
 
-@pytest.mark.xfail(strict=True, reason="a stored snapshot of the wrong shape raises out of every read of the save (finding, #261)")
 @pytest.mark.parametrize("which", BAD_SHAPES)
 def test_a_snapshot_of_the_wrong_shape_never_makes_the_save_unplayable_or_shows_a_state(save: Served, which: str):
     """Refused at the write, or never trusted at the read with the log replayed: the contract does not say which

@@ -1,14 +1,17 @@
 """A save as the API shows it: its stable number and its in-game date. Never a wall-clock "ago": a save's `updated_at`
 orders the list and nothing more. `feast` and `village_names` mean the same as on `StateView`."""
 
+import logging
 from datetime import datetime
 
 from pydantic import BaseModel
 
-from .. import engine
+from .. import engine, logs
 from ..saves.interface import Info, NotFound, Stored, Unavailable
 from ..services import Services
 from .day_views import MarkView, day_view
+
+log = logging.getLogger("gotobeds.api")
 
 
 class SaveSummary(BaseModel):
@@ -39,10 +42,17 @@ class SaveInfo(BaseModel):
 
 
 def replayed(stored: Stored, world: engine.World) -> engine.State:
-    """The state the stored log gives, replayed from its snapshot when it has one. A log the current rules refuse is a
-    defect in a rules change, not the player's: it raises, and the request answers 500."""
+    """The state the stored log gives, replayed from its snapshot when it has one, and from the seed when the snapshot is
+    not the engine's stored form (the log is the truth). A log the current rules refuse is a defect in a rules change, not
+    the player's: it raises, and the request answers 500."""
     snapshot = stored.snapshot
-    start = None if snapshot is None else engine.state_from_wire(snapshot.state)
+    start = None
+    if snapshot is not None:
+        try:
+            start = engine.state_from_wire(snapshot.state)
+        except ValueError:
+            logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=snapshot.position)
+            snapshot = None
     tail = stored.commands[0 if snapshot is None else snapshot.position:]
     try:
         return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in tail], world, start=start)
