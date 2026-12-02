@@ -565,6 +565,7 @@
   {"id": "bryony_june_basket", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony brings the basket in and sets it on the counter."},
   {"id": "echo_seventeen_no", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'm eighteen now. You told me no at the fair, and I sulked for a week, and then I stopped."},
   {"id": "bryony_eighteen_anyway", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "My birthday came and went, and nobody kept me. I'm eighteen. I thought I'd feel it, and I don't."},
+  {"id": "bryony_seventeen_broken", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "You said yes at the fair. Then my birthday came, and you still hadn't done it. I would rather you had told me no to my face. I trusted you, and I'm eighteen now."},
   {"id": "bryony_seventeen_sundew", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "My birthday was the Monday after the fair, and I look just as I did at it. That was your doing. I hope the sundew I fetched you was worth it."},
   {"id": "bryony_seventeen_nothing", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tom's mam says I don't look a day over seventeen, and she means it kindly. You never let me pay you for that."},
   {"id": "spread_bryony_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She is a year older by the parish book, and her face is just as it was at the May fair. Her ring still hangs on its peg in the back room."},

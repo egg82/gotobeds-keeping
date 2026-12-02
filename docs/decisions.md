@@ -296,11 +296,17 @@ while she is close and never asked, or, while she is close and has asked, her ow
 her birthday ten days off. Like a band, asking can still change, so only scenes wait on it, with one exception: an ask
 visit marked `unannounced`, which the calendar never lists among the day's expected visitors, so it comes as a scene
 does and its `when` is checked as a scene's (design ruling on #91: the fair scene opens the commission; the calendar
-stays honest because it never claims her). Bryony's asking is such a visit: one pick, since she is the asker and a
+stays honest because it never claims her). An unannounced visit must have a `when`, since hiding a visit with no
+condition only hides a visitor the calendar should show; an announced one still may not wait on trust or asking (ruling
+on #176). Once it opens it is an ordinary offer: its due day and hours shown, declinable, with a named echo. Bryony's
+asking is such a visit: one pick, since she is the asker and a
 keeping works only on what the asker loves, so the shopkeeper cannot ask it for her; due in nine days, so the eve of her
 birthday is the last night it can be threaded; her terms as on her other jobs. Her ring hangs a year from the night it
 is threaded, like any ring the shopkeeper is first to tie. She answers it when she next brings the basket, on day 120:
-still seventeen, with what she paid; eighteen, when it was never done; or the echo, when it was turned down.
+still seventeen, with what she paid; eighteen and resigned to it, when she was let go unanswered; hurt, when the
+shopkeeper said yes and let the night pass, a broken promise that costs her trust like any missed deadline; or the
+echo, when it was turned down. Her ring falls slack a year on, past the last played day of every ending this route can
+reach, so no line is written for it.
 
 An earned bond has a floor (design doc, "Consequences"; Stardew's rule). Letting a visit go unserved moves nothing,
 and a promise left to lapse is the shop's neglect, so the floor is on broken promises: once a patron's trust reaches

@@ -11,7 +11,7 @@ from functools import cache
 import pytest
 
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import TRUST_FOR, band, expected_on, never_asked, new_game, trust
+from gotobeds_app.engine import NIGHT_WORK_HOURS, TRUST_FOR, apply, band, expected_on, never_asked, new_game, night_work, trust
 from gotobeds_app.minigames.ring.unthread import check_case
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
@@ -89,7 +89,8 @@ VISIT = next(v for v in LIB.content.visits if v.id == "bryony_asks_seventeen")
 CLOSE_AND_ASKED = (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"),
                    ("bryony_keep_gran", "bryony_asked"))
 """Bryony's first three visits served for her real problem and Gran kept at her own asking: close and asked at the fair."""
-LATER = ("echo_bryony_asks_seventeen", "bryony_eighteen_anyway", "bryony_seventeen_sundew", "bryony_seventeen_nothing")
+LATER = ("echo_bryony_asks_seventeen", "bryony_eighteen_anyway", "bryony_seventeen_broken", "bryony_seventeen_sundew",
+         "bryony_seventeen_nothing")
 
 
 @cache
@@ -125,6 +126,17 @@ def test_kept_she_answers_her_terms_on_day_120(aim: str, said: str) -> None:
     assert [b for b in LATER if b in results] == [said]
 
 
+def test_once_taken_it_is_an_ordinary_offer_due_day_98_with_its_night_shown() -> None:
+    done, world = seventeen("terms:nothing"), LIB.world()
+    state = new_game(done.seed, world)
+    for command in done.log:
+        state = apply(state, command, world)
+        if any(o.visit == VISIT.id for o in state.ledger):
+            break
+    [work] = [w for w in night_work(state, world) if w.visit == VISIT.id]
+    assert VISIT.is_offer and (work.due, work.hours, work.ring) == (98, NIGHT_WORK_HOURS, "bryony")
+
+
 def test_her_ring_hangs_a_year_from_the_night_it_is_threaded() -> None:
     done = seventeen("terms:nothing")
     [ring] = [h for h in done.state.wall if h.ring == "bryony"]
@@ -132,15 +144,21 @@ def test_her_ring_hangs_a_year_from_the_night_it_is_threaded() -> None:
     world = LIB.world()
     threaded = world.calendar.date_of(night)
     assert world.calendar.date_of(ring.due or 0) == threaded.replace(year=threaded.year + 1)
+    assert (ring.due or 0) > max(d.day for d in LIB.content.days.played)  # no played day shows it slacken: no line for it
 
 
-@pytest.mark.parametrize(("aim", "said"), [("declined", "echo_bryony_asks_seventeen"), ("left", "bryony_eighteen_anyway")])
+@pytest.mark.parametrize(("aim", "said"), [("declined", "echo_bryony_asks_seventeen"), ("left", "bryony_eighteen_anyway"),
+                                           ("none", "bryony_seventeen_broken")])
 def test_not_kept_she_says_so_on_day_120(aim: str, said: str) -> None:
     done = seventeen(aim)
     results = dict(done.state.results)
     assert done.failures == () and results["bryony_asks_seventeen"] == aim
     assert all(h.ring != "bryony" for h in done.state.wall)
     assert [b for b in LATER if b in results] == [said]
+
+
+def test_a_broken_promise_costs_her_trust_where_letting_her_go_does_not() -> None:
+    assert trust(seventeen("none").state, "bryony") < trust(seventeen("left").state, "bryony")
 
 
 def test_spread_thin_reads_her_keeping() -> None:

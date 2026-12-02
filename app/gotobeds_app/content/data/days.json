@@ -18,7 +18,7 @@
     {"day": 80, "morning": ["nan_undo_gran"], "afternoon": [], "night": [], "source": "design"},
     {"day": 81, "morning": ["echo_jory_knocks", "wat_rings_chestnuts", "wat_rings_spirits", "wat_rings_nothing", "wat_kit_grow", "echo_wat_sedge_rings"], "afternoon": [], "night": [], "source": "design"},
     {"day": 89, "morning": ["echo_wat_kit_grow", "kit_fair_growing", "wat_fair_chestnuts", "wat_fair_spirits", "wat_fair_nothing", "kit_fair_as_was", "bryony_knows_gran_freed", "bryony_offers_sundew", "bryony_asks_seventeen"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "may_fair_quiet", "source": "design"},
-    {"day": 120, "morning": ["ivy_cant_picture", "echo_bryony_asks_seventeen", "bryony_eighteen_anyway", "bryony_seventeen_sundew", "bryony_seventeen_nothing"], "afternoon": ["lettice_offers_cups"], "night": [], "source": "design"},
+    {"day": 120, "morning": ["ivy_cant_picture", "echo_bryony_asks_seventeen", "bryony_eighteen_anyway", "bryony_seventeen_broken", "bryony_seventeen_sundew", "bryony_seventeen_nothing"], "afternoon": ["lettice_offers_cups"], "night": [], "source": "design"},
     {"day": 125, "morning": ["abner_knocks_first", "abner_terms_sundew", "abner_terms_salt", "abner_terms_nothing", "abner_maud_yesterday", "echo_abner_maud_sleep"], "afternoon": ["echo_nan_undo_gran"], "night": [], "source": "design"},
     {"day": 150, "morning": ["wat_teaches_calling", "josiah_wat_coldhythe"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "wat_teaches_calling", "days": 12}, "morning": ["hob_moss"], "afternoon": ["bryony_reed_cuts"], "night": [], "source": "design"},
