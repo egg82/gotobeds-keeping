@@ -26,7 +26,7 @@ def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Mak
     state = Save(make_client).state()
     assert (state["wall"], state["night_work"]) == ([], [])
     assert state["costs"] == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "takes_last_years": False,
-                              "years_after_next": 3, "room_after_next": 6,
+                              "years_after_next": 3, "room_after_next": None,
                               "mornings_slept": 0, "sleep_band": 0, "memories_spent": 0, "next_memory": None,
                               "forgot_ebba": False, "kept_label": None}
     assert state["release_work"] == [] and state["stay_up"] is None

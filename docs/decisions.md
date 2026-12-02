@@ -79,7 +79,9 @@ piece and the fog and light from them, and the turning pages name the season.
 
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
-failure.
+failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
+or trimming. It prices every command by its kind, and each price is set from real play, from the time each command
+was committed, never guessed once play has measured it (owner, on #308).
 
 - **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
 
@@ -250,8 +252,8 @@ bottle, unthreading and forgetting each first appear at the patron beat that fir
 
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
-comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (a dog
-gone into the fen, a lost ring, a voice). Lettice's brother Jory is not one: in the story bible he walks back up out of
+comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (Hob's
+dog, Ivy's ring, Amos's church bell, Josiah's late wife's shawl; "A calling back is a sealed bottle"). Lettice's brother Jory is not one: in the story bible he walks back up out of
 the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).
@@ -274,7 +276,14 @@ unthreading. Fun, most first: bottle, forgetting, diagnosis, threading, unthread
 bottle adds a piece every two or three cases; threading adds one rarely, at a patron's turning point; unthreading stays
 flat, its difficulty coming from structure rather than size, since the story needs it often (Abner four times, Gran,
 Kit, Mother Sedge); forgetting ramps slowly, like threading, and comes back more often than threading
-because it is fun. Only the owner raises a
+because it is fun.
+
+How often each working comes back follows the same ranking (owner, 2026-12-01, on #302): the more fun and the easier
+ones come more often, the less fun or harder ones less often, and the easier ones ramp further. Diagnosis and the bottle
+grow most; threading and the forgetting grow slowly; unthreading stays flat and varies its structure. This sits inside
+what the story allows, and under the ceilings above.
+
+Only the owner raises a
 ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 live charms and are held over
 the ceiling in the same file: her cord marks no charm as one visit's yet, because the split needs a tenth place
 ("A releasing is paid in the morning it sleeps through", below). A held line may only shrink, and comes off when its case is at or
@@ -896,10 +905,12 @@ Nights are the scarce thing; each working's price lands where the player can't i
   as any night, and the walk is the next dawn, an ending of its own (design ruling on #217, "The patron who trusts you
   most picks the ending"). Walking into the marsh from overspending is meant to be a choice the player makes with the
   number in front of them, never a surprise (design ruling on #302), so every other working's price says the years
-  spent once it is paid and how many more like it fit before the one that takes the last years ("After this, 42 years
-  spent. The next working takes your last years."; "After this, 33 years spent. There is room for one more working
-  before the one that takes your last years."). Both figures come from the price rule in the engine, and the
-  simulator holds them to what paying, and the workings after it, then spend.
+  spent once it is paid ("After this, 18 years spent."). Once two or fewer (`ROOM_SHOWN`) more like it fit before the
+  one that takes the last years, it says that too ("There is room for two more workings before the one that takes your
+  last years.", then "one more working", then "The next working takes your last years."); said from the first working,
+  a countdown would turn the cost into a meter to spend down (design ruling on #315). The server decides when the room
+  is said. Both figures come from the price rule in the engine, and the simulator holds them to what paying, and the
+  workings after it, then spend.
 - **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
   works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
   player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30). A stay-up is offered at night, once a night, buying a
@@ -1137,8 +1148,10 @@ which come on a played day's morning after its beats and the Assessor's scenes, 
 day that is, with Ebba's reports and the gauge last among them, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
 one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
 morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
-may name a `villager`, and then rides only on a played day that places a visit or scene of theirs, which is that
-regular's visit; "their first visit after" is the first such day on which the `when` holds.
+may name a `villager`, and then rides only on a played day where a visit or scene of theirs comes, which is that
+regular's visit; "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
+day whose own `when` does not hold, such as an echo of an offer that was not turned down, is no visit, so the regular
+does not walk in to say a sign with nothing else to come for.
 
 - **Hob's milk sours** (`hob_milk_sours`) comes once, when any name is written on the list and his sweet churn
   (`hob_sweet_churn`) was seen. It keys on the `names` reading being past `none` rather than on `one` alone, so a
@@ -1293,7 +1306,7 @@ not. Its field `second_chance_of` names the first offer, and `stands` (`engine/p
 second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
-teaching skips both: Hob is a regular and loses nothing. A declined late offer is echoed by Josiah on day 276.
+teaching skips both, and Ivy's ring and Amos's bell with them (below): regulars lose nothing. A declined late offer is echoed by Josiah on day 276.
 The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
 steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
 
@@ -1331,13 +1344,41 @@ The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, wen
 Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
 `when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
 used the bottle, and a minigame's first use is simple and fully guided; a lapsed First can still be called late, above). Hob is a regular, and regulars offer no terms
-("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call, honey over
-it and salt as the distractor, as in the First, with sundew beneath and the one-step sundew teach. Narrowing waits for
-the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
+("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
+it, as in the First, with sundew beneath and the one-step sundew teach: three items, the second step of the ramp below.
+Narrowing waits for the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
 same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
 in stock, the afternoon's four hours still cover the herb bed, a sleep tea and the asking (2 + 1 + 1 once sleep tea has
 been made before; a shop that never made it still holds the opening valerian, so 2 + 1), and the sundew arrives two
 days before the calling falls due.
+
+After Moss, three regulars bring callings-back of their own (design ruling on #302), each an ask whose one pick owes
+it, due in four days, with no terms, turned down with an echo, and no ending reads its result. A calling back works only on what
+the asker loves, so each asker says so in plain words. The bottle's items rise 3, 3, 4, 4, 5 across the five, against
+its ceiling of 6:
+
+- **Ivy Pask's wedding ring**, day 185 (`ivy_ring`), thrown off the landing stage on the night of her husband's funeral.
+  It comes back as it went in and never tarnishes. Its idea is narrowing: the landing-stage water calls up everything
+  the landing stage took, and a braid of her hair narrows the call to her ring. It teaches that in two guided steps, the
+  water and then the braid, since a teach guides layers from the bottom; then the guide steps back for the honey.
+- **Amos Rook's church bell**, day 215, the afternoon of his pear (`amos_bell`): it fell from the tower into the mere in
+  a flood years ago, and the church has had no voice since. Called back, it rings the same note for ever. Its idea is
+  the mirror: the mere water calls up the bell and the living eels in the mud below the tower, and a mirror turns the
+  living back. It is taught as Ivy's is.
+- **Josiah's late wife's shawl**, day 261 (`josiah_shawl`), the cart day nearest 260, taken into the fen by the wind. Its
+  bottle brings no new idea: sundew beneath, and a thread from the shawl to narrow the call, unguided. It comes back
+  kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
+  never comes into the shop. That is shown here before any ending relies on it. Being kept, it is a ring on the wall
+  like any calling back, held by him. So that the sundew can always reach stock, Bryony stops by that afternoon gated
+  the same way (`bryony_fen_edge`), as she does for Moss, and Josiah's last line names her.
+
+All three key on `wat_teaches_calling` standing `browband_called`, the condition Moss uses, so a First called late by
+day 159 brings them, and a late teaching on day 246 skips the ring and the bell, which come before it, and brings the
+shawl, since `stands` reads the first offer's beat through the second once that has a result.
+
+The guided First stays at three items, though the ruling's ramp starts at two: a two-item, two-layer bottle has two
+orders and one wins, half of every bottle, which the solver's no-shortcut check refuses (`MAX_WIN_SHARE`), and only the
+owner loosens a check. The design doc's "two bottle layers" are the First's layers, which it has.
 
 - **Rejected:** recording what was called back on its own list beside the wall. One state, one representation: a
   called-back thing is kept, and every keeping is a ring.
