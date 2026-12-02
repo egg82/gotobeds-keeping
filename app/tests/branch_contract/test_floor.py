@@ -16,8 +16,8 @@ from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, h
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
 
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
-BRYONY_WAY_DAY = 90
-"""The morning after Bryony offers Ebba's way, the day 89 scene that finishes her way."""
+WAT_WAY_DAY = 152
+"""Two days after Wat's teaching, the day 150 visit that finishes his way."""
 
 
 def test_every_route_names_real_visits_and_states_and_every_ending_has_one():
@@ -65,27 +65,27 @@ def test_a_floor_fails_unheld_and_stale_never_held_and_failing():
 
 
 def test_a_single_point_of_failure_not_held_fails(monkeypatch: pytest.MonkeyPatch):
-    """Bryony's way needs both her first visits for close trust by day 89; one is enough to show it, so the run with the
-    other let go is skipped to stay under the ceiling."""
+    """Wat's way is written at his day-150 teaching and nothing else writes it; one visit is enough to show it, so the
+    other runs are skipped to stay under the ceiling."""
     w = shipped().world()
-    route = next(r for r in load_routes(w) if r.to == "nine_nights")
+    route = next(r for r in load_routes(w) if r.to == "honest_prices")
     def one(world: World, state: State, target: str) -> tuple[str, ...]:
-        return ("bryony_gran_tired",)
+        return ("wat_teaches_calling",)
 
     monkeypatch.setattr(floor, "counting", one)
-    checked = check_floor(shipped(), (route,), {}, frozenset({"way:bryony"}), day=BRYONY_WAY_DAY)
-    assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("bryony_gran_tired", False)]
-    assert [f.violation.detail for f in checked.failures] == ["way:bryony reached by no route with bryony_gran_tired let go"]
+    checked = check_floor(shipped(), (route,), {}, frozenset({"way:wat"}), day=WAT_WAY_DAY)
+    assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("wat_teaches_calling", False)]
+    assert [f.violation.detail for f in checked.failures] == ["way:wat reached by no route with wat_teaches_calling let go"]
 
 
 def test_a_target_no_route_reaches_and_a_held_line_no_longer_checked_both_fail():
     w = shipped().world()
-    route = next(r for r in load_routes(w) if r.to == "nine_nights")
-    unreached = missing(route, "bryony_tom_cough", "diagnosis")
-    checked = check_floor(shipped(), (unreached,), {("way:bryony", "bryony_keep_gran"): 2}, frozenset({"way:bryony"}),
-                          day=BRYONY_WAY_DAY)
+    route = next(r for r in load_routes(w) if r.to == "honest_prices")
+    unreached = missing(route, "wat_teaches_calling", "ask")
+    checked = check_floor(shipped(), (unreached,), {("way:wat", "wat_kit_grow"): 2}, frozenset({"way:wat"}),
+                          day=WAT_WAY_DAY)
     assert sorted(f.violation.detail for f in checked.failures) == [
-        "held way:bryony without bryony_keep_gran (#2) is no longer checked; remove it", "way:bryony reached by no route"]
+        "held way:wat without wat_kit_grow (#2) is no longer checked; remove it", "way:wat reached by no route"]
     assert checked.runs == 1
 
 

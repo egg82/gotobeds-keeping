@@ -276,7 +276,8 @@ checks refuse one unless nothing can move that patron's trust by then. One funct
 move it before the visit's day, and every source feeds it, each counted at its due day: a visit concluding with a reply
 that moves that patron (their own, or one whose reply credits them), and a promise of theirs left owed, lapsing. Terms
 move no trust ("Patrons pay on terms"), so they are not a source. The visit may wait on the band only when that last day
-is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. Wat's offer on
+is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. A reply that
+concludes earns `worth`: 2 for a real problem, 1 for what was asked, or the `trust` the reply sets itself. Wat's offer on
 day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
 calling back, a commission owing its guided First, and otherwise Josiah, in a scene, says Wat is teaching someone in
 Coldhythe.
@@ -685,6 +686,45 @@ target disagree, the content moves, never the floor.
   break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
   in name only.
+
+**A mix's floor is its best play** (design ruling on #260, 2026-12-01). A player who serves both patrons of a mix for the
+most trust reaches it, and still does with any one of their visits let go. Each mix has a route on file whose `best` names
+both its patrons (`best_play`, `floor.py`); the floor plays it, and plays it again with each visit of the pair that it
+served let go, and only that route can save the visit, since another route that happens to qualify is not the player who
+aims for both. A visit the route serves by a keeping (Bryony asking for Gran's) picks the schedule, so letting it go is
+another route, not a miss. The mix is Boots that fit too, whose top patron is Wat, the one finished way, so Bryony may
+stand above him.
+
+What it took, in each patron's best play and with the worst single visit let go:
+
+| Patron | Best play | One visit let go |
+|---|---|---|
+| Wat | 7 to 8 | 5 to 8 |
+| Bryony | 4 to 8 | 2 to 4 (6 for her day-1 visit) |
+
+Abner (10, 6) and Lettice (8, 6) are unchanged; their numbers are what the pair's rule is measured against.
+
+- **A real problem can be worth more than two.** A reply may set `trust` (3 or more, only beside `real_problem`;
+  `worth`, `standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
+  Bryony's sleep tea and her told no are worth 4 each, so her two visits reach Lettice's 8, and Wat's release of Kit and
+  the easy end are worth 3, so his four reach 8. His 8 is a ceiling, not a start: with Abner's `abner_maud_years` let go
+  Abner stands at 6, and 8 is the most Wat may have against that. Anything more he is given must be a way back, never
+  more points.
+- **A way back is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
+  for her coat, and worth what the missed one was: Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, when
+  her day-1 visit was not met), Wat's almswoman (`wat_almswoman_chest`, day 59, when he went unanswered about
+  Mother Sedge's rings) and Kit's supper (`wat_kit_supper`, day 66, when he went unanswered about Kit's ring). Wat's
+  third visit already had one in `wat_kit_cough`, which now pays what the release does. Each is a real problem told
+  plainly, so it adds no keeping and, since it is not on the path of anyone who met the visit it replaces, it is not one
+  more single point of failure in Everyone else is all right.
+- **Rejected:** more visits that always come. Each would be another real problem Everyone else is all right needs met.
+- **Rejected:** a way back that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
+  expected visitors change under the player who was shown them, and the supply check fails.
+- **Rejected:** a term that moves trust. A missed visit takes its term with it, so it raises the ceiling and not the
+  floor, and terms stay out of trust ("Patrons pay on terms").
+
+Left: Bryony's day-4 visit, let go, leaves her at 4, short of Lettice in Led home (held under #267) until it has a way
+back too.
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
   patron back, the reverse of the design (ruling on #111, for #258).
 
