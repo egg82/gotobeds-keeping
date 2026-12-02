@@ -1,0 +1,296 @@
+{
+ "save": 1,
+ "commands": [
+  {
+   "position": 0,
+   "kind": "name",
+   "committed_at": "2026-12-02T05:27:42.012731+00:00"
+  },
+  {
+   "position": 1,
+   "kind": "serve",
+   "committed_at": "2026-12-02T05:28:08.928196+00:00"
+  }
+ ],
+ "log": [
+  "ts=2026-12-02T05:27:39.498Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 panel=opening",
+  "ts=2026-12-02T05:27:50.608Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=11.1 line=bryony_asks_for_gran seconds=8.6",
+  "ts=2026-12-02T05:27:51.540Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.9 line=bryony_yawns seconds=0.9",
+  "ts=2026-12-02T05:27:52.474Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.9 line=bryony_asks_again seconds=0.9",
+  "ts=2026-12-02T05:27:53.409Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 since=0.9 panel=grimoire",
+  "ts=2026-12-02T05:27:58.760Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 since=5.4 panel=calendar",
+  "ts=2026-12-02T05:28:01.109Z level=info logger=gotobeds.page event=page.event kind=minigame_open save=1 since=2.4 minigame=diagnosis case=bryony_gran_tired",
+  "ts=2026-12-02T05:28:03.647Z level=info logger=gotobeds.page event=page.event kind=refused save=1 since=2.5 target=mark:gran_opinions:yes",
+  "ts=2026-12-02T05:28:04.391Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=0.7 piece=mark:bryony_yawning:yes",
+  "ts=2026-12-02T05:28:05.524Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=mark:gran_opinions:yes",
+  "ts=2026-12-02T05:28:06.657Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=condition:bryony_sleepless",
+  "ts=2026-12-02T05:28:07.791Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=remedy:sleep_tea",
+  "ts=2026-12-02T05:28:12.108Z level=info logger=gotobeds.page event=page.event kind=minigame_close save=1 since=4.3 minigame=diagnosis case=bryony_gran_tired seconds=11.0",
+  "ts=2026-12-02T05:28:12.108Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.0 line=bryony_gran_sharp seconds=19.6",
+  "ts=2026-12-02T05:28:13.684Z level=info logger=gotobeds.page event=page.event kind=leave save=1 since=1.6 screen=counter"
+ ],
+ "loki": {
+  "status": "success",
+  "data": {
+   "resultType": "streams",
+   "result": [
+    {
+     "stream": {
+      "app": "gotobeds",
+      "container": "api",
+      "detected_level": "info",
+      "namespace": "gotobeds",
+      "service_name": "gotobeds",
+      "stream": "stdout"
+     },
+     "values": [
+      [
+       "1796189259497999872",
+       "ts=2026-12-02T05:27:39.498Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 panel=opening"
+      ],
+      [
+       "1796189270608000000",
+       "ts=2026-12-02T05:27:50.608Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=11.1 line=bryony_asks_for_gran seconds=8.6"
+      ],
+      [
+       "1796189271540000000",
+       "ts=2026-12-02T05:27:51.540Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.9 line=bryony_yawns seconds=0.9"
+      ],
+      [
+       "1796189272473999872",
+       "ts=2026-12-02T05:27:52.474Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.9 line=bryony_asks_again seconds=0.9"
+      ],
+      [
+       "1796189273408999936",
+       "ts=2026-12-02T05:27:53.409Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 since=0.9 panel=grimoire"
+      ],
+      [
+       "1796189278760000000",
+       "ts=2026-12-02T05:27:58.760Z level=info logger=gotobeds.page event=page.event kind=panel_open save=1 since=5.4 panel=calendar"
+      ],
+      [
+       "1796189281108999936",
+       "ts=2026-12-02T05:28:01.109Z level=info logger=gotobeds.page event=page.event kind=minigame_open save=1 since=2.4 minigame=diagnosis case=bryony_gran_tired"
+      ],
+      [
+       "1796189283647000064",
+       "ts=2026-12-02T05:28:03.647Z level=info logger=gotobeds.page event=page.event kind=refused save=1 since=2.5 target=mark:gran_opinions:yes"
+      ],
+      [
+       "1796189284391000064",
+       "ts=2026-12-02T05:28:04.391Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=0.7 piece=mark:bryony_yawning:yes"
+      ],
+      [
+       "1796189285524000000",
+       "ts=2026-12-02T05:28:05.524Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=mark:gran_opinions:yes"
+      ],
+      [
+       "1796189286657000192",
+       "ts=2026-12-02T05:28:06.657Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=condition:bryony_sleepless"
+      ],
+      [
+       "1796189287790999808",
+       "ts=2026-12-02T05:28:07.791Z level=info logger=gotobeds.page event=page.event kind=step_add save=1 since=1.1 piece=remedy:sleep_tea"
+      ],
+      [
+       "1796189292108000000",
+       "ts=2026-12-02T05:28:12.108Z level=info logger=gotobeds.page event=page.event kind=minigame_close save=1 since=4.3 minigame=diagnosis case=bryony_gran_tired seconds=11.0"
+      ],
+      [
+       "1796189292108000000",
+       "ts=2026-12-02T05:28:12.108Z level=info logger=gotobeds.page event=page.event kind=dwell save=1 since=0.0 line=bryony_gran_sharp seconds=19.6"
+      ],
+      [
+       "1796189293684000000",
+       "ts=2026-12-02T05:28:13.684Z level=info logger=gotobeds.page event=page.event kind=leave save=1 since=1.6 screen=counter"
+      ]
+     ]
+    }
+   ],
+   "stats": {
+    "summary": {
+     "bytesProcessedPerSecond": 915552,
+     "linesProcessedPerSecond": 6895,
+     "totalBytesProcessed": 7834,
+     "totalLinesProcessed": 59,
+     "execTime": 0.008557,
+     "queueTime": 0.059726,
+     "subqueries": 0,
+     "totalEntriesReturned": 15,
+     "splits": 25,
+     "shards": 25,
+     "totalPostFilterLines": 15,
+     "totalStructuredMetadataBytesProcessed": 472
+    },
+    "querier": {
+     "store": {
+      "totalChunksRef": 0,
+      "totalChunksDownloaded": 0,
+      "chunksDownloadTime": 0,
+      "queryReferencedStructuredMetadata": false,
+      "queryUsedV2Engine": false,
+      "chunk": {
+       "headChunkBytes": 0,
+       "headChunkLines": 0,
+       "decompressedBytes": 0,
+       "decompressedLines": 0,
+       "compressedBytes": 0,
+       "totalDuplicates": 0,
+       "postFilterLines": 0,
+       "headChunkStructuredMetadataBytes": 0,
+       "decompressedStructuredMetadataBytes": 0
+      },
+      "chunkRefsFetchTime": 560487,
+      "congestionControlLatency": 0,
+      "pipelineWrapperFilteredLines": 0,
+      "dataobj": {
+       "prePredicateDecompressedRows": 0,
+       "prePredicateDecompressedBytes": 0,
+       "prePredicateDecompressedStructuredMetadataBytes": 0,
+       "postPredicateRows": 0,
+       "postPredicateDecompressedBytes": 0,
+       "postPredicateStructuredMetadataBytes": 0,
+       "postFilterRows": 0,
+       "pagesScanned": 0,
+       "pagesDownloaded": 0,
+       "pagesDownloadedBytes": 0,
+       "pageBatches": 0,
+       "totalRowsAvailable": 0,
+       "totalPageDownloadTime": 0
+      }
+     }
+    },
+    "ingester": {
+     "totalReached": 4,
+     "totalChunksMatched": 1,
+     "totalBatches": 5,
+     "totalLinesSent": 15,
+     "store": {
+      "totalChunksRef": 0,
+      "totalChunksDownloaded": 0,
+      "chunksDownloadTime": 0,
+      "queryReferencedStructuredMetadata": false,
+      "queryUsedV2Engine": false,
+      "chunk": {
+       "headChunkBytes": 7834,
+       "headChunkLines": 59,
+       "decompressedBytes": 0,
+       "decompressedLines": 0,
+       "compressedBytes": 0,
+       "totalDuplicates": 0,
+       "postFilterLines": 15,
+       "headChunkStructuredMetadataBytes": 472,
+       "decompressedStructuredMetadataBytes": 0
+      },
+      "chunkRefsFetchTime": 120040,
+      "congestionControlLatency": 0,
+      "pipelineWrapperFilteredLines": 0,
+      "dataobj": {
+       "prePredicateDecompressedRows": 0,
+       "prePredicateDecompressedBytes": 0,
+       "prePredicateDecompressedStructuredMetadataBytes": 0,
+       "postPredicateRows": 0,
+       "postPredicateDecompressedBytes": 0,
+       "postPredicateStructuredMetadataBytes": 0,
+       "postFilterRows": 0,
+       "pagesScanned": 0,
+       "pagesDownloaded": 0,
+       "pagesDownloadedBytes": 0,
+       "pageBatches": 0,
+       "totalRowsAvailable": 0,
+       "totalPageDownloadTime": 0
+      }
+     }
+    },
+    "cache": {
+     "chunk": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "index": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "result": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "statsResult": {
+      "entriesFound": 0,
+      "entriesRequested": 25,
+      "entriesStored": 25,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 50,
+      "downloadTime": 119319,
+      "queryLengthServed": 0
+     },
+     "volumeResult": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "seriesResult": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "labelResult": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     },
+     "instantMetricResult": {
+      "entriesFound": 0,
+      "entriesRequested": 0,
+      "entriesStored": 0,
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "requests": 0,
+      "downloadTime": 0,
+      "queryLengthServed": 0
+     }
+    },
+    "index": {
+     "totalChunks": 0,
+     "postFilterChunks": 0,
+     "shardsDuration": 0,
+     "usedBloomFilters": false
+    }
+   }
+  }
+ }
+}
