@@ -60,7 +60,7 @@
    scale, about the post's height, as the mock-up draws her. */
 .view .figure {
   --fs: max(1, round(var(--s) * var(--vk) * .4));
-  position: absolute; translate: -50% -100%; filter: brightness(.12) opacity(.72);
+  position: absolute; translate: -50% -100%; filter: brightness(0) invert(.12);
   left: calc(50% - (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px + var(--n) * 17 * var(--fs) * 1px);
   top: calc(100% - (var(--b) * var(--vk) - 7 * var(--fs)) * 1px);
 }

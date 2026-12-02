@@ -6,7 +6,8 @@ that serves both its patrons for the most trust reaches it, and with any one of 
 mix does not hang on a schedule the player might not play. Which visits count depends on what reaches the target:
 
 - a patron's way, a patron's ending or a mix: the visits of its patrons, or credited to one of them;
-- Everyone else is all right: every visit that can meet a patron's fate (`fates` on its row; `engine/endings/fixed.py`);
+- Everyone else is all right: every visit whose result writes a list entry that meets a patron's fate (`fate_visits`;
+  `engine/endings/fixed.py`);
 - The shop: none, since it is reached by leaving work undone;
 - an ending marked `exempt` (Spread thin, the marsh): none. A route on file still reaches it, but it owes no second
   route, since nobody aims for it.
@@ -25,6 +26,7 @@ from pathlib import Path
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece, standing
+from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..run import Failure, Run, play
 from ..violation import ROUTE_FLOOR, Violation
@@ -102,8 +104,25 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
     if row is None or row.kind in ("patron", "mix"):
         return bool(credited & patrons)
     if row.kind == "everyone_else":
-        return any(w.beat == visit.id for fate in row.fates for w in fate.met)
+        return visit.id in fate_visits(world, row)
     return False
+
+
+def fate_visits(world: World, row: EndingType) -> frozenset[str]:
+    """The visits whose result a list entry meeting one of `row`'s fates reads: the beat its `learned` names, or, for a
+    scene, the visits that scene's `when` waits on, up the chain."""
+    found: set[str] = set()
+    seen: set[str] = set()
+    queue = [w for fate in row.fates for w in fate_routes(world, fate.patron)]
+    while queue:
+        for c in queue.pop().conditions:
+            beat = c.beat or ""
+            if beat in world.content.visit_by_id:
+                found.add(beat)
+            elif beat not in seen and (scene := world.content.scene_by_id.get(beat)) is not None and scene.when:
+                seen.add(beat)
+                queue.append(scene.when)
+    return frozenset(found)
 
 
 def _row(world: World, target: str) -> EndingType | None:

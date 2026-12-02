@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from gotobeds_app.engine import LIGHT_MOST, Open, ending, payments, promises_kept
-from tests.ending_contract.build import on, world
+from tests.ending_contract.build import on, world, written
 
 W = world()
 
@@ -47,7 +47,7 @@ def test_the_shop_has_more_customers_the_more_promises_were_kept():
 def test_a_fate_met_by_a_releasing_counts_and_one_left_does_not():
     base = on(workings=("releasing",), trust={"a": 4}, finished={"a": 1})
     def picked(*results: tuple[str, str]) -> str:
-        reached = ending(replace(base, results=results), W)
+        reached = ending(written(replace(base, results=results)), W)
         assert reached is not None
         return reached.id
     gran = ("r_gran", "gran_free")
@@ -56,5 +56,6 @@ def test_a_fate_met_by_a_releasing_counts_and_one_left_does_not():
     assert picked(("a_ill", "cured"), gran) == "all_right", "a regular's visit credited to a patron counts"
     assert picked(("a_ill", "cured"), ("r_gran", "none")) == "a_own"
     assert picked(("a_ill", "cured"), gran, ("r_cold", "none")) == "all_right", "a regular's own problem is no patron's fate"
-    pinned = ending(replace(base, results=(gran,), ledger=(Open("a_ill", 12),)), W)
+    assert picked(("a_ill", "asked"), gran) == "a_own", "a name the fate leaves out does not meet it"
+    pinned = ending(written(replace(base, results=(gran,), ledger=(Open("a_ill", 12),))), W)
     assert pinned is not None and pinned.id == "a_own", "still pinned: not met"

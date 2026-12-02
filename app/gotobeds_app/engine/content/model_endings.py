@@ -17,12 +17,12 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           "fiction"?: [one of FICTIONS, ...] (what is true in the ending's world that more than one ending can share,
           for a `when` on `fiction`), "figures": [figure, ...] (required: who stands on the causeway in this ending's
           fiction once it is fixed; empty when Ebba stays where the gauge left her and no one else is out there),
-          "fates": [fate, ...] (Everyone else is all right only, and required there: one per patron whose fate its
-          scenes show), "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
+          "fates": [fate, ...] (Everyone else is all right only, and required there: one per patron whose fate it
+          needs met), "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
           readout: `sim/story/reach.py`; null for no target), "exempt"?: true (nobody aims for it, it is the price of
           what the player did: the route floor owes it no second route and it carries no `reach`), "source"}
-fate:    {"patron": villager id, "met": [`when` on one beat, ...] (the results that leave this patron's fate met: any one
-          standing so meets it, so each is a visit that can)}
+fate:    {"patron": villager id, "not_by"?: [grimoire entry id, ...] (entries that write this patron's name on Ebba's
+          list without meeting this fate; any other of their list entries written meets it, `endings/fixed.py`)}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
           fixed, for an ending that falls on no fixed day), "post": int >= 0 (the causeway post; 0 is the back step)
           or null (off the causeway: indoors, or gone from it)}
@@ -67,9 +67,11 @@ class Stand:
 
 @dataclass(frozen=True)
 class Fate:
-    """A patron's fate in Everyone else is all right: met while any one of `met` stands (a `when` on one beat)."""
+    """A patron's fate in Everyone else is all right: met once any entry that writes their name on Ebba's list is written,
+    apart from those in `not_by` (`endings/fixed.py`)."""
     patron: str
-    met: tuple[When, ...]
+    not_by: tuple[str, ...] = ()
+    """List entries about this patron that write the name for every other reader but do not meet this fate."""
 
 
 @dataclass(frozen=True)

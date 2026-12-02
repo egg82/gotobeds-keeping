@@ -10,10 +10,13 @@ from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, When, apply,
-    call_work, counter, holds, when_of,
+    call_work, counter, holds, release_work, when_of,
 )
+from gotobeds_app.content.unthreadings import hanging
+from gotobeds_app.engine.endings.fixed import fate_written
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.engine.standing.ways import reach
+from gotobeds_app.minigames.ring import unthread
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -231,3 +234,42 @@ def test_each_way_of_breaking_one_is_named() -> None:
     assert broken(unannounced=False) == [(f"{at}.unannounced", "second_chance_unannounced")]
     assert broken(when=waiting("unmet", "left", "owed")) == [(f"{at}.when", "second_chance_when")]
     assert broken(when=waiting()) == [(f"{at}.when", "second_chance_when")]
+
+GROW, GROW_AGAIN, FAIR = "wat_kit_grow", "wat_kit_again", 89
+"""Wat 3's make-up (#310): on the May fair's morning, after Kit has run past in last year's boots, Wat asks again when Wat
+3 was let go or answered with a remedy, never after a refusal; releasing Kit then lets him grow and writes Wat's name."""
+
+
+def test_it_comes_on_the_fair_morning_after_kit_runs_past_only_when_wat_3_was_missed():
+    for result, comes in (("none", True), ("wat_tonic", True), ("wat_settled", True), ("kit_grows", False),
+                          ("declined", False)):
+        seen = beats_at_counter(morning(FAIR, results=((GROW, result),)))
+        assert (GROW_AGAIN in seen) == comes, result
+        if comes:
+            assert seen.index("kit_fair_as_was") < seen.index(GROW_AGAIN), "Wat comes in after Kit runs past"
+
+
+def test_releasing_kit_then_lets_him_grow_writes_wat_s_name_and_keeps_the_cough_away():
+    state = morning(FAIR, results=((GROW, "none"),))
+    while counter(state, WORLD) != GROW_AGAIN:
+        state = apply(state, Next(), WORLD)
+    state = apply(state, Choose(GROW_AGAIN, GROW_AGAIN), WORLD)
+    assert [o.releases for o in state.ledger] == ["kit_whole"] and stands(state, WORLD, GROW) == "owed"
+    state = replace(state, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], beat=0)
+    [work] = [w for w in release_work(state, WORLD) if w.refused is None]
+    case = hanging(LIB.unthreadings[work.release].case, work.off, work.settled)
+    state = apply(state, Unthread(work.visit, unthread.winners(case)[0]), WORLD)
+    assert stands(state, WORLD, GROW) == "kit_grows" and fate_written(state, WORLD, "wat") == ("list_wat_grows",)
+    assert not holds(state, WORLD, when_of(WORLD, "wat_kit_cough"))
+
+
+def test_left_it_stands_as_left_and_kit_s_cough_still_comes():
+    state = morning(246, results=((GROW, "none"), (GROW_AGAIN, "left")))
+    assert stands(state, WORLD, GROW) == "left" and holds(state, WORLD, when_of(WORLD, "wat_kit_cough"))
+
+
+def test_turned_down_it_is_echoed_in_the_next_chapter():
+    seen = beats_at_counter(morning(120, results=((GROW, "none"), (GROW_AGAIN, "declined"))))
+    assert "echo_wat_kit_again" in seen
+    assert "echo_wat_kit_again" not in beats_at_counter(morning(120, results=((GROW, "none"), (GROW_AGAIN, "left"))))
+

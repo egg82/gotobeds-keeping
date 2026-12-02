@@ -1,5 +1,6 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
-is coming to the counter and the player could do nothing in it: no recipe `Make` would accept, no owed remedy held to
+is coming to the counter and the player could do nothing in it: no recipe `Make` would accept that makes something (a
+kept input makes nothing, `make.stopped`, so it never holds a slot), no owed remedy held to
 hand over, no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
 day or for one that comes with a calendar event).
@@ -17,7 +18,7 @@ from ..back_room.release import release_work
 from ..back_room.renewal import renewals
 from ..day import Slot
 from ..endings.after import frozen
-from ..make import makeable
+from ..make import makeable, stopped
 from ..state import State
 from ..counter.order import counter
 from ..supply.source import stops
@@ -29,7 +30,7 @@ def is_empty(state: State, world: World) -> bool:
         return False
     if any((o.owes is not None and state.held(o.owes) > 0) or not o.promised for o in state.ledger):
         return False
-    if makeable(state, world) or stops(state, world):
+    if any(not stopped(world, r) for r in makeable(state, world)) or stops(state, world):
         return False
     work = (*night_work(state, world), *renewals(state, world), *release_work(state, world), *call_work(state, world),
             *forget_work(state, world))

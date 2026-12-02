@@ -7,6 +7,7 @@ from ..content.ceilings import Spread
 from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
+from .branches.reached import carried
 from .policies import Measured
 from .readout import RUN_HOURS
 from .run import Failure, Run
@@ -36,6 +37,13 @@ def print_branch(branch: Branch) -> None:
     logs.info(LOG, "sim.branch", beat=branch.beat, state=branch.state, came=branch.came, final_day=branch.run.state.day,
               commands=len(branch.run.log), violations=len(branch.failures))
     for failure in branch.failures:
+        print_failure(failure)
+
+
+def print_reached(world: World, runs: int, unreached: tuple[Failure, ...]) -> None:
+    logs.info(LOG, "sim.reached", visits=len(world.content.visits), cases=sum(len(carried(v)) for v in world.content.visits),
+              runs=runs, violations=len(unreached))
+    for failure in unreached:
         print_failure(failure)
 
 

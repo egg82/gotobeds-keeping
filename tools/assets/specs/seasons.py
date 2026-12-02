@@ -1,6 +1,6 @@
 """The window's fen props in the seasons' own colours (cut from the Four Seasons terrain pack, which lays its outdoor
 sheet out as Hometown does, so the boxes are `scenery.FEN`'s), the winter conifer that stands for the tree, and the
-sill pieces a season sets on the window's ledge. The thaw has no sheet of its own and uses the plain props."""
+sill pieces a season sets on the window's ledge (winter sets none). The thaw has no sheet of its own and uses the plain props."""
 from ..model import Cut, from_sheet
 from ..sheets import FOUR_SEASONS_OUTSIDE, TF_WINTER_TILES
 from .scenery import FEN
@@ -10,7 +10,6 @@ SHEETS = {"winter": FOUR_SEASONS_OUTSIDE.format("winter"), "green": FOUR_SEASONS
 
 # Sill pieces: (season, id, sheet, box). Boxes are generous; the cut trims to the opaque pixels.
 SILL: list[tuple[str, str, str, tuple[int, int, int, int]]] = [
-    ("winter", "sill_winter", SHEETS["winter"], (193, 195, 13, 13)),
     ("thaw", "sill_thaw", SHEETS["green"], (68, 102, 10, 8)),
     ("green", "sill_green", SHEETS["green"], (97, 96, 12, 14)),
     ("harvest", "sill_harvest", SHEETS["harvest"], (66, 224, 13, 14)),

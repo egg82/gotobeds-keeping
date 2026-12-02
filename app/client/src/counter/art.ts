@@ -20,7 +20,7 @@ export const SIZE: Record<string, readonly [number, number]> = {
   'scenery/fen_tree_winter': [26, 29], 'scenery/fen_tuft_a_winter': [9, 12], 'scenery/fen_tuft_b_winter': [13, 14],
   'scenery/fen_tuft_a_green': [8, 7], 'scenery/fen_tuft_b_green': [12, 11],
   'scenery/fen_tuft_a_harvest': [9, 14], 'scenery/fen_tuft_b_harvest': [15, 14], 'scenery/fen_tree_green': [14, 27],
-  'scenery/fen_tree_harvest': [14, 27], 'scenery/sill_winter': [13, 11], 'scenery/sill_thaw': [9, 8],
+  'scenery/fen_tree_harvest': [14, 27], 'scenery/sill_thaw': [9, 8],
   'scenery/sill_green': [12, 10], 'scenery/sill_harvest': [11, 10],
   ...Object.fromEntries(['winter', 'green', 'harvest'].flatMap((s) => [
     [`scenery/fen_stump_a_${s}`, [14, 14]], [`scenery/fen_stump_b_${s}`, [16, 13]],
