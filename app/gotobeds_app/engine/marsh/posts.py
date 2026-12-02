@@ -3,9 +3,10 @@
 
 FAR_POST = 7
 BACK_STEP = 0
-WORKINGS_PER_POST = 2
-"""A placeholder under #64. The target: a player who says yes to every patron reaches the back step around when the
-years run out, while one patron's way (four to six keepings and callings back, their renewals and a forgetting) leaves
-her partway up the causeway."""
+WORKINGS_TO_POST = (1, 3, 4, 5, 6, 8, 9)
+"""The workings, counted together, at which she reaches posts 6 down to the back step. The last is the count the
+yes-to-every-patron policy ends on; the rest are spaced evenly below it. A placeholder under #64. The simulator keeps
+the target true (`sim/story/pace.py`): a player who says yes to every patron reaches the back step around when the
+years run out, while one patron's way leaves her partway up the causeway."""
 STAYS_AWAY = frozenset({"releasing"})
 """Kinds of working on `State.workings` that never bring her nearer; every other kind does."""

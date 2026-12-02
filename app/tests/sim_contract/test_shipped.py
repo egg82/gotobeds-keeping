@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
-from gotobeds_app.sim.branches.check import FIGURE_UNSTEERED, RIDING_UNSTEERED
+from gotobeds_app.sim.branches.check import RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
@@ -132,11 +132,11 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    """The reports of Ebba's post and the regulars' riding signs go unchecked, named once a branch check that meets them
+    """The riding scenes, Ebba's reports and the regulars' signs, go unchecked, named once a branch check that meets them
     runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
     forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
     beats waiting on an ending nightly (`sim/scenes/`)."""
-    assert set(NOT_CHECKED) <= {FIGURE_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
+    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 
@@ -168,6 +168,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return Climbed((), ())
 
     monkeypatch.setattr(sim_main, "check_assessor", no_climb)
+    monkeypatch.setattr(sim_main, "pace_failures", lambda lib: ((), ()))  # its own tests: sim_contract/test_policies.py
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out

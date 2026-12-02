@@ -4,7 +4,7 @@ shows her now; and when a report of where she is is due, for the scenes that say
 
 Posts are counted from the shop outward: she stands at `FAR_POST`, the furthest the window draws, until the forbidden
 work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays. Every working but a releasing counts
-(a kind added later counts too), `WORKINGS_PER_POST` to a post, from the nights before the day, so she moves only
+(a kind added later counts too), `WORKINGS_TO_POST` of them to reach each post, from the nights before the day, so she moves only
 overnight and is never seen moving. The window shows her on a clear day (the calendar lists no weather) in a daylight
 slot, unless she is at the back step, which the window cannot see.
 
@@ -22,12 +22,15 @@ post on a played day unless the window shows her there today or did on a played 
 once, and not while she is wary. The gauge scene rides after them and names every post, so it is only ever told on a
 morning she has come nearer."""
 
+from bisect import bisect_right
+
 from ..day import Slot
 from ..endings.after import frozen
 from ..content import Stand
 from ..state import State
 from ..world import World
-from .posts import BACK_STEP, FAR_POST, STAYS_AWAY, WORKINGS_PER_POST
+from .posts import BACK_STEP, FAR_POST, STAYS_AWAY, WORKINGS_TO_POST
+
 
 def _nights(state: State, day: int) -> list[int]:
     """The nights, before `day`, of every working that brings her nearer, in order."""
@@ -36,20 +39,20 @@ def _nights(state: State, day: int) -> list[int]:
 
 def arrival_day(state: State) -> int | None:
     """The first day she stands at the back step, once the workings so far bring her there; None before."""
-    needed = (FAR_POST - BACK_STEP) * WORKINGS_PER_POST
+    needed = WORKINGS_TO_POST[-1]
     nights = [d for d, kind in state.workings if kind not in STAYS_AWAY]
     return None if len(nights) < needed else nights[needed - 1] + 1
 
 
 def post_on(state: State, day: int) -> int:
     """The post she stands at on `day`, from the workings so far."""
-    return max(BACK_STEP, FAR_POST - len(_nights(state, day)) // WORKINGS_PER_POST)
+    return FAR_POST - bisect_right(WORKINGS_TO_POST, len(_nights(state, day)))
 
 
 def _reached(state: State, day: int) -> int:
     """The first day she stood where she stands on `day`; 1 while she is still at `FAR_POST`."""
-    needed = (FAR_POST - post_on(state, day)) * WORKINGS_PER_POST
-    return 1 if needed == 0 else _nights(state, day)[needed - 1] + 1
+    nearer = FAR_POST - post_on(state, day)
+    return 1 if nearer == 0 else _nights(state, day)[WORKINGS_TO_POST[nearer - 1] - 1] + 1
 
 
 def stands_at(state: State, world: World, day: int) -> int | None:

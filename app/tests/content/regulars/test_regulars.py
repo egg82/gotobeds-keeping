@@ -50,8 +50,8 @@ def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear
 
 
 SEEN = ("hob_sweet_churn", "seen")
-AT_STEP = tuple((d, "keeping") for d in range(100, 114))
-"""Fourteen keepings, the last on the night of day 113: Ebba stands at the back step from day 114."""
+AT_STEP = tuple((d, "keeping") for d in range(100, 100 + engine.WORKINGS_TO_POST[-1]))
+"""Just the keepings that bring her to the back step, from day 100 on: she stands there from the day after the last."""
 NAME = (("list_lettice", 60),)
 BASKET = (("bryony_asks_seventeen", "left"),)
 """Bryony let go at her day-89 ask, so she brings the basket on day 120 (`bryony_eighteen_anyway`)."""

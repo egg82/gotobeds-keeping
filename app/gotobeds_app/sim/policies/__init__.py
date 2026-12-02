@@ -16,7 +16,9 @@ policy: {"name": text,
          let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case),
          "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
          waiting), "light"?: true (the endings' `light_reach` is held against its runs),
-         "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims}
+         "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims,
+         "ebba"?: "back_step" or "partway" (where its runs leave Ebba's figure; `story/pace.py` fails the sweep when they
+                  do not)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every

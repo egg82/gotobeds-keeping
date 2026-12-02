@@ -11,6 +11,7 @@ from ..players import PLAYERS
 
 POLICIES_FILE = Path(__file__).with_name("policies.json")
 SERVES = ("trust", "real_problems", "workings")
+EBBA = ("back_step", "partway")
 AIMED = ("trust", "real_problems")
 """What `serves` takes an ending kind to aim at; `"workings"` aims at none."""
 
@@ -37,6 +38,8 @@ class Policy:
     """Its runs are the ones the endings' `light_reach` is held against."""
     player: str | None = None
     """A seeded player of `players.PLAYERS` that plays it unsteered."""
+    ebba: str | None = None
+    """Where its runs leave Ebba's figure, held by `story/pace.py`: `"back_step"` or `"partway"` (post 6 to 2)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -53,9 +56,11 @@ def _policy(data: dict[str, Any]) -> Policy:
         raise ValueError(f"policy {data['name']}: aims_at and serves {' or '.join(AIMED)} come together")
     if data.get("player") is not None and data["player"] not in PLAYERS:
         raise ValueError(f"policy {data['name']}: no player {data['player']}")
+    if data.get("ebba") is not None and data["ebba"] not in EBBA:
+        raise ValueError(f"policy {data['name']}: ebba {data['ebba']} is not one of {EBBA}")
     return Policy(str(data["name"]), data.get("aims_at"), data.get("serves"), _chance(data, "miss"),
                   _chance(data, "neglect"), _chance(data, "diagnosis_error"), bool(data.get("harmless", False)),
-                  bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"))
+                  bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

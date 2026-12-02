@@ -153,8 +153,8 @@ def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_h
 
 
 def test_handing_over_the_sleep_tea_during_ebbas_report_brings_his_offer_after_it_and_the_report_once() -> None:
-    reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (46, "keeping"), (125, "releasing"),
-                (176, "releasing"), (240, "keeping"))  # the seed 1 run's workings: her fifth post's report is due
+    reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (125, "releasing"),
+                (176, "releasing"), (240, "keeping"))  # three keepings bring her to the fifth post: its report is due
     start = morning(246, trust=(("bryony", 4),), results=(("wat_kit_grow", "wat_tonic"),), workings=reported,
                     wall=(KIT,), stock=(("sleep_tea", 1),))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")

@@ -26,15 +26,11 @@ from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
 SEED = 1
-FIGURE_UNSTEERED = "branch_reachable_figure"
-"""Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
-along (`marsh/figure.py`) are reached only as far as the steered and seeded players' workings bring her (post 3 in the
-sweep). The back step is out of every run's reach while `WORKINGS_PER_POST` is 2: it takes 14 workings that are not
-releasings, and the years allow 7 before the one that walks into the marsh, with 5 forgettings beside them."""
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
 they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each).
-The scenes on the back step (`ebba_post_0`, `ebba_at_step`, each `*_comes_by_front`) wait on Ebba's pace (#374)."""
+The scenes on the back step (`ebba_post_0`, `ebba_at_step`, each `*_comes_by_front`) come only where a run reaches the
+step before its years run out: the yes-to-every-patron run reaches it the day they do (`sim/story/pace.py`)."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 """Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet and that first
 offer's `when` is not on trust alone: a run holds trust short of it on its day (`trust.short_aims`), and nothing else."""
@@ -163,9 +159,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     judges: list[Callable[[Run], Branch]] = []
     if world.content.days.riding:
         NOT_CHECKED[RIDING_UNSTEERED] = ("no steered run aims at a riding scene's name or post; they ride along unchecked, "
-                                         "and those on the back step wait on Ebba's pace (#374)")
-    if world.content.figure is not None:
-        NOT_CHECKED[FIGURE_UNSTEERED] = "no steered run brings Ebba up the causeway; her nearer posts' reports ride along unchecked"
+                                         "and the yes-to-every-patron run reaches the back step as its years run out")
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue

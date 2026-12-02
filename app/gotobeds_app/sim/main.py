@@ -12,8 +12,9 @@ from .branches import check_branches, check_floor, check_names, check_reached, c
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_named, print_not_checked,
-                     print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes)
+                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes)
 from .run import Failure, Run, play
+from .story.pace import pace_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
@@ -33,7 +34,7 @@ def plain_pools(library: Library) -> dict[str, int]:
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette repeats,
     and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes; then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
+    it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
     scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
     target = days if days is not None else target_day(library)
     world = library.world()
@@ -54,6 +55,10 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         print_branch(branch)
         failures += branch.failures
         steered.append(branch.run)
+    paced, pace = pace_failures(library)
+    for run in paced:
+        print_pace(run)
+    failures += pace
     for named in check_names(library):
         print_named(named)
         failures += named.failures
