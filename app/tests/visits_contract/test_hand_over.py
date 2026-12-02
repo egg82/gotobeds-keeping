@@ -79,7 +79,7 @@ def test_hand_over_works_in_a_closed_slot() -> None:
     w = s.world(((1, b.day_of(["d_three"])),))
     state = apply(b.owing(new_game(1, w), w, CURED, "tea"), WaitFor("wed"), w)
     assert (state.day, state.hours_left) == (3, 0)
-    assert apply(state, HandOver("d_three"), w).results == (("d_three", "cured_a"),)
+    assert apply(state, HandOver("d_three"), w).results == (("d_three", "cured_a"), ("r_d_three", "seen"))
 
 
 @pytest.mark.parametrize("visit", ["d_three", "d_one", "s_one", "nobody", ""])
@@ -121,7 +121,16 @@ def test_the_remedy_made_after_the_diagnosis_is_handed_over() -> None:
     w = s.world(((1, b.day_of(["d_three"])),), tea=0)
     state = apply(apply(b.owing(new_game(1, w), w, CURED, "tea"), EndSlot(), w), Make("brew"), w)
     handed = apply(state, HandOver("d_three"), w)
-    assert (handed.held("tea"), handed.results) == (0, (("d_three", "cured_a"),))
+    assert (handed.held("tea"), handed.results) == (0, (("d_three", "cured_a"), ("r_d_three", "seen")))
+
+
+def test_a_hand_over_at_an_empty_counter_plays_the_return_scene_nothing_was_set_aside_for() -> None:
+    w = s.world(((1, b.day_of(["d_three"])),), tea=0)
+    state = apply(apply(b.owing(new_game(1, w), w, CURED, "tea"), EndSlot(), w), Make("brew"), w)
+    assert counter(state, w) is None and state.ledger[0].set_aside is False
+    handed = apply(state, HandOver("d_three"), w)
+    assert handed.results == (("d_three", "cured_a"), ("r_d_three", "seen"))
+    assert apply(handed, EndSlot(), w).results == handed.results
 
 
 def test_hand_over_goes_over_the_wire_and_a_log_with_it_replays_exactly() -> None:

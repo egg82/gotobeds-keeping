@@ -32,7 +32,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   set aside for it, `aside.py`), removes the commission from the ledger, records its `outcome` as the result and moves
   the patron's trust by that outcome's `meets`. A scene at the counter whose `cast` holds the visit's villager (back for
   it) goes as by `Next()` (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then
-  `not_in_stock` (the shop holds none). The page never sends it: a beat going hands over what is set aside (`taken`).
+  `not_in_stock` (the shop holds none). The page never sends it: a beat going hands over what is set aside (`taken`). With nothing set aside
+  and the counter empty, the visit's return scene is played by the hand-over (`hand_over.py`).
 - `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
   `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
   holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of

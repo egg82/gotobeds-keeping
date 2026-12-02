@@ -279,7 +279,9 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   failure, above).
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
-- `HandOver` stays an engine command for the logs that hold it; the page never sends it.
+- `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
+  call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
+  played by that hand-over, so such a save replays to the same results.
 
 - **Rejected:** a Hand over button (no choice behind it).
 - **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
