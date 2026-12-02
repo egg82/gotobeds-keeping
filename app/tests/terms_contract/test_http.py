@@ -25,7 +25,8 @@ def test_wats_terms_are_offered_taken_and_answered(make_client: Callable[[int], 
     assert (refused.status_code, refused.json()) == (422, {"error": "unknown_term"})
     taken = save.send("terms", {"visit": VISIT, "term": "wat_spirits"}).json()
     said = [line["id"] for line in taken["said"]]
-    assert said[0] == "wat_pays_spirits" and len(said) == 2 and said[1].startswith("exit_promised")  # then he goes
+    [visit] = [v for v in WORLD.content.visits if v.id == VISIT]
+    assert said == ["wat_pays_spirits", visit.leaves["promised"]]  # then he goes, on his own exit
     assert taken["state"]["counter"] is None
     [owed] = [e for e in taken["state"]["ledger"] if e["visit"] == VISIT]
     assert owed["terms"] == [] and owed["taken"]["page"] == "Spirits"

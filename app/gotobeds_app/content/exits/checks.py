@@ -10,6 +10,9 @@ data that choice reads:
   on no diagnosis visit).
 - `no_exit` at `visits[i].leaves.traded`: a trade visit with no exit of its own for the trade and no scene that
   follows the trade (its `when` the visit `"traded"`) carrying the villager's exit.
+- `missing_own_exit` at `visits[i].leaves.<kind>`: a visit by a named villager (role `patron` or `regular`) with no
+  exit of its own for an ending it can reach, but a trade (`no_exit` holds those). Named villagers each go in their own
+  manner; the shared exits are for whoever else comes to the counter.
 - `exit_without_door` at the line: an exit line with no span cued `"door"`, the sound the page plays as they go.
 
 A content set without `exits` (the small worlds tests build) is held only to the references; the shipped content has
@@ -20,6 +23,9 @@ from collections.abc import Iterator
 from ...engine import Content, Visit
 from ...engine.content.model import LEAVE_KINDS
 from ..problem import Problem
+
+NAMED_ROLES = ("patron", "regular")
+"""Villager roles whose visits each carry their own exit for every ending they can reach."""
 
 
 def reachable(v: Visit) -> set[str]:
@@ -64,6 +70,9 @@ def check_exits(content: Content) -> Iterator[Problem]:
         return
     yield from (Problem(f"visits[{i}].leaves.traded", "no_exit") for i, v in enumerate(content.visits)
                 if v.kind == "trade" and "traded" not in v.leaves and not _followed(content, v))
+    named = {x.id for x in content.villagers if x.role in NAMED_ROLES}
+    yield from (Problem(f"visits[{i}].leaves.{k}", "missing_own_exit") for i, v in enumerate(content.visits)
+                if v.villager in named for k in sorted(reachable(v) - {"traded"} - set(v.leaves)))
     for kind in (k for k in LEAVE_KINDS if k != "traded"):
         if kind not in content.exits:
             yield Problem(f"exits.{kind}", "missing_shared_exit")
