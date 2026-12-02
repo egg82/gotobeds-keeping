@@ -7,10 +7,10 @@ import { waitLabel } from '../../src/counter/talk/visitor';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import saltJar from './fixtures/salt_jar_offers_wait.json';
 import madeTea from './fixtures/made_tea.json';
-import teaAfternoon from './fixtures/tea_afternoon.json';
+import teaLabel from './fixtures/tea_label.json';
 
 // Ebba's label is at the counter and the tea can be made: the guide runs once her lines are read, never before.
-const afternoon = counterFrom(teaAfternoon as StateView);
+const afternoon = counterFrom(teaLabel as StateView);
 assert.equal(afternoon.visit?.guides_make, 'sleep_tea');
 assert.equal(makeGuide(afternoon, false), null, 'the lines are read first');
 const guide = makeGuide(afternoon, true);

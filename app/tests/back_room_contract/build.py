@@ -23,7 +23,7 @@ def _visit(ident: str, villager: str, hangs: bool) -> dict[str, Any]:
         "id": ident, "villager": villager, "kind": "diagnosis", "source": "draft", "case": "case", "due_in_days": 2,
         "request": ["l"],
         "on_outcome": {
-            "o_renew": {"meets": "request", "line": "l", "works": "r", "promised": "l"},
+            "o_renew": {"meets": "request", "line": "l", "works": "r", "promised": ["l"]},
             "o_real": {"meets": "real_problem", "line": "l"},
             "o_odd": {"meets": "neither", "line": "l"},
             "o_tea": {"meets": "request", "line": "l", "hands_over": "tea"},

@@ -67,10 +67,10 @@ def test_bryony_back_for_the_tea_is_owed_it_and_the_guided_hand_over_cannot_be_l
     client, save_id = start(make_client)
     tea: dict[str, object] = {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"}
     assert send(client, save_id, 0, "serve", tea).status_code == 200
-    assert send(client, save_id, 1, "end_slot", {}).status_code == 200
     label = client.get(f"/api/saves/{save_id}/state").json()["counter"]
-    assert (label["beat"], label["owing"]) == ("sleep_tea_label", None), "the scene before her is no one's debt"
-    assert send(client, save_id, 2, "next", {}).status_code == 200
+    assert (label["beat"], label["owing"]) == ("sleep_tea_label", None), "the scene after her is no one's debt"
+    assert send(client, save_id, 1, "next", {}).status_code == 200
+    assert send(client, save_id, 2, "end_slot", {}).status_code == 200
     unmade = client.get(f"/api/saves/{save_id}/state").json()["counter"]
     assert (unmade["beat"], unmade["owing"]["handable"]) == ("bryony_back_for_tea", False)
     assert send(client, save_id, 3, "make", {"recipe": "sleep_tea"}).status_code == 200

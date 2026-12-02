@@ -1,5 +1,6 @@
 """A line of speech as every route shows it. Names and text are display words only: the page keys on ids and fields."""
 
+from collections.abc import Mapping
 from typing import Literal
 
 from pydantic import BaseModel
@@ -54,10 +55,13 @@ def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
     return SpeakerView(kind="villager", id=villager.id, name=villager.name)
 
 
-def line_view(content: engine.Content, line_id: str, state: engine.State) -> LineView:
-    """The line with this id, as it reads for the player of `state`; the content checks guarantee every id a beat names exists."""
+def line_view(content: engine.Content, line_id: str, state: engine.State, fills: Mapping[str, str] | None = None) -> LineView:
+    """The line with this id, as it reads for the player of `state`, each span with a `fills` field said as `fills` gives
+    it (as authored where `fills` has none); the content checks guarantee every id a beat names exists."""
     line = next(ln for ln in content.lines if ln.id == line_id)
-    spans = [SpanView(text=engine.said(state, s), cue=s.cue, points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
+    given = fills or {}
+    spans = [SpanView(text=given.get(s.fills, s.text) if s.fills else engine.said(state, s), cue=s.cue,
+                      points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
              for s in line.spans]
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans)
 

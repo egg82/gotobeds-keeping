@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 24,
+  "save_id": 25,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -494,7 +494,8 @@
   "idle": {
    "hours": 1,
    "ends_slot": false,
-   "ends": null
+   "ends": null,
+   "place": "shop"
   },
   "shelves": [
    {
