@@ -2,13 +2,14 @@
 finished"): a way the engine called closed before a command is still closed after it, so it is never finished; no visit
 that could finish it comes to the counter once it reads closed (the finishing piece's beat, or the visit offering that
 beat again, with the rest of the piece's `when` already holding); when the visit it named as the last chance settles
-unserved, the way is closed from then on; and a way never closes through a visit that was not on the calendar the moment
-before, so "Still open" never turns into "Too late to finish" unseen.
+unserved, the way is closed from then on, as it is once a day past that chance's date begins with it unserved, while
+before that date time passing alone never closes it; and a way never closes through a visit that was not on the
+calendar the moment before, so "Still open" never turns into "Too late to finish" unseen.
 
-Every reading is the page's own, `reach`, its last chance read only when a command settles a visit unserved, the one
-case its check needs. Open or closed is read once per state: a run's next command starts from the state this
-one ended in, so the last readings are kept with the state and content they were read from (a run builds its `World`
-afresh each step)."""
+Every reading is the page's own, `reach`, its last chance read only when a command settles a visit unserved, a day
+passes or a way closes, the cases its checks need. Open or closed is read once per state: a run's next command starts
+from the state this one ended in, so the last readings are kept with the state and content they were read from (a run
+builds its `World` afresh each step)."""
 
 from gotobeds_app.engine import (
     Content, Reach, State, When, World, counter, finishing_piece, holds, on_calendar, reach, standing, way_patrons,
@@ -68,4 +69,30 @@ def check_ways(state: State, after: State, world: World) -> list[Violation]:
                       for v in settled if not on_calendar(state, world, v)]
         if was.open and is_.open and unserved and (shown := reach(state, world, patron)) is not None and shown.risk in unserved:
             found.append(Violation(WAY_CLOSED, f"{patron}'s way stayed open after its last chance {shown.risk} went unserved"))
+        if was.open and not was.finished and not is_.finished:
+            found += _last_day(state, after, world, patron, is_.open)
     return found
+
+
+def _time_alone(state: State, after: State) -> bool:
+    """The command moved only the clock: no visit's standing, trust or asking changed."""
+    return ((state.ledger, state.results, state.trust, state.asked)
+            == (after.ledger, after.results, after.trust, after.asked))
+
+
+def _last_day(state: State, after: State, world: World, patron: str, still_open: bool) -> list[Violation]:
+    """The last chance's date is the last day that keeps the way open: once a day past it begins with that visit
+    unserved, the way reads closed; and before that day, time passing alone never closes it. Read only when a day
+    passes or the way closes, the two cases the check needs."""
+    if not (after.day > state.day and still_open or not still_open and _time_alone(state, after)):
+        return []
+    shown = reach(state, world, patron)
+    if shown is None or shown.risk is None or shown.by is None or standing(after, shown.risk) not in _UNSETTLED:
+        return []
+    if still_open and after.day > shown.by:
+        return [Violation(WAY_CLOSED, f"{patron}'s way stayed open past day {shown.by}, its last chance {shown.risk}'s "
+                                      "last day, with that visit unserved")]
+    if not still_open and after.day < shown.by:
+        return [Violation(WAY_CLOSED, f"{patron}'s way closed on day {after.day} with time alone, before day "
+                                      f"{shown.by}, its last chance {shown.risk}'s last day")]
+    return []

@@ -379,11 +379,16 @@ it can still arrive (design ruling on #307, 2026-12-01: fix the reading, keep th
 shown closed that opens again, and a way shown closed when a visit that could finish it comes to the counter: the
 finishing piece's beat or the visit offering it again, with the rest of the piece's `when` already holding. Every
 simulated run checks both, the steered branch runs included. While a way is open, its page names the last chance: the visit on
-the calendar, earliest deadline first, that would close it by going unserved, with the last day it can be served; until
-the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
-(design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, and a way
-that closes through a visit that was not on the calendar the moment before, so "Still open" never turns into "Too late
-to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
+the calendar, earliest deadline first, that would close it by going unserved, with the last day on which serving it
+still keeps the way open. That day is read from the same function, with the visit served no earlier than that day, so
+it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's morning, Kit's
+visit is due on day 250, but handing it over lifts Wat's trust in time only before his second offer of the calling comes
+that same morning, so the page says day 246 (#313). The date is a day, and the chance can end within it, as Wat's
+ends with that morning. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+(design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
+open once a day past its date begins with that visit unserved, a way that closes with time alone (no visit's standing,
+trust or asking changed) before that date, and a way that closes through a visit that was not on the calendar the
+moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
 the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
 about reach, never a guess.
