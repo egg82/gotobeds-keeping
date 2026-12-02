@@ -23,3 +23,5 @@ assert.equal(waterText(stuck), 'Water mark 4′2″ · stuck 2 weeks');
 assert.equal(waterText({ ...stuck, weeks_stuck: 1 }), 'Water mark 4′2″ · stuck 1 week');
 assert.equal(waterText({ ...stuck, weeks_stuck: 0 }), 'Water mark 4′2″', 'a moving mark never says it stuck');
 assert.equal(waterText({ readings: [], weeks_stuck: 0 }), null);
+assert.equal(waterText(stuck, 'Thu: notice'), 'Water mark 4′2″ · stuck 2 weeks · Thu: notice', 'a known next visit folds into the line');
+assert.equal(waterText({ ...stuck, weeks_stuck: 0 }, 'Thu: notice'), 'Water mark 4′2″ · Thu: notice');

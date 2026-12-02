@@ -625,6 +625,43 @@ back door (ruling on #179).
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
   condition a `when` can name. A fiction is different: it is something the ending decides, not something it reads.
 
+## Every way and ending has two routes
+
+A path with only one way to it is one nobody finds (owner rule on #104 and #111, filed as #253). This makes "a missed
+visit has a later one that makes up for it" a check. **The floor is the invariant:** every ending, and every patron's
+way (its finishing piece written by the ending day), is reached by a route, and for each visit that counts toward it,
+some route with that visit let go still reaches it. The nightly simulator runs it as its own job
+(`python -m gotobeds_app.sim --floor`, `app/gotobeds_app/sim/branches/floor.py`) and fails on a single point of failure.
+Where any visit counts, passing the floor means at least two routes that differ in a visit that matters.
+
+- A route is a schedule for the steered player, on file in `app/gotobeds_app/sim/branches/routes.json`: visits aimed at
+  outcomes, patrons served for the most trust or let go, and, for The shop and Everyone else is all right, no harmful
+  working done. The search is those routes, each with one visit let go, so a visit stops being a single point of
+  failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
+  to reach.
+- What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
+  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; the visits that can owe a
+  keeping or a calling back for the marsh; nothing for The shop and Spread thin, which are reached by leaving work
+  undone.
+- A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
+  sets it yet.
+- The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
+  follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
+  content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
+
+**Above the floor, each ending row carries a target reach**: `reach`, the percent of the nightly simulator's seeded runs
+that should reach it, and `light_reach` on the endings for the light version of any ending. The simulator prints the
+measured share beside it (`sim.reach`, `app/gotobeds_app/sim/story/reach.py`). It is a readout and never fails (owner
+refinement on #253). The design session's placeholders, for tuning to move: the single-patron endings and The shop 15,
+the three mixes 5, Everyone else is all right and the light version 2; Spread thin has no target, since it is what
+happens rather than an aim, and the marsh has none yet. When measured and target disagree, the content moves, never the
+floor.
+
+- **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
+  in name only.
+- **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
+  patron back, the reverse of the design (ruling on #111, for #258).
+
 ## Once an ending is fixed, play is its own scenes
 
 The year after Martinmas exists only to reach the nine nights' dates (design ruling on #105 and #217, 2026-12-01). Once
@@ -817,7 +854,10 @@ village's signs (the inspector no longer accepting tea, a child dared to touch y
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
 since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
-sealed line, the mortar sheet). His visits earn no played day: on a Thursday already played his scene
+sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
+and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("4′11″ · stuck 2 weeks ·
+Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
+plaque's line stays. A wide screen is unchanged. His visits earn no played day: on a Thursday already played his scene
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 

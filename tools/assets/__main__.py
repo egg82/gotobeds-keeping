@@ -1,5 +1,5 @@
 """`python -m assets --src <packs root> --out <output dir> [--preview <png>]`; ASSETS_SRC and ASSETS_OUT stand in
-for the flags. Exits 1 and names the sprite or sound when a source is missing, or when ffmpeg (FFMPEG, or the one on
+for the flags. Exits 1 and names the sprite or sound when a source is missing or an icon cut is nearly empty, or when ffmpeg (FFMPEG, or the one on
 PATH) fails on a sound."""
 import argparse
 import os
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from .audio import MeasureFailed
-from .cut import run
+from .cut import NearlyEmpty, run
 from .preview import sheet
 from .source import MissingSource
 
@@ -29,6 +29,9 @@ def main(argv: list[str]) -> int:
         run(src, out)
     except MissingSource as e:
         print(f"tool=assets event=failed reason=missing_source sprite={e.sprite_id} sheet={e.sheet!r}", file=sys.stderr)
+        return 1
+    except NearlyEmpty as e:
+        print(f"tool=assets event=failed reason=nearly_empty sprite={e.sprite_id} opaque={e.opaque}", file=sys.stderr)
         return 1
     except MeasureFailed as e:
         print(f"tool=assets event=failed reason=measure_failed detail={str(e)!r}", file=sys.stderr)

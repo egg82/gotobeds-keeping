@@ -4676,6 +4676,10 @@
             "type": "string",
             "title": "Name"
           },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
           "level": {
             "type": "integer",
             "title": "Level"
@@ -4693,6 +4697,7 @@
         "required": [
           "id",
           "name",
+          "label",
           "level",
           "book_away_days",
           "seal_nights"

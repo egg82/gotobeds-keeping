@@ -13,6 +13,8 @@ class StageView(BaseModel):
     """The stage's content id: what the page keys on."""
     name: str
     """What a visit at this stage does, said after "Cobb": display text only."""
+    label: str
+    """One or two plain words for the stage, for the day strip's chalk line: display text only."""
     level: int
     """The fewest steps up the ladder it needs."""
     book_away_days: int
@@ -163,7 +165,7 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
     reached = {s.id for s in law.stages if level >= s.level}
     return AssessorView(
         level=level, stage=None if now is None else now.id,
-        stages=[StageView(id=s.id, name=s.name, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
+        stages=[StageView(id=s.id, name=s.name, label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
                 for s in law.stages],
         last_visit=_last(state, world), next_visit=_next(state, world, nxt),
         book_back=None if back is None else _day(state, world, back), sealed=_seal(state, world),

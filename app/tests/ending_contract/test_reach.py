@@ -1,0 +1,50 @@
+"""Each ending's target reach (`reach` on its row, `light_reach` on the endings) is data, and the simulator reads out how
+often seeded runs reach each ending beside it (`sim/story/reach.py`), a readout that never fails."""
+from dataclasses import replace
+from typing import Any
+
+import pytest
+
+from gotobeds_app.engine import ContentFormatError, Reached, endings_from_data, new_game
+from gotobeds_app.sim import Readout, Run
+from gotobeds_app.sim.story.reach import Reach
+from tests.ending_contract.build import ENDINGS, world
+
+
+def _first(**extra: Any) -> dict[str, Any]:
+    first, *rest = ENDINGS["endings"]
+    return {**ENDINGS, "endings": [{**first, **extra}, *rest]}
+
+
+def test_reach_is_a_percent_or_null_and_defaults_to_no_target():
+    endings = endings_from_data({**_first(reach=15), "light_reach": 2})
+    assert endings.endings[0].reach == 15 and endings.light_reach == 2
+    assert endings.endings[1].reach is None
+    assert endings_from_data(_first(reach=None)).endings[0].reach is None
+
+
+@pytest.mark.parametrize("value", [-1, 101, "common", 1.5])
+def test_reach_out_of_range_or_not_a_whole_percent_is_refused(value: Any):
+    with pytest.raises(ContentFormatError) as e:
+        endings_from_data(_first(reach=value))
+    assert e.value.where == "endings[0].reach"
+
+
+def _run(ending: str | None, colouring: str = "sleep") -> Run:
+    w = world()
+    state = new_game(1, w)
+    reached = None if ending is None else Reached(ending, "patron", colouring, None)
+    return Run(1, "p", 2, replace(state, ending=reached), (), (), Readout(), 0)
+
+
+def test_the_readout_counts_each_ending_and_the_light_version_over_every_run():
+    w = world(_first(reach=15))
+    endings = w.content.endings
+    assert endings is not None
+    first, second = endings.endings[0].id, endings.endings[1].id
+    reach = Reach()
+    for run in (_run(first), _run(first, "light"), _run(second), _run(None)):
+        reach.add(run)
+    rows = {e: (target, measured) for e, target, measured in reach.rows(w)}
+    assert rows[first] == (15, 50.0) and rows[second] == (None, 25.0) and rows["light"] == (None, 25.0)
+    assert len(rows) == len(endings.endings) + 1
