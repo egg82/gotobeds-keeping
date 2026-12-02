@@ -243,7 +243,6 @@ def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monk
         "wat's way closed on day 246 with time alone, not after day 250, its last chance wat_kit_cough's last slot"]
 
 
-@pytest.mark.xfail(strict=True, reason="#391: a working that pays the last years reads as time alone")
 def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone():
     world = library().world()
     s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
