@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 24,
+  "save_id": 113,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -67,7 +67,7 @@
     "scene": "salt_jar_empty",
     "recipe": "salt_eel",
     "line": {
-     "id": "want_salt_for_eels",
+     "id": "want_salt_come",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -76,35 +76,38 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You need salt for the eels.",
+       "text": "The salt has come.",
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "come": true,
+    "under": {
+     "id": "want_salt_now",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You can salt the eels now.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
     },
     "event": "carter",
     "event_name": "The carter",
-    "arrives": {
-     "day": 2,
-     "month": 2,
-     "day_of_month": 3,
-     "weekday": "tuesday",
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    }
+    "arrives": null
    }
   ],
   "stock": [
@@ -505,7 +508,7 @@
      "id": "weighs",
      "name": "weighs your rare stock against the ledger",
      "label": "weighs your stock",
-     "level": 2,
+     "level": 1,
      "book_away_days": 0,
      "seal_nights": 0
     },
@@ -513,7 +516,7 @@
      "id": "notice",
      "name": "serves a notice and takes Ebba's recipe book to the county",
      "label": "notice; book taken",
-     "level": 3,
+     "level": 2,
      "book_away_days": 14,
      "seal_nights": 0
     },
@@ -521,7 +524,7 @@
      "id": "seal",
      "name": "seals the back room",
      "label": "back room sealed",
-     "level": 4,
+     "level": 3,
      "book_away_days": 0,
      "seal_nights": 5
     }
@@ -669,7 +672,10 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false

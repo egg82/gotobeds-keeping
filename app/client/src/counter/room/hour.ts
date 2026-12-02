@@ -1,5 +1,6 @@
 // The hour as the room carries it: the candle burning down, the light going and the fog thickening through the day, from
 // the slot and the hours left in it (explicit fields), never the wall clock. Five stages, after the mock-up's.
+import type { LineView } from '../../api';
 import type { SlotFacts } from '../facts';
 
 export interface Hour {
@@ -36,6 +37,21 @@ export function stageOf(slot: SlotFacts | null): number {
 const BAND_LIGHT = 0.07;
 const BAND_FOG = 0.04;
 const LAST_CANDLE = 3;
+
+export type Light = NonNullable<LineView['light']>;
+
+/** The hour a scene line's `light` names, in place of the slot's: first light, the dark at four in the morning, dusk,
+ * and a lamp-lit night. */
+const LIGHTS: Record<Light, Hour> = {
+  dawn: { stage: 0, fog: 0.3, light: 0.82, candle: 'candle_0', dusk: false },
+  four_am: { stage: 4, fog: 0.8, light: 0.34, candle: 'candle_3', dusk: true },
+  dusk: { stage: 3, fog: 0.6, light: 0.66, candle: 'candle_2', dusk: true },
+  lamp: { stage: 4, fog: 0.7, light: 0.46, candle: 'candle_3', dusk: true },
+};
+
+export function lightHour(light: Light): Hour {
+  return LIGHTS[light];
+}
 
 export function hourOf(slot: SlotFacts | null): Hour {
   const stage = stageOf(slot);

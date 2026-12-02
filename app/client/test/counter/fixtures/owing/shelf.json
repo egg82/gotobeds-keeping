@@ -1,5 +1,5 @@
 {
- "save_id": 27,
+ "save_id": 116,
  "commands": 15,
  "day": 4,
  "month": 2,
@@ -40,7 +40,10 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   ],
   "case": null,
@@ -219,7 +222,7 @@
     "id": "weighs",
     "name": "weighs your rare stock against the ledger",
     "label": "weighs your stock",
-    "level": 2,
+    "level": 1,
     "book_away_days": 0,
     "seal_nights": 0
    },
@@ -227,7 +230,7 @@
     "id": "notice",
     "name": "serves a notice and takes Ebba's recipe book to the county",
     "label": "notice; book taken",
-    "level": 3,
+    "level": 2,
     "book_away_days": 14,
     "seal_nights": 0
    },
@@ -235,7 +238,7 @@
     "id": "seal",
     "name": "seals the back room",
     "label": "back room sealed",
-    "level": 4,
+    "level": 3,
     "book_away_days": 0,
     "seal_nights": 5
    }
@@ -290,7 +293,7 @@
    },
    "known": false,
    "stage": null,
-   "if_stuck": null,
+   "if_stuck": "weighs",
    "if_moving": null
   },
   "book_back": null,
@@ -408,7 +411,10 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

@@ -45,6 +45,7 @@ def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a
     assert scenes["bryony_back_for_tea"].when is None  # the engine places it once the tea is set aside for her
     assert next(v for v in LIB.content.visits if v.id == "bryony_gran_tired").returns == "bryony_back_for_tea"
     assert scenes["salt_jar_empty"].when == engine.When("wilf_eels", ("traded",))  # the wait for the cart comes after he goes
+    assert scenes["salt_jar_empty"].lines == ("wilf_takes_salve", "salt_jar_empty")  # his side of the trade closes before the jar
 
 
 def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to_or_the_tea_still_owed() -> None:

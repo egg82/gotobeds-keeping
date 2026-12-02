@@ -40,6 +40,19 @@ class Policy:
     """A seeded player of `players.PLAYERS` that plays it unsteered."""
     ebba: str | None = None
     """Where its runs leave Ebba's figure, held by `story/pace.py`: `"back_step"` or `"partway"` (post 6 to 1)."""
+    walks: bool = True
+    """False: it never takes the working that brings the years spent to the limit, so the walk into the marsh never comes."""
+    stocks: bool = False
+    """It makes each recipe it knows once, in day slots it would otherwise end, so a forgetting has memories to spend."""
+    lets_down: str | None = None
+    """A patron whose asks it promises and leaves to lapse, and whose diagnoses it serves with the outcome that earns no
+    trust: only a promise that lapses lowers trust."""
+    seeds: int | None = None
+    """How many seeds `story/pace.py` plays it with, when fewer than its own; its choices do not vary with the seed."""
+    scene: str | None = None
+    """A scene that waits on the back step which `story/pace.py` holds this route to bringing."""
+    about: str | None = None
+    """How it plays, in words."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -60,7 +73,9 @@ def _policy(data: dict[str, Any]) -> Policy:
         raise ValueError(f"policy {data['name']}: ebba {data['ebba']} is not one of {EBBA}")
     return Policy(str(data["name"]), data.get("aims_at"), data.get("serves"), _chance(data, "miss"),
                   _chance(data, "neglect"), _chance(data, "diagnosis_error"), bool(data.get("harmless", False)),
-                  bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"))
+                  bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"),
+                  bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
+                  data.get("scene"), data.get("about"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

@@ -13,6 +13,7 @@ import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
 import endMorning from './fixtures/end_slot_preview_morning.json';
 import endNight from './fixtures/end_slot_preview_night_lapse.json';
 import endRing from '../backroom/fixtures/end_slot_preview_ring_gives_way.json';
+import endWant from './fixtures/want/end_slot_preview.json';
 import endSlot from './fixtures/end_slot_result.json';
 import previewCarter from './fixtures/wait_preview_carter.json';
 import previewLapse from './fixtures/wait_preview_lapse.json';
@@ -48,6 +49,9 @@ assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go un
 assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
+// A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
+assert.deepEqual(letGoLines(endWant as EndSlotPreviewView), ['No one is at the counter.', 'The eels go unsalted today.', '3 hours go unspent.']);
+assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
 const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,
@@ -126,7 +130,7 @@ assert.ok(madeStep.kind === 'moved' && madeStep.replies.length === 1 && madeStep
 
 // What rides along unseen as days pass is listed in the line's own words.
 const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null }, mood: 'worried',
-  spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }] };
+  spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }], figures: [] };
 assert.deepEqual(passingText([step] as LineView[]), ['Ebba is at the back step.']);
 assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'nothing passes unseen on a wait with no figure');
 

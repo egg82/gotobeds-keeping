@@ -50,7 +50,10 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
             arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
-             "source", "backdrop"?: "counter" | "window" (the picture the opening's page draws behind the line),
+             "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
+             the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
+             step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
+             (figures and light only with a backdrop),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's
@@ -119,8 +122,10 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
              "leaves"?: line id (showing the cast go, said as the scene leaves the counter),
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day),
-             "wants"?: {"recipe": id, "event": calendar event id, "line": line id} (a want put on the ledger as the
-                      scene is seen)}
+             "wants"?: {"recipe": id, "event": calendar event id, "line", "come", "now", "later", "let_go": line ids} (a
+                      want put on the ledger as the scene is seen: its note while the event's goods are to come, once
+                      they have, under that while the recipe can be made now or while a slot refuses making, and the
+                      end-of-slot sheet's line)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}

@@ -11,7 +11,7 @@ import { drawView } from './window';
 import { actionButton, sheetOf } from '../actions/vocabulary';
 
 /** The backdrop's size in its own pixels: the pane's view scale is the whole number that makes it cover the pane. */
-const BACKDROP = 128;
+export const BACKDROP = 128;
 
 export function viewScale(width: number, height: number): number {
   return Math.max(1, Math.ceil(Math.max(width, height) / BACKDROP));

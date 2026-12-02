@@ -130,8 +130,12 @@
     "points_at": [],
     "cue": null
    }
-  ]
+  ],
+  "backdrop": null,
+  "figures": [],
+  "light": null
  },
  "passing": [],
+ "wants": [],
  "lets_go": true
 }
