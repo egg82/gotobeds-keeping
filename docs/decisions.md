@@ -90,6 +90,17 @@ villager comes in and what they say, through seeded shuffle bags drawn from one 
 whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
 player's commands, so any save can be replayed exactly.
 
+Replay starts from the save's snapshot: the state after its latest command, written beside the log in the same
+statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
+digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
+request replay the whole log once, and no build ever reads a state another build's rules produced. Without it a
+late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost").
+
+- **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
+  page; the digest drops them exactly when the code or content replay reads changes.
+- **Rejected:** pickling the state. The stored form is JSON the engine writes and reads back field by field, so a
+  snapshot from the database can never run code.
+
 Before release, saves are test data (owner, 2026-11-30). A rule change that stops older saves replaying is allowed: the
 player tables are backed up and wiped when it deploys, and the tests that replayed logs stored under older rules are
 retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split

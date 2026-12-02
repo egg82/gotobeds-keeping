@@ -34,16 +34,16 @@ def _branch(library: Library, world: World, term: Term, visit: Visit, band: str,
 
 
 def check_term_bands(library: Library, world: World, only: frozenset[str] | None = None,
-                     states: frozenset[str] | None = None) -> list[Branch]:
+                     states: frozenset[str] | None = None, at: frozenset[str] | None = None) -> list[Branch]:
     """One branch per term with `trust` and band it names: the first visit offering it where the run takes it, else
-    the last one tried. `only` limits it to those terms, `states` to those bands."""
+    the last one tried. `only` limits it to those terms, `states` to those bands, `at` to those visits."""
     days = placed_days(world)
     out: list[Branch] = []
     for term, visits in _offering(world, days).values():
         if only is not None and term.id not in only:
             continue
         for band in (b for b in term.trust if states is None or b in states):
-            tried = (_branch(library, world, term, visit, band, days[visit.id]) for visit in visits)
+            tried = (_branch(library, world, term, visit, band, days[visit.id]) for visit in visits if at is None or visit.id in at)
             found: Branch | None = None
             for found in tried:
                 if found.came and not found.failures:
