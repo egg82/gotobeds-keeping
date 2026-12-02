@@ -62,15 +62,25 @@ def gated(world: World) -> tuple[tuple[str, int, When], ...]:
 
 def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     """`beat` played into `state`, then up the chain of the `when`s on beats that it waits on, each into its first
-    state (a `when` on trust ends the chain)."""
+    state. A condition there on trust, asking or terms is steered into its first state too, as of the day the beat
+    waiting on it is placed (an unannounced visit waits on Bryony's trust and asking); the chain goes on through a
+    condition on a beat."""
     out: list[Aim] = [(beat, state)]
-    seen = {beat}
-    up = when_of(world, beat)
-    while up is not None and up.beat is not None and up.beat not in seen:
-        out.append((up.beat, up.states[0]))
-        seen.add(up.beat)
-        up = when_of(world, up.beat)
+    seen, at, up = {beat}, beat, when_of(world, beat)
+    while up is not None:
+        steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms]
+        out += _together(world, steer, _placed_on(world, at)) if steer else ()
+        c = next((c for c in up.conditions if c.beat is not None and c.beat not in seen), None)
+        if c is None or c.beat is None:
+            break
+        out.append((c.beat, c.states[0]))
+        seen.add(c.beat)
+        at, up = c.beat, when_of(world, c.beat)
     return tuple(out)
+
+
+def _placed_on(world: World, beat: str) -> int:
+    return next(d.day for d in world.content.days.played if any(beat in b for b in d.beats.values()))
 
 
 def _came(state: State, beat: str) -> bool:
