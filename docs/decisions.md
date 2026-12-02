@@ -524,8 +524,8 @@ doorway. On the Friday (day 404, a cart day) Josiah passed a woman on the Coldhy
 give her name or take a ride, and the game says nothing more (story bible, Magic rules, Decisions, "Hardest ending":
 released means free, and free includes not coming back). Smallest calls (draft): the village on the ending day rather
 than a last week at the counter, and the clear ninth of March for the empty causeway, since November has no clear
-morning after the ending day. The window still draws Ebba's figure on that morning until the figure follows the fixed
-ending (#230).
+morning after the ending day. The window draws that morning's causeway empty, since this ending moves Ebba off it from
+day 401.
 
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
@@ -800,6 +800,27 @@ dawn is a beat: it is played, and stops a chapter skip or a wait that would pass
 only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
 (`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The scenes are content (`figure.json`), one per
 post.
+
+**Once an ending is fixed, her figure follows its fiction** (design ruling on #106, 2026-12-01). Every ending's content
+states where she goes (`ebba`, required, so a new ending cannot leave it out): from a day on, a post (0 is the back
+step) or off the causeway altogether, or null for staying where the gauge left her. The window and the simulator's
+report read it (`stands_at`); nothing keys on an ending's id. The riders keep to the workings' post, since they stop
+once the ending is fixed and on its day its scenes have not yet moved her. The content check refuses a move before the
+ending day or past the furthest post. What each ending states, from its scenes:
+
+| Ending | From | Where | Why |
+|---|---|---|---|
+| Honest prices | 284 | the back step | the calling at that dusk brings her up the causeway to the step |
+| Something new | 284 | off the causeway | she walks in at the back door that dusk |
+| Sent home | 337 | off the causeway | the woman who knows every jar comes in the front door |
+| Everyone else is all right | 401 | off the causeway | the causeway is empty to the last post |
+| Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
+| The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
+| Into the marsh | none | where the gauge left her | the figure "past the third post" is read as the shopkeeper, not her (draft) |
+| Spread thin, the three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
+
+A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
+the difference between dawn and dusk on day 284.
 
 - **Rejected:** a stored count of her post. The workings already record everything she answers to.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not

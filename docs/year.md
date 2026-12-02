@@ -21,7 +21,8 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   and is placed past that beat's due day plus the certain days (`content/when_checks.py`'s `when_too_soon`).
 - **Regulars ride along.** A regular, a rumour or a sign never earns a played day; each is listed on a patron's day.
   Ebba's figure has no rows either: Bryony's report of her post rides along on any played day, and her line at the back
-  step opens every morning (`decisions.md`, "Ebba comes up the causeway with the forbidden work").
+  step opens every morning (`decisions.md`, "Ebba comes up the causeway with the forbidden work"). Once an ending is
+  fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `ebba`).
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer).
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
