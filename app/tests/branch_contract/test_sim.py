@@ -9,9 +9,9 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
-from gotobeds_app.sim.violation import NOT_CHECKED
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
@@ -47,16 +47,16 @@ def test_every_shipped_when_is_on_a_placed_beat():
     assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending()) - at_the_walk
 
 
-def test_the_beats_on_an_ending_are_named_not_checked():
+def test_the_beats_on_an_ending_are_left_to_the_nightly():
     assert _on_ending()
     assert check_branches(library(), frozenset(_on_ending())) == ()
-    assert ENDING_UNSTEERED in NOT_CHECKED
+    assert CHECKED_NIGHTLY[ENDING_UNSTEERED] == "per-scene: nightly (--endings)" and ENDING_UNSTEERED not in NOT_CHECKED
 
 
-def test_the_assessor_scenes_are_named_not_checked():
+def test_ebbas_reports_are_named_not_checked():
     assert _riders()
     check_branches(library(), frozenset())
-    assert ASSESSOR_UNSTEERED in NOT_CHECKED and FIGURE_UNSTEERED in NOT_CHECKED
+    assert FIGURE_UNSTEERED in NOT_CHECKED
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 
@@ -64,7 +64,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
     """Which steering a branch exercises. Every `"declined"` is one class: the loader already proves each offer has its
     echo (`check_echoes`). Any other is the kind of condition steered (`condition_kind`), the patron it hangs on (the
     visitor of the beat it waits on; the patron a trust, asking or terms `when` names; or the marsh), and whether other
-    conditions are steered beside it (`check._together`)."""
+    conditions are steered beside it (`check.together`)."""
     content = library().content
     when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
     assert when is not None and not any(c.on_ending for c in when.conditions), "a beat on an ending is never steered"
