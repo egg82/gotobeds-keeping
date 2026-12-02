@@ -56,6 +56,6 @@ class Content:
         return {s.id: s for s in self.scenes}
 
     @cached_property
-    def riding_by_day(self) -> dict[int, tuple[str, ...]]:
+    def riding_by_day(self) -> dict[int, tuple[tuple[str, tuple[str, ...] | None], ...]]:
         """The riding scenes that may come on a played day, worked out once per day (`counter/riding.py`)."""
         return {}
