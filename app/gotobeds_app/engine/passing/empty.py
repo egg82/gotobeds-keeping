@@ -1,7 +1,9 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
 is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
 accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
-no owed remedy held to hand over, no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
+no owed remedy held to hand over whose villager has no return still to come (`returns`: a beat of theirs placed in a
+later slot, up to the commission's due day, whose `when` holds; there the return hands it over, so the wall note's hand-
+over is optional and holds nothing), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
 day or for one that comes with a calendar event).
 
@@ -17,11 +19,12 @@ from ..back_room.forgetting import forget_work
 from ..back_room.night import night_work
 from ..back_room.release import release_work
 from ..back_room.renewal import renewals
-from ..day import Slot
+from ..day import ORDER, Slot
 from ..endings.after import frozen
 from ..make import makeable, stopped
-from ..state import State
-from ..counter.order import counter
+from ..state import Open, State
+from ..counter.order import counter, slot_beats
+from .beat_state import comes
 from ..supply.schedule import CERTAIN_DAYS, placed_on
 from ..supply.source import stops
 from ..world import World
@@ -45,10 +48,22 @@ def owed_make(state: State, world: World, recipe: Recipe) -> bool:
     return not stopped(world, recipe) and recipe.makes in owed_remedies(state, world)
 
 
+def returns(state: State, world: World, entry: Open) -> bool:
+    """The villager `entry` is owed by comes back for it: a beat of theirs (a visit of theirs, or a scene with them in
+    its cast) placed in a slot after the current one, on a day up to the commission's due day, whose `when` holds."""
+    villager = next(v.villager for v in world.content.visits if v.id == entry.visit)
+    visits = {v.id: v.villager for v in world.content.visits}
+    casts = {s.id: s.cast for s in world.content.scenes}
+    later = [(d, s) for d in range(state.day, entry.due + 1) for s in ORDER if d > state.day or ORDER.index(s) > ORDER.index(state.slot)]
+    return any((visits.get(b) == villager or villager in casts.get(b, ())) and comes(state, world, b)
+               for d, s in later for b in slot_beats(state, world, d, s))
+
+
 def is_empty(state: State, world: World) -> bool:
     if counter(state, world) is not None:
         return False
-    if any((o.owes is not None and state.held(o.owes) > 0) or not o.promised for o in state.ledger):
+    if any((o.owes is not None and state.held(o.owes) > 0 and not returns(state, world, o)) or not o.promised
+           for o in state.ledger):
         return False
     if any(owed_make(state, world, r) for r in makeable(state, world)) or stops(state, world):
         return False

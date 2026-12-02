@@ -53,7 +53,7 @@ const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: '
 assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
 assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
-assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'no hours left, none said to go unspent');
 
 // The calendar offers only the waits the rules allow now (decisions.md, "Every option works as worded"), and nothing is
 // asked of the api per target.

@@ -133,9 +133,16 @@ ahead is a choice, so it never holds the day: the mortar stays usable until "Go 
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
 makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
 
+A held remedy owed to a villager whose return is still to come holds no slot either: a beat of theirs placed in a later
+slot, up to the commission's due day, whose `when` holds, hands it over when it comes (`passing/empty.py`, `returns`). So
+the guided morning closes once the sleep tea is made, and Bryony takes it in the afternoon. With no return to come, or
+once it has come, the held remedy holds the slot as before. The wall note's "Hand over" stays, optional. No guided
+step is passed this way: each is held by its beat at the counter (design ruling on #369, the first part of #347).
+
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
 a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
-does "Go on" from a done slot. "End morning" stays in the bar for moving on early.
+does "Go on" from a done slot. "End morning" stays in the bar for moving on early. A line the page builds from a
+villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
 gone, quieter than any primary, whenever something on the ledger is blocked on an arrival, later today or on a later day

@@ -1,5 +1,5 @@
 {
- "save_id": 252,
+ "save_id": 23,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -82,10 +82,10 @@
    "event": "carter",
    "event_name": "The carter",
    "arrives": {
-    "day": 5,
+    "day": 2,
     "month": 2,
-    "day_of_month": 6,
-    "weekday": "friday",
+    "day_of_month": 3,
+    "weekday": "tuesday",
     "feast": null,
     "village_names": [
      "Carter"
