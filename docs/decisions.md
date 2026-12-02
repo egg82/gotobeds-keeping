@@ -1351,7 +1351,9 @@ read is a defect, however much character it has.
 
 No person or place the player hasn't met goes in a line without a phrase saying who or what it is. The shopkeeper has
 kept the shop's books for nine years and knows everyone; only the player is new. So the phrase comes through what the
-shopkeeper knows: the villager's page in the account book (shown beside them the first time they come to the counter),
+shopkeeper knows: the villager's page in the account book (shown beside them the first time they come to the counter: a villager is met once a
+visit with them has been at the counter, so letting the slot or the day end over a visit that never reached it leaves them unmet
+and their page shows when they do come),
 the opening, or the shopkeeper's own recall. A villager never explains themselves, and no line tells the shopkeeper
 what they would already know.
 

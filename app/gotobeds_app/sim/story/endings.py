@@ -9,7 +9,7 @@ dawn. Once an ending is fixed a command changes nothing but the time (day, slot,
 records seen, and what that ending's own scenes write: the grimoire entries they write, and their steps exactly as
 `scene_step` writes them (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
 
-from dataclasses import fields
+from dataclasses import fields, replace
 
 from gotobeds_app.engine import (Reached, State, When, World, ending, finishing_piece, holds, scene_step, trust, walk_day,
                                  when_of)
@@ -18,7 +18,7 @@ from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
 
 TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results", "learned"})
 """The fields a command may change once an ending is fixed; `results` only by scenes recorded seen, `learned` only by
-entries written by a scene of the fixed ending."""
+entries written by a scene of the fixed ending; `passed` too, but only by the beats `results` recorded."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
 
@@ -77,6 +77,8 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
     stepped = state
     for b, _ in new:
         stepped = scene_step(stepped, world, scenes[b]) if b in scenes and _ending_scene(world, state, b) else stepped
+    if after.passed[:len(state.passed)] == state.passed and set(after.passed[len(state.passed):]) <= {b for b, _ in new}:
+        stepped = replace(stepped, passed=after.passed)
     moved = [f.name for f in fields(State) if f.name not in TIME and getattr(stepped, f.name) != getattr(after, f.name)]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
         moved.append("results")

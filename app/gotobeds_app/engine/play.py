@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
-from .counter import visits
+from .counter import let_go, visits
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
 from .counter.idle import wait
@@ -42,7 +42,7 @@ def new_game(seed: int, world: World) -> State:
 
 def _wait_for(state: State, world: World, target: str) -> State:
     arrival = preview_wait(state, world, target).arrives.day
-    return dawn(enter(visits.let_go_day(state, world), world, arrival, Slot.MORNING), world)
+    return dawn(enter(let_go.let_go_day(state, world), world, arrival, Slot.MORNING), world)
 
 
 def apply(state: State, command: Command, world: World) -> State:

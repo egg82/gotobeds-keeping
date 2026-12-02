@@ -153,6 +153,10 @@ class State:
     """(visit id, condition id, remedy id) for each diagnosis served, in order: what the player named and gave, which
     the result's `outcome` id alone cannot say (a case's remedies may share one). Its case record reads it."""
 
+    passed: tuple[str, ...] = ()
+    """The beats that went, by the slot or the day ending, before they reached the counter, in order; a beat the player
+    let go by `Next`, or acted on, is not listed. `standing/met.py` reads it."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

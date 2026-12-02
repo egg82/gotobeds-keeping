@@ -502,7 +502,7 @@
       "lines": [
        "Found: Something she did",
        "Asked her about the door.",
-       "She told me what she did.",
+       "She told me what she did at the door.",
        "Not what was asked. What was wrong."
       ]
      }
@@ -696,7 +696,7 @@
     {
      "id": "bryony_way_never",
      "hand": "ebba",
-     "text": "Bryony. Never asked it for so much as a fine day, that matters.",
+     "text": "Bryony. She has never asked the marsh for so much as a fine day, and that matters.",
      "written": null,
      "finishes": false
     },
@@ -736,7 +736,7 @@
     {
      "id": "bryony_way_untied",
      "hand": "mine",
-     "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked it for nothing.",
+     "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked the marsh for nothing.",
      "written": {
       "day": 22,
       "month": 2,
