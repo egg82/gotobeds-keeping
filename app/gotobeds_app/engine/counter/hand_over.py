@@ -7,7 +7,8 @@ from ..errors import Refused
 from ..state import State
 from ..stock import take
 from ..world import World
-from .visits import behind, concluded, counter, go, owed, visit_of
+from .order import behind, counter
+from .visits import concluded, go, owed, visit_of
 
 
 def hand_over(state: State, world: World, command: HandOver) -> State:
@@ -30,4 +31,4 @@ def _came_for_it(state: State, after: State, world: World, villager: str) -> Sta
     scene = next((s for s in world.content.scenes if s.id == beat), None)
     if beat is None or scene is None or villager not in scene.cast:
         return after
-    return replace(go(after, world, beat), beat=behind(state, world))
+    return behind(go(after, world, beat), state, world)
