@@ -1,8 +1,13 @@
 """Stock, recipes and the make command over HTTP, against the shipped days one and two."""
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from typing import Any
 
 from fastapi.testclient import TestClient
+
+from gotobeds_app import engine
+from gotobeds_app.api.stock_views import recipes_view
+from gotobeds_app.services import shipped
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -49,6 +54,7 @@ def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the
     assert afternoon["recipes"] == [{
         "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "author": "ebba", "forgotten": False,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],
+        "owed_to": [], "preselected": None,
     }]
     made = save.send("make", {"recipe": "sleep_tea"}).json()
     assert (made["said"], made["meets"], made["passed"]) == ([], None, [])
@@ -88,3 +94,19 @@ def test_salting_the_kept_eel_says_the_shops_line_and_leaves_the_eel(make_client
     assert [ln["id"] for ln in salted["said"]] == ["eel_salt_unchanged"]
     assert salted["said"][0]["speaker"] == {"kind": "shop", "id": None, "name": None} and salted["meets"] is None
     assert [(s["id"], s["count"]) for s in salted["state"]["stock"]] == [("cold_eel", 1), ("valerian", 1)]
+
+
+def test_the_make_sheet_asks_who_a_remedy_is_for_and_chooses_only_when_one_promise_wants_it() -> None:
+    world = shipped().world()
+    noon = replace(engine.new_game(1, world), slot=engine.Slot.AFTERNOON, stock=(("valerian", 1),))
+    tea = engine.Open("bryony_gran_tired", 9, "sleep_tea", "bryony_sleep_tea")
+    boy = engine.Open("lettice_son_walks", 9, "sleep_tea", "boy_sleep_tea")
+
+    def sheet(*ledger: engine.Open) -> tuple[list[str], str | None]:
+        [recipe] = [r for r in recipes_view(replace(noon, ledger=ledger), world) if r.id == "sleep_tea"]
+        return [o.visit for o in recipe.owed_to], recipe.preselected
+
+    assert sheet() == ([], None)
+    assert sheet(tea) == (["bryony_gran_tired"], "bryony_gran_tired")
+    assert sheet(tea, boy) == (["bryony_gran_tired", "lettice_son_walks"], None), "two promises: the player picks"
+    assert sheet(replace(tea, set_aside=True), boy) == (["lettice_son_walks"], "lettice_son_walks")

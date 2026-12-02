@@ -15,7 +15,8 @@ def test_day_one_shows_three_certain_days_then_four_rumoured(make_client: Maker)
     assert [d["day"]["day"] for d in plan["certain"]] == [1, 2, 3]
     assert [d["day"]["day"] for d in plan["rumoured"]] == [4, 5, 6, 7]
     assert all(set(d) == {"day", "rumours", "expected"} for d in plan["rumoured"])  # nothing there reads as an arrival
-    assert all(set(d) == {"day", "arrivals", "expected"} for d in plan["certain"])
+    assert all(set(d) == {"day", "arrivals", "expected", "walk"} for d in plan["certain"])
+    assert [d["walk"] for d in plan["certain"]] == [False] * 3  # no years paid: no walk
 
 
 def test_arrivals_and_visitors_are_the_shipped_placements(make_client: Maker):
@@ -51,3 +52,25 @@ def test_an_owed_commission_is_named_on_the_arrivals_that_can_supply_it(make_cli
 def test_another_accounts_save_is_not_found(make_client: Maker):
     play = start(make_client)
     assert make_client(1).get(f"/api/saves/{play.save_id}/schedule").status_code == 404
+
+
+def test_the_walk_day_and_the_days_after_it_are_served_without_events_or_feasts():
+    from dataclasses import replace
+
+    from gotobeds_app.api.schedule_views import schedule_view
+    from gotobeds_app.engine import State
+    from tests.ending_contract.shipped_walk import shipped_world
+    from tests.ending_contract.test_walk import crossing
+
+    w, walking = shipped_world(), crossing()
+    unwalked = replace(walking, workings=walking.workings[:-1])
+    walk_day = walking.day + 1
+
+    def marks(state: State) -> dict[int, tuple[object, object]]:
+        plan = schedule_view(state, w)
+        return {d.day.day: (d.day.events, d.day.feast) for d in (*plan.certain, *plan.rumoured)}
+    before, after = marks(unwalked), marks(walking)
+    assert any(day >= walk_day and (events or feast) for day, (events, feast) in before.items())  # something was there to drop
+    assert all(not events and feast is None for day, (events, feast) in after.items() if day >= walk_day)
+    assert {d: m for d, m in after.items() if d < walk_day} == {d: m for d, m in before.items() if d < walk_day}
+    assert [d.day.day for d in schedule_view(walking, w).certain][-1] == walking.day + 6  # the whole week is certain

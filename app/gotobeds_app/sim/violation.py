@@ -31,6 +31,8 @@ SHOP_REACHED = "shop_reached"
 YEARS_AFTER_SHOWN = "years_after_shown"
 LINE_TWICE = "line_twice"
 EBBA_PACE = "ebba_pace"
+NOT_COLLECTED = "not_collected"
+SQUEEZE_UNRULED = "squeeze_unruled"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

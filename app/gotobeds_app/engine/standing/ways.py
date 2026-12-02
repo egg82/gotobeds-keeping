@@ -47,13 +47,14 @@ def on_calendar(state: State, world: World, visit: str) -> bool:
     if any(o.visit == visit for o in state.ledger):
         return True
     at = to_come(state, world, visit)
-    v = next((x for x in world.content.visits if x.id == visit), None)
+    v = world.content.visit_by_id.get(visit)
     return v is not None and at is not None and at[0] < state.day + WEEK_DAYS and holds(state, world, v.when)
 
 
 def _pending(state: State, world: World) -> list[tuple[int, str]]:
-    """(deadline, visit) for every visit on the calendar still to settle, earliest first."""
-    out = [(o.due, o.visit) for o in state.ledger]
+    """(deadline, visit) for every visit on the calendar that could still settle unserved, earliest first: a commission
+    with a remedy set aside never lapses (`counter/aside.py`), so it is no one's last chance."""
+    out = [(o.due, o.visit) for o in state.ledger if not o.set_aside]
     for v in world.content.visits:
         if standing(state, v.id) == "unmet" and on_calendar(state, world, v.id):
             day = (placed_at(world, v.id) or (state.day, 0))[0]

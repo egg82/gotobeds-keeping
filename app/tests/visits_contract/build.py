@@ -210,5 +210,13 @@ def to_counter(state: State, w: World, beat: str) -> State:
     return state
 
 
+def owing(state: State, w: World, command: Command, remedy: str) -> State:
+    """`command` applied with none of `remedy` on the shelf, then the stock as it was: a serve at the counter that owes
+    `remedy` leaves the visit owed it (with one on the shelf the villager would take it at once,
+    `engine/counter/visits.py`)."""
+    held = state.stock
+    return replace(apply(replace(state, stock=tuple(x for x in held if x[0] != remedy)), command, w), stock=held)
+
+
 def hours(slot: str) -> int:
     return SLOT_HOURS[SLOT_OF[slot]]

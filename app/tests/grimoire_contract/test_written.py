@@ -32,7 +32,7 @@ def test_a_beat_entry_is_written_with_the_day_by_the_command_that_makes_it_hold(
 
 def test_a_written_entry_stays_after_its_learned_stops_holding() -> None:
     w = gb.world(gb.entry("owed", {"beat": "d_owe", "is": ["owed"]}))
-    owed = apply(at(w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
+    owed = vb.owing(at(w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
     assert written(owed) == ["owed"]
     handed = apply(owed, HandOver("d_owe"), w)
     assert all(o.visit != "d_owe" for o in handed.ledger)

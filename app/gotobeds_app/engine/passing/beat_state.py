@@ -59,5 +59,9 @@ def when_of(world: World, beat: str) -> When | None:
 
 
 def comes(state: State, world: World, beat: str) -> bool:
-    """`beat` comes to the counter now: it has no `when`, or its `when` holds."""
+    """`beat` comes to the counter now: it has no `when`, or its `when` holds. A return scene (`counter/aside.py`) comes
+    only while a remedy is set aside for its visit."""
+    visit = world.content.returning.get(beat)
+    if visit is not None:
+        return any(o.visit == visit and o.set_aside for o in state.ledger)
     return holds(state, world, when_of(world, beat))

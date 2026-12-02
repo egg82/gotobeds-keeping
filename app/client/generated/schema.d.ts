@@ -481,6 +481,8 @@ export interface components {
             /** Who */
             who: components["schemas"]["PersonView"][];
             due: components["schemas"]["DayView"] | null;
+            /** Takes */
+            takes: components["schemas"]["CounterRemedyView"][];
         };
         /**
          * ArrivalView
@@ -627,6 +629,18 @@ export interface components {
             do: string;
             /** Why */
             why: string;
+        };
+        /**
+         * CallBackView
+         * @description The front-room slot a villager calls back in.
+         */
+        CallBackView: {
+            day: components["schemas"]["DayView"];
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "morning" | "afternoon";
         };
         /**
          * CallWorkView
@@ -972,6 +986,16 @@ export interface components {
             name: string;
         };
         /**
+         * ForView
+         * @description An owed commission a remedy being made can be set aside for: what `make` names as `aside`.
+         */
+        ForView: {
+            /** Visit */
+            visit: string;
+            villager: components["schemas"]["PersonView"];
+            due: components["schemas"]["DayView"];
+        };
+        /**
          * ForgetWorkView
          * @description A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview.
          */
@@ -1195,8 +1219,11 @@ export interface components {
             calls: string | null;
             /** Forgets */
             forgets: string | null;
-            /** Handable */
-            handable: boolean;
+            /** Set Aside */
+            set_aside: boolean;
+            /** Asidable */
+            asidable: boolean;
+            calls_back: components["schemas"]["CallBackView"] | null;
             /** Terms */
             terms: components["schemas"]["TermView"][];
             taken: components["schemas"]["TermView"] | null;
@@ -1215,6 +1242,8 @@ export interface components {
             mood: string;
             /** Spans */
             spans: components["schemas"]["SpanView"][];
+            /** Backdrop */
+            backdrop?: string | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -1325,6 +1354,10 @@ export interface components {
         OpeningView: {
             /** Ebba */
             ebba: string[];
+            /** News From */
+            news_from: number;
+            /** Unwritten */
+            unwritten: string[];
             /** Lines */
             lines: components["schemas"]["LineView"][];
             /** Label */
@@ -1343,16 +1376,16 @@ export interface components {
         };
         /**
          * OwingView
-         * @description What the shop owes someone at the counter, and whether it may be handed over now.
+         * @description What the shop owes someone at the counter, and where it stands.
          */
         OwingView: {
             /** Visit */
             visit: string;
             remedy: components["schemas"]["CounterRemedyView"];
-            /** Handable */
-            handable: boolean;
-            /** Leavable */
-            leavable: boolean;
+            /** Set Aside */
+            set_aside: boolean;
+            /** Asidable */
+            asidable: boolean;
         };
         /**
          * PageView
@@ -1437,6 +1470,10 @@ export interface components {
             forgotten: boolean;
             /** Hours */
             hours: number;
+            /** Owed To */
+            owed_to: components["schemas"]["ForView"][];
+            /** Preselected */
+            preselected: string | null;
         };
         /** RefusedEvent */
         RefusedEvent: {
@@ -1489,8 +1526,6 @@ export interface components {
          * @description Renewing a slack ring from the wall, done at night by the `renew` command.
          */
         RenewalView: {
-            /** Threading */
-            threading: string;
             /** Hours */
             hours: number;
             /** Years */
@@ -1861,7 +1896,8 @@ export interface components {
         };
         /**
          * SupplyDayView
-         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true.
+         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):
+         *     everything on it comes true. The walk's day and the days after it carry no event or feast.
          */
         SupplyDayView: {
             day: components["schemas"]["DayView"];
@@ -1869,6 +1905,8 @@ export interface components {
             arrivals: components["schemas"]["ArrivalView"][];
             /** Expected */
             expected: components["schemas"]["PersonView"][];
+            /** Walk */
+            walk: boolean;
         };
         /** TagView */
         TagView: {

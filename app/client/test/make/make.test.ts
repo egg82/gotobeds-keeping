@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { heldOf, rowOf, traysOf } from '../../src/counter/make/rows';
+import { heldOf, makePayload, rowOf, traysOf } from '../../src/counter/make/rows';
 import { play } from '../../src/counter/talk/play';
 import { personOf, talkFor } from '../../src/counter/talk/talk';
 import bryonyState from '../counter/fixtures/bryony_state.json';
@@ -17,12 +17,17 @@ const json = (body: unknown, status = 200): typeof fetch => async () => new Resp
 // The morning has nothing to make: the mortar has no recipes to list, so it stays inert.
 assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is makeable in the morning');
 
-// Day one's afternoon: the tea, from the one valerian, for its stated hour.
+// Day one's afternoon: the tea, from the one valerian, for its stated hour; Bryony is owed it, so the sheet asks who it
+// is for and chooses her, the only one owed.
 const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map(rowOf), [{
   makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours', author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
+  owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony' }], preselected: 'bryony_gran_tired',
 }]);
+const row = rowOf(afternoon.recipes[0]!);
+assert.deepEqual([makePayload(row, 'bryony_gran_tired'), makePayload(row, null)],
+  [{ recipe: 'sleep_tea', aside: 'bryony_gran_tired' }, { recipe: 'sleep_tea' }], 'for her, or for the shelf');
 
 // Day two's afternoon lists both, in the API's order; the eel and salt each come once.
 const day2 = counterFrom(eelAfternoon as StateView);
@@ -47,21 +52,21 @@ assert.deepEqual(traysOf(afternoon.stock).map((t) => [t.label, t.held.map((h) =>
 assert.deepEqual(traysOf([]), [], 'an empty shop has no trays');
 
 // Making the tea: the body names the recipe and the log length the page saw; the counter is redrawn from what came back,
-// with nothing to read, the hour spent, the tea in stock and Bryony's note ready to hand over.
+// with nothing to read, the hours spent, and the tea set aside for Bryony rather than put on the shelf.
 const calls: string[] = [];
 const recording: typeof fetch = async (input, init) => {
   calls.push(`${String(input)} ${String(init?.body)}`);
   return new Response(JSON.stringify(madeTea), { status: 200 });
 };
-const made = await play(afternoon, 'make', { recipe: 'sleep_tea' }, recording);
-assert.deepEqual(calls, [`/api/saves/${afternoon.saveId}/commands {"after":${afternoon.commands},"kind":"make","payload":{"recipe":"sleep_tea"}}`]);
+const made = await play(afternoon, 'make', { recipe: 'sleep_tea', aside: 'bryony_gran_tired' }, recording);
+assert.deepEqual(calls, [`/api/saves/${afternoon.saveId}/commands {"after":${afternoon.commands},"kind":"make","payload":{"recipe":"sleep_tea","aside":"bryony_gran_tired"}}`]);
 assert.equal(made.kind, 'moved');
 if (made.kind === 'moved') {
   assert.deepEqual(made.replies, []);
   assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 2, 'the stated hours are the hours spent');
-  assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve', 'sleep_tea']);
+  assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve'], 'made for her, it is set aside, not shelved');
   assert.deepEqual(made.counter.recipes, [], 'no more valerian, so nothing left to make');
-  assert.equal(made.counter.ledger[0]?.handable, true);
+  assert.equal(made.counter.ledger[0]?.set_aside, true);
 }
 
 // Salting the kept eel: nothing is made, the eel stays, and the shop's one line is read in the talk slot with no face.

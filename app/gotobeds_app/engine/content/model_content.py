@@ -16,7 +16,7 @@ from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
 from .model import Line, Ring, Rumour, Villager, Visit
-from .model_days import Days, Scene
+from .model_days import Days, PlayedDay, Scene
 
 
 @dataclass(frozen=True)
@@ -58,8 +58,30 @@ class Content:
         return {v.id: v for v in self.visits}
 
     @cached_property
+    def played_by_day(self) -> dict[int, PlayedDay]:
+        """The played days by day number, the first in data order."""
+        out: dict[int, PlayedDay] = {}
+        for d in self.days.played:
+            out.setdefault(d.day, d)
+        return out
+
+    @cached_property
+    def second_chance(self) -> dict[str, str]:
+        """The visit offering each visit again (`Visit.second_chance_of`), the first in data order."""
+        out: dict[str, str] = {}
+        for v in self.visits:
+            if v.second_chance_of is not None:
+                out.setdefault(v.second_chance_of, v.id)
+        return out
+
+    @cached_property
     def scene_by_id(self) -> dict[str, Scene]:
         return {s.id: s for s in self.scenes}
+
+    @cached_property
+    def returning(self) -> dict[str, str]:
+        """Each return scene's visit: the visit whose `returns` names it (`counter/aside.py`)."""
+        return {v.returns: v.id for v in self.visits if v.returns is not None}
 
     @cached_property
     def riding_by_day(self) -> dict[int, tuple[tuple[str, tuple[str, ...] | None], ...]]:

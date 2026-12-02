@@ -70,7 +70,7 @@ def test_hands_over_unknown_remedy_and_promised_unknown_line() -> None:
 
 
 def test_hands_over_with_a_counter_remedy_and_a_due_day_is_sound() -> None:
-    d = sound()
+    d = cb.returning(sound())
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
     assert found(d) == []
 
@@ -85,7 +85,7 @@ def test_hands_over_without_due_in_days_is_owes_without_due() -> None:
     d = sound()
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
     cb.put(d, ("visits", 0, "due_in_days"), cb.GONE)
-    assert found(d) == [("visits[0].on_outcome.o_tea.hands_over", "owes_without_due")]
+    assert found(cb.returning(d)) == [("visits[0].on_outcome.o_tea.hands_over", "owes_without_due")]
 
 
 def test_promised_without_hands_over() -> None:

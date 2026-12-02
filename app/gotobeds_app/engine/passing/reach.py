@@ -4,7 +4,8 @@ read from where the calendar places the beats still to come, the ledger, the rec
 It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
 engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
-(`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's) and fall by one per promise that can still break, never below the bond once
+(`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's; a remedy owed at the counter
+moves it only once it can be handed over, `handed.py`) and fall by one per promise that can still break, never below the bond once
 reached; asking cannot be unsaid, nor a way's piece unwritten, nor an entry meeting a fate unwritten, and one not
 written yet can come to be while its `learned` can still hold; a ring, the marsh's hold and the heavier of two costs may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
@@ -22,7 +23,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from ..back_room.call import stayed
-from ..content import Content, Visit, When
+from ..content import Visit, When
 from ..counter.order import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
@@ -32,6 +33,8 @@ from ..world import World
 from ..endings.after import beats_on, frozen
 from ..endings.fixed import fate_entries, fate_holds, fate_written
 from .beat_state import holds, standing, when_of
+from .handed import gain_by
+from .kept import Kept
 from .stood import missed, second_of, stands
 
 Pos = tuple[int, int, int]
@@ -44,20 +47,22 @@ ANY = frozenset({"*"})
 _UNSETTLED = ("open", "owed", "unmet")
 
 
-_placed: list[tuple[Content, dict[str, tuple[int, int]]]] = []
+_placed = Kept[None, dict[str, tuple[int, int]]]()
 
 
 def placed_at(world: World, beat: str) -> tuple[int, int] | None:
     """The day and slot index content places `beat` in, or None when it is placed nowhere. Indexed once per content: the
     readers above ask it for every beat still to come, many times a state."""
-    if not _placed or _placed[0][0] is not world.content:
-        index: dict[str, tuple[int, int]] = {}
+    kept = _placed.of(world.content)
+    index = kept.get(None)
+    if index is None:
+        index = dict[str, tuple[int, int]]()
         for d in world.content.days.played:
             for i, slot in enumerate(ORDER):
                 for b in d.beats[slot]:
                     index.setdefault(b, (d.day, i))
-        _placed[:] = [(world.content, index)]
-    return _placed[0][1].get(beat)
+        kept[None] = index
+    return index.get(beat)
 
 
 def here(state: State) -> Pos:
@@ -65,9 +70,19 @@ def here(state: State) -> Pos:
     return state.day, ORDER.index(state.slot), state.beat
 
 
+_come_kept = Kept[str, Pos | None]()
+
+
 def to_come(state: State, world: World, beat: str) -> Pos | None:
     """Where `beat` still comes to the counter, or None when its slot is behind the player (a morning slept through
-    brings its beats in the afternoon)."""
+    brings its beats in the afternoon). Kept per state (`kept.py`)."""
+    kept = _come_kept.of(state, world)
+    if beat not in kept:
+        kept[beat] = _to_come(state, world, beat)
+    return kept[beat]
+
+
+def _to_come(state: State, world: World, beat: str) -> Pos | None:
     at = placed_at(world, beat)
     if at is None:
         return None
@@ -84,7 +99,7 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
 
 
 def _visit(world: World, beat: str) -> Visit | None:
-    return next((v for v in world.content.visits if v.id == beat), None)
+    return world.content.visit_by_id.get(beat)
 
 
 def _records(world: World, beat: str) -> frozenset[str]:
@@ -113,9 +128,18 @@ class Given:
 
 def possible(state: State, world: World, when: When | None, before: Pos = END,
              gone: frozenset[str] = frozenset(), late: tuple[str, Pos] | None = None) -> bool:
-    """`when` can still hold at some point before `before`: an upper bound, so False is certain."""
-    given = Given(gone, late)
-    return when is None or all(_cond(state, world, c, before, given, ()) for c in when.conditions)
+    """`when` can still hold at some point before `before`: an upper bound, so False is certain. Kept per state
+    (`kept.py`): a way's last chance asks again what its open or closed reading asked."""
+    if when is None:
+        return True
+    kept, key = _possible_kept.of(state, world), (when, before, gone, late)
+    if key not in kept:
+        given = Given(gone, late)
+        kept[key] = all(_cond(state, world, c, before, given, ()) for c in when.conditions)
+    return kept[key]
+
+
+_possible_kept = Kept[tuple[When, Pos, frozenset[str], tuple[str, Pos] | None], bool]()
 
 
 def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: tuple[str, ...]) -> bool:
@@ -152,7 +176,7 @@ def _beat(state: State, world: World, beat: str, states: frozenset[str], before:
     """`beat` can come to stand in `states`: itself, or, while it stands unmet or missed, the visit offering it again."""
     if _settles(state, world, beat, states, before, given, path):
         return True
-    again, first = second_of(world, beat), next((v for v in world.content.visits if v.id == beat), None)
+    again, first = second_of(world, beat), _visit(world, beat)
     return (again is not None and first is not None and again not in path
             and (standing(state, beat) == "unmet" or standing(state, beat) in missed(first))
             and _settles(state, world, again, states, before, given, path))
@@ -204,21 +228,33 @@ def _can_break(visit: Visit) -> bool:
     return any(r.owes_work for r in visit.on_outcome.values())
 
 
+_moving = Kept[str, tuple[Visit, ...]]()
+
+
+def _movers(world: World, patron: str) -> tuple[Visit, ...]:
+    """The visits that can move `patron`'s trust, theirs or another's crediting them, in data order; kept per content."""
+    kept = _moving.of(world.content)
+    if patron not in kept:
+        kept[patron] = tuple(v for v in world.content.visits if v.villager == patron or _gain(v, patron) != 0)
+    return kept[patron]
+
+
 def _trust_range(state: State, world: World, patron: str, before: Pos, given: Given,
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
     now = here(state)
-    live: list[tuple[Visit, Pos | None]] = []
-    for v in world.content.visits:
-        if v.id in given.gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
+    live: list[tuple[Visit, int]] = []
+    for v in _movers(world, patron):
+        if v.id in given.gone or v.id in path:
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and given.first(v.id, now) <= before:
-            live.append((v, None))
+        if at in ("open", "owed") and (settle := given.first(v.id, now)) <= before:
+            live.append((v, gain_by(state, world, v, patron, settle, False, before)))
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None \
-                and given.first(v.id, _after(pos)) <= before and _comes(state, world, v.id, pos, given, (*path, v.id)):
-            live.append((v, pos))
-    gains = _alternatives(live, patron)
+                and (settle := given.first(v.id, _after(pos))) <= before \
+                and _comes(state, world, v.id, pos, given, (*path, v.id)):
+            live.append((v, gain_by(state, world, v, patron, settle, settle == _after(pos), before)))
+    gains = _alternatives(live)
     t = trust(state, patron)
     falls = sum(1 for v, _ in live if v.villager == patron and _can_break(v))
     return (t if t >= BOND else t - falls), t + sum(gains)
@@ -239,14 +275,14 @@ def _exclusive(a: Visit, b: Visit) -> bool:
     return any(w is not None and w[0] == other.id and w[1] <= {"none", "left"} for w, other in ((x, b), (y, a)))
 
 
-def _alternatives(live: Iterable[tuple[Visit, Pos | None]], patron: str) -> list[int]:
+def _alternatives(live: Iterable[tuple[Visit, int]]) -> list[int]:
     """The best gain of each group of visits only one of which can move trust (`_exclusive` pairwise); any other visit
     counts on its own."""
-    groups: list[list[Visit]] = []
-    for v, _ in live:
-        home = next((g for g in groups if all(_exclusive(v, u) for u in g)), None)
+    groups: list[list[tuple[Visit, int]]] = []
+    for v, gain in live:
+        home = next((g for g in groups if all(_exclusive(v, u) for u, _ in g)), None)
         if home is None:
-            groups.append([v])
+            groups.append([(v, gain)])
         else:
-            home.append(v)
-    return [max(_gain(v, patron) for v in g) for g in groups]
+            home.append((v, gain))
+    return [max(gain for _, gain in g) for g in groups]

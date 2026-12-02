@@ -22,7 +22,10 @@ def test_a_new_save_opens_on_the_ledger_and_signing_closes_it(make_client: Maker
     opening = client.get(f"/api/saves/{save_id}/state").json()["opening"]
     assert opening["skippable"] is False
     assert opening["ebba"] and opening["label"]
-    assert [ln["speaker"]["kind"] for ln in opening["lines"]] == ["shop"] * 4
+    assert [ln["speaker"]["kind"] for ln in opening["lines"]] == ["shop"] * 5
+    assert [ln["backdrop"] for ln in opening["lines"]] == ["counter", "counter", "window", "counter", "counter"]
+    assert opening["news_from"] == 3
+    assert opening["unwritten"] == ["9 March.", "10 March.", "11 March."]
     signed = send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"}).json()["state"]
     assert signed["opening"] is None
     assert client.get(f"/api/saves/{save_id}/state").json()["opening"] is None

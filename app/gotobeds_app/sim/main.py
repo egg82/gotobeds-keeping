@@ -12,7 +12,7 @@ from .branches import check_branches, check_floor, check_names, check_reached, c
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_named, print_not_checked,
-                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes)
+                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.pace import pace_failures, step_failures
 from .scenes import check_assessor, check_ending_scenes
@@ -97,6 +97,7 @@ def floor(library: Library) -> list[Failure]:
     checked = check_floor(library)
     for f in checked.floors:
         print_floor(f)
+    print_squeeze(checked.runs, checked.squeezed)
     for failure in checked.failures:
         print_failure(failure)
     return list(checked.failures)

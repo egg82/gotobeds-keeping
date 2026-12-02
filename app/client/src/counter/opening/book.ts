@@ -1,6 +1,7 @@
 // The account book open on the counter: Ebba's last entries in her hand on the left page, the player's page on the right.
 // Before the player has signed, the right page is the form that signs it (the save's `name` command); after, their name
-// in their own hand. The jar label shows on Ebba's page once the opening's last line is read.
+// in their own hand. Once the opening reaches its news, the dated lines after her last entry show with nothing written
+// beside them, and her jar label.
 import type { YouView } from '../../api';
 import { el, refuse } from '../dom';
 import { OPENING } from './text';
@@ -38,10 +39,27 @@ function signForm(doc: Document, you: YouView, sign: Sign): HTMLElement {
   return form;
 }
 
-/** `label` is null until it should show; `sign` is null once the page is signed, when `you.name` is written there. */
-export function drawBook(doc: Document, ebba: string[], label: string | null, you: YouView, sign: Sign | null): HTMLElement {
-  const left = el(doc, 'div', 'book-page', ...ebba.map((entry) => el(doc, 'p', 'ebba', entry)));
-  if (label !== null) left.append(el(doc, 'p', 'jar-label ebba', label));
+function written(doc: Document, className: string, words: string, n: number, writing: boolean): HTMLElement {
+  const p = el(doc, 'p', writing ? `${className} writing` : className, words);
+  p.style.setProperty('--n', String(n));
+  return p;
+}
+
+/** What Ebba's page shows once the opening reaches its news. */
+export interface News {
+  unwritten: string[];
+  label: string;
+}
+
+/** `news` is null until it should show; `sign` is null once the page is signed, when `you.name` is written there.
+ * `fresh` marks what this step brings onto the page, so it is written in once: Ebba's entries when the lines begin, the
+ * news when it first shows. */
+export function drawBook(doc: Document, ebba: string[], news: News | null, you: YouView, sign: Sign | null, fresh: 'entries' | 'news' | null): HTMLElement {
+  const left = el(doc, 'div', 'book-page', ...ebba.map((entry, n) => written(doc, 'ebba', entry, n, fresh === 'entries')));
+  if (news !== null) {
+    left.append(...news.unwritten.map((date, n) => written(doc, 'ebba bare', date, n, fresh === 'news')));
+    left.append(written(doc, 'jar-label ebba', news.label, news.unwritten.length, fresh === 'news'));
+  }
   const right = el(doc, 'div', 'book-page own');
   right.append(sign === null ? el(doc, 'p', 'signed', you.name ?? '') : signForm(doc, you, sign));
   const book = el(doc, 'div', 'book', left, right);

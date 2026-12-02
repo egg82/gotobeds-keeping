@@ -56,6 +56,8 @@ def save(path, body):
 
 END, NEXT = ('end_slot',), ('next',)
 SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'})
+FOR_HER = ('make', {'recipe': 'sleep_tea', 'aside': 'bryony_gran_tired'})  # made for Bryony: set aside, she calls back for it
+FOR_SHELF = ('make', {'recipe': 'sleep_tea'})  # made for the shelf: the wall note can set it aside
 WILF = ('trade', {'visit': 'wilf_eels'})
 TO_WILF = (NEXT, END, END)  # Bryony let go, Ebba's label and day one's afternoon ended: Wilf is at the counter that night
 EMPTY = (NEXT, NEXT)  # Bryony let go, then Ebba's label read: the morning's counter is empty, her case still open
@@ -96,12 +98,12 @@ save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, NEXT, ('wai
 tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))
 save('make/fixtures/tea_label', play(SLEEP_TEA).get('state'))
-save('make/fixtures/made_tea', play(SLEEP_TEA, ('make', {'recipe': 'sleep_tea'})).last)
-save('make/fixtures/handed_over', play(SLEEP_TEA, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
-for name, steps in (('owing/unmade', tea), ('owing/made', (SLEEP_TEA, ('make', {'recipe': 'sleep_tea'}), END))):
-    state = play(*steps).get('state')
-    assert state['counter']['beat'] == 'bryony_back_for_tea', state['counter']['beat']
-    save('counter/fixtures/' + name, state)
+save('make/fixtures/made_tea', play(SLEEP_TEA, FOR_HER).last)
+save('make/fixtures/made_for_shelf', play(SLEEP_TEA, FOR_SHELF).last)
+save('make/fixtures/handed_over', play(SLEEP_TEA, FOR_HER, NEXT, END, NEXT).last)  # her return: Go on sees her take it
+state = play(SLEEP_TEA, FOR_HER, NEXT, END).get('state')
+assert state['counter']['beat'] == 'bryony_back_for_tea', state['counter']
+save('counter/fixtures/owing/made', state)
 eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
@@ -119,6 +121,10 @@ def ended_until(s, done):
 
 
 at_walk = lambda st: (st['counter'] or {}).get('beat') == 'walk_to_third_post'
+still_waiting = lambda st: (st['counter'] or {}).get('beat') == 'bryony_still_waiting'
+save('counter/fixtures/owing/unmade', ended_until(play(SLEEP_TEA), still_waiting).get('state'))  # day 4, no tea made
+shelf = ended_until(play(SLEEP_TEA, FOR_SHELF), still_waiting)  # day 4, the tea on the shelf and nothing set aside
+save('counter/fixtures/owing/shelf', shelf.get('state'))
 save('counter/fixtures/walk_scene', ended_until(play(), at_walk).get('state'))
 at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Abner's commission, let go on day 31, is due today
 s = ended_until(play(), at_35)
@@ -151,7 +157,7 @@ def at_wat_night():
 s = at_wat_night()
 save('backroom/fixtures/night_at_wat', s.get('state'))
 save('threading/fixtures/kit_keeping', B.call('GET', '/api/threadings/kit_keeping')[1])
-save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'grass'])[1])
+save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'feather', 'grass'])[1])
 
 
 def at_keep_gran():
@@ -181,7 +187,7 @@ def at_michaelmas_night():
 
 s = at_michaelmas_night()
 save('backroom/fixtures/night_slack_kit', s.get('state'))
-save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit', charms=['tooth', 'bit', 'grass'])[1])
+save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit')[1])
 s = at_michaelmas_night()
 kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
 while s.get('state')['day'] < kit['holds_through']['day']:
@@ -192,10 +198,9 @@ save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-previe
 
 
 def at_bryony_with_tea():
-    """Day 4's morning with Bryony's visit at the counter, a sleep tea held to pay her with: two teas made on day one
-    (the second from the herb bed's valerian, made once the afternoon's hours are spent), one handed over."""
-    s = play(SLEEP_TEA, END, ('make', {'recipe': 'sleep_tea'}), ('source', {'sourcing': 'herb_bed'}),
-             ('hand_over', {'visit': 'bryony_gran_tired'}), END, END, ('make', {'recipe': 'sleep_tea'}))
+    """Day 4's morning with Bryony's visit at the counter, a sleep tea held to pay her with: one tea made for her on day
+    one, which she calls back for, and a second from the herb bed's valerian, made on day two for the shelf."""
+    s = play(SLEEP_TEA, END, FOR_HER, ('source', {'sourcing': 'herb_bed'}), END, END, FOR_SHELF)
     return ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
 
 

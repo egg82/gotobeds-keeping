@@ -9,11 +9,16 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, State, World, standing, visit_from_data
+from gotobeds_app.engine import (
+    SLOT_HOURS, ContentFormatError, Next, Open, Slot, State, World, standing, visit_from_data,
+)
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.branches import floor
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
+from gotobeds_app.sim.readout import Readout
+from gotobeds_app.sim.run import Run
+from gotobeds_app.sim.violation import SQUEEZE_UNRULED
 
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
 WAT_WAY_DAY = 152
@@ -133,3 +138,43 @@ def test_fixed_by_date_parses_on_a_diagnosis_or_ask_visit(visit: str):
 def test_fixed_by_date_is_refused_on_a_trade():
     with pytest.raises(ContentFormatError):
         visit_from_data({**_raw("bryony_reed_cuts"), "fixed_by_date": True})
+
+
+def _squeezed() -> Readout:
+    """A readout that saw two promises owing sleep tea at once with nothing set aside: Lettice's and a planted second."""
+    w = shipped().world()
+    before = State(seed=1, day=30, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0)
+    two = (Open("lettice_son_walks", 35, "sleep_tea", "boy_sleep_tea"), Open("jory_knocks", 35, "sleep_tea", "jory_sleeps"))
+    readout = Readout()
+    readout.record(before, replace(before, ledger=two), w, Next())
+    assert readout.contested == 1
+    return readout
+
+
+def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_rule(monkeypatch: pytest.MonkeyPatch):
+    w = shipped().world()
+    route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
+    clean = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
+    assert clean.squeezed == 0 and not any(f.violation.invariant == SQUEEZE_UNRULED for f in clean.failures)
+    real, squeezed = floor.play, _squeezed()
+
+    def planted_play(*args: Any, **kwargs: Any) -> Run:
+        return replace(real(*args, **kwargs), readout=squeezed)
+
+    monkeypatch.setattr(floor, "play", planted_play)
+    planted = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
+    [squeeze] = [f.violation.detail for f in planted.failures if f.violation.invariant == SQUEEZE_UNRULED]
+    assert planted.squeezed == planted.runs > 0 and squeeze.startswith(f"{planted.runs} of {planted.runs} floor runs")
+    assert "A promised remedy is set aside, and collected" in squeeze
+
+
+def test_a_route_that_renews_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
+    from gotobeds_app.sim.branches.routes import route_player
+    from gotobeds_app.sim.run import play
+    lib = shipped()
+    late = next(r for r in load_routes(lib.world()) if r.late)
+    on_time = replace(late, late=False)
+    renewals = [[d for d, kind in play(lib, 1, "late", 50, using=route_player(r), checked=False).state.workings
+                 if kind == "keeping" and d > 40] for r in (on_time, late)]
+    assert renewals == [[42, 44, 46], [45, 47, 49]]
+    assert missing(late, "wat_kit_renewal", "diagnosis").late

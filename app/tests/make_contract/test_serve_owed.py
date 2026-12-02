@@ -20,7 +20,7 @@ def test_serve_without_hands_over_concludes_as_before() -> None:
 def test_serve_with_hands_over_leaves_the_visit_owed() -> None:
     w = mb.world()
     before = at(w, "d_owe")
-    after = apply(before, Serve("d_owe", "c1", "r1"), w)
+    after = vb.owing(before, w, Serve("d_owe", "c1", "r1"), "draught")
     assert after.ledger == (Open("d_owe", before.day + 3, owes="draught", outcome="cured_a"),)  # first beat: nothing passed
     assert after.results == before.results
     assert after.stock == before.stock and after.turn == before.turn + 1
@@ -35,7 +35,7 @@ def test_an_outcome_without_hands_over_on_the_same_visit_concludes() -> None:
 def test_owed_commissions_append_in_order_with_their_own_due_days() -> None:
     w = mb.world()
     state = at(w, "d_owe")
-    state = apply(state, Serve("d_owe", "c1", "r1"), w)
+    state = vb.owing(state, w, Serve("d_owe", "c1", "r1"), "draught")
     state = vb.to_counter(state, w, "d_owe_b")
     state = apply(state, Serve("d_owe_b", "c1", "r1"), w)
     assert state.ledger == (Open("d_owe", 1 + 3, owes="draught", outcome="cured_a"),
@@ -71,7 +71,7 @@ def test_not_here() -> None:
 
 def test_already_owed_beats_the_case_codes() -> None:
     w = mb.world()
-    state = apply(at(w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
+    state = vb.owing(at(w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
     for step in (("c1", "r1"), ("zz", "r1"), ("c1", "zz"), ("c2", "r1")):
         mb.refuses(state, Serve("d_owe", *step), w, "already_owed")
 
@@ -86,7 +86,7 @@ def test_case_codes_then_fizzled_and_nothing_changes() -> None:
 
 def test_owed_commission_is_servable_to_the_end_of_its_due_day_then_lapses() -> None:
     w = mb.world()
-    state = apply(at(w, "d_owe"), Serve("d_owe", "c1", "r1"), w)  # due day 4
+    state = vb.owing(at(w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")  # due day 4
     state = vb.to_slot(state, w, 4, "night")
     assert "d_owe" in mb.ids(state) and ("d_owe", "none") not in state.results
     state = apply(state, EndSlot(), w)

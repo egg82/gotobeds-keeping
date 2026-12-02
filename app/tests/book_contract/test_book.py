@@ -15,14 +15,15 @@ def page(villager: str, **extra: object) -> Data:
 
 
 def opening(scene: str = "first") -> Data:
-    return {"scene": scene, "went": "03-09", "ebba": [{"on": "03-05", "text": "Her last entry."}], "label": "Ann. Two spoons.",
+    return {"scene": scene, "went": "03-09", "ebba": [{"on": "03-05", "text": "Her last entry."}], "news": "first_line", "blank": 3, "label": "Ann. Two spoons.",
             "source": "design"}
 
 
 def with_book(d: Data, pages: list[Data], start: Data | None = None) -> Data:
     d["book"] = {"pages": pages, **({"opening": start} if start is not None else {})}
     if start is not None:
-        d["lines"].append({"id": "first_line", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You came."})
+        d["lines"].append({"id": "first_line", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter",
+                           "text": "You came."})
         d["scenes"].append({"id": "first", "cast": [], "lines": ["first_line"], "source": "design"})
     return d
 
@@ -33,6 +34,7 @@ def test_a_book_parses_with_its_opening_and_pages() -> None:
     assert [(p.villager, p.ebba) for p in book.pages] == [("ann", ("Ann. Two spoons.",)), ("bo", ())]
     assert book_from_data({"pages": []}).opening is None
     assert book.opening.went == (3, 9) and [e.line for e in book.opening.ebba] == ["5 March. Her last entry."]
+    assert book.opening.unwritten == ("9 March.", "10 March.", "11 March.")
 
 
 @pytest.mark.parametrize(("raw", "where", "reason"), [
@@ -103,6 +105,28 @@ def test_the_opening_places_its_scene() -> None:
     assert ("scenes[1]", "unplaced", ()) in listing(d)
 
 
+def test_each_line_of_the_opening_names_its_backdrop() -> None:
+    d = with_book(data(), [page("ann"), page("bo")], opening())
+    c = content(d)
+    assert check_book(c, calendar()) == ()
+    bare = replace(c, lines=tuple(replace(ln, backdrop=None) if ln.id == "first_line" else ln for ln in c.lines))
+    assert [(p.where, p.reason) for p in check_book(bare, calendar())] == [("book.opening.lines[0]", "missing_backdrop")]
+
+
+def test_the_news_line_is_a_line_of_the_openings_scene() -> None:
+    d = with_book(data(), [page("ann"), page("bo")], opening())
+    d["book"]["opening"]["news"] = "scene_line"
+    assert [(p.where, p.reason) for p in check_book(content(d), calendar())] == [("book.opening.news", "unknown_id")]
+
+
+def test_a_backdrop_is_the_counter_or_the_window() -> None:
+    d = with_book(data(), [page("ann"), page("bo")], opening())
+    next(ln for ln in d["lines"] if ln["id"] == "first_line")["backdrop"] = "cellar"
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == ("lines[8].backdrop", "bad_value")
+
+
 def test_a_scene_in_the_shops_voice_alone_needs_no_cast() -> None:
     d = data()
     d["scenes"][0]["cast"] = []
@@ -126,4 +150,5 @@ def test_the_shipped_book_has_a_page_for_every_villager_and_an_opening_in_the_sh
     assert c.book.opening is not None
     scene = next(s for s in c.scenes if s.id == c.book.opening.scene)
     speakers = {ln.speaker for ln in c.lines if ln.id in scene.lines}
-    assert scene.cast == () and speakers == {"shop"} and len(scene.lines) == 4
+    assert scene.cast == () and speakers == {"shop"} and len(scene.lines) == 5
+    assert {ln.backdrop for ln in c.lines if ln.id in scene.lines} == {"counter", "window"}

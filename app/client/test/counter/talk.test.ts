@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { cueClass } from '../../src/counter/portrait';
-import { atEnd, cueOf, personOf, pointsOf, sameShowing, talkFor, type Item } from '../../src/counter/talk/talk';
+import { atEnd, cueOf, personOf, pointsOf, keptIndex, sameShowing, talkFor, type Item } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
@@ -55,11 +55,11 @@ const afterServe = talkFor(counterFrom(served.state).visit, replies);
 assert.equal(afterServe.items.length, replies.length + (counterFrom(served.state).visit?.lines.length ?? 0));
 assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_tonic');
 assert.equal(personOf(afterServe.items[0] as Item)?.id, 'bryony');
-const handed = handedOver as CommandResult;  // handed over from the wall while Ebba's label is still at the counter
+const handed = handedOver as CommandResult;  // Bryony's call-back: Go on sees her take the tea and go
 const handReplies = handed.said.map((line): Item => ({ line, people }));
+assert.deepEqual(handed.said.map((l) => l.id), ['bryony_takes_sleep_tea', 'bryony_goes_served'], 'what it meant to her, then her exit');
 const afterHand = talkFor(counterFrom(handed.state).visit, handReplies);
-assert.ok(afterHand.items.length > handReplies.length, 'the beat at the counter still has lines to read');
-assert.equal(atEnd(afterHand, handReplies.length - 1), false, 'the beat is not offered while the reply is read');
+assert.deepEqual(afterHand.items.slice(0, 2).map((i) => i.line.id), handed.said.map((l) => l.id), 'her reply is read first');
 
 // A shop line keeps the beat's first person; a villager's own line is drawn with that villager.
 const walk = counterFrom(walkScene as StateView);
@@ -77,6 +77,12 @@ const labelMade = counterFrom((madeTea as CommandResult).state);
 assert.equal(label.visit?.beat, labelMade.visit?.beat, 'the make leaves the label at the counter');
 assert.deepEqual(label.visit?.lines.map((l) => l.id), labelMade.visit?.lines.map((l) => l.id), 'and the API serves its lines again');
 assert.equal(sameShowing(label, labelMade, []), true);
+// Read through Bryony's replies to the label's last line, the make keeps the slip on that line, not past the end.
+const readThrough = talkFor(label.visit, [{ line: talk.items[0]!.line, people: [] }, { line: talk.items[1]!.line, people: [] }]);
+const lastLine = readThrough.items.length - 1;
+const kept = keptIndex(label, labelMade, [], lastLine, 2);
+assert.equal(talkFor(labelMade.visit, []).items[kept]?.line.id, readThrough.items[lastLine]?.line.id, 'the same line, its replies gone');
+assert.equal(keptIndex(label, bryony, [], lastLine, 2), 0, 'another beat starts at the top');
 assert.equal(sameShowing(null, labelMade, []), false, 'a first draw reads from the top');
 assert.equal(sameShowing(label, labelMade, talk.items), false, 'a reply to the command is read first');
 assert.equal(sameShowing(label, bryony, []), false, 'another beat');

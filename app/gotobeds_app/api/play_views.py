@@ -69,8 +69,14 @@ class OpeningView(BaseModel):
 
     ebba: list[str]
     """Ebba's last entries, in her hand on the ledger's left page; empty when content has no opening."""
+    news_from: int
+    """The index in `lines` from which the ledger shows the unwritten dates and the label, as the news."""
+    unwritten: list[str]
+    """The dated lines after Ebba's last entry, with nothing written beside them (the day she went, then the days
+    after). Empty when content has no opening."""
     lines: list[LineView]
-    """Read one at a time after the player has signed; empty when content has no opening."""
+    """Read one at a time after the player has signed, each naming the picture behind it; empty when content has no
+    opening."""
     label: str | None
     """One of Ebba's jar labels, shown with the last of `lines`; None when content has no opening."""
     skippable: bool
@@ -160,13 +166,15 @@ class CommandResult(BaseModel):
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
     `end_slot` that skips days; empty otherwise."""
     said: list[LineView]
-    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line, a
+    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line,
+    the reply line of each remedy set aside that a `next` saw its villager take (then their exit), a
     `terms`'s answer from the patron, a `make`
     stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
-    """What the work that concluded a visit met (a `serve`, `hand_over`, `thread`, `unthread` or `call_back`): "real_problem", "request" or
+    """What the work that concluded a visit met (a `serve`, `hand_over`, `thread`, `unthread` or `call_back`, or a `next`
+    that saw a remedy set aside taken): "real_problem", "request" or
     "neither"; None for any other command."""
 
 
@@ -175,9 +183,10 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
         return None
     opening = content.book.opening
     if opening is None:
-        return OpeningView(ebba=[], lines=[], label=None, skippable=later_save)
+        return OpeningView(ebba=[], news_from=0, unwritten=[], lines=[], label=None, skippable=later_save)
     scene = next(s for s in content.scenes if s.id == opening.scene)
-    return OpeningView(ebba=[e.line for e in opening.ebba], lines=[line_view(content, ln, state) for ln in scene.lines],
+    return OpeningView(ebba=[e.line for e in opening.ebba], news_from=scene.lines.index(opening.news),
+                       unwritten=list(opening.unwritten), lines=[line_view(content, ln, state) for ln in scene.lines],
                        label=opening.label, skippable=later_save)
 
 

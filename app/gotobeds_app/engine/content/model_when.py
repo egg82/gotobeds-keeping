@@ -1,6 +1,7 @@
 """A beat's `when`, as a frozen value: what a visit or scene waits on, and what writes a grimoire entry."""
 
 from dataclasses import dataclass
+from functools import cached_property
 
 
 @dataclass(frozen=True)
@@ -28,7 +29,7 @@ class When:
     trust: str | None = None
     """The patron whose trust band `states` names, or None."""
     hold: str | None = None
-    """`"spread"`, `"stuck"` or `"names"`: the reading of the marsh's hold whose band `states` names, or None."""
+    """A key of `HOLD_BANDS`: the reading of the marsh's hold whose band `states` names, or None."""
     asked: str | None = None
     """The villager whose asking `states` names, or None."""
     terms: str | None = None
@@ -55,9 +56,9 @@ class When:
         """This condition, without `also`, keys on the ending reached: its colouring, its door or its fiction."""
         return self.ending is not None or self.door is not None or self.fiction is not None
 
-    @property
+    @cached_property
     def conditions(self) -> tuple["When", ...]:
-        """This condition without `also`, then each of `also`."""
+        """This condition without `also`, then each of `also`; worked out once, since a `when` never changes."""
         return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
                      door=self.door, fiction=self.fiction, way=self.way,
                      ring=self.ring, heavier=self.heavier, fate=self.fate), *self.also)

@@ -3,7 +3,7 @@
 // there is a save to draw from: the same room, with no facts.
 import { sprite, type Kind } from './art';
 import { el } from './dom';
-import { hoursText, type Counter } from './facts';
+import { FIRST_SLOT_LABEL, hoursText, type Counter } from './facts';
 import { makeGuide, type MakeGuide } from './make/guide';
 import { blankRow } from './make/labels';
 import { drawStock } from './make/stock';
@@ -84,8 +84,7 @@ function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: 
   wall.append(
     winSlot(doc, counter),
     plaque(doc, counter),
-    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.visit?.owing?.visit ?? null, counter?.wants ?? [],
-      counter?.day.number ?? 0),
+    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0),
     parts.portrait,
     talk(doc, parts.slip, parts.choices),
   );
@@ -141,7 +140,7 @@ export function shelfButton(doc: Document, kind: Kind, art: string, id: ActionId
 /** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
  * null. */
 export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null): HTMLElement {
-  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', counter === null ? null : endSlot, { slot: counter?.slot.label ?? 'slot' });
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', counter === null ? null : endSlot, { slot: counter?.slot.label ?? FIRST_SLOT_LABEL });
   button.classList.add('end');
   return button;
 }

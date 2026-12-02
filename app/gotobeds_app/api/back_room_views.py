@@ -10,14 +10,12 @@ from .day_views import DayView, day_view
 class RenewalView(BaseModel):
     """Renewing a slack ring from the wall, done at night by the `renew` command."""
 
-    threading: str
-    """The ring threading case to play, for `GET /api/threadings/{case_id}`."""
     hours: int
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
-    """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
+    """Years renewing it costs the shopkeeper; exactly what it costs."""
     workable: bool
-    """`renew` would be accepted now with a ring that holds: it is night and the night has the hours."""
+    """`renew` would be accepted now: it is night and the night has the hours. One tap renews it; there is no threading."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -146,7 +144,7 @@ class CostsView(BaseModel):
 
 
 def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
-    return RenewalView(threading=r.threading, hours=r.hours, years=r.years, workable=r.refused is None, sticks_mark=sticks)
+    return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, sticks_mark=sticks)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:

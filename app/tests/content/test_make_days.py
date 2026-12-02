@@ -28,15 +28,15 @@ def test_the_morning_diagnosis_promises_the_tea_and_ebbas_label_comes_next_with_
     assert [r.id for r in engine.makeable(morning, WORLD)] == ["sleep_tea"]
 
 
-def test_day_one_makes_the_tea_from_valerian_and_hands_it_to_bryony_back_in_the_afternoon() -> None:
+def test_day_one_makes_the_tea_from_valerian_for_bryony_who_calls_back_for_it_in_the_afternoon() -> None:
     morning = play(SLEEP_TEA)
-    made = engine.apply(morning, engine.Make("sleep_tea"), WORLD)
-    assert (made.held("valerian"), made.held("sleep_tea")) == (0, 1)
+    made = engine.apply(morning, engine.Make("sleep_tea", "bryony_gran_tired"), WORLD)
+    assert (made.held("valerian"), made.held("sleep_tea")) == (0, 0) and [o.set_aside for o in made.ledger] == [True]
     assert made.hours_left == morning.hours_left - 2
     afternoon = engine.apply(engine.apply(made, engine.Next(), WORLD), engine.EndSlot(), WORLD)
     assert engine.counter(afternoon, WORLD) == "bryony_back_for_tea"
-    handed = engine.apply(afternoon, engine.HandOver("bryony_gran_tired"), WORLD)
-    assert handed.results[-2:] == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_back_for_tea", "seen"))
+    handed = engine.apply(afternoon, engine.Next(), WORLD)
+    assert handed.results[-2:] == (("bryony_back_for_tea", "seen"), ("bryony_gran_tired", "bryony_sleep_tea"))
     assert handed.held("sleep_tea") == 0 and handed.ledger == ()
 
 

@@ -53,6 +53,8 @@ class Line:
     spans: tuple[Span, ...]
     """The text in order; a plain line is one span pointing at nothing."""
     source: str
+    backdrop: str | None = None
+    """The picture a scene's page draws behind this line, one of `BACKDROPS`; None leaves the page's own."""
 
     @property
     def text(self) -> str:
@@ -177,6 +179,10 @@ class Visit:
     second_chance_of: str | None = None
     """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
     has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
+    returns: str | None = None
+    """The scene of the villager calling back for a remedy set aside for this visit (`counter/aside.py`): placed by the
+    engine at the start of the next front-room slot entered, never by the days. Required of a visit whose reply hands
+    over a remedy."""
     fixed_by_date: bool = False
     """The fiction fixes the visit to its day, so no later visit can make up for missing it: the simulator's route floor
     never counts it as a beat whose miss closes an ending or a way (`sim/branches/floor.py`)."""

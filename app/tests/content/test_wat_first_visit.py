@@ -23,7 +23,8 @@ def wat_at_counter(world: World) -> State:
 def guided_ring() -> tuple[str, ...]:
     guide = LIB.threadings["kit_keeping"].guide
     assert guide is not None
-    return tuple(s.act.charm for s in guide.steps if isinstance(s.act, Place))
+    places = [s.act for s in guide.steps if isinstance(s.act, Place)]
+    return tuple(p.charm for p in sorted(places, key=lambda p: p.at))
 
 
 def test_wat_is_a_patron_who_comes_after_week_one_with_kits_ring() -> None:

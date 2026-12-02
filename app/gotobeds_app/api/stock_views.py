@@ -6,6 +6,8 @@ from pydantic import BaseModel
 
 from .. import engine
 from .counter_views import CounterRemedyView, IngredientView
+from .day_views import DayView, day_view
+from .views.items import PersonView, person
 
 
 class StockView(BaseModel):
@@ -27,6 +29,15 @@ class InputView(BaseModel):
     """How many of it the recipe takes from stock."""
 
 
+class ForView(BaseModel):
+    """An owed commission a remedy being made can be set aside for: what `make` names as `aside`."""
+
+    visit: str
+    villager: PersonView
+    due: DayView
+    """The last day of the commission, as the ledger shows it."""
+
+
 class RecipeView(BaseModel):
     """A recipe the `make` command accepts now."""
 
@@ -42,6 +53,13 @@ class RecipeView(BaseModel):
     hours: int
     """Hours of the slot `make` spends: stated before the player commits, and exactly what it costs now (it falls as the
     recipe is made more often)."""
+    owed_to: list[ForView]
+    """The owed commissions, in ledger order, that the remedy it makes could be set aside for at once (`make` with
+    `aside`): each owes that remedy and has none set aside. Empty when nobody is owed it: it goes to the shelf. The make
+    sheet asks who it is for whenever this is not empty, the shelf being the other answer."""
+    preselected: str | None
+    """The visit of `owed_to`'s one commission when there is exactly one, chosen until the player changes it; None with
+    none or with two or more, where nothing is chosen until the player picks."""
 
 
 def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
@@ -57,10 +75,24 @@ def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
     return out
 
 
+def _for(state: engine.State, world: engine.World, recipe: engine.Recipe) -> list[ForView]:
+    if engine.stopped(world, recipe):
+        return []
+    visits = world.content.visit_by_id
+    return [ForView(visit=o.visit, villager=person(world.content, visits[o.visit].villager),
+                    due=day_view(engine.day_facts(state, world, o.due)))
+            for o in state.ledger if o.owes == recipe.makes and not o.set_aside]
+
+
 def recipes_view(state: engine.State, world: engine.World) -> list[RecipeView]:
     ingredients = {i.id: i for i in world.content.ingredients}
     remedies = {r.id: r for r in world.content.remedies}
-    return [RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r), author="you" if r.author == "you" else "ebba", forgotten=r.id in state.forgotten,
-                       inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
-                                         count=n) for x, n in r.inputs])
-            for r in engine.makeable(state, world)]
+    out: list[RecipeView] = []
+    for r in engine.makeable(state, world):
+        owed = _for(state, world, r)
+        out.append(RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r),
+                              author="you" if r.author == "you" else "ebba", forgotten=r.id in state.forgotten,
+                              inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
+                                                count=n) for x, n in r.inputs],
+                              owed_to=owed, preselected=owed[0].visit if len(owed) == 1 else None))
+    return out

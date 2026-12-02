@@ -6,7 +6,9 @@ import type {
 } from '../api';
 import type { Blanks } from './make/labels';
 
-const SLOTS: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
+/** The slot a save opens on, for a page drawn before there is a counter (the opening). */
+export const FIRST_SLOT_LABEL = 'Morning';
+const SLOTS: Record<string, string> = { morning: FIRST_SLOT_LABEL, afternoon: 'Afternoon', night: 'Night' };
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

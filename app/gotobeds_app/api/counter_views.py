@@ -9,7 +9,6 @@ from .day_views import DayView, day_view
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
-from .views.exits import exit_of
 from .views.terms import TermView, offered_terms, taken_term
 
 
@@ -48,16 +47,16 @@ class PickView(BaseModel):
 
 
 class OwingView(BaseModel):
-    """What the shop owes someone at the counter, and whether it may be handed over now."""
+    """What the shop owes someone at the counter, and where it stands."""
 
     visit: str
-    """The commission's visit id: what a `hand_over` command names as `visit`."""
+    """The commission's visit id: what a `set_aside` command names as `visit`."""
     remedy: CounterRemedyView
-    handable: bool
-    """A `hand_over` command naming `visit` would be accepted now: the remedy is in stock."""
-    leavable: bool
-    """Letting them go without it is offered: False while the hand-over is the guided First's, which is the only live
-    action."""
+    set_aside: bool
+    """One is set aside for them: they take it as this beat goes (`next`), with nothing to press."""
+    asidable: bool
+    """A `set_aside` command naming `visit` would be accepted now: none is set aside and the shelf holds one. The wall
+    note offers it; letting them go without it is the counter's choice."""
 
 
 class CounterView(BaseModel):
@@ -106,6 +105,13 @@ class CounterView(BaseModel):
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
 
 
+class CallBackView(BaseModel):
+    """The front-room slot a villager calls back in."""
+
+    day: DayView
+    slot: Literal["morning", "afternoon"]
+
+
 class LedgerView(BaseModel):
     """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
     is listed once an ending is fixed."""
@@ -125,8 +131,13 @@ class LedgerView(BaseModel):
     forgets: str | None
     """The forgetting promised at its diagnosis (a forgetting case id), done by `burn` at night; None otherwise. With
     `owes`, `works`, `releases` and `calls` also None, the commission is undiagnosed (servable)."""
-    handable: bool
-    """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
+    set_aside: bool
+    """One of `owes` is set aside for it: its villager calls back for it at `calls_back`, and it no longer lapses."""
+    asidable: bool
+    """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
+    calls_back: CallBackView | None
+    """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
+    return in); None unless `set_aside`."""
     terms: list[TermView]
     """What may still be asked for its night work, each taken by a `terms` command, when it was promised from the wall:
     empty unless its terms are being asked (until the slot ends), and while its visit is at the counter, which offers
@@ -171,9 +182,8 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
         if entry.visit == beat or visits[entry.visit].villager not in who or owed is None or owed.owes is None:
             continue
         remedy = next(r for r in world.content.remedies if r.id == owed.owes)
-        handable = _accepted(state, engine.HandOver(entry.visit), world)
-        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), handable=handable,
-                         leavable=not (handable and visits[entry.visit].guided))
+        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), set_aside=entry.set_aside,
+                         asidable=_accepted(state, engine.SetAside(entry.visit), world))
     return None
 
 
@@ -238,9 +248,13 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     entry = next((o for o in state.ledger if o.visit == visit_id), None)
     works, releases, calls, forgets = ((None, None, None, None) if entry is None
                                        else (entry.works, entry.releases, entry.calls, entry.forgets))
+    aside = entry is not None and entry.set_aside
+    back = engine.calls_back(state, world, visit_id) if aside else None
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
-                      handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
+                      set_aside=aside, asidable=owes is not None and _accepted(state, engine.SetAside(visit_id), world),
+                      calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
+                                                                        slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
                       declinable=_accepted(state, engine.Decline(visit_id), world))
@@ -249,47 +263,3 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
     """The open commissions; none once an ending is fixed, when the ledger is frozen and nothing on it falls due."""
     return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
-
-
-def said_lines(before: engine.State, after: engine.State, command: engine.Command,
-               world: engine.World) -> tuple[list[LineView], str | None]:
-    """What `_said` gives, then the line showing a visitor go when the command sees one out (`views/exits.py`), so a visit ends
-    on its exit and the door, never on the empty counter (docs/decisions.md, "Every visit ends with the visitor going")."""
-    said, meets = _said(before, after, command, world)
-    leaves = exit_of(before, after, command, world)
-    return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
-
-
-def _said(before: engine.State, after: engine.State, command: engine.Command,
-          world: engine.World) -> tuple[list[LineView], str | None]:
-    """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
-    the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
-    did; a `serve` that leaves
-    the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
-    unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
-    answer to what was asked, meeting nothing; any other says nothing."""
-    if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
-        entry = next(o for o in before.ledger if o.visit == command.visit)
-        reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
-        return [line_view(world.content, reply.line, after)], reply.meets
-    if isinstance(command, engine.Terms):
-        term = engine.term_taken(after, world, command.visit)
-        return ([line_view(world.content, term.line, after)] if term is not None else []), None
-    if isinstance(command, engine.Choose):
-        visit = next(v for v in world.content.visits if v.id == command.visit)
-        pick = next(p for p in visit.picks if p.outcome == command.pick)
-        return [line_view(world.content, ln, after) for ln in pick.lines], None
-    if isinstance(command, engine.Make):
-        recipe = next(r for r in world.content.recipes if r.id == command.recipe)
-        line = recipe.unchanged if engine.stopped(world, recipe) else None
-        return ([line_view(world.content, line, after)] if line is not None else []), None
-    if not isinstance(command, engine.Serve | engine.HandOver):
-        return [], None
-    visit = next(v for v in world.content.visits if v.id == command.visit)
-    concluded = dict(after.results).get(visit.id)
-    if concluded is not None:
-        reply = visit.on_outcome[concluded]
-        return [line_view(world.content, reply.line, after)], reply.meets
-    owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
-    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else ()
-    return [line_view(world.content, x, after) for x in promised], None

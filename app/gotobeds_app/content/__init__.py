@@ -25,11 +25,15 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
-  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading`, and
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading` when a reply works it or no visit hangs it (a hung ring
+  no reply works is only renewed from the wall, and plays no case), and
   `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
   shop's own threading dates it).
+  `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
+  `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
+  holding rings.
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
-  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `after_went` at
+  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
@@ -166,7 +170,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
-     A scene in `days.riding` counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
+     A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
      `days.riding[i].villager` for no villager; at `days.riding[i].scene`, `ride_without_once` for a scene whose `when`
      lacks `{"beat": <itself>, "is": ["unmet"]}` and `ride_without_condition` for one with no condition of any other kind.
   7. Supply (`supply_checks.py`). `not_offered_in_time` at `visits[i].on_outcome.<k>.hands_over`, detail the short
@@ -201,6 +205,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      visit's day, unless held in `afford_held.json`, and `held_affordable` there for a held one now in reach; and
      (`grimoire_checks.py`) `forgetting_lets_go` at `grimoire.entries[i].learned.is[j]` for a list entry keyed on a
      forgetting's outcome.
+  13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
+     in the cast and no `when`, and only such a visit names one.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

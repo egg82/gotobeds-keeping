@@ -1,24 +1,22 @@
 {
- "save_id": 248,
- "commands": 2,
- "day": 1,
+ "save_id": 26,
+ "commands": 13,
+ "day": 4,
  "month": 2,
- "day_of_month": 2,
- "weekday": "monday",
- "feast": {
-  "id": "candlemas",
-  "name": "Candlemas",
-  "hour": null
- },
- "village_names": [],
+ "day_of_month": 5,
+ "weekday": "thursday",
+ "feast": null,
+ "village_names": [
+  "Cobb"
+ ],
  "moon": "waning_gibbous",
  "season": "winter",
  "weather": "fog",
- "slot": "afternoon",
+ "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
  "counter": {
-  "beat": "bryony_back_for_tea",
+  "beat": "bryony_still_waiting",
   "kind": "scene",
   "who": [
    {
@@ -29,16 +27,16 @@
   ],
   "lines": [
    {
-    "id": "bryony_back_on_step",
+    "id": "bryony_still_waiting",
     "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
+     "kind": "villager",
+     "id": "bryony",
+     "name": "Bryony Teale"
     },
-    "mood": "neutral",
+    "mood": "worried",
     "spans": [
      {
-      "text": "Bryony is back on the step as the lamps go on, waiting for the tea.",
+      "text": "I've lain awake every night since I was last in. Is my sleep tea made yet?",
       "points_at": [],
       "cue": null
      }
@@ -62,8 +60,8 @@
     "id": "sleep_tea",
     "name": "Sleep tea"
    },
-   "handable": false,
-   "leavable": true
+   "set_aside": false,
+   "asidable": false
   }
  },
  "ledger": [
@@ -103,7 +101,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": false
@@ -152,120 +152,42 @@
    ],
    "author": "ebba",
    "forgotten": false,
-   "hours": 2
-  }
- ],
- "sourcing": [
-  {
-   "id": "herb_bed",
-   "name": "Tend Ebba's herb bed",
-   "comes_with": null,
-   "brought_by": null,
-   "arrives": null,
    "hours": 2,
-   "brings": [
+   "owed_to": [
     {
-     "ingredient": {
-      "id": "valerian",
-      "name": "Valerian",
-      "icon": "valerian"
+     "visit": "bryony_gran_tired",
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
      },
-     "count": 1
-    },
-    {
-     "ingredient": {
-      "id": "sage",
-      "name": "Sage",
-      "icon": "sage"
-     },
-     "count": 1
-    },
-    {
-     "ingredient": {
-      "id": "comfrey",
-      "name": "Comfrey",
-      "icon": "comfrey"
-     },
-     "count": 1
-    },
-    {
-     "ingredient": {
-      "id": "bog_myrtle",
-      "name": "Bog myrtle",
-      "icon": "myrtle"
-     },
-     "count": 1
-    },
-    {
-     "ingredient": {
-      "id": "angelica",
-      "name": "Angelica",
-      "icon": "angelica"
-     },
-     "count": 1
+     "due": {
+      "day": 13,
+      "month": 2,
+      "day_of_month": 14,
+      "weekday": "saturday",
+      "feast": null,
+      "village_names": [
+       "Chalk"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "chalk",
+        "name": "The chalk",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     }
     }
    ],
-   "wants": [],
-   "takeable": true,
-   "holdings": [
-    {
-     "id": "valerian",
-     "name": "Valerian",
-     "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
-     "used_in": [
-      {
-       "id": "sleep_tea",
-       "name": "Sleep tea"
-      }
-     ],
-     "label": null,
-     "owed": []
-    },
-    {
-     "id": "sage",
-     "name": "Sage",
-     "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 1,
-     "used_in": [],
-     "label": null,
-     "owed": []
-    },
-    {
-     "id": "comfrey",
-     "name": "Comfrey",
-     "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 1,
-     "used_in": [],
-     "label": null,
-     "owed": []
-    },
-    {
-     "id": "bog_myrtle",
-     "name": "Bog myrtle",
-     "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 1,
-     "used_in": [],
-     "label": null,
-     "owed": []
-    },
-    {
-     "id": "angelica",
-     "name": "Angelica",
-     "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 1,
-     "used_in": [],
-     "label": null,
-     "owed": []
-    }
-   ]
+   "preselected": "bryony_gran_tired"
   }
  ],
+ "sourcing": [],
  "wall": [],
  "night_work": [],
  "release_work": [],
@@ -371,8 +293,7 @@
     "seal_nights": 5
    }
   ],
-  "last_visit": null,
-  "next_visit": {
+  "last_visit": {
    "on": {
     "day": 4,
     "month": 2,
@@ -394,7 +315,33 @@
     "season": "winter",
     "weather": "fog"
    },
-   "known": true,
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
+    "day": 11,
+    "month": 2,
+    "day_of_month": 12,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "known": false,
    "stage": null,
    "if_stuck": null,
    "if_moving": null

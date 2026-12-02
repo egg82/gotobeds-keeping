@@ -56,7 +56,7 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing owed to make, nothing to hand over, serve or thread), up to the last played day; a morning with work open is
+  nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input, such as Wilf's eel under
   salt) never does either ("A slot with nothing more in it closes on a vignette").
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
@@ -69,7 +69,8 @@ cheated of time:
 
 On a played day the story's visits come to the counter one at a time. Letting a visitor go costs nothing and hides
 nothing: a commission stays on the ledger until its due day, shown with that date, and only then lapses; a trade
-visitor just leaves. Handing over a remedy is free; a trade states its hours.
+visitor just leaves. Setting a remedy aside is free, and so is the villager's call-back for it; a trade states its
+hours.
 
 Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
 text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
@@ -127,17 +128,16 @@ player's next "Go on" ends the slot. It is shown, not asked. The vignette change
 chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
 counter and the remedy it owes (owner rulings on #349 and #353).
 
-A make holds a slot only when something open is owed that remedy: an owed commission or hand-over the shop holds too
-few of, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
+A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
+shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
 ahead is a choice, so it never holds the day: the mortar stays usable until "Go on" passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
 makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
 
-A held remedy owed to a villager whose return is still to come holds no slot either: a beat of theirs placed in a later
-slot, up to the commission's due day, whose `when` holds, hands it over when it comes (`passing/empty.py`, `returns`). So
-the guided morning closes once the sleep tea is made, and Bryony takes it in the afternoon. With no return to come, or
-once it has come, the held remedy holds the slot as before. The wall note's "Hand over" stays, optional. No guided
-step is passed this way: each is held by its beat at the counter (design ruling on #369, the first part of #347).
+A remedy set aside holds no slot either: its villager calls back for it at the next front-room slot ("A promised remedy
+is set aside, and collected"). So the guided morning closes once the sleep tea is made for Bryony, and she takes it in
+the afternoon. An owed remedy on the shelf with nothing set aside holds the slot, since setting one aside is something
+to do. No guided step is passed this way: each is held by its beat at the counter (design rulings on #369 and #347).
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
 a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
@@ -227,9 +227,10 @@ does not count.
 
 Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
 chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
-its remedy too), and the villager answers what was promised. Handing it over later is free, takes the remedy from
-stock, and only then does the villager say what the remedy meant. Owed work lapses on its due day like any other
-commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
+its remedy too), and the villager answers what was promised. The remedy reaches them at once when the shop has one
+free as they are served at the counter, or else when they call back for it ("A promised remedy is set aside, and
+collected"), and only then does the villager say what the remedy meant. Owed
+work with nothing set aside lapses on its due day like any other commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
 once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
 when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
 that is said. This keys on the ingredient's `kept` field, never on words.
@@ -238,12 +239,69 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
 
+## A promised remedy is set aside, and collected
+
+There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
+owed and holding it back means nothing in the rules. The choice that stays is the squeeze, when too many promises want
+too little stock: the player decides who a scarce jar is for (owner direction on #347).
+
+- **Setting one aside.** An owed commission's `set_aside` field holds the unit set aside for it, taken out of stock, so
+  no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
+  reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
+  sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
+  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
+  other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
+  unit set aside is already spoken for.
+- **In hand, they take it then.** A villager served at the counter while the shop holds one of their remedy that is
+  not set aside takes it in that beat: the hand-over runs with the serve, they say what it meant, and they go, on the
+  `served` exit (`engine/counter/visits.py`, `serve`). The call-back is only for a remedy the shop has no free unit of
+  when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
+  where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
+  committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
+- **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
+  "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
+  twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
+  same remedy (`sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
+- **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
+  shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
+  the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
+  words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
+  over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
+  `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
+  chapter skip passes it, and a wait that would pass the slot it calls back in is refused. It costs no hours.
+- **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
+  ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
+  that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
+- **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
+  nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
+  (`sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
+  failure, above).
+- **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
+  Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
+- `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
+  call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
+  played by that hand-over, so such a save replays to the same results.
+
+- **Rejected:** a Hand over button (no choice behind it).
+- **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
+- **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
+- **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
+- **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).
+
 ## Every shown number comes true
 
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
 rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
-within its window; a diagnosis the player starts later from the wall has the shorter window they chose. The
+within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
+changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
+the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The server keeps that
+to the end: the whole week is then served as certain days, the walk's day and every day after carrying no event or feast
+(no rumoured square, so never the dashed "Nothing heard", which would promise something might still be heard), the page
+leaves a deadline off them, and a wait for anything on or after the walk's day is refused, `past_the_walk` (design ruling
+on #402). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
@@ -264,19 +322,19 @@ days, and unaffected.
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
-something the player does while one beat is at the counter can make an earlier one come: on Wat's fourth visit's
-morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
+something the player does while one beat is at the counter can make an earlier one come: a command that moves a
+patron's trust, say, can bring a visit of theirs that waits on it.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352). When the same command also lets the beat at the counter go (handing over a
-remedy ends the scene of its villager waiting for it), the beats it brought come next. So a beat that a command brings
+came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
+come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
-- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose
-  Wat's second offer that morning, which the reach rulings (#307, #313) keep open until it comes.
+- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose a
+  visit brought on by what the player did at the counter, which the reach rulings (#307, #313) keep open until it comes.
 
 ## Choices are open sets
 
@@ -310,8 +368,18 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
-bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is four charms on four places (milk tooth, bridle bit,
+fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
+takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
+the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/rings/tied_released.py`).
+
+- **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
+  that was tied.
+- **Rejected:** a releasing that threads a charm on first, and a later visit adding the feather. Each is a new rule to
+  save a smaller tutorial.
+
+The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
@@ -377,6 +445,21 @@ a working whose cases bunch at the ceiling is raised in review.
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
+## Every mechanic is pointed at once, the first time it is needed
+
+"Players need to be directed to things the first time or they'll miss entire mechanics" (the owner, 2026-12-02, after
+reading the tester's first session). Every mechanic's first use is pointed at once, in the world, at the moment it is
+first needed, and never again. Spelling a thing out is still fine where the player goes looking for it: a working's
+rules on demand, the grimoire.
+
+The workings keep their guided Firsts. Everything else is introduced the way the bar's controls are (#353 part D): a
+step at a quiet moment, with the guide's highlight and one line in the shop's voice, a skip for each introduction, and
+one Settings switch, "Introduce the shop", that turns them all off together. The list is data: each mechanic has an id,
+the moment it is introduced, keyed on a field (the first want on the wall, the first night with work to do), and its
+line. A want the shop can make now and the mortar are one introduction: it points at the mortar. A steered play of the
+first days checks that each introduction comes before the first moment its mechanic is needed; a mechanic needed
+before it has been introduced fails the check.
+
 ## Every visit and case is reached
 
 Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
@@ -416,7 +499,8 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
 
 - **Bryony.** Close, she says "we" (day 7). Wary, she leaves her basket on the step and goes without coming in (days
   15 and 40). She cannot be wary before day 13, so her day-10 gossip comes whatever her trust.
-- **Wat.** Close, he warns of the Assessor the day before a visit that acts ("The Assessor reads the chalk"). Wary, his
+- **Wat.** Close, he warns of the Assessor the day before a visit that serves a notice or seals ("The Assessor reads
+  the chalk"). Wary, his
   price goes up: a term may carry `trust`, the bands of the paying patron it is offered in, and on Mother Sedge's rings
   a wary Wat offers one horse chestnut where an even one offers two. The term taken is recorded by id, so what it
   showed is what is paid, wherever trust goes before the work is done.
@@ -473,11 +557,16 @@ show as blank lines whose words the page never receives. Progress is the pieces 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
 simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
-counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true. The
+counting once the visits only one of which can move trust, and a remedy owed at the counter moving it only from the
+first place it can be handed over (as the villager is served, else at the next beat of theirs or their call-back,
+`engine/passing/handed.py`). It is an upper bound, so "too late" is always true. The
 order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
 visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
-one earlier in it: on Wat's fourth visit's morning, handing over Kit's sleep tea can bring his trust to close before
-his second offer of the calling comes. The same function decides whether a
+one earlier in it. On Wat's fourth visit's day, Kit's sleep tea handed over as he is served, or set aside by noon so he
+calls back for it first thing that afternoon, can bring his trust to close before his second offer of the calling
+comes; once the afternoon begins with nothing set aside he cannot call back before it, and the way reads closed. Until
+the tea is owed the last chance is the whole day (Saltcote, served from the wall after noon, still brings him to close);
+once it is owed, it is that morning (design ruling on #385). The same function decides whether a
 visit that could finish the way can still come, so a second chance such as Wat's keeps the way open exactly as long as
 it can still arrive (design ruling on #307, 2026-12-01: fix the reading, keep the re-offer). The simulator fails a way
 shown closed that opens again, and a way shown closed when a visit that could finish it comes to the counter: the
@@ -485,16 +574,19 @@ finishing piece's beat or the visit offering it again, with the rest of the piec
 simulated run checks both, the steered branch runs included. While a way is open, its page names the last chance: the visit on
 the calendar, earliest deadline first, that would close it by going unserved, with the last day on which serving it
 still keeps the way open. That day is read from the same function, with the visit served no earlier than that day, so
-it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's morning, Kit's
-visit is due on day 250, but handing it over lifts Wat's trust in time only before his second offer of the calling comes
-that same morning, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
-morning, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
-#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's day, Kit's
+visit is due on day 250, but handing over the tea lifts Wat's trust in time only before his second offer of the calling
+comes that afternoon, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
+morning once the tea is owed, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
+#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". A commission
+with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
 open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
-trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
+trust or asking changed, and no working done) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
 moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
-the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
+the point of no return before passing it. The working that pays the last years is such a point: the walk at the next dawn is certain
+from then, so the days after it read as the marsh's that night, and every way the walk ends reads "Too late to finish" on
+the working itself, whose price already said so, never at the dawn with nothing done (#391). The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
 about reach, never a guess.
 
@@ -687,7 +779,10 @@ honest result of spreading yourself thin, never a punishment, so every patron wh
 what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
 the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
 have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
-(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+(`hold` `spread` above `none`), and, when the mark stuck two weeks or more running at any point in the year (`hold`
+`longest_stuck`), the sexton chalked the same mark for weeks earlier in the year. It reads the longest run, in the past
+tense, because by the ending day the work has wound down and the mark as it stands can't be stuck (design ruling on
+#388); the line names no season, since the run the simulator finds falls in mid-March, in the calendar's thaw. The week
 runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
 at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
 (a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
@@ -932,12 +1027,13 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds
+(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
+so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
-CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
-the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
-reading counts. The list may only shrink: a held scene that comes fails too.
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1068,14 +1164,18 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
+First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
-that concludes it (Wat takes the sleep tea home for Kit); it never sits beside night work. Both endings are recorded on
+that concludes it (Wat takes the sleep tea home for Kit when it is handed over, as he is served or when he calls back for it); it never sits beside night work. Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
@@ -1085,6 +1185,8 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
   a ring needs tending or it doesn't.
+- **Rejected:** replaying the ring's threading case for a renewal. It asked again for an answer the player already
+  gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
@@ -1104,7 +1206,7 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
 spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
-for four or more. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+for four or more: `stuck` for the run up to the latest reading, `longest_stuck` for the longest run of the year so far. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
 the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
 placeholders under #64.
 
@@ -1118,15 +1220,16 @@ Cobb, the county's inspector of remedies, comes on Thursdays at ten and reads th
 "The law"). His stage is derived from the readings, never stored: each stuck reading takes him up one, to the top
 stage, and each moving reading takes him down one, never below none. A quiet week moves the mark, so it counts too, and
 a releasing turns a worked week into a moving one. That is how releases "move him back a stage" (design ruling on #92,
-2026-12-01). The stages are content: two, he weighs your rare stock against the ledger, a warning with no effect;
-three, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
-not extend; four, the back room is sealed for five nights from his visit's own, again each Thursday he reads four.
+2026-12-01). The stages are content: one, he weighs your rare stock against the ledger, a warning with no effect;
+two, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
+not extend; three, the back room is sealed for five nights from his visit's own, again each Thursday he reads three.
 While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
 list. The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
 
 Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
 stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
-book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
+book comes back and which nights are sealed. Wat warns the day before a visit that serves a notice or seals, once he
+trusts you: the stage he warns from is `warning_from` in `assessor.json`, since a weighing has no effect. The
 village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
@@ -1138,6 +1241,27 @@ plaque's line stays. A wide screen is unchanged. His visits earn no played day: 
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 
+**A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
+rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
+county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
+back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
+number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
+the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
+stale. Each visit that acted is
+told once: the morning tells every stage read since the played day before, each scene once, in the order they came.
+Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
+effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
+
+- **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+
+**The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
+two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player
+got past a weighing, and a law that never bites makes the forbidden work free. The numbers stay placeholders under
+#64; what a stage does, and the steps up and down, are unchanged.
+
+- **Rejected:** the ladder as it was (weighs at two, notice at three, seal at four), which no content could climb past
+  a warning.
+
 The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
 says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
 leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
@@ -1147,12 +1271,15 @@ policy `works_hard` takes the forbidden work and never writes a name on Ebba's l
 that owes a keeping, a calling back or a forgetting and writes no name, or else with one that owes no releasing. Its hours
 print beside the other policies'. The pull request's sweep plays it steered up Cobb's ladder (`app/gotobeds_app/sim/scenes/assessor.py`):
 an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
-bring Cobb to a stage on one of his visits. Each stage is aimed at his visits on played days, since only a played
-morning carries his scene, and Wat's warning at his visits whose day before is played, with the warning's own `when`
-steered too. Every stage scene and the warning must come in one of those runs. The warning comes (Cobb weighs on day
-60 and Wat warns on day 59). No stage scene does: before day 81 the forbidden work comes in windows too short to stick
-two readings in a row ahead of any of his played visits. All three are held in
-`app/gotobeds_app/sim/scenes/assessor_held.json` under #380, which asks how such a player should meet Cobb in play.
+bring Cobb to a stage on one of his visits. Each stage is aimed at each of his visits in turn, played past the morning
+that tells it, and Wat's warning at his visits whose day before is played, with the warning's own `when` steered too.
+Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
+the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
+notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
+meets the weighing on every one of 100 seeds and the notice on none. The seal needs three readings stuck running, and no content yet sticks three weeks running: the same limit as Amos's church
+clock ("A regular's sign points at one patron's work, and only once the shop has done it"). It is held in
+`app/gotobeds_app/sim/scenes/assessor_held.json` under #380 until content can, and no forbidden work is added to force
+it, since new content needs its own design.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
@@ -1179,6 +1306,7 @@ picks none of them.
   every save would see Hob's churn whatever the player did.
 - **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
   stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
+  Cobb's seal waits on the same limit ("The Assessor reads the chalk").
 
 ## Cobb counts the Saltcote children
 
@@ -1353,7 +1481,7 @@ does, so declining is how the player clears the wall of work they will not do.
 The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
 The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
 commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
-label for declining, at the counter and on a wall note, where "Hand over" is the lit choice and "Turn it down" quiet. On
+label for declining, at the counter and on a wall note, where it is quiet. On
 a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
 keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
 the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
@@ -1361,11 +1489,10 @@ the rules, and the page draws what the API offers, as it does for a guided step 
 Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
 way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
 "Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
-advance button shows. Every option says what it does: when a visitor is owed a remedy, the API's `owing` names it, and
-the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
-not made yet, "Say the sleep tea is not ready". While the owed villager is at the counter the wall note hides its "Hand
-over", so the hand-over is in one place; the note offers it again when they are away. On the guided
-First's hand-over only the hand-over is offered (`leavable` false). A scene never offers a wait: the wait for an
+advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
+`owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
+aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
+on" sees them take it. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone ("A slot with nothing more in it closes on a vignette").
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
@@ -1413,7 +1540,7 @@ sheet, and a working.
   action drawn once per option, labelled from the option's own fields. A diagnosis's case opens from "Look into it"
   alone; the counter top shows no second way in.
 - **One action, one place, on one screen.** The same action on the same thing is never visible twice on a screen, in
-  any region: while the owed villager is at the counter, the hand-over is in the choices row alone.
+  any region: a remedy is set aside from its wall note alone, wherever its villager is.
 - **Not actions:** a working's own controls (placing, marking, undoing), the grimoire's tabs and page turns, moving jars
   on the shelves, and the wait sheet's "Back" to its list. They carry `data-control` instead. The opening and the
   screens outside the shop (title, saves, settings) keep their own text.
@@ -1439,9 +1566,8 @@ work), `left` (let go, by "Not now" or by ending the slot over them), `declined`
 leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
 day it is promised by. The server picks it from the save's result and ledger, never from
 words, and says it after the path's own lines whenever a command takes the visitor off the counter
-(`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
-it. A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
-the page never reads "she is back on the step" after she has gone. A visit whose villager stays on into a scene (Wilf,
+(`api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
@@ -1563,8 +1689,10 @@ A teaching missed is offered again (design ruling on #268): nothing in the ficti
 whose trust is not close that day, or whose offer was passed over unanswered, makes it on his fourth visit's day, 246,
 when his trust is close then. It is a second time to qualify and no way around trust: lost trust still loses the calling
 back. A taught offer or a declined one is never made again. It is a second visit, `wat_teaches_again`, placed on Wat 4's
-day, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
-not. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+day, in its afternoon, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
+not. The afternoon is so Kit's sleep tea can reach Wat before it whichever way it comes: as he is served when the shop
+has it, or at his call-back when it is made after; an offer in the morning would come before any call-back (design
+ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
 second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
@@ -1974,8 +2102,8 @@ A new game has one start press: "Open the shop" on the front page (the owner's d
 session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
 rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
 player signs.
-The fog covers the title moment on the front page only. Behind the opening's book and lines it stands still, and nothing
-there changes from line to line.
+The fog covers the title moment on the front page only. The opening's counter pictures stand still; its one moving
+picture is the window's own drifting fog on the walking-out line (`The story shows before it tells`, below).
 Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
 and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
 `app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
@@ -2030,6 +2158,25 @@ A line never states an hour, a day or a count that a data field owns (owner, on 
 for an hour" while the card said two, because a recipe's hours fall with each making. Where a line truly needs such a
 figure, its data carries a placeholder field filled from the same function the card uses (no line needs one yet). Lines are
 read for this by a writer, never checked by a pattern over words ("two pats of butter" is not a number to fill).
+
+## The story shows before it tells
+
+Show, don't tell, wherever a picture can (owner, 2026-12-01, on #334). A line never narrates what the screen already
+shows, and carries what a picture can't: who the player is, the ague, that they have never made a remedy. Clue lines a
+decision depends on are still said outright (the three-clue rule); showing comes first, but is never a reason to drop a
+line the player needs.
+
+- **Each line names its picture.** A scene's line may carry a `backdrop` field (`counter` or `window`), never keyed on its
+  words. Every line of the opening has one: the counter, empty and dimmed, for the room the player is about to work in;
+  the window's causeway in fog with nobody on it for the line where Ebba walks out past the third post. The page never
+  draws what didn't happen. Later scenes extend the same field with figures and light (#336).
+- **The ledger shows the news.** Ebba's last entries are written in her hand, each with its date; then the dates carry on
+  from the day she went, with nothing written beside them, and her jar label. The empty lines are the news, and the
+  `news` field names the line they appear with.
+- **Readable a step at a time.** The lines read so far stay above the one being read, so the player sees where they are.
+- **The opening ends by easing into the counter.** The last line is the first morning, with the bell ringing; its button
+  hands the named save to the counter beneath and the layer fades away once, as the first visitor is there. No
+  other picture moves.
 
 ## Lines carry the scene in full sentences, and every name is introduced
 

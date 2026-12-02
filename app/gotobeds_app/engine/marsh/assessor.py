@@ -150,16 +150,25 @@ def sealed_until(state: State, world: World, day: int) -> int | None:
     return day
 
 
+def warns_of(world: World, stage: Stage | None) -> bool:
+    """Wat warns the day before a visit at this stage: at the content's `warning_from` stage or higher."""
+    law = world.content.assessor
+    return law is not None and stage is not None and stage.level >= law.warning_from
+
+
 def riders(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The scenes that ride along on `day`'s morning when it is a played day: Wat's warning the day before a visit
-    that acts (its own `when` decides whether he gives it), then the Assessor's scene for the stage he reads."""
+    """The scenes that ride along on `day`'s morning when it is a played day: the scene of each stage his visits read
+    since the played day before, today's included, once each in the order they first came, then Wat's warning the day
+    before a visit he warns of (its own `when` decides whether he gives it). A visit on a day nobody played is told on
+    the next played morning; nothing is stored, since which morning that is follows from the calendar."""
     law = world.content.assessor
     if law is None or not _could_act(state, world):
         return ()
     acting = {c.day: c.stage for c in calls(state, world) if c.stage is not None}
-    warn = (law.warning,) if law.warning is not None and day + 1 in acting else ()
-    here = acting.get(day)
-    return (*warn, *((here.scene,) if here is not None else ()))
+    warn = (law.warning,) if law.warning is not None and warns_of(world, acting.get(day + 1)) else ()
+    since = max((d.day for d in world.content.days.played if d.day < day), default=0)
+    told = dict.fromkeys(s.scene for d, s in sorted(acting.items()) if since < d <= day)
+    return (*told, *warn)
 
 
 @dataclass(frozen=True)

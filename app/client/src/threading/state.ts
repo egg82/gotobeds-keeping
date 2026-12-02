@@ -1,6 +1,6 @@
 // The threading surface as a page state pushed over the back room: it takes the screen alone (docs/decisions.md,
 // "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and read live; only tying off goes
-// to the server, as the `thread` or `renew` command, and what it costs is shown beside the control before it is tapped.
+// to the server, as the `thread` command, and what it costs is shown beside the control before it is tapped.
 import type { ThreadingView } from '../api';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
@@ -10,15 +10,13 @@ import { currentStep, type Action, type Hand } from './guide';
 import { emptyRing, readingOf, type Ring } from './reading';
 import { traceStep } from '../telemetry';
 
-/** What tying off sends: a commission's owed threading, or renewing a slack ring on the wall. */
-export type Tie = { kind: 'thread'; visit: string } | { kind: 'renew'; ring: string };
+/** What tying off sends: a commission's owed threading. */
+export type Tie = { kind: 'thread'; visit: string };
 
 /** The night's work as the surface names it. */
 export interface Job {
   tie: Tie;
   threading: string;
-  /** The case's guided First plays, when it has one: a keeping's lesson, not repeated for a renewal once one is paid. */
-  guided: boolean;
   title: string;
   who: string;
   due: string;
@@ -47,7 +45,7 @@ export class ThreadingState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.job.guided && this.work.table.guide.length > 0;
+    return this.work.table.guide.length > 0;
   }
 
   protected get firstRuns(): boolean {
@@ -100,7 +98,6 @@ export class ThreadingState extends WorkingState {
     const charms = this.ring.filter((c): c is string => c !== null);
     if (charms.length !== this.ring.length) return;
     const { job } = this.work;
-    void this.commit(control, this.work, job.tie.kind,
-      job.tie.kind === 'thread' ? { visit: job.tie.visit, charms } : { ring: job.tie.ring, charms });
+    void this.commit(control, this.work, job.tie.kind, { visit: job.tie.visit, charms });
   }
 }

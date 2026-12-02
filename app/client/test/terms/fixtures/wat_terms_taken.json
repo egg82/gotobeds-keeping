@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 259,
+  "save_id": 32,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -49,7 +49,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": true
@@ -87,7 +89,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": {
      "term": "wat_chestnuts",
@@ -158,7 +162,9 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [],
+    "preselected": null
    }
   ],
   "sourcing": [],

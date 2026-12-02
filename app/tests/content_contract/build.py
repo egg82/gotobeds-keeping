@@ -165,3 +165,11 @@ def write(d: Data, directory: Path) -> Path:
     for kind in WHAT:
         (directory / f"{kind}.json").write_text(json.dumps(d[kind]))
     return directory
+
+
+def returning(d: Data, visit: int = 0, scene: str = "ann_back") -> Data:
+    """`d` with visit `visit` calling back for a remedy set aside for it, by a return scene of its own: content needs one
+    for every visit a reply of which hands over a remedy (`content/returns/checks.py`)."""
+    d["scenes"].append({"id": scene, "cast": [d["visits"][visit]["villager"]], "lines": ["shop_says"], "source": "draft"})
+    d["visits"][visit]["returns"] = scene
+    return d

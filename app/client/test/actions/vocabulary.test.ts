@@ -52,12 +52,13 @@ assert.deepEqual(overloaded(table), []);
 assert.deepEqual(badSame(table), []);
 
 assert.equal(misplaced({ ...table, go_on: { ...table['go_on']!, region: 'choices' } }).length, 1, 'an advance in the choices row is caught');
-assert.equal(badSame({ ...table, note_hand_over: { ...table['note_hand_over']!, same: 'turn_down' } }).length, 1, 'a wrong same is caught');
+assert.equal(badSame({ ...table, note_term: { ...table['note_term']!, same: 'turn_down' } }).length, 1, 'a wrong same is caught');
 assert.equal(overloaded({ ...table, passed_on: { label: () => 'Go on', outcome: 'goes', region: 'sheet' } }).length, 1,
   '"Go on" meaning anything but the next line is caught');
 
 // Labels name content from fields, never from words the screen wrote.
 assert.equal(labelOf('let_go', { who: 'Wilf' }), 'Let Wilf go');
-assert.equal(labelOf('hand_over', { remedy: 'Sleep tea' }), 'Hand over the sleep tea');
+assert.equal(labelOf('not_ready', { remedy: 'Sleep tea' }), 'Say the sleep tea is not ready');
+assert.equal(labelOf('set_aside', { visit: 'bryony_gran_tired' }), 'Set one aside');
 assert.equal(labelOf('wait_offer', { event: 'The carter', day: 'Tuesday 3 February' }), 'Wait for the carter: Tuesday 3 February');
 assert.equal(labelOf('end_slot', { slot: 'Morning' }), 'End morning');

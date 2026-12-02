@@ -2,7 +2,8 @@
 command by command over HTTP as its own save, with pauses between, then the seconds the API stamped between each
 command and the one before it. Only the gaps are kept: the test plays the same runs on the shipped content and stamps
 the commands from them, so a content change cannot leave the fixture stale. Between them the two runs play every kind
-the readout prices but `stay_up`, `find_clue` and `name`, which the simulator's players never send. The pauses are
+the readout prices but `stay_up`, `find_clue`, `name` and `hand_over`, which the simulator's players never send (a
+villager's return hands a remedy over now, `engine/counter/aside.py`). The pauses are
 this script's, so the minutes it gives are not play; what the fixture holds is the server's own record of them.
 
     cd app && PYTHONPATH=.:../tools python tests/tools/fixtures/capture_minutes.py --api http://127.0.0.1:8991 \\
@@ -24,7 +25,7 @@ from gotobeds_app.sim.main import target_day
 from gotobeds_app.sim.run import play
 from replay_cost import Api
 
-RUNS = ((1, "obliging"), (1, "random"))
+RUNS = ((1, "obliging"), (3, "random"))
 """The obliging run plays every night working, a trade and waits; the random one also closes a terms asking."""
 OUT = Path(__file__).with_name("minutes_gaps.json")
 

@@ -42,6 +42,8 @@ export interface Square extends DayFacts {
   pins: string[];
   /** Days nothing is drawn for lie between this square and the one before. */
   afterGap: boolean;
+  /** The shopkeeper walks into the marsh at this day's dawn; the days after it bring nothing and expect no one. */
+  walk: boolean;
 }
 
 /** One week's worth of squares at most, before the week loads. */
@@ -56,7 +58,7 @@ function names(items: { name: string }[]): string[] {
 }
 
 function blank(day: DayView, kind: Square['kind'], today: boolean): Square {
-  return { ...dayFactsOf(day), today, kind, events: day.events.map((e) => e.name), goods: [], who: [], said: [], pins: [], afterGap: false };
+  return { ...dayFactsOf(day), today, kind, events: day.events.map((e) => e.name), goods: [], who: [], said: [], pins: [], afterGap: false, walk: false };
 }
 
 function whoOf(people: PersonView[], arrivals: ArrivalView[]): Who[] {
@@ -74,6 +76,7 @@ function certainSquare(d: SupplyDayView, today: number): Square {
     text: `${a.by === 'forage' ? `${firstName(a.name)}'s basket` : a.name}: ${names(a.ingredients).join(', ')}`, icon: a.ingredients[0]?.icon ?? null, wantedBy: a.wanted_by.map((p) => p.name),
   }));
   square.who = whoOf(d.expected, d.arrivals);
+  square.walk = d.walk;
   return square;
 }
 
@@ -96,8 +99,18 @@ function loading(counter: Counter, options: Option[]): Square[] {
   for (const entry of counter.ledger) named.set(entry.due.day, entry.due);
   named.delete(counter.day.number);
   const later = [...named.values()].filter((d) => d.day > counter.day.number).sort((a, b) => a.day - b.day);
-  const today: Square = { ...counter.day, today: true, kind: 'certain', events: [], goods: [], who: [], said: [], pins: [], afterGap: false };
+  const today: Square = { ...counter.day, today: true, kind: 'certain', events: [], goods: [], who: [], said: [], pins: [], afterGap: false, walk: false };
   return marked([today, ...later.map((d) => blank(d, 'named', false))], counter.ledger).slice(0, SHOWN);
+}
+
+/** Deadlines are composed here from the ledger, not served with the days: none is drawn on the walk's day or after it,
+ * nor a square past the week for one. */
+function pastTheWalk(squares: Square[]): Square[] {
+  const at = squares.findIndex((s) => s.walk);
+  if (at < 0) return squares;
+  const kept = squares.filter((s, i) => i <= at || s.kind !== 'named');
+  for (const s of kept.slice(at)) s.pins = [];
+  return kept;
 }
 
 /** The squares to draw: the API's week, then any deadline past it; before the week loads, the days already named. */
@@ -107,7 +120,7 @@ export function weekOf(counter: Counter, options: Option[], schedule: ScheduleVi
   const last = week[week.length - 1]?.number ?? counter.day.number;
   const later = new Map(counter.ledger.filter((e) => e.due.day > last).map((e) => [e.due.day, e.due]));
   const after = [...later.values()].sort((a, b) => a.day - b.day).map((d) => blank(d, 'named', false));
-  return marked([...week, ...after], counter.ledger);
+  return pastTheWalk(marked([...week, ...after], counter.ledger));
 }
 
 const FACE_SCALE = 'max(1, round(down, calc(var(--iu) / 2), 1))';
@@ -131,6 +144,7 @@ function goodsLine(doc: Document, goods: Goods): HTMLElement {
 function square(doc: Document, s: Square): HTMLElement {
   const classes = ['leaf', s.today ? 'today' : '', s.kind === 'rumour' ? 'rumour' : ''].filter((c) => c !== '').join(' ');
   const li = el(doc, 'li', classes, el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
+  if (s.walk) li.append(el(doc, 'span', 'event walk', 'You walk into the marsh.'));
   if (s.feast !== null) li.append(el(doc, 'span', 'feast', s.feast));
   for (const name of s.events) li.append(el(doc, 'span', 'event', name));
   for (const goods of s.goods) li.append(goodsLine(doc, goods));

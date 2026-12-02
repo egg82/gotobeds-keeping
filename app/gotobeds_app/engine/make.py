@@ -13,12 +13,15 @@ one counter remedy.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: the recipe's hours now (`hours_now`: they fall with `State.made`)
   refused as a `Wait` of that many would be.
 - `not_in_stock`: some input is held fewer times than the recipe takes.
+- `not_owed`, `already_set_aside`: with `aside`, the commission it names does not owe the remedy the recipe makes, or
+  has one set aside already (`counter/aside.py`, `asidable`). A make of a recipe a kept input stops is refused
+  `not_owed` too: it makes nothing to set aside.
 
 Otherwise it spends those hours and takes every input from stock, recording each input it uses up on `State.used` the
 first time and the recipe on `State.tried` (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
-says (`stopped` is true). A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
+says (`stopped` is true). With `aside`, the remedy made is set aside for that commission at once. A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
 the first-make hours, since forgetting reset the count. Whether it is stopped keys on the `kept` field alone. Either way
 a want for the recipe leaves the ledger (`counter/wants.py`).
 """
@@ -26,6 +29,7 @@ a want for the recipe leaves the ledger (`counter/wants.py`).
 from dataclasses import replace
 
 from .commands import Make
+from .counter.aside import aside, asidable
 from .counter.visits import counter
 from .counter.wants import made
 from .content import Recipe
@@ -82,23 +86,29 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("wrong_slot")
     if not by_heart(state, recipe) and book_back(state, world, state.day) is not None:
         raise Refused("book_away")
+    if command.aside is not None and stopped(world, recipe):
+        raise Refused("not_owed")
+    entry = None if command.aside is None else asidable(state, command.aside, recipe.makes)
     after = take(spend(state, world, hours_now(state, recipe)), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
     after = made(tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id), world, recipe.id)
     if stopped(world, recipe):
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
-    return put(_mastered(after, recipe), ((recipe.makes, 1),))
+    after = put(_mastered(after, recipe), ((recipe.makes, 1),))
+    return after if entry is None else aside(after, entry)
 
 
 def makeable(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes `Make` would accept now, in data order: the page offers these and no others."""
+    return tuple(r for r in world.content.recipes if accepts(state, world, r))
+
+
+def accepts(state: State, world: World, recipe: Recipe) -> bool:
+    """`Make(recipe)` would be accepted now: `recipe` is one `makeable` lists."""
     if frozen(state):
-        return ()
-    out: list[Recipe] = []
-    for recipe in world.content.recipes:
-        try:
-            make(state, world, Make(recipe.id))
-        except Refused:
-            continue
-        out.append(recipe)
-    return tuple(out)
+        return False
+    try:
+        make(state, world, Make(recipe.id))
+    except Refused:
+        return False
+    return True
