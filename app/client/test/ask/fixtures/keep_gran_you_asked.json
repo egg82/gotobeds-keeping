@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 34,
+  "save_id": 36,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -125,7 +125,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false
@@ -174,7 +176,9 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [],
+    "preselected": null
    }
   ],
   "sourcing": [

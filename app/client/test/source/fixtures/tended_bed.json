@@ -18,56 +18,7 @@
   "slot": "afternoon",
   "slot_closed": false,
   "hours_left": 2,
-  "counter": {
-   "beat": "bryony_back_for_tea",
-   "kind": "scene",
-   "who": [
-    {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    }
-   ],
-   "lines": [
-    {
-     "id": "bryony_back_on_step",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Bryony is back on the step as the lamps go on, waiting for the tea.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null
-    }
-   ],
-   "case": null,
-   "guided": null,
-   "trade": null,
-   "picks": null,
-   "pages": [],
-   "guides_make": null,
-   "terms": null,
-   "sealed_until": null,
-   "declinable": false,
-   "deferrable": false,
-   "blank_list": null,
-   "owing": {
-    "visit": "bryony_gran_tired",
-    "remedy": {
-     "id": "sleep_tea",
-     "name": "Sleep tea"
-    },
-    "handable": false,
-    "leavable": true
-   }
-  },
+  "counter": null,
   "ledger": [
    {
     "visit": "bryony_gran_tired",
@@ -105,7 +56,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false
@@ -182,7 +135,39 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [
+     {
+      "visit": "bryony_gran_tired",
+      "villager": {
+       "id": "bryony",
+       "name": "Bryony Teale",
+       "portrait": "bryony"
+      },
+      "due": {
+       "day": 13,
+       "month": 2,
+       "day_of_month": 14,
+       "weekday": "saturday",
+       "feast": null,
+       "village_names": [
+        "Chalk"
+       ],
+       "moon": "waning_crescent",
+       "events": [
+        {
+         "id": "chalk",
+         "name": "The chalk",
+         "hour": null
+        }
+       ],
+       "closed": [],
+       "season": "winter",
+       "weather": "fog"
+      }
+     }
+    ],
+    "preselected": "bryony_gran_tired"
    }
   ],
   "sourcing": [

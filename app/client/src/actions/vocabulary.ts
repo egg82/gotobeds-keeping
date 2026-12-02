@@ -21,7 +21,7 @@ export interface Action {
   /** Drawn once per option or entry (an ask's pick, a patron's term, a wait's event, a recipe card, a wall note): one
    * action that may repeat, told apart by its fill, labelled from the option's own fields. */
   content?: true;
-  /** The same action drawn in another region (a wall note's hand-over is the counter's): never both on one screen. */
+  /** The same action drawn in another region (a wall note's term is the counter's): never both on one screen. */
   same?: string;
 }
 
@@ -44,14 +44,13 @@ export const ACTIONS = {
   take_trade: { label: fixed('Take the trade'), outcome: 'commits', region: 'choices' },
   let_go: { label: (f) => `Let ${String(f['who'])} go`, outcome: 'visitor_leaves', region: 'choices' },
   let_go_without: { label: (f) => `Let ${String(f['who'])} go without it`, outcome: 'visitor_leaves', region: 'choices' },
-  hand_over: { label: (f) => `Hand over the ${lower(f, 'remedy')}`, outcome: 'commits', region: 'choices' },
   not_ready: { label: (f) => `Say the ${lower(f, 'remedy')} is not ready`, outcome: 'visitor_leaves', region: 'choices' },
   pick: { label: named, outcome: 'commits', region: 'choices', content: true },
   ask_term: { label: named, outcome: 'commits', region: 'choices', content: true },
   wait_offer: { label: (f) => `${waitLabel(String(f['event']))}: ${String(f['day'])}`, outcome: 'spends_time', region: 'choices' },
 
   note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },
-  note_hand_over: { label: fixed('Hand over'), outcome: 'commits', region: 'wall', content: true, same: 'hand_over' },
+  set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   renew: { label: fixed('Renew'), outcome: 'commits', region: 'wall', content: true },
 

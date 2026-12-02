@@ -25,6 +25,9 @@ class Open:
     releases: str | None = None
     calls: str | None = None
     forgets: str | None = None
+    set_aside: bool = False
+    """One of `owes` is set aside for it, out of stock (`counter/aside.py`): no one else can be given it, the commission
+    no longer lapses, and its villager calls back for it at the next front-room slot entered."""
     asking: bool = False
     """Its terms are being asked (`counter/terms.py`): promised night work whose reply has terms, none taken yet; until
     the visit leaves the counter or the slot ends. What was taken is `State.terms`."""

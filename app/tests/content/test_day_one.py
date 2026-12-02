@@ -38,11 +38,12 @@ def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a
     day = LIB.content.days.played[0]
     assert day.day == 1
     assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired", "sleep_tea_label")
-    assert day.beats[engine.Slot.AFTERNOON] == ("bryony_back_for_tea",)
+    assert day.beats[engine.Slot.AFTERNOON] == ()
     assert day.beats[engine.Slot.NIGHT] == ("wilf_eels", "salt_jar_empty")
     scenes = {s.id: s for s in LIB.content.scenes}
     assert scenes["sleep_tea_label"].guides_make == "sleep_tea"
-    assert scenes["bryony_back_for_tea"].when == engine.When("bryony_gran_tired", ("owed",))
+    assert scenes["bryony_back_for_tea"].when is None  # the engine places it once the tea is set aside for her
+    assert next(v for v in LIB.content.visits if v.id == "bryony_gran_tired").returns == "bryony_back_for_tea"
     assert scenes["salt_jar_empty"].when == engine.When("wilf_eels", ("traded",))  # the wait for the cart comes after he goes
 
 
@@ -148,7 +149,7 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("trade", herb_bed_eel(raw()), ("visits[1].offers[0]", "not_offered_by")),
     ("case fails", plant(["cases", 0, "truth"], {"gran_opinions": "no", "bryony_yawning": "no"}), ("cases.bryony_gran_tired", "case_fails")),
     ("placed twice", plant(["days", "played", 0, "afternoon"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
-    ("when beat", plant(["scenes", 3, "when", "beat"], "nobody"), ("scenes[3].when.beat", "unknown_id")),
+    ("when beat", plant(["scenes", 4, "when", "beat"], "nobody"), ("scenes[4].when.beat", "unknown_id")),
     ("guides make", plant(["scenes", 2, "guides_make"], "nothing"), ("scenes[2].guides_make", "unknown_id")),
     ("unplaced", plant(["days", "played", 1, "night"], []), ("scenes[1]", "unplaced")),
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),

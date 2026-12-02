@@ -91,11 +91,15 @@ const PLANTS = {
     document.querySelector('.choices').append(extra);
   }],
   'a button written outside the vocabulary': ['diagnosis decision', () => document.querySelector('.choices').append(Object.assign(document.createElement('button'), { textContent: 'Maybe later' }))],
-  'the wall note\'s hand-over beside the counter\'s': ['owed remedy, made', () => {
+  'a hand-over button back on the wall': ['the tea made for Bryony: her note says when she calls back', () => {
     const note = document.querySelector('[data-region="wall"] .note');
     const hand = Object.assign(document.createElement('button'), { textContent: 'Hand over' });
     Object.assign(hand.dataset, { action: 'note_hand_over', fill: JSON.stringify({ visit: note.dataset.visit }) });
     note.append(hand);
+  }],
+  'a note\'s set-aside drawn twice': ['owed remedy on the shelf, nothing set aside', () => {
+    const aside = document.querySelector('[data-action="set_aside"]');
+    aside.after(aside.cloneNode(true));
   }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');

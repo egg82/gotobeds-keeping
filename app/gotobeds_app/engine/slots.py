@@ -32,9 +32,19 @@ def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
 
 
 def enter(state: State, world: World, day: int, slot: Slot) -> State:
-    """`state` at the start of `slot` on `day`: its full hours, or none when the slot is shut, and no beat behind."""
+    """`state` at the start of `slot` on `day`: its full hours, or none when the slot is shut, and no beat behind. In a
+    front-room slot the shopkeeper is awake for, the return scene of each commission with a remedy set aside comes first,
+    in ledger order (`counter/aside.py`)."""
     hours = 0 if is_shut(state, world, day, slot) else SLOT_HOURS[slot]
-    return replace(state, day=day, slot=slot, hours_left=hours, beat=0, next_up=())
+    return replace(state, day=day, slot=slot, hours_left=hours, beat=0, next_up=returning(state, world, day, slot))
+
+
+def returning(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The return scenes that come first on entering `slot` on `day`: none at night or in a morning slept through."""
+    if slot is Slot.NIGHT or state.asleep(day, slot):
+        return ()
+    visits = world.content.visit_by_id
+    return tuple(r for o in state.ledger if o.set_aside and (r := visits[o.visit].returns) is not None)
 
 
 def spend(state: State, world: World, hours: int) -> State:

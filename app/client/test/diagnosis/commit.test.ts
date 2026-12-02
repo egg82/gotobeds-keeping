@@ -38,5 +38,5 @@ if (promisedStep.kind === 'moved') {
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
   assert.equal(personOf(talk.items[3]!)?.id, 'bryony', 'her exit is drawn with her');
   assert.equal(promisedStep.counter.visit?.beat, 'sleep_tea_label', "Ebba's label comes straight after her");
-  assert.deepEqual(promisedStep.counter.ledger.map((e) => [e.visit, e.owes?.id, e.handable]), [['bryony_gran_tired', 'sleep_tea', false]]);
+  assert.deepEqual(promisedStep.counter.ledger.map((e) => [e.visit, e.owes?.id, e.set_aside, e.asidable]), [['bryony_gran_tired', 'sleep_tea', false, false]]);
 }

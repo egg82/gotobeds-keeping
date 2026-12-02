@@ -202,7 +202,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": true
@@ -251,7 +253,9 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [],
+    "preselected": null
    }
   ],
   "sourcing": [],

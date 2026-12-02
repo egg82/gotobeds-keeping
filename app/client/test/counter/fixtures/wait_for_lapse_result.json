@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 29,
+  "save_id": 31,
   "commands": 109,
   "day": 37,
   "month": 3,
@@ -190,7 +190,9 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [],
+    "preselected": null
    }
   ],
   "sourcing": [

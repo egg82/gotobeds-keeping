@@ -110,6 +110,13 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
                   repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
 
 
+def print_squeeze(runs: int, squeezed: int) -> None:
+    """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for. Any
+    is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
+    note = {} if squeezed else {"note": "no run had two promises owing one remedy at once"}
+    logs.info(LOG, "sim.squeeze", runs=runs, squeezed=squeezed, **note)
+
+
 def _post(post: int | None) -> int | str:
     return "-" if post is None else post
 
@@ -120,7 +127,7 @@ def print_run(run: Run, world: World) -> None:
         logs.info(LOG, "sim.day", seed=run.seed, player=run.player, day=day, **{k: v for k, v in sorted(out.beats[day].items())})
     logs.info(LOG, "sim.run", seed=run.seed, player=run.player, target_day=run.target_day, final_day=run.state.day,
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
-              makes=out.makes, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
+              makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               forgettings=out.forgettings,
               years=years_spent(run.state),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,

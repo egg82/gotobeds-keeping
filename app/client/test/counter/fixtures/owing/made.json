@@ -1,6 +1,6 @@
 {
  "save_id": 20,
- "commands": 3,
+ "commands": 4,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -38,7 +38,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Bryony is back on the step as the lamps go on, waiting for the tea.",
+      "text": "Bryony is back on the step, waiting for her sleep tea.",
       "points_at": [],
       "cue": null
      }
@@ -63,8 +63,8 @@
     "id": "sleep_tea",
     "name": "Sleep tea"
    },
-   "handable": true,
-   "leavable": false
+   "set_aside": true,
+   "asidable": false
   }
  },
  "ledger": [
@@ -104,7 +104,28 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": true,
+   "set_aside": true,
+   "asidable": false,
+   "calls_back": {
+    "day": {
+     "day": 1,
+     "month": 2,
+     "day_of_month": 2,
+     "weekday": "monday",
+     "feast": {
+      "id": "candlemas",
+      "name": "Candlemas",
+      "hour": null
+     },
+     "village_names": [],
+     "moon": "waning_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    },
+    "slot": "afternoon"
+   },
    "terms": [],
    "taken": null,
    "declinable": false
@@ -124,13 +145,6 @@
    "kind": "remedy",
    "name": "Salve for reed cuts",
    "icon": "honey",
-   "count": 1
-  },
-  {
-   "id": "sleep_tea",
-   "kind": "remedy",
-   "name": "Sleep tea",
-   "icon": "kettle",
    "count": 1
   }
  ],

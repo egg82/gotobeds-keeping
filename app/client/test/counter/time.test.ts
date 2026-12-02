@@ -39,6 +39,9 @@ assert.deepEqual(letGoLines(morning), [
   '4 hours go unspent.',
 ]);
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
+const callingBack = { ...morning.ahead[1]!, who: morning.ahead[0]!.who, takes: [{ id: 'sleep_tea', name: 'Sleep tea' }] };
+assert.deepEqual(letGoLines({ ...morning, ahead: [callingBack] })[0], 'Bryony Teale collects the sleep tea and leaves.',
+  'a villager calling back takes what was set aside for them as the slot ends');
 assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.'],
   "Ebba's label, a scene with nobody in it, went by in the morning");
 const night = endNight as EndSlotPreviewView;

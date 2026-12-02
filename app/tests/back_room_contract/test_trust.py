@@ -3,7 +3,7 @@ promise is kept, by more for the real problem said aloud than for the request, f
 never moves for a regular or for a visit that was let go unserved."""
 from gotobeds_app.engine import BROKEN_PROMISE, TRUST_FOR, EndSlot, HandOver, Next, Serve, Thread, apply, new_game, trust
 from tests.back_room_contract.build import world
-from tests.visits_contract.build import do, to_slot
+from tests.visits_contract.build import do, owing, to_slot
 
 
 def test_fixing_the_real_problem_earns_more_than_doing_what_was_asked() -> None:
@@ -25,7 +25,7 @@ def test_a_regular_keeps_no_trust() -> None:
 
 def test_owed_work_moves_trust_when_it_is_done_not_when_it_is_promised() -> None:
     w = world()
-    owed = apply(new_game(1, w), Serve("v_pat", "c1", "tea"), w)
+    owed = owing(new_game(1, w), w, Serve("v_pat", "c1", "tea"), "tea")
     assert trust(owed, "pat") == 0
     assert trust(apply(owed, HandOver("v_pat"), w), "pat") == TRUST_FOR["request"]
     renew = to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w), w, 1, "night")

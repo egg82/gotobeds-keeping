@@ -31,14 +31,16 @@
     "closed": [],
     "season": "winter",
     "weather": "fog"
-   }
+   },
+   "takes": []
   },
   {
    "beat": "sleep_tea_label",
    "kind": "scene",
    "effect": "unseen",
    "who": [],
-   "due": null
+   "due": null,
+   "takes": []
   }
  ],
  "hours_unspent": 4,

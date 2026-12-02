@@ -18,18 +18,22 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   (`back_room/wall.py`). When the entry names one, the visit is not concluded: it is owed, as
   `Open(visit, due, owes=hands_over, outcome, works, releases, forgets)` in the commission's place on the ledger, or appended
   with `due` = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a
-  due day). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
+  due day). Served at the counter while the shop holds one of a `hands_over` remedy (stock holds only what is not set
+  aside), it is handed over at once, as `HandOver` does, unless the reply asks `terms`; otherwise the villager calls
+  back once one is set aside for them (`aside.py`). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
   `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
-  (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Stock is untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
+  (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Owing leaves stock untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
   served at the counter stays there until a term is taken or it is let go (`Next` closes the asking on nothing). Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
-- `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
-  commission from the ledger, records its `outcome` as the result and moves the patron's trust by that outcome's
-  `meets`. A scene at the counter whose `cast` holds the visit's villager (back for it) goes as by `Next()`
-  (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
+- `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock (none when one is
+  set aside for it, `aside.py`), removes the commission from the ledger, records its `outcome` as the result and moves
+  the patron's trust by that outcome's `meets`. A scene at the counter whose `cast` holds the visit's villager (back for
+  it) goes as by `Next()` (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then
+  `not_in_stock` (the shop holds none). The page never sends it: a beat going hands over what is set aside (`taken`). With nothing set aside
+  and the counter empty, the visit's return scene is played by the hand-over (`hand_over.py`).
 - `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
   `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
   holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of
@@ -40,7 +44,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   refusals) when a played day falls after today and before the arrival day: a wait never passes a day the story fills.
 
 Deadlines: a commission is servable through the end of its `due` day. When a day is entered (by `EndSlot` from the
-night or by `WaitFor`), every commission whose `due` is before that day leaves the ledger, recording `"none"`, in
+night or by `WaitFor`), every commission whose `due` is before that day and has nothing set aside leaves the ledger, recording `"none"`, in
 ledger order; one that was owed work is a promise broken, and its patron's trust falls. `preview_wait`'s `due` lists `Due(day=due, kind="commission", ref=visit)` for each open commission
 whose `due` falls on the days the wait passes, in day then ledger order.
 
@@ -90,7 +94,35 @@ def _seen(state: State, world: World, beat: str) -> State:
 
 
 def go(state: State, world: World, beat: str) -> State:
-    """The beat goes without the player acting, as `Next()` says."""
+    """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
+    (`taken`)."""
+    return taken(_go(state, world, beat), world, beat)
+
+
+def give(state: State, world: World, entry: Open) -> State:
+    """`state` with the owed commission `entry` concluded by its hand-over: off the ledger, its `outcome` the result,
+    and what that outcome meets paid (`concluded`). Stock is the caller's."""
+    after = replace(state, results=(*state.results, (entry.visit, entry.outcome or "")),
+                    ledger=tuple(o for o in state.ledger if o is not entry))
+    visit = visit_of(world, entry.visit)
+    return after if visit is None else concluded(after, world, visit, visit.on_outcome[entry.outcome or ""])
+
+
+def taken(state: State, world: World, beat: str) -> State:
+    """`state` once the beat `beat` has gone, with each remedy set aside for its villager handed over (docs/decisions.md,
+    "A promised remedy is set aside, and collected"): a return scene's own visit's, or, for any other visit or scene of
+    theirs, every one set aside for the visit's villager or the scene's cast."""
+    content = world.content
+    own = content.returning.get(beat)
+    visit, scene = content.visit_by_id.get(beat), content.scene_by_id.get(beat)
+    who: set[str] = {visit.villager} if visit is not None else set(scene.cast) if scene is not None else set()
+    for entry in state.ledger:
+        if entry.set_aside and (entry.visit == own if own is not None else content.visit_by_id[entry.visit].villager in who):
+            state = give(state, world, entry)
+    return state
+
+
+def _go(state: State, world: World, beat: str) -> State:
     visit = visit_of(world, beat)
     if visit is None:
         return _seen(state, world, beat)
@@ -116,15 +148,16 @@ def next_beat(state: State, world: World) -> State:
 
 
 def lapsing(state: State, day: int) -> tuple[Open, ...]:
-    """The open commissions that resolve to `"none"` on entering `day`: those due before it, in ledger order."""
-    return tuple(o for o in state.ledger if o.due < day)
+    """The open commissions that resolve to `"none"` on entering `day`: those due before it with nothing set aside for
+    them, in ledger order."""
+    return tuple(o for o in state.ledger if o.due < day and not o.set_aside)
 
 
 def expire(state: State, world: World) -> State:
     """On entering a day: every commission due before it leaves the ledger, recording `"none"`; each one owed work
     is a broken promise to its patron."""
     gone = lapsing(state, state.day)
-    after = replace(state, ledger=tuple(o for o in state.ledger if o.due >= state.day),
+    after = replace(state, ledger=tuple(o for o in state.ledger if o not in gone),
                     results=(*state.results, *((o.visit, "none") for o in gone)))
     for o in gone:
         visit = visit_of(world, o.visit)
@@ -189,6 +222,8 @@ def serve(state: State, world: World, command: Serve) -> State:
     after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))
     if reply is not None and reply.owes_work:
         after = owe(after, world, visit, reply, outcome)
+        if at_counter and reply.hands_over is not None and not reply.terms and after.held(reply.hands_over) > 0:
+            after = give(take(after, ((reply.hands_over, 1),)), world, next(o for o in after.ledger if o.visit == visit.id))
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after

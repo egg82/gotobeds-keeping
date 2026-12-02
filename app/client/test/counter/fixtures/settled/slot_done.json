@@ -63,7 +63,9 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [],
+    "preselected": null
    }
   ],
   "sourcing": [],
@@ -219,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_rush_ring",
+   "id": "idle_winter_horse",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -228,7 +230,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A girl sits on your step plaiting a rush into a ring. She leaves it there when she goes.",
+     "text": "A horse stands tied in the road with a blanket over its back, steaming, while its owner talks in a doorway.",
      "points_at": [],
      "cue": null
     }

@@ -89,9 +89,9 @@ def test_replay_of_a_log_with_a_refusal_in_it_is_refused() -> None:
         raise AssertionError("replay accepted a refused command")
 
 
-def test_replay_reproduces_a_make_trade_serve_hand_over_session() -> None:
+def test_replay_reproduces_a_make_and_serve_session_that_hands_over_at_the_counter() -> None:
     w = mb.world()
-    log = [Make("r_tonic"), Serve("d_owe", "c1", "r1"), HandOver("d_owe")]
+    log = [Make("r_tonic"), Serve("d_owe", "c1", "r1")]
     state = replay(3, log, w)
-    assert state.held("tonic") == 1 and state.held("draught") == 1 and state.turn == 3
+    assert state.held("tonic") == 1 and state.held("draught") == 1 and state.turn == 2
     assert state.results == (("d_owe", "cured_a"),)

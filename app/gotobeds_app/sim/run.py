@@ -9,6 +9,7 @@ from gotobeds_app.engine import Command, State, World, new_game
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
 from .replay import check_replay
+from .collected import Collected
 from .showings import Showings
 from .step import attempt, plain
 from .violation import NO_SOFTLOCK, Violation
@@ -70,7 +71,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     found: list[Violation] = []
     readout, refused = Readout(), 0
     readout.reach(state, world)
-    showings = Showings()
+    showings, collected = Showings(), Collected()
     for _ in range(max_steps):
         if state.day >= target_day or found:
             break
@@ -81,7 +82,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
             log.append(command)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
-            seen = showings.record(after, world)
+            seen = showings.record(after, world) + collected.record(state, after, world)
             found = [*found, *seen] if on else found
             state = after
             readout.reach(state, world)

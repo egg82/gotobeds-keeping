@@ -41,6 +41,9 @@ class Ahead:
     `counter/terms.py`)."""
     due: int | None
     """The last day the commission may be served; None unless `effect` is `"commission"`."""
+    takes: tuple[str, ...] = ()
+    """The commissions whose remedy set aside the villager takes as the beat goes (`counter/aside.py`), in ledger order:
+    each concludes with its outcome, off the ledger."""
 
 
 @dataclass(frozen=True)
@@ -88,11 +91,14 @@ class Waitable:
 def _ahead(before: State, after: State, world: World, beat: str) -> Ahead:
     visit = visits.visit_of(world, beat)
     kind = "scene" if visit is None else ("diagnosis" if visit.kind == "diagnosis" else "trade")
+    was, now = {o.visit for o in before.ledger}, {o.visit for o in after.ledger}
+    takes = tuple(o.visit for o in before.ledger if o.set_aside and o.visit not in now)
     if any(o.visit == beat and o.asking for o in before.ledger):
-        return Ahead(beat, kind, "asks_nothing", None)
-    if len(after.ledger) > len(before.ledger):
-        return Ahead(beat, kind, "commission", after.ledger[-1].due)
-    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None)
+        return Ahead(beat, kind, "asks_nothing", None, takes)
+    opened = next((o for o in after.ledger if o.visit not in was), None)
+    if opened is not None:
+        return Ahead(beat, kind, "commission", opened.due, takes)
+    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None, takes)
 
 
 def _landing(state: State) -> tuple[Slot, int]:

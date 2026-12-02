@@ -1,6 +1,7 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
-// let go a trade, open a diagnosis's case first and then keep it for later, take one of an ask's picks, hand over what a
-// scene's visitor is owed or say it is not ready, or, once night work is promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
+// let go a trade, open a diagnosis's case first and then keep it for later, take one of an ask's picks, let a scene's
+// visitor go without what they are owed or say it is not ready, or, once night work is promised, ask one of the patron's
+// terms for it. A visitor with a remedy set aside for them takes it as the scene ends on "Go on": there is no hand-over. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
 import type { BlankListView, CounterView, HoldingView, TermView } from '../../api';
@@ -52,18 +53,15 @@ function firstName(visit: CounterView): string {
   return visit.who[0]?.name.split(' ')[0] ?? 'them';
 }
 
-/** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
- * go without it (not offered on the guided First); or, when it is not made, saying so. A scene with nothing owed has no
- * decision: it ends on the slip's "Go on" (`goOnSpec`). */
+/** A scene's decision, when its visitor is owed something with nothing set aside for them: letting them go without it
+ * while the shelf holds one (the wall note sets it aside), or, when none is made, saying so. A scene with nothing owed,
+ * or with the remedy set aside (they take it as the scene ends), has no decision: it ends on the slip's "Go on"
+ * (`goOnSpec`). */
 function owingSpecs(visit: CounterView): Spec[] {
   const { owing } = visit;
-  const first = firstName(visit);
-  if (owing == null) return [];
-  const remedy = { remedy: owing.remedy.name };
-  if (!owing.handable) return [spec('not_ready', remedy, 'next')];
-  const hand: Spec = { ...spec('hand_over', { ...remedy, visit: owing.visit }, 'hand_over', { visit: owing.visit }), primary: true,
-    ...(owing.leavable ? {} : { lit: true as const }) };
-  return owing.leavable ? [hand, { ...spec('let_go_without', { who: first }, 'next'), quiet: true }] : [hand];
+  if (owing == null || owing.set_aside) return [];
+  if (owing.asidable) return [{ ...spec('let_go_without', { who: firstName(visit) }, 'next'), quiet: true }];
+  return [spec('not_ready', { remedy: owing.remedy.name }, 'next')];
 }
 
 /** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */

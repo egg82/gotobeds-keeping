@@ -19,6 +19,16 @@ export interface Row {
   /** Its memory is spent: the card shows a blank label, and making it again relearns it at the hours shown. */
   forgotten: boolean;
   command: { kind: 'make'; payload: { recipe: string } };
+  /** Who it may be made for: each owed commission wanting it (`aside`, their first name), the shelf being the other
+   * answer; empty when nobody is owed it. */
+  owedTo: { visit: string; who: string }[];
+  /** The commission chosen until the player changes it: the one owed, when only one is; null otherwise. */
+  preselected: string | null;
+}
+
+/** What `make` sends for `row` made for `aside` (a commission's visit) or for the shelf (null). */
+export function makePayload(row: Row, aside: string | null): Record<string, string> {
+  return aside === null ? { ...row.command.payload } : { ...row.command.payload, aside };
 }
 
 export function rowOf(recipe: RecipeView): Row {
@@ -33,6 +43,8 @@ export function rowOf(recipe: RecipeView): Row {
     author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },
+    owedTo: recipe.owed_to.map((o) => ({ visit: o.visit, who: o.villager.name.split(' ')[0] ?? o.villager.name })),
+    preselected: recipe.preselected,
   };
 }
 

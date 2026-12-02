@@ -1,10 +1,9 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
 is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
-accept whose remedy is owed (`owed_remedies`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
-no want on the wall whose recipe `Make` would accept that no `EndSlot` has walked past (`holding`), no owed remedy held to
-hand over whose villager has no return still to come (`returns`: a beat of theirs placed in a
-later slot, up to the commission's due day, whose `when` holds; there the return hands it over, so the wall note's hand-
-over is optional and holds nothing), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
+accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
+no want on the wall whose recipe `Make` would accept that no `EndSlot` has walked past (`holding`),
+no owed remedy held on the shelf that could be set aside for its commission (`counter/aside.py`; one already set aside
+holds nothing, since its villager's return hands it over), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
 day or for one that comes with a calendar event).
 
@@ -19,24 +18,23 @@ from ..back_room.forgetting import forget_work
 from ..back_room.night import night_work
 from ..back_room.release import release_work
 from ..back_room.renewal import renewals
-from ..day import ORDER, Slot
+from ..day import Slot
 from ..endings.after import frozen
 from ..make import accepts, stopped
-from ..state import Open, State
-from ..counter.order import counter, slot_beats
+from ..state import State
+from ..counter.order import counter
 from ..counter.wants import standing, walked_past
-from .beat_state import comes
 from ..supply.schedule import CERTAIN_DAYS, placed_on
 from ..supply.source import stops
 from ..world import World
 
 
 def owed_remedies(state: State, world: World) -> frozenset[str]:
-    """The remedies something open is owed: those more commissions on the ledger owe than the shop holds, and those a
-    trade the calendar shows coming for certain (placed today or in the `CERTAIN_DAYS` after, its `when` holding, not yet
+    """The remedies something open is owed: those more commissions on the ledger owe, with none set aside for them, than
+    the shop holds, and those a trade the calendar shows coming for certain (placed today or in the `CERTAIN_DAYS` after, its `when` holding, not yet
     gone) takes while the shop holds nothing it takes."""
-    owing = {o.owes for o in state.ledger if o.owes is not None}
-    owed = {r for r in owing if sum(o.owes == r for o in state.ledger) > state.held(r)}
+    waiting = [o.owes for o in state.ledger if o.owes is not None and not o.set_aside]
+    owed = {r for r in waiting if waiting.count(r) > state.held(r)}
     gone = {b for b, _ in state.results} | set(state.passed)
     traded = {r for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
               if v.kind == "trade" and v.id not in gone and not any(state.held(x) for x in v.wants) for r in v.wants}
@@ -65,22 +63,10 @@ def wanted_now(state: State, world: World) -> frozenset[str]:
     return frozenset(w.recipe for s, w in standing(state, world) if s in held)
 
 
-def returns(state: State, world: World, entry: Open) -> bool:
-    """The villager `entry` is owed by comes back for it: a beat of theirs (a visit of theirs, or a scene with them in
-    its cast) placed in a slot after the current one, on a day up to the commission's due day, whose `when` holds."""
-    villager = next(v.villager for v in world.content.visits if v.id == entry.visit)
-    visits = {v.id: v.villager for v in world.content.visits}
-    casts = {s.id: s.cast for s in world.content.scenes}
-    later = [(d, s) for d in range(state.day, entry.due + 1) for s in ORDER if d > state.day or ORDER.index(s) > ORDER.index(state.slot)]
-    return any((visits.get(b) == villager or villager in casts.get(b, ())) and comes(state, world, b)
-               for d, s in later for b in slot_beats(state, world, d, s))
-
-
 def is_empty(state: State, world: World) -> bool:
     if counter(state, world) is not None:
         return False
-    if any((o.owes is not None and state.held(o.owes) > 0 and not returns(state, world, o)) or not o.promised
-           for o in state.ledger):
+    if any((o.owes is not None and not o.set_aside and state.held(o.owes) > 0) or not o.promised for o in state.ledger):
         return False
     if owed_make(state, world) or holding(state, world) or stops(state, world):
         return False

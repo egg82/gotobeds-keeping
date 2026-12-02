@@ -1,5 +1,5 @@
 {
- "save_id": 31,
+ "save_id": 33,
  "commands": 31,
  "day": 10,
  "month": 2,
@@ -48,7 +48,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true
@@ -86,7 +88,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": {
     "term": "wat_chestnuts",

@@ -9,6 +9,7 @@ from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
 from .exits.checks import check_exits
+from .returns.checks import check_returns
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
@@ -188,13 +189,12 @@ def _placement(content: Content) -> Iterator[Problem]:
         placed += [(f"days.played[{i}].{slot.value}[{j}]", b) for slot, ids in d.beats.items() for j, b in enumerate(ids)]
     placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
     placed += [(f"days.riding[{i}].scene", r.scene) for i, r in enumerate(content.days.riding)]
-    if content.book.opening is not None:
-        placed.append(("book.opening.scene", content.book.opening.scene))
+    placed += [(f"visits[{i}].returns", v.returns) for i, v in enumerate(content.visits) if v.returns is not None]
+    placed += [("book.opening.scene", content.book.opening.scene)] if content.book.opening is not None else []
     if content.assessor is not None:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
-    if content.figure is not None:
-        placed.append(("figure.at_step", content.figure.at_step))
+    placed += [("figure.at_step", content.figure.at_step)] if content.figure is not None else []
     if content.endings is not None:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]
@@ -293,8 +293,8 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms, exits); empty means sound."""
+    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms, exits, returns); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
-            *check_exits(content))
+            *check_exits(content), *check_returns(content))

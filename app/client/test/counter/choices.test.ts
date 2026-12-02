@@ -6,6 +6,7 @@ import { choiceSpecs, goOnSpec, lookOffer } from '../../src/counter/talk/choices
 import { talkFor } from '../../src/counter/talk/talk';
 import { wantUnder } from '../../src/counter/talk/ledger';
 import backMade from './fixtures/owing/made.json';
+import backShelf from './fixtures/owing/shelf.json';
 import backUnmade from './fixtures/owing/unmade.json';
 import saltJar from '../make/fixtures/salt_jar.json';
 import afterWilf from './fixtures/settled/after_wilf.json';
@@ -66,18 +67,19 @@ assert.deepEqual(labels(choiceSpecs(scene.visit!)), [], 'a scene with no decisio
 assert.deepEqual(goOnSpec(scene.visit)?.command, { kind: 'next', payload: {} });
 assert.equal(goOnSpec(bryony.visit!), null, 'a beat with a decision has no Go on');
 
-// Bryony back for the tea: what she is owed is the decision, named from the API's remedy; the same scene before the tea
-// is made says so. Real captured states.
+// Bryony calling back for the tea set aside for her: no decision and no button, only Go on, which sees her take it. The
+// same villager waiting on day four with the tea on the shelf and nothing set aside is let go without it (the wall note
+// sets one aside), and with none made the counter says so. Real captured states.
 const made = counterFrom(backMade as StateView);
-assert.deepEqual(labels(choiceSpecs(made.visit!)), ['Hand over the sleep tea'], 'day one is the guided hand-over: it is the only choice, lit');
-assert.deepEqual(choiceSpecs(made.visit!)[0]?.command, { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } });
-assert.equal(choiceSpecs(made.visit!)[0]?.primary, true);
-assert.equal(choiceSpecs(made.visit!)[0]?.lit, true);
-assert.equal(goOnSpec(made.visit), null, 'a scene that waits on a decision has no Go on');
-const unguided = { ...made.visit!, owing: { ...made.visit!.owing!, leavable: true } };
-assert.deepEqual(labels(choiceSpecs(unguided)), ['Hand over the sleep tea', 'Let Bryony go without it'], 'later hand-overs can be left');
-assert.equal(choiceSpecs(unguided)[1]?.quiet, true);
-assert.equal(choiceSpecs(unguided)[0]?.lit, undefined);
+assert.equal(made.visit?.beat, 'bryony_back_for_tea');
+assert.equal(made.visit?.owing?.set_aside, true);
+assert.deepEqual(labels(choiceSpecs(made.visit!)), [], "the guided First's hand-over is her call-back: nothing to press");
+assert.deepEqual(goOnSpec(made.visit)?.command, { kind: 'next', payload: {} });
+const shelf = counterFrom(backShelf as StateView);
+assert.deepEqual([shelf.visit?.beat, shelf.visit?.owing?.asidable], ['bryony_still_waiting', true]);
+assert.deepEqual(labels(choiceSpecs(shelf.visit!)), ['Let Bryony go without it']);
+assert.equal(choiceSpecs(shelf.visit!)[0]?.quiet, true);
+assert.equal(goOnSpec(shelf.visit), null, 'a scene that waits on a decision has no Go on');
 // Wilf's empty salt jar is a scene like any other: no decision, a plain Go on, and no wait while he is there. The wait
 // for the cart comes once he has gone, on the settled counter.
 const jar = counterFrom((saltJar as CommandResult).state);
