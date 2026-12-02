@@ -29,7 +29,13 @@
 .for-whom { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; margin: 0; padding: 0; border: 0; min-width: 0; }
 .for-whom legend { float: left; padding: 0; margin-right: .4em; }
 .for-whom .pick { display: inline-flex; align-items: center; gap: .3em; cursor: pointer; }
-.for-whom input { margin: 0; accent-color: #7a4d0b; }
+/* Square pixel boxes rather than the browser's radios, so the chosen one reads at a glance even while a guide holds it. */
+.for-whom input { appearance: none; margin: 0; width: .85em; height: .85em; border: calc(var(--u) * 1px) solid var(--g4);
+  background: transparent; cursor: inherit; }
+.for-whom input:checked { background: #7a4d0b; box-shadow: inset 0 0 0 calc(var(--u) * 1px) var(--g8); border-color: #7a4d0b; }
+.for-whom input:focus-visible { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 1px; }
+.for-whom .pick:has(input:checked) { color: #7a4d0b; }
+.for-whom .pick:has(input:disabled) { cursor: default; }
 
 /* A note that owes a remedy says which; one with a remedy on the shelf to set aside carries the button at its right. */
 .note { grid-template-columns: minmax(0, 1fr) auto; column-gap: .7em; }
