@@ -7,9 +7,9 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, Slot, State,
-    Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable, memories_at_stake, offers,
-    standing, stopped, takes_last_years,
+    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
+    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable,
+    memories_at_stake, offers, standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget
 
@@ -136,6 +136,34 @@ def pinned(player: Player, aims: tuple[Aim, ...]) -> Player:
             if command is not None:
                 return command
         return own
+
+    return chooser
+
+
+def asking(player: Player, sourcing: str) -> Player:
+    """`player`, except that whenever `sourcing` comes (its villager at the counter, for a forage) it is asked for: the
+    shop makes the first of its wants it holds none of, then asks, unless it is already on its way. The run is the
+    player's own otherwise."""
+    def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        own = player(state, library, world, rng)
+        offer = next((o for o in offers(state, world) if o.sourcing.id == sourcing), None)
+        if offer is None or any(c.sourcing == sourcing for c in state.coming):
+            return own
+        if offer.refused is None:
+            return Source(sourcing)
+        wants = set(offer.sourcing.wants)
+        return next((Make(r.id) for r in makeable(state, world) if r.makes in wants), own) if offer.refused == "not_in_stock" else own
+
+    return chooser
+
+
+def setting_aside(player: Player) -> Player:
+    """`player`, except that a remedy it holds for a commission that owes it is set aside for that commission as soon as
+    one can be: the run is the player's own otherwise."""
+    def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        own = player(state, library, world, rng)
+        owing = next((o for o in state.ledger if o.owes is not None and not o.set_aside and state.held(o.owes) > 0), None)
+        return own if owing is None else SetAside(owing.visit)
 
     return chooser
 
