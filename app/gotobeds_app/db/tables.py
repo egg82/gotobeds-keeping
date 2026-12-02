@@ -60,6 +60,7 @@ save_commands = Table(
     Column("position", Integer, primary_key=True),
     Column("kind", Text, nullable=False),
     Column("payload", JSONB, nullable=False),
+    Column("committed_at", DateTime(timezone=True), nullable=True),  # NULL: written before the column, time unknown
 )
 
 save_snapshots = Table(

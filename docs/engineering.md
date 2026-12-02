@@ -223,7 +223,9 @@ overstates the database's share, so these are upper bounds.
 - **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
-  writer enforces.
+  writer enforces. Each committed command writes `save.command`: the save, its position, its kind and the seconds since
+  the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
+  the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
 
 ## Shared machines
 
