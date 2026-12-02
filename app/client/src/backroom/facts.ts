@@ -64,14 +64,18 @@ export function lastYearsText(costs: CostsView): string | null {
   return costs.takes_last_years ? 'This working takes your last years. At dawn you walk into the marsh.' : null;
 }
 
-/** Said on the price of every other keeping, renewal or calling back: the years spent once it is paid and how many
- * more fit before the one that takes the last years, from the API's `years_after_next` and `room_after_next`. */
+const FEW = ['', 'one more working', 'two more workings'];
+
+/** Said on the price of every other keeping, renewal or calling back: the years spent once it is paid, from the API's
+ * `years_after_next`, and, when the API sets `room_after_next` (only once few are left), how many more fit before the
+ * one that takes the last years. */
 export function yearsAfterText(costs: CostsView): string | null {
-  const room = costs.room_after_next;
-  if (room === null) return null;
+  if (costs.takes_last_years) return null;
   const after = `After this, ${plural(costs.years_after_next, 'year')} spent.`;
+  const room = costs.room_after_next;
+  if (room === null) return after;
   if (room === 0) return `${after} The next working takes your last years.`;
-  const more = room === 1 ? 'one more working' : `${room} more workings`;
+  const more = FEW[room] ?? `${room} more workings`;
   return `${after} There is room for ${more} before the one that takes your last years.`;
 }
 

@@ -7,7 +7,7 @@ const base: StateView = {
   feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous', season: 'winter', weather: null,
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [], sourcing: [],
   wall: [], night_work: [], release_work: [], call_work: [], forget_work: [], stay_up: null, trust: [],
-  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: 6, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null },
+  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: null, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null },
   chalk: null, figures: [], assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   offered_wait: null,

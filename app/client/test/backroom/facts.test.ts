@@ -18,7 +18,7 @@ assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false
 assert.deepEqual(room.work, [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', guided: true,
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
-    + 'After this, 3 years spent. There is room for 6 more workings before the one that takes your last years.', years: 3,
+    + 'After this, 3 years spent.', years: 3,
   workable: true,
 }]);
 assert.equal(room.years, '0 years spent');
@@ -39,12 +39,16 @@ const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_yea
 assert.equal(walks.work[0]?.price, 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
   + 'This working takes your last years. At dawn you walk into the marsh.');
 
-// Every other one says the years spent once it is paid, and how many more fit before the one that takes the last
-// years, from the API's `years_after_next` and `room_after_next`; the one that takes them says only that.
-const near = (years: number, left: number | null) => yearsAfterText({ ...before.costs, years_after_next: years, room_after_next: left });
+// Every other one says the years spent once it is paid, from the API's `years_after_next`, and how many more fit
+// before the one that takes the last years only when the API sets `room_after_next`; the one that takes them says
+// only that.
+const near = (years: number, left: number | null, last = false) =>
+  yearsAfterText({ ...before.costs, years_after_next: years, room_after_next: left, takes_last_years: last });
 assert.equal(near(42, 0), 'After this, 42 years spent. The next working takes your last years.');
 assert.equal(near(33, 1), 'After this, 33 years spent. There is room for one more working before the one that takes your last years.');
-assert.equal(near(52, null), null);
+assert.equal(near(25, 2), 'After this, 25 years spent. There is room for two more workings before the one that takes your last years.');
+assert.equal(near(18, null), 'After this, 18 years spent.');
+assert.equal(near(52, null, true), null);
 
 // Tied: the work leaves the table, the years are paid, and the ring still hangs tight (renewed early, it changes nothing).
 const done = backRoomFrom(after);
@@ -62,7 +66,7 @@ assert.deepEqual(slack, {
   renew: {
     tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent. There is room for 6 more workings before the one that takes your last years.', workable: true, guided: true,
+    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent.', workable: true, guided: true,
   },
 });
 const [slackRing] = slackState.wall;

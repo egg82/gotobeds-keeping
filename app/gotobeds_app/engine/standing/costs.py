@@ -5,7 +5,8 @@ Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4
 `keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.
 The working that brings the years spent to `YEARS_LIMIT` is done that night, and the shopkeeper walks into the marsh at
 the next dawn (`walk_day`), the ending fixed then (`endings/pick.py`). Its preview says so first: `takes_last_years`.
-Every other one's preview says how close it leaves the walk: `years_after_next` and `room_after_next`.
+Every other one's preview says the years it leaves, `years_after_next`, and, once few are left, how many more fit
+before the last years (`room_shown` of `room_after_next`).
 
 Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
 `mornings_slept` counts them, the measure an ending reads. A stay-up (`back_room/stay_up.py`) is paid the same way.
@@ -29,6 +30,9 @@ PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45
 """Years spent at which the shopkeeper walks into the marsh."""
+ROOM_SHOWN = 2
+"""A working's price says how many more fit before the last years only when it is this many or fewer, so the cost
+never reads as a meter to spend down from the first working."""
 PAID_IN_YEARS = ("keeping", "calling_back")
 """The kinds of working on `State.workings` that cost years."""
 WORKING_KINDS = (*PAID_IN_YEARS, "forgetting", "releasing")
@@ -145,6 +149,12 @@ def room_after_next(state: State) -> int | None:
     while not takes_last_years(state):
         state, room = pay_keeping(state), room + 1
     return room
+
+
+def room_shown(state: State) -> int | None:
+    """`room_after_next` when it is `ROOM_SHOWN` or fewer, what the next working's price says; None otherwise."""
+    room = room_after_next(state)
+    return room if room is not None and room <= ROOM_SHOWN else None
 
 
 def pay_calling_back(state: State) -> State:
