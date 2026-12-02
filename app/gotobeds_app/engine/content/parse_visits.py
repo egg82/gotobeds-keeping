@@ -137,7 +137,7 @@ def when_from_data(data: Any, here: str) -> When:
     """A `when`: one condition (a beat's state, a patron's trust band, a band of the marsh's hold, a villager's asking,
     a patron's last terms, the ending's colouring, the patron at its door, the colouring of whichever ending carries a
     fiction, how far a patron's way has come, where a ring stands, which of a pair of costs was paid more often, or
-    whether a patron's fate is met), or a list of them that must all hold."""
+    which list entry met a patron's fate), or a list of them that must all hold."""
     if not isinstance(data, list):
         return _condition(data, here)
     first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))

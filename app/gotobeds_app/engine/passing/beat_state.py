@@ -5,14 +5,14 @@ terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the 
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), and for one on `fate`, on whether that patron's fate is met (`endings/fixed.py`). A
+(`endings/colour.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
 from ..counter.terms import last_kind
 from ..endings.colour import heavier
-from ..endings.fixed import fate_state
+from ..endings.fixed import fate_holds
 from ..endings.pick import door_state, ending_state, fiction_state
 from ..marsh.hold import hold_band
 from ..standing.pages import way_state
@@ -26,7 +26,8 @@ def holds(state: State, world: World, when: When | None) -> bool:
     """`when` holds now; None always does."""
     if when is None:
         return True
-    return all(_at(state, world, c) in c.states for c in when.conditions)
+    return all(fate_holds(state, world, c.fate, c.states) if c.fate is not None else _at(state, world, c) in c.states
+               for c in when.conditions)
 
 
 def _at(state: State, world: World, c: When) -> str:
@@ -42,8 +43,6 @@ def _at(state: State, world: World, c: When) -> str:
         return ring_state(state, c.ring)
     if c.heavier is not None:
         return heavier(state, (c.heavier[0], c.heavier[1]))
-    if c.fate is not None:
-        return fate_state(state, world, c.fate)
     if c.hold is not None:
         return hold_band(state, world, c.hold)
     if c.trust is not None:

@@ -13,13 +13,13 @@ def shipped_world() -> World:
 
 
 @cache
-def walk(decline: frozenset[str] = frozenset()) -> State:
+def walk(decline: frozenset[str] = frozenset(), until: int | None = None) -> State:
     """A save that never works a night, declining the offers in `decline` and letting every other visitor go, at the
-    ending day's first beat."""
+    first beat of day `until`, the ending day when None."""
     w = shipped_world()
     assert w.content.endings is not None
     state = apply(new_game(1, w), Name("Ann", "she"), w)
-    while state.day < w.content.endings.day:
+    while state.day < (until or w.content.endings.day):
         beat = counter(state, w)
         state = apply(state, EndSlot() if beat is None else Decline(beat) if beat in decline else Next(), w)
     return state

@@ -204,7 +204,7 @@ the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixe
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_state`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending.
+ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark

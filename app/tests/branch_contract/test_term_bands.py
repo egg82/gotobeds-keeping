@@ -75,8 +75,9 @@ def test_close_is_found_on_a_later_visit() -> None:
 def test_a_band_out_of_reach_wherever_the_term_is_offered_goes_red() -> None:
     visits = _visits()
     _set_trust(visits, "wat_chestnuts_dear", ["close"])
-    grow = next(v for v in visits if v["id"] == "wat_kit_grow")["on_outcome"]["wat_release_kit"]
-    grow["terms"] = [t for t in grow["terms"] if t["id"] != "wat_chestnuts_dear"]
+    for visit, reply in (("wat_kit_grow", "wat_release_kit"), ("wat_kit_again", "wat_kit_again")):
+        grow = next(v for v in visits if v["id"] == visit)["on_outcome"][reply]
+        grow["terms"] = [t for t in grow["terms"] if t["id"] != "wat_chestnuts_dear"]
     lib = _with(visits)
     [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts_dear"}), frozenset({"close"}))
     assert branch.beat == f"wat_chestnuts_dear on {SEDGE}" and not branch.came

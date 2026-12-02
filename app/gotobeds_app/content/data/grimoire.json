@@ -57,6 +57,7 @@
     {"id": "list_bryony_gran", "about": {"list": "bryony"}, "hand": "mine", "kind": "fact", "text": "Bryony Teale", "learned": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
     {"id": "list_bryony_cottage", "about": {"list": "bryony"}, "hand": "mine", "kind": "fact", "text": "Bryony Teale", "learned": {"beat": "bryony_lets_cottage_go", "is": ["seen"]}, "source": "design"},
     {"id": "list_bryony_tom", "about": {"list": "bryony"}, "hand": "mine", "kind": "fact", "text": "Bryony Teale", "learned": {"beat": "bryony_called_it_off", "is": ["seen"]}, "source": "design"},
+    {"id": "list_bryony_tom_late", "about": {"list": "bryony"}, "hand": "mine", "kind": "fact", "text": "Bryony Teale", "learned": {"beat": "bryony_called_it_off_late", "is": ["seen"]}, "source": "design"},
     {"id": "wat_kit_saltcote", "about": {"villager": "wat"}, "hand": "mine", "kind": "fact", "text": "Wat is taking Kit to Saltcote on Friday's cart, to stand in the shallows with the others.", "learned": {"beat": "wat_kit_cough", "is": ["kit_to_saltcote"]}, "source": "draft"},
     {"id": "list_wat_grows", "about": {"list": "wat"}, "hand": "mine", "kind": "fact", "text": "Wat Fenner", "learned": {"beat": "wat_kit_grow", "is": ["kit_grows"]}, "source": "design"},
     {"id": "list_yours", "about": {"list": "you"}, "hand": "mine", "kind": "fact", "text": "your own name", "learned": [{"beat": "allright_causeway", "is": ["seen"]}, {"hold": "names", "is": ["four"]}], "source": "bible"},

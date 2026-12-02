@@ -9,6 +9,7 @@ import pytest
 
 from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
+from gotobeds_app.engine.standing.known import write
 from tests.ending_contract.shipped_walk import overriding, result_sets, results_of, shipped_world, standing_in, walk
 
 ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR = 284, 417, 419, 421, 423, 429
@@ -76,16 +77,17 @@ def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours
 
 
 def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str]) -> None:
-    """For every set of results in `combos`, of `clauses` exactly the one `fate` names shows, and each shows for some."""
+    """For every set of results in `combos`, of `clauses` exactly the one `fate` names shows, and each shows for some.
+    The grimoire entries those results make true are written, as they would be in play."""
     w = shipped_world()
     assert {fate(c) for c in combos} == set(clauses), clauses
     for results in combos:
-        state = _in(results=tuple((k, v) for k, v in results.items() if v != "unmet"))
+        state = write(_in(results=tuple((k, v) for k, v in results.items() if v != "unmet")), w)
         assert [c for c in clauses if comes(state, w, c)] == [fate(results)], results
 
 
 def _wedding(r: dict[str, str]) -> str:
-    """Told Tom no herself by either visit (her fate), else the wedding Tom's cough put off, else married."""
+    """Told Tom no herself, at either visit, else the wedding Tom's cough put off, else married."""
     if {"bryony_told", "bryony_told_again"} & set(r.values()):
         return "spread_bryony_free"
     if r["bryony_tom_cough"] == "tom_cough":
@@ -94,8 +96,11 @@ def _wedding(r: dict[str, str]) -> str:
 
 
 def test_exactly_one_wedding_clause_for_every_result_bryony_s_second_visit_and_its_second_chance_can_leave():
-    _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free", "spread_bryony_wed_late"],
-              result_sets("bryony_tom_cough", "bryony_tom_again"), _wedding)
+    said = {"bryony_told": "bryony_called_it_off", "bryony_told_again": "bryony_called_it_off_late"}
+    combos = [{**r, **{said[x]: "seen" for x in r.values() if x in said}}
+              for r in result_sets("bryony_tom_cough", "bryony_tom_again")]
+    _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free", "spread_bryony_wed_late"], combos,
+              _wedding)
 
 
 @pytest.mark.parametrize(("asked", "clause"), [((), "spread_bryony_route"), ((("gran", "bryony"),), "spread_bryony_tied")])
