@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
+from gotobeds_app.sim.branches.check import FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
@@ -16,6 +16,7 @@ from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim import Failure, Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
+from gotobeds_app.sim.scenes import Climbed
 from gotobeds_app.sim.story.reach import Reach
 from tests.sim_contract.lib import library
 
@@ -131,10 +132,11 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    """The Assessor's ride-along scenes, the reports of Ebba's post, the regulars' riding signs and the beats waiting on an ending go unchecked, named
-    once a branch check that meets them runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the forager's price as paid
-    (`sim/deadlines.py`), named on import."""
-    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, ENDING_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
+    """The reports of Ebba's post and the regulars' riding signs go unchecked, named once a branch check that meets them
+    runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
+    forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
+    beats waiting on an ending nightly (`sim/scenes/`)."""
+    assert set(NOT_CHECKED) <= {FIGURE_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 
@@ -162,6 +164,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_reached", all_reached)
+    def no_climb(lib: Library, jobs: int) -> Climbed:  # its own test: branch_contract/test_assessor_reach.py
+        return Climbed((), ())
+
+    monkeypatch.setattr(sim_main, "check_assessor", no_climb)
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
@@ -190,4 +196,4 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 band=10-14 runs=1" in out
-    assert "event=sim.done seeds=1 floor=false reach=true violations=0" in out
+    assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out

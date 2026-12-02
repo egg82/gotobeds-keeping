@@ -8,6 +8,7 @@ from gotobeds_app.engine import Visit, World
 from ..branches.placed import LET_GO, placed_days
 from ..branches.steer import Aim
 from ..branches.trust import trust_aims
+from ..scenes.workings import working_aims
 from .load import Policy
 
 HARMFUL_REPLIES = ("works", "calls", "forgets")
@@ -28,6 +29,8 @@ def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str,
     if policy.serves == "trust":
         row = next(e for e in (world.content.endings.endings if world.content.endings else ()) if e.id == aim)
         return {beat: state for p in row.patrons for beat, state in trust_aims(world, p, "close", end - 1)}
+    if policy.serves == "workings":
+        return working_aims(world)
     if policy.serves == "real_problems":
         return {v.id: _unharmful(v) for v in world.content.visits
                 if any(r.meets == "real_problem" and (r.credits or v.villager) in patrons for r in v.on_outcome.values())}

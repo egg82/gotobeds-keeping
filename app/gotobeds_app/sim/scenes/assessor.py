@@ -1,0 +1,100 @@
+"""Cobb's ladder is reachable (docs/decisions.md, "The Assessor reads the chalk"): each stage's scene comes in a run of
+the work-hard-write-nothing schedule (`workings.py`) paced to bring Cobb to that stage on one of his visits that falls on
+a played day, since only a played day's morning carries his scene; and Wat's warning comes in such a run, steered into
+its own `when` too, paced to bring the first stage to a visit whose day before is played, the morning it rides on. Each
+target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
+checked. A scene no visit brings fails, unless `assessor_held.json` holds it (`held.py`)."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import World, when_of
+
+from ..run import Failure, Run, play
+from ..branches.check import Branch, together
+from .held import judged, load_held
+from ..branches.pool import map_forked
+from ..branches.steer import Aim
+from .workings import paced, working_aims
+
+HELD_FILE = Path(__file__).with_name("assessor_held.json")
+SEED = 1
+WARNING = "warning"
+"""The `state` of the warning's branch; a stage's branch carries the stage's id."""
+
+
+@dataclass(frozen=True)
+class Target:
+    scene: str
+    stage: str
+    """The stage whose scene it is, or `WARNING`."""
+    level: int
+    """The step of the ladder Cobb must stand on at the visit."""
+    visits: tuple[int, ...]
+    """Cobb's visits to pace toward, earliest first."""
+    ahead: tuple[Aim, ...] = ()
+    """Aims taken ahead of the schedule's: the warning's own `when`."""
+
+    def day(self, visit: int) -> int:
+        """The day a run toward `visit` plays to: past the visit's morning, or past the day before for the warning."""
+        return visit if self.stage == WARNING else visit + 1
+
+
+@dataclass(frozen=True)
+class Climbed:
+    branches: tuple[Branch, ...]
+    failures: tuple[Failure, ...]
+    """Each run's broken invariants, each branch that did not come and is not held, and each stale held line."""
+
+
+def cobb_visits(world: World) -> tuple[int, ...]:
+    """Cobb's visits up to the ending day."""
+    law, played = world.content.assessor, {d.day for d in world.content.days.played}
+    end = world.content.endings.day if world.content.endings is not None else max(played, default=0)
+    out, day = list[int](), 0
+    while law is not None and (day := world.calendar.next_start(day, law.visits_on) or end + 1) <= end:
+        out.append(day)
+    return tuple(out)
+
+
+def targets(world: World) -> tuple[Target, ...]:
+    """A target per stage on Cobb's visits that fall on a played day, then Wat's warning at the first stage on his
+    visits whose day before is played."""
+    law = world.content.assessor
+    if law is None:
+        return ()
+    played = {d.day for d in world.content.days.played}
+    out = [Target(s.scene, s.id, s.level, tuple(v for v in cobb_visits(world) if v in played)) for s in law.stages]
+    if law.warning is not None:
+        when = when_of(world, law.warning)
+        eves = tuple(v for v in cobb_visits(world) if v - 1 in played)
+        ahead = together(world, [(c, c.states[0]) for c in when.conditions], max(eves, default=1) - 1) if when else ()
+        out.append(Target(law.warning, WARNING, law.stages[0].level, eves, ahead))
+    return tuple(out)
+
+
+def _came(run: Run, scene: str) -> bool:
+    return any(b == scene for b, _ in run.state.results)
+
+
+def climb(library: Library, target: Target) -> Branch:
+    """The branch of `target`: its scene brought by the first of Cobb's visits a paced run brings it on, that run played
+    again checked; otherwise the last visit's run, unchecked, and the scene not come."""
+    world, run = library.world(), None
+    aims = (*target.ahead, *((v, s) for v, s in working_aims(world).items() if v not in dict(target.ahead)))
+    for visit in target.visits:
+        name = f"assessor:{target.stage}:{visit}"
+        run = play(library, SEED, name, target.day(visit), using=paced(aims, target.level, visit), checked=False)
+        if _came(run, target.scene):
+            checked = play(library, SEED, name, target.day(visit), using=paced(aims, target.level, visit))
+            return Branch(target.scene, target.stage, checked, _came(checked, target.scene), "Cobb's ladder at")
+    if run is None:
+        run = play(library, SEED, f"assessor:{target.stage}", 1, checked=False)
+    return Branch(target.scene, target.stage, run, False, "Cobb's ladder at")
+
+
+def check_assessor(library: Library, jobs: int = 1, held_file: Path = HELD_FILE) -> Climbed:
+    """Every target's branch, played across `jobs` processes, judged against the held list."""
+    branches = tuple(map_forked(library, climb, list(targets(library.world())), jobs))
+    return Climbed(branches, judged(branches, load_held(held_file), "assessor"))

@@ -17,7 +17,7 @@ from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run
-from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
+from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
 from .memories import memory_aims
 from .pool import Steer, play_steered
 from .steer import Aim
@@ -26,9 +26,6 @@ from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
 SEED = 1
-ASSESSOR_UNSTEERED = "branch_reachable_assessor"
-"""Named in `NOT_CHECKED` when content has an Assessor: no run is steered up his ladder, so the scenes that ride along
-with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
 FIGURE_UNSTEERED = "branch_reachable_figure"
 """Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
 along (`marsh/figure.py`) are reached only as far as the steered and seeded players' workings bring her (post 3 in the
@@ -36,7 +33,8 @@ sweep). The back step is out of every run's reach while `WORKINGS_PER_POST` is 2
 releasings, and the years allow 7 before the one that walks into the marsh, with 5 forgettings beside them."""
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
-they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each)."""
+they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each).
+The scenes on the back step (`ebba_post_0`, `ebba_at_step`, each `*_comes_by_front`) wait on Ebba's pace (#374)."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 """Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet and that first
 offer's `when` is not on trust alone: a run holds trust short of it on its day (`trust.short_aims`), and nothing else."""
@@ -44,8 +42,9 @@ MEMORIES_UNSTEERED = "branch_reachable_memories"
 """Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay, even with the
 recipes a patron's rarities make (`memories.py`)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
-"""Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
-skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
+"""Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
+nightly simulator's `--endings` job (`scenes/endings.py`); here every ending is reached by the route floor's routes, and
+its rule is checked on every seeded run (`story/endings.py`)."""
 
 
 @dataclass(frozen=True)
@@ -116,7 +115,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]
         out += [(c.beat, c.states[0]) for c in up.conditions if c.beat in ahead]
         steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms or c.fate]
-        out += _together(world, steer, _placed_on(world, at)) if steer else ()
+        out += together(world, steer, _placed_on(world, at)) if steer else ()
         seen.update(ahead)
         queue += ahead
     return (*out, *left_alone(world, [b for b, _ in out]))
@@ -162,10 +161,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     world = library.world()
     steers: list[Steer] = []
     judges: list[Callable[[Run], Branch]] = []
-    if world.content.assessor is not None:
-        NOT_CHECKED[ASSESSOR_UNSTEERED] = "no steered run climbs the Assessor's ladder; his scenes ride along unchecked"
     if world.content.days.riding:
-        NOT_CHECKED[RIDING_UNSTEERED] = "no steered run aims at a riding scene's name or post; they ride along unchecked"
+        NOT_CHECKED[RIDING_UNSTEERED] = ("no steered run aims at a riding scene's name or post; they ride along unchecked, "
+                                         "and those on the back step wait on Ebba's pace (#374)")
     if world.content.figure is not None:
         NOT_CHECKED[FIGURE_UNSTEERED] = "no steered run brings Ebba up the causeway; her nearer posts' reports ride along unchecked"
     for beat, day, when in gated(world):
@@ -173,7 +171,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             continue
         conds = when.conditions
         if any(c.on_ending for c in conds):
-            NOT_CHECKED[ENDING_UNSTEERED] = "no steered run aims at an ending; its scenes are not checked as branches"
+            CHECKED_NIGHTLY[ENDING_UNSTEERED] = "per-scene: nightly (--endings)"
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
@@ -183,7 +181,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
-                body = tuple(a for a in _together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
+                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
                 steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs, checked), strict=True))
@@ -257,7 +255,7 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     return aims(world, c.beat or "", state)
 
 
-def _together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
+def together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
     """Every condition's aims, those on asking first and those on terms last: the steered player follows the first aim
     for a beat, a trust aim would let an asking visit go that the asking condition needs answered, and a beat aim picks
     which reply owes the work that a terms aim on the same visit then takes its term on."""
