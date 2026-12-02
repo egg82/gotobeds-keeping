@@ -297,5 +297,8 @@
   {"id": "echo_ivy_forget", "cast": ["ivy"], "lines": ["echo_ivy_comes", "echo_ivy_no"], "when": {"beat": "ivy_forget", "is": ["declined"]}, "source": "draft"},
   {"id": "tom_forgot_kept", "cast": ["tom"], "lines": ["tom_after_comes", "tom_after_summer_kept"], "when": {"beat": "tom_forget", "is": ["tom_summer_kept"]}, "source": "draft"},
   {"id": "tom_forgot_lost", "cast": ["tom"], "lines": ["tom_after_comes", "tom_after_summer_lost"], "when": {"beat": "tom_forget", "is": ["tom_summer_lost"]}, "source": "draft"},
-  {"id": "echo_tom_forget", "cast": ["tom"], "lines": ["echo_tom_comes", "echo_tom_no"], "when": {"beat": "tom_forget", "is": ["declined"]}, "source": "draft"}
+  {"id": "echo_tom_forget", "cast": ["tom"], "lines": ["echo_tom_comes", "echo_tom_no"], "when": {"beat": "tom_forget", "is": ["declined"]}, "source": "draft"},
+  {"id": "hob_forgot_kept", "cast": ["hob"], "lines": ["hob_after_comes", "hob_after_pup_kept"], "when": {"beat": "hob_forget", "is": ["hob_pup_kept"]}, "source": "draft"},
+  {"id": "hob_forgot_lost", "cast": ["hob"], "lines": ["hob_after_comes", "hob_after_pup_lost"], "when": {"beat": "hob_forget", "is": ["hob_pup_lost"]}, "source": "draft"},
+  {"id": "echo_hob_forget", "cast": ["hob"], "lines": ["echo_hob_forget_comes", "echo_hob_forget_no"], "when": {"beat": "hob_forget", "is": ["declined"]}, "source": "draft"}
 ]

@@ -97,5 +97,25 @@
     "spare": ["beds"],
     "wish": "summer",
     "outcomes": {"wish_kept": "tom_summer_kept", "wish_lost": "tom_summer_lost"}
+  },
+  {
+    "id": "hob_moss_gone",
+    "herbs": [
+      {"id": "step", "short": "The step", "kind": "reed", "at": {"x": 33, "y": 4}, "memory": "Moss lying on the step now", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "fen", "short": "Fen day", "kind": "myrtle", "at": {"x": 50, "y": 16}, "memory": "the day he walked out into the fen after the heifer", "catches_from": "step", "passes_to": "yard", "rule": "Bog myrtle. It burns one way: it catches only from Moss on the step, and passes fire only to Moss in the yard."},
+      {"id": "yard", "short": "The yard", "kind": "reed", "at": {"x": 67, "y": 4}, "memory": "Moss in the yard", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "dairy", "short": "Dairy", "kind": "reed", "at": {"x": 16, "y": 16}, "memory": "his herd and his churn", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "pup", "short": "The pup", "kind": "myrtle", "at": {"x": 84, "y": 16}, "memory": "Moss as a pup", "catches_from": "yard", "rule": "Bog myrtle. It burns one way: it catches only from Moss in the yard, and passes fire to nothing."}
+    ],
+    "ties": [
+      {"id": "step_fen", "herbs": ["step", "fen"]},
+      {"id": "fen_yard", "herbs": ["fen", "yard"]},
+      {"id": "yard_pup", "herbs": ["yard", "pup"]},
+      {"id": "step_dairy", "herbs": ["step", "dairy"]}
+    ],
+    "burn": ["step", "fen", "yard"],
+    "spare": ["dairy"],
+    "wish": "pup",
+    "outcomes": {"wish_kept": "hob_pup_kept", "wish_lost": "hob_pup_lost"}
   }
 ]

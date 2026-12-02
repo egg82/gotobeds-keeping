@@ -103,7 +103,7 @@ def test_bryony_avoids_the_back_door_once_either_in_her_report_or_in_her_line() 
 
 
 def test_a_regular_rides_only_on_a_day_that_has_a_visit_of_theirs() -> None:
-    for day in (246, 276):
+    for day in (125, 185):
         state = replace(engine.new_game(1, WORLD), day=day, workings=AT_STEP)
         assert {"hob_comes_by_front", "amos_comes_by_front"}.isdisjoint(slot_beats(state, WORLD, day, engine.Slot.MORNING)), day
     assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {

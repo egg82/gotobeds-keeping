@@ -4,7 +4,7 @@ the year."""
 from dataclasses import replace
 
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Slot, State, apply, forget_work
+from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Hung, Slot, State, apply, forget_work, ring_state
 from gotobeds_app.minigames import forget
 from tests.content.test_wat_later_visits import beats_at_counter, morning, to_night
 
@@ -145,3 +145,46 @@ def test_the_summer_he_kept_or_lost_is_answered_on_day_185_and_turning_him_down_
     assert dict(declined.results)["tom_forget"] == "declined"
     assert "echo_tom_forget" in beats_at_counter(morning(185, results=declined.results))
     assert "echo_tom_forget" not in beats_at_counter(morning(185, results=(("tom_forget", "tom_summer_kept"),)))
+
+
+MOSS = (("hob_moss", "moss_called"),)
+ON_THE_WALL = (Hung("moss", None, ("hob",), called=("hob_moss", 164)),)
+
+
+def test_hob_comes_on_day_246_only_once_moss_was_called_back_and_lettice_was_forgotten() -> None:
+    assert (DAYS["hob_forget"], DAYS["echo_hob_forget"], VISITS["hob_forget"].due_in_days) == (246, 276, 10)
+    assert beats_at_counter(at(246, results=(*BURNT, *MOSS))) == ["hob_forget"]
+    assert beats_at_counter(at(246, results=MOSS)) == []
+    assert beats_at_counter(at(246, results=(*BURNT, ("hob_moss", "declined")))) == []
+
+
+def test_hobs_bundle_has_five_winners_and_two_keep_moss_as_a_pup() -> None:
+    case = LIB.forgettings["hob_moss_gone"]
+    assert forget.check_case(case).ok and len(case.herbs) == 5
+    assert len(winners("hob_moss_gone")) == 5
+    assert sorted(kept("hob_moss_gone")) == [("step", "dairy", "yard_pup"), ("step", "pup", "step_dairy")]
+
+
+def test_forgetting_moss_frees_her_keeping_because_hob_is_its_only_holder() -> None:
+    saved = burn("hob_forget", "hob_forget_owed", 246, ("step", "dairy", "yard_pup"), results=(*BURNT, *MOSS), wall=ON_THE_WALL)
+    assert dict(saved.results)["hob_forget"] == "hob_pup_kept" and len(saved.forgotten) == 3
+    assert saved.wall == () and saved.released == (("moss", "let_go"),) and ring_state(saved, "moss") == "let_go"
+    lost = burn("hob_forget", "hob_forget_owed", 246, ("step", "dairy", None), results=(*BURNT, *MOSS), wall=ON_THE_WALL)
+    assert dict(lost.results)["hob_forget"] == "hob_pup_lost" and len(lost.forgotten) == 4
+    assert lost.released == (("moss", "let_go"),) and "hob_forgot" in dict(lost.learned)
+
+
+def test_a_forgetting_that_is_only_owed_leaves_moss_on_the_wall() -> None:
+    owed = apply(at(246, made=MADE, results=(*BURNT, *MOSS), wall=ON_THE_WALL), Choose("hob_forget", "hob_forget_owed"), WORLD)
+    assert owed.wall == ON_THE_WALL and owed.released == ()
+    declined = apply(at(246, results=(*BURNT, *MOSS), wall=ON_THE_WALL), Decline("hob_forget"), WORLD)
+    assert declined.wall == ON_THE_WALL and declined.released == ()
+
+
+def test_the_pup_he_kept_or_lost_is_answered_on_day_276_and_turning_him_down_is_echoed() -> None:
+    for result, shown in (("hob_pup_kept", "hob_forgot_kept"), ("hob_pup_lost", "hob_forgot_lost")):
+        assert [b for b in beats_at_counter(at(276, results=(("hob_forget", result),))) if b.startswith("hob_forgot")] == [shown]
+    declined = apply(at(246, results=(*BURNT, *MOSS)), Decline("hob_forget"), WORLD)
+    assert dict(declined.results)["hob_forget"] == "declined"
+    assert "echo_hob_forget" in beats_at_counter(at(276, results=declined.results))
+    assert "echo_hob_forget" not in beats_at_counter(at(276, results=(("hob_forget", "hob_pup_kept"),)))
