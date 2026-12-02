@@ -53,9 +53,10 @@ issue that writes the slot.
 | 7 | Sun 8 Feb | The walk to the third post. Ends the arc | | | day | built |
 
 With "Introduce the shop" on, day 1's morning brings the notes on the wall and the slot passing on "Go on", its
-afternoon the grimoire, its night the wait for the cart after Wilf goes; day 2 brings the calendar and the window, one to
-a quiet moment (the diligent run's order). The salt eels' step at the mortar comes on day 4, the first morning the shop
-can make them, and the back room's door at the first night with work there (`decisions.md`, "Every mechanic is pointed
+afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's morning brings the salt eels' step at the
+mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
+window and End come at later quiet moments (the diligent run's order). The back room's door comes at the first night
+with work there (`decisions.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
 ### Lent: days 10 to 42
