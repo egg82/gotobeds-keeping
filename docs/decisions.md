@@ -385,7 +385,10 @@ conditions, so each thing the endings must react to is already readable:
   count's `agnes` child stands;
 - Abner's day-276 offers turned down: his last visit has no played day after it but the ending's, so the ending
   morning carries their echoes, `echo_abner_maud_changing` and `echo_abner_maud_water`, keyed on `declined` (#87), and
-  they come whichever ending plays.
+  they come whichever ending plays;
+- which patrons' ways were started, for Spread thin's last week, through a `when` on `way`
+  (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
+  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
@@ -470,6 +473,28 @@ the kettle boils. What it reads, each through a `when`: Lettice's own forgetting
 (`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave. Smallest calls (draft): the cups at the ending day's closing, and
 the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
 played day between 284 and 327 would stop Honest prices' skip short of Christmas.
+
+Spread thin is built, as a last week at the counter (story bible, Story tab, "Spread thin"). It has to read as the
+honest result of spreading yourself thin, never a punishment, so every patron who comes in was partly helped and says
+what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
+the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
+have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
+(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+runs from Lady Day, since the bible has Bryony bring the basket on her way to church at Lady Day, and the year-one
+Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
+(a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
+Day, because the calendar's fog leaves no clear morning between late October and March, and the colouring follows: the
+sleep version opens on the shape seen from the counter at four in the morning, the light one closes on next year's
+almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
+every result the shipped visits can leave: Bryony's wedding by her second visit (put off by Tom's cough, so she
+marries at this Lady Day; told no herself a year ago; or married a year), and whether she could still walk the route
+by whether she ever asked for a keeping; Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
+prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
+her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
+walking in her sleep. Smallest calls (draft): the week from Lady Day and its spacing, the married-a-year reading of
+every Bryony result but the cough and her own no, and Wat's Coldhythe line standing in for the bible's renewal of
+Mother Sedge's keepings, since which of her rings still stand differs by save. Ebba's causeway figure in this ending is
+#230's.
 
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 

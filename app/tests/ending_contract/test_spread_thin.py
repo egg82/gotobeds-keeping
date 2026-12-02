@@ -1,0 +1,145 @@
+"""The Spread thin ending in the shipped content: on the ending day Ebba's notes are half-filled; in a last week from Lady
+Day each patron whose way was started comes in once more, each fate told by its own result in every version; then on
+the first clear morning after it Ebba stands at the first post, and the colouring follows."""
+from collections.abc import Callable
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, hold_band
+from gotobeds_app.engine.passing.beat_state import comes
+from tests.ending_contract.shipped_walk import result_sets, results_of, shipped_world, walk
+
+ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR = 284, 417, 419, 421, 423, 429
+"""Thursday 12 November; Thursday 25 March, Lady Day; Saturday 27, Monday 29 and Wednesday 31 March; Tuesday 6 April,
+the first clear morning after Lady Day."""
+COLOURINGS = ["memories", "sleep", "years", "light"]
+STARTED = (("wat_way_order", 10), ("abner_way_nights", 31), ("lettice_way_never", 15))
+"""A piece written on each way the walked save leaves unstarted (Bryony's is started on day 7 in every game)."""
+
+
+def _in(colouring: str = "years", results: tuple[tuple[str, str], ...] = (),
+        learned: tuple[tuple[str, int], ...] = STARTED, asked: tuple[tuple[str, str], ...] = ()) -> State:
+    """The walked save with Spread thin fixed on it, coloured so."""
+    state = walk()
+    return replace(state, ending=Reached("spread_thin", "spread_thin", colouring),
+                   results=(*state.results, *results), learned=(*state.learned, *learned), asked=(*state.asked, *asked))
+
+
+def _seen(state: State, until: int = CLEAR) -> list[tuple[int, Slot, str]]:
+    """Every Spread thin beat seen from `state` to the end of day `until`, with its day and slot."""
+    w, seen = shipped_world(), list[tuple[int, Slot, str]]()
+    while state.day <= until:
+        beat = counter(state, w)
+        if beat is not None:
+            seen.append((state.day, state.slot, beat))
+        state = apply(state, EndSlot() if beat is None else Next(), w)
+    return [x for x in seen if x[2].startswith("spread_")]
+
+
+def _on(state: State, day: int) -> list[str]:
+    return [b for d, _, b in _seen(state, day) if d == day]
+
+
+def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week_then_ebba():
+    days = [(d, s) for d, s, _ in _seen(_in())]
+    assert sorted(set(days)) == [(d, Slot.MORNING) for d in (ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR)]
+    assert _on(_in(), LADY_DAY) == ["spread_bryony", "spread_bryony_married", "spread_bryony_route"]
+    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_wat_settles"]
+    assert _on(_in(), ABNER) == ["spread_abner", "spread_maud_same"]
+    assert _on(_in(), LETTICE) == ["spread_lettice", "spread_lettice_remembers", "spread_boy_walks",
+                                   "spread_lettice_walks"]
+
+
+def test_only_a_patron_whose_way_was_started_comes_in():
+    alone = {d for d, _, _ in _seen(_in(learned=()))}
+    assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
+    assert {d for d, _, _ in _seen(_in(learned=STARTED[1:2]))} == {ENDING_DAY, LADY_DAY, ABNER, CLEAR}
+
+
+def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_s_hold():
+    w, state = shipped_world(), _in()
+    on_day = _on(state, ENDING_DAY)
+    assert on_day[0] == "spread_notes"
+    assert ("spread_kept" in on_day) is (hold_band(state, w, "spread") != "none")
+    assert ("spread_stuck" in on_day) is (hold_band(state, w, "stuck") in ("two", "three", "four"))
+
+
+@pytest.mark.parametrize(("colouring", "first", "after"), [("memories", [], ["spread_memories"]),
+                                                           ("sleep", ["spread_sleep"], []),
+                                                           ("years", [], ["spread_years"]),
+                                                           ("light", [], ["spread_light"])])
+def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours_it(
+        colouring: str, first: list[str], after: list[str]):
+    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after]
+
+
+def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str]) -> None:
+    """For every set of results in `combos`, of `clauses` exactly the one `fate` names shows, and each shows for some."""
+    w = shipped_world()
+    assert {fate(c) for c in combos} == set(clauses), clauses
+    for results in combos:
+        state = _in(results=tuple((k, v) for k, v in results.items() if v != "unmet"))
+        assert [c for c in clauses if comes(state, w, c)] == [fate(results)], results
+
+
+def test_exactly_one_wedding_clause_for_every_result_bryony_s_second_visit_can_leave():
+    fates = {"tom_cough": "spread_bryony_wed", "bryony_told": "spread_bryony_free"}
+    _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free"],
+              [{"bryony_tom_cough": r} for r in results_of("bryony_tom_cough")],
+              lambda r: fates.get(r["bryony_tom_cough"], "spread_bryony_married"))
+
+
+@pytest.mark.parametrize(("asked", "clause"), [((), "spread_bryony_route"), ((("gran", "bryony"),), "spread_bryony_tied")])
+def test_bryony_says_whether_she_could_still_walk_the_route_by_whether_she_ever_asked(
+        asked: tuple[tuple[str, str], ...], clause: str):
+    route = [b for b in _on(_in(asked=asked), LADY_DAY) if b in ("spread_bryony_route", "spread_bryony_tied")]
+    assert route == [clause]
+
+
+def _kit(r: dict[str, str]) -> str:
+    if r["wat_kit_grow"] == "kit_grows":
+        return "spread_kit_grows"
+    return {"kit_to_saltcote": "spread_kit_saltcote", "wat_easy_end": "spread_kit_easy"}.get(r["wat_kit_cough"],
+                                                                                         "spread_kit_kept")
+
+
+def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_leave():
+    _one_each(["spread_kit_grows", "spread_kit_saltcote", "spread_kit_easy", "spread_kit_kept"], result_sets("wat_kit_grow", "wat_kit_cough"), _kit)
+
+
+def _maud(r: dict[str, str]) -> str:
+    if r["abner_maud_changing"] == "maud_changing":
+        return "spread_maud_changing"
+    if r["abner_maud_water"] == "abner_let_go":
+        return "spread_maud_water"
+    return "spread_maud_grey" if r["abner_maud_years"] == "maud_grey_hair" else "spread_maud_same"
+
+
+def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
+    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water"],
+              result_sets("abner_maud_years", "abner_maud_changing", "abner_maud_water"), _maud)
+
+
+def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_result():
+    _one_each(["spread_lettice_forgot", "spread_lettice_remembers"],
+              [{"lettice_forget": r} for r in results_of("lettice_forget")],
+              lambda r: "spread_lettice_forgot" if r["lettice_forget"] == "brother_burnt" else "spread_lettice_remembers")
+    boy = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home"}
+    _one_each(["spread_boy_sleeps", "spread_boy_home", "spread_boy_walks"],
+              [{"lettice_son_walks": r} for r in results_of("lettice_son_walks")],
+              lambda r: boy.get(r["lettice_son_walks"], "spread_boy_walks"))
+
+
+@pytest.mark.parametrize("colouring", COLOURINGS)
+def test_every_fate_is_told_whatever_was_spent(colouring: str):
+    told = _in(colouring, results=(("wat_kit_grow", "kit_grows"), ("abner_maud_water", "abner_let_go"),
+                                   ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_awake")))
+    seen = {b for _, _, b in _seen(told, LETTICE)}
+    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_home"} <= seen
+
+
+def test_another_ending_shows_none_of_it():
+    w = shipped_world()
+    ours = {s.id for s in w.content.scenes if s.when is not None and any(c.ending == "spread_thin" for c in s.when.conditions)}
+    assert "spread_clear" in ours and not ours & {b for _, _, b in _seen(walk())}
