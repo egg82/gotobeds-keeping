@@ -647,6 +647,10 @@ Where any visit counts, passing the floor means at least two routes that differ 
   visit toward it and its row carries no `reach` (the parser refuses both). A route on file must still reach it. The
   marsh's high reach under the old seeded players was a symptom of those players, not a reason to put more years on
   offer; if it stays high under realistic ones, that is a tuning finding for the years curve under #64.
+- **A prerequisite counts too** (design ruling on #286, 2026-12-01): a missable visit that every route to an ending
+  passes through is a single point of failure whether or not it meets a fate itself. Each visit a counted visit's `when`
+  waits on, transitively, and that the route served, is let go in turn as well (`prerequisites` in `floor.py`); it is
+  held and fixed like any other.
 - A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
   sets it yet.
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
