@@ -1,6 +1,7 @@
 """Who writes each name on Ebba's list as shipped (design rulings on #94): the beat where each patron lets go without
-forgetting; Wat's when he lets Kit go, released at his third visit or given an easy end at his fourth. And Amos says
-what Ebba meant, once."""
+forgetting; Wat's when he lets Kit go, released at his third visit or given an easy end at his fourth; the
+shopkeeper's own on the morning Everyone else is all right shows the causeway empty. And Amos says what Ebba meant,
+once."""
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import When
 
@@ -19,6 +20,7 @@ def test_each_name_is_written_by_the_beats_where_that_patron_lets_go() -> None:
         "bryony": {("nan_undo_gran", ("gran_freed",)), ("bryony_lets_cottage_go", ("seen",)),
                    ("bryony_called_it_off", ("seen",))},
         "wat": {("wat_kit_grow", ("kit_grows",)), ("wat_kit_cough", ("wat_easy_end",))},
+        "you": {("allright_causeway", ("seen",))},
     }
 
 
