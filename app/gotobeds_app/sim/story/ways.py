@@ -14,6 +14,8 @@ builds its `World` afresh each step)."""
 from gotobeds_app.engine import (
     Content, Reach, State, When, World, counter, finishing_piece, holds, on_calendar, reach, standing, way_patrons,
 )
+from gotobeds_app.engine import COUNTER_SLOTS
+from gotobeds_app.engine.day import ORDER
 from gotobeds_app.engine.passing.stood import second_of
 
 from ..violation import WAY_CLOSED, Violation
@@ -80,19 +82,25 @@ def _time_alone(state: State, after: State) -> bool:
             == (after.ledger, after.results, after.trust, after.asked))
 
 
+def _place(state: State) -> tuple[int, int]:
+    return state.day, ORDER.index(state.slot)
+
+
 def _last_day(state: State, after: State, world: World, patron: str, still_open: bool) -> list[Violation]:
-    """The last chance's date is the last day that keeps the way open: once a day past it begins with that visit
-    unserved, the way reads closed; and before that day, time passing alone never closes it. Read only when a day
-    passes or the way closes, the two cases the check needs."""
-    if not (after.day > state.day and still_open or not still_open and _time_alone(state, after)):
+    """The last chance's end is the last place that keeps the way open: its day's last slot, or the slot `slot` names.
+    Once a slot past it begins with that visit unserved, the way reads closed; and until it, time passing alone never
+    closes it. Read only when a slot passes or the way closes, the two cases the check needs."""
+    if not (_place(after) > _place(state) and still_open or not still_open and _time_alone(state, after)):
         return []
     shown = reach(state, world, patron)
     if shown is None or shown.risk is None or shown.by is None or standing(after, shown.risk) not in _UNSETTLED:
         return []
-    if still_open and after.day > shown.by:
-        return [Violation(WAY_CLOSED, f"{patron}'s way stayed open past day {shown.by}, its last chance {shown.risk}'s "
-                                      "last day, with that visit unserved")]
-    if not still_open and after.day < shown.by:
-        return [Violation(WAY_CLOSED, f"{patron}'s way closed on day {after.day} with time alone, before day "
-                                      f"{shown.by}, its last chance {shown.risk}'s last day")]
+    served = ORDER.index(shown.slot if shown.slot is not None else COUNTER_SLOTS[-1])
+    what = f"day {shown.by}" if shown.slot is None else f"day {shown.by}'s {shown.slot.value}"
+    if still_open and _place(after) > (shown.by, served if shown.slot is not None else len(ORDER) - 1):
+        return [Violation(WAY_CLOSED, f"{patron}'s way stayed open past {what}, its last chance {shown.risk}'s last "
+                                      "slot, with that visit unserved")]
+    if not still_open and _place(after) <= (shown.by, served):
+        return [Violation(WAY_CLOSED, f"{patron}'s way closed on day {after.day} with time alone, not after {what}, its "
+                                      f"last chance {shown.risk}'s last slot")]
     return []

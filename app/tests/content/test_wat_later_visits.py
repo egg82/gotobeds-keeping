@@ -6,8 +6,6 @@ Josiah, or, if his trust is close by his fourth visit's day, offers it then (the
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
@@ -159,7 +157,6 @@ def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due
     assert [o.visit for o in kept_back.ledger] == ["wat_kit_cough"] and not way_open(kept_back)
 
 
-@pytest.mark.xfail(strict=True, reason="#321: the last chance's slot is not read yet")
 def test_the_last_chance_ends_with_that_morning_not_the_day() -> None:
     start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
     shown = reach(start, WORLD, "wat")

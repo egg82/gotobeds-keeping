@@ -392,11 +392,12 @@ the calendar, earliest deadline first, that would close it by going unserved, wi
 still keeps the way open. That day is read from the same function, with the visit served no earlier than that day, so
 it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's morning, Kit's
 visit is due on day 250, but handing it over lifts Wat's trust in time only before his second offer of the calling comes
-that same morning, so the page says day 246 (#313). The date is a day, and the chance can end within it, as Wat's
-ends with that morning. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+that same morning, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
+morning, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
+#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
-open once a day past its date begins with that visit unserved, a way that closes with time alone (no visit's standing,
-trust or asking changed) before that date, and a way that closes through a visit that was not on the calendar the
+open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
+trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
 moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
 the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing

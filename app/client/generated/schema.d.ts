@@ -1408,6 +1408,8 @@ export interface components {
             status: "finished" | "open" | "last_chance" | "closed";
             who: components["schemas"]["PersonView"] | null;
             by: components["schemas"]["DayView"] | null;
+            /** Slot */
+            slot: ("morning" | "afternoon" | "night") | null;
         };
         /**
          * RecipeView

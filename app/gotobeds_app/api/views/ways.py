@@ -34,6 +34,9 @@ class ReachView(BaseModel):
     """Whose visit is the last chance; None unless `status` is "last_chance"."""
     by: DayView | None
     """The last day on which serving that visit still keeps the way open; None unless `status` is "last_chance"."""
+    slot: Literal["morning", "afternoon", "night"] | None
+    """The last slot of `by` in which serving it still keeps the way open; None when the whole day does, and unless
+    `status` is "last_chance"."""
 
 
 class WayPageView(BaseModel):
@@ -53,9 +56,10 @@ def _reach(state: engine.State, world: engine.World, r: engine.Reach | None) -> 
         return None
     if r.finished or not r.open or r.risk is None or r.by is None:
         status: Literal["finished", "open", "closed"] = "finished" if r.finished else "open" if r.open else "closed"
-        return ReachView(status=status, who=None, by=None)
+        return ReachView(status=status, who=None, by=None, slot=None)
     visit = next(v for v in world.content.visits if v.id == r.risk)
-    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_view(engine.day_facts(state, world, r.by)))
+    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_view(engine.day_facts(state, world, r.by)),
+                     slot=None if r.slot is None else r.slot.value)
 
 
 def _page(state: engine.State, world: engine.World, patron: str) -> WayPageView:

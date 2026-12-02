@@ -17,7 +17,8 @@ The API, the page and the simulator all read this one function."""
 from dataclasses import dataclass
 
 from ..content import When
-from ..day import Slot
+from ..day import ORDER, Slot
+from ..make import COUNTER_SLOTS
 from ..passing.reach import placed_at, possible, to_come
 from ..passing.beat_state import holds, standing
 from ..supply.schedule import WEEK_DAYS
@@ -72,12 +73,19 @@ def reach(state: State, world: World, patron: str, last_chance: bool = True) -> 
         return Reach(finished=False, open=False)
     for due, visit in _pending(state, world) if last_chance else ():
         if not possible(state, world, end.learned, gone=frozenset({visit})):
-            return Reach(finished=False, open=True, risk=visit, by=_last_day(state, world, end.learned, visit, due))
+            day, slot = _last_day(state, world, end.learned, visit, due)
+            return Reach(finished=False, open=True, risk=visit, by=day, slot=slot)
     return Reach(finished=False, open=True)
 
 
-def _last_day(state: State, world: World, when: When, visit: str, due: int) -> int:
-    """The latest day up to `due` on which serving `visit` still lets `when` hold; when no later day does, the first
-    day it can be served, since serving it from now on is what `possible` without `late` allows."""
+def _last_day(state: State, world: World, when: When, visit: str, due: int) -> tuple[int, Slot | None]:
+    """The latest day up to `due` on which serving `visit` still lets `when` hold, and the last slot of it that does (None
+    when the day's last slot does); when no day does, the first day it can be served, since serving it from now on is
+    what `possible` without `late` allows."""
     first = max(state.day, (placed_at(world, visit) or (state.day, 0))[0])
-    return next((d for d in range(due, first, -1) if possible(state, world, when, late=(visit, (d, 0, 0)))), first)
+    for d in range(due, first - 1, -1):
+        if possible(state, world, when, late=(visit, (d, 0, 0))):
+            ends = [i for i, slot in enumerate(ORDER) if slot in COUNTER_SLOTS
+                    and possible(state, world, when, late=(visit, (d, i, 0)))]
+            return d, None if ORDER.index(COUNTER_SLOTS[-1]) in ends else ORDER[ends[-1]]
+    return first, None

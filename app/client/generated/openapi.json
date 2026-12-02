@@ -4413,13 +4413,30 @@
                 "type": "null"
               }
             ]
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "morning",
+                  "afternoon",
+                  "night"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot"
           }
         },
         "type": "object",
         "required": [
           "status",
           "who",
-          "by"
+          "by",
+          "slot"
         ],
         "title": "ReachView",
         "description": "Whether the way can still be finished. Every value comes true: \"closed\" is never shown while it could be."

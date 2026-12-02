@@ -91,7 +91,7 @@ function reachOf(reach: WayPageView['reach']): PageLeaf['reach'] {
   if (reach.status === 'open') return { state: 'open', text: 'Still open' };
   if (reach.status === 'finished') return { state: 'finished', text: 'Finished' };
   if (reach.status === 'closed') return { state: 'closed', text: 'Too late to finish' };
-  const parts = [reach.who === null ? null : reach.who.name.split(' ')[0] ?? reach.who.name, reach.by === null ? null : `by ${dayText(reach.by)}`];
+  const parts = [reach.who === null ? null : reach.who.name.split(' ')[0] ?? reach.who.name, reach.by === null ? null : reach.slot === null ? `by ${dayText(reach.by)}` : `by the end of the ${reach.slot} on ${dayText(reach.by)}`];
   return { state: 'last', text: `Last chance: ${parts.filter((x) => x !== null).join(', ')}` };
 }
 
