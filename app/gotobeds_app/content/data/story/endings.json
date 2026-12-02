@@ -15,7 +15,7 @@
      "fates": [
        {"patron": "bryony", "met": [{"beat": "bryony_tom_cough", "is": ["bryony_told"]}, {"beat": "bryony_tom_again", "is": ["bryony_told_again"]}]},
        {"patron": "lettice", "met": [{"beat": "lettice_dream", "is": ["lettice_confessed"]}, {"beat": "lettice_coat_held", "is": ["coat_held"]}]},
-       {"patron": "wat", "met": [{"beat": "wat_kit_renewal", "is": ["wat_told"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}, {"beat": "wat_kit_supper", "is": ["wat_told_again"]}]},
+       {"patron": "wat", "met": [{"beat": "wat_kit_renewal", "is": ["wat_told"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}]},
        {"patron": "abner", "met": [{"beat": "abner_maud_dropsy", "is": ["abner_angelica"]}, {"beat": "abner_maud_changing", "is": ["maud_changing"]}]}
      ],
      "source": "bible"},

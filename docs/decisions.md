@@ -586,14 +586,14 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
 for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
-about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by any of two or more
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
 visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
 Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
 (`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
 Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
 holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
 on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
-told what Kit wants and says he will ask him (`wat_told`), or its second chance `wat_kit_supper` (`wat_told_again`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
+told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
 that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
 church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
@@ -768,9 +768,10 @@ chance back, so none of these numbers rests on a decline.
   visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
   Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
   after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
-  ends with Wat saying he will ask Kit properly (`wat_told_again`), so it is a third way to meet Wat's fate in Everyone
-  else is all right. Bryony's day-4 visit has `bryony_tom_again` (#285), and Wat's third visit `wat_kit_cough`, which
-  now pays what the release does. Each is a real problem told plainly, so it adds no keeping and, since it is not on the
+  ends with Wat saying he will ask Kit properly (`wat_told_again`), a step in the story toward Wat 3's release, as
+  `wat_told` is. It does not meet Wat's fate in Everyone else is all right (amended ruling on #260: a fate is the patron
+  letting go). Bryony's day-4 visit has `bryony_tom_again` (#285), and Wat's third visit `wat_kit_cough`, which now
+  pays what the release does. Each is a real problem told plainly, so it adds no keeping and, since it is not on the
   path of anyone who met the visit it replaces, it is not one more single point of failure in Everyone else is all
   right.
 - **Rejected:** more visits that always come. Each would be another real problem Everyone else is all right needs met.
