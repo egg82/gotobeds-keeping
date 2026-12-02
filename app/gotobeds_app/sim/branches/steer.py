@@ -123,6 +123,23 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
     return player
 
 
+def pinned(player: Player, aims: tuple[Aim, ...]) -> Player:
+    """`player`, except that each aimed beat is played into its state as `steered` plays it. Everything else is the
+    player's own choice: a test that rides on a story pick names it here instead of on the seed's random stream, and
+    still runs the policy it tests. `player` is asked at every step, so its draws from the run's `rng` are the ones it
+    makes unpinned and the rest of the run plays as it does for the seed."""
+    def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        own = player(state, library, world, rng)
+        for beat, aim in aims:
+            visit = next((v for v in world.content.visits if v.id == beat), None)
+            command = _toward(state, library, world, visit, aim) if visit is not None else None
+            if command is not None:
+                return command
+        return own
+
+    return chooser
+
+
 def once_per_state(player: Player) -> Player:
     """`player`, asked once per state: the run asks again for each retry, and the steered player's answer for a state
     never changes, so the same command comes back for the cost of one ask."""
