@@ -17,7 +17,7 @@ from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run
-from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
+from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
 from .memories import memory_aims
 from .pool import Steer, play_steered
 from .steer import Aim
@@ -26,9 +26,6 @@ from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
 SEED = 1
-ASSESSOR_UNSTEERED = "branch_reachable_assessor"
-"""Named in `NOT_CHECKED` when content has an Assessor: no run is steered up his ladder, so the scenes that ride along
-with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
 FIGURE_UNSTEERED = "branch_reachable_figure"
 """Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
 along (`marsh/figure.py`) are reached only as far as the steered and seeded players' workings bring her (post 3 in the
@@ -36,7 +33,8 @@ sweep). The back step is out of every run's reach while `WORKINGS_PER_POST` is 2
 releasings, and the years allow 7 before the one that walks into the marsh, with 5 forgettings beside them."""
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
-they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each)."""
+they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each).
+The scenes on the back step (`ebba_post_0`, `ebba_at_step`, each `*_comes_by_front`) wait on Ebba's pace (#374)."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 """Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet and that first
 offer's `when` is not on trust alone: a run holds trust short of it on its day (`trust.short_aims`), and nothing else."""
@@ -44,8 +42,9 @@ MEMORIES_UNSTEERED = "branch_reachable_memories"
 """Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay, even with the
 recipes a patron's rarities make (`memories.py`)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
-"""Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
-skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
+"""Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
+nightly simulator's `--endings` job (`scenes/endings.py`); here every ending is reached by the route floor's routes, and
+its rule is checked on every seeded run (`story/endings.py`)."""
 
 
 @dataclass(frozen=True)
@@ -162,10 +161,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     world = library.world()
     steers: list[Steer] = []
     judges: list[Callable[[Run], Branch]] = []
-    if world.content.assessor is not None:
-        NOT_CHECKED[ASSESSOR_UNSTEERED] = "no steered run climbs the Assessor's ladder; his scenes ride along unchecked"
     if world.content.days.riding:
-        NOT_CHECKED[RIDING_UNSTEERED] = "no steered run aims at a riding scene's name or post; they ride along unchecked"
+        NOT_CHECKED[RIDING_UNSTEERED] = ("no steered run aims at a riding scene's name or post; they ride along unchecked, "
+                                         "and those on the back step wait on Ebba's pace (#374)")
     if world.content.figure is not None:
         NOT_CHECKED[FIGURE_UNSTEERED] = "no steered run brings Ebba up the causeway; her nearer posts' reports ride along unchecked"
     for beat, day, when in gated(world):
@@ -173,7 +171,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             continue
         conds = when.conditions
         if any(c.on_ending for c in conds):
-            NOT_CHECKED[ENDING_UNSTEERED] = "no steered run aims at an ending; its scenes are not checked as branches"
+            CHECKED_NIGHTLY[ENDING_UNSTEERED] = "per-scene: nightly (--endings)"
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):

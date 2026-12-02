@@ -832,7 +832,7 @@ Where any visit counts, passing the floor means at least two routes that differ 
 of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
 version of any ending, held against the careful player. A reach number means something only for a player a person could
 be (design ruling on #281, 2026-12-01: hold simulations to a typical player who uses the tools), so the readout does not
-blend the invariant runs. It plays five named policies, each with seeded noise
+blend the invariant runs. It plays named policies, each with seeded noise
 (`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`):
 
 - **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
@@ -843,6 +843,8 @@ blend the invariant runs. It plays five named policies, each with seeded noise
   person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
   seeded.
+- **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
+  writes no name ("The Assessor reads the chalk"). No target.
 - **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
   targets. They show what the game does to a player who does not aim.
 
@@ -917,6 +919,16 @@ The year after Martinmas exists only to reach the nine nights' dates (design rul
 offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
 `when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
+
+**Every scene that waits on an ending comes in a steered run, nightly** (design ruling on #318). The nightly
+simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
+carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim/scenes/endings.py`). The search tries
+the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
+way's patron served for trust, and a leaning in what it pays. A scene no run brings fails the job. The pull request's
+sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
+CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
+yet are held in `app/gotobeds_app/sim/scenes/endings_held.json` under #381. The list may only shrink: a held scene that
+comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1120,6 +1132,18 @@ played day's plaque.
 The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
 says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
 leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
+
+**Working hard and writing nothing is a way to play, and the simulator plays it** (design ruling on #318). The player
+policy `works_hard` takes the forbidden work and never writes a name on Ebba's list: it serves each visit with an outcome
+that owes a keeping, a calling back or a forgetting and writes no name, or else with one that owes no releasing. Its hours
+print beside the other policies'. The pull request's sweep plays it steered up Cobb's ladder (`app/gotobeds_app/sim/scenes/assessor.py`):
+an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
+bring Cobb to a stage on one of his visits. Each stage is aimed at his visits on played days, since only a played
+morning carries his scene, and Wat's warning at his visits whose day before is played, with the warning's own `when`
+steered too. Every stage scene and the warning must come in one of those runs. The warning comes (Cobb weighs on day
+60 and Wat warns on day 59). No stage scene does: before day 81 the forbidden work comes in windows too short to stick
+two readings in a row ahead of any of his played visits. All three are held in
+`app/gotobeds_app/sim/scenes/assessor_held.json` under #380, which asks how such a player should meet Cobb in play.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.

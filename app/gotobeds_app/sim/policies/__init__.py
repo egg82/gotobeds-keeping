@@ -9,7 +9,9 @@ noise, and reach is counted per policy and per ending it aims at (`runs.py`), a 
 policy: {"name": text,
          "aims_at"?: an ending kind (one variant of the policy per ending row of that kind; with `serves`),
          "serves"?: "trust" (the row's patrons' visits served for the most trust) or "real_problems" (each patron's real
-                    problem met by an outcome that owes no keeping, calling back or forgetting),
+                    problem met by an outcome that owes no keeping, calling back or forgetting), both with `aims_at`;
+                    or "workings", with none (every visit served by an outcome that owes a keeping, calling back or
+                    forgetting and writes no name on Ebba's list, `branches/workings.py`),
          "miss"?: chance 0..1 (an aimed visit slips and is let go), "neglect"?: chance 0..1 (a visit it does not aim at is
          let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case),
          "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by

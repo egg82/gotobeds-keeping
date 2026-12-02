@@ -16,6 +16,7 @@ from gotobeds_app.sim.branches.routes import load_routes
 from gotobeds_app.sim.policies import Policy, load_policies, variants
 from gotobeds_app.sim.policies.aims import policy_aims
 from gotobeds_app.sim.policies.runs import ending_day, measure, policy_player
+from gotobeds_app.sim.scenes.workings import working_aims
 
 WORLD = shipped().world()
 POLICIES = {p.name: p for p in load_policies()}
@@ -24,12 +25,18 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 """Aims for one patron as the route floor's routes do: that patron's visits served for the most trust, the rest let go."""
 
 
-def test_the_five_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
-    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts"]
+def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
+    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
     assert variants(WORLD, POLICIES["drifts"]) == (None,) == variants(WORLD, POLICIES["yes_to_everything"])
+    assert variants(WORLD, POLICIES["works_hard"]) == (None,)
+
+
+def test_the_hard_worker_aims_every_visit_as_its_schedule_does():
+    sure = replace(POLICIES["works_hard"], miss=0.0)
+    assert dict(policy_aims(WORLD, sure, None, 1)) == working_aims(WORLD)
 
 
 def test_a_policy_without_noise_aims_as_the_route_to_that_ending_does():
@@ -120,6 +127,7 @@ def test_measure_plays_each_variant_to_the_morning_after_the_ending_day(monkeypa
     ({"aims_at": "patron"}, "come together"),
     ({"serves": "trust"}, "come together"),
     ({"aims_at": "patron", "serves": "kindly"}, "kindly"),
+    ({"aims_at": "patron", "serves": "workings"}, "come together"),
     ({"player": "nobody"}, "no player"),
 ])
 def test_a_policy_file_with_a_bad_field_is_refused(tmp_path: Path, change: dict[str, object], message: str):

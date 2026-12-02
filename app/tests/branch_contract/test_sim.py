@@ -9,9 +9,9 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
-from gotobeds_app.sim.violation import NOT_CHECKED
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
@@ -47,16 +47,16 @@ def test_every_shipped_when_is_on_a_placed_beat():
     assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending()) - at_the_walk
 
 
-def test_the_beats_on_an_ending_are_named_not_checked():
+def test_the_beats_on_an_ending_are_left_to_the_nightly():
     assert _on_ending()
     assert check_branches(library(), frozenset(_on_ending())) == ()
-    assert ENDING_UNSTEERED in NOT_CHECKED
+    assert CHECKED_NIGHTLY[ENDING_UNSTEERED] == "per-scene: nightly (--endings)" and ENDING_UNSTEERED not in NOT_CHECKED
 
 
-def test_the_assessor_scenes_are_named_not_checked():
+def test_ebbas_reports_are_named_not_checked():
     assert _riders()
     check_branches(library(), frozenset())
-    assert ASSESSOR_UNSTEERED in NOT_CHECKED and FIGURE_UNSTEERED in NOT_CHECKED
+    assert FIGURE_UNSTEERED in NOT_CHECKED
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 
