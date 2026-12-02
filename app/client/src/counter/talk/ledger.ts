@@ -68,26 +68,27 @@ function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTM
 }
 
 /** What a want's note says under its line: the arrival it waits on and the day it comes ("The carter comes on
- * Tuesday."), a whole sentence like the line above it. */
-export function wantArrival(want: WantView): string {
-  return want.arrives === null ? `${want.event_name} has no day set.` : `${want.event_name} comes on ${dayFactsOf(want.arrives).weekday}.`;
+ * Tuesday.", or "today" on `today`, the day's number), a whole sentence like the line above it. */
+export function wantArrival(want: WantView, today: number): string {
+  if (want.arrives === null) return `${want.event_name} has no day set.`;
+  return `${want.event_name} comes ${want.arrives.day === today ? 'today' : `on ${dayFactsOf(want.arrives).weekday}`}.`;
 }
 
 /** A want: the shop's own line, the arrival it waits on, and turning it down. It is never owed, so it has no due day. */
-function drawWant(doc: Document, want: WantView, send: Send): HTMLElement {
+function drawWant(doc: Document, want: WantView, send: Send, today: number): HTMLElement {
   const li = decision(el(doc, 'li', 'note want', el(doc, 'b', 'who', want.line.spans.map((s) => s.text).join(''))));
   li.dataset['visit'] = want.scene;
-  li.append(el(doc, 'span', 'due', wantArrival(want)));
+  li.append(el(doc, 'span', 'due', wantArrival(want, today)));
   li.append(actionButton(doc, 'note_turn_down', { visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
   return li;
 }
 
 /** `owedAtCounter`: the commission whose villager is at the counter, owed it (the counter's `owing.visit`), or null. */
 export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null,
-  wants: WantView[] = []): HTMLElement {
+  wants: WantView[] = [], today = 0): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
   for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send, entry.visit === owedAtCounter));
-  for (const want of wants) wall.append(drawWant(doc, want, send));
+  for (const want of wants) wall.append(drawWant(doc, want, send, today));
   return wall;
 }

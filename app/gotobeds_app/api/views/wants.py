@@ -21,13 +21,15 @@ class WantView(BaseModel):
     event: str
     event_name: str
     arrives: DayView | None
-    """The next day the event comes; None when the calendar has no later one."""
+    """The day the event comes: today while it holds today, else the next day it begins; None when the calendar has no
+    later one."""
 
 
 def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
     out: list[WantView] = []
     for scene, want in standing(state, world):
-        day = world.calendar.next_start(state.day, want.event)
+        here = any(e.id == want.event for e in world.calendar.facts(state.day).events)
+        day = state.day if here else world.calendar.next_start(state.day, want.event)
         out.append(WantView(scene=scene, recipe=want.recipe, line=line_view(world.content, want.line, state), event=want.event,
                             event_name=next(e.name for e in world.calendar.events if e.id == want.event),
                             arrives=None if day is None else day_view(engine.day_facts(state, world, day))))

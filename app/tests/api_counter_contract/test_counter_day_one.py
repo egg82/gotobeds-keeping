@@ -100,6 +100,8 @@ def test_the_salt_jar_puts_a_want_on_the_wall_and_the_wait_comes_from_it_alone(m
     assert want["line"]["spans"][0]["text"] == "You need salt for the eels." and want["arrives"]["weekday"] == "tuesday"
     assert settled["offered_wait"]["id"] == "carter", "nothing else is open: the want alone offers the wait"
     assert (settled["slot_done"], settled["closing"]) == (True, None), "a want holds no slot; no vignette at night"
+    tuesday = play.send("end_slot").json()["state"]
+    assert (tuesday["day"], tuesday["wants"][0]["arrives"]["day"]) == (2, 2), "on the carter's day it comes today"
     gone = play.send("decline", {"visit": "salt_jar_empty"}).json()["state"]
     assert (gone["wants"], gone["offered_wait"]) == ([], None), "turned down from its note, and the wait goes with it"
 
