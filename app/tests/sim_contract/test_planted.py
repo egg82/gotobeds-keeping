@@ -181,7 +181,8 @@ def test_a_way_shown_closed_that_opens_again_or_outlives_its_last_chance_goes_re
     s = apply(start, Serve("bryony_gran_tired", "gran_low", "cordial"), world)
     while counter(s, world) != "bryony_tom_cough":
         s = apply(s, Next() if counter(s, world) else EndSlot(), world)
-    hangs = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # last chance: keeping Gran
+    hangs = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)
+    hangs = replace(hangs, results=(*hangs.results, ("bryony_friend_awake", "bryony_drops_again")))  # last chance: keeping Gran
     s = hangs
     while counter(s, world) != "bryony_keep_gran":
         s = apply(s, Next() if counter(s, world) else EndSlot(), world)
@@ -197,12 +198,13 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
     while counter(s, world) != "bryony_tom_cough":
         s = apply(s, Next() if counter(s, world) else EndSlot(), world)
     s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)  # Gran's visit, day 22, not shown yet
+    s = replace(s, results=(*s.results, ("bryony_friend_awake", "bryony_drops_again")))
     assert check_ways(s, s, world) == []
     planted = replace(s, results=(*s.results, ("bryony_keep_gran", "left")))
     assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(140, 7), (187, 7), (8, 74), (29, 74)])
+@pytest.mark.parametrize(("seed", "day"), [(140, 7), (187, 7), (5, 74), (9, 74)])
 def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
     """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
     already shown certain."""

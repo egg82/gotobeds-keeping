@@ -30,6 +30,12 @@ def _until(state: State, world: World, beat: str) -> State:
     return state
 
 
+def _twin_missed(state: State) -> State:
+    """`state` with her day-37 second chance already answered with the wrong remedy: it comes only when her first visit
+    was not met, and would otherwise make up for both early visits."""
+    return replace(state, results=(*state.results, ("bryony_friend_awake", "bryony_drops_again")))
+
+
 def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
     w = _world()
     assert way_patrons(w) == ("bryony", "wat", "abner", "lettice")
@@ -51,7 +57,7 @@ def test_at_the_start_the_way_is_open_and_no_one_visit_decides_it() -> None:
     assert r is not None and (r.finished, r.open, r.risk, r.by) == (False, True, None, None)
 
 
-def test_missing_both_real_problems_leaves_keeping_gran_as_the_last_chance() -> None:
+def test_missing_both_real_problems_and_the_second_chance_leaves_keeping_gran_as_the_last_chance() -> None:
     w = _world()
     s = apply(new_game(1, w), CORDIAL, w)
     early = reach(s, w, "bryony")
@@ -62,14 +68,15 @@ def test_missing_both_real_problems_leaves_keeping_gran_as_the_last_chance() -> 
     while not on_calendar(s, w, "bryony_keep_gran"):
         s = apply(s, Next() if counter(s, w) else EndSlot(), w)
     assert s.day == 16  # the calendar shows a week, today included: day 22 first shows on day 16
-    r = reach(s, w, "bryony")
+    assert reach(s, w, "bryony") == Reach(finished=False, open=True)  # her second chance on day 37 can make it up too
+    r = reach(_twin_missed(s), w, "bryony")
     assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_keep_gran", 29)  # placed day 22, due in 7
 
 
-def test_letting_gran_go_unkept_then_closes_it() -> None:
+def test_letting_gran_go_unkept_after_all_three_closes_it() -> None:
     w = _world()
     s = _until(apply(_until(apply(new_game(1, w), CORDIAL, w), w, "bryony_tom_cough"), DRAUGHT, w), w, "bryony_keep_gran")
-    shut = reach(apply(s, Next(), w), w, "bryony")
+    shut = reach(_twin_missed(apply(s, Next(), w)), w, "bryony")
     assert shut is not None and (shut.finished, shut.open) == (False, False)
 
 

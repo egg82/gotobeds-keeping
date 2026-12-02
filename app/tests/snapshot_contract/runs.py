@@ -7,7 +7,7 @@ from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
 
-WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (7, "obliging", 200))
+WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (26, "obliging", 200))
 """Seed, player and the day to play to. The last walk is named first (`Name` is only accepted as a save's first command)
 and the third draws from the shuffle bags, which the diligent players' walks never do; the last reaches an ending."""
 

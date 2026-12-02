@@ -42,7 +42,8 @@ def test_gran_asks_for_her_own_keeping_undone_and_it_comes_off_the_wall() -> Non
     assert results["bryony_knows_gran_freed"] == "seen"
 
 
-MIDDLING = (("bryony_gran_tired", "gran_tonic"), ("bryony_tom_cough", "bryony_settled"), ("bryony_keep_gran", "you_asked"))
+MIDDLING = (("bryony_gran_tired", "gran_tonic"), ("bryony_tom_cough", "bryony_settled"), ("bryony_friend_awake", "none"),
+            ("bryony_keep_gran", "you_asked"))
 """Bryony's first three visits served for no more than she asked: her trust stands short of the bond before visit 4."""
 
 
@@ -75,7 +76,8 @@ def test_a_close_bryony_offers_by_whether_she_ever_asked(gran: str, offer: str, 
 
 
 def test_a_bryony_who_is_not_close_makes_no_offer() -> None:
-    done = run((("bryony_gran_tired", "none"), ("bryony_tom_cough", "none"), ("bryony_keep_gran", "left")))
+    done = run((("bryony_gran_tired", "none"), ("bryony_tom_cough", "none"), ("bryony_friend_awake", "none"),
+                ("bryony_keep_gran", "left")))
     results = dict(done.state.results)
     assert done.failures == () and band(done.state, "bryony") != "close"
     assert "bryony_offers_sundew" not in results and "bryony_asks_seventeen" not in results
