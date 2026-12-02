@@ -1,7 +1,9 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
-// diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
-// handed over in one tap, and one it marks `declinable` turned down: neither costs hours, so nothing asks first. Below
-// them, each want the shop has: its own line and the arrival it waits on, which can be turned down the same way.
+// diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `asidable` can
+// have a remedy from the shelf set aside for it in one tap, and one it marks `declinable` turned down: neither costs
+// hours, so nothing asks first. Once one is set aside the note says whom it was made for and when they call back for it:
+// there is nothing to hand over, since their return takes it. Below them, each want the shop has: its own line and the
+// arrival it waits on, which can be turned down the same way.
 import type { LedgerView, TermView, WantView } from '../../api';
 import { el } from '../dom';
 import { dayFactsOf, dayText } from '../facts';
@@ -9,13 +11,14 @@ import type { Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
 /** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
- * night), null before; `hand` is null unless it can be handed over now. */
+ * night), null before, or whom the remedy set aside was made for; `due` the day it is open through, or, once a remedy is
+ * set aside, when they call back for it; `aside` is null unless one can be set aside from the shelf now. */
 export interface Note {
   visit: string;
   who: string;
   owes: string | null;
   due: string;
-  hand: { kind: 'hand_over'; payload: { visit: string } } | null;
+  aside: { kind: 'set_aside'; payload: { visit: string } } | null;
   /** Turning it down, while it is not yet promised; null otherwise. */
   decline: { kind: 'decline'; payload: { visit: string } } | null;
   /** The term asked for the work, paid when it is done; null when none was. */
@@ -32,23 +35,35 @@ export function askedText(term: TermView): string {
   return 'Asked nothing';
 }
 
-export function noteOf(entry: LedgerView): Note {
+/** When a villager calls back, from the slot the API gives and today's day number: "this afternoon", "tomorrow
+ * morning", or "on Tuesday morning". */
+export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today: number): string {
+  if (back.day.day === today) return `this ${back.slot}`;
+  if (back.day.day === today + 1) return `tomorrow ${back.slot}`;
+  return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
+}
+
+function owesText(entry: LedgerView, first: string): string | null {
+  if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
+  return entry.works !== null ? 'Keeping owed' : entry.forgets !== null ? 'Forgetting owed' : null;
+}
+
+/** `today`: the day number the note is read on, for when a villager calls back. */
+export function noteOf(entry: LedgerView, today = 0): Note {
+  const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
   return {
     visit: entry.visit,
     who: entry.villager.name,
-    owes: entry.owes !== null ? `${entry.owes.name} owed` : entry.works !== null ? 'Keeping owed'
-      : entry.forgets !== null ? 'Forgetting owed' : null,
-    due: `By ${dayText(entry.due)}`,
-    hand: entry.handable ? { kind: 'hand_over', payload: { visit: entry.visit } } : null,
+    owes: owesText(entry, first),
+    due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
+    aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
   };
 }
 
-/** `owedHere`: the note whose villager is at the counter now, owed what it holds; the choices row hands it over, so the
- * note does not. */
-function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTMLElement {
+function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
   const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
@@ -56,9 +71,9 @@ function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTM
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
   const visit = note.visit;
   for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label, visit }, 'obj hand', (b) => send('terms', term.payload, b)));
-  if (note.hand !== null && !owedHere) {
-    const hand = note.hand;
-    li.append(actionButton(doc, 'note_hand_over', { visit }, 'obj hand', (b) => send(hand.kind, hand.payload, b)));
+  if (note.aside !== null) {
+    const aside = note.aside;
+    li.append(actionButton(doc, 'set_aside', { visit }, 'obj hand', (b) => send(aside.kind, aside.payload, b)));
   }
   if (note.decline !== null) {
     const decline = note.decline;
@@ -83,12 +98,11 @@ function drawWant(doc: Document, want: WantView, send: Send, today: number): HTM
   return li;
 }
 
-/** `owedAtCounter`: the commission whose villager is at the counter, owed it (the counter's `owing.visit`), or null. */
-export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null,
-  wants: WantView[] = [], today = 0): HTMLElement {
+/** `today`: the day number the wall is read on. */
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send, entry.visit === owedAtCounter));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), send));
   for (const want of wants) wall.append(drawWant(doc, want, send, today));
   return wall;
 }

@@ -1,4 +1,4 @@
-/* Making at the counter: the mortar, the stock beside it, the mortar's sheet, and the hand-over on a ledger note. Palette,
+/* Making at the counter: the mortar, the stock beside it, the mortar's sheet, and setting one aside on a ledger note. Palette,
    frames and the sheet are counter.css's and talk.css's; this file only adds to them. */
 /* The stock: the mock-up's trays, one per kind, each thing a dark tile with its icon, name and count. */
 .trays { display: flex; gap: calc(var(--iu) * 4px); min-width: 0; align-items: stretch; flex: 0 1 auto; }
@@ -24,8 +24,14 @@
 .recipe .item { display: inline-flex; align-items: center; gap: .3em; }
 .recipe .cost { font-weight: 400; color: #7a4d0b; }
 .recipe .make-go { justify-self: end; min-width: 7em; margin-top: .2em; }
+.recipe .make-go:disabled { opacity: .5; cursor: default; }
+/* Who a remedy someone is owed is for: each owed commission, then the shelf, as radio buttons on one wrapping row. */
+.for-whom { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; margin: 0; padding: 0; border: 0; min-width: 0; }
+.for-whom legend { float: left; padding: 0; margin-right: .4em; }
+.for-whom .pick { display: inline-flex; align-items: center; gap: .3em; cursor: pointer; }
+.for-whom input { margin: 0; accent-color: #7a4d0b; }
 
-/* A note that owes a remedy says which; one that can be handed over carries the button at its right. */
+/* A note that owes a remedy says which; one with a remedy on the shelf to set aside carries the button at its right. */
 .note { grid-template-columns: minmax(0, 1fr) auto; column-gap: .7em; }
 .note > :not(.hand) { grid-column: 1; }
 .note .owes { font-size: .9em; }

@@ -1,5 +1,5 @@
 {
- "save_id": 260,
+ "save_id": 33,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -139,7 +139,9 @@
    ],
    "author": "ebba",
    "forgotten": false,
-   "hours": 2
+   "hours": 2,
+   "owed_to": [],
+   "preselected": null
   }
  ],
  "sourcing": [

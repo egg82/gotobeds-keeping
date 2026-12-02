@@ -1,57 +1,47 @@
-// What a ledger note says and offers, and what a hand-over comes to, from the API's captured answers.
+// What a ledger note says and offers, and what setting a remedy aside comes to, from the API's captured answers.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { drawLedger, noteOf } from '../../src/counter/talk/ledger';
+import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
-import { play } from '../../src/counter/talk/play';
-import { personOf, talkFor } from '../../src/counter/talk/talk';
 import wilfAfterNext from '../counter/fixtures/wilf_after_next.json';
 import promised from '../diagnosis/fixtures/serve_promised.json';
-import handedOver from './fixtures/handed_over.json';
+import madeForShelf from './fixtures/made_for_shelf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
 
-// Put off undiagnosed: the villager and the date, nothing owed and nothing to hand over; it can still be turned down.
+// Put off undiagnosed: the villager and the date, nothing owed and nothing to set aside; it can still be turned down.
 const putOff = noteOf((wilfAfterNext as CommandResult).state.ledger[0]!);
-assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, due: 'By Saturday 14 February', hand: null,
+assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, due: 'By Saturday 14 February', aside: null,
   decline: { kind: 'decline', payload: { visit: 'bryony_gran_tired' } }, asked: null, terms: [] });
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);
-assert.deepEqual([owed.owes, owed.hand], ['Sleep tea owed', null]);
-assert.deepEqual(noteOf((teaAfternoon as StateView).ledger[0]!).hand, null, 'still nothing to hand over before the tea is made');
+assert.deepEqual([owed.owes, owed.aside], ['Sleep tea owed', null]);
+assert.deepEqual(noteOf((teaAfternoon as StateView).ledger[0]!).aside, null, 'nothing on the shelf to set aside before the tea is made');
 
-// Made: one tap hands it over, free, naming the visit.
-const ready = noteOf((madeTea as CommandResult).state.ledger[0]!);
-assert.deepEqual(ready, {
+// Made for the shelf: one tap sets one aside, free, naming the visit.
+const shelved = (madeForShelf as CommandResult).state;
+const shelf = noteOf(shelved.ledger[0]!, shelved.day);
+assert.deepEqual(shelf, {
   visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', due: 'By Saturday 14 February',
-  hand: { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } }, decline: null, asked: null, terms: [],
+  aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, decline: null, asked: null, terms: [],
 });
-
-// While the owed villager is at the counter, the choices row hands the tea over and the note does not; with them away
-// (Ebba's label at the counter), the note keeps its hand-over.
-const actionsOn = (owedHere: string | null): string[] => {
-  const wall = asFake(drawLedger(asDoc(new FakeDocument()), (madeTea as CommandResult).state.ledger, () => {}, owedHere));
+const actions = (ledger: StateView['ledger']): string[] => {
+  const wall = asFake(drawLedger(asDoc(new FakeDocument()), ledger, () => {}));
   return wall.all().flatMap((e) => (e.dataset['action'] === undefined ? [] : [e.dataset['action']]));
 };
-assert.deepEqual(actionsOn(null), ['note_hand_over']);
-assert.deepEqual(actionsOn('bryony_gran_tired'), []);
-assert.deepEqual(actionsOn('someone_else'), ['note_hand_over']);
+assert.deepEqual(actions(shelved.ledger), ['set_aside']);
 
-// Handing over from the wall while Ebba's label (a scene with nobody in it) is at the counter: the hours stay, the note
-// comes down, the tea leaves stock, and Bryony's reply is read first in the talk slot with her face, found on the ledger
-// the command was sent from.
-const before = counterFrom((madeTea as CommandResult).state);
-assert.deepEqual([before.visit?.beat, before.visit?.who], ['sleep_tea_label', []]);
-const step = await play(before, ready.hand!.kind, ready.hand!.payload, async () => new Response(JSON.stringify(handedOver)));
-assert.equal(step.kind, 'moved');
-if (step.kind === 'moved') {
-  assert.equal(step.counter.slot.hoursLeft, before.slot.hoursLeft, 'a hand-over is free');
-  assert.deepEqual(step.counter.ledger, []);
-  assert.equal(step.counter.stock.some((s) => s.id === 'sleep_tea'), false);
-  const talk = talkFor(step.counter.visit, step.replies);
-  assert.deepEqual(talk.items.map((i) => i.line.id),
-    ['bryony_takes_sleep_tea', 'bryony_goes_served', 'sleep_tea_label', 'sleep_tea_recipe'], 'her exit follows her reply');
-  assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
-}
+// Made for her: the note says whom it was made for and when she calls back for it, and offers nothing: her return takes it.
+const made = (madeTea as CommandResult).state;
+const ready = noteOf(made.ledger[0]!, made.day);
+assert.deepEqual([ready.owes, ready.due, ready.aside], ['Sleep tea, made for Bryony', 'Bryony calls back for it this afternoon.', null]);
+assert.deepEqual(actions(made.ledger), []);
+assert.equal(counterFrom(made).stock.some((s) => s.id === 'sleep_tea'), false, 'set aside, it is off the shelf');
+
+// When a villager calls back, from the slot the API names and today's day number.
+const back = made.ledger[0]!.calls_back!;
+assert.equal(callBackWhen(back, back.day.day), `this ${back.slot}`);
+assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 1), 'tomorrow morning');
+assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 3), `on ${back.day.weekday.charAt(0).toUpperCase()}${back.day.weekday.slice(1)} morning`);

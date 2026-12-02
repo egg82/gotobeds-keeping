@@ -55,11 +55,11 @@ const afterServe = talkFor(counterFrom(served.state).visit, replies);
 assert.equal(afterServe.items.length, replies.length + (counterFrom(served.state).visit?.lines.length ?? 0));
 assert.equal(afterServe.items[0]?.line.id, 'bryony_takes_tonic');
 assert.equal(personOf(afterServe.items[0] as Item)?.id, 'bryony');
-const handed = handedOver as CommandResult;  // handed over from the wall while Ebba's label is still at the counter
+const handed = handedOver as CommandResult;  // Bryony's call-back: Go on sees her take the tea and go
 const handReplies = handed.said.map((line): Item => ({ line, people }));
+assert.deepEqual(handed.said.map((l) => l.id), ['bryony_takes_sleep_tea', 'bryony_goes_served'], 'what it meant to her, then her exit');
 const afterHand = talkFor(counterFrom(handed.state).visit, handReplies);
-assert.ok(afterHand.items.length > handReplies.length, 'the beat at the counter still has lines to read');
-assert.equal(atEnd(afterHand, handReplies.length - 1), false, 'the beat is not offered while the reply is read');
+assert.deepEqual(afterHand.items.slice(0, 2).map((i) => i.line.id), handed.said.map((l) => l.id), 'her reply is read first');
 
 // A shop line keeps the beat's first person; a villager's own line is drawn with that villager.
 const walk = counterFrom(walkScene as StateView);

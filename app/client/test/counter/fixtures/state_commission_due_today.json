@@ -1,5 +1,5 @@
 {
- "save_id": 256,
+ "save_id": 29,
  "commands": 108,
  "day": 35,
  "month": 3,
@@ -40,7 +40,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true
@@ -70,7 +72,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true
@@ -119,7 +123,9 @@
    ],
    "author": "ebba",
    "forgotten": false,
-   "hours": 2
+   "hours": 2,
+   "owed_to": [],
+   "preselected": null
   }
  ],
  "sourcing": [],

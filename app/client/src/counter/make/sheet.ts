@@ -1,6 +1,9 @@
 // The mortar's sheet, laid over the counter: a card per recipe the API says can be made now, each stating what it uses
 // and its hours before the one button that makes it; while the county has the recipe book, it says so and until when. Closed by its button or Escape; a make that lands redraws the counter.
-// During making's guided First only the guided recipe's button acts, lit, with the step's words above the cards.
+// A recipe someone is owed asks who it is for: each owed commission the API lists, or the shelf. The one owed is chosen
+// when there is only one (and can be changed); with two or more nothing is, and Make waits until the player picks.
+// During making's guided First only the guided recipe's button acts, lit, with the step's words above the cards, and
+// who it is for stays as the API chose.
 import './make.css';
 import type { PageState, StateStack } from '../../shell/stack';
 import { sprite } from '../art';
@@ -10,20 +13,43 @@ import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
 import { drawGuideWords, type MakeGuide } from './guide';
 import { blankLabel } from './labels';
-import { rowOf, type Row } from './rows';
+import { makePayload, rowOf, type Row } from './rows';
 import { bookAwayText } from '../room/assessor';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
+
+/** Who `row` is for, as radio buttons (each owed commission, then the shelf), and the visit chosen now: `undefined`
+ * until one is picked, null for the shelf. `fixed` keeps the API's choice (a guide is running). */
+function forWhom(doc: Document, row: Row, fixed: boolean, picked: (aside: string | null) => void): HTMLElement {
+  const box = el(doc, 'fieldset', 'for-whom', el(doc, 'legend', 'k', 'Who is it for?'));
+  const name = `for-${row.command.payload.recipe}`;
+  const options = [...row.owedTo.map((o) => ({ value: o.visit, text: o.who })), { value: '', text: 'The shelf' }];
+  for (const option of options) {
+    const input = doc.createElement('input');
+    Object.assign(input, { type: 'radio', name, value: option.value, checked: option.value === row.preselected, disabled: fixed });
+    input.addEventListener('change', () => picked(option.value === '' ? null : option.value));
+    box.append(el(doc, 'label', 'pick', input, option.text));
+  }
+  return box;
+}
 
 /** `lit`: true for the guided recipe, false for any other while a guide runs (inert), null with no guide. */
 function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLElement {
   const uses = row.uses.map((use) =>
     el(doc, 'span', 'item', use.icon === null ? '' : sprite(doc, 'icons', use.icon, 'icon grade', 'var(--su)'), use.text));
+  const asks = row.owedTo.length > 0;
+  let aside: string | null | undefined = asks ? (row.preselected ?? undefined) : null;
   const make = actionButton(doc, 'make', { recipe: row.command.payload.recipe }, lit === true ? 'obj make-go target' : 'obj make-go',
-    lit === false ? null : (b) => send(row.command.kind, row.command.payload, b));
+    lit === false ? null : (b) => { if (aside !== undefined) send(row.command.kind, makePayload(row, aside), b); });
   make.setAttribute('aria-label', row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`);
+  make.disabled = aside === undefined;
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
   const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', row.author === 'ebba' ? 'makes ebba' : 'makes', row.makes);
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, el(doc, 'b', 'cost', row.cost), make);
+  const picked = (chosen: string | null): void => {
+    aside = chosen;
+    make.disabled = false;
+  };
+  const who = asks ? [forWhom(doc, row, lit !== null, picked)] : [];
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, el(doc, 'b', 'cost', row.cost), make);
 }
 
 export class MakeSheet implements PageState {

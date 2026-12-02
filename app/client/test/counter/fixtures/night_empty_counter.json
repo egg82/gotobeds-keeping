@@ -1,5 +1,5 @@
 {
- "save_id": 239,
+ "save_id": 10,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -52,7 +52,9 @@
    "releases": null,
    "calls": null,
    "forgets": null,
-   "handable": false,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true
