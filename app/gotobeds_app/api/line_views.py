@@ -1,11 +1,16 @@
 """A line of speech as every route shows it. Names and text are display words only: the page keys on ids and fields."""
 
 from collections.abc import Mapping
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel
 
 from .. import engine
+
+BackdropName = Literal["counter", "window", "front", "step"]
+LightName = Literal["dawn", "four_am", "dusk", "lamp"]
+_BACKDROPS: dict[str, BackdropName] = {n: n for n in get_args(BackdropName)}
+_LIGHTS: dict[str, LightName] = {n: n for n in get_args(LightName)}
 
 
 class PieceView(BaseModel):
@@ -46,8 +51,13 @@ class LineView(BaseModel):
     """The speaker's mood for the line, an authored word the page may pick a portrait by."""
     spans: list[SpanView]
     """The text in order; a plain line is one span pointing at nothing."""
-    backdrop: str | None = None
-    """The picture to draw behind the line, "counter" or "window"; None when the page keeps the one it has."""
+    backdrop: BackdropName | None = None
+    """The picture to draw behind the line: the counter, the causeway through the window, the shop's front with its door
+    open, or the causeway from the back door with its step; None when the page keeps the one it has."""
+    figures: list[int] = []
+    """The posts a still figure stands at in the picture, one entry per figure; 0 is the back step."""
+    light: LightName | None = None
+    """The light the picture is drawn in; None for the slot's own hour."""
 
 
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
@@ -65,7 +75,9 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
     spans = [SpanView(text=given.get(s.fills, s.text) if s.fills else engine.said(state, s), cue=s.cue,
                       points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
              for s in line.spans]
-    return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans, backdrop=line.backdrop)
+    return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans,
+                    backdrop=_BACKDROPS.get(line.backdrop or ""), figures=list(line.figures),
+                    light=_LIGHTS.get(line.light or ""))
 
 
 def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:

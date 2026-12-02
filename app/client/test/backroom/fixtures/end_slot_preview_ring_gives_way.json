@@ -131,7 +131,9 @@
     "cue": null
    }
   ],
-  "backdrop": null
+  "backdrop": null,
+  "figures": [],
+  "light": null
  },
  "passing": [],
  "wants": [],

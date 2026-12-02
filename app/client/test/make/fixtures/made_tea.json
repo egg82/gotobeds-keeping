@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 17,
+  "save_id": 105,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -38,7 +38,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     },
     {
      "id": "sleep_tea_recipe",
@@ -55,7 +57,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "case": null,
@@ -403,7 +407,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false

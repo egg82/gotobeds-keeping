@@ -50,7 +50,10 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
             arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
-             "source", "backdrop"?: "counter" | "window" (the picture the opening's page draws behind the line),
+             "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
+             the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
+             step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
+             (figures and light only with a backdrop),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's

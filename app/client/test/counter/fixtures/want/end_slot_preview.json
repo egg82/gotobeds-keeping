@@ -44,7 +44,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   }
  ],
  "lets_go": true

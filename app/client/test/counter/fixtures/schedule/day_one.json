@@ -182,7 +182,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      },
      "icon": "fish"
     }
@@ -235,7 +237,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      },
      "icon": null
     }
@@ -282,7 +286,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      },
      "icon": null
     }

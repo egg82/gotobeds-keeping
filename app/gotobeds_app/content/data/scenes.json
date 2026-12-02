@@ -250,7 +250,7 @@
   {"id": "allright_signs", "cast": [], "lines": ["allright_signs_chalk", "allright_signs_milk"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"hold": "names", "is": ["four"]}], "source": "bible"},
   {"id": "allright_sleep", "cast": [], "lines": ["allright_sleep_four"], "when": {"ending": "everyone_else", "is": ["sleep"]}, "source": "bible"},
   {"id": "allright_light", "cast": [], "lines": ["allright_light_slept"], "when": {"ending": "everyone_else", "is": ["light"]}, "source": "bible"},
-  {"id": "allright_causeway", "cast": [], "lines": ["allright_ninth", "allright_clear", "allright_empty"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "bible"},
+  {"id": "allright_causeway", "cast": [], "lines": ["allright_ninth", "allright_empty"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "bible"},
   {"id": "allright_list", "cast": [], "lines": ["allright_list_down", "allright_list_yours"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"hold": "names", "is": ["four"]}], "shows_list": true, "source": "bible"},
   {"id": "allright_sleep_relief", "cast": [], "lines": ["allright_sleep_relief"], "when": {"ending": "everyone_else", "is": ["sleep"]}, "source": "bible"},
   {"id": "allright_light_door", "cast": [], "lines": ["allright_light_door"], "when": {"ending": "everyone_else", "is": ["light"]}, "source": "bible"},

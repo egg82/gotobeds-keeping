@@ -173,7 +173,7 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const parts = drawParts(doc, counter, reading, actions);
   const guide = makeGuide(counter, atEnd(reading.talk, reading.index));
   const room = el(doc, 'div', 'counter');
-  room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions, guide),
+  room.append(parts.scene, topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions, guide),
     shelf(doc, counter, actions, guide !== null));
   return room;
 }

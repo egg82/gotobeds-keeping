@@ -1,5 +1,5 @@
 {
- "save_id": 20,
+ "save_id": 108,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -43,7 +43,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   ],
   "case": null,
@@ -509,7 +511,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

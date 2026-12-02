@@ -1,5 +1,5 @@
 {
- "save_id": 21,
+ "save_id": 109,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -80,7 +80,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    "come": true,
    "under": {
@@ -98,7 +100,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    "event": "carter",
    "event_name": "The carter",
@@ -661,7 +665,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

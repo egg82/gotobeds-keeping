@@ -1,5 +1,5 @@
 {
- "save_id": 29,
+ "save_id": 117,
  "commands": 24,
  "day": 7,
  "month": 2,
@@ -39,7 +39,11 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     7
+    ],
+    "light": null
    },
    {
     "id": "walk_window",
@@ -56,7 +60,12 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     1,
+     7
+    ],
+    "light": null
    },
    {
     "id": "walk_shallows",
@@ -73,7 +82,14 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "light": null
    },
    {
     "id": "walk_ebba",
@@ -90,7 +106,14 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "light": null
    },
    {
     "id": "walk_hand",
@@ -107,7 +130,15 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7,
+     7
+    ],
+    "light": null
    },
    {
     "id": "walk_cold",
@@ -124,7 +155,15 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7,
+     7
+    ],
+    "light": null
    },
    {
     "id": "bryony_wades_in",
@@ -141,7 +180,16 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7,
+     7,
+     7
+    ],
+    "light": null
    },
    {
     "id": "bryony_never_asked",
@@ -158,7 +206,16 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": "window",
+    "figures": [
+     4,
+     5,
+     6,
+     7,
+     7,
+     7
+    ],
+    "light": null
    }
   ],
   "case": null,
@@ -573,7 +630,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false
