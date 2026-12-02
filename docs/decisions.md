@@ -150,9 +150,13 @@ the player has to remember is a hidden note. The page only says what it showed; 
 Ebba's clue shows from day one, a seed for the mystery rather than a reward. It is a column of Saturdays with the same
 number beside each, the water mark stuck for weeks and ending the week before she went (a stuck mark means the work
 was done too hard, which is how the story bible has anyone who works too long end in the marsh). Climbing numbers
-would mean the mark moved normally. Weekdays and numbers only: the bible gives no month for her going. Its entry is
+would mean the mark moved normally. Weekdays and numbers only, no dates. Its entry is
 on her own villager page, which is open from the first morning (role `keeper`): the shopkeeper arrives knowing whose
 shop this was. Every other villager's page still shows on meeting.
+
+**Ebba walked out on 9 March** (fixed by Everyone else is all right's empty causeway, ruling on #110), before
+the game opens; content that dates her going cites this. Her clue's last Saturday is the one before it, and the last
+entries in her ledger fall before it too.
 
 - **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
   save's log for no reader.
