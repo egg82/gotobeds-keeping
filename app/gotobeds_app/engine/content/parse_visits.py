@@ -31,7 +31,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
         forgets = text(r["forgets"], at(w, "forgets")) if "forgets" in r else None
         night = (works, releases, calls, forgets)
-        if sum(x is not None for x in (hands_over, *night)) > 1 or (lets_go is not None and any(night)):
+        if sum(x is not None for x in (hands_over, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
             raise Fault(w, "conflicting_fields")
         stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
         if stays_until is not None and calls is None:
