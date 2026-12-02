@@ -2,12 +2,14 @@
 line whose `learned` is a `when` on one beat, and for each state it names, a run steered to play that beat into that
 state (and up the chain of `when`s it waits on, as `check.py` does) plays on to the morning after the beat's night, and
 the entry must be written by then (the steered player does owed work on the first night it can), with every invariant
-held on the way. An entry whose `learned` is anything else is named in `NOT_CHECKED`."""
+held on the way. An entry whose `learned` is anything else is named in `NOT_CHECKED`. The shopkeeper's own line is not a
+patron's: an ending's scene writes it and no run is steered to an ending, so its test reads it from a direct state
+(`tests/ending_contract/test_all_right.py`)."""
 
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import When, World
+from gotobeds_app.engine import YOURS, When, World
 
 from ..run import Failure, Run, play
 from ..violation import NOT_CHECKED, Violation
@@ -48,7 +50,7 @@ def check_names(library: Library, only: frozenset[str] | None = None) -> tuple[N
     world = library.world()
     out: list[Named] = []
     for e in world.content.grimoire.entries:
-        if e.about[0] != "list" or (only is not None and e.id not in only):
+        if e.about[0] != "list" or e.about[1] == YOURS or (only is not None and e.id not in only):
             continue
         learned = e.learned
         day = _day(world, learned.beat) if isinstance(learned, When) and learned.beat and not learned.also else None

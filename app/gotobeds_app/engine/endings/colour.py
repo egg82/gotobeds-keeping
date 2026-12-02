@@ -56,7 +56,14 @@ def by_counter(state: State, world: World) -> str:
     return SHOP_COLOURS[sum(kept >= n for n in SHOP_BANDS)]
 
 
+RELEASED_COLOURS = ("sleep", LIGHT)
+"""Everyone else is all right's colourings: no keeping, calling back or forgetting is ever worked in it, so sleep is the
+only cost it can pay (story bible, Story tab, "Everyone else is all right": two versions, sleep and light)."""
+
+
 def colours_of(kind: str) -> tuple[str, ...]:
     """Every colouring an ending of `kind` can have. The marsh is never light: the years alone that it takes are more
     payments than `LIGHT_MOST`."""
+    if kind == "everyone_else":
+        return RELEASED_COLOURS
     return SHOP_COLOURS if kind == "shop" else COSTS if kind == "marsh" else COST_COLOURS

@@ -188,7 +188,7 @@ patron's way (`way_patrons`, `pieces`); `progress` counts its pieces written, `w
 patron) -> Reach | None` says whether it is finished, can still be, and its last chance (`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without it.
 Ebba's list (`standing/blank_list.py`): `list_names(state, world) -> tuple[ListName, ...]` the names written on it, one per patron
 in the order written, each by the grimoire entry `about` that patron's line written first; `list_lines(world)` its lines, the
-shopkeeper's last. `earned(state, world)` is the ids of the shelf's jars the save has earned (`standing/achievements.py`).
+shopkeeper's last; `yours_written(state, world)` the day that last line was written, or None. `earned(state, world)` is the ids of the shelf's jars the save has earned (`standing/achievements.py`).
 
 # The marsh's hold
 
@@ -215,7 +215,7 @@ from .commands import (
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
-from .content import Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
+from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
@@ -242,7 +242,7 @@ from .standing.met import met
 from .standing.known import tags_known
 from .standing.pages import WAY_STATES, finishing_piece, pieces, progress, way_patrons, way_state
 from .standing.ways import Reach, can_finish, on_calendar, reach
-from .standing.blank_list import ListName, list_lines, list_names
+from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
@@ -282,12 +282,12 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "Opening", "Page", "book_from_data", "met", "ListName", "list_lines", "list_names", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
+    "Book", "Opening", "Page", "book_from_data", "met", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "RING_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
-    "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
+    "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",

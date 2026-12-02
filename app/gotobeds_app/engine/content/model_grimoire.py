@@ -7,6 +7,8 @@ from .model_when import When
 HANDS = ("mine", "ebba")
 ENTRY_KINDS = ("fact", "guess", "gap")
 ABOUT = ("ingredient", "villager", "way", "list")
+YOURS = "you"
+"""The line on Ebba's list that is the shopkeeper's own (`{"list": "you"}`), written in the save's own name."""
 
 
 @dataclass(frozen=True)
@@ -57,7 +59,8 @@ class Entry:
     about: tuple[str, str]
     """(`"ingredient"`, `"villager"`, `"way"` or `"list"`, its id): whose page the entry is on. A way's page is a patron's
     way back to Ebba in her notes (`standing/ways.py`), keyed by the patron's id; `"list"` is that patron's name on
-    Ebba's list headed "if nobody minded" (`standing/blank_list.py`)."""
+    Ebba's list headed "if nobody minded" (`standing/blank_list.py`), or with `YOURS` the shopkeeper's own last
+    line on it."""
     hand: str
     """`"mine"` (the shopkeeper's) or `"ebba"` (her margins)."""
     kind: str

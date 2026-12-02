@@ -3,7 +3,7 @@ reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Slot, State, Used, When, band
+from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Slot, State, Used, When, band
 from ..minigames import diagnosis, forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
@@ -37,7 +37,9 @@ def _tags(content: Content) -> Iterator[Problem]:
 def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Iterator[Problem]:
     kind, ref = e.about
     pages = content.ingredients if kind == "ingredient" else content.villagers
-    if all(p.id != ref for p in pages):
+    if kind == "list" and ref == YOURS:
+        yield from _yours(content, f"{where}.learned", e)
+    elif all(p.id != ref for p in pages):
         yield Problem(f"{where}.about.{kind}", "unknown_id")
     elif kind in ("way", "list") and all(v.id != ref or v.role != "patron" for v in content.villagers):
         yield Problem(f"{where}.about.{kind}", "not_patron")
@@ -59,6 +61,16 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
         yield from _when(content, cases, f"{where}.learned", e.learned)
     if e.closes is not None:
         yield from _closes(content, f"{where}.closes", i, e)
+
+
+def _yours(content: Content, where: str, e: Entry) -> Iterator[Problem]:
+    """The shopkeeper's own line is written only by Everyone else is all right: its `learned` is a `when` on a scene that
+    waits on an ending of that kind."""
+    hardest = {x.id for x in content.endings.endings if x.kind == "everyone_else"} if content.endings else set[str]()
+    beat = e.learned.beat if isinstance(e.learned, When) else None
+    scene = next((s for s in content.scenes if s.id == beat), None)
+    if scene is None or scene.when is None or not any(c.ending in hardest for c in scene.when.conditions):
+        yield Problem(where, "not_hardest")
 
 
 def _not_forgotten(content: Content, forgettings: Mapping[str, forget.Case], where: str, when: When) -> Iterator[Problem]:

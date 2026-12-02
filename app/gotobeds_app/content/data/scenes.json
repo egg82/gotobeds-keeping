@@ -215,5 +215,19 @@
   {"id": "spread_clear", "cast": [], "lines": ["spread_clear_lifts", "spread_clear_post", "spread_clear_why"], "when": {"ending": "spread_thin", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
   {"id": "spread_memories", "cast": [], "lines": ["spread_memories_face"], "when": {"ending": "spread_thin", "is": ["memories"]}, "source": "bible"},
   {"id": "spread_years", "cast": [], "lines": ["spread_years_glass"], "when": {"ending": "spread_thin", "is": ["years"]}, "source": "bible"},
-  {"id": "spread_light", "cast": [], "lines": ["spread_light_whole", "spread_light_almanac"], "when": {"ending": "spread_thin", "is": ["light"]}, "source": "bible"}
+  {"id": "spread_light", "cast": [], "lines": ["spread_light_whole", "spread_light_almanac"], "when": {"ending": "spread_thin", "is": ["light"]}, "source": "bible"},
+  {"id": "allright_afternoon", "cast": [], "lines": ["allright_slow"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"},
+  {"id": "allright_bryony", "cast": ["bryony"], "lines": ["allright_bryony_in", "allright_bryony_tom"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"beat": "bryony_tom_cough", "is": ["bryony_told"]}], "source": "bible"},
+  {"id": "allright_lettice", "cast": ["lettice"], "lines": ["allright_lettice_in", "allright_lettice_told"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"beat": "lettice_dream", "is": ["lettice_confessed"]}], "source": "bible"},
+  {"id": "allright_kit", "cast": ["wat"], "lines": ["allright_kit_window", "allright_kit_asked"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}], "source": "bible"},
+  {"id": "allright_maud", "cast": ["abner"], "lines": ["allright_maud_in", "allright_maud_gate"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"beat": "abner_maud_changing", "is": ["maud_changing"]}], "source": "bible"},
+  {"id": "allright_saltcote", "cast": [], "lines": ["allright_saltcote_forty", "allright_saltcote_agnes"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}], "source": "bible"},
+  {"id": "allright_signs", "cast": [], "lines": ["allright_signs_chalk", "allright_signs_milk"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"hold": "names", "is": ["four"]}], "source": "bible"},
+  {"id": "allright_sleep", "cast": [], "lines": ["allright_sleep_four"], "when": {"ending": "everyone_else", "is": ["sleep"]}, "source": "bible"},
+  {"id": "allright_light", "cast": [], "lines": ["allright_light_slept"], "when": {"ending": "everyone_else", "is": ["light"]}, "source": "bible"},
+  {"id": "allright_causeway", "cast": [], "lines": ["allright_ninth", "allright_clear", "allright_empty"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "bible"},
+  {"id": "allright_list", "cast": [], "lines": ["allright_list_down", "allright_list_yours"], "when": [{"ending": "everyone_else", "is": ["sleep", "light"]}, {"hold": "names", "is": ["four"]}], "shows_list": true, "source": "bible"},
+  {"id": "allright_sleep_relief", "cast": [], "lines": ["allright_sleep_relief"], "when": {"ending": "everyone_else", "is": ["sleep"]}, "source": "bible"},
+  {"id": "allright_light_door", "cast": [], "lines": ["allright_light_door"], "when": {"ending": "everyone_else", "is": ["light"]}, "source": "bible"},
+  {"id": "allright_carter", "cast": ["josiah"], "lines": ["allright_carter_in", "allright_carter_woman", "allright_carter_on"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "bible"}
 ]
