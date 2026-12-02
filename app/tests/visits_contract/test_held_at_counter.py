@@ -6,8 +6,6 @@ handing the tea over ends no scene (`counter/hand_over.py`), except where a test
 from dataclasses import replace
 from typing import Any
 
-import pytest
-
 from gotobeds_app.engine import EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter
 
 from tests.visits_contract import build as b
@@ -45,7 +43,6 @@ def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_afte
     assert at_counter(handed, w) == ["s_one", "s_two", "t_one"]
 
 
-@pytest.mark.xfail(strict=True, reason="the waiting scene's end puts the brought s_two behind the player with it")
 def test_a_hand_over_that_ends_the_scene_waiting_for_it_still_brings_the_beat_it_cures_next() -> None:
     w = held_world(["d_three", "s_two", "s_one", "t_one"], waiting="s_one")
     served = apply(b.start(w), CURED, w)

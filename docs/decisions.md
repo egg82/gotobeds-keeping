@@ -239,7 +239,10 @@ something the player does while one beat is at the counter can make an earlier o
 morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352).
+came round again once it went (#352). When the same command also lets the beat at the counter go, as handing over a
+remedy does when the scene at the counter is its villager waiting for it, the beats it brought come next. A beat that
+the player's command brings is never lost. A beat passed over stays behind once a later beat goes, unless the command
+that let that beat go is the one that made it come.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
