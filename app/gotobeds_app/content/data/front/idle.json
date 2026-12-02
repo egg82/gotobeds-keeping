@@ -4,638 +4,544 @@
   "vignettes": [
     {
       "id": "peat_cart",
-      "place": "window",
       "line": "idle_peat_cart",
       "source": "draft"
     },
     {
       "id": "eel_boys",
-      "place": "window",
       "line": "idle_eel_boys",
       "source": "draft"
     },
     {
       "id": "buttons",
-      "place": "shop",
       "line": "idle_buttons",
       "source": "draft"
     },
     {
       "id": "sieve",
-      "place": "window",
       "line": "idle_sieve",
       "source": "draft"
     },
     {
       "id": "scales",
-      "place": "shop",
       "line": "idle_scales",
       "source": "draft"
     },
     {
       "id": "dog",
-      "place": "stove",
       "line": "idle_dog",
       "source": "draft"
     },
     {
       "id": "label",
-      "place": "shop",
       "line": "idle_label",
       "source": "draft"
     },
     {
       "id": "bell",
-      "place": "window",
       "line": "idle_bell",
       "source": "draft"
     },
     {
       "id": "pedlar",
-      "place": "door",
       "line": "idle_pedlar",
       "source": "draft"
     },
     {
       "id": "net",
-      "place": "window",
       "line": "idle_net",
       "source": "draft"
     },
     {
       "id": "knock",
-      "place": "door",
       "line": "idle_knock",
       "source": "draft"
     },
     {
       "id": "turf",
-      "place": "stove",
       "line": "idle_turf",
       "source": "draft"
     },
     {
       "id": "account",
-      "place": "shop",
       "line": "idle_account",
       "source": "draft"
     },
     {
       "id": "rush_ring",
-      "place": "door",
       "line": "idle_rush_ring",
       "source": "draft"
     },
     {
       "id": "cat",
-      "place": "window",
       "line": "idle_cat",
       "source": "draft"
     },
     {
       "id": "shutter",
-      "place": "window",
       "line": "idle_shutter",
       "source": "draft"
     },
     {
       "id": "sweep",
-      "place": "shop",
       "line": "idle_sweep",
       "source": "draft"
     },
     {
       "id": "hymn",
-      "place": "window",
       "line": "idle_hymn",
       "source": "draft"
     },
     {
       "id": "geese_drove",
-      "place": "window",
       "line": "idle_geese_drove",
       "source": "draft"
     },
     {
       "id": "borrowed_jar",
-      "place": "shop",
       "line": "idle_borrowed_jar",
       "source": "draft"
     },
     {
       "id": "winter_sledge",
-      "place": "window",
       "line": "idle_winter_sledge",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_stove",
-      "place": "stove",
       "line": "idle_winter_stove",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_glass",
-      "place": "window",
       "line": "idle_winter_glass",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_skates",
-      "place": "window",
       "line": "idle_winter_skates",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_ashes",
-      "place": "door",
       "line": "idle_winter_ashes",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_warm",
-      "place": "stove",
       "line": "idle_winter_warm",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_teal",
-      "place": "window",
       "line": "idle_winter_teal",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_butt",
-      "place": "door",
       "line": "idle_winter_butt",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_candle",
-      "place": "stove",
       "line": "idle_winter_candle",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_boys",
-      "place": "door",
       "line": "idle_winter_boys",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_horse",
-      "place": "window",
       "line": "idle_winter_horse",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "winter_ferns",
-      "place": "window",
       "line": "idle_winter_ferns",
       "season": "winter",
       "source": "draft"
     },
     {
       "id": "thaw_drip",
-      "place": "window",
       "line": "idle_thaw_drip",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_boots",
-      "place": "door",
       "line": "idle_thaw_boots",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_geese",
-      "place": "window",
       "line": "idle_thaw_geese",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_planks",
-      "place": "window",
       "line": "idle_thaw_planks",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_dykes",
-      "place": "window",
       "line": "idle_thaw_dykes",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_cough",
-      "place": "stove",
       "line": "idle_thaw_cough",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_willow",
-      "place": "window",
       "line": "idle_thaw_willow",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_eggs",
-      "place": "window",
       "line": "idle_thaw_eggs",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_lent",
-      "place": "shop",
       "line": "idle_thaw_lent",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_moles",
-      "place": "window",
       "line": "idle_thaw_moles",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_rowing",
-      "place": "window",
       "line": "idle_thaw_rowing",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_ewe",
-      "place": "door",
       "line": "idle_thaw_ewe",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_lamb",
-      "place": "stove",
       "line": "idle_thaw_lamb",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_ferry",
-      "place": "window",
       "line": "idle_thaw_ferry",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_pancake",
-      "place": "window",
       "line": "idle_thaw_pancake",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_beans",
-      "place": "door",
       "line": "idle_thaw_beans",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_carrier",
-      "place": "window",
       "line": "idle_thaw_carrier",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "thaw_primroses",
-      "place": "window",
       "line": "idle_thaw_primroses",
       "season": "thaw",
       "source": "draft"
     },
     {
       "id": "green_hen",
-      "place": "door",
       "line": "idle_green_hen",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_frogspawn",
-      "place": "window",
       "line": "idle_green_frogspawn",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_cuckoo",
-      "place": "window",
       "line": "idle_green_cuckoo",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_shearers",
-      "place": "window",
       "line": "idle_green_shearers",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_may",
-      "place": "door",
       "line": "idle_green_may",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_midges",
-      "place": "door",
       "line": "idle_green_midges",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_swallow",
-      "place": "door",
       "line": "idle_green_swallow",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_swifts",
-      "place": "window",
       "line": "idle_green_swifts",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_pin",
-      "place": "window",
       "line": "idle_green_pin",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_turf",
-      "place": "window",
       "line": "idle_green_turf",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_trap",
-      "place": "window",
       "line": "idle_green_trap",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "green_cress",
-      "place": "shop",
       "line": "idle_green_cress",
       "season": "green",
       "source": "draft"
     },
     {
       "id": "harvest_barley",
-      "place": "window",
       "line": "idle_harvest_barley",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_apples",
-      "place": "door",
       "line": "idle_harvest_apples",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_scythe",
-      "place": "window",
       "line": "idle_harvest_scythe",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_gleaners",
-      "place": "window",
       "line": "idle_harvest_gleaners",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_brambles",
-      "place": "shop",
       "line": "idle_harvest_brambles",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_goose",
-      "place": "window",
       "line": "idle_harvest_goose",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_pig",
-      "place": "window",
       "line": "idle_harvest_pig",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_stubble",
-      "place": "door",
       "line": "idle_harvest_stubble",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_nuts",
-      "place": "window",
       "line": "idle_harvest_nuts",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_eels",
-      "place": "window",
       "line": "idle_harvest_eels",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_leaves",
-      "place": "door",
       "line": "idle_harvest_leaves",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_carrier",
-      "place": "window",
       "line": "idle_harvest_carrier",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_thatcher",
-      "place": "window",
       "line": "idle_harvest_thatcher",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_onions",
-      "place": "window",
       "line": "idle_harvest_onions",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_wasp",
-      "place": "door",
       "line": "idle_harvest_wasp",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_webs",
-      "place": "window",
       "line": "idle_harvest_webs",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_boundary",
-      "place": "window",
       "line": "idle_harvest_boundary",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_mushrooms",
-      "place": "shop",
       "line": "idle_harvest_mushrooms",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_rooks",
-      "place": "window",
       "line": "idle_harvest_rooks",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_flails",
-      "place": "window",
       "line": "idle_harvest_flails",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_sloes",
-      "place": "window",
       "line": "idle_harvest_sloes",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_pears",
-      "place": "window",
       "line": "idle_harvest_pears",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_barrel",
-      "place": "window",
       "line": "idle_harvest_barrel",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "harvest_plough",
-      "place": "window",
       "line": "idle_harvest_plough",
       "season": "harvest",
       "source": "draft"
     },
     {
       "id": "off_salve",
-      "place": "shop",
       "line": "idle_off_salve",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_wet",
-      "place": "shop",
       "line": "idle_off_wet",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_dream",
-      "place": "shop",
       "line": "idle_off_dream",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_flood",
-      "place": "shop",
       "line": "idle_off_flood",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_household",
-      "place": "shop",
       "line": "idle_off_household",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_window",
-      "place": "window",
       "line": "idle_off_window",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_button",
-      "place": "shop",
       "line": "idle_off_button",
       "off": true,
       "source": "draft"
     },
     {
       "id": "off_cough",
-      "place": "shop",
       "line": "idle_off_cough",
       "off": true,
       "source": "draft"
