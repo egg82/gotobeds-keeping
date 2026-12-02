@@ -6,10 +6,11 @@
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
 Everyone else is all right, one ending per patron and one mix per pair).
 
-`ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending` or on `door`: `unknown_id` at
-`<where>.ending` (or `.door`) for no such ending; `unknown_state` at `<where>.is[j]` for a colouring that ending's kind
-does not have (`engine.colours_of`), or for a door, for anyone who can never stand at it (a patron's ending: another
-patron; any other kind: `engine.NO_DOOR`); for a visit `unsettled_state` there, since the ending is not decided until
+`ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`, on `door` or on `fiction`: `unknown_id` at
+`<where>.ending` (or `.door`) for no such ending, or at `<where>.fiction` for a fiction no ending carries; `unknown_state`
+at `<where>.is[j]` for a colouring that ending's kind does not have (`engine.colours_of`; for a fiction, no ending
+carrying it has), or for a door, for anyone who can never stand at it (a patron's ending: another patron; any other
+kind: `engine.NO_DOOR`); for a visit `unsettled_state` there, since the ending is not decided until
 its day; and `before_ending` at `<where>` for a beat placed before the ending day, where it could never come."""
 
 from collections.abc import Iterator
@@ -54,14 +55,25 @@ def _at_door(content: Content, e: EndingType) -> tuple[str, ...]:
     return tuple(v.id for v in content.villagers if v.role == "patron" and v.id not in e.patrons)
 
 
+def _can(content: Content, when: When) -> tuple[str, tuple[str, ...] | None]:
+    """The field the `when` keys on, and the states it can stand in when reached; None when it names nothing."""
+    endings = () if content.endings is None else content.endings.endings
+    if when.fiction is not None:
+        carriers = [e for e in endings if when.fiction in e.fiction]
+        return "fiction", tuple(x for e in carriers for x in colours_of(e.kind)) if carriers else None
+    named, field = (when.door, "door") if when.door is not None else (when.ending, "ending")
+    e = next((e for e in endings if e.id == named), None)
+    if e is None:
+        return field, None
+    return field, _at_door(content, e) if field == "door" else colours_of(e.kind)
+
+
 def ending_when(content: Content, where: str, when: When, beat: str, is_visit: bool) -> Iterator[Problem]:
     endings = content.endings
-    named, field = (when.door, "door") if when.door is not None else (when.ending, "ending")
-    e = next((e for e in endings.endings if e.id == named), None) if endings is not None else None
-    if endings is None or e is None:
+    field, can = _can(content, when)
+    if endings is None or can is None:
         yield Problem(f"{where}.{field}", "unknown_id")
         return
-    can = _at_door(content, e) if field == "door" else colours_of(e.kind)
     for j, x in enumerate(when.states):
         if x not in can:
             yield Problem(f"{where}.is[{j}]", "unknown_state")

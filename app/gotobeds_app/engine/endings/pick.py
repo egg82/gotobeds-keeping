@@ -16,11 +16,12 @@ The ending is fixed on `State.ending` by the first command that reaches it (`fix
 scenes only (`after.py`), so nothing done after it changes the ending shown.
 
 Content keys a scene on the ending through a `when` on `ending` (`ending_state`), naming colourings (`colour.py`), and
-on the patron at its door through a `when` on `door` (`door_state`)."""
+on the patron at its door through a `when` on `door` (`door_state`), and on what is true in its world, whichever ending
+it is, through a `when` on `fiction` (`fiction_state`)."""
 
 from dataclasses import replace
 
-from ..content import EndingType, Endings
+from ..content import EndingType, Endings, When
 from ..standing.costs import walk_day
 from ..standing.pages import finishing_piece, progress
 from ..standing.patrons import trust
@@ -127,3 +128,21 @@ def door_state(state: State, world: World, ending_id: str) -> str:
     if reached is None or reached.id != ending_id:
         return UNREACHED
     return reached.door or NO_DOOR
+
+
+def fiction_state(state: State, world: World, fiction: str) -> str:
+    """Where a `when` on `fiction` stands: the colouring of the ending reached when its content carries `fiction`, else
+    `UNREACHED`."""
+    reached = ending(state, world)
+    return reached.colouring if reached is not None and _carries(world, reached.id, fiction) else UNREACHED
+
+
+def _carries(world: World, ending_id: str, fiction: str) -> bool:
+    endings = world.content.endings
+    return endings is not None and any(e.id == ending_id and fiction in e.fiction for e in endings.endings)
+
+
+def names_ending(world: World, c: When, ending_id: str) -> bool:
+    """Condition `c` (one with `on_ending`) is about ending `ending_id`: it names it by `ending` or `door`, or names a
+    fiction that ending's content carries."""
+    return _carries(world, ending_id, c.fiction) if c.fiction is not None else ending_id in (c.ending, c.door)

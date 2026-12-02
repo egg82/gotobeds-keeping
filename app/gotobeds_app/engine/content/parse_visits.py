@@ -96,7 +96,7 @@ def _when(o: Any, where: str) -> When | None:
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
 
 
-_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door")
+_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction")
 
 
 def _condition(data: Any, here: str) -> When:
@@ -116,17 +116,20 @@ def _condition(data: Any, here: str) -> When:
         return When(None, states, ending=on)
     if named[0] == "door":
         return When(None, states, door=on)
+    if named[0] == "fiction":
+        return When(None, states, fiction=on)
     return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
 
 
 def when_from_data(data: Any, here: str) -> When:
     """A `when`: one condition (a beat's state, a patron's trust band, a band of the marsh's hold, a villager's asking,
-    a patron's last terms, the ending's colouring or the patron at its door), or a list of them that must all hold."""
+    a patron's last terms, the ending's colouring, the patron at its door, or the colouring of whichever ending carries a
+    fiction), or a list of them that must all hold."""
     if not isinstance(data, list):
         return _condition(data, here)
     first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
     return When(first.beat, first.states, first.trust, first.hold, first.asked, first.terms, tuple(rest), first.ending,
-                first.door)
+                first.door, first.fiction)
 
 
 @faults_as(ContentFormatError)

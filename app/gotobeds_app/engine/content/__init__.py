@@ -105,8 +105,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       the last terms that patron was paid on are of one of these kinds), or {"ending": ending id,
                       "is": [colouring, ...]} (only once that ending is reached, so coloured), or {"door": ending id,
                       "is": [patron id | "none", ...]} (only once that ending is reached with one of them at its
-                      door); exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending` and `door`, else
-                      `conflicting_fields` at
+                      door), or {"fiction": one of `FICTIONS`, "is": [colouring, ...]} (only once the ending
+                      reached carries that fiction, so coloured); exactly one of `beat`, `trust`, `hold`, `asked`,
+                      `terms`, `ending`, `door` and `fiction`, else `conflicting_fields` at
                       `when`; or a list of these (at least 1), holding only while every one does, each reported at
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),

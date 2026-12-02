@@ -26,7 +26,7 @@ def _riders() -> set[str]:
 
 def _on_ending() -> set[str]:
     """Beats waiting on an ending: no run is steered toward one, so the branch check names them not checked."""
-    return {s.id for s in library().content.scenes if s.when is not None and any(c.ending for c in s.when.conditions)}
+    return {s.id for s in library().content.scenes if s.when is not None and any(c.on_ending for c in s.when.conditions)}
 
 
 def _named() -> set[tuple[str, str]]:
@@ -65,7 +65,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
     conditions are steered beside it (`check._together`)."""
     content = library().content
     when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
-    assert when is not None and not any(c.ending for c in when.conditions), "a beat on an ending is never steered"
+    assert when is not None and not any(c.on_ending for c in when.conditions), "a beat on an ending is never steered"
     if state == "declined":
         return ("declined",)
     c = next(c for c in when.conditions if state in c.states)

@@ -2,7 +2,7 @@
   "day": 284,
   "endings": [
     {"id": "nine_nights", "kind": "patron", "patrons": ["bryony"], "source": "bible"},
-    {"id": "honest_prices", "kind": "patron", "patrons": ["wat"], "source": "bible"},
+    {"id": "honest_prices", "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes"], "source": "bible"},
     {"id": "something_new", "kind": "patron", "patrons": ["abner"], "source": "bible"},
     {"id": "sent_home", "kind": "patron", "patrons": ["lettice"], "source": "bible"},
     {"id": "the_broker", "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "source": "bible"},

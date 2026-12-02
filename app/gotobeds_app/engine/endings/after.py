@@ -6,7 +6,8 @@ they stood when the ending was fixed.
 
 Which beats come (`beats_on`): on the walk's dawn (`standing/costs.py`, `walk_day`) the marsh ending's `scenes` come in
 the morning and nothing else comes that day, the shop being empty; on any day after the one the ending was fixed on,
-only the beats whose `when` names that ending (`ending` or `door`); before then, every beat placed."""
+only the beats whose `when` is about that ending (`names_ending`: its `ending`, its `door`, or a `fiction` it
+carries); before then, every beat placed."""
 
 from ..commands import Command, EndSlot, Next, WaitFor
 from ..day import Slot
@@ -14,6 +15,7 @@ from ..passing.beat_state import when_of
 from ..standing.costs import walk_day
 from ..state import State
 from ..world import World
+from .pick import names_ending
 
 STILL = (Next, EndSlot, WaitFor)
 """The commands accepted once an ending is fixed: a scene stepped through, and the days passed to the next."""
@@ -40,7 +42,7 @@ def _fixed_on(state: State, world: World) -> int | None:
 
 def _names(world: World, beat: str, ending_id: str) -> bool:
     when = when_of(world, beat)
-    return when is not None and any(ending_id in (c.ending, c.door) for c in when.conditions)
+    return when is not None and any(c.on_ending and names_ending(world, c, ending_id) for c in when.conditions)
 
 
 def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str, ...]) -> tuple[str, ...]:

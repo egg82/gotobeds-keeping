@@ -426,11 +426,15 @@ seals the calling at the waterline with something of Ebba's, and she comes up th
 at the back step, which nothing kept can cross. The calling is told in the scene, not played as a working, since no
 working is done after the ending. The chapter skip from that dusk lands on Christmas (day 327), a year after Kit asked
 Wat to stop his keeping: tea over the step and the jars she says are mislabelled, the keepings you and Wat do for three
-parishes, then the colouring, then the patron at the door, and last the shopkeeper steps out over the sill to sit
-beside her, because she can never come in (story bible, Story tab, "Honest prices"). What it reads, each through a
-`when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or nothing); Kit let grow
-(`wat_kit_grow` standing `kit_grows`), since the light version's Kit in new boots is only true then, so otherwise Wat
-comes to the step alone; and the patron at the door, a scene each for Bryony, Abner and Lettice. Smallest calls
+parishes, Mr Cobb at the back door, then the colouring, then Kit, then the patron at the door, and last the shopkeeper
+steps out over the sill to sit beside her, because she can never come in (story bible, Story tab, "Honest prices").
+What it reads, each through a `when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or
+nothing); Kit's fate, one clause in every version (ruling on #106): new boots if he was let grow (`wat_kit_grow`
+standing `kit_grows`), a letter from Saltcote (`wat_kit_cough` standing `kit_to_saltcote`), Wat alone with a black band
+on his sleeve after the easy end (`wat_easy_end`), or otherwise Kit at the step, still nine, in boots that fit; and the
+patron at the door, a scene each for Bryony, Abner and Lettice. The light version's own scene is the news of the
+winters Ebba missed, told over the step, so its warmth comes from her and the shopkeeper, not from Kit being well.
+Smallest calls
 (draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
 bible gives no date and the years, sleep and three parishes all need time to pass.
 
@@ -469,12 +473,19 @@ played day between 284 and 327 would stop Honest prices' skip short of Christmas
 
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
+**An ending's fiction is a field, so a beat can belong to every ending that shares it.** What is true in an ending's
+world and more than one ending could share is listed on the ending's content as `fiction`, from a closed list in code
+(today `three_parishes`: the back room serves three parishes). A scene keys on it through a `when` on `fiction`, naming
+colourings, and comes in whichever ending reached carries it, so a later ending claims the beat by listing the fiction
+and placing the scene in its own routine, never by a check against an ending's id. The first is the Assessor at the
+back door (ruling on #179).
+
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
   already shown, the "Every shown number comes true" failure.
 - **Rejected:** refusing every command once the years reach 45. The previews still offered the night's end, and the
   walk had no scene (#217).
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
-  condition a `when` can name.
+  condition a `when` can name. A fiction is different: it is something the ending decides, not something it reads.
 
 ## Once an ending is fixed, play is its own scenes
 
@@ -483,7 +494,7 @@ The year after Martinmas exists only to reach the nine nights' dates (design rul
 `ending_reached`), and every listing of work, making, sourcing, staying up or sitting offers nothing, so no preview
 offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
-`when` names that ending come; the riders (Ebba at the back step, the Assessor, her post's report) do not.
+`when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
@@ -649,7 +660,11 @@ leaves no night for: that work is refused, and the counter says why ("the back r
   moves him back a stage.
 - **Rejected:** a recurring Thursday played day for him. A visit alone never earns a played day ("Every played day is
   worth playing").
-- **Left out:** "if your back room comes to serve three parishes" waits on the endings, in its own issue.
+When the back room comes to serve three parishes, which only an ending's fiction says (`three_parishes`, above), Mr
+Cobb stops reading the church door and one evening knocks at the back door himself, asking a keeping at Wat's price
+and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on #179). It is a scene in that ending's
+routine, not a stage. His stages end with the freeze after a fixed ending (#217), which keeps only that ending's own
+scenes; a test pins that none of his comes after the ending day.
 
 ## A regular's sign points at one patron's work, and only once the shop has done it
 

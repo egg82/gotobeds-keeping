@@ -1,12 +1,18 @@
 """The Honest prices ending in the shipped content: at dusk on the ending day Wat brings the bottle and Ebba comes back to
 the back step, still kept; the chapter skip passes to Christmas, where tea goes over the step, Wat's terms and the
-colouring are read, the patron at the door comes by, and the last scene steps outside to sit beside her."""
+colouring are read, Kit's fate is told in every version, the patron at the door comes by, and the last scene steps outside
+to sit beside her. Because the back room serves three parishes in this ending, the Assessor comes to the back door
+himself."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
+from gotobeds_app.engine.counter.visits import slot_beats
 from tests.ending_contract.shipped_walk import shipped_world, walk
+
+KEPT = "honest_kit_kept"
+"""The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept."""
 
 ENDING_DAY, CHRISTMAS = 284, 327
 """The ending day, Thursday 12 November; Friday 25 December."""
@@ -47,12 +53,42 @@ def test_ebba_comes_back_to_the_step_at_dusk_on_the_ending_day_and_the_skip_pass
 @pytest.mark.parametrize(("colouring", "scene"), [("memories", "honest_memories"), ("sleep", "honest_sleep"),
                                                   ("years", "honest_years")])
 def test_christmas_dusk_is_coloured_by_what_was_spent_and_ends_on_the_step(colouring: str, scene: str):
-    assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", scene, "honest_door_abner", "honest_step"]
+    assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", "cobb_back_door", scene, KEPT,
+                                          "honest_door_abner", "honest_step"]
 
 
-def test_the_light_version_brings_kit_in_new_boots_only_if_he_was_let_grow():
-    assert _christmas(_in())[2] == "honest_light_alone"
-    assert _christmas(_in(results=(("wat_kit_grow", "kit_grows"),)))[2] == "honest_light_boots"
+def test_the_light_version_is_warm_whatever_became_of_kit():
+    assert _christmas(_in())[3:5] == ["honest_light", KEPT]
+
+
+@pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
+@pytest.mark.parametrize(("result", "scene"), [(("wat_kit_grow", "kit_grows"), "honest_kit_grows"),
+                                               (("wat_kit_cough", "kit_to_saltcote"), "honest_kit_saltcote"),
+                                               (("wat_kit_cough", "wat_easy_end"), "honest_kit_easy_end"),
+                                               (("wat_kit_cough", "wat_linctus"), KEPT)])
+def test_every_version_tells_kit_s_fate_once_by_what_was_done_for_him(colouring: str, result: tuple[str, str], scene: str):
+    told = [b for b in _christmas(_in(colouring, results=(result,))) if b.startswith("honest_kit_")]
+    assert told == [scene]
+
+
+def test_the_assessor_knocks_at_the_back_door_because_the_ending_serves_three_parishes():
+    w = shipped_world()
+    scene = next(s for s in w.content.scenes if s.id == "cobb_back_door")
+    assert scene.when is not None and [(c.fiction, c.ending) for c in scene.when.conditions] == [("three_parishes", None)]
+    assert "cobb_back_door" in _christmas(_in("memories"))
+    assert w.content.endings is not None
+    carriers = {e.id for e in w.content.endings.endings if "three_parishes" in e.fiction}
+    assert carriers == {"honest_prices"}
+
+
+def test_nothing_of_the_assessor_comes_after_the_ending_day():
+    w, state = shipped_world(), _in()
+    worked = replace(state, workings=tuple((d, "keeping") for d in range(1, 417)))
+    law = w.content.assessor
+    assert law is not None
+    his = {law.warning, *(s.scene for s in law.stages)}
+    after = [b for d in range(ENDING_DAY + 1, 420) for b in slot_beats(replace(worked, day=d), w, d, Slot.MORNING)]
+    assert not his & set(after)
 
 
 @pytest.mark.parametrize(("term", "scene"), [("wat_chestnuts", "honest_terms_chestnuts"),

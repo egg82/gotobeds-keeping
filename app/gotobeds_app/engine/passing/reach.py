@@ -89,7 +89,7 @@ def possible(state: State, world: World, when: When | None, before: Pos = END,
 def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
     if frozen(state) and c.hold is None and c.beat is None:
         return holds(state, world, c)
-    if c.hold is not None or c.ending is not None or c.door is not None:
+    if c.hold is not None or c.on_ending:
         return True
     if c.asked is not None:
         return "asked" in c.states or never_asked(state, c.asked)

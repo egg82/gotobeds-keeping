@@ -4,11 +4,11 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import ENDING_KINDS, PATRONS_OF_KIND, EndingType, Endings
+from .model_endings import ENDING_KINDS, FICTIONS, PATRONS_OF_KIND, EndingType, Endings
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "source"), ("finished", "unfinished", "scenes"))
+    o = obj(data, where, ("id", "kind", "patrons", "source"), ("finished", "unfinished", "scenes", "fiction"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -20,8 +20,12 @@ def _ending(data: Any, where: str) -> EndingType:
     if ("scenes" in o) != (kind == "marsh"):
         raise Fault(at(where, "scenes"), "bad_value")
     scenes = texts(o["scenes"], at(where, "scenes"), 1) if "scenes" in o else ()
+    named = texts(o["fiction"], at(where, "fiction"), 1) if "fiction" in o else ()
+    fiction = tuple(choice(f, at(where, "fiction"), FICTIONS) for f in named)
+    if len(set(fiction)) != len(fiction):
+        raise Fault(at(where, "fiction"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
-                      scenes)
+                      fiction=fiction, scenes=scenes)
 
 
 @faults_as(ContentFormatError)
