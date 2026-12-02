@@ -75,7 +75,7 @@
   {"id": "eel_salt_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it."},
   {"id": "josiah_wants_bottles", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "I'll take anything you've got bottled. Coldhythe has had nobody to go to since she shut her door."},
   {"id": "wat_sedge_shut", "speaker": "wat", "mood": "worried", "source": "draft", "text": "Mother Sedge won't open her door to me, so it'll have to be you."},
-  {"id": "wat_asks_renewal", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "I want my boy's keeping renewed. The milk tooth, then the bridle bit, the way she always did it."},
+  {"id": "wat_asks_renewal", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "I want my boy's keeping renewed. The milk tooth, then the bridle bit, then the fen grass, the way she always did it."},
   {"id": "wat_names_price", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "She told me what it costs you: three years off your face, the first time. I'll not pretend that's nothing."},
   {"id": "wat_not_waiting", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [
     {"text": "She said "},
