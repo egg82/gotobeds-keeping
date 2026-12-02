@@ -28,6 +28,8 @@ class Want:
     """What the note says under `come` while the recipe is known but the slot is one where `Make` is refused by slot."""
     let_go: str
     """What the end-of-slot sheet says when ending the slot with it open walks past it, so it holds no slot again."""
+    decline: str
+    """The label of the note's button that turns it down: what the player gives up, not a line in the shop's voice."""
 
 
 @dataclass(frozen=True)

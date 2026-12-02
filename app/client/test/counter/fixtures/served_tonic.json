@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 90,
+  "save_id": 2,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -419,17 +419,17 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Bryony goes off into the fog with her basket on her arm, ",
+     "text": "Bryony tucks the cloth back over her basket and ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "and the door shuts behind her",
+     "text": "ducks out under the low lintel",
      "points_at": [],
      "cue": "door"
     },
     {
-     "text": ".",
+     "text": ". Gran will have an opinion on whatever is in it by supper.",
      "points_at": [],
      "cue": null
     }

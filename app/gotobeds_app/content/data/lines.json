@@ -28,16 +28,16 @@
   {"id": "bryony_caught_out", "speaker": "bryony", "mood": "sheepish", "source": "draft",
    "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it once it's made."},
   {"id": "bryony_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony goes off into the fog with her basket on her arm, "}, {"text": "and the door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "Bryony tucks the cloth back over her basket and "}, {"text": "ducks out under the low lintel", "cue": "door"}, {"text": ". Gran will have an opinion on whatever is in it by supper."}
   ]},
   {"id": "bryony_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony goes off into the fog to wait for the tea, "}, {"text": "and the door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "Bryony "}, {"text": "steps down into the yard with her empty basket", "cue": "door"}, {"text": ". She will be back for the tea by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
   ]},
   {"id": "bryony_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony goes off into the fog with nothing for Gran yet, "}, {"text": "and the door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "\"Gran will have to grumble a while longer, then,\" Bryony says. She "}, {"text": "goes out into the fog", "cue": "door"}, {"text": " with nothing to take back to Gran yet."}
   ]},
   {"id": "bryony_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony takes your no without a word and goes off into the fog. "}, {"text": "The door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "\"Gran keeps a cupboard of her own remedies. I'll look in that,\" Bryony says, and "}, {"text": "steps out over the sill", "cue": "door"}, {"text": "."}
   ]},
   {"id": "bryony_takes_tonic", "speaker": "bryony", "mood": "glad", "source": "draft",
    "text": "Ta. She'll pull a face, but she'll take it."},

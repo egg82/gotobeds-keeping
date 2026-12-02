@@ -6577,6 +6577,10 @@
               }
             ]
           },
+          "decline": {
+            "type": "string",
+            "title": "Decline"
+          },
           "event": {
             "type": "string",
             "title": "Event"
@@ -6603,6 +6607,7 @@
           "line",
           "come",
           "under",
+          "decline",
           "event",
           "event_name",
           "arrives"

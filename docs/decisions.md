@@ -167,10 +167,10 @@ can salt the eels now." while the recipe can be made, or "You can salt them in t
 recipe is known and the slot refuses making. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
-their own. Once walked past it stays on the wall as a note, with "Turn it down", but never holds a slot or comes on an
+their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
 end-of-slot sheet again, on any later day. A want waiting on its goods holds nothing (`passing/empty.py`, `holding`;
 the walked-past mark is `State.wants_passed`, set by the end of the slot). It clears when a make of its recipe is committed, whatever the make
-comes to, or when the player turns it down from its note ("Turn it down", the same action as on a commission's note).
+comes to, or when the player turns it down from its note, the same action as on a commission's note ("Turn it down"), but labelled by the want's own `decline` ("Leave them unsalted"), because the button must say what the player gives up, not read as turning down the carter or the eels.
 Wilf's salt jar puts one up, so the empty jar is never the last thing said: Wilf takes his salve first, in his own line, so the
 trade reads as done; the jar says the eels will wait for the carter; Wilf goes with the eels tipped into the tub; the want is on the wall, and the wait for the cart is the next thing on the counter. Josiah's salt comes on day 2's morning, and the eels can be salted
 that morning (design rulings on #397, `engine/counter/wants.py`).

@@ -2127,6 +2127,8 @@ export interface components {
             /** Come */
             come: boolean;
             under: components["schemas"]["LineView"] | null;
+            /** Decline */
+            decline: string;
             /** Event */
             event: string;
             /** Event Name */

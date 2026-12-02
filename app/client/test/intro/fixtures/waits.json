@@ -1,5 +1,5 @@
 {
- "save_id": 48,
+ "save_id": 97,
  "commands": 13,
  "day": 1,
  "month": 2,
@@ -44,6 +44,7 @@
    },
    "come": false,
    "under": null,
+   "decline": "Leave them unsalted",
    "event": "carter",
    "event_name": "The carter",
    "arrives": {
