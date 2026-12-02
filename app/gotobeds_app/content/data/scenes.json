@@ -294,5 +294,8 @@
   {"id": "echo_wilf_forget", "cast": ["wilf"], "lines": ["echo_wilf_comes", "echo_wilf_no"], "when": {"beat": "wilf_forget", "is": ["declined"]}, "source": "draft"},
   {"id": "ivy_forgot_kept", "cast": ["ivy"], "lines": ["ivy_after_comes", "ivy_after_face_kept"], "when": {"beat": "ivy_forget", "is": ["ivy_face_kept"]}, "source": "draft"},
   {"id": "ivy_forgot_lost", "cast": ["ivy"], "lines": ["ivy_after_comes", "ivy_after_face_lost"], "when": {"beat": "ivy_forget", "is": ["ivy_face_lost"]}, "source": "draft"},
-  {"id": "echo_ivy_forget", "cast": ["ivy"], "lines": ["echo_ivy_comes", "echo_ivy_no"], "when": {"beat": "ivy_forget", "is": ["declined"]}, "source": "draft"}
+  {"id": "echo_ivy_forget", "cast": ["ivy"], "lines": ["echo_ivy_comes", "echo_ivy_no"], "when": {"beat": "ivy_forget", "is": ["declined"]}, "source": "draft"},
+  {"id": "tom_forgot_kept", "cast": ["tom"], "lines": ["tom_after_comes", "tom_after_summer_kept"], "when": {"beat": "tom_forget", "is": ["tom_summer_kept"]}, "source": "draft"},
+  {"id": "tom_forgot_lost", "cast": ["tom"], "lines": ["tom_after_comes", "tom_after_summer_lost"], "when": {"beat": "tom_forget", "is": ["tom_summer_lost"]}, "source": "draft"},
+  {"id": "echo_tom_forget", "cast": ["tom"], "lines": ["echo_tom_comes", "echo_tom_no"], "when": {"beat": "tom_forget", "is": ["declined"]}, "source": "draft"}
 ]

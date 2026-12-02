@@ -909,5 +909,18 @@
   {"id": "ivy_after_face_kept", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I sat at the window last night and I could see him. Just his face, the way it was the day we were married. I'll not ask what you took."},
   {"id": "ivy_after_face_lost", "speaker": "ivy", "mood": "worried", "source": "draft", "text": "I can tell you every flower in my bunch the day we were married, but I can't tell you what he looked like. I don't know what you took, and I'll not ask."},
   {"id": "echo_ivy_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ivy Pask comes in with her eggs and stands at the counter without asking for anything."},
-  {"id": "echo_ivy_no", "speaker": "ivy", "mood": "worried", "source": "draft", "text": "I still sit up half the night going over the months he was kept. You said no, so I'll have to learn to live with them."}
+  {"id": "echo_ivy_no", "speaker": "ivy", "mood": "worried", "source": "draft", "text": "I still sit up half the night going over the months he was kept. You said no, so I'll have to learn to live with them."},
+  {"id": "tom_forget_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tom Reeder comes in with reed dust on his sleeves. Bryony Teale was to marry him at Lady Day, and told him herself that she wouldn't."},
+  {"id": "tom_forget_asks", "speaker": "tom", "mood": "worried", "source": "draft", "text": "I want you to make me forget Bryony. I have tried to stop thinking about her, and I can't do it on my own."},
+  {"id": "tom_forget_go", "speaker": "tom", "mood": "worried", "source": "draft", "text": "I want to forget the day she said no, and the May fair we had planned to go to together, and the coat I bought for the wedding."},
+  {"id": "tom_forget_keep", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "I need to keep my work in the reed beds. I cut reed for my living, and I can't cut it if I forget how."},
+  {"id": "tom_forget_wish", "speaker": "tom", "mood": "sheepish", "source": "draft", "text": "And if you can, leave me the summer we were fifteen. That one was good, and she didn't spoil it."},
+  {"id": "you_say_forget_tom", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tell Tom you'll do it at the hearth in the back room, some night in the next week."},
+  {"id": "tom_wont_watch", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "I won't come and watch. I'll be out in the beds, cutting."},
+  {"id": "tom_burnt", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The fire runs through the bundle and dies out. Out in the reed beds, Tom Reeder cuts reed until dark with nobody on his mind."},
+  {"id": "tom_after_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tom Reeder leaves a bundle of cut reed on the step, and stays a minute to look at the weather."},
+  {"id": "tom_after_summer_kept", "speaker": "tom", "mood": "glad", "source": "draft", "text": "I was down in the beds all yesterday, and the summer we were fifteen came back to me. It's a good one to have."},
+  {"id": "tom_after_summer_lost", "speaker": "tom", "mood": "worried", "source": "draft", "text": "I had a summer when I was fifteen that I liked to think about. I went looking for it yesterday in the beds, and I couldn't find it."},
+  {"id": "echo_tom_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tom Reeder comes by with a bundle of reed on his shoulder, and does not ask for anything."},
+  {"id": "echo_tom_no", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "I cut reed from dawn till dark all week, and I slept. You were right to say no, I think. It will go in its own time."}
 ]

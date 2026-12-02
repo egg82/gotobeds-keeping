@@ -77,5 +77,25 @@
     "spare": ["wed"],
     "wish": "face",
     "outcomes": {"wish_kept": "ivy_face_kept", "wish_lost": "ivy_face_lost"}
+  },
+  {
+    "id": "tom_bryony",
+    "herbs": [
+      {"id": "day", "short": "The day", "kind": "reed", "at": {"x": 33, "y": 4}, "memory": "the day she said no", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "fair", "short": "May fair", "kind": "myrtle", "at": {"x": 67, "y": 4}, "memory": "the May fair they had planned", "catches_from": "day", "passes_to": "summer", "rule": "Bog myrtle. It burns one way: it catches only from the day she said no, and passes fire only to the summer they were fifteen."},
+      {"id": "coat", "short": "The coat", "kind": "myrtle", "at": {"x": 16, "y": 16}, "memory": "the coat he bought for the wedding", "catches_from": "day", "passes_to": "beds", "rule": "Bog myrtle. It burns one way: it catches only from the day she said no, and passes fire only to his work in the reed beds."},
+      {"id": "beds", "short": "Reed beds", "kind": "reed", "at": {"x": 50, "y": 16}, "memory": "his work in the reed beds", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "summer", "short": "Fifteen", "kind": "myrtle", "at": {"x": 84, "y": 16}, "memory": "the summer they were fifteen", "catches_from": "fair", "rule": "Bog myrtle. It burns one way: it catches only from the May fair, and passes fire to nothing."}
+    ],
+    "ties": [
+      {"id": "day_fair", "herbs": ["day", "fair"]},
+      {"id": "day_coat", "herbs": ["day", "coat"]},
+      {"id": "fair_summer", "herbs": ["fair", "summer"]},
+      {"id": "coat_beds", "herbs": ["coat", "beds"]}
+    ],
+    "burn": ["day", "fair", "coat"],
+    "spare": ["beds"],
+    "wish": "summer",
+    "outcomes": {"wish_kept": "tom_summer_kept", "wish_lost": "tom_summer_lost"}
   }
 ]

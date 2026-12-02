@@ -111,3 +111,37 @@ def test_the_face_she_kept_or_lost_is_answered_on_day_150_and_turning_her_down_i
     assert dict(declined.results)["ivy_forget"] == "declined"
     assert "echo_ivy_forget" in beats_at_counter(morning(150, results=declined.results))
     assert "echo_ivy_forget" not in beats_at_counter(morning(150, results=(("ivy_forget", "ivy_face_kept"),)))
+
+
+TOM = (("bryony_tom_cough", "bryony_told"),)
+
+
+def test_tom_comes_on_day_176_only_once_bryony_turned_him_down_herself() -> None:
+    assert (DAYS["tom_forget"], DAYS["echo_tom_forget"], VISITS["tom_forget"].due_in_days) == (176, 185, 8)
+    assert beats_at_counter(at(176, results=(*BURNT, *TOM))) == ["tom_forget"]
+    assert beats_at_counter(at(176, results=TOM)) == []
+    assert beats_at_counter(at(176, results=(*BURNT, ("bryony_tom_cough", "none")))) == []
+
+
+def test_toms_bundle_has_five_winners_and_two_keep_the_summer_they_were_fifteen() -> None:
+    case = LIB.forgettings["tom_bryony"]
+    assert forget.check_case(case).ok and len(case.herbs) == 5
+    assert len(winners("tom_bryony")) == 5
+    assert sorted(kept("tom_bryony")) == [("day", "beds", "fair_summer"), ("day", "summer", "coat_beds")]
+
+
+def test_keeping_the_summer_costs_three_memories_and_losing_it_four() -> None:
+    saved = burn("tom_forget", "tom_forget_owed", 176, ("day", "beds", "fair_summer"), results=(*BURNT, *TOM))
+    assert dict(saved.results)["tom_forget"] == "tom_summer_kept" and len(saved.forgotten) == 3
+    lost = burn("tom_forget", "tom_forget_owed", 176, ("day", "beds", "coat_beds"), results=(*BURNT, *TOM))
+    assert dict(lost.results)["tom_forget"] == "tom_summer_lost" and len(lost.forgotten) == 4
+    assert "tom_forgot" in dict(saved.learned)
+
+
+def test_the_summer_he_kept_or_lost_is_answered_on_day_185_and_turning_him_down_is_echoed() -> None:
+    for result, shown in (("tom_summer_kept", "tom_forgot_kept"), ("tom_summer_lost", "tom_forgot_lost")):
+        assert [b for b in beats_at_counter(morning(185, results=(("tom_forget", result),))) if b.startswith("tom_forgot")] == [shown]
+    declined = apply(at(176, results=(*BURNT, *TOM)), Decline("tom_forget"), WORLD)
+    assert dict(declined.results)["tom_forget"] == "declined"
+    assert "echo_tom_forget" in beats_at_counter(morning(185, results=declined.results))
+    assert "echo_tom_forget" not in beats_at_counter(morning(185, results=(("tom_forget", "tom_summer_kept"),)))
