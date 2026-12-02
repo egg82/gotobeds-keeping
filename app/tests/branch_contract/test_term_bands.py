@@ -54,21 +54,21 @@ def test_every_shipped_band_keyed_term_and_band_has_a_case_here() -> None:
 @pytest.mark.parametrize(("term", "band", "visit"), CASES)
 def test_a_shipped_band_keyed_term_is_taken_in_its_band(term: str, band: str, visit: str) -> None:
     lib = library()
-    [branch] = check_term_bands(lib, lib.world(), frozenset({term}), frozenset({band}))
+    [branch] = check_term_bands(lib, lib.world(), frozenset({term}), frozenset({band}), checked=False)
     assert (branch.beat, branch.state, branch.came, branch.failures) == (f"{term} on {visit}", band, True, ())
 
 
 def test_close_is_out_of_reach_on_wats_first_visits() -> None:
     lib = library()
     [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts"}), frozenset({"close"}),
-                                frozenset({"wat_kit_renewal", SEDGE}))
+                                frozenset({"wat_kit_renewal", SEDGE}), checked=False)
     assert branch.beat == f"wat_chestnuts on {SEDGE}" and not branch.came
 
 
 def test_close_is_found_on_a_later_visit() -> None:
     lib = library()
     [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts"}), frozenset({"close"}),
-                                frozenset({"wat_kit_grow"}))
+                                frozenset({"wat_kit_grow"}), checked=False)
     assert (branch.beat, branch.came, branch.failures) == ("wat_chestnuts on wat_kit_grow", True, ())
 
 
@@ -79,7 +79,7 @@ def test_a_band_out_of_reach_wherever_the_term_is_offered_goes_red() -> None:
         grow = next(v for v in visits if v["id"] == visit)["on_outcome"][reply]
         grow["terms"] = [t for t in grow["terms"] if t["id"] != "wat_chestnuts_dear"]
     lib = _with(visits)
-    [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts_dear"}), frozenset({"close"}))
+    [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts_dear"}), frozenset({"close"}), checked=False)
     assert branch.beat == f"wat_chestnuts_dear on {SEDGE}" and not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
@@ -89,5 +89,5 @@ def test_a_dearer_term_offered_in_every_band_goes_red_where_it_crowds_out_the_ot
     _set_trust(visits, "wat_chestnuts_dear", None)
     lib = _with(visits)
     [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts"}), frozenset({"close"}),
-                                frozenset({"wat_kit_grow"}))
+                                frozenset({"wat_kit_grow"}), checked=False)
     assert branch.beat == "wat_chestnuts on wat_kit_grow" and not branch.came

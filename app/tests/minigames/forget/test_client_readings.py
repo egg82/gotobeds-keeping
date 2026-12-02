@@ -20,7 +20,7 @@ def table_of(case: Case) -> dict[str, Any]:
     """The case as `GET /api/forgettings/{id}` gives it, without the guide (the reading never reads it)."""
     t = forget_table_of(case)
     return {
-        "id": t.id, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "walk": [],
+        "id": t.id, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "done": "",
         "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "kind": h.kind, "catches_from": h.catches_from,
                    "passes_to": h.passes_to, "rule": h.rule, "x": h.x, "y": h.y} for h in t.herbs],
         "height": t.height,

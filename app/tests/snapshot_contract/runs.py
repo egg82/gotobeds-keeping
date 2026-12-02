@@ -1,5 +1,6 @@
 """Reachable states for the snapshot contract: the simulator's players play the shipped content, and every state on the
-way is kept, so a test takes a snapshot at any point of a real log. Built once per process."""
+way is kept, so a test takes a snapshot at any point of a real log. Built once per process, with no invariant checked on
+the way: the sim tests check those."""
 from dataclasses import dataclass, fields, replace
 from functools import cache
 
@@ -27,7 +28,7 @@ def world() -> engine.World:
 
 @cache
 def walk(seed: int, player: str, day: int) -> Walk:
-    log = play(shipped(), seed, player, day).log
+    log = play(shipped(), seed, player, day, checked=False).log
     if seed == WALKS[-1][0]:
         log = (engine.Name("Ada", "they"), *log)
     states = [engine.new_game(seed, world())]
@@ -44,4 +45,4 @@ def reached(w: Walk) -> set[str]:
 def filled(state: engine.State) -> engine.State:
     """The state with the fields no walk reaches set by hand: shaped like the engine's own values, not reached by play."""
     return replace(state, coming=(engine.Coming(4, "a-forager", True), engine.Coming(9, "another")), clues=(("shelf", 2),),
-                   kept_label="kept", forgot_ebba=True, earned_name=True)
+                   kept_label="kept", forgot_ebba=True, earned_name=True, next_up=("a-scene", "a-visit"))

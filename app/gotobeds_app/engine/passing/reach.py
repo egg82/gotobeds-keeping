@@ -15,13 +15,15 @@ Once an ending is fixed nothing moves (`endings/after.py`): trust, asking, the e
 commission on the ledger never settles, nothing stays callable, and of the beats still to come only those the freeze
 lets come (the ending's own scenes) count. The marsh's hold still reads as the days pass, so it stays open.
 
-`gone` names visits supposed to settle unserved: what `standing/ways.py` asks to find the last chance."""
+`gone` names visits supposed to settle unserved, and `late` a visit supposed served no earlier than a place: what
+`standing/ways.py` asks to find the last chance and its last day."""
 
 from collections.abc import Iterable
+from dataclasses import dataclass
 
 from ..back_room.call import stayed
 from ..content import Content, Visit, When
-from ..counter.visits import slot_beats
+from ..counter.order import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
 from ..standing.patrons import BOND, never_asked, trust, worth
@@ -74,6 +76,8 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
         i = ORDER.index(Slot.AFTERNOON)
     if (day, i) < here(state)[:2] or frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
         return None
+    if beat in state.next_up and (day, i) == here(state)[:2]:
+        return here(state)
     beats = slot_beats(state, world, day, ORDER[i])
     k = beats.index(beat) if beat in beats else -1
     return (day, i, k) if k >= 0 and (day, i, k) >= here(state) else None
@@ -95,13 +99,26 @@ def _records(world: World, beat: str) -> frozenset[str]:
     return frozenset({"open", "owed", "none", "left", *visit.on_outcome})
 
 
+@dataclass(frozen=True)
+class Given:
+    """What the caller supposes of visits still to settle: those in `gone` settle unserved; `late`'s visit, when set,
+    settles no earlier than its place, as if the player served it only from then."""
+    gone: frozenset[str] = frozenset()
+    late: tuple[str, Pos] | None = None
+
+    def first(self, beat: str, ready: Pos) -> Pos:
+        """The earliest place `beat`, which could settle from `ready` on, settles."""
+        return max(ready, self.late[1]) if self.late is not None and self.late[0] == beat else ready
+
+
 def possible(state: State, world: World, when: When | None, before: Pos = END,
-             gone: frozenset[str] = frozenset()) -> bool:
+             gone: frozenset[str] = frozenset(), late: tuple[str, Pos] | None = None) -> bool:
     """`when` can still hold at some point before `before`: an upper bound, so False is certain."""
-    return when is None or all(_cond(state, world, c, before, gone, ()) for c in when.conditions)
+    given = Given(gone, late)
+    return when is None or all(_cond(state, world, c, before, given, ()) for c in when.conditions)
 
 
-def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: tuple[str, ...]) -> bool:
     if frozen(state) and c.hold is None and c.beat is None:
         return holds(state, world, c)
     if c.hold is not None or c.on_ending:
@@ -113,57 +130,65 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
     if c.way is not None:
         return any(s != "unstarted" for s in c.states) or way_state(state, world, c.way) == "unstarted"
     if c.fate is not None:
-        return _fate(state, world, c, before, gone, path)
+        return _fate(state, world, c, before, given, path)
     if c.trust is not None:
-        low, high = _trust_range(state, world, c.trust, before, gone, path)
+        low, high = _trust_range(state, world, c.trust, before, given, path)
         return any(_overlaps(band, low, high) for band in c.states)
-    return _beat(state, world, c.beat or "", frozenset(c.states), before, gone, path)
+    return _beat(state, world, c.beat or "", frozenset(c.states), before, given, path)
 
 
-def _fate(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+def _fate(state: State, world: World, c: When, before: Pos, given: Given, path: tuple[str, ...]) -> bool:
     """An entry written stays written; one not yet written can still be while its `learned` can still hold."""
     if fate_holds(state, world, c.fate or "", c.states):
         return True
     written = fate_written(state, world, c.fate or "")
     return any(e.id in c.states and e.id not in written and isinstance(e.learned, When)
-               and all(_cond(state, world, x, before, gone, path) for x in e.learned.conditions)
+               and all(_cond(state, world, x, before, given, path) for x in e.learned.conditions)
                for e in fate_entries(world, c.fate or ""))
 
 
-def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
+def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, given: Given,
           path: tuple[str, ...]) -> bool:
     """`beat` can come to stand in `states`: itself, or, while it stands unmet or missed, the visit offering it again."""
-    if _settles(state, world, beat, states, before, gone, path):
+    if _settles(state, world, beat, states, before, given, path):
         return True
     again, first = second_of(world, beat), next((v for v in world.content.visits if v.id == beat), None)
     return (again is not None and first is not None and again not in path
             and (standing(state, beat) == "unmet" or standing(state, beat) in missed(first))
-            and _settles(state, world, again, states, before, gone, path))
+            and _settles(state, world, again, states, before, given, path))
 
 
-def _settles(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
+def _settles(state: State, world: World, beat: str, states: frozenset[str], before: Pos, given: Given,
              path: tuple[str, ...]) -> bool:
     now = stands(state, world, beat)
     if now == "none" and not frozen(state) and any(o.visit in (beat, second_of(world, beat)) for o in stayed(state, world)):
         now = "owed"
     if now not in _UNSETTLED or now in states:
         return now in states
-    if beat in gone:
+    if beat in given.gone:
         return bool(states & {"none", "left"})
     if beat in path:
         return True
     reached = _records(world, beat)
     if now != "unmet":
-        return not frozen(state) and here(state) <= before and (reached is ANY or bool(states & reached))
+        return (not frozen(state) and given.first(beat, here(state)) <= before
+                and (reached is ANY or bool(states & reached)))
     at = to_come(state, world, beat)
-    if at is None or at >= before or not _comes(state, world, beat, at, gone, (*path, beat)):
+    if at is None or at >= before or not _comes(state, world, beat, at, given, (*path, beat)):
+        return False
+    if not states & {"open", "owed"} and given.first(beat, _after(at)) > before:
         return False
     return reached is ANY or bool(states & reached)
 
 
-def _comes(state: State, world: World, beat: str, at: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+def _after(at: Pos) -> Pos:
+    """The player's place once the beat at `at` has come."""
+    return at[0], at[1], at[2] + 1
+
+
+def _comes(state: State, world: World, beat: str, at: Pos, given: Given, path: tuple[str, ...]) -> bool:
     when = when_of(world, beat)
-    return when is None or all(_cond(state, world, c, at, gone, path) for c in when.conditions)
+    return when is None or all(_cond(state, world, c, at, given, path) for c in when.conditions)
 
 
 def _overlaps(band: str, low: int, high: int) -> bool:
@@ -179,19 +204,19 @@ def _can_break(visit: Visit) -> bool:
     return any(r.owes_work for r in visit.on_outcome.values())
 
 
-def _trust_range(state: State, world: World, patron: str, before: Pos, gone: frozenset[str],
+def _trust_range(state: State, world: World, patron: str, before: Pos, given: Given,
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
     now = here(state)
     live: list[tuple[Visit, Pos | None]] = []
     for v in world.content.visits:
-        if v.id in gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
+        if v.id in given.gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and now <= before:
+        if at in ("open", "owed") and given.first(v.id, now) <= before:
             live.append((v, None))
-        elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None and pos < before \
-                and _comes(state, world, v.id, pos, gone, (*path, v.id)):
+        elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None \
+                and given.first(v.id, _after(pos)) <= before and _comes(state, world, v.id, pos, given, (*path, v.id)):
             live.append((v, pos))
     gains = _alternatives(live, patron)
     t = trust(state, patron)

@@ -8,7 +8,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
-from gotobeds_app.engine.counter.visits import slot_beats
+from gotobeds_app.engine.counter.order import slot_beats
 from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"

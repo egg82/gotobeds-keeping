@@ -33,11 +33,12 @@ const counterOf = (state: unknown) => counterFrom(state as StateView);
 const morning = endMorning as EndSlotPreviewView;
 assert.deepEqual(letGoLines(morning), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
+  'The scene goes unread.',
   '4 hours go unspent.',
 ]);
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
-assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['The scene goes unread.', '4 hours go unspent.'],
-  "Ebba's label is a scene with nobody in it");
+assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.'],
+  "Ebba's label, a scene with nobody in it, went by in the morning");
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
 assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);

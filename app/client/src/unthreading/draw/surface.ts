@@ -2,6 +2,7 @@
 // the rules, each subject against the goal with the sleep pencilled so far, and at the foot what unthreading costs
 // ("You'll sleep through tomorrow morning", and who comes later for it) beside the control that does it. The mock-up's
 // "Unthreading Maud's keeping".
+import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el, inert } from '../../counter/dom';
 import type { Job } from '../state';
@@ -18,13 +19,7 @@ function pips(doc: Document, total: number, on: number, className: string): HTML
 }
 
 function guideBox(doc: Document, ui: Ui, walking: boolean, done: () => void): HTMLElement {
-  if (walking) {
-    const go = el(doc, 'button', 'obj target leave', 'Back to the back room');
-    go.type = 'button';
-    go.dataset['key'] = 'leave';
-    go.addEventListener('click', done);
-    return el(doc, 'div', 'th-guide walk', el(doc, 'ul', 'why', ...ui.table.walk.map((w) => el(doc, 'li', '', w))), go);
-  }
+  if (walking) return doneBox(doc, ui.table.done, done);
   if (ui.hand.guided) {
     const steps = ui.table.guide;
     const step = ui.hand.step;
@@ -49,6 +44,7 @@ function planBox(doc: Document, ui: Ui): HTMLElement {
 }
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+  if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.guided && !ui.hand.locked;
   const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
   if (leaving) {
@@ -56,7 +52,6 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
     back.addEventListener('click', () => leave.back());
   }
   back.dataset['key'] = 'back';
-  if (walking) return el(doc, 'div', 'th-foot', back);
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Undo');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const commit = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Unthread it');

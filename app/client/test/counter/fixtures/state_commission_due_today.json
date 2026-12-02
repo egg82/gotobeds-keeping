@@ -1,5 +1,5 @@
 {
- "save_id": 34,
+ "save_id": 28,
  "commands": 109,
  "day": 35,
  "month": 3,
@@ -372,7 +372,8 @@
  "idle": {
   "hours": 1,
   "ends_slot": false,
-  "ends": null
+  "ends": null,
+  "place": "window"
  },
  "shelves": [
   {

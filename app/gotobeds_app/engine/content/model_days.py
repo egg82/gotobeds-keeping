@@ -1,0 +1,84 @@
+"""The played days and the scenes they place, as frozen values (`model.py` holds the other content entries)."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from types import MappingProxyType
+
+from ..day import Slot
+from .model_when import When
+
+
+SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label")
+"""What a scene may write on the save as it is seen (`endings/after.py`, `scene_step`)."""
+
+
+@dataclass(frozen=True)
+class Scene:
+    """A story moment away from the counter, or one no customer brings."""
+    id: str
+    cast: tuple[str, ...]
+    """The villager ids in the scene."""
+    lines: tuple[str, ...]
+    source: str
+    when: When | None = None
+    """The scene comes only while this holds; None: always."""
+    guides_make: str | None = None
+    """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
+    offers_wait: str | None = None
+    """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
+    lets_go: str | None = None
+    """A ring every holder in the cast lets go of as the scene is seen (story bible, "It holds only while someone can't
+    let go"), or None."""
+    shows_list: bool = False
+    """The page shows Ebba's list beside the scene's lines, as her notes show it (the marsh ending's last scene)."""
+    step: str | None = None
+    """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
+    has one."""
+    leaves: str | None = None
+    """The line showing the cast go, said as the scene leaves the counter; None when nobody leaves (a scene with no
+    cast, or one whose villager stays on into the next beat)."""
+    repeatable: bool = False
+    """The scene may come to the counter more than once in a day; any other plays its lines once a day."""
+
+
+@dataclass(frozen=True)
+class PlayedDay:
+    """`beats` maps every slot, each present, to its visit and scene ids in order (read-only). `ends_arc`: the day
+    closes an arc, so the skip after it ends on its `skip_line`."""
+    day: int
+    beats: Mapping[Slot, tuple[str, ...]]
+    """Visit and scene ids in each slot, in order; every slot is present."""
+    ends_arc: bool
+    """The day closes an arc: the days skipped after it end on its `skip_line` (docs/decisions.md, "Every played day is
+    worth playing")."""
+    source: str
+    skip_line: str | None = None
+    """The line id, in the shop's voice, that the days skipped after this day end on; checked content gives one exactly
+    when `ends_arc` is true."""
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
+
+
+@dataclass(frozen=True)
+class Unplaced:
+    """A beat the story places in a week but on no day yet."""
+    beat: str
+    week: int
+    source: str
+
+
+@dataclass(frozen=True)
+class Riding:
+    """A scene that rides along on played mornings (docs/decisions.md, "A regular's sign rides along when its condition
+    first holds"): its own `when` says when it comes. With `villager` set it rides only on a played day that has a visit
+    or scene of that villager's."""
+    scene: str
+    villager: str | None = None
+
+
+@dataclass(frozen=True)
+class Days:
+    played: tuple[PlayedDay, ...]
+    unplaced: tuple[Unplaced, ...]
+    riding: tuple[Riding, ...] = ()

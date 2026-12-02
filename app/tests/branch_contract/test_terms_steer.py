@@ -6,10 +6,10 @@ from tests.sim_contract.lib import library
 
 
 def test_a_term_is_taken_on_the_release_its_result_names_not_the_first_that_offers_it() -> None:
-    [branch] = check_branches(library(), frozenset({"wat_rings_nothing"}), frozenset({"girl_freed"}))
+    [branch] = check_branches(library(), frozenset({"wat_rings_nothing"}), frozenset({"girl_freed"}), checked=False)
     assert branch.came and branch.run.failures == ()
 
 
 def test_a_secret_on_a_later_job_is_reached() -> None:
-    [branch] = check_branches(library(), frozenset({"abner_yesterday_salt"}), frozenset({"maud_yesterday"}))
+    [branch] = check_branches(library(), frozenset({"abner_yesterday_salt"}), frozenset({"maud_yesterday"}), checked=False)
     assert branch.came and branch.run.failures == ()

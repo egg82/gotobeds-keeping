@@ -24,16 +24,19 @@ const played = await settle(bryony, { kind: 'played', result: servedTonic as Com
 assert.equal(played.kind, 'moved');
 if (played.kind === 'moved') assert.equal(played.replies[0]?.line.id, 'bryony_takes_tonic', 'her reply is read first at the counter');
 
-// The guided puzzle's sleep tea is promised, not given: the serve comes back meeting nothing, with Bryony's short
-// promised line, which is read first at the counter, drawn with her, before Wilf's lines; the tea stays owed on the wall.
+// The guided puzzle's sleep tea is promised, not given: the serve comes back meeting nothing, with the promise (her
+// surprise, the shopkeeper's answer, hers) and her exit read first at the counter, drawn with her, before Ebba's label;
+// the tea stays owed on the wall.
 const tea = promised as CommandResult;
 assert.equal(tea.meets, null);
 const promisedStep = await settle(bryony, { kind: 'played', result: tea });
 assert.equal(promisedStep.kind, 'moved');
 if (promisedStep.kind === 'moved') {
   const talk = talkFor(promisedStep.counter.visit, promisedStep.replies);
-  assert.deepEqual(talk.items.slice(0, 1).map((i) => i.line.id), ['bryony_promised_sleep_tea']);
+  assert.deepEqual(talk.items.slice(0, 5).map((i) => i.line.id),
+    ['bryony_promised_sleep_tea', 'you_tell_bryony_tea', 'bryony_caught_out', 'bryony_goes_owed', 'sleep_tea_label']);
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
-  assert.equal(promisedStep.counter.visit, null, 'Bryony was the morning\'s only visitor');
+  assert.equal(personOf(talk.items[3]!)?.id, 'bryony', 'her exit is drawn with her');
+  assert.equal(promisedStep.counter.visit?.beat, 'sleep_tea_label', "Ebba's label comes straight after her");
   assert.deepEqual(promisedStep.counter.ledger.map((e) => [e.visit, e.owes?.id, e.handable]), [['bryony_gran_tired', 'sleep_tea', false]]);
 }

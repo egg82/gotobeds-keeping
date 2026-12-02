@@ -1,5 +1,6 @@
 // The sound through the real stack: nothing plays before the first gesture and no prompt is shown; the causeway's tune
-// is gone within its short fade when the title gives way to the counter, and the shop's own music starts.
+// is gone within its short fade when the title gives way to the counter, and the shop's own music starts; a line's door
+// cue plays the gust.
 import assert from 'node:assert/strict';
 import { resolve } from '../../src/shell/prefs';
 import { StateStack, type Hearing, type PageState } from '../../src/shell/stack';
@@ -27,7 +28,7 @@ const fades = held();
 const stack = new StateStack(new FakeElement() as unknown as HTMLElement); // a fake DOM node -- node has no DOM
 startSound(doc as unknown as Document, stack, { // a stand-in document -- node has no DOM
   context: () => { const c = new Ctx(); contexts.push(c); return c as unknown as AudioContext; }, // a stand-in -- node has no Web Audio
-  fetcher: files({ '/assets/music/outside.mp3': 9, '/assets/music/shop.mp3': 8, '/assets/ambience/rain.mp3': 3 }, { files: [] }),
+  fetcher: files({ '/assets/music/outside.mp3': 9, '/assets/music/shop.mp3': 8, '/assets/ambience/rain.mp3': 3, '/assets/ambience/gust.mp3': 2 }, { files: [] }),
   prefs: () => resolve({}, false),
   later: fades.later,
 });
@@ -47,3 +48,7 @@ assert.ok(outsideGain !== undefined, 'the causeway fades out in 0.4 s, not the 1
 assert.ok(ctx.sources.some((s) => s.buffer?.duration === 8 && s.startedAt !== null), "the shop's own music starts");
 fades.run();
 assert.equal(outside.stopped, true, 'and the causeway loop is stopped, so nothing of it plays under the counter');
+
+for (const fn of listeners.get('gotobeds:cue') ?? []) (fn as (e: unknown) => void)({ detail: 'door' });
+await settle();
+assert.ok(ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), "a visitor's exit line plays the door's gust");

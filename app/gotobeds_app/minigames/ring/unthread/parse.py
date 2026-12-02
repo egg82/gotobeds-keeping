@@ -25,7 +25,7 @@ from .model import Case
 
 # Higher than the threading's: a releasing's solver grows with its hours, a threading's with every order of its places.
 # The cord art is cut for every count up to it (tools/assets/specs/rings.py).
-MAX_PLACES = 9
+MAX_PLACES = 10
 TOP = ("id", "charms", "subjects", "frees", "hours", "outcome")
 
 

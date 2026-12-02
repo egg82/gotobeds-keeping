@@ -183,7 +183,7 @@ def test_a_confession_through_the_held_coat_burns_the_coat_before_the_ending_day
     assert days["lettice_coat_burns_late"] > days["lettice_coat_held"] + (visit.due_in_days or 0)
     assert w.content.endings is not None and days["lettice_coat_burns_late"] < w.content.endings.day
     played = play(shipped(), 1, "steered", days["lettice_coat_burns_late"] + 1,
-                  using=steered((("lettice_dream", "none"), ("lettice_coat_held", "coat_held"))))
+                  using=steered((("lettice_dream", "none"), ("lettice_coat_held", "coat_held"))), checked=False)
     results = dict(played.state.results)
     assert played.failures == () and results["lettice_coat_held"] == "coat_held"
     assert results["lettice_coat_burns_late"] == "seen"

@@ -9,6 +9,7 @@ from .day_views import DayView, day_view
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
+from .views.exits import exit_of
 from .views.terms import TermView, offered_terms, taken_term
 
 
@@ -46,6 +47,19 @@ class PickView(BaseModel):
     name: str
 
 
+class OwingView(BaseModel):
+    """What the shop owes someone at the counter, and whether it may be handed over now."""
+
+    visit: str
+    """The commission's visit id: what a `hand_over` command names as `visit`."""
+    remedy: CounterRemedyView
+    handable: bool
+    """A `hand_over` command naming `visit` would be accepted now: the remedy is in stock."""
+    leavable: bool
+    """Letting them go without it is offered: False while the hand-over is the guided First's, which is the only live
+    action."""
+
+
 class CounterView(BaseModel):
     """The beat at the counter: a visit or a scene, and what to show of it now."""
 
@@ -80,10 +94,16 @@ class CounterView(BaseModel):
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
     out every pick that owes it. None otherwise."""
     declinable: bool
-    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
+    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet. False on
+    a guided First's diagnosis visit, where only the guided action is offered (the engine would still accept it)."""
+    deferrable: bool
+    """A diagnosis visit may be let go for later (`next`), its commission staying on the wall: True for a diagnosis visit
+    that is not a guided First, False for the guided one, where only the guided action is offered, and for any other beat."""
     blank_list: BlankListView | None
     """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
     (the marsh ending's last); None for any other beat."""
+    owing: OwingView | None
+    """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
 
 
 class LedgerView(BaseModel):
@@ -144,6 +164,19 @@ def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) ->
                                *(holding_view(state, after, world, r, "remedy") for r in visit.wants)])
 
 
+def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, ...]) -> OwingView | None:
+    visits = {v.id: v for v in world.content.visits}
+    for entry in state.ledger:
+        owed = engine.owed(state, entry.visit)
+        if entry.visit == beat or visits[entry.visit].villager not in who or owed is None or owed.owes is None:
+            continue
+        remedy = next(r for r in world.content.remedies if r.id == owed.owes)
+        handable = _accepted(state, engine.HandOver(entry.visit), world)
+        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), handable=handable,
+                         leavable=not (handable and visits[entry.visit].guided))
+    return None
+
+
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
     beat = engine.counter(state, world)
     if beat is None:
@@ -154,10 +187,11 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
-                           pages=pages_view(state, content, scene.cast),
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False,
+                           owing=_owing(state, world, beat, scene.cast), pages=pages_view(state, content, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
+    guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     shut = _sealed_until(state, world, visit)
@@ -171,8 +205,9 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
-                       declinable=_accepted(state, engine.Decline(visit.id), world),
-                       pages=pages_view(state, content, (visit.villager,)), blank_list=None)
+                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided,
+                       pages=pages_view(state, content, (visit.villager,)), blank_list=None,
+                       owing=_owing(state, world, beat, (visit.villager,)))
 
 
 def _night(reply: engine.Reply | None) -> bool:
@@ -187,11 +222,10 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:
-    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` line."""
+    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` lines."""
     if visit.kind == "ask":
         return next(p.lines for p in visit.picks if p.outcome == outcome)
-    promised = visit.on_outcome[outcome].promised
-    return () if promised is None else (promised,)
+    return visit.on_outcome[outcome].promised
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
@@ -219,10 +253,19 @@ def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
+    """What `_said` gives, then the line showing a visitor go when the command sees one out (`views/exits.py`), so a visit ends
+    on its exit and the door, never on the empty counter (docs/decisions.md, "Every visit ends with the visitor going")."""
+    said, meets = _said(before, after, command, world)
+    leaves = exit_of(before, after, command, world)
+    return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
+
+
+def _said(before: engine.State, after: engine.State, command: engine.Command,
+          world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
     the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `serve` that leaves
-    the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
+    the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a front-room `wait` says the vignette it drew (`engine.vignette`); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
@@ -251,5 +294,5 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
         reply = visit.on_outcome[concluded]
         return [line_view(world.content, reply.line, after)], reply.meets
     owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
-    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
-    return ([line_view(world.content, promised, after)] if promised is not None else []), None
+    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else ()
+    return [line_view(world.content, x, after) for x in promised], None

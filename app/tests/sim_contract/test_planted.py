@@ -1,5 +1,6 @@
 """Each invariant check goes red on a planted violation, and stays quiet on the unplanted control."""
 
+from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
@@ -8,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     Command, Due, EndSlot, EndSlotPreview, HandOver, Make, Next, Open, Reach, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor, Waitable,
     World,
-    apply, counter, makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
+    apply, counter, makeable, new_game, preview_end_slot, preview_wait, reach, replay, waitable, way_patrons,
 )
 from gotobeds_app.sim import Failure, Violation, check_cases, play
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
@@ -220,7 +221,48 @@ def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes
         "wat's way was shown closed and wat_teaches_again, which could finish it, came"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(140, 7), (187, 7), (8, 74), (20, 74)])
+def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int]) -> None:
+    """Plants a last chance's date: the page's own reading, with `by(state)` for its date."""
+    shown = ways.reach
+    def planted(state: State, world: World, patron: str, last_chance: bool = True) -> Reach | None:
+        r = shown(state, world, patron, last_chance)
+        return replace(r, by=by(state)) if r is not None and r.by is not None else r
+
+    monkeypatch.setattr(ways, "_last", None)
+    monkeypatch.setattr(ways, "reach", planted)
+
+
+def test_a_way_closing_with_time_alone_before_its_last_chances_date_goes_red(monkeypatch: pytest.MonkeyPatch):
+    world = library().world()
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
+    afternoon = apply(owed, EndSlot(), world)  # Kit's sleep tea kept back: wat_teaches_again never comes
+    assert check_ways(owed, afternoon, world) == []
+    _dated(monkeypatch, lambda _: 250)  # planted: Kit's visit's due day, as #313 found it
+    assert [v.detail for v in check_ways(owed, afternoon, world)] == [
+        "wat's way closed on day 246 with time alone, before day 250, its last chance wat_kit_cough's last day"]
+
+
+def test_a_way_still_open_a_day_past_its_last_chances_date_goes_red(monkeypatch: pytest.MonkeyPatch):
+    world = library().world()
+    s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
+    while counter(s, world) != "bryony_tom_cough":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)
+    def shown(state: State) -> list[tuple[str, Reach]]:
+        return [(p, r) for p in way_patrons(world) if (r := reach(state, world, p)) is not None and r.risk is not None]
+
+    while s.slot is not Slot.NIGHT or not shown(s):
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    [(patron, last)] = shown(s)
+    dawn = apply(s, EndSlot(), world)
+    assert last.by is not None and last.by > s.day and check_ways(s, dawn, world) == []
+    _dated(monkeypatch, lambda state: state.day)  # planted: a date that ends today
+    assert [v.detail for v in check_ways(s, dawn, world)] == [
+        f"{patron}'s way stayed open past day {s.day}, its last chance {last.risk}'s last day, with that visit unserved"]
+
+
+@pytest.mark.parametrize(("seed", "day"), [(146, 7), (180, 7), (8, 74), (1, 74)])
 def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
     """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
     already shown certain."""

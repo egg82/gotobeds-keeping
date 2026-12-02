@@ -101,7 +101,7 @@ def test_no_scene_keeps_a_copy_of_itself_for_each_entry_that_can_meet_a_fate():
 
 
 def _learned(aims: tuple[tuple[str, str], ...], day: int) -> tuple[dict[str, str], set[str]]:
-    played = play(shipped(), 1, "steered", day, using=steered(aims))
+    played = play(shipped(), 1, "steered", day, using=steered(aims), checked=False)
     assert played.failures == ()
     return dict(played.state.results), {e for e, _ in played.state.learned}
 

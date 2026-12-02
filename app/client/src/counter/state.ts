@@ -24,7 +24,7 @@ import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
-import { atEnd, talkFor, type Item } from './talk/talk';
+import { atEnd, sameShowing, talkFor, type Item } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
 
@@ -249,9 +249,9 @@ export class CounterState implements PageState {
     if (step.kind === 'moved') {
       while (this.stack.depth > 1) this.stack.pop();
       this.message = null;
+      this.index = sameShowing(this.counter, step.counter, step.replies) ? this.index : 0;
       this.counter = step.counter;
       this.replies = step.replies;
-      this.index = 0;
       const focused = layer.contains(layer.ownerDocument.activeElement);
       this.show(layer.ownerDocument, layer);
       if (focused && this.room !== undefined) refocus(this.room);
