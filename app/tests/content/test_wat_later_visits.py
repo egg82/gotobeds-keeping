@@ -6,6 +6,8 @@ Josiah, or, if his trust is close by his fourth visit's day, offers it then (the
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
@@ -147,6 +149,15 @@ def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_h
     handed = apply(owed, HandOver("wat_kit_cough"), WORLD)
     assert counter(handed, WORLD) == AGAIN
     assert way_open(start) and way_open(owed)
+
+
+@pytest.mark.xfail(strict=True, reason="#313: the date shown is Kit's visit's due day, not the last day that keeps the way open")
+def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due_day() -> None:
+    start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
+    shown = reach(start, WORLD, "wat")
+    assert shown is not None and (shown.risk, shown.by) == ("wat_kit_cough", 246)
+    kept_back = to_night(serve(start, "wat_kit_cough", "easy_end_kit"))
+    assert [o.visit for o in kept_back.ledger] == ["wat_kit_cough"] and not way_open(kept_back)
 
 
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
