@@ -1932,6 +1932,17 @@ Superseded 2026-12-01: this section listed favours beside rarities and secrets; 
 - **Rejected:** a coin purse. It would be a second currency with no job the trades don't already do, and money is
   never the threat (the design doc cut bills).
 
+## A standing arrangement settles on Go on
+
+A trade nobody weighs is not a choice. Josiah's day-2 cart visit carries `settles` (a field on the trade visit, never
+read from words): he arrives, his lines are read, and on "Go on" the salt comes in and the Coldhythe bottles go to his
+cart, at no hours. With none bottled the salt comes in all the same, he says he will ask again, and the visit records
+`left`; nothing lapses. The `trade` command is still accepted on such a visit, so a saved log that took the trade
+replays to the same stock and results.
+
+- **Rejected:** moving the stock through a scene's `wants`. Scenes have no trade result to record and a saved log's
+  `trade {visit: josiah_cart}` would be refused on replay, changing a tester's game under her.
+
 ## Patrons pay on terms
 
 Setting a price is a short story choice, never haggling (design doc, "Trade: terms, not haggling"): when night work

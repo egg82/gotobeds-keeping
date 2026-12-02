@@ -6,8 +6,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade or ask
-  visit records `"left"`; a scene records `"seen"` and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on
-  the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
+  visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
+  and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
   the visit was at the counter its beat goes behind the player; its `hangs` rings go on the wall; the condition and
@@ -34,7 +34,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   it) goes as by `Next()` (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then
   `not_in_stock` (the shop holds none). The page never sends it: a beat going hands over what is set aside (`taken`). With nothing set aside
   and the counter empty, the visit's return scene is played by the hand-over (`hand_over.py`).
-- `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
+- `Trade(visit)`: takes the trade the trade visit at the counter offers (a `settles` visit makes it as `Next()` lets it
+  go, and still accepts this one, so a log that traded it replays). Costs `TRADE_HOURS` of the slot, refused as a
   `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
   holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of
   each `offers` ingredient in stock, records `"traded"` and puts the beat behind the player. Refused `not_here` first
@@ -128,6 +129,8 @@ def _go(state: State, world: World, beat: str) -> State:
         return _seen(state, world, beat)
     if any(o.visit == beat for o in state.ledger):
         return terms.close(state, world, beat)
+    if visit.settles:
+        return settle_trade(state, visit)
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
@@ -244,5 +247,16 @@ def trade(state: State, world: World, command: Trade) -> State:
     price = next((r for r in visit.wants if state.held(r) > 0), None)
     if price is None:
         raise Refused("not_in_stock")
-    after = put(take(after, ((price, 1),)), tuple((x, 1) for x in visit.offers))
-    return behind(_record(after, visit.id, "traded"), state, world)
+    return behind(_record(_exchange(after, visit, price), visit.id, "traded"), state, world)
+
+
+def _exchange(state: State, visit: Visit, price: str | None) -> State:
+    """`state` with one of `price` (none when None) taken and one of each of the visit's `offers` put in stock."""
+    return put(state if price is None else take(state, ((price, 1),)), tuple((x, 1) for x in visit.offers))
+
+
+def settle_trade(state: State, visit: Visit) -> State:
+    """A settling trade visit going: the trade made at no hours, `"traded"`; the shop holding none of `wants`, the
+    `offers` come in all the same and it records `"left"`."""
+    price = next((r for r in visit.wants if state.held(r) > 0), None)
+    return _record(_exchange(state, visit, price), visit.id, "left" if price is None else "traded")

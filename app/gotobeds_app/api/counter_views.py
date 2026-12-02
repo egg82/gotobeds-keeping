@@ -21,7 +21,10 @@ class TradeView(BaseModel):
     hours: int
     """Hours of the slot a `trade` command spends."""
     takeable: bool
-    """A `trade` command would be accepted now: the shop holds one of `wants` and the slot has the hours."""
+    """A `trade` command would be accepted now: the shop holds one of `wants` and the slot has the hours. Never for a
+    settling visit: it offers no choice."""
+    settles: bool
+    """The trade is made as the visitor goes (`next`), at no hours, whether or not the shop holds one of `wants`."""
     holdings: list[HoldingView]
     """Each of `offers`, then each of `wants`, with what the shop holds before and after."""
 
@@ -166,11 +169,11 @@ def _accepted(state: engine.State, command: engine.Command, world: engine.World)
 def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) -> TradeView:
     ingredients = {i.id: i for i in world.content.ingredients}
     remedies = {r.id: r for r in world.content.remedies}
-    takeable = _accepted(state, engine.Trade(visit.id), world)
-    after = engine.apply(state, engine.Trade(visit.id), world) if takeable else state
+    takeable = not visit.settles and _accepted(state, engine.Trade(visit.id), world)
+    after = engine.settle_trade(state, visit) if visit.settles else engine.apply(state, engine.Trade(visit.id), world) if takeable else state
     return TradeView(offers=[IngredientView(id=i, name=ingredients[i].name, icon=ingredients[i].icon) for i in visit.offers],
-                     wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants], hours=engine.TRADE_HOURS,
-                     takeable=takeable,
+                     wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in visit.wants],
+                     hours=0 if visit.settles else engine.TRADE_HOURS, takeable=takeable, settles=visit.settles,
                      holdings=[*(holding_view(state, after, world, i, "ingredient") for i in visit.offers),
                                *(holding_view(state, after, world, r, "remedy") for r in visit.wants)])
 

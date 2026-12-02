@@ -34,9 +34,10 @@ class Ahead:
     """The visit or scene id."""
     kind: Literal["diagnosis", "trade", "scene"]
     """The beat's kind: a visit's own, or `"scene"`."""
-    effect: Literal["commission", "leaves", "unseen", "asks_nothing"]
+    effect: Literal["commission", "leaves", "settles", "unseen", "asks_nothing"]
     """`"commission"` (a diagnosis visit with a deadline: it goes onto the ledger, `due` set), `"leaves"` (a visit with
-    nothing to open: the villager goes, result `"left"`), `"unseen"` (a scene goes unseen, result `"seen"`) or
+    nothing to open: the villager goes, result `"left"`), `"settles"` (a trade visit that `settles`: its trade is made as
+    they go, result `"traded"`, or `"left"` when the shop holds none of what it wants), `"unseen"` (a scene goes unseen, result `"seen"`) or
     `"asks_nothing"` (a visit still asking its terms goes, its work owed and its terms closed on nothing:
     `counter/terms.py`)."""
     due: int | None
@@ -98,7 +99,8 @@ def _ahead(before: State, after: State, world: World, beat: str) -> Ahead:
     opened = next((o for o in after.ledger if o.visit not in was), None)
     if opened is not None:
         return Ahead(beat, kind, "commission", opened.due, takes)
-    return Ahead(beat, kind, "unseen" if visit is None else "leaves", None, takes)
+    effect = "unseen" if visit is None else "settles" if visit.settles else "leaves"
+    return Ahead(beat, kind, effect, None, takes)
 
 
 def _landing(state: State) -> tuple[Slot, int]:
