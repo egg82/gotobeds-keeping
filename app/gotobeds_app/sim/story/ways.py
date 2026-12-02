@@ -1,25 +1,31 @@
 """A way's shown point of no return comes true (docs/decisions.md, "A way's page shows when it can no longer be
-finished"): a way the engine called closed before a command is still closed after it, so it is never finished; when
-the visit it named as the last chance settles unserved, the way is closed from then on; and a way never closes through
-a visit that was not on the calendar the moment before, so "Still open" never turns into "Too late to finish" unseen.
+finished"): a way the engine called closed before a command is still closed after it, so it is never finished; no visit
+that could finish it comes to the counter once it reads closed (the finishing piece's beat, or the visit offering that
+beat again, with the rest of the piece's `when` already holding); when the visit it named as the last chance settles
+unserved, the way is closed from then on; and a way never closes through a visit that was not on the calendar the moment
+before, so "Still open" never turns into "Too late to finish" unseen.
 
-Whether a way can be finished is read once per state: a run's next command starts from the state this one ended in,
-so the last answer is kept with the state and content it was read from (a run builds its `World` afresh each step). The last chance itself is read only when a command
-settles a visit unserved, the one case its check needs."""
+Every reading is the page's own, `reach`, its last chance read only when a command settles a visit unserved, the one
+case its check needs. Open or closed is read once per state: a run's next command starts from the state this
+one ended in, so the last readings are kept with the state and content they were read from (a run builds its `World`
+afresh each step)."""
 
-from gotobeds_app.engine import Content, State, World, can_finish, on_calendar, reach, standing, way_patrons
+from gotobeds_app.engine import (
+    Content, Reach, State, When, World, counter, finishing_piece, holds, on_calendar, reach, standing, way_patrons,
+)
+from gotobeds_app.engine.passing.stood import second_of
 
 from ..violation import WAY_CLOSED, Violation
 
 _UNSETTLED = ("open", "owed", "unmet")
-_last: tuple[State, Content, dict[str, bool | None]] | None = None
+_last: tuple[State, Content, dict[str, Reach | None]] | None = None
 
 
-def _open(state: State, world: World) -> dict[str, bool | None]:
+def _read(state: State, world: World) -> dict[str, Reach | None]:
     global _last
     if _last is not None and _last[0] is state and _last[1] is world.content:
         return _last[2]
-    found = {p: can_finish(state, world, p) for p in way_patrons(world)}
+    found = {p: reach(state, world, p, last_chance=False) for p in way_patrons(world)}
     _last = (state, world.content, found)
     return found
 
@@ -30,20 +36,36 @@ def _settled(state: State, after: State, world: World) -> list[str]:
             if standing(state, v.id) in _UNSETTLED and standing(after, v.id) not in _UNSETTLED]
 
 
+def finisher_at_counter(state: State, world: World, patron: str) -> str | None:
+    """The beat at the counter when it could finish `patron`'s way now: its finishing piece's `when` names it (or the
+    visit that offers it again) and the rest of that `when` already holds."""
+    end, beat = finishing_piece(world, patron), counter(state, world)
+    if beat is None or end is None or not isinstance(end.learned, When):
+        return None
+    conditions = end.learned.conditions
+    for c in conditions:
+        if c.beat is not None and beat in (c.beat, second_of(world, c.beat)) \
+                and all(holds(state, world, o) for o in conditions if o is not c):
+            return beat
+    return None
+
+
 def check_ways(state: State, after: State, world: World) -> list[Violation]:
-    before = _open(state, world)
-    now = _open(after, world)
+    before, now = _read(state, world), _read(after, world)
     found: list[Violation] = []
     settled = _settled(state, after, world)
     unserved = [v for v in settled if standing(after, v) in ("none", "left")]
     for patron, was in before.items():
-        if was is False and now[patron] is not False:
+        is_ = now[patron]
+        if was is None or is_ is None:
+            continue
+        if not was.open and is_.open:
             found.append(Violation(WAY_CLOSED, f"{patron}'s way was shown closed and can be finished again"))
-        if was and now[patron] is False:
+        if not (was.open and is_.open) and (beat := finisher_at_counter(after, world, patron)) is not None:
+            found.append(Violation(WAY_CLOSED, f"{patron}'s way was shown closed and {beat}, which could finish it, came"))
+        if was.open and not is_.open:
             found += [Violation(WAY_CLOSED, f"{patron}'s way closed through {v}, which was not on the calendar")
                       for v in settled if not on_calendar(state, world, v)]
-        if was and now[patron] and unserved:
-            shown = reach(state, world, patron)
-            if shown is not None and shown.risk in unserved:
-                found.append(Violation(WAY_CLOSED, f"{patron}'s way stayed open after its last chance {shown.risk} went unserved"))
+        if was.open and is_.open and unserved and (shown := reach(state, world, patron)) is not None and shown.risk in unserved:
+            found.append(Violation(WAY_CLOSED, f"{patron}'s way stayed open after its last chance {shown.risk} went unserved"))
     return found
