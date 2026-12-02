@@ -3455,13 +3455,24 @@
                 "type": "null"
               }
             ]
+          },
+          "place": {
+            "type": "string",
+            "enum": [
+              "window",
+              "stove",
+              "door",
+              "shop"
+            ],
+            "title": "Place"
           }
         },
         "type": "object",
         "required": [
           "hours",
           "ends_slot",
-          "ends"
+          "ends",
+          "place"
         ],
         "title": "IdleView",
         "description": "The `wait` offered to sit in the front room, with what it does to the slot before it is sent."

@@ -1098,6 +1098,11 @@ export interface components {
             /** Ends Slot */
             ends_slot: boolean;
             ends: components["schemas"]["EndSlotPreviewView"] | null;
+            /**
+             * Place
+             * @enum {string}
+             */
+            place: "window" | "stove" | "door" | "shop";
         };
         /** IngredientPageView */
         IngredientPageView: {

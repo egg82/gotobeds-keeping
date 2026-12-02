@@ -127,6 +127,14 @@ the slot in the same command, and the offer says so before it is sent (`ends_slo
 morning" and opens the end-of-slot sheet with the end-slot preview taken after the hour is spent (`idle.ends`), so what
 ending lets go is shown by the one preview, not a second (design sessions on #112 and #214).
 
+The wait's label says what you do and where: "Watch the street for an hour", "Sit by the stove for an hour", "Stand in
+the doorway for an hour", "Mind the shop for an hour" (owner, on #343; this replaces a label that named no place). Every
+vignette has a `place` (`window`, `stove`, `door` or `shop`), and a vignette that fits none is dropped. The season bag is
+a fixed draw, so the offer carries the place of the vignette the wait will draw (`idle.place`), and the page's label
+keys on that field. "Sit out the morning" stays as worded. A wait never follows a conversation as the only thing
+offered: a visit ends on its exit, and the room's tools stay where the eye goes ("Every visit ends with the visitor
+going").
+
 - **Rejected:** a sit that leaves the slot at 0 hours for the player to end. A button that leaves you at 0 hours to tap
   again is friction with no decision in it.
 

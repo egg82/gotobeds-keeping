@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 184,
+  "save_id": 7,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -259,7 +259,8 @@
   "idle": {
    "hours": 1,
    "ends_slot": false,
-   "ends": null
+   "ends": null,
+   "place": "window"
   },
   "shelves": [
    {
@@ -366,7 +367,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_off_cough",
+   "id": "idle_label",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -375,7 +376,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A small girl asks for something for her mother's cough. When you ask which house, she points out of the window, at the fen.",
+     "text": "You write a faded label out again in your own hand. Underneath, Ebba had spelled it with one letter fewer.",
      "points_at": [],
      "cue": null
     }
