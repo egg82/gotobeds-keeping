@@ -6,7 +6,9 @@
 a card that is no scene and `card_has_when` for a card with a `when`, which could hold it back; per ending, `unknown_id` at
 `endings.endings[i].patrons[j]` for no villager and `not_patron` there for one who is not a patron; `duplicate_ending`
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
-Everyone else is all right, one ending per patron and one mix per pair).
+Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].ebba.day`
+for a move of Ebba's figure before the ending day, and `bad_value` at `endings.endings[i].ebba.post` for a post past
+`engine.FAR_POST`, which the window never draws.
 
 `ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`, on `door` or on `fiction`: `unknown_id` at
 `<where>.ending` (or `.door`) for no such ending, or at `<where>.fiction` for a fiction no ending carries; `unknown_state`
@@ -17,7 +19,7 @@ its day; and `before_ending` at `<where>` for a beat placed before the ending da
 
 from collections.abc import Iterator
 
-from ...engine import NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
+from ...engine import FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
 
 
@@ -44,6 +46,10 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
                 yield Problem(f"{where}.patrons[{j}]", "unknown_id")
             elif roles[p] != "patron":
                 yield Problem(f"{where}.patrons[{j}]", "not_patron")
+        if e.ebba is not None and e.ebba.day < endings.day:
+            yield Problem(f"{where}.ebba.day", "before_ending")
+        if e.ebba is not None and e.ebba.post is not None and e.ebba.post > FAR_POST:
+            yield Problem(f"{where}.ebba.post", "bad_value")
         yield from _card(content, e, where)
         key = (e.kind, frozenset(e.patrons))
         if key in seen:

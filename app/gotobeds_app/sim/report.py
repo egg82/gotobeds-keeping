@@ -3,7 +3,7 @@
 import logging
 
 from .. import logs
-from gotobeds_app.engine import Command, post_on, to_wire, years_spent
+from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
 
 from .branches import Branch, Named
 from .run import Failure, Run
@@ -51,7 +51,11 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
                   repeat_rate=round(repeats / sat, 2), plain_pool=pools.get(season, 0))
 
 
-def print_run(run: Run) -> None:
+def _post(post: int | None) -> int | str:
+    return "-" if post is None else post
+
+
+def print_run(run: Run, world: World) -> None:
     out = run.readout
     for day in sorted(out.beats):
         logs.info(LOG, "sim.day", seed=run.seed, player=run.player, day=day, **{k: v for k, v in sorted(out.beats[day].items())})
@@ -61,7 +65,7 @@ def print_run(run: Run) -> None:
               forgettings=out.forgettings,
               years=years_spent(run.state),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
-              minutes=out.minutes, ebba_post=post_on(run.state, run.state.day),
-              ebba_post_martinmas="-" if out.martinmas_post is None else out.martinmas_post, ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
+              minutes=out.minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
+              ebba_post_martinmas=_post(out.martinmas_post), ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:
         print_failure(failure)
