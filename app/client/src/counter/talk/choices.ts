@@ -3,7 +3,9 @@
 // promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
-import type { CounterView, HoldingView, IdleView, TermView } from '../../api';
+import type { BlankListView, CounterView, HoldingView, IdleView, TermView } from '../../api';
+import { sheet } from '../../grimoire/draw';
+import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { takesText } from '../facts';
@@ -106,6 +108,11 @@ export function bringsBlock(doc: Document, term: TermView): HTMLElement[] {
   return [el(doc, 'span', 'item', el(doc, 'span', 'what', 'Nothing comes in'))];
 }
 
+/** Ebba's list beside a scene that shows it, drawn as her notes draw it. */
+function listCard(doc: Document, list: BlankListView): HTMLElement {
+  return el(doc, 'div', 'case-slot list-card', sheet(doc, listOf(list)));
+}
+
 function termsCard(doc: Document, terms: TermView[]): HTMLElement {
   const card = el(doc, 'div', 'case-slot trade-card terms-card');
   const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
@@ -132,6 +139,7 @@ export function drawWork(doc: Document, visit: CounterView | null, ready: boolea
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
   if (visit.terms != null) return termsCard(doc, visit.terms);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
+  if (visit.blank_list !== null) return listCard(doc, visit.blank_list);
   if (visit.kind !== 'diagnosis') return el(doc, 'div', 'case-slot none');
   const slot = el(doc, 'button', 'case-slot diagnosis-slot', el(doc, 'b', '', 'The case'), el(doc, 'span', 'k', 'Open it'));
   slot.type = 'button';

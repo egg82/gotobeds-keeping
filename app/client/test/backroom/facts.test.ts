@@ -28,11 +28,15 @@ assert.equal(markText(false, false), 'The water mark still moves at the next cha
 assert.equal(markText(true, true), 'The water mark still sticks at the next chalk');
 assert.equal(markText(false, true), 'The water mark moves at the next chalk');
 assert.equal(markText(null, false), null);
-assert.equal(room.marsh, false);
 
 // The price shown is the API's own: the night's hours and the next keeping's years, never worked out on the page.
 const [work] = before.night_work;
 assert.ok(work !== undefined && work.years === before.costs.next_keeping_years && work.hours === before.hours_left);
+
+// The working that brings the years to the limit says so on its price, from the API's `takes_last_years`.
+const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true } });
+assert.equal(walks.work[0]?.price, 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
+  + 'This working takes your last years. At dawn you walk into the marsh.');
 
 // Tied: the work leaves the table, the years are paid, and the ring still hangs tight (renewed early, it changes nothing).
 const done = backRoomFrom(after);
@@ -87,4 +91,5 @@ assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, nu
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' }, hours: 6, years: 3, workable: true, sticks_mark: null };
-assert.deepEqual([callFacts(stays, []).who, callFacts(stays, []).due], ['Wat Fenner', 'Until Friday night']);
+const staysSlip = callFacts(stays, [], before.costs);
+assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Until Friday night']);

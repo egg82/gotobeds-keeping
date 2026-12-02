@@ -1,8 +1,12 @@
 """Days passed without play: they pass only with nothing open, the end-slot preview shows them first, day for day, the
 line they end on is an arc's end's own (or none, and the page ends them on its own line), and they never pass the first
-day of a ring's slack window: a renewal is a decision, so that day is played."""
+day of a ring's slack window: a renewal is a decision, so that day is played. Once an ending is fixed the ledger and the
+wall are frozen and nothing is open, so neither rule holds a skip back (docs/decisions.md, "Once an ending is fixed, play
+is its own scenes")."""
 
 from gotobeds_app.engine import EndSlotPreview, State, World
+
+from .story.endings import fixed_day
 
 from .violation import CHAPTER_SKIP, Violation
 
@@ -34,13 +38,15 @@ def check_skip(before: State, after: State, preview: EndSlotPreview, world: Worl
     shown = [d.day for d in preview.skipped]
     if not jumped:
         return [Violation(CHAPTER_SKIP, f"a skip of {len(shown)} days was shown and did not run")] if shown else []
+    still = before.ending is not None
     found = [Violation(CHAPTER_SKIP, f"a skip ran with {sorted(_left_open(before, after, world))} open")
-             ] if _left_open(before, after, world) else []
+             ] if not still and _left_open(before, after, world) else []
     if shown != list(range(before.day + 1, after.day)):
         found.append(Violation(CHAPTER_SKIP, f"{after.day - before.day - 1} days skipped, {len(shown)} shown"))
     if not _line_of_an_arc(preview, world):
         found.append(Violation(CHAPTER_SKIP, "a skip ended on a line no arc's end names"))
-    crossed = [h.ring for h in before.wall if h.due is not None and before.day < h.due < after.day]
+    until = min(after.day, fixed_day(after, world) or after.day)
+    crossed = [] if still else [h.ring for h in before.wall if h.due is not None and before.day < h.due < until]
     if crossed:
         found.append(Violation(CHAPTER_SKIP, f"a skip passed the first slack day of {crossed}"))
     return found

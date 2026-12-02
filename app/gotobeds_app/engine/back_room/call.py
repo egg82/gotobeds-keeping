@@ -34,6 +34,7 @@ from ..stock import take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from .wall import hung, ring_of
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -61,7 +62,7 @@ def staying(state: State, world: World, day: int) -> tuple[Open, ...]:
     lapsing = {o.visit: o.outcome for o in state.ledger if o.due < day}
     on = {o.visit for o in state.ledger if o.due >= day}
     return tuple(Open(v.id, day, outcome=key, calls=r.calls)
-                 for v in world.content.visits if state.ending is None and v.id not in on
+                 for v in world.content.visits if v.id not in on
                  for key, r in v.on_outcome.items()
                  if r.stays_until is not None and day <= r.stays_until
                  and (lapsing.get(v.id) == key or next((x for b, x in reversed(state.results) if b == v.id), "") == "none"))
@@ -102,6 +103,8 @@ def _stays_until(world: World, o: Open) -> int | None:
 
 
 def call_work(state: State, world: World) -> tuple[CallWork, ...]:
+    if frozen(state):
+        return ()
     return (*(_listed(state, world, o, o.calls, o.due) for o in state.ledger if o.calls is not None),
             *(_listed(state, world, o, o.calls, None, _stays_until(world, o)) for o in stayed(state, world) if o.calls is not None))
 

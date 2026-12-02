@@ -13,10 +13,11 @@ from .counter import visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
-from .marsh.figure import arrival_day, passed
+from .endings.after import frozen
+from .marsh.figure import passed
 from .passing.dawn import dawn
 from .passing.empty import passes
-from .skip import ChapterSkip, chapter_skip
+from .skip import ChapterSkip, chapter_skip, stop_day
 from .slots import day_facts, enter
 from .state import State
 from .wait import Due, WaitPreview, preview_wait
@@ -102,8 +103,11 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     slot, day = _landing(state)
     if day == state.day:
         return enter(gone, world, day, slot), (), None
+    if frozen(gone):
+        skip = chapter_skip(world, state.day, (), ())
+        return dawn(enter(gone, world, day if skip is None else skip.arrives, slot), world), (), skip
     open_at_dawn = (*(o for o in gone.ledger if o.due >= day), *staying(gone, world, day))
-    skip = chapter_skip(world, state.day, open_at_dawn, gone.wall, arrival_day(gone))
+    skip = chapter_skip(world, state.day, open_at_dawn, gone.wall, stop_day(gone))
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in visits.lapsing(gone, day))
     lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, arrives))

@@ -33,7 +33,7 @@ class RingView(BaseModel):
     """The patron whose keeping it is (the wall says it is "for" them). Who asked for it outright is not shown."""
     due: DayView | None
     """The day it falls due: tight before it, needing renewal from it. None for a calling back, which hangs with no due
-    date and never slackens or gives way."""
+    date and never slackens or gives way, and for every ring once an ending is fixed, when the wall is frozen."""
     is_due: bool
     """It is due today or was due before: the page draws it slack."""
     holds_through: DayView | None
@@ -115,8 +115,9 @@ class CostsView(BaseModel):
     """What the next keeping or calling back costs."""
     years_limit: int
     """At this many years spent the shopkeeper walks into the marsh."""
-    walked_into_marsh: bool
-    """The limit is reached: every command is refused (the ending is not built yet)."""
+    takes_last_years: bool
+    """The next keeping, renewal or calling back brings the years spent to the limit: its price says that the shopkeeper
+    walks into the marsh at dawn, the ending that follows."""
     mornings_slept: int
     """Mornings slept through, paid for releasings and staying up."""
     sleep_band: int
@@ -136,9 +137,9 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingV
     ring = next(r for r in world.content.rings if r.id == h.ring)
     sticks = engine.sticks_next(state, world, 1)
     renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
-    through = engine.holds_through(h)
+    through, due = (None, None) if engine.frozen(state) else (engine.holds_through(h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
-                    due=None if h.due is None else day_view(engine.day_facts(state, world, h.due)), is_due=engine.is_due(state, h),
+                    due=None if due is None else day_view(engine.day_facts(state, world, due)), is_due=due is not None and engine.is_due(state, h),
                     holds_through=None if through is None else day_view(engine.day_facts(state, world, through)), renewal=renewal)
 
 
@@ -185,7 +186,7 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
     recipe = next((r for r in world.content.recipes if r.id == at_stake), None)
     next_memory = None if recipe is None else next(r.name for r in world.content.remedies if r.id == recipe.makes)
     return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
-                     years_limit=engine.YEARS_LIMIT, walked_into_marsh=engine.walked_into_marsh(state),
+                     years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
                      next_memory=next_memory)

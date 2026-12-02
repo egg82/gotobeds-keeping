@@ -68,6 +68,13 @@ def test_a_when_on_an_ending_parses_alone_and_beside_another_condition():
     assert [(c.ending, c.beat, c.states) for c in scene.when.conditions] == [("shop", None, ("few",)), (None, "b", ("seen",))]
 
 
+def test_a_scene_shows_ebba_s_list_only_when_it_says_so():
+    base: dict[str, object] = {"id": "s", "cast": [], "lines": [], "source": "draft"}
+    assert (scene_from_data(base).shows_list, scene_from_data({**base, "shows_list": True}).shows_list) == (False, True)
+    with pytest.raises(ContentFormatError):
+        scene_from_data({**base, "shows_list": "yes"})
+
+
 def test_a_when_on_an_ending_names_a_real_ending_and_its_colourings_on_or_after_its_day():
     content = replace(CONTENT, days=_placed(DAY - 1), scenes=(Scene("s", (), (), "draft"),))
     def problems(when: When, is_visit: bool = False, c: Any = content) -> list[tuple[str, str]]:

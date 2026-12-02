@@ -25,6 +25,7 @@ WAY_CLOSED = "way_closed"
 SALTCOTE_COUNT = "saltcote_count"
 CALLING_STOCK = "calling_stock"
 ENDING_RULE = "ending_rule"
+ENDING_FROZEN = "ending_frozen"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

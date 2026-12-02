@@ -1,11 +1,10 @@
-"""A seeded run: a player plays the content through the engine until a target day, every invariant checked as it goes.
-A run whose shopkeeper walks into the marsh ends there: the game is over, and every later command is refused."""
+"""A seeded run: a player plays the content through the engine until a target day, every invariant checked as it goes."""
 
 import random
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, State, new_game, walked_into_marsh
+from gotobeds_app.engine import Command, State, new_game
 
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
@@ -55,9 +54,8 @@ def _advance(state: State, library: Library, player: Player, rng: random.Random)
 
 def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS,
          using: Player | None = None) -> Run:
-    """`player` plays from a new game with `seed` until `target_day` is reached, the shopkeeper walks into the marsh, or a
-    check fails. Deterministic: the same arguments give the same run. Reaching the target (or the walk) within `max_steps`
-    is itself the progress invariant. `using`, when
+    """`player` plays from a new game with `seed` until `target_day` is reached or a check fails. Deterministic: the same
+    arguments give the same run. Reaching the target within `max_steps` is itself the progress invariant. `using`, when
     given, chooses the commands in place of `PLAYERS[player]`, and `player` only names the run."""
     chooser = using if using is not None else PLAYERS[player]
     world = library.world()
@@ -68,7 +66,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     readout, refused = Readout(), 0
     readout.reach(state, world)
     for _ in range(max_steps):
-        if state.day >= target_day or found or walked_into_marsh(state):
+        if state.day >= target_day or found:
             break
         command, after, found, spent = _advance(state, library, chooser, rng)
         refused += spent
@@ -78,7 +76,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
             readout.record(state, after, world, command)
             state = after
             readout.reach(state, world)
-    if not found and state.day < target_day and not walked_into_marsh(state):
+    if not found and state.day < target_day:
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
     if not found:
         found = check_replay(seed, log, world, state)

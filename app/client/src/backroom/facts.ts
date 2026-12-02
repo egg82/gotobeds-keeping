@@ -58,6 +58,12 @@ function priced(parts: (string | null)[]): string {
   return parts.filter((p) => p !== null).join(' · ');
 }
 
+/** Said on the price of a keeping, renewal or calling back when the API's `takes_last_years` says it brings the years
+ * to the limit: the walk into the marsh is the ending that follows at dawn. */
+export function lastYearsText(costs: CostsView): string | null {
+  return costs.takes_last_years ? 'This working takes your last years. At dawn you walk into the marsh.' : null;
+}
+
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   const renewal = ring.renewal;
   if (renewal === null || ring.holds_through === null) return null;
@@ -67,7 +73,8 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     title: ring.name,
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
-    price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false)]),
+    price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false),
+      lastYearsText(costs)]),
     workable: renewal.workable,
     guided: costs.years_spent === 0,
   };
@@ -105,7 +112,7 @@ export interface WorkFacts {
   workable: boolean;
 }
 
-export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerView[]): WorkFacts {
+export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): WorkFacts {
   return {
     visit: work.visit,
     tie: { kind: 'thread', visit: work.visit },
@@ -114,7 +121,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
+    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
+      lastYearsText(costs)]),
     years: work.years,
     workable: work.workable,
   };
@@ -150,7 +158,7 @@ export interface CallFacts extends CallJob {
 }
 
 /** The night's slip for a calling back: its price is the night and the keeping price in years, from the API. */
-export function callFacts(work: CallWorkView, stock: StateView['stock']): CallFacts {
+export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: CostsView): CallFacts {
   return {
     kind: 'call',
     visit: work.visit,
@@ -158,7 +166,8 @@ export function callFacts(work: CallWorkView, stock: StateView['stock']): CallFa
     title: work.name,
     who: work.villager.name,
     due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? untilNightText(work.stays_until) : '',
-    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false)]),
+    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
+      lastYearsText(costs)]),
     years: `Sealing it costs ${plural(work.years, 'year')}.`,
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
     workable: work.workable,
@@ -223,19 +232,16 @@ export interface BackRoom {
   /** Staying up the night; null outside the night. */
   stayUp: StayUpFacts | null;
   years: string;
-  /** The shopkeeper has spent the limit: the stub of an ending that is not built yet. */
-  marsh: boolean;
 }
 
 export function backRoomFrom(state: StateView): BackRoom {
   return {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
-    work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger)),
+    work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger, state.costs)),
     releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
-    callings: state.call_work.map((w) => callFacts(w, state.stock)),
+    callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs)),
     forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
     years: yearsText(state.costs),
-    marsh: state.costs.walked_into_marsh,
   };
 }

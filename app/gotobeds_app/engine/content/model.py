@@ -230,6 +230,8 @@ class Scene:
     lets_go: str | None = None
     """A ring every holder in the cast lets go of as the scene is seen (story bible, "It holds only while someone can't
     let go"), or None."""
+    shows_list: bool = False
+    """The page shows Ebba's list beside the scene's lines, as her notes show it (the marsh ending's last scene)."""
 
 
 @dataclass(frozen=True)

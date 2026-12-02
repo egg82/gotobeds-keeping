@@ -150,8 +150,10 @@ never arrives in its window, a case with no solution or with a shortcut, a calen
 softlock, a branch no player can reach (one run per state a `when` names, steered into it). Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
 invariant the engine can't express yet is printed as not checked, never passed.
 
-A seeded run plays to the day after the last played day, or until the shopkeeper walks into the marsh at 45 years: the
-game is over there, so a run that walks stops without failing, and its readout shows the day and years it reached.
+A seeded run plays to the day after the last played day. A player who says yes to every working walks into the marsh
+before the ending day (the obliging player at seed 3 does, on day 241) and plays on through the walk like any ending.
+Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
+(`app/tests/sim_contract/test_walk.py`).
 
 `python -m gotobeds_app.sim [--seeds N] [--days D]` runs it; `--seeds 0` runs only the cases, every steered branch and
 every name, the check to run before pushing content with a new `when`. What runs where:

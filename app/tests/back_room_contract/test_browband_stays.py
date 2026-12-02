@@ -10,6 +10,7 @@ from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, when_of,
 )
 from gotobeds_app.engine.passing.reach import possible
+from gotobeds_app.engine.endings.reached import Reached
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.players import diligent_player
 
@@ -97,3 +98,10 @@ def test_the_view_names_the_patron_and_no_due_day_for_the_lapsed_first() -> None
     assert view.stays_until.weekday == "friday"  # day 150 is Wed 1 Jul (docs/year.md)
     [owed] = call_work_view(offered(), WORLD)
     assert owed.villager.id == "wat" and owed.due is not None and owed.stays_until is None
+
+
+def test_once_an_ending_is_fixed_the_lapsed_first_is_not_listed_and_holds_no_night() -> None:
+    ended = replace(at_night(lapsed(), 156), ending=Reached("the_shop", "shop", "few"))
+    assert call_work(ended, WORLD) == () and call_work_view(ended, WORLD) == []
+    assert apply(ended, EndSlot(), WORLD).day > 157
+    assert not possible(ended, WORLD, when_of(WORLD, "hob_moss")), "the dog stays out of reach once nothing can be called"

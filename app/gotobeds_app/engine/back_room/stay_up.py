@@ -18,6 +18,7 @@ from ..slots import is_shut
 from ..state import State
 from ..world import World
 from .night import NIGHT_WORK_HOURS
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,8 @@ def _refusal(state: State, world: World) -> str | None:
 
 
 def stay_up_offer(state: State, world: World) -> StayUpOffer | None:
+    if frozen(state):
+        return None
     if state.slot is not Slot.NIGHT:
         return None
     return StayUpOffer(NIGHT_WORK_HOURS, state.day + 1, placed(world, state.day + 1, Slot.MORNING), _refusal(state, world))

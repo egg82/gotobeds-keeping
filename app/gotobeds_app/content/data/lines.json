@@ -704,5 +704,12 @@
 {"id": "abner_yesterday_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You took nothing for Maud's yesterday. She asked me what we owed you, and I couldn't tell her. I'm sorry."},
 {"id": "abner_years_sundew", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I brought the best sundew I could find for her years. I went out further than Maud likes me to. I'm sorry it's only the one."},
 {"id": "abner_years_salt", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "All you'd take for her years was the bit about the salt. I'm sorry. I keep thinking you should have had more."},
-{"id": "abner_years_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You took nothing for her years. Maud says I'm to stop saying sorry about it, so I'll only say it the once. I'm sorry."}
+{"id": "abner_years_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You took nothing for her years. Maud says I'm to stop saying sorry about it, so I'll only say it the once. I'm sorry."},
+{"id": "marsh_dawn_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At first light the back door is standing open, and the fog has come in as far as the brewing table."},
+{"id": "marsh_dawn_shop", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody unbolts the front. The kettle is cold, and the sign on the door still says open."},
+{"id": "marsh_years_grey", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You had gone grey long before your time. Bryony bought the same tonic you did."},
+{"id": "marsh_sleep_lamp", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The lamp in the back room is still lit. You hadn't slept a whole night in weeks."},
+{"id": "marsh_memories_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The blank jar labels stay blank. Nobody left in Mardle can say what was in them."},
+{"id": "marsh_figure_post", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On the next clear morning there is a figure out on the causeway, past the third post, where Ebba stood."},
+{"id": "marsh_list_names", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba's list is still pinned beside her notes, with the names you wrote under it."}
 ]

@@ -1,10 +1,9 @@
 """Costs (docs/decisions.md, "What the workings cost, and why each cost bites"): the k-th keeping costs k + 2 years, a
-renewal counts as one, and at 45 years spent the shopkeeper walks into the marsh and nothing more can be done."""
+renewal counts as one, and the working that brings the years to 45 is done that night, the walk into the marsh at the
+next dawn (the ending: `tests/ending_contract/test_walk.py`)."""
 from dataclasses import replace
 
-import pytest
-
-from gotobeds_app.engine import EndSlot, Next, Refused, State, Wait, apply, keeping_price, new_game, walked_into_marsh, years_spent
+from gotobeds_app.engine import State, keeping_price, new_game, takes_last_years, walk_day, years_spent
 from tests.back_room_contract.build import world
 
 
@@ -23,16 +22,11 @@ def test_years_spent_add_up_each_price_paid() -> None:
         running += keeping_price(paid(k))
 
 
-def test_the_limit_is_crossed_by_the_keeping_that_reaches_45_years() -> None:
-    assert (years_spent(paid(7)), walked_into_marsh(paid(7))) == (42, False)
-    assert (years_spent(paid(8)), walked_into_marsh(paid(8))) == (52, True)
-    assert not walked_into_marsh(paid(0))
+def test_the_walk_is_the_dawn_after_the_night_of_the_keeping_that_reaches_45_years() -> None:
+    assert (years_spent(paid(7)), walk_day(paid(7))) == (42, None)
+    assert (years_spent(paid(8)), walk_day(paid(8))) == (52, 2)
+    assert walk_day(replace(paid(8), workings=((3, "keeping"),) * 7 + ((9, "forgetting"), (12, "keeping")))) == 13
 
 
-@pytest.mark.parametrize("command", [EndSlot(), Next(), Wait(1)])
-def test_once_walked_into_the_marsh_every_command_is_refused(command: EndSlot | Next | Wait) -> None:
-    w = world()
-    apply(paid(7), command, w)
-    with pytest.raises(Refused) as e:
-        apply(paid(8), command, w)
-    assert e.value.reason == "walked_into_marsh"
+def test_only_the_working_that_reaches_45_years_says_it_takes_the_last_years() -> None:
+    assert [takes_last_years(paid(k)) for k in (0, 6, 7, 8)] == [False, False, True, False]

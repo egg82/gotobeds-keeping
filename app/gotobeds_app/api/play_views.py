@@ -144,7 +144,7 @@ class StateView(BaseModel):
     """The `wait` offered now, to sit in the front room with nobody at the counter (it says a vignette in
     `CommandResult.said`); None when none is offered."""
     shelves: list[ShelfView]
-    """The front room's arranging shelves, in content order."""
+    """The front room's arranging shelves, in content order; none once an ending is fixed."""
 
 
 class CommandResult(BaseModel):

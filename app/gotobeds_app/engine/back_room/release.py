@@ -32,6 +32,7 @@ from ..state import Open, State
 from ..world import Released, World
 from .night import NIGHT_WORK_HOURS, spend_night
 from .wall import hung
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -84,6 +85,8 @@ def _work(state: State, world: World, entry: Open, release: str) -> ReleaseWork:
 
 
 def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
+    if frozen(state):
+        return ()
     return tuple(_work(state, world, o, o.releases) for o in state.ledger if o.releases is not None)
 
 
