@@ -132,13 +132,18 @@ def get_calling(case_id: str, account: Account, svc: Svc) -> BottleView:
 
 
 class UnthreadingView(BaseModel):
-    """A keeping to release from, as it hangs in the save now: `charms` round the cord in order, clockwise from the top,
-    without those earlier releasings took off. Take charms off one at a time (the cord closes up behind each) until every
-    subject in `frees` is freed and every other is still held, at most `hours` of them. The `unthread` command sends the
-    charm ids in the order taken. It carries no answer: which plans release stays on the server."""
+    """A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.
+    Take charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and
+    every other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.
+    It carries no answer: which plans release stays on the server."""
 
     id: str
     charms: list[CharmView]
+    gone: list[str]
+    """Charm ids off the cord already: an earlier releasing took them off or freed their subject. Drawn as gone."""
+    inert: list[str]
+    """Charm ids another visit's: they stay on the cord and keep their neighbours apart, but can't come off and do
+    nothing, and a subject only they name stays held. Drawn dimmed."""
     subjects: list[SubjectView]
     frees: list[str]
     """The subject ids to free; every other subject must stay held."""

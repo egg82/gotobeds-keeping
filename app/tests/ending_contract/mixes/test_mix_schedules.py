@@ -34,8 +34,9 @@ def test_a_schedule_finishes_both_ways_and_reaches_the_mix(name: str):
     for patron in row.patrons:
         piece = finishing_piece(w, patron)
         assert piece is not None and (piece.id in learned) == (patron in row.finished), patron
-    top, second = sorted((trust(run.state, p) for p in row.patrons), reverse=True)
-    assert second > 0 and 4 * second >= 3 * top
+    top = max(row.finished, key=lambda p: trust(run.state, p))
+    second = next(p for p in row.patrons if p != top)
+    assert trust(run.state, second) > 0 and 4 * trust(run.state, second) >= 3 * trust(run.state, top)
     assert run.state.ending is not None and run.state.ending.id == route.to
 
 

@@ -92,8 +92,9 @@ def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
 @router.get("/saves/{save_id}/unthreadings/{case_id}", response_model=UnthreadingView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
 def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> UnthreadingView:
-    """A releasing case opened on its keeping as the save's wall holds it: without the charms earlier releasings took
-    off, with the subjects they freed settled, and with the hours a releasing from there needs."""
+    """A releasing case opened on its keeping as the save's wall holds it: the whole cord with the charms earlier
+    releasings took off or freed marked gone, the other visits' charms marked inert, the subjects they freed settled,
+    and the hours a releasing from there needs."""
     if account is None or case_id not in svc.unthreads:
         raise NotFound()
     table = svc.unthread_table(case_id, replayed(svc.saves.load(account, save_id), svc.world).wall)
@@ -101,6 +102,7 @@ def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> U
         raise NotFound()
     return UnthreadingView(
         id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, walk=list(table.walk),
+        gone=list(table.gone), inert=list(table.inert),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,

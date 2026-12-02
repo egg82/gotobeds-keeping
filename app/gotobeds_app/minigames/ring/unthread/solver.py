@@ -1,6 +1,7 @@
 """The releasing solver, and the check every authored case runs through in CI (`check_case`).
 
-A *plan* is one order of taking charms off that the rules allow, followed until no further take is allowed (the
+A *plan* is one order of taking charms in play off that the rules allow (an inert charm can't come off, and does
+nothing on the cord, so no case can depend on one), followed until no further take is allowed (the
 reading is settled, or the hours are spent). A plan *wins* when it releases.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
@@ -49,13 +50,13 @@ def _grow(case: Case, plan: Plan, out: list[Plan]) -> None:
     if reading(case, plan).status != "open" or len(plan.taken) >= case.hours:
         out.append(plan)
         return
-    for c in case.charms:
-        if c.id not in plan.taken:
-            _grow(case, take(case, plan, c.id), out)
+    for c in case.live:
+        if c not in plan.taken:
+            _grow(case, take(case, plan, c), out)
 
 
 def plans(case: Case) -> tuple[tuple[str, ...], ...]:
-    """Every plan of `case`, in the order the cord lists its charms."""
+    """Every plan of `case`, in the order the cord lists its charms in play."""
     out: list[Plan] = []
     _grow(case, start(case), out)
     return tuple(p.taken for p in out)
@@ -89,6 +90,6 @@ def fewest_hours(case: Case) -> int | None:
         status = reading(unbounded, plan).status
         if status != "open" or len(plan.taken) >= hours:
             return status == "released"
-        return any(wins_within(take(unbounded, plan, c.id), hours) for c in case.charms if c.id not in plan.taken)
+        return any(wins_within(take(unbounded, plan, c), hours) for c in case.live if c not in plan.taken)
 
-    return next((h for h in range(1, len(case.charms) + 1) if wins_within(start(case), h)), None)
+    return next((h for h in range(1, len(case.live) + 1) if wins_within(start(case), h)), None)

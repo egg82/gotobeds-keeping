@@ -92,6 +92,9 @@ class Reply:
     credits: str | None = None
     """The patron whose trust this reply's work moves when it concludes, in place of the visit's villager (Gran's
     releasing is Bryony's real problem met), or None. A promise broken still falls on the visit's villager."""
+    trust: int | None = None
+    """The trust this reply earns when it concludes, in place of what `meets` is worth (`standing/patrons.py`, `worth`),
+    or None. Set only beside `"real_problem"`: a real problem met that matters more to the patron than another."""
     pays: tuple[tuple[str, int], ...] = ()
     """What the villager pays as the visit concludes with this reply, as (ingredient id, count) pairs put in stock: a
     patron's rarity (story bible, "Where your stock comes from"). Empty: nothing."""
