@@ -74,11 +74,9 @@ def _when(data: Any, where: str, kind: str) -> When:
 
 
 def _fate(data: Any, where: str) -> Fate:
-    o = obj(data, where, ("patron", "met"))
-    met = tuple(_beats(c, f"{at(where, 'met')}[{i}]") for i, c in enumerate(listed(o["met"], at(where, "met"), 1)))
-    if any(w.also for w in met):
-        raise Fault(at(where, "met"), "bad_value")
-    return Fate(text(o["patron"], at(where, "patron")), met)
+    o = obj(data, where, ("patron",), ("not_by",))
+    not_by = texts(o["not_by"], at(where, "not_by"), 1) if "not_by" in o else ()
+    return Fate(text(o["patron"], at(where, "patron")), not_by)
 
 
 @faults_as(ContentFormatError)

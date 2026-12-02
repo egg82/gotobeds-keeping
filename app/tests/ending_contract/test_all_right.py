@@ -1,5 +1,5 @@
-"""The Everyone else is all right ending in the shipped content: it is reached when each patron's fate is met (by any
-one of the visits that can meet it) and nothing harmful was worked; on the ending day's afternoon each patron's fate
+"""The Everyone else is all right ending in the shipped content: it is reached when each patron's fate is met (their
+name on Ebba's list, `test_fates_read.py`) and nothing harmful was worked; on the ending day's afternoon each patron's fate
 is shown, then Saltcote's count and the signs of the names on Ebba's list; on the clear ninth of March the
 causeway is empty and the shopkeeper writes their own name on the list's last line; on the Friday the carter passes a
 woman on the Coldhythe road. Two versions, sleep and light."""
@@ -9,8 +9,9 @@ import pytest
 
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.content import check_grimoire
-from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, World, apply, counter, list_names, yours_written
-from gotobeds_app.engine.endings.fixed import fixed_everything
+from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, apply, counter, list_names, yours_written
+from gotobeds_app.engine.endings.fixed import fate_entries, fate_routes, fates
+from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import steered
@@ -25,17 +26,6 @@ FATES = {"allright_bryony": "bryony_tom_cough", "allright_lettice": "lettice_dre
 """Each patron's scene and the visit whose result the walk is left with."""
 NAMES = ("list_lettice", "list_bryony_tom", "list_wat_grows", "list_abner_changing")
 VILLAGE = ["allright_afternoon", *FATES, "allright_saltcote", "allright_signs"]
-
-
-def _meets(w: World, visit: str, result: str) -> bool:
-    """`visit` concluding with `result` meets its real problem: a counter reply's outcome is its key, a releasing records
-    its case's outcome."""
-    v = next(v for v in w.content.visits if v.id == visit)
-    reply = v.on_outcome.get(result)
-    if reply is not None and not reply.at_night:
-        return reply.meets == "real_problem"
-    return any(r.meets == "real_problem" and w.releases[r.releases].outcome == result
-               for r in v.on_outcome.values() if r.releases is not None and r.releases in w.releases)
 
 
 def _in(colouring: str = "light") -> State:
@@ -90,6 +80,21 @@ def test_the_shopkeeper_s_own_name_goes_on_the_last_line_before_the_list_is_show
     assert view.lines[-1].yours and view.lines[-1].written is not None
 
 
+def test_a_played_save_with_every_name_written_reaches_the_ending_and_the_shopkeeper_writes_the_last_line():
+    w, eve = shipped_world(), walk(until=ENDING_DAY - 1)
+    kept = tuple((b, r) for b, r in eve.results if b not in {*FATES.values(), "abner_maud_years", "lettice_coat"})
+    met = (("bryony_tom_cough", "bryony_told"), ("lettice_dream", "lettice_confessed"), ("lettice_coat", "coat_burns"),
+           ("wat_kit_grow", "kit_grows"), ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing"))
+    state = replace(eve, results=(*kept, *met), learned=(*eve.learned, *((n, 100) for n in NAMES)), ledger=(),
+                    workings=((81, "releasing"),))
+    while state.ending is None:
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    assert state.ending.id == "everyone_else", "the rule picked it from the names written"
+    while state.day <= CLEAR:
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    assert yours_written(state, w) == CLEAR
+
+
 def test_no_other_ending_writes_the_shopkeeper_s_line():
     w = shipped_world()
     state = walk()
@@ -98,41 +103,39 @@ def test_no_other_ending_writes_the_shopkeeper_s_line():
     assert view is not None and view.lines[-1].yours and view.lines[-1].name is None
 
 
-def _fates() -> dict[str, list[tuple[str, tuple[str, ...]]]]:
-    endings = shipped_world().content.endings
-    assert endings is not None
-    row = next(e for e in endings.endings if e.kind == "everyone_else")
-    return {f.patron: [(w.beat or "", w.states) for w in f.met] for f in row.fates}
+CLAUSES = {"allright_bryony": ("bryony", {"list_bryony_tom", "list_bryony_tom_late"}),
+           "allright_lettice": ("lettice", {"list_lettice", "list_lettice_late"}),
+           "allright_kit": ("wat", {"list_wat_grows"}), "allright_maud": ("abner", {"list_abner_changing"}),
+           "allright_maud_water": ("abner", {"list_abner_water"})}
+"""Each patron's clause on the ending day and the entries on Ebba's list it reads."""
+KEPT = {"list_bryony_gran": "bryony_keep_gran", "list_bryony_cottage": "bryony_keep_cottage"}
+"""The letting-go entries no clause reads, each with the visit up its chain whose every reply is a keeping."""
 
 
-def test_every_patron_has_a_fate_and_at_least_two_visits_that_can_meet_it():
+def test_each_patron_s_clause_reads_which_entry_wrote_their_name():
     w = shipped_world()
-    patrons = {v.id for v in w.content.villagers if v.role == "patron"}
-    fates = _fates()
-    assert set(fates) == patrons
-    for patron, met in fates.items():
-        assert len({beat for beat, _ in met}) >= 2, f"{patron}'s fate rests on one visit"
-        for beat, states in met:
-            assert states and all(_meets(w, beat, r) for r in states), f"{beat} {states} is no real problem met"
-
-
-@pytest.mark.parametrize("patron", sorted(_fates()))
-def test_any_one_visit_that_can_meet_a_patron_s_fate_is_enough_and_none_leaves_it_unmet(patron: str):
-    w = shipped_world()
-    others = tuple((beat, states[0]) for p, met in _fates().items() if p != patron for beat, states in met[:1])
-    base = replace(walk(), workings=(), results=others, ledger=())
-    assert not fixed_everything(base, w), "a fate no visit has met"
-    for beat, states in _fates()[patron]:
-        met = replace(base, results=(*others, (beat, states[0])))
-        assert fixed_everything(met, w), f"{beat} {states[0]} does not meet {patron}'s fate"
-        assert not fixed_everything(replace(met, workings=((1, "keeping"),)), w), "a keeping rules it out"
-
-
-def test_each_patron_s_scene_reads_only_the_ending_since_either_visit_leaves_the_fate_met():
-    scenes = {s.id: s.when for s in shipped_world().content.scenes}
-    for scene in FATES:
+    scenes = {s.id: s.when for s in w.content.scenes}
+    for scene, (patron, entries) in CLAUSES.items():
         when = scenes[scene]
-        assert when is not None and [c.ending for c in when.conditions] == ["everyone_else"], scene
+        assert when is not None and [(c.ending, c.fate, set(c.states) if c.fate else None) for c in when.conditions] == [
+            ("everyone_else", None, None), (None, patron, entries)], scene
+    read = {e for _, es in CLAUSES.values() for e in es}
+    assert read | set(KEPT) == {e.id for f in fates(w) for e in fate_entries(w, f.patron)}
+
+
+def test_an_entry_no_clause_reads_waits_on_a_keeping_which_rules_the_ending_out():
+    w = shipped_world()
+    for visit in KEPT.values():
+        v = next(v for v in w.content.visits if v.id == visit)
+        assert v.on_outcome and all(r.works is not None for r in v.on_outcome.values()), visit
+
+
+def test_maud_s_clause_follows_the_way_abner_let_her_go():
+    w, state = shipped_world(), _in()
+    water = replace(state, learned=tuple(x for x in state.learned if x[0] != "list_abner_changing") + (
+        ("list_abner_water", 100),))
+    assert [s for s in ("allright_maud", "allright_maud_water") if comes(state, w, s)] == ["allright_maud"]
+    assert [s for s in ("allright_maud", "allright_maud_water") if comes(water, w, s)] == ["allright_maud_water"]
 
 
 def test_saltcote_reads_nan_unkept_since_every_reply_to_her_keeping_is_a_keeping():
@@ -174,7 +177,7 @@ def test_a_confession_through_the_held_coat_burns_the_coat_before_the_ending_day
     w = shipped_world()
     scene = next(s for s in w.content.scenes if s.id == "lettice_coat_burns_late")
     assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held",))
-    assert (("lettice_coat_held", ("coat_held",))) in _fates()["lettice"], "the scene reads the result the fate reads"
+    assert When("lettice_coat_burns_late", ("seen",)) in fate_routes(w, "lettice"), "the burning writes the name"
     days = {b: d.day for d in w.content.days.played for beats in d.beats.values() for b in beats}
     visit = next(v for v in w.content.visits if v.id == "lettice_coat_held")
     assert days["lettice_coat_burns_late"] > days["lettice_coat_held"] + (visit.due_in_days or 0)

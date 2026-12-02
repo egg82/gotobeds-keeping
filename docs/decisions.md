@@ -491,19 +491,25 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    ending day, since no working is done after it.
 2. **The shop**: the back room was never opened, so the save has no working.
 3. **Everyone else is all right**: no keeping, calling back or forgetting, and each patron's fate met (ruling on #270:
-   not every real problem, since each of thirteen visits was then a single point of failure). A fate is what the
-   ending's scene shows: Bryony sleeps and tells Tom no herself, Lettice has said what she did, Kit has been asked what he
-   wants, Maud is cross with Abner about the gate. It is read from results, as `fates` on the ending's row (a `when` on
-   one beat for each visit that can meet it, any one of which counts), so a later visit makes up a missed one, and a
-   releasing counts by its case's outcome. Every patron has at least two such visits, which a test on the shipped content
-   holds. That row is the one place a fate is defined, and every ending reads it the same way (ruling on #287): a scene
-   that says a patron's fate was met keys on it with a `when` on `fate` (`{"fate": "bryony", "is": ["met"]}`), never on
-   the visits, so a fate met by any of its visits reads as met everywhere and a new route is one line on the row; a test
-   refuses two scenes with the same lines that differ only in which of a fate's visits they read. Bryony's day-54 news
-   that she called the wedding off and her Spread thin wedding read her fate so. Kit's and Maud's clauses in
-   the other endings read something else, whether their keeping was released: telling Wat what Kit wants leaves Kit
-   kept, so those endings show him still nine; and the angelica draught comes only after Maud's grey hair was let out,
-   and the endings' clauses for that already show her cross with Abner about the gate. No other ending reads Lettice's fate.
+   not every real problem, since each of thirteen visits was then a single point of failure). **A fate is the patron
+   letting go, which is exactly their name written on Ebba's list** (design ruling on #270 and #287, 2026-12-01, which
+   replaced "the fate the scene shows"): any of that patron's letting-go entries meets it ("A name on Ebba's list is
+   written once, and the water mark moves"), so the ending, whose last scene writes the shopkeeper's line once all four
+   names are written, always ends with it. The bible defines the ending as "for once nobody in Mardle is holding on too
+   hard, you included". Each `fates` entry on the ending's row names a patron and, in `not_by`, any of their entries that
+   writes the name for every other reader without meeting this ending; the row copies no visit, since each entry's
+   `learned` is what can meet it. Wat's fate is Kit released and growing (`kit_grows`) only (amendment, 2026-12-01): the
+   bible's scene is "Kit has new boots and has been asked what he wants", and an ending warm for everyone else cannot
+   have Kit dead, so the easy end is his `not_by`. Being asked is not letting go: `wat_told`, `wat_kit_supper` and the
+   angelica draught are steps toward a fate and meet none. The absolute rules are unchanged. One reading answers it
+   (`engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
+   content checks all go through it, and a scene keys on a fate with a `when` on `fate` naming the entries it reads
+   (`{"fate": "abner", "is": ["list_abner_water"]}`), which holds once one of them is written; `"unmet"` holds while
+   none is. A test refuses two scenes with the same lines that differ only in which of a fate's entries they read.
+   Bryony's Spread thin wedding called off and Tom's forgetting read her fate by the two entries her day-54 news writes,
+   so they mean "she told Tom no herself" and never Gran's release. The day-54 news is two scenes, one per visit that
+   tells her (`bryony_called_it_off`, `bryony_called_it_off_late`), since each writes its own entry. Kit's and Maud's
+   clauses in the other endings read whether their keeping was released.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
@@ -662,7 +668,7 @@ sleep version opens on the shape seen from the counter at four in the morning, t
 almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
 every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
 #109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
-herself (her fate, met by either visit, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+herself (her fate read by the entries her day-54 news writes, so by either visit) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
 wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
 keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Kept at seventeen
 (`bryony_asks_seventeen` standing `bryony_kept`), she is a year older by the parish book with the face she had at the May
@@ -677,15 +683,14 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
 for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
-about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
-visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
-Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
-(`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
-Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
-holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
-on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
-told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
-that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate, or, walked to the water,
+Abner slept till it was light. Each clause reads the entry on Ebba's list that met the fate (a `when` on `fate`), so its
+lines hold whichever route came: Bryony's by her day-54 news after `bryony_tom_cough` (`bryony_told`) or the second
+chance eight days before the wedding, `bryony_tom_again` (`bryony_told_again`); Lettice's by the coat burning, at
+`lettice_coat` or, when she said what she did at `lettice_coat_held`, at her next beat (`lettice_coat_burns_late`, on
+day 31); Wat's by Kit released at `wat_kit_grow` or its make-up `wat_kit_again`; Maud's by `abner_maud_changing`
+(`maud_changing`) or `abner_maud_water` (`abner_let_go`), each with its own clause. Gran's release and letting the
+cottage go have no clause: each waits on a visit whose every reply is a keeping, which rules the ending out. Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
 church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
 the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
@@ -854,8 +859,10 @@ chance back, so none of these numbers rests on a decline.
   Abner's visits is let go.
 - **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
   for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
-  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem and is worth
-  what a real problem usually is, 2. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
+  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem, so **it is worth
+  what the visit it makes up for is worth** (ruling on #310): Bryony's two are worth 4, as her sleep tea and her told no
+  are, Wat's release of Kit again 3, the rest 2. It cannot be earned twice, since it comes only when the original was
+  missed. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
   visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
   Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
   after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
@@ -921,10 +928,10 @@ rulings on #94, 2026-12-01):
 - Abner: he walks Maud down to the water (`abner_maud_water`), or her keeping is released whole and she keeps changing
   (`abner_maud_changing`).
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
-  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, keyed on her fate, so after Bryony
-  2's real-problem result or the second chance on day 46). That last covers the hardest route, which has no keeping in it.
-- Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
-  or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
+  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off` after Bryony 2's real-problem
+  result, `bryony_called_it_off_late` after the second chance on day 46, each writing its own entry). That last covers the hardest route, which has no keeping in it.
+- Wat: Kit's keeping released whole at his third visit or its make-up on the fair's morning, once Kit is asked and
+  says yes (`wat_kit_grow`, `kit_grows`), or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).
 - The shopkeeper's line: only Everyone else is all right writes it, on the morning the causeway is empty, an entry about
   `{"list": "you"}` written in the save's own name once that morning's causeway scene is seen with all four names
@@ -1450,7 +1457,14 @@ Abner's release of her years is offered again the same way (#286): `abner_years_
 does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
 has a result `stands` reads Abner 3 as it, so Maud's later visits read the make-up; left or turned down, her years stand
 `left` or `declined` and she goes back to the water. Everyone else is all right does not ask for her years: Abner's
-fate there is met by her dropsy or her changing (#285). The simulator's branch runs steer a second chance `left` so a
+fate there is met by her changing or by the water (#310).
+
+Wat 3's release of Kit is offered again the same way (#310): `wat_kit_again`, an ask visit on the May fair's morning
+(day 89, the first played day after Wat 3 falls due), after Kit has run past in last year's boots. It comes while Wat 3
+stands lapsed or answered with the tonic or the nerves draught, never after a refusal, and re-offers asking Kit and
+releasing him whole, so Wat's fate in Everyone else is all right has a second visit. It is worth 3, what Wat 3's release
+is worth, as every make-up is worth its original. Left, Wat 3 stands `left` and Kit coughs by Michaelmas as before; turned down, Wat says so on day 120
+(`echo_wat_kit_again`); served, he answers what he paid that day. The simulator's branch runs steer a second chance `left` so a
 first missed stands missed.
 
 - **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
@@ -1572,9 +1586,9 @@ and no ending reads any of them. Herbs climb slowly toward the ceiling, one more
 Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
 design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. He comes after either route
 where Bryony tells him no herself, her answer to his cough on day 4 or to the second chance on day 46, and never after
-she married him. A `when` lists conditions that must all hold, so his waits on the one beat both routes reach: her
-day-54 scene saying she called the wedding off (`bryony_called_it_off`), which keys on her fate, and her fate is exactly
-those two results. Gran's release and letting the cottage go are not part of it, so they never bring him. Hob is the
+she married him. His `when` reads her fate by the two entries her day-54 news writes, one per route
+(`{"fate": "bryony", "is": ["list_bryony_tom", "list_bryony_tom_late"]}`), which holds once either is written. Gran's
+release and letting the cottage go meet her fate too, but write other entries, so they never bring him. Hob is the
 only holder of Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules,
 "It holds only while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released`
 records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read

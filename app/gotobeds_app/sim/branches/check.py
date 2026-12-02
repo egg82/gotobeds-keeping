@@ -5,15 +5,15 @@ after the gated beat's day. The gated beat must come to the counter while the be
 and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
-steered met through the first visit that can meet it (`fates` on Everyone else is all right's row); unmet has no aims
-of its own."""
+steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
+its own."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
-from gotobeds_app.engine.endings.fixed import fate_state, fates
+from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run
@@ -225,7 +225,7 @@ def _anchor(world: World, c: When, state: str) -> Callable[[State], str]:
         return lambda s: hold_band(s, world, reading)
     if c.fate is not None:
         patron = c.fate
-        return lambda s: fate_state(s, world, patron)
+        return lambda s: state if fate_holds(s, world, patron, (state,)) else ""
     anchor = c.beat or ""
     if _raw(world, c, state) != state:
         return lambda s: stands(s, world, anchor)
@@ -250,8 +250,10 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     if c.terms is not None:
         return terms_aims(world, c.terms, state, day)
     if c.fate is not None:
-        routes = next((f.met for f in fates(world) if f.patron == c.fate), ())
-        return aims(world, routes[0].beat or "", routes[0].states[0]) if routes and state == "met" else ()
+        meets = {e.id: e.learned for e in fate_entries(world, c.fate)}
+        learned = meets.get(state)
+        first = next((x for x in learned.conditions if x.beat is not None), None) if isinstance(learned, When) else None
+        return aims(world, first.beat or "", first.states[0]) if first is not None else ()
     return aims(world, c.beat or "", state)
 
 
