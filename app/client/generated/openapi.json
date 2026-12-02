@@ -2452,6 +2452,16 @@
           "declinable": {
             "type": "boolean",
             "title": "Declinable"
+          },
+          "blank_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlankListView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2468,7 +2478,8 @@
           "guides_make",
           "terms",
           "sealed_until",
-          "declinable"
+          "declinable",
+          "blank_list"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."

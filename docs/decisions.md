@@ -398,7 +398,9 @@ named as not checked.
 Into the marsh is built (draft lines from canon): at dawn the back door open and the fog in as far as the brewing table,
 the shop not opened; the colouring (grey long before your time, the lamp still lit, the blank labels); on the next clear
 morning a figure on the causeway where Ebba stood; and, when Ebba's list holds names (a `when` on the hold's `names`),
-the list pinned beside her notes with them on it. Its scenes are the ending row's `scenes`, which come that morning and
+the list pinned beside her notes with them on it. That scene shows the list itself beside its line, the names in the
+shopkeeper's hand as her notes show them (design ruling on #217: a count of names is not the image); the scene's
+`shows_list` asks for it, and the counter view carries the list's own fields. Its scenes are the ending row's `scenes`, which come that morning and
 nothing else that day, since the walk falls on whatever dawn follows the night the years run out, which no played day
 can name.
 

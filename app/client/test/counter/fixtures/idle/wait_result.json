@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 16,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -338,7 +338,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_net",
+   "id": "idle_sweep",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -347,7 +347,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A man down at the landing is mending a net. You can hear him swear each time the twine slips.",
+     "text": "You sweep the floor. Most of what comes up is reed, carried in on people's boots.",
      "points_at": [],
      "cue": null
     }

@@ -143,5 +143,5 @@
   {"id": "marsh_sleep", "cast": [], "lines": ["marsh_sleep_lamp"], "when": {"ending": "into_the_marsh", "is": ["sleep"]}, "source": "draft"},
   {"id": "marsh_memories", "cast": [], "lines": ["marsh_memories_labels"], "when": {"ending": "into_the_marsh", "is": ["memories"]}, "source": "draft"},
   {"id": "marsh_figure", "cast": [], "lines": ["marsh_figure_post"], "when": {"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, "source": "draft"},
-  {"id": "marsh_list", "cast": [], "lines": ["marsh_list_names"], "when": [{"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, {"hold": "names", "is": ["one", "two", "three", "four"]}], "source": "draft"}
+  {"id": "marsh_list", "cast": [], "lines": ["marsh_list_names"], "when": [{"ending": "into_the_marsh", "is": ["years", "sleep", "memories"]}, {"hold": "names", "is": ["one", "two", "three", "four"]}], "shows_list": true, "source": "draft"}
 ]

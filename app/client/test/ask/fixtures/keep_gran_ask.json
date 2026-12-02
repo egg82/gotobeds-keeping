@@ -1,5 +1,5 @@
 {
- "save_id": 29,
+ "save_id": 38,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -90,7 +90,8 @@
   "guides_make": null,
   "terms": null,
   "sealed_until": null,
-  "declinable": true
+  "declinable": true,
+  "blank_list": null
  },
  "ledger": [],
  "stock": [
