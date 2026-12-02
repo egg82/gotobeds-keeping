@@ -24,6 +24,18 @@ def progress(state: State, world: World, patron: str) -> tuple[int, int]:
     return sum(1 for e in todo if e.id in written), len(todo)
 
 
+WAY_STATES = ("unstarted", "started", "finished")
+"""How far a way has come, for a `when` on `way`: no piece written, a piece written, its finishing piece written."""
+
+
+def way_state(state: State, world: World, patron: str) -> str:
+    """Where `patron`'s way stands among `WAY_STATES`."""
+    end = finishing_piece(world, patron)
+    if end is not None and any(x == end.id for x, _ in state.learned):
+        return "finished"
+    return "started" if progress(state, world, patron)[0] > 0 else "unstarted"
+
+
 def finishing_piece(world: World, patron: str) -> Entry | None:
     """The entry marked `finishes` on `patron`'s page, or None."""
     return next((e for e in pieces(world, patron) if e.finishes), None)
