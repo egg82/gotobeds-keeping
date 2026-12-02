@@ -1,8 +1,8 @@
 // The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
 // day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours, the weather and the
 // sill's piece follow the calendar's season and weather (room/season.ts). The church door at its edge carries the water mark
-// (room/chalk.ts). On a clear morning a still figure stands at the post the server names, drawn at that post's depth so
-// the nearer fog bands drift across her; the window never says who she is.
+// (room/chalk.ts). On a clear morning a still figure stands at each post the server names, drawn at that post's depth so
+// the nearer fog bands drift across it; the window never says who it is. Figures at one post stand a sprite's width apart.
 import type { ChalkView } from '../api';
 import { el } from './dom';
 import { sprite } from './art';
@@ -16,7 +16,7 @@ import { drawDoor } from './room/chalk';
 /** What the view shows besides the hour and the sky. `labelled`: each post carries its number (the window sheet). */
 export interface Outlook {
   chalk: ChalkView | null;
-  figure: number | null;
+  figures: number[];
   labelled?: boolean;
 }
 
@@ -35,10 +35,11 @@ function band(doc: Document, depth: Depth): HTMLElement {
 function layer(doc: Document, depth: Depth, sky: Sky, outlook: Outlook): HTMLElement[] {
   const at = { b: depth.bottom, edge: depth.edge, s: depth.scale };
   const props = depth.props.map((p) => placed(sprite(doc, 'scenery', propId(p.id, sky), 'prop', 'var(--ps)'), { b: depth.bottom, dx: p.side * (depth.edge + p.out), s: depth.scale }));
-  const here = outlook.figure === depth.post;
+  const here = outlook.figures.includes(depth.post);
+  const standing = outlook.figures.filter((p) => p === depth.post).length;
   const out = [band(doc, depth), ...props, placed(sprite(doc, 'scenery', 'post', 'post', 'var(--ps)'), at)];
   if (outlook.labelled === true) out.push(placed(el(doc, 'span', here ? 'postn here' : 'postn', String(depth.post)), at));
-  if (here) out.push(placed(sprite(doc, 'scenery', 'figure', 'figure', 'var(--fs)'), at));
+  for (let n = 0; n < standing; n++) out.push(placed(sprite(doc, 'scenery', 'figure', 'figure', 'var(--fs)'), { ...at, n }));
   return out;
 }
 
@@ -59,7 +60,7 @@ export function drawView(doc: Document, hour: Hour, sky: Sky, outlook: Outlook):
   return view;
 }
 
-export function drawWindow(doc: Document, hour: Hour, sky: Sky, outlook: Outlook = { chalk: null, figure: null }): HTMLElement {
+export function drawWindow(doc: Document, hour: Hour, sky: Sky, outlook: Outlook = { chalk: null, figures: [] }): HTMLElement {
   const win = el(doc, 'div', 'win', drawView(doc, hour, sky, outlook), sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
   const sill = sillOf(sky);
   if (sill !== null) win.append(sprite(doc, 'scenery', sill, 'sill grade', 'var(--vk)'));

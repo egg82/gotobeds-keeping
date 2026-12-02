@@ -82,8 +82,8 @@ export interface Counter {
   shelves: ShelfView[];
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
   chalk: ChalkView | null;
-  /** The causeway post the window shows a still figure at, counted from the shop outward; null when it shows none. */
-  figure: number | null;
+  /** The causeway posts the window shows a still figure at, counted from the shop outward; empty when it shows none. */
+  figures: number[];
   /** Cobb, who reads that door each Thursday, and what his visits do; null when nobody comes. */
   assessor: AssessorView | null;
 }
@@ -136,7 +136,7 @@ export function counterFrom(state: StateView): Counter {
     idle: state.idle,
     shelves: state.shelves,
     chalk: state.chalk,
-    figure: state.figure,
+    figures: state.figures,
     assessor: state.assessor,
   };
 }

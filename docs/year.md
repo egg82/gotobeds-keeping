@@ -25,7 +25,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   row because they come when their condition first holds, whichever played day that is: Hob's milk going sour on the
   first name on Ebba's list (`hob_milk_sours`) and Bryony, Hob and Amos each coming in by the front once Ebba stands at
   the back step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`, on their first visit after). Once an ending is
-  fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `ebba`).
+  fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `figures`), and on the marsh walk's dawn the window draws the shopkeeper's own figure and Ebba's side by side at the third post, she having come to her nearest holder.
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer).
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,

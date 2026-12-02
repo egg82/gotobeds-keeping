@@ -4,22 +4,27 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import ENDING_KINDS, FICTIONS, PATRONS_OF_KIND, EbbaMove, EndingType, Endings
+from .model_endings import ENDING_KINDS, FICTIONS, FIGURES, PATRONS_OF_KIND, EndingType, Endings, Stand
 from .model_when import When
 from .parse_visits import when_from_data
 
 
-def _move(data: Any, where: str) -> EbbaMove | None:
-    if data is None:
-        return None
-    o = obj(data, where, ("day", "post"))
-    post = None if o["post"] is None else count(o["post"], at(where, "post"), 0)
-    return EbbaMove(count(o["day"], at(where, "day")), post)
+def _figures(data: Any, where: str) -> tuple[Stand, ...]:
+    out: list[Stand] = []
+    for i, f in enumerate(listed(data, where)):
+        here = f"{where}[{i}]"
+        o = obj(f, here, ("who", "day", "post"))
+        post = None if o["post"] is None else count(o["post"], at(here, "post"), 0)
+        day = None if o["day"] is None else count(o["day"], at(here, "day"))
+        out.append(Stand(choice(o["who"], at(here, "who"), FIGURES), day, post))
+    if len({f.who for f in out}) != len(out):
+        raise Fault(where, "bad_value")
+    return tuple(out)
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
-                                                                         "reach"))
+    o = obj(data, where, ("id", "kind", "patrons", "figures", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
+                                                                          "reach"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -38,7 +43,7 @@ def _ending(data: Any, where: str) -> EndingType:
     if len(set(fiction)) != len(fiction):
         raise Fault(at(where, "fiction"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
-                      fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")),
+                      fiction=fiction, scenes=scenes, figures=_figures(o["figures"], at(where, "figures")),
                       card=text(o["card"], at(where, "card")) if "card" in o else None,
                       when=_when(o["when"], at(where, "when"), kind) if "when" in o else None,
                       reach=_percent(o.get("reach"), at(where, "reach")))

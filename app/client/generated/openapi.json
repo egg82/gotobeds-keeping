@@ -4895,16 +4895,12 @@
               }
             ]
           },
-          "figure": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Figure"
+          "figures": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Figures"
           },
           "assessor": {
             "anyOf": [
@@ -4987,7 +4983,7 @@
           "trust",
           "costs",
           "chalk",
-          "figure",
+          "figures",
           "assessor",
           "you",
           "opening",

@@ -31,7 +31,7 @@ export class WindowSheet implements PageState {
     close.addEventListener('click', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Out of the window'), close);
     const sky = skyOf(this.counter.day);
-    const view = drawView(doc, hourOf(this.counter.slot), sky, { chalk: null, figure: this.counter.figure, labelled: true });
+    const view = drawView(doc, hourOf(this.counter.slot), sky, { chalk: null, figures: this.counter.figures, labelled: true });
     const pane = el(doc, 'div', 'wv-pane', view);
     pane.dataset['season'] = sky.season ?? '';
     pane.dataset['weather'] = sky.weather ?? '';

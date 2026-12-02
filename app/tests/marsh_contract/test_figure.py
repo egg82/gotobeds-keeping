@@ -8,7 +8,7 @@ import pytest
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import (BACK_STEP, FAR_POST, NO_CONTENT, WORKINGS_PER_POST, ContentFormatError, Days, Figure,
                                  PlayedDay, Report, Scene, Slot, State, When, World, calendar_from_data, counter,
-                                 post_on, seen_post)
+                                 post_on, seen_posts)
 from gotobeds_app.engine.content import figure_from_data
 from tests.marsh_contract.build import calendar_data
 
@@ -66,11 +66,11 @@ def test_she_moves_only_overnight_and_stops_at_the_back_step() -> None:
 
 def test_the_window_shows_her_on_a_clear_day_in_daylight_only() -> None:
     w, moved = world(), nights(3, 4)
-    assert seen_post(on(9, *moved), w) == FAR_POST - 1
-    assert seen_post(on(9, *moved, slot=Slot.AFTERNOON), w) == FAR_POST - 1
-    assert seen_post(on(9, *moved, slot=Slot.NIGHT), w) is None, "night"
-    assert seen_post(on(12, *moved), w) is None, "fog"
-    assert seen_post(on(9, *nights(*range(1, 9), 1, 2, 3, 4, 5, 6)), w) is None, "the back step is out of its sight"
+    assert seen_posts(on(9, *moved), w) == (FAR_POST - 1,)
+    assert seen_posts(on(9, *moved, slot=Slot.AFTERNOON), w) == (FAR_POST - 1,)
+    assert seen_posts(on(9, *moved, slot=Slot.NIGHT), w) == (), "night"
+    assert seen_posts(on(12, *moved), w) == (), "fog"
+    assert seen_posts(on(9, *nights(*range(1, 9), 1, 2, 3, 4, 5, 6)), w) == (), "the back step is out of its sight"
 
 
 def test_bryony_reports_a_new_post_on_a_played_day_after_its_beats() -> None:

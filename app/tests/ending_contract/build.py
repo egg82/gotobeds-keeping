@@ -11,12 +11,12 @@ from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Scene, Slot, State
 PATRONS = ("a", "b", "c", "d")
 DAY = 10
 _BARE: list[dict[str, Any]] = [
-    *({"id": f"{p}_own", "kind": "patron", "patrons": [p], "ebba": None, "source": "draft"} for p in PATRONS),
-    {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "finished": ["a", "b"], "ebba": None, "source": "draft"},
-    {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "finished": ["c"], "unfinished": ["a"], "ebba": None, "source": "draft"},
-    {"id": "shop", "kind": "shop", "patrons": [], "ebba": None, "source": "draft"},
-    {"id": "thin", "kind": "spread_thin", "patrons": [], "ebba": None, "source": "draft"},
-    {"id": "all_right", "kind": "everyone_else", "patrons": [], "ebba": None, "source": "draft"},
+    *({"id": f"{p}_own", "kind": "patron", "patrons": [p], "figures": [], "source": "draft"} for p in PATRONS),
+    {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "finished": ["a", "b"], "figures": [], "source": "draft"},
+    {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "finished": ["c"], "unfinished": ["a"], "figures": [], "source": "draft"},
+    {"id": "shop", "kind": "shop", "patrons": [], "figures": [], "source": "draft"},
+    {"id": "thin", "kind": "spread_thin", "patrons": [], "figures": [], "source": "draft"},
+    {"id": "all_right", "kind": "everyone_else", "patrons": [], "figures": [], "source": "draft"},
 ]
 ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [{**e, "card": "card"} for e in _BARE]}
 """Every ending carries the card `card`, which the world's content has as a scene; `BARE` is the same without it."""
