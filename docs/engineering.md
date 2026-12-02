@@ -44,7 +44,7 @@ the running API (`app/client/test/counter/fixtures/`), never shapes written by h
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version), strict pyright, the client's build and tests, the counter's phone layout in a headless browser (`app/client/render/`), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
+service, production's version), strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
