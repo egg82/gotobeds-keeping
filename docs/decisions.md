@@ -1237,13 +1237,19 @@ are gone from the cord on every later visit, drawn as empty sockets. The solver 
 depend on an inert one, and the ceiling counts live charms. A missed visit's subject is freed by the next releasing,
 as before, so that releasing's live charms are every unfreed subject's it frees.
 
-Maud's cord marks no charm yet, because her four visits don't fit on nine places this way. Each releasing takes off at
-least one charm of its own, and at her last visit only Maud's own charms are left. A ring of three always has the free
-beside the name, so that visit needs four (name, hold, free, root): four names, three earlier removals and three more
-make ten. A searched ten-place cord passes every check from every start, with three live charms on each visit served
-in turn and four on the last. Two numbers remain the owner's: the releasing's `MAX_PLACES` of 9, which a tenth place
-needs, and the ceiling's count for a releasing after two missed visits, which frees three subjects at once and so
-can't have fewer than six live charms (three names, two holds, a free).
+Maud's cord has ten places, each charm marked as one visit's but the feather, which every visit needs. Each
+releasing takes off at least one charm of its own, and at her last visit only Maud's own charms are left; a ring of
+three always has the free beside the name, so that visit needs four (name, hold, free, root): four names, three
+earlier removals and three more make ten, so the releasing's `MAX_PLACES` is 10 (owner, 2026-12-01, once the ten-place
+ring was rendered at 360 and 390 wide and read: every socket distinct, live charms apart from dimmed and gone ones, tap
+targets at the 44 px minimum). Round the cord from the top: the feather, then each visit's hold and name in visit
+order (the doorstep stone and the taper, the wedding ring and the gate nail, the silver ring and the hand mirror, the
+porch lantern and the ribbon), then Maud's fen grass beside the feather. Served in turn, each visit takes off its own
+hold for an hour, with three live charms and four on the last. The guided First takes off the doorstep stone; the
+lead token has no place on this cord, since silencing the feather leaves her nights unheld at the start. After two
+missed visits her years' releasing frees three subjects at once with seven live charms (three names, three holds, the
+feather), and that count is forced: each of those visits needs a name and a charm of its own to take off. It is the
+one planned row over the ceiling (below).
 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
