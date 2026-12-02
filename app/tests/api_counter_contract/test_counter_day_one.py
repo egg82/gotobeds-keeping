@@ -1,5 +1,7 @@
 """Day one's counter: Bryony's guided diagnosis in the morning, Ebba's label in the afternoon, Wilf's trade and the
 empty salt jar at night."""
+from typing import Any
+
 from gotobeds_app import engine
 
 from .play import CASE, SERVE, Maker, Play, start
@@ -91,3 +93,26 @@ def test_ending_the_morning_brings_the_afternoon_and_ebbas_label_which_guides_th
     assert (state["slot"], state["counter"]["beat"], state["counter"]["kind"]) == ("afternoon", "sleep_tea_label", "scene")
     assert (state["counter"]["who"], state["counter"]["guides_make"]) == ([], "sleep_tea")
     assert [r["id"] for r in state["recipes"]] == ["sleep_tea"]
+
+
+def test_the_guided_route_shows_no_line_twice(make_client: Maker):
+    """What the page reads along Bryony's visit, the serve, the label, the make, her return and the hand-over: a command's
+    replies, and a beat's lines each time the beat at the counter changes (the API serves them again while it stays)."""
+    play, read, at = start(make_client), list[str](), None
+
+    def take(said: list[dict[str, str]], state: dict[str, Any]) -> None:
+        nonlocal at
+        read.extend(line["id"] for line in said)
+        counter = state["counter"]
+        beat = None if counter is None else counter["beat"]
+        if counter is not None and beat != at:
+            read.extend(line["id"] for line in counter["lines"])
+        at = beat
+
+    take([], play.state().json())
+    for kind, payload in [("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}), ("end_slot", {}),
+                          ("make", {"recipe": "sleep_tea"}), ("next", {}), ("hand_over", {"visit": CASE})]:
+        sent = play.send(kind, payload).json()
+        take(sent["said"], sent["state"])
+    assert {"sleep_tea_label", "bryony_back_on_step", "bryony_takes_sleep_tea"} <= set(read)
+    assert len(read) == len(set(read))
