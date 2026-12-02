@@ -1698,6 +1698,24 @@ README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 
+## One start press, and motion that comes to rest
+
+A new game has one start press: "Open the shop" on the front page (the owner's direction, 2026-12-01, via the design
+session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
+rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
+player signs.
+The fog covers the title moment on the front page only. Behind the opening's book and lines it stands still, and nothing
+there changes from line to line.
+Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
+and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
+`app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
+layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
+and the name then shows clear at once.
+
+- **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
+  its drop shadow as a second button.
+- **Rejected:** fog that drifts forever. Even moved by `transform` alone, a full-width layer is composited every frame.
+
 ## Sound is presentation
 
 The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
