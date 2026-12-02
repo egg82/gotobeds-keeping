@@ -7,7 +7,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
 from gotobeds_app.engine.passing.beat_state import comes
-from tests.ending_contract.shipped_walk import shipped_world, walk
+from tests.ending_contract.shipped_walk import result_sets, shipped_world, walk
 
 ENDING_DAY = 284
 """Thursday 12 November."""
@@ -19,7 +19,7 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
         terms: tuple[tuple[str, str], ...] = ()) -> State:
     """The walked save with Something new fixed on it, coloured so, with `door` at the door."""
     state = walk()
-    return replace(state, ending=Reached("something_new", "patron", colouring, door, ("bryony", "abner")),
+    return replace(state, ending=Reached("something_new", "patron", colouring, door),
                    results=(*state.results, *results), terms=(*state.terms, *terms))
 
 
@@ -67,32 +67,9 @@ def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], 
     assert maud == [scene]
 
 
-def _results(visit: str) -> list[str]:
-    """Every result the shipped `visit` can record: each outcome's id, or the releasing's outcome for one that owes a
-    releasing; `"declined"`; `"none"` (lapsed, or let go untaken); and `"unmet"` when a `when` may keep it away."""
-    w = shipped_world()
-    v = next(v for v in w.content.visits if v.id == visit)
-    found = list[str]()
-    for outcome, reply in v.on_outcome.items():
-        assert reply.works is None and reply.calls is None and reply.forgets is None, f"{visit}: {outcome} unread"
-        found.append(w.releases[reply.releases].outcome if reply.releases else outcome)
-    assert found, visit
-    return [*found, "declined", "none", *(["unmet"] if v.when is not None else [])]
-
-
-def _came(visit: str, results: dict[str, str]) -> bool:
-    """The shipped `visit` comes after the earlier `results`: its `when` holds on them."""
-    v = next(v for v in shipped_world().content.visits if v.id == visit)
-    return v.when is None or all(results.get(c.beat or "", "unmet") in c.states for c in v.when.conditions)
-
-
 def _maud_results() -> list[dict[str, str]]:
     """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
-    combos = [dict[str, str]()]
-    for visit in ("abner_maud_years", "abner_maud_changing", "abner_maud_water"):
-        combos = [{**c, visit: r} for c in combos
-                  for r in ([x for x in _results(visit) if x != "unmet"] if _came(visit, c) else ["unmet"])]
-    return combos
+    return result_sets("abner_maud_years", "abner_maud_changing", "abner_maud_water")
 
 
 def _fate(results: dict[str, str]) -> str:

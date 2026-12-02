@@ -150,9 +150,13 @@ the player has to remember is a hidden note. The page only says what it showed; 
 Ebba's clue shows from day one, a seed for the mystery rather than a reward. It is a column of Saturdays with the same
 number beside each, the water mark stuck for weeks and ending the week before she went (a stuck mark means the work
 was done too hard, which is how the story bible has anyone who works too long end in the marsh). Climbing numbers
-would mean the mark moved normally. Weekdays and numbers only: the bible gives no month for her going. Its entry is
+would mean the mark moved normally. Weekdays and numbers only, no dates. Its entry is
 on her own villager page, which is open from the first morning (role `keeper`): the shopkeeper arrives knowing whose
 shop this was. Every other villager's page still shows on meeting.
+
+**Ebba walked out on 9 March** (fixed by Everyone else is all right's empty causeway, ruling on #110), before
+the game opens; content that dates her going cites this. Her clue's last Saturday is the one before it, and the last
+entries in her ledger fall before it too.
 
 - **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
   save's log for no reader.
@@ -387,7 +391,13 @@ conditions, so each thing the endings must react to is already readable:
   count's `agnes` child stands;
 - Abner's day-276 offers turned down: his last visit has no played day after it but the ending's, so the ending
   morning carries their echoes, `echo_abner_maud_changing` and `echo_abner_maud_water`, keyed on `declined` (#87), and
-  they come whichever ending plays.
+  they come whichever ending plays;
+- which patrons' ways were started, for Spread thin's last week, through a `when` on `way`
+  (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
+  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
+- where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
+  (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
+  and `State.released`, `back_room/wall.py`). Scenes only, as for `way`.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
@@ -472,6 +482,30 @@ the kettle boils. What it reads, each through a `when`: Lettice's own forgetting
 (`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave. Smallest calls (draft): the cups at the ending day's closing, and
 the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
 played day between 284 and 327 would stop Honest prices' skip short of Christmas.
+
+Spread thin is built, as a last week at the counter (story bible, Story tab, "Spread thin"). It has to read as the
+honest result of spreading yourself thin, never a punishment, so every patron who comes in was partly helped and says
+what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
+the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
+have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
+(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
+at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
+(a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
+Day, because the calendar's fog leaves no clear morning between late October and March, and the colouring follows: the
+sleep version opens on the shape seen from the counter at four in the morning, the light one closes on next year's
+almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
+every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
+#109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
+herself (`bryony_told`, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
+keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Wat's line on Mother Sedge's
+keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
+any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
+for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
+prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
+her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
+walking in her sleep. Ebba's figure moves to the first post on day 429 (`ebba` on the ending).
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
@@ -781,9 +815,10 @@ ending day or past the furthest post. What each ending states, from its scenes:
 | Sent home | 337 | off the causeway | the woman who knows every jar comes in the front door |
 | Everyone else is all right | 401 | off the causeway | the causeway is empty to the last post |
 | Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
+| Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |
 | The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
 | Into the marsh | none | where the gauge left her | the figure "past the third post" is read as the shopkeeper, not her (draft) |
-| Spread thin, the three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
+| The three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
 
 A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
 the difference between dawn and dusk on day 284.

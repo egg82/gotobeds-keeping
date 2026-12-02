@@ -184,7 +184,7 @@ The content's `grimoire` holds the tags ingredients carry and the entries writte
 `State.learned` with the day, once and for good; `Make` records each ingredient it uses up on `State.used` and each
 recipe it is committed for on `State.tried`; `FindClue(shelf)` a shelf's clue on `State.clues` (`counter/clue.py`); and
 `tags_known(state, ingredient)` says whether its tags are known (`standing/known.py`). A way's page is the entries about a
-patron's way (`way_patrons`, `pieces`); `progress(state, world, patron)` counts its pieces written, and `reach(state, world,
+patron's way (`way_patrons`, `pieces`); `progress` counts its pieces written, `way_state` reads `WAY_STATES`, and `reach(state, world,
 patron) -> Reach | None` says whether it is finished, can still be, and its last chance (`standing/ways.py`), naming only a visit `on_calendar`; `can_finish` is the same without it.
 Ebba's list (`standing/blank_list.py`): `list_names(state, world) -> tuple[ListName, ...]` the names written on it, one per patron
 in the order written, each by the grimoire entry `about` that patron's line written first; `list_lines(world)` its lines, the
@@ -234,13 +234,13 @@ from .back_room.release import ReleaseWork, release_work
 from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
-from .back_room.wall import SLACK_DAYS, holds_through, is_due
+from .back_room.wall import RING_STATES, SLACK_DAYS, holds_through, is_due, ring_state
 from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, takes_last_years, walk_day, years_spent
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
-from .standing.pages import finishing_piece, pieces, progress, way_patrons
+from .standing.pages import WAY_STATES, finishing_piece, pieces, progress, way_patrons, way_state
 from .standing.ways import Reach, can_finish, on_calendar, reach
 from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
@@ -283,12 +283,12 @@ __all__ = [
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "Opening", "Page", "book_from_data", "met", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through",
+    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "RING_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Tag", "Used", "grimoire_from_data", "tags_known",
-    "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons",
+    "Reach", "can_finish", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
