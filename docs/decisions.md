@@ -924,11 +924,19 @@ the marsh cannot come after another ending. On any day after the one the ending 
 simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
 carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim/scenes/endings.py`). The search tries
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
-way's patron served for trust, and a leaning in what it pays. A scene no run brings fails the job. The pull request's
+way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
+its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
+each visit that offers it), any ring it waits on lapsed left unrenewed, and the leaning toward the one colouring it
+waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
+which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
+stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
+route on file with the back room never opened. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
 CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json` under #381. The list may only shrink: a held scene that
-comes fails too.
+yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
+the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
+reading counts, and Lettice's two boy scenes there (#389), since her started way and the boy's result make her trust
+close by day 35, so her cups scene finishes her way. The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
