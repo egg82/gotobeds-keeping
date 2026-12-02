@@ -49,6 +49,13 @@ def print_floor(floor: Floor) -> None:
               held=floor.held or "-", violations=len(floor.failures))
 
 
+def print_shop(seed: int, failures: tuple[Failure, ...]) -> None:
+    """The shut-door run of one seed (`branches/shop.py`): a violation for each way it did not reach The shop."""
+    logs.info(LOG, "sim.shop", seed=seed, violations=len(failures))
+    for failure in failures:
+        print_failure(failure)
+
+
 def print_reach(measured: Measured, world: World) -> None:
     """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure."""
     reach, policy = measured.reach, measured.policy

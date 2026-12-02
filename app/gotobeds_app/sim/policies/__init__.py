@@ -11,7 +11,8 @@ policy: {"name": text,
          "serves"?: "trust" (the row's patrons' visits served for the most trust) or "real_problems" (each patron's real
                     problem met by an outcome that owes no keeping, calling back or forgetting),
          "miss"?: chance 0..1 (an aimed visit slips and is let go), "neglect"?: chance 0..1 (a visit it does not aim at is
-         let go), "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
+         let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case),
+         "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
          waiting), "light"?: true (the endings' `light_reach` is held against its runs),
          "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims}
 ```

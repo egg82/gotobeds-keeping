@@ -664,13 +664,20 @@ blend the invariant runs. It plays five named policies, each with seeded noise
   served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
   then. The aimed ending is the row its target sits on.
 - **the careful counter player**: meets each patron's real problem with a remedy or a releasing, never a keeping, a
-  calling back or a forgetting. Its target is Everyone else is all right, and the light version's.
+  calling back or a forgetting. Its target is Everyone else is all right, and the light version's. It diagnoses as a
+  person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate
+  `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
+  seeded.
 - **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
   targets. They show what the game does to a player who does not aim.
 
 The targets are placeholders under #64, for tuning to move: a patron's ending about 60, a mix about 30, Everyone else is
-all right and the light version about 10. The shop carries no target, since no policy aims at it. Into the marsh and
-Spread thin are `exempt` and print reach with none. The readout is never a failure (owner refinement on #253), its runs
+all right and the light version about 10. The shop carries no target and no policy aims at it: a player who never opens the back
+room reaches it every time, so a policy's reach would measure nothing. It is an invariant instead (design ruling on #289):
+one seeded run that never opens the back room (no threading, keeping, releasing, calling back or forgetting) must reach
+the shop, which fails when content ever forces a working (`app/gotobeds_app/sim/branches/shop.py`, in the nightly
+simulator's seeded runs). Its reach prints under every policy as a readout. Into the marsh and Spread thin are `exempt`
+and print reach with none. The readout is never a failure (owner refinement on #253), its runs
 still check every invariant, and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
 target disagree, the content moves, never the floor.
 
