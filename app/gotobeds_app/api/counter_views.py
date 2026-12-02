@@ -47,16 +47,16 @@ class PickView(BaseModel):
 
 
 class OwingView(BaseModel):
-    """What the shop owes someone at the counter, and whether it may be handed over now."""
+    """What the shop owes someone at the counter, and where it stands."""
 
     visit: str
-    """The commission's visit id: what a `hand_over` command names as `visit`."""
+    """The commission's visit id: what a `set_aside` command names as `visit`."""
     remedy: CounterRemedyView
-    handable: bool
-    """A `hand_over` command naming `visit` would be accepted now: the remedy is in stock."""
-    leavable: bool
-    """Letting them go without it is offered: False while the hand-over is the guided First's, which is the only live
-    action."""
+    set_aside: bool
+    """One is set aside for them: they take it as this beat goes (`next`), with nothing to press."""
+    asidable: bool
+    """A `set_aside` command naming `visit` would be accepted now: none is set aside and the shelf holds one. The wall
+    note offers it; letting them go without it is the counter's choice."""
 
 
 class CounterView(BaseModel):
@@ -105,6 +105,13 @@ class CounterView(BaseModel):
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
 
 
+class CallBackView(BaseModel):
+    """The front-room slot a villager calls back in."""
+
+    day: DayView
+    slot: Literal["morning", "afternoon"]
+
+
 class LedgerView(BaseModel):
     """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
     is listed once an ending is fixed."""
@@ -124,8 +131,13 @@ class LedgerView(BaseModel):
     forgets: str | None
     """The forgetting promised at its diagnosis (a forgetting case id), done by `burn` at night; None otherwise. With
     `owes`, `works`, `releases` and `calls` also None, the commission is undiagnosed (servable)."""
-    handable: bool
-    """A `hand_over` command naming `visit` would be accepted now: it is owed and the remedy is in stock."""
+    set_aside: bool
+    """One of `owes` is set aside for it: its villager calls back for it at `calls_back`, and it no longer lapses."""
+    asidable: bool
+    """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
+    calls_back: CallBackView | None
+    """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
+    return in); None unless `set_aside`."""
     terms: list[TermView]
     """What may still be asked for its night work, each taken by a `terms` command, when it was promised from the wall:
     empty unless its terms are being asked (until the slot ends), and while its visit is at the counter, which offers
@@ -170,9 +182,8 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
         if entry.visit == beat or visits[entry.visit].villager not in who or owed is None or owed.owes is None:
             continue
         remedy = next(r for r in world.content.remedies if r.id == owed.owes)
-        handable = _accepted(state, engine.HandOver(entry.visit), world)
-        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), handable=handable,
-                         leavable=not (handable and visits[entry.visit].guided))
+        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), set_aside=entry.set_aside,
+                         asidable=_accepted(state, engine.SetAside(entry.visit), world))
     return None
 
 
@@ -237,9 +248,13 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     entry = next((o for o in state.ledger if o.visit == visit_id), None)
     works, releases, calls, forgets = ((None, None, None, None) if entry is None
                                        else (entry.works, entry.releases, entry.calls, entry.forgets))
+    aside = entry is not None and entry.set_aside
+    back = engine.calls_back(state, world, visit_id) if aside else None
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
-                      handable=owes is not None and _accepted(state, engine.HandOver(visit_id), world),
+                      set_aside=aside, asidable=owes is not None and _accepted(state, engine.SetAside(visit_id), world),
+                      calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
+                                                                        slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
                       declinable=_accepted(state, engine.Decline(visit_id), world))

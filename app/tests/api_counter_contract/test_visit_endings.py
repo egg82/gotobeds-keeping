@@ -1,5 +1,5 @@
-"""Bryony's first visit ends with her going, on the promised path and at the hand-over, and the tea comes back on day
-four as her having slept (docs/decisions.md, "Every visit ends with the visitor going")."""
+"""Bryony's first visit ends with her going, on the promised path and as she calls back for the tea, and the tea comes
+back on day four as her having slept (docs/decisions.md, "Every visit ends with the visitor going")."""
 from typing import Any
 
 import pytest
@@ -16,18 +16,17 @@ BACK = "bryony_back_for_tea"
 
 
 def _to_tea(world: engine.World, stop: str):
-    """A step that serves the sleep tea, makes it when it can, hands it over once she is back for it and lets every
-    other beat or slot go, stopping once `stop` is at the counter."""
+    """A step that serves the sleep tea, makes it for her when it can and lets every other beat or slot go (her return
+    for it among them), stopping once `stop` is at the counter."""
     def step(state: engine.State) -> engine.Command | None:
         here = engine.counter(state, world)
         if here == stop:
             return None
         if here == CASE:
             return engine.Serve(CASE, "bryony_sleepless", "sleep_tea")
-        if state.held("sleep_tea") == 0 and any(r.id == "sleep_tea" for r in engine.makeable(state, world)):
-            return engine.Make("sleep_tea")
-        if here == BACK and engine.owed(state, CASE) is not None:
-            return engine.HandOver(CASE)
+        owed = engine.owed(state, CASE)
+        if owed is not None and not owed.set_aside and any(r.id == "sleep_tea" for r in engine.makeable(state, world)):
+            return engine.Make("sleep_tea", CASE)
         return engine.Next() if here is not None else engine.EndSlot()
     return step
 
@@ -40,10 +39,10 @@ def _seeded(make_client: Maker, stop: str) -> Save:
     return save
 
 
-def test_handing_the_tea_over_on_the_step_shows_her_go_and_ends_her_waiting(make_client: Maker):
+def test_her_return_for_the_tea_shows_her_take_it_and_go_and_ends_her_waiting(make_client: Maker):
     save = _seeded(make_client, BACK)
     assert save.state()["counter"]["beat"] == BACK
-    handed = save.send("hand_over", {"visit": CASE}).json()
+    handed = save.send("next").json()
     assert [s["id"] for s in handed["said"]] == ["bryony_takes_sleep_tea", "bryony_goes_served"]
     assert handed["state"]["counter"] is None and handed["state"]["ledger"] == []
 

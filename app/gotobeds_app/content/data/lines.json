@@ -105,7 +105,7 @@
   {"id": "rumour_wat_asking", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "Wat Fenner has been up and down the village asking after Mother Sedge in Coldhythe. It's his boy he's worried for."},
   {"id": "sleep_tea_label", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba wrote the label on the valerian jar, back when she kept this shop with you."},
   {"id": "sleep_tea_recipe", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It says one root, steeped well, for anyone who can't sleep."},
-  {"id": "bryony_back_on_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is back on the step as the lamps go on, waiting for the tea."},
+  {"id": "bryony_back_on_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is back on the step, waiting for her sleep tea."},
   {"id": "salt_jar_empty", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Wilf watches you lift the lid of the salt jar. There's nothing in it but a grey crust at the bottom."},
   {"id": "want_salt_for_eels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You need salt for the eels."},
   {"id": "bryony_slept", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "I slept right through till the cock crowed. Gran says I'm less of a misery already."},
@@ -496,7 +496,7 @@
   {"id": "josiah_cough_fog", "speaker": "josiah", "mood": "neutral", "source": "draft", "spans": [{"text": "It's "}, {"text": "worse when the fog is down", "points_at": [{"kind": "feature", "id": "worse_in_fog"}]}, {"text": ". Down by the river this morning I could hardly get a word out."}]},
   {"id": "josiah_cough_chest", "speaker": "josiah", "mood": "worried", "source": "draft", "spans": [{"text": "And at night it "}, {"text": "rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": " like a loose wheel on the causeway planks."}]},
   {"id": "josiah_cough_sister", "speaker": "josiah", "mood": "sheepish", "source": "draft", "spans": [{"text": "My sister says it's "}, {"text": "a cold coming on", "points_at": [{"kind": "condition", "id": "cold_coming"}]}, {"text": " and I should stay in bed for a day. With the cart to drive?"}]},
-  {"id": "josiah_syrup_promised", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Then make it up, and I'll call for it on Friday, when the cart comes through again."},
+  {"id": "josiah_syrup_promised", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Then make it up. I'll call back for it before I take the cart out."},
   {"id": "josiah_takes_syrup", "speaker": "josiah", "mood": "glad", "source": "draft", "spans": [{"text": "It goes down warm all the way. Ebba never gave me anything like it. Thank you, "}, {"text": "friend", "you": "address"}, {"text": "."}]},
   {"id": "josiah_takes_honey", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Honey in hot water it is, then, the same as ever. I'll see how I am by Friday."},
   {"id": "josiah_takes_tea", "speaker": "josiah", "mood": "cross", "source": "draft", "text": "Sleep tea, and then drive the cart? I'd be in the ditch by the second milestone."},
@@ -1070,5 +1070,10 @@
   ]},
   {"id": "exit_declined_takes", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They", "fills": "visitor"}, {"text": " takes your no and goes, and "}, {"text": "the door bangs shut", "cue": "door"}, {"text": "."}
-  ]}
+  ]},
+  {"id": "abner_back_for_angelica", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner is back for the angelica draught. He holds his cap in both hands while he waits."},
+  {"id": "wat_back_for_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes back in for the sleep tea, and he doesn't sit down."},
+  {"id": "lettice_back_for_boy_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice is back for her boy's sleep tea, her shawl still damp from the causeway."},
+  {"id": "josiah_back_for_syrup", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah puts his head round the door for the fog syrup. The cart is waiting outside."},
+  {"id": "lettice_back_for_jory_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice comes in for the stranger's sleep tea. She keeps glancing back at the door."}
 ]

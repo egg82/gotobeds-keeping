@@ -2,7 +2,7 @@
 
 from ... import engine
 from ..line_views import LineView, line_view
-from .exits import exit_of
+from .exits import exit_of, handed
 
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
@@ -17,7 +17,7 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
 def _said(before: engine.State, after: engine.State, command: engine.Command,
           world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
-    the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
+    the visit or of a `hand_over`, or of each remedy set aside that a `next` saw taken (`handed`), or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `serve` that leaves
     the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
@@ -37,6 +37,9 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
         recipe = next(r for r in world.content.recipes if r.id == command.recipe)
         line = recipe.unchanged if engine.stopped(world, recipe) else None
         return ([line_view(world.content, line, after)] if line is not None else []), None
+    if isinstance(command, engine.Next):
+        replies = [next(v for v in world.content.visits if v.id == o.visit).on_outcome[o.outcome or ""] for o in handed(before, after)]
+        return [line_view(world.content, r.line, after) for r in replies], (replies[-1].meets if replies else None)
     if not isinstance(command, engine.Serve | engine.HandOver):
         return [], None
     visit = next(v for v in world.content.visits if v.id == command.visit)

@@ -61,7 +61,7 @@ def _make(state: State, command: Make, world: World) -> tuple[State | None, list
         return None, [] if shown is None else [Violation(MAKE_SHOWN, f"{command.recipe}: listed, refused as {refused.reason}")]
     if shown is None:
         return after, [Violation(MAKE_SHOWN, f"{command.recipe}: not listed, accepted")]
-    return after, check_make(state, after, shown, world)
+    return after, check_make(state, after, shown, world, command.aside)
 
 
 def attempt(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:

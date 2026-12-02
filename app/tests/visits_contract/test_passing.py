@@ -3,7 +3,7 @@ from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.engine import (
-    EndSlot, Next, Open, Serve, Slot, Trade, WaitFor, World, apply, content_from_data, counter, preview_end_slot, slot_done,
+    EndSlot, Next, Open, Serve, SetAside, Slot, Trade, WaitFor, World, apply, content_from_data, counter, preview_end_slot, slot_done,
 )
 
 from tests.visits_contract import build as b
@@ -45,15 +45,12 @@ def test_something_owed_to_make_or_hand_over_keeps_a_slot_and_making_ahead_does_
     assert apply(owed, EndSlot(), unmade).slot is Slot.AFTERNOON
 
 
-def test_a_held_remedy_holds_the_slot_only_while_no_return_of_its_villager_is_to_come() -> None:
-    back = s.world(((1, b.day_of(["d_three"], ["s_one"])), (9, b.day_of(["s_two"]))))  # Wilf comes back in the afternoon
-    served = apply(b.start(back), Serve("d_three", "c1", "r1"), back)  # owes tea, and nine are held
-    assert counter(served, back) is None and slot_done(served, back), "the return hands it over: the morning is done"
-    gone = s.world(((1, b.day_of(["d_three", "s_one"])), (9, b.day_of(["s_two"]))))  # his scene is this morning's
-    came = apply(apply(b.start(gone), Serve("d_three", "c1", "r1"), gone), Next(), gone)
-    assert counter(came, gone) is None and not slot_done(came, gone), "his return already came: the tea holds the slot"
-    late = s.world(((1, b.day_of(["d_three"])), (9, b.day_of(["s_one"]))))  # he comes again only after the due day
-    assert not slot_done(apply(b.start(late), Serve("d_three", "c1", "r1"), late), late)
+def test_a_held_remedy_holds_the_slot_until_one_is_set_aside_for_it() -> None:
+    w = s.world(((1, b.day_of(["d_three"], ["s_one"])), (9, b.day_of(["s_two"]))))
+    served = apply(b.start(w), Serve("d_three", "c1", "r1"), w)  # owes tea, and nine are held
+    assert counter(served, w) is None and not slot_done(served, w), "a jar on the shelf could be set aside: the slot holds"
+    aside = apply(served, SetAside("d_three"), w)
+    assert slot_done(aside, w), "set aside, the tea holds nothing: Wilf's return hands it over"
 
 
 def test_an_open_commission_keeps_the_slots_and_a_morning_with_one_is_entered() -> None:

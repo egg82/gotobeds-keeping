@@ -40,24 +40,30 @@ def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: M
     assert result["state"]["counter"]["beat"] == "sleep_tea_label" and result["state"]["ledger"] == []
 
 
-def test_the_sleep_tea_is_promised_at_the_counter_made_under_the_label_and_handed_over(make_client: Maker):
+def test_the_sleep_tea_is_promised_at_the_counter_made_for_her_under_the_label_and_taken_when_she_calls_back(make_client: Maker):
     play = start(make_client)
     promised = play.send("serve", {"visit": CASE, "condition": TREATS["sleep_tea"], "remedy": "sleep_tea"}).json()
     said = [(s["id"], s["speaker"]["kind"]) for s in promised["said"]]
     assert said == [("bryony_promised_sleep_tea", "villager"), ("you_tell_bryony_tea", "shop"),
                     ("bryony_caught_out", "villager"), (GOES["owed"], "shop")] and promised["meets"] is None
     (owed,) = promised["state"]["ledger"]
-    assert (owed["visit"], owed["owes"], owed["handable"]) == (CASE, {"id": "sleep_tea", "name": "Sleep tea"}, False)
+    assert (owed["visit"], owed["owes"], owed["set_aside"], owed["asidable"]) == (CASE, {"id": "sleep_tea", "name": "Sleep tea"}, False, False)
     assert promised["state"]["counter"]["beat"] == "sleep_tea_label"
-    refused(play, "hand_over", {"visit": CASE}, "not_in_stock")
-    made = play.send("make", {"recipe": "sleep_tea"}).json()
-    assert (made["said"], made["meets"]) == ([], None) and made["state"]["ledger"][0]["handable"] is True
-    handed = play.send("hand_over", {"visit": CASE}).json()
+    refused(play, "set_aside", {"visit": CASE}, "not_in_stock")
+    made = play.send("make", {"recipe": "sleep_tea", "aside": CASE}).json()
+    (aside,) = made["state"]["ledger"]
+    assert (made["said"], made["meets"]) == ([], None) and (aside["set_aside"], aside["asidable"]) == (True, False)
+    assert (aside["calls_back"]["day"]["day"], aside["calls_back"]["slot"]) == (1, "afternoon")
+    assert made["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING] - 2
+    refused(play, "set_aside", {"visit": CASE}, "already_set_aside")
+    play.send("next")
+    back = play.send("end_slot").json()
+    assert back["state"]["counter"]["beat"] == "bryony_back_for_tea"
+    handed = play.send("next").json()
     line, meets = SAID_FOR["sleep_tea"]
     assert ([said["id"] for said in handed["said"]], handed["meets"]) == ([line, GOES["served"]], meets)
-    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING] - 2
-    assert handed["state"]["ledger"] == []
-    refused(play, "hand_over", {"visit": CASE}, "not_owed")
+    assert handed["state"]["ledger"] == [] and handed["state"]["counter"] is None
+    refused(play, "set_aside", {"visit": CASE}, "not_owed")
 
 
 def at_wilf(make_client: Maker) -> Play:

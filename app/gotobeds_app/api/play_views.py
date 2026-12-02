@@ -160,13 +160,15 @@ class CommandResult(BaseModel):
     """The days the command passed, as `WaitPreviewView.days` for a `wait_for` and `EndSlotPreviewView.skipped` for an
     `end_slot` that skips days; empty otherwise."""
     said: list[LineView]
-    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line, a
+    """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line,
+    the reply line of each remedy set aside that a `next` saw its villager take (then their exit), a
     `terms`'s answer from the patron, a `make`
     stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
-    """What the work that concluded a visit met (a `serve`, `hand_over`, `thread`, `unthread` or `call_back`): "real_problem", "request" or
+    """What the work that concluded a visit met (a `serve`, `hand_over`, `thread`, `unthread` or `call_back`, or a `next`
+    that saw a remedy set aside taken): "real_problem", "request" or
     "neither"; None for any other command."""
 
 

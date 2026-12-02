@@ -1,27 +1,21 @@
 """Handing an owed visit its counter remedy: `HandOver(visit)`, whose rules are in `visits.py`."""
 
-from dataclasses import replace
-
 from ..commands import HandOver
 from ..errors import Refused
 from ..state import State
 from ..stock import take
 from ..world import World
 from .order import behind, counter
-from .visits import concluded, go, owed, visit_of
+from .visits import give, go, owed, visit_of
 
 
 def hand_over(state: State, world: World, command: HandOver) -> State:
     entry = owed(state, command.visit)
     if entry is None or entry.owes is None or entry.outcome is None:
         raise Refused("not_owed")
-    after = take(state, ((entry.owes, 1),))
-    after = replace(after, results=(*after.results, (entry.visit, entry.outcome)),
-                    ledger=tuple(o for o in state.ledger if o is not entry))
+    after = give(state if entry.set_aside else take(state, ((entry.owes, 1),)), world, entry)
     visit = visit_of(world, entry.visit)
-    if visit is None:
-        return after
-    return _came_for_it(state, concluded(after, world, visit, visit.on_outcome[entry.outcome]), world, visit.villager)
+    return after if visit is None else _came_for_it(state, after, world, visit.villager)
 
 
 def _came_for_it(state: State, after: State, world: World, villager: str) -> State:

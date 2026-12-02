@@ -2,14 +2,15 @@
 kept, so the answer at the third visit is releasing him, and he goes to the May fair growing; kept, he coughs again by
 the fourth, and Wat goes away with Saltcote, which the endings read off the visit's result, or with an easy end, letting
 him go; and a Wat who trusts the shop teaches the calling back, its guided First, where one who doesn't sends word by
-Josiah, or, if his trust is close by his fourth visit's day, offers it then (the second chance, #268). Each test starts
-from a state on the visit's day, since walking there costs the whole spring."""
+Josiah, or, if his trust is close by his fourth visit's day, offers it that afternoon (the second chance, #268), after he
+has called back for the sleep tea an easy end set aside for him. Each test starts from a state on the visit's day,
+since walking there costs the whole spring."""
 from dataclasses import replace
 
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, When, apply,
+    SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, SetAside, Slot, State, Terms, Unthread, When, apply,
     call_work, counter, holds, release_work, when_of,
 )
 from gotobeds_app.content.unthreadings import hanging
@@ -26,6 +27,10 @@ VISITS = {v.id: v for v in LIB.content.visits}
 
 def morning(day: int, **fields: object) -> State:
     return replace(State(seed=1, day=day, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0), **fields)
+
+
+def noon(day: int, **fields: object) -> State:
+    return replace(morning(day, **fields), slot=Slot.AFTERNOON)
 
 
 def beats_at_counter(state: State) -> list[str]:
@@ -126,7 +131,7 @@ def way_open(state: State) -> bool:
 
 def test_a_wat_who_was_not_close_on_day_150_but_is_by_his_fourth_visit_teaches_then() -> None:
     assert beats_at_counter(morning(150, trust=(("wat", 2),))) == ["josiah_wat_coldhythe"]
-    state = morning(246, trust=(("wat", 3),))
+    state = noon(246, trust=(("wat", 3),))
     assert beats_at_counter(state) == [AGAIN]
     state = apply(state, Choose(AGAIN, "wat_teaches"), WORLD)
     assert [o.calls for o in state.ledger] == ["wat_browband"] and "wat_way_taught" in dict(state.learned)
@@ -140,27 +145,31 @@ def test_a_wat_who_was_not_close_on_day_150_but_is_by_his_fourth_visit_teaches_t
 
 def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes() -> None:
     for wat in (2, -1):
-        assert beats_at_counter(morning(246, trust=(("wat", wat),))) == []
+        assert beats_at_counter(noon(246, trust=(("wat", wat),))) == []
         assert not way_open(morning(247, trust=(("wat", wat),)))
 
 
-def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_his_trust_to_close() -> None:
+def test_the_way_stays_open_while_his_return_for_the_tea_can_still_bring_his_trust_to_close() -> None:
     start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")
-    handed = apply(owed, HandOver("wat_kit_cough"), WORLD)
-    assert counter(handed, WORLD) == AGAIN
-    assert way_open(start) and way_open(owed)
+    aside = apply(owed, SetAside("wat_kit_cough"), WORLD)
+    back = apply(aside, EndSlot(), WORLD)
+    assert counter(back, WORLD) == "wat_back_for_tea" and counter(apply(back, Next(), WORLD), WORLD) == AGAIN
+    assert way_open(start) and way_open(owed) and way_open(aside)
 
 
-def test_handing_over_the_sleep_tea_during_ebbas_report_brings_his_offer_after_it_and_the_report_once() -> None:
+def test_setting_the_tea_aside_during_ebbas_report_leaves_it_there_and_brings_his_return_then_his_offer_after_noon() -> None:
     reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (46, "keeping"), (125, "releasing"),
                 (176, "releasing"), (240, "keeping"))  # the seed 1 run's workings: her fifth post's report is due
     start = morning(246, trust=(("bryony", 4),), results=(("wat_kit_grow", "wat_tonic"),), workings=reported,
                     wall=(KIT,), stock=(("sleep_tea", 1),))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")
     assert counter(owed, WORLD) == "ebba_post_5"
-    handed = apply(owed, HandOver("wat_kit_cough"), WORLD)
-    assert beats_at_counter(handed) == ["ebba_post_5", AGAIN, "ebba_gauge"]
+    aside = apply(owed, SetAside("wat_kit_cough"), WORLD)
+    assert beats_at_counter(aside) == ["ebba_post_5", "ebba_gauge"]
+    while counter(aside, WORLD) is not None:
+        aside = apply(aside, Next(), WORLD)
+    assert beats_at_counter(apply(aside, EndSlot(), WORLD)) == ["wat_back_for_tea", AGAIN]
 
 
 def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due_day() -> None:
@@ -171,24 +180,24 @@ def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due
     assert [o.visit for o in kept_back.ledger] == ["wat_kit_cough"] and not way_open(kept_back)
 
 
-def test_the_last_chance_ends_with_that_morning_not_the_day() -> None:
+def test_the_last_chance_ends_with_that_day_since_his_offer_comes_in_its_afternoon() -> None:
     start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
     shown = reach(start, WORLD, "wat")
-    assert shown is not None and (shown.by, shown.slot) == (246, Slot.MORNING)
+    assert shown is not None and (shown.by, shown.slot) == (246, None)
 
 
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
-    assert beats_at_counter(morning(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
+    assert beats_at_counter(noon(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
 
 
 def test_it_comes_only_while_the_first_offer_was_never_taken_or_turned_down() -> None:
     for result, comes in (("left", True), ("declined", False), ("none", False), ("browband_called", False)):
-        state = morning(246, trust=(("wat", 3),), results=((FIRST, result),))
+        state = noon(246, trust=(("wat", 3),), results=((FIRST, result),))
         assert (beats_at_counter(state) == [AGAIN]) == comes, result
 
 
 def test_the_late_first_lapses_and_stays_on_the_night_listing_through_day_255() -> None:
-    state = apply(morning(246, trust=(("wat", 3),)), Choose(AGAIN, "wat_teaches"), WORLD)
+    state = apply(noon(246, trust=(("wat", 3),)), Choose(AGAIN, "wat_teaches"), WORLD)
     while state.day < 250:
         state = apply(state, Next() if counter(state, WORLD) else EndSlot(), WORLD)
     assert state.ledger == () and dict(state.results)[AGAIN] == "none"

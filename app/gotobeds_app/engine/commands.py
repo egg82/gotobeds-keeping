@@ -11,8 +11,12 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
-    Make(recipe)  ("make", {"recipe": str}): make a known remedy at the front counter from stock (`make.py`).
-    HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy from stock (`counter/visits.py`).
+    Make(recipe, aside)  ("make", {"recipe": str} or {"recipe": str, "aside": str}): make a known remedy at the front
+                 counter from stock (`make.py`), setting it aside for the owed commission `aside` names, if any.
+    SetAside(visit)  ("set_aside", {"visit": str}): set one of the remedy an owed commission is owed aside for it from
+                 stock (`counter/aside.py`).
+    HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy (`counter/visits.py`). Never sent
+                 by the page: the villager's return commits it (`counter/aside.py`); kept so logs that hold it replay.
     Name(name, gender)  ("name", {"name": str, "gender": str}): the player's own name and gender, the save's first
                  command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
@@ -86,6 +90,12 @@ class Trade:
 @dataclass(frozen=True)
 class Make:
     recipe: str
+    aside: str | None = None
+
+
+@dataclass(frozen=True)
+class SetAside:
+    visit: str
 
 
 @dataclass(frozen=True)
@@ -158,7 +168,7 @@ class FindClue:
     shelf: str
 
 
-type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | HandOver | Thread | Renew | Name | Choose | Source
+type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
                 | Unthread | StayUp | Terms | CallBack | Burn | FindClue)
 type Payload = dict[str, object]
 
@@ -179,8 +189,10 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "serve", {"visit": visit, "condition": condition, "remedy": remedy}
         case Trade(visit=visit):
             return "trade", {"visit": visit}
-        case Make(recipe=recipe):
-            return "make", {"recipe": recipe}
+        case Make(recipe=recipe, aside=aside):
+            return "make", {"recipe": recipe} if aside is None else {"recipe": recipe, "aside": aside}
+        case SetAside(visit=visit):
+            return "set_aside", {"visit": visit}
         case HandOver(visit=visit):
             return "hand_over", {"visit": visit}
         case Thread(visit=visit, charms=charms):
@@ -249,6 +261,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
               lambda p: Serve(_str(p, "visit"), _str(p, "condition"), _str(p, "remedy"))),
     "trade": (frozenset({"visit"}), lambda p: Trade(_str(p, "visit"))),
     "make": (frozenset({"recipe"}), lambda p: Make(_str(p, "recipe"))),
+    "set_aside": (frozenset({"visit"}), lambda p: SetAside(_str(p, "visit"))),
     "hand_over": (frozenset({"visit"}), lambda p: HandOver(_str(p, "visit"))),
     "thread": (frozenset({"visit", "charms"}), lambda p: Thread(_str(p, "visit"), _strs(p, "charms"))),
     "renew": (frozenset({"ring", "charms"}), lambda p: Renew(_str(p, "ring"), _strs(p, "charms"))),
@@ -271,6 +284,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
     Refused("bad_payload") for missing, extra or mistyped fields (a bool is not an int)."""
     if kind not in _FIELDS:
         raise Refused("unknown_command")
+    if kind == "make" and frozenset(payload) == frozenset({"recipe", "aside"}):
+        return Make(_str(payload, "recipe"), _str(payload, "aside"))
     keys, build = _FIELDS[kind]
     if frozenset(payload) != keys:
         raise Refused("bad_payload")

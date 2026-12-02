@@ -68,6 +68,9 @@ class Checked:
     """Each invariant a route's run broke, a let-go run's included, and each route aiming at what content lacks, or a
     held line no longer checked."""
     runs: int
+    squeezed: int = 0
+    """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`): the
+    squeeze a set-aside settles. A readout, never a failure."""
 
     @property
     def failures(self) -> tuple[Failure, ...]:
@@ -214,7 +217,8 @@ def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
                for (t, b), i in holding.items() if (only is None or t in only) and (t, b) not in seen]
     broken += _unreached_best(runs, world, routes, only)
     broken += [f for run in runs.kept.values() for f in run.failures]
-    return Checked(tuple(floors), tuple(broken), len(runs.kept))
+    squeezed = sum(run.readout.contested > 0 for run in runs.kept.values())
+    return Checked(tuple(floors), tuple(broken), len(runs.kept), squeezed)
 
 
 def check_best_play(library: Library, routes: tuple[Route, ...] | None = None,

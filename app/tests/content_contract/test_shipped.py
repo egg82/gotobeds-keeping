@@ -43,7 +43,7 @@ def test_ids_are_unique_within_each_kind_and_the_beats_share_one_namespace(lib: 
 def test_every_visit_and_scene_is_placed_exactly_once(lib: Library) -> None:
     c = lib.content
     placed = [b for day in c.days.played for ids in day.beats.values() for b in ids]
-    placed += [u.beat for u in c.days.unplaced] + [r.scene for r in c.days.riding]
+    placed += [u.beat for u in c.days.unplaced] + [r.scene for r in c.days.riding] + [v.returns for v in c.visits if v.returns]
     placed += [c.book.opening.scene] if c.book.opening is not None else []
     if c.assessor is not None:
         placed += [s.scene for s in c.assessor.stages] + ([c.assessor.warning] if c.assessor.warning else [])

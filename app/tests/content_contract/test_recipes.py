@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.engine import Recipe, Slot
-from tests.content_contract.build import GONE, Data, content, data, line, listing, put
+from tests.content_contract.build import GONE, Data, content, data, line, listing, put, returning
 from tests.content_contract.test_format import refused
 
 Path = tuple[str | int, ...]
@@ -53,7 +53,7 @@ def test_a_remedys_label_defaults_to_none_and_reads_when_given() -> None:
 
 def test_a_replys_hands_over_defaults_to_none_and_reads_when_given() -> None:
     assert content(data()).visits[0].on_outcome["o_tea"].hands_over is None
-    d = put(data(), ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
+    d = put(returning(data()), ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
     assert content(d).visits[0].on_outcome["o_tea"].hands_over == "balm"
     assert listing(d) == []
 
@@ -107,7 +107,7 @@ CHECKS: list[tuple[Path, Any, list[tuple[str, str]]]] = [
     (("recipes", 0, "unchanged"), "ann_plain", [("recipes[0]:ann_plain", "wrong_speaker"), ("lines[8]", "unused_line")]),
     (("recipes", 0, "inputs"), {"fern": 1}, [("lines[8]", "unused_line"), ("recipes[0].unchanged", "missing_unchanged")]),
     (("visits", 0, "on_outcome", "o_tea", "hands_over"), "mint",
-     [("visits[0].on_outcome.o_tea.hands_over", "unknown_id"), ("lines[8]", "unused_line")]),
+     [("visits[0].on_outcome.o_tea.hands_over", "unknown_id"), ("lines[8]", "unused_line"), ("visits[0].returns", "no_return")]),
 ]
 
 

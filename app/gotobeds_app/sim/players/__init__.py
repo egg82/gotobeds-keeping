@@ -1,18 +1,20 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused,
 declining now and then);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
-needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
-(sourcing an input it can't make it from), serves every commission
+needs), burns the bundles it owes and renews the slack rings on the wall, sets a shelf remedy aside for what it owes, makes
+what it owes and lacks for the promise it sets it aside for (sourcing an input it can't make it from), serves every commission
 with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when its memories pay the
 cheapest burn), then lets the day go, reading the years price (`price.py`); `obliging` does the same but serves what each
-villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh."""
+villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh.
+Each settles a scarce remedy its own way (`for_whom`): `diligent` sets it aside for the promise due soonest, `obliging`
+for the one made first, `random` for any owed one or none."""
 
 import random
 from collections.abc import Callable, Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    TRADE_HOURS, Choose, Command, Decline, EndSlot, HandOver, Make, Next, Renew, Serve, Source, State,
+    TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
     Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
     recipe_for, release_work, renewals, sourceable, waitable,
@@ -76,9 +78,10 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield from term_picks(state, world)
     for visit in serve_targets(state, library, world):
         yield from _answers(library, visit)
-    yield from (HandOver(o.visit) for o in state.ledger if o.owes is not None)
+    yield from (SetAside(o.visit) for o in state.ledger if o.owes is not None)
     yield from threads(state, library, world, holding_only=False)
     yield from (Make(r.id) for r in world.content.recipes)
+    yield from (Make(r.id, o.visit) for r in world.content.recipes for o in state.ledger if o.owes == r.makes)
     yield from (Source(s.id) for s in world.content.sourcing)
     yield Wait(1)
     yield from (WaitFor(w.id) for w in waits(state, world))
@@ -98,7 +101,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
     if term_picks(state, world):
         kinds["terms"] = 5
     if state.ledger:
-        kinds["hand_over"] = 3
+        kinds["set_aside"] = 3
     rings = threads(state, library, world, holding_only=False)
     if rings:
         kinds["thread"] = 3
@@ -117,9 +120,9 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "terms":
             return rng.choice(term_picks(state, world))
         case "make":
-            return Make(rng.choice(world.content.recipes).id) if world.content.recipes else EndSlot()
-        case "hand_over":
-            return HandOver(rng.choice(state.ledger).visit)
+            return _random_make(state, world, rng)
+        case "set_aside":
+            return SetAside(rng.choice(state.ledger).visit)
         case "source":
             here = [o.sourcing for o in offers(state, world)] or list(world.content.sourcing)
             return Source(rng.choice(here).id) if here else EndSlot()
@@ -133,9 +136,25 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return EndSlot()
 
 
-def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
-    """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make of a
-    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`."""
+def _random_make(state: State, world: World, rng: random.Random) -> Command:
+    """A make of any recipe, set aside for any commission owed what it makes, or for none."""
+    if not world.content.recipes:
+        return EndSlot()
+    recipe = rng.choice(world.content.recipes)
+    owed = [o.visit for o in state.ledger if o.owes == recipe.makes and not o.set_aside]
+    return Make(recipe.id, rng.choice([None, *owed]))
+
+
+def for_whom(owing: list[Open], obliging: bool) -> Open:
+    """Which of the promises `owing` (in ledger order) a scarce remedy goes to: the one due soonest, or for an obliging
+    player the one made first."""
+    return owing[0] if obliging else min(owing, key=lambda o: o.due)
+
+
+def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> Command | None:
+    """A holding threading or renewal the night allows now, else a remedy on the shelf set aside for a promise (`for_whom`),
+    else a make of a remedy owed and not held that `make` would accept now, set aside for its promise; none of them for a
+    visit in `avoid`."""
     listed = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     ready = {w.visit for w in listed if w.refused is None} - avoid
     ready |= {r.ring for r in renewals(state, world) if r.refused is None}
@@ -143,15 +162,17 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
                    if (t.ring if isinstance(t, Renew) else t.visit) in ready), None)
     if thread is not None:
         return thread
-    owing = [o for o in state.ledger if o.owes is not None and o.visit not in avoid]
-    handable = next((o for o in owing if state.held(o.owes or "") > 0), None)
-    if handable is not None:
-        return HandOver(handable.visit)
-    lacking = {o.owes for o in owing if state.held(o.owes or "") == 0}
+    owing = [o for o in state.ledger if o.owes is not None and not o.set_aside and o.visit not in avoid]
+    held = [o for o in owing if state.held(o.owes or "") > 0]
+    if held:
+        return SetAside(for_whom(held, obliging).visit)
+    lacking = {o.owes for o in owing}
     recipe = next((r for r in makeable(state, world) if r.makes in lacking), None) if lacking else None
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
-    return Make(recipe.id) if recipe is not None else source_for(state, world, lacking, needed)
+    if recipe is None:
+        return source_for(state, world, lacking, needed)
+    return Make(recipe.id, for_whom([o for o in owing if o.owes == recipe.makes], obliging).visit)
 
 
 def source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
@@ -194,7 +215,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
                    avoid: frozenset[str] = frozenset()) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
-    work = _owed_work(state, library, world, avoid)
+    work = _owed_work(state, library, world, avoid, obliging)
     if work is not None:
         return work
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
@@ -213,7 +234,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     later = [w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
     if not (later and rng.random() < 0.25):
         return EndSlot()
-    lacking = any(o.owes is not None and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
+    lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
     return EndSlot() if lacking else WaitFor(rng.choice(later).id)  # a wait would give up the afternoon that sources it
 
 

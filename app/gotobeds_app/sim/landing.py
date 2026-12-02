@@ -12,7 +12,7 @@ from .violation import EMPTY_SLOT, Violation
 
 def _offers_something(state: State, world: World) -> bool:
     return (counter(state, world) is not None or bool(makeable(state, world))
-            or any(not o.promised or (o.owes is not None and state.held(o.owes) > 0) for o in state.ledger)
+            or any(not o.promised or (o.owes is not None and not o.set_aside and state.held(o.owes) > 0) for o in state.ledger)
             or any(w.refused is None for w in (*night_work(state, world), *renewals(state, world), *release_work(state, world),
                                                *call_work(state, world), *forget_work(state, world)))
             or (bool(state.ledger) and any(s.supply.kind == "event" or _played(state, world) for s in sourceable(state, world))))
