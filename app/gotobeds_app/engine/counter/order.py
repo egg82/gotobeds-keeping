@@ -31,10 +31,8 @@ from .riding import riding
 
 def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The beats content places in `slot` on `day`."""
-    for played in world.content.days.played:
-        if played.day == day:
-            return played.beats[slot]
-    return ()
+    played = world.content.played_by_day.get(day)
+    return () if played is None else played.beats[slot]
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
@@ -45,7 +43,7 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
     if slot is not Slot.MORNING:
         return here
     dawn = at_dawn(state, world, day)
-    if not any(d.day == day for d in world.content.days.played):
+    if day not in world.content.played_by_day:
         return dawn + here
     rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
     return dawn + here + riders(state, world, day) + rides

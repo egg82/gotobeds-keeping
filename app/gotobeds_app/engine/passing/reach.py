@@ -32,6 +32,7 @@ from ..world import World
 from ..endings.after import beats_on, frozen
 from ..endings.fixed import fate_entries, fate_holds, fate_written
 from .beat_state import holds, standing, when_of
+from .kept import PerState
 from .stood import missed, second_of, stands
 
 Pos = tuple[int, int, int]
@@ -65,9 +66,19 @@ def here(state: State) -> Pos:
     return state.day, ORDER.index(state.slot), state.beat
 
 
+_come_kept = PerState[str, Pos | None]()
+
+
 def to_come(state: State, world: World, beat: str) -> Pos | None:
     """Where `beat` still comes to the counter, or None when its slot is behind the player (a morning slept through
-    brings its beats in the afternoon)."""
+    brings its beats in the afternoon). Kept per state (`kept.py`)."""
+    kept = _come_kept.of(state, world)
+    if beat not in kept:
+        kept[beat] = _to_come(state, world, beat)
+    return kept[beat]
+
+
+def _to_come(state: State, world: World, beat: str) -> Pos | None:
     at = placed_at(world, beat)
     if at is None:
         return None
@@ -84,7 +95,7 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
 
 
 def _visit(world: World, beat: str) -> Visit | None:
-    return next((v for v in world.content.visits if v.id == beat), None)
+    return world.content.visit_by_id.get(beat)
 
 
 def _records(world: World, beat: str) -> frozenset[str]:
@@ -113,9 +124,18 @@ class Given:
 
 def possible(state: State, world: World, when: When | None, before: Pos = END,
              gone: frozenset[str] = frozenset(), late: tuple[str, Pos] | None = None) -> bool:
-    """`when` can still hold at some point before `before`: an upper bound, so False is certain."""
-    given = Given(gone, late)
-    return when is None or all(_cond(state, world, c, before, given, ()) for c in when.conditions)
+    """`when` can still hold at some point before `before`: an upper bound, so False is certain. Kept per state
+    (`kept.py`): a way's last chance asks again what its open or closed reading asked."""
+    if when is None:
+        return True
+    kept, key = _possible_kept.of(state, world), (when, before, gone, late)
+    if key not in kept:
+        given = Given(gone, late)
+        kept[key] = all(_cond(state, world, c, before, given, ()) for c in when.conditions)
+    return kept[key]
+
+
+_possible_kept = PerState[tuple[When, Pos, frozenset[str], tuple[str, Pos] | None], bool]()
 
 
 def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: tuple[str, ...]) -> bool:
@@ -152,7 +172,7 @@ def _beat(state: State, world: World, beat: str, states: frozenset[str], before:
     """`beat` can come to stand in `states`: itself, or, while it stands unmet or missed, the visit offering it again."""
     if _settles(state, world, beat, states, before, given, path):
         return True
-    again, first = second_of(world, beat), next((v for v in world.content.visits if v.id == beat), None)
+    again, first = second_of(world, beat), _visit(world, beat)
     return (again is not None and first is not None and again not in path
             and (standing(state, beat) == "unmet" or standing(state, beat) in missed(first))
             and _settles(state, world, again, states, before, given, path))
@@ -204,13 +224,26 @@ def _can_break(visit: Visit) -> bool:
     return any(r.owes_work for r in visit.on_outcome.values())
 
 
+_moving: list[tuple[Content, dict[str, tuple[Visit, ...]]]] = []
+
+
+def _movers(world: World, patron: str) -> tuple[Visit, ...]:
+    """The visits that can move `patron`'s trust, theirs or another's crediting them, in data order; kept per content."""
+    if not _moving or _moving[0][0] is not world.content:
+        _moving[:] = [(world.content, {})]
+    kept = _moving[0][1]
+    if patron not in kept:
+        kept[patron] = tuple(v for v in world.content.visits if v.villager == patron or _gain(v, patron) != 0)
+    return kept[patron]
+
+
 def _trust_range(state: State, world: World, patron: str, before: Pos, given: Given,
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
     now = here(state)
     live: list[tuple[Visit, Pos | None]] = []
-    for v in world.content.visits:
-        if v.id in given.gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
+    for v in _movers(world, patron):
+        if v.id in given.gone or v.id in path:
             continue
         at = standing(state, v.id)
         if at in ("open", "owed") and given.first(v.id, now) <= before:

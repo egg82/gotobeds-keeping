@@ -4,6 +4,7 @@ the ending rule can read a beat without importing what reads the ending."""
 from ..content import Visit
 from ..state import State
 from ..world import World
+from .kept import PerState
 
 OFFERED_AGAIN = frozenset({"unmet", "left"})
 """The states of a first ask visit in which its second chance may come."""
@@ -12,10 +13,21 @@ OFFERED_AGAIN = frozenset({"unmet", "left"})
 def standing(state: State, beat: str) -> str:
     """`"owed"` or `"open"` while `beat` is on the ledger (owed work, or undiagnosed); else the last result it recorded;
     else `"unmet"`."""
-    entry = next((o for o in state.ledger if o.visit == beat), None)
-    if entry is not None:
-        return "owed" if entry.promised else "open"
-    return next((r for b, r in reversed(state.results) if b == beat), "unmet")
+    return _stood(state).get(beat, "unmet")
+
+
+_stood_kept = PerState[str, str]()
+
+
+def _stood(state: State) -> dict[str, str]:
+    """Every beat's standing but `"unmet"`, worked out once per state (`kept.py`); with none, it is worked out again,
+    which costs nothing."""
+    found = _stood_kept.of(state)
+    if not found:
+        found.update((b, r) for b, r in state.results)
+        for o in reversed(state.ledger):
+            found[o.visit] = "owed" if o.promised else "open"
+    return found
 
 
 def missed(first: Visit) -> frozenset[str]:
@@ -28,7 +40,7 @@ def missed(first: Visit) -> frozenset[str]:
 
 def second_of(world: World, beat: str) -> str | None:
     """The visit that offers `beat` again (`Visit.second_chance_of`), or None."""
-    return next((v.id for v in world.content.visits if v.second_chance_of == beat), None)
+    return world.content.second_chance.get(beat)
 
 
 def stands(state: State, world: World, beat: str) -> str:

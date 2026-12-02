@@ -92,13 +92,15 @@ def make(state: State, world: World, command: Make) -> State:
 
 def makeable(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes `Make` would accept now, in data order: the page offers these and no others."""
+    return tuple(r for r in world.content.recipes if accepts(state, world, r))
+
+
+def accepts(state: State, world: World, recipe: Recipe) -> bool:
+    """`Make(recipe)` would be accepted now: `recipe` is one `makeable` lists."""
     if frozen(state):
-        return ()
-    out: list[Recipe] = []
-    for recipe in world.content.recipes:
-        try:
-            make(state, world, Make(recipe.id))
-        except Refused:
-            continue
-        out.append(recipe)
-    return tuple(out)
+        return False
+    try:
+        make(state, world, Make(recipe.id))
+    except Refused:
+        return False
+    return True
