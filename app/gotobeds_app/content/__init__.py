@@ -188,7 +188,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   11. Calling cases (`callings/`, read from `callings.json` when present; checked by `callings/checks.py`): a ring
      unknown or not `calling_back`, an unknown ingredient, a case the solver fails, and a reply naming an unknown
      calling case or owing one with no due day.
-  12. Forgetting cases (`forgettings/`, read from `workings/forgettings.json` when present): a case the solver fails, a reply
+  12. Forgetting cases (`forgettings/`, read from `workings/forgettings.json` when present): a case the solver fails, a case
+     whose thread crosses a card at the phone's or desktop's width (`thread_crosses_card`), a reply
      naming an unknown forgetting case or owing one with no due day; and (`grimoire_checks.py`) `forgetting_lets_go` at
      `grimoire.entries[i].learned.is[j]` for a list entry keyed on a forgetting's outcome.
 

@@ -56,6 +56,21 @@ def test_a_case_the_solver_fails_is_reported() -> None:
         Problem("forgettings.easy", "case_fails", ("shortcut_guess",)),)
 
 
+def test_a_case_whose_thread_crosses_a_card_is_refused_at_load(tmp_path: Path) -> None:
+    crossed = first_data()
+    for herb_id, x in (("door", 18), ("wed", 50), ("son", 82)):
+        next(h for h in crossed["herbs"] if h["id"] == herb_id)["at"] = {"x": x, "y": 4}
+    problems = check_forgettings(content(data()), forgettings_from_data([crossed]))
+    assert [(p.where, p.reason) for p in problems] == [("forgettings.first", "thread_crosses_card")]
+    assert {"phone:door_son:wed", "desktop:door_son:wed"} <= set(problems[0].detail)
+    directory = write(forgetting(data()), tmp_path)
+    (directory / "workings").mkdir()
+    (directory / "workings" / "forgettings.json").write_text(json.dumps([crossed]))
+    with pytest.raises(ContentCheckError) as e:
+        load_content(directory, calendar())
+    assert any(p.reason == "thread_crosses_card" for p in e.value.problems)
+
+
 def test_the_loader_raises_what_the_check_finds(tmp_path: Path) -> None:
     directory = write(forgetting(data(), case="nope"), tmp_path)
     (directory / "workings").mkdir()

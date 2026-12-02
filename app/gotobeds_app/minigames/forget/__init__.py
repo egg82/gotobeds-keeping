@@ -14,7 +14,7 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.forg
   (Costs). A refused step raises `Refused(reason)`.
 - The guided First: `current_step(guide, plan)` and `allowed(guide, plan, act)`.
 - `layout`: where each herb's card sits (`Herb.at`, `Case.height`) and the geometry that checks no thread runs through
-  a card (`layout.blocked`), at both widths the page is checked at (`layout.WIDTHS`).
+  a card (`layout.blocked`, and `layout.crossings` over every width, which the content loader refuses a case on), at both widths the page is checked at (`layout.WIDTHS`).
 - `plans(case)`, `winners(case)`, `fewest_memories(case)` and `check_case(case) -> Check` (`solver.py`): every
   authored case must pass `check_case`, which also plays its guide.
 """

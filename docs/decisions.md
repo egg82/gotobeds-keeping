@@ -1035,9 +1035,9 @@ reads as a cord.
 
 Each herb has an authored place on the hearth (`at`: across as a percentage of the bundle's width, down in em), so a
 bundle reads cleanly instead of being laid out by rule. The case format refuses a card not wholly inside the bundle and
-two cards sharing ground, and a label over nine letters, which would outgrow its card. A test holds every shipped case to
-the layout the page draws, at the phone's width and the desktop's: no thread runs through a card it does not join, and no
-knot, the button that cuts a thread, lands on one. Every case has positions and there is no automatic layout: a case
+two cards sharing ground, and a label over nine letters, which would outgrow its card. The content loader holds every case to
+the layout the page draws, at the phone's width and the desktop's, and refuses one where a thread runs through a card it
+does not join or a knot, the button that cuts a thread, lands on one. Every case has positions and there is no automatic layout: a case
 without them would be a case nobody had checked.
 
 It costs one of the shopkeeper's memories for each memory removed (story bible, Magic rules, "The worker pays"): one
