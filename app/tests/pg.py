@@ -6,6 +6,7 @@ after, so tests never share rows. Every test that needs a server skips when the 
 import hashlib
 import importlib
 import os
+import time
 from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
@@ -101,3 +102,17 @@ def fresh_database(server: str) -> Generator[str]:
         finally:
             _drop(conn, copy)
 
+
+
+def wait_until_blocked(url: str, timeout: float = 5.0) -> None:
+    """Return once some backend of the database `url` names is waiting on a lock, so a test asserts what a blocked writer
+    has not yet done at the moment it is blocked, not after a guessed pause. Fails if none blocks within `timeout`."""
+    deadline = time.monotonic() + timeout
+    with psycopg.connect(url, autocommit=True) as conn:
+        while time.monotonic() < deadline:
+            row = conn.execute("SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' "
+                               "AND datname = current_database()").fetchone()
+            if row is not None and row[0] > 0:
+                return
+            time.sleep(0.005)
+    raise AssertionError("no backend came to wait on a lock")
