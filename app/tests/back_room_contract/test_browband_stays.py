@@ -104,3 +104,4 @@ def test_once_an_ending_is_fixed_the_lapsed_first_is_not_listed_and_holds_no_nig
     ended = replace(at_night(lapsed(), 156), ending=Reached("the_shop", "shop", "few"))
     assert call_work(ended, WORLD) == () and call_work_view(ended, WORLD) == []
     assert apply(ended, EndSlot(), WORLD).day > 157
+    assert not possible(ended, WORLD, when_of(WORLD, "hob_moss")), "the dog stays out of reach once nothing can be called"

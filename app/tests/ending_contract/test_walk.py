@@ -9,8 +9,9 @@ from gotobeds_app.api.back_room_views import wall_view
 from gotobeds_app.api.counter_views import counter_view, ledger_view
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.api.views.front import shelves_view
-from gotobeds_app.engine import (EndSlot, Hung, Next, Open, Refused, Renew, Slot, State, apply, counter, new_game, night_work,
-                                 preview_end_slot, renewals, stay_up_offer, years_spent)
+from gotobeds_app.engine import (EndSlot, Hung, Next, Open, Refused, Renew, Slot, State, When, apply, counter, new_game,
+                                 night_work, preview_end_slot, renewals, stay_up_offer, years_spent)
+from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.engine.standing.blank_list import entries
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
@@ -77,3 +78,12 @@ def test_the_marsh_scene_shows_the_names_on_ebba_s_list_as_her_notes_do() -> Non
     assert view is not None and view.beat == "marsh_list" and view.blank_list is not None
     assert view.blank_list == blank_list_view(state, w, True)
     assert [ln.name for ln in view.blank_list.lines if ln.name is not None] == [name.text]
+
+
+def test_after_the_ending_every_reach_bound_is_what_is_already_recorded() -> None:
+    w, ended = shipped_world(), frozen_night()
+    before = replace(ended, ending=None)
+    for when in (When("bryony_gran_tired", ("bryony_sleep_tea",)), When(None, ("wary",), trust="bryony"),
+                 When("nine_dusk", ("seen",))):
+        assert possible(before, w, when) and not possible(ended, w, when), when
+    assert possible(ended, w, When(None, ("even",), trust="bryony")), "what stands now still holds"

@@ -459,7 +459,9 @@ skip or wait from the ending day to day 408 shows nothing passing but the dates,
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
 the time (day, slot, hours, beat, turn) and the scenes it records seen. The page shows no commission and no shelf to put
 in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
-clue is offered that could not be recorded.
+clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
+(`passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
+scenes count as still to come, so Ebba's notes never show a way open that nothing could finish.
 
 ## A name on Ebba's list is written once, and the water mark moves
 
