@@ -505,7 +505,7 @@ any lapsed, he has found someone else to renew them, "the wrong one included" wh
 for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
 prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
 her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
-walking in her sleep. Ebba's causeway figure in this ending is #230's.
+walking in her sleep. Ebba's figure moves to the first post on day 429 (`ebba` on the ending).
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
@@ -815,9 +815,10 @@ ending day or past the furthest post. What each ending states, from its scenes:
 | Sent home | 337 | off the causeway | the woman who knows every jar comes in the front door |
 | Everyone else is all right | 401 | off the causeway | the causeway is empty to the last post |
 | Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
+| Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |
 | The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
 | Into the marsh | none | where the gauge left her | the figure "past the third post" is read as the shopkeeper, not her (draft) |
-| Spread thin, the three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
+| The three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
 
 A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
 the difference between dawn and dusk on day 284.
