@@ -13,6 +13,7 @@ from gotobeds_app.sim.sourcing import attempt_source
 from gotobeds_app.sim.supply import check_supply, check_supply_dates
 from tests.sim_contract.lib import library
 from tests.source_contract import build as sb
+from tests.supply_contract.test_schedule import world as supply_world
 
 
 def _cart_day() -> tuple[State, World]:
@@ -123,3 +124,14 @@ def test_a_certain_day_changed_by_more_than_the_order_placed_goes_red() -> None:
     assert check_supply(state, stray, Source("bryony_sundew"), world)
     assert check_supply(state, twice, Source("bryony_sundew"), world)
     assert check_supply(state, after, Next(), world)  # the same basket with no order placed
+
+
+def test_the_days_the_walk_takes_are_not_held_to_what_was_shown_before_it() -> None:
+    w = supply_world()
+    night = replace(new_game(1, w), day=2, slot=Slot.NIGHT)
+    before, after = replace(night, workings=((2, "keeping"),) * 7), replace(night, workings=((2, "keeping"),) * 8)
+    shown, walking = schedule(before, w).certain, schedule(after, w).certain
+    assert shown[2].arrivals and check_supply_dates(shown, after, w) == []  # the carter's day 4, taken by the walk
+    assert check_supply_dates(walking, after, w) == []
+    planted = (*walking[:2], replace(walking[2], arrivals=shown[2].arrivals))
+    assert check_supply_dates(planted, after, w)  # planted: goods shown after the walk was announced

@@ -89,7 +89,6 @@ def test_an_arrival_names_the_owed_commissions_it_can_supply_while_they_are_open
     assert schedule(undiagnosed, w).certain[0].arrivals[0].wanted_by == ()
 
 
-@pytest.mark.xfail(strict=True, reason="#391: the calendar shows the days after the walk as if they still came")
 def test_once_the_last_years_are_paid_the_walk_day_shows_the_walk_and_nothing_after_it() -> None:
     w = world()
     night = replace(new_game(1, w), day=2, slot=Slot.NIGHT)

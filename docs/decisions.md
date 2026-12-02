@@ -243,7 +243,10 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
 rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
-within its window; a diagnosis the player starts later from the wall has the shorter window they chose. The
+within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
+changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
+the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
