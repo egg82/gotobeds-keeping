@@ -7,10 +7,11 @@ import pytest
 from PIL import Image
 
 from assets import cut, manifest
+from assets.cut import NearlyEmpty
 from assets.__main__ import main
 from assets.edits import knotted_cord, pinned_bottle, teal_to_tan
 from assets.model import Cut, from_sheet
-from assets.source import MissingSource
+from assets.source import MissingSource, icon_cell
 from assets.specs import all_cuts, tiles
 from tests.tools.packs import fake_packs, paint
 
@@ -119,6 +120,22 @@ def test_the_two_icon_edits_keep_their_cell_and_add_pixels() -> None:
     bottle = pinned_bottle(Image.new("RGBA", (16, 16), (179, 218, 219, 255)))
     assert bottle.size == (16, 16) and bottle.getpixel((6, 11)) == (141, 168, 159, 255)
     assert bottle.getpixel((5, 10)) == (59, 64, 77, 255), "the old label should be cleared to dark glass"
+
+
+def test_a_nearly_empty_icon_cell_is_refused_not_cut(tmp_path: Path) -> None:
+    packs, out = tmp_path / "packs", tmp_path / "out"
+    packs.mkdir()
+    sheet = Image.new("RGBA", (32, 16))
+    sheet.putpixel((3, 3), (200, 180, 40, 255))
+    sheet.paste(Image.new("RGBA", (16, 16), (90, 90, 90, 255)), (16, 0))
+    sheet.save(packs / "icons.png")
+    sparse = Cut("dot", "icons", lambda src: icon_cell(src, "dot", "icons.png", 0, 0), trim=False)
+    full = Cut("sack", "icons", lambda src: icon_cell(src, "sack", "icons.png", 1, 0), trim=False)
+    with pytest.raises(NearlyEmpty, match="'dot' has 1 opaque"):
+        cut.run(packs, out, [full, sparse])
+    assert not out.exists()
+    cut.run(packs, out, [full])
+    assert (out / "icons" / "sack.png").is_file()
 
 
 def test_a_duplicate_id_in_the_spec_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
