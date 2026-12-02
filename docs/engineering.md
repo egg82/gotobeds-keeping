@@ -181,6 +181,9 @@ cores, since played one by one they ran close to the job's 3-minute timeout. Wha
 | every visit and case reached by a steered run (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one (`app/tests/branch_contract/test_reached.py`), and in `sim-sweep` over every steered run | by the full sweep |
 | the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending or its door is not steered, and is named not checked; the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 
+A failed, cancelled or timed-out nightly job opens an issue labelled `nightly-red` (the workflow's `report` job), or
+comments on the one already open, with each failed job's `sim.violation` lines. Close it once a nightly is green again.
+
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
 
