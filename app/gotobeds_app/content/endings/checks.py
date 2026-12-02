@@ -1,7 +1,9 @@
 """The checks on the endings (`engine/content/model_endings.py`) across kinds, and on a `when` that keys on an ending.
 
 `check_endings(content, calendar)`, with endings content: `not_played_day` at `endings.day` for a day no played day is on; `unknown_id` at
-`calendar.events.<id>.closes_in_ending` for a calendar closure keyed to no ending; per ending, `unknown_id` at
+`calendar.events.<id>.closes_in_ending` for a calendar closure keyed to no ending; per ending, `missing_card` at `endings.endings[i]` for an ending with no scenes (`has_scenes`) and no `card`, and at `.card`
+`card_not_needed` for one that has scenes yet still ships a card (so the card goes as the scenes land), `unknown_id` for
+a card that is no scene and `card_has_when` for a card with a `when`, which could hold it back; per ending, `unknown_id` at
 `endings.endings[i].patrons[j]` for no villager and `not_patron` there for one who is not a patron; `duplicate_ending`
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
 Everyone else is all right, one ending per patron and one mix per pair).
@@ -15,7 +17,7 @@ its day; and `before_ending` at `<where>` for a beat placed before the ending da
 
 from collections.abc import Iterator
 
-from ...engine import NO_DOOR, Calendar, Content, EndingType, When, colours_of
+from ...engine import NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
 
 
@@ -42,10 +44,24 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
                 yield Problem(f"{where}.patrons[{j}]", "unknown_id")
             elif roles[p] != "patron":
                 yield Problem(f"{where}.patrons[{j}]", "not_patron")
+        yield from _card(content, e, where)
         key = (e.kind, frozenset(e.patrons))
         if key in seen:
             yield Problem(where, "duplicate_ending")
         seen.add(key)
+
+
+def _card(content: Content, e: EndingType, where: str) -> Iterator[Problem]:
+    scenes = {s.id: s for s in content.scenes}
+    if e.card is not None and e.card in scenes and scenes[e.card].when is not None:
+        yield Problem(f"{where}.card", "card_has_when")
+    if e.card is not None and e.card not in scenes:
+        yield Problem(f"{where}.card", "unknown_id")
+    if has_scenes(content, e):
+        if e.card is not None:
+            yield Problem(f"{where}.card", "card_not_needed")
+    elif e.card is None:
+        yield Problem(where, "missing_card")
 
 
 def _at_door(content: Content, e: EndingType) -> tuple[str, ...]:

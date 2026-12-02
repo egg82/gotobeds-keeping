@@ -518,6 +518,12 @@ offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
 `when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
+An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
+derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
+has, its ending day's afternoon ends on one plain card naming the ending reached and saying its scenes aren't written
+yet, a scene the ending lists as its `card` and that has no `when` to hold it back. A content check fails when an
+ending has no scenes and no card, and when one has scenes and still ships its card, so the card goes as the scenes land.
+
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
 the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A

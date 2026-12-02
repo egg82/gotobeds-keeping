@@ -24,7 +24,7 @@ def _with(*endings: dict[str, Any], day: int = DAY) -> dict[str, Any]:
     return {**ENDINGS, "day": day, "endings": [*ENDINGS["endings"], *endings]}
 
 
-def _placed(*days: int) -> Days:
+def placed_on(*days: int) -> Days:
     return Days(tuple(PlayedDay(d, {Slot.MORNING: ("s",), Slot.AFTERNOON: (), Slot.NIGHT: ()}, False, "draft") for d in days), ())
 
 
@@ -46,15 +46,15 @@ def test_a_way_a_mix_requires_names_one_of_its_patrons(kind: str, patrons: list[
 
 
 def test_endings_name_patrons_once_each_on_a_played_day():
-    good = replace(CONTENT, days=_placed(DAY))
+    good = replace(CONTENT, days=placed_on(DAY))
     assert check_endings(good, CALENDAR) == () and check_endings(good, _keyed("shop")) == ()
     assert [(p.where, p.reason) for p in check_endings(good, _keyed("vigil_end"))] == [
         ("calendar.events.vigil.closes_in_ending", "unknown_id")]
-    bad = replace(good, days=_placed(DAY + 1), endings=endings_from_data(_with(
-        {"id": "x", "kind": "patron", "patrons": ["r"], "source": "draft"},
-        {"id": "y", "kind": "mix", "patrons": ["b", "a"], "source": "draft"},
-        {"id": "z", "kind": "shop", "patrons": [], "source": "draft"},
-        {"id": "w", "kind": "patron", "patrons": ["q"], "source": "draft"})))
+    bad = replace(good, days=placed_on(DAY + 1), endings=endings_from_data(_with(
+        {"id": "x", "kind": "patron", "patrons": ["r"], "card": "card", "source": "draft"},
+        {"id": "y", "kind": "mix", "patrons": ["b", "a"], "card": "card", "source": "draft"},
+        {"id": "z", "kind": "shop", "patrons": [], "card": "card", "source": "draft"},
+        {"id": "w", "kind": "patron", "patrons": ["q"], "card": "card", "source": "draft"})))
     assert [(p.where, p.reason) for p in check_endings(bad, CALENDAR)] == [
         ("endings.day", "not_played_day"), ("endings.endings[9].patrons[0]", "not_patron"),
         ("endings.endings[10]", "duplicate_ending"), ("endings.endings[11]", "duplicate_ending"),
@@ -76,20 +76,20 @@ def test_a_scene_shows_ebba_s_list_only_when_it_says_so():
 
 
 def test_a_when_on_an_ending_names_a_real_ending_and_its_colourings_on_or_after_its_day():
-    content = replace(CONTENT, days=_placed(DAY - 1), scenes=(Scene("s", (), (), "draft"),))
+    content = replace(CONTENT, days=placed_on(DAY - 1), scenes=(Scene("s", (), (), "draft"),))
     def problems(when: When, is_visit: bool = False, c: Any = content) -> list[tuple[str, str]]:
         return [(p.where, p.reason) for p in ending_when(c, "w", when, "s", is_visit)]
-    assert problems(When(None, ("few",), ending="shop"), c=replace(content, days=_placed(DAY))) == []
+    assert problems(When(None, ("few",), ending="shop"), c=replace(content, days=placed_on(DAY))) == []
     assert problems(When(None, ("few",), ending="nope")) == [("w.ending", "unknown_id")]
     assert problems(When(None, ("light", "years"), ending="thin")) == [("w", "before_ending")]
     assert problems(When(None, ("light",), ending="shop")) == [("w.is[0]", "unknown_state"), ("w", "before_ending")]
-    assert problems(When(None, ("few",), ending="shop"), True, replace(content, days=_placed(DAY))) == [
+    assert problems(When(None, ("few",), ending="shop"), True, replace(content, days=placed_on(DAY))) == [
         ("w.is[0]", "unsettled_state")]
     assert problems(When(None, ("few",), ending="shop"), c=replace(content, endings=None)) == [("w.ending", "unknown_id")]
 
 
 def test_a_when_on_an_ending_s_door_names_someone_who_can_stand_there():
-    content = replace(CONTENT, days=_placed(DAY), scenes=(Scene("s", (), (), "draft"),))
+    content = replace(CONTENT, days=placed_on(DAY), scenes=(Scene("s", (), (), "draft"),))
     def problems(when: When, is_visit: bool = False) -> list[tuple[str, str]]:
         return [(p.where, p.reason) for p in ending_when(content, "w", when, "s", is_visit)]
     assert problems(When(None, ("b", "d"), door="a_own")) == [] and problems(When(None, ("none",), door="ab_mix")) == []

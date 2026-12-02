@@ -21,7 +21,7 @@ it is, through a `when` on `fiction` (`fiction_state`)."""
 
 from dataclasses import replace
 
-from ..content import EndingType, Endings, When
+from ..content import Content, EndingType, Endings, When
 from ..standing.costs import walk_day
 from ..standing.pages import finishing_piece, progress
 from ..standing.patrons import trust
@@ -134,15 +134,15 @@ def fiction_state(state: State, world: World, fiction: str) -> str:
     """Where a `when` on `fiction` stands: the colouring of the ending reached when its content carries `fiction`, else
     `UNREACHED`."""
     reached = ending(state, world)
-    return reached.colouring if reached is not None and _carries(world, reached.id, fiction) else UNREACHED
+    return reached.colouring if reached is not None and _carries(world.content, reached.id, fiction) else UNREACHED
 
 
-def _carries(world: World, ending_id: str, fiction: str) -> bool:
-    endings = world.content.endings
+def _carries(content: Content, ending_id: str, fiction: str) -> bool:
+    endings = content.endings
     return endings is not None and any(e.id == ending_id and fiction in e.fiction for e in endings.endings)
 
 
-def names_ending(world: World, c: When, ending_id: str) -> bool:
+def names_ending(content: Content, c: When, ending_id: str) -> bool:
     """Condition `c` (one with `on_ending`) is about ending `ending_id`: it names it by `ending` or `door`, or names a
     fiction that ending's content carries."""
-    return _carries(world, ending_id, c.fiction) if c.fiction is not None else ending_id in (c.ending, c.door)
+    return _carries(content, ending_id, c.fiction) if c.fiction is not None else ending_id in (c.ending, c.door)
