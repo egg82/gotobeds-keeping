@@ -26,9 +26,11 @@ def cheapest(library: Library, world: World, c: When, state: str) -> int | None:
 
 
 def _bringing(world: World, item: str, day: int) -> str | None:
-    """The last visit placed before `day` whose reply offers rarities that all bring `item`."""
+    """The last visit placed before `day` whose reply offers rarities that all bring `item`. A second chance is never
+    it: it comes only while its first offer stands unmet, and the run takes the first."""
     days = placed_days(world)
-    for v in sorted((v for v in world.content.visits if days.get(v.id, day) < day), key=lambda v: -days[v.id]):
+    for v in sorted((v for v in world.content.visits if days.get(v.id, day) < day and v.second_chance_of is None),
+                    key=lambda v: -days[v.id]):
         for reply in v.on_outcome.values():
             rarities = [t for t in reply.terms if t.kind == "rarity"]
             if rarities and all(item in dict(t.brings) for t in rarities):
