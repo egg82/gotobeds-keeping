@@ -21,10 +21,6 @@
     {"target": "everyone_else", "beat": "abner_maud_yesterday", "issue": 270},
     {"target": "everyone_else", "beat": "abner_maud_years", "issue": 270},
     {"target": "everyone_else", "beat": "abner_maud_dropsy", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_changing", "issue": 270},
-    {"target": "into_the_marsh", "beat": "wat_kit_renewal", "issue": 271},
-    {"target": "into_the_marsh", "beat": "bryony_asks_seventeen", "issue": 271},
-    {"target": "into_the_marsh", "beat": "wat_teaches_calling", "issue": 271},
-    {"target": "into_the_marsh", "beat": "hob_moss", "issue": 271}
+    {"target": "everyone_else", "beat": "abner_maud_changing", "issue": 270}
   ]
 }

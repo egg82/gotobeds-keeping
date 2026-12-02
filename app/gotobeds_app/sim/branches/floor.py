@@ -5,8 +5,9 @@ with that visit let go still reaches it, every invariant held. Which visits coun
 
 - a patron's way, a patron's ending or a mix: the visits of its patrons, or credited to one of them;
 - Everyone else is all right: every patron's visit with a real problem (`engine/endings/fixed.py`);
-- the marsh: the visits that can owe a keeping or a calling back, the workings paid in years;
-- The shop and Spread thin: none, since they are reached by leaving work undone.
+- The shop: none, since it is reached by leaving work undone;
+- an ending marked `exempt` (Spread thin, the marsh): none. A route on file still reaches it, but it owes no second
+  route, since nobody aims for it.
 
 A visit whose `fixed_by_date` is set never counts. The search is the routes on file, each with the one visit let go: a
 visit found to be a single point of failure stops being one when a route is added that reaches the target without it.
@@ -89,6 +90,8 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
     if visit.fixed_by_date or visit.kind not in LET_GO:
         return False
     row = _row(world, target)
+    if row is not None and row.exempt:
+        return False
     patrons = {target.removeprefix(WAY)} if row is None else set(row.patrons)
     credited = {visit.villager, *(r.credits for r in visit.on_outcome.values() if r.credits)}
     if row is None or row.kind in ("patron", "mix"):
@@ -96,7 +99,7 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
     every = {v.id for v in world.content.villagers if v.role == "patron"}
     if row.kind == "everyone_else":
         return any(r.meets == "real_problem" and (r.credits or visit.villager) in every for r in visit.on_outcome.values())
-    return row.kind == "marsh" and any(r.works is not None or r.calls is not None for r in visit.on_outcome.values())
+    return False
 
 
 def _row(world: World, target: str) -> EndingType | None:

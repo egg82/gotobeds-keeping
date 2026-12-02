@@ -1,18 +1,18 @@
 {
   "day": 284,
-  "light_reach": 2,
+  "light_reach": 10,
   "endings": [
-    {"id": "nine_nights", "reach": 15, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
-    {"id": "honest_prices", "reach": 15, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
-    {"id": "something_new", "reach": 15, "kind": "patron", "patrons": ["abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
-    {"id": "sent_home", "reach": 15, "kind": "patron", "patrons": ["lettice"], "figures": [{"who": "ebba", "day": 302, "post": null}], "source": "bible"},
-    {"id": "the_broker", "reach": 5, "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
-    {"id": "led_home", "reach": 5, "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "figures": [{"who": "ebba", "day": 408, "post": null}], "source": "bible"},
-    {"id": "boots_that_fit", "reach": 5, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
-    {"id": "the_shop", "reach": 15, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
-    {"id": "spread_thin", "reach": null, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
-    {"id": "everyone_else", "reach": 2, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}], "source": "bible"},
-    {"id": "into_the_marsh", "reach": null, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
+    {"id": "nine_nights", "reach": 60, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
+    {"id": "honest_prices", "reach": 60, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
+    {"id": "something_new", "reach": 60, "kind": "patron", "patrons": ["abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
+    {"id": "sent_home", "reach": 60, "kind": "patron", "patrons": ["lettice"], "figures": [{"who": "ebba", "day": 302, "post": null}], "source": "bible"},
+    {"id": "the_broker", "reach": 30, "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
+    {"id": "led_home", "reach": 30, "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "figures": [{"who": "ebba", "day": 408, "post": null}], "source": "bible"},
+    {"id": "boots_that_fit", "reach": 30, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
+    {"id": "the_shop", "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
+    {"id": "spread_thin", "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
+    {"id": "everyone_else", "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}], "source": "bible"},
+    {"id": "into_the_marsh", "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
   ],
   "source": "bible"
 }

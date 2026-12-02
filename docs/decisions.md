@@ -640,23 +640,42 @@ Where any visit counts, passing the floor means at least two routes that differ 
   failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
   to reach.
 - What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
-  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; the visits that can owe a
-  keeping or a calling back for the marsh; nothing for The shop and Spread thin, which are reached by leaving work
-  undone.
+  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; nothing for The shop,
+  which is reached by leaving work undone.
+- **An ending nobody aims for is marked `exempt` on its row** (Spread thin and Into the marsh; design ruling on #271,
+  2026-12-01). It is the price of what the player did, and a failure ending owes no second route, so the floor counts no
+  visit toward it and its row carries no `reach` (the parser refuses both). A route on file must still reach it. The
+  marsh's high reach under the old seeded players was a symptom of those players, not a reason to put more years on
+  offer; if it stays high under realistic ones, that is a tuning finding for the years curve under #64.
 - A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
   sets it yet.
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
   follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
   content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
 
-**Above the floor, each ending row carries a target reach**: `reach`, the percent of the nightly simulator's seeded runs
-that should reach it, and `light_reach` on the endings for the light version of any ending. The simulator prints the
-measured share beside it (`sim.reach`, `app/gotobeds_app/sim/story/reach.py`). It is a readout and never fails (owner
-refinement on #253). The design session's placeholders, for tuning to move: the single-patron endings and The shop 15,
-the three mixes 5, Everyone else is all right and the light version 2; Spread thin has no target, since it is what
-happens rather than an aim, and the marsh has none yet. When measured and target disagree, the content moves, never the
-floor.
+**Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
+of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
+version of any ending, held against the careful player. A reach number means something only for a player a person could
+be (design ruling on #281, 2026-12-01: hold simulations to a typical player who uses the tools), so the readout does not
+blend the invariant runs. It plays five named policies, each with seeded noise
+(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`):
 
+- **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
+  served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
+  then. The aimed ending is the row its target sits on.
+- **the careful counter player**: meets each patron's real problem with a remedy or a releasing, never a keeping, a
+  calling back or a forgetting. Its target is Everyone else is all right, and the light version's.
+- **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
+  targets. They show what the game does to a player who does not aim.
+
+The targets are placeholders under #64, for tuning to move: a patron's ending about 60, a mix about 30, Everyone else is
+all right and the light version about 10. The shop carries no target, since no policy aims at it. Into the marsh and
+Spread thin are `exempt` and print reach with none. The readout is never a failure (owner refinement on #253), its runs
+still check every invariant, and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
+target disagree, the content moves, never the floor.
+
+- **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`, the sitter). They are there to
+  break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
   in name only.
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
