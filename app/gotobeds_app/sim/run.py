@@ -4,7 +4,7 @@ import random
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, State, new_game
+from gotobeds_app.engine import Command, State, World, new_game
 
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
@@ -40,8 +40,7 @@ class Run:
     """Commands the engine refused along the way (not an invariant: the player is allowed to try)."""
 
 
-def _advance(state: State, library: Library, player: Player, rng: random.Random) -> tuple[Command | None, State | None, list[Violation], int]:
-    world = library.world()
+def _advance(state: State, library: Library, world: World, player: Player, rng: random.Random) -> tuple[Command | None, State | None, list[Violation], int]:
     refused = 0
     choices = (player(state, library, world, rng) for _ in range(RETRIES))
     for command in (*choices, *every_command(state, library, world)):
@@ -68,7 +67,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     for _ in range(max_steps):
         if state.day >= target_day or found:
             break
-        command, after, found, spent = _advance(state, library, chooser, rng)
+        command, after, found, spent = _advance(state, library, world, chooser, rng)
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)

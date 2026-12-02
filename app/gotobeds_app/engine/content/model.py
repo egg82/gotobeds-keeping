@@ -87,8 +87,8 @@ class Reply:
     `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""
     lets_go: str | None = None
     """A ring the visit's villager lets go of as the visit concludes (story bible, "It holds only while someone can't
-    let go"), or None. Beside `hands_over` it happens at the hand-over, which concludes the visit; never beside night
-    work."""
+    let go"), or None. Beside `hands_over` it happens at the hand-over, which concludes the visit; beside `forgets` as
+    the burn concludes it, the keeping's last holder forgetting what holds it; never beside other night work."""
     credits: str | None = None
     """The patron whose trust this reply's work moves when it concludes, in place of the visit's villager (Gran's
     releasing is Bryony's real problem met), or None. A promise broken still falls on the visit's villager."""

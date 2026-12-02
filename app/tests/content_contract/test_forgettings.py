@@ -21,7 +21,9 @@ def forgetting(d: dict[str, object], key: str = "o_tea", case: str = "first") ->
 
 def test_the_loader_reads_forgetting_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "none"), calendar()).forgettings == {}
-    directory = write(forgetting(data()), tmp_path / "some")
+    balm = {"id": "balm", "inputs": {"mint": 1}, "hours": [1], "makes": "balm", "known_from": {"day": 1, "slot": "morning"},
+            "source": "draft"}
+    directory = write(put(forgetting(data()), ("recipes",), [balm]), tmp_path / "some")
     (directory / "workings").mkdir()
     (directory / "workings" / "forgettings.json").write_text(json.dumps([first_data()]))
     lib = load_content(directory, calendar())
