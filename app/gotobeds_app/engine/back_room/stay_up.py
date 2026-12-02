@@ -11,7 +11,7 @@ morning it costs, who that morning would have brought, and why `StayUp` would be
 
 from dataclasses import dataclass, replace
 
-from ..counter.visits import placed
+from ..counter.order import placed
 from ..day import Slot
 from ..errors import Refused
 from ..slots import is_shut

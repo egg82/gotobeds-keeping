@@ -16,7 +16,7 @@ from ..end_slot import EndSlotPreview, preview_end_slot, run_end_slot
 from ..slots import is_shut, spend
 from ..state import State
 from ..world import World
-from .visits import counter
+from .order import counter
 from ..endings.after import frozen
 
 FRONT_SLOTS = (Slot.MORNING, Slot.AFTERNOON)

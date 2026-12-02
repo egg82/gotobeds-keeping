@@ -34,7 +34,8 @@ from dataclasses import dataclass, replace
 
 from ..commands import Source
 from ..content import Sourcing
-from ..counter.visits import counter, visit_of
+from ..counter.order import counter
+from ..counter.visits import visit_of
 from ..day import Slot
 from ..errors import Refused
 from ..slots import spend
