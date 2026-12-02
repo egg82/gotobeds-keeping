@@ -891,10 +891,12 @@ Nights are the scarce thing; each working's price lands where the player can't i
   as any night, and the walk is the next dawn, an ending of its own (design ruling on #217, "The patron who trusts you
   most picks the ending"). Walking into the marsh from overspending is meant to be a choice the player makes with the
   number in front of them, never a surprise (design ruling on #302), so every other working's price says the years
-  spent once it is paid and how many more like it fit before the one that takes the last years ("After this, 42 years
-  spent. The next working takes your last years."; "After this, 33 years spent. There is room for one more working
-  before the one that takes your last years."). Both figures come from the price rule in the engine, and the
-  simulator holds them to what paying, and the workings after it, then spend.
+  spent once it is paid ("After this, 18 years spent."). Once two or fewer (`ROOM_SHOWN`) more like it fit before the
+  one that takes the last years, it says that too ("There is room for two more workings before the one that takes your
+  last years.", then "one more working", then "The next working takes your last years."); said from the first working,
+  a countdown would turn the cost into a meter to spend down (design ruling on #315). The server decides when the room
+  is said. Both figures come from the price rule in the engine, and the simulator holds them to what paying, and the
+  workings after it, then spend.
 - **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
   works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
   player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30). A stay-up is offered at night, once a night, buying a
