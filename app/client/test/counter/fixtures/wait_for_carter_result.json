@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 14,
+  "save_id": 60,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -37,11 +37,12 @@
      "mood": "glad",
      "spans": [
       {
-       "text": "Here's your salt, two sacks of it, like you asked. They've come through the fog dry, which is more than I have.",
+       "text": "Here's your salt, two sacks of it, the same as Ebba always had. They've come through the fog dry, which is more than I have.",
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_sedge_door",
@@ -57,7 +58,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_sedge_age",
@@ -73,7 +75,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_wants_bottles",
@@ -89,7 +92,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": null,
@@ -117,7 +121,12 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 1,
-      "used_in": [],
+      "used_in": [
+       {
+        "id": "salted_eel",
+        "name": "Salted eel"
+       }
+      ],
       "label": null,
       "owed": []
      },
@@ -219,8 +228,11 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
+    "come": false,
+    "under": null,
     "event": "carter",
     "event_name": "The carter",
     "arrives": {
@@ -378,7 +390,7 @@
      "id": "weighs",
      "name": "weighs your rare stock against the ledger",
      "label": "weighs your stock",
-     "level": 2,
+     "level": 1,
      "book_away_days": 0,
      "seal_nights": 0
     },
@@ -386,7 +398,7 @@
      "id": "notice",
      "name": "serves a notice and takes Ebba's recipe book to the county",
      "label": "notice; book taken",
-     "level": 3,
+     "level": 2,
      "book_away_days": 14,
      "seal_nights": 0
     },
@@ -394,7 +406,7 @@
      "id": "seal",
      "name": "seals the back room",
      "label": "back room sealed",
-     "level": 4,
+     "level": 3,
      "book_away_days": 0,
      "seal_nights": 5
     }
@@ -542,7 +554,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false

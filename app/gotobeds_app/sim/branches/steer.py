@@ -123,6 +123,19 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
     return player
 
 
+def stocking(player: Player) -> Player:
+    """`player`, except that where it would end a day slot it first makes a recipe not yet made, if one can be made or
+    sourced: the forgettings spend memories, and a shop that made little has none."""
+    def stocked(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        command = player(state, library, world, rng)
+        if isinstance(command, EndSlot) and state.slot is not Slot.NIGHT:
+            fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)]
+            return (_memory(state, world, fresh) if fresh else None) or command
+        return command
+
+    return stocked
+
+
 def pinned(player: Player, aims: tuple[Aim, ...]) -> Player:
     """`player`, except that each aimed beat is played into its state as `steered` plays it. Everything else is the
     player's own choice: a test that rides on a story pick names it here instead of on the seed's random stream, and
