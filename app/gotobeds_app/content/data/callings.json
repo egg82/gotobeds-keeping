@@ -20,7 +20,7 @@
         "do": "Seal the bottle.",
         "why": "Nothing is spent until now. Sealing it is the calling back, and it costs the night and years off your life, as a keeping does."}
      ],
-     "done": "Your first bottle is sealed, and Wat's browband is called."
+     "done": "Wat's browband is called back. That was your first bottle."
    }},
   {"ring": "moss", "source": "draft", "id": "hob_moss", "layers": 3, "outcome": "moss_called",
    "items": [
@@ -38,7 +38,7 @@
         "do": "Put the sundew in first, at the bottom.",
         "why": "Moss went into the fen past the third post, and the taken in the fen answer only with sundew beneath. Any call you lay over it will reach that far."}
      ],
-     "done": "The bottle is sealed, and Hob's dog Moss is called."
+     "done": "Moss is called back to Hob."
    }},
   {"ring": "wedding_ring", "source": "draft", "id": "ivy_ring", "layers": 3, "outcome": "ring_called",
    "items": [
@@ -61,7 +61,7 @@
         "do": "Put the braid of Ivy's hair in over the water.",
         "why": "A calling back works only on what the asker loves. The braid narrows the call beneath it to Ivy's ring, so nothing else comes up with it."}
      ],
-     "done": "The bottle is sealed, and Ivy's ring is called."
+     "done": "Ivy's ring is called back."
    }},
   {"ring": "church_bell", "source": "draft", "id": "amos_bell", "layers": 3, "outcome": "bell_called",
    "items": [
@@ -83,7 +83,7 @@
         "do": "Put the piece of mirror in over the water.",
         "why": "A mirror turns back anything living in the call beneath it. The eels are alive, so they stay in the mud and the bell comes up alone."}
      ],
-     "done": "The bottle is sealed, and Amos's bell is called."
+     "done": "Amos's bell is called back."
    }},
   {"ring": "shawl", "source": "draft", "id": "josiah_shawl", "layers": 4, "outcome": "shawl_called",
    "items": [

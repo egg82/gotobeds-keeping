@@ -35,5 +35,5 @@ export const BRYONY_GRAN_TIRED: Script = {
       why: 'Your marks were only pencil, and could be rubbed out. Settling on it gives Bryony your answer.',
     },
   ],
-  done: 'That is the first answer you have settled, and Bryony has it.',
+  done: 'You read her right. That is your first case settled.',
 };
