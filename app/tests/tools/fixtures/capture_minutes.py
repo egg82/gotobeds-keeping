@@ -22,18 +22,16 @@ from gotobeds_app.db import saves as rows
 from gotobeds_app.db.tables import saves
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.main import target_day
-from gotobeds_app.sim.run import play
 from replay_cost import Api
+from tests.tools.fixtures.minutes_runs import RUNS, play_run
 
-RUNS = ((1, "obliging"), (14, "random"))
-"""The obliging run plays every night working, a trade and waits; the random one also closes a terms asking."""
 OUT = Path(__file__).with_name("minutes_gaps.json")
 
 
 def capture(api: Api, db: Engine, seed: int, player: str, pause: random.Random) -> dict[str, object]:
     """One run stored as a save over HTTP, read back as the seconds between its stamped commands."""
     library = shipped()
-    log = play(library, seed, player, target_day(library)).log
+    log = play_run(library, seed, player, target_day(library)).log
     status, made, _ = api.call("POST", "/api/saves")
     assert status == 201, (status, made)
     save_id = int(str(made["save_id"]))
@@ -60,7 +58,7 @@ def main() -> None:
     parser.add_argument("--database", required=True, help="SQLAlchemy URL of the database the API uses")
     args = parser.parse_args()
     api, db, pause = Api(args.api), create_engine(args.database), random.Random(0)
-    found = [capture(api, db, seed, player, pause) for seed, player in RUNS]
+    found = [capture(api, db, seed, player, pause) for seed, player, _ in RUNS]
     OUT.write_text("{\n \"runs\": [\n" + ",\n".join("  " + json.dumps(r) for r in found) + "\n ]\n}\n")
     print(f"wrote {OUT.name}: {len(found)} runs")
 
