@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 236,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -20,6 +20,7 @@
   "hours_left": 4,
   "counter": null,
   "ledger": [],
+  "wants": [],
   "stock": [
    {
     "id": "bottled_stock",
@@ -218,7 +219,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_dog",
+   "id": "idle_borrowed_jar",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -227,7 +228,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A dog shoulders the door open and lies down by the stove. Once it has dried off, it lets itself out.",
+     "text": "A neighbour brings back a jar she borrowed, washed out, with a sprig of mint inside by way of thanks.",
      "points_at": [],
      "cue": null
     }

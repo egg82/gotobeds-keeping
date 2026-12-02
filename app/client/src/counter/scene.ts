@@ -84,7 +84,7 @@ function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: 
   wall.append(
     winSlot(doc, counter),
     plaque(doc, counter),
-    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.visit?.owing?.visit ?? null),
+    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.visit?.owing?.visit ?? null, counter?.wants ?? []),
     parts.portrait,
     talk(doc, parts.slip, parts.choices),
   );

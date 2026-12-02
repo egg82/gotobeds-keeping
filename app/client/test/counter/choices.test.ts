@@ -4,6 +4,7 @@ import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
 import { choiceSpecs, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
+import { wantArrival } from '../../src/counter/talk/ledger';
 import backMade from './fixtures/owing/made.json';
 import backUnmade from './fixtures/owing/unmade.json';
 import saltJar from '../make/fixtures/salt_jar.json';
@@ -88,6 +89,10 @@ assert.deepEqual(gone.said.map((l) => l.id), ['wilf_leaves_pail']);
 const settled = counterFrom(gone.state);
 assert.equal(settled.visit, null);
 assert.deepEqual([settled.offeredWait?.id, settled.offeredWait?.preview.arrives.weekday], ['carter', 'tuesday']);
+// The empty jar puts a want on the wall, in the shop's voice, with the arrival it waits on.
+assert.deepEqual(settled.wants.map((w) => [w.scene, w.line.spans.map((s) => s.text).join(''), wantArrival(w)]),
+  [['salt_jar_empty', 'You need salt for the eels.', 'The carter comes on Tuesday.']]);
+assert.deepEqual(jar.wants, [], 'it goes up once the scene is seen');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);

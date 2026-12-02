@@ -89,12 +89,19 @@ def test_trading_with_wilf_brings_the_empty_salt_jar_and_the_wait_for_the_cart_c
     assert play.state().json() == settled
 
 
-def test_with_nothing_open_no_wait_is_offered_after_wilf(make_client: Maker):
+def test_the_salt_jar_puts_a_want_on_the_wall_and_the_wait_comes_from_it_alone(make_client: Maker):
     play = night(make_client)
-    play.send("trade", {"visit": "wilf_eels"})
+    traded = play.send("trade", {"visit": "wilf_eels"}).json()["state"]
+    assert traded["wants"] == [], "the want goes up as the scene is seen"
     settled = play.send("next").json()["state"]
-    assert (settled["counter"], settled["ledger"], settled["offered_wait"]) == (None, [], None)
-    assert (settled["slot_done"], settled["closing"]) == (True, None)  # no vignette at night
+    assert (settled["counter"], settled["ledger"]) == (None, [])
+    [want] = settled["wants"]
+    assert (want["scene"], want["recipe"], want["event"], want["event_name"]) == ("salt_jar_empty", "salt_eel", "carter", "The carter")
+    assert want["line"]["spans"][0]["text"] == "You need salt for the eels." and want["arrives"]["weekday"] == "tuesday"
+    assert settled["offered_wait"]["id"] == "carter", "nothing else is open: the want alone offers the wait"
+    assert (settled["slot_done"], settled["closing"]) == (True, None), "a want holds no slot; no vignette at night"
+    gone = play.send("decline", {"visit": "salt_jar_empty"}).json()["state"]
+    assert (gone["wants"], gone["offered_wait"]) == ([], None), "turned down from its note, and the wait goes with it"
 
 
 def test_once_bryony_goes_ebbas_label_is_at_the_counter_guiding_the_making_and_the_slot_is_not_done(make_client: Maker):

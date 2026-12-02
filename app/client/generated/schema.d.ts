@@ -1739,6 +1739,8 @@ export interface components {
             counter: components["schemas"]["CounterView"] | null;
             /** Ledger */
             ledger: components["schemas"]["LedgerView"][];
+            /** Wants */
+            wants: components["schemas"]["WantView"][];
             /** Stock */
             stock: components["schemas"]["StockView"][];
             /** Recipes */
@@ -2041,6 +2043,23 @@ export interface components {
         WaitablesView: {
             /** Items */
             items: components["schemas"]["WaitableView"][];
+        };
+        /**
+         * WantView
+         * @description Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and
+         *     moves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it.
+         */
+        WantView: {
+            /** Scene */
+            scene: string;
+            /** Recipe */
+            recipe: string;
+            line: components["schemas"]["LineView"];
+            /** Event */
+            event: string;
+            /** Event Name */
+            event_name: string;
+            arrives: components["schemas"]["DayView"] | null;
         };
         /** WayPageView */
         WayPageView: {

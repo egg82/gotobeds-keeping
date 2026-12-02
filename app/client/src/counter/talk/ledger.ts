@@ -1,9 +1,10 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
 // diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
-// handed over in one tap, and one it marks `declinable` turned down: neither costs hours, so nothing asks first.
-import type { LedgerView, TermView } from '../../api';
+// handed over in one tap, and one it marks `declinable` turned down: neither costs hours, so nothing asks first. Below
+// them, each want the shop has: its own line and the arrival it waits on, which can be turned down the same way.
+import type { LedgerView, TermView, WantView } from '../../api';
 import { el } from '../dom';
-import { dayText } from '../facts';
+import { dayFactsOf, dayText } from '../facts';
 import type { Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
@@ -66,10 +67,27 @@ function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTM
   return li;
 }
 
+/** What a want's note says under its line: the arrival it waits on and the day it comes ("The carter comes on
+ * Tuesday."), a whole sentence like the line above it. */
+export function wantArrival(want: WantView): string {
+  return want.arrives === null ? `${want.event_name} has no day set.` : `${want.event_name} comes on ${dayFactsOf(want.arrives).weekday}.`;
+}
+
+/** A want: the shop's own line, the arrival it waits on, and turning it down. It is never owed, so it has no due day. */
+function drawWant(doc: Document, want: WantView, send: Send): HTMLElement {
+  const li = decision(el(doc, 'li', 'note want', el(doc, 'b', 'who', want.line.spans.map((s) => s.text).join(''))));
+  li.dataset['visit'] = want.scene;
+  li.append(el(doc, 'span', 'due', wantArrival(want)));
+  li.append(actionButton(doc, 'note_turn_down', { visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
+  return li;
+}
+
 /** `owedAtCounter`: the commission whose villager is at the counter, owed it (the counter's `owing.visit`), or null. */
-export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null): HTMLElement {
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null,
+  wants: WantView[] = []): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
   for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send, entry.visit === owedAtCounter));
+  for (const want of wants) wall.append(drawWant(doc, want, send));
   return wall;
 }

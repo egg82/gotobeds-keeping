@@ -16,6 +16,7 @@ from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
+from .views.wants import WantView, wants_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
@@ -101,6 +102,8 @@ class StateView(BaseModel):
     """The beat at the counter, or None when the slot's beats are all behind."""
     ledger: list[LedgerView]
     """The open commissions, in the order they opened."""
+    wants: list[WantView]
+    """The wants on the ledger, in the order put up; never owed, so they hold no slot."""
     stock: list[StockView]
     """What the shop holds, sorted by id."""
     recipes: list[RecipeView]
@@ -186,7 +189,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
                      slot=state.slot.value,
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
-                     counter=counter_view(state, world), ledger=ledger_view(state, world),
+                     counter=counter_view(state, world), ledger=ledger_view(state, world), wants=wants_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),

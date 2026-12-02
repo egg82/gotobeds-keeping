@@ -5381,6 +5381,13 @@
             "type": "array",
             "title": "Ledger"
           },
+          "wants": {
+            "items": {
+              "$ref": "#/components/schemas/WantView"
+            },
+            "type": "array",
+            "title": "Wants"
+          },
           "stock": {
             "items": {
               "$ref": "#/components/schemas/StockView"
@@ -5547,6 +5554,7 @@
           "hours_left",
           "counter",
           "ledger",
+          "wants",
           "stock",
           "recipes",
           "sourcing",
@@ -6325,6 +6333,50 @@
           "items"
         ],
         "title": "WaitablesView"
+      },
+      "WantView": {
+        "properties": {
+          "scene": {
+            "type": "string",
+            "title": "Scene"
+          },
+          "recipe": {
+            "type": "string",
+            "title": "Recipe"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          },
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "event_name": {
+            "type": "string",
+            "title": "Event Name"
+          },
+          "arrives": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "scene",
+          "recipe",
+          "line",
+          "event",
+          "event_name",
+          "arrives"
+        ],
+        "title": "WantView",
+        "description": "Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and\nmoves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it."
       },
       "WayPageView": {
         "properties": {

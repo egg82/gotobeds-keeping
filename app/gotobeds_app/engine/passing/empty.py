@@ -27,19 +27,22 @@ from ..supply.source import stops
 from ..world import World
 
 
-def owed_make(state: State, world: World, recipe: Recipe) -> bool:
-    """Making `recipe` serves something open: it makes something (no kept input) and its remedy is owed, either by more
-    commissions on the ledger than the shop holds of it, or to a trade the calendar shows coming for certain (placed today
-    or in the `CERTAIN_DAYS` after, its `when` holding, not yet gone) that takes it while the shop holds nothing it takes."""
-    if stopped(world, recipe):
-        return False
-    remedy = recipe.makes
-    if sum(o.owes == remedy for o in state.ledger) > state.held(remedy):
-        return True
+def owed_remedies(state: State, world: World) -> frozenset[str]:
+    """The remedies something open is owed: those more commissions on the ledger owe than the shop holds, and those a
+    trade the calendar shows coming for certain (placed today or in the `CERTAIN_DAYS` after, its `when` holding, not yet
+    gone) takes while the shop holds nothing it takes."""
+    owing = {o.owes for o in state.ledger if o.owes is not None}
+    owed = {r for r in owing if sum(o.owes == r for o in state.ledger) > state.held(r)}
     gone = {b for b, _ in state.results} | set(state.passed)
-    return any(remedy in v.wants and not any(state.held(x) for x in v.wants)
-               for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
-               if v.kind == "trade" and v.id not in gone)
+    traded = {r for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
+              if v.kind == "trade" and v.id not in gone and not any(state.held(x) for x in v.wants) for r in v.wants}
+    return frozenset(owed | traded)
+
+
+def owed_make(state: State, world: World, recipe: Recipe) -> bool:
+    """Making `recipe` serves something open: it makes something (no kept input) and its remedy is owed
+    (`owed_remedies`). A want on the ledger never holds a slot (`counter/wants.py`)."""
+    return not stopped(world, recipe) and recipe.makes in owed_remedies(state, world)
 
 
 def is_empty(state: State, world: World) -> bool:

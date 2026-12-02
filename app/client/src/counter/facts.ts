@@ -2,7 +2,7 @@
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
   AssessorView, ChalkView, CounterView, DayView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
-  YouView,
+  WantView, YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
 
@@ -58,6 +58,8 @@ export interface Counter {
   visit: CounterView | null;
   /** Open commissions, in the API's order. */
   ledger: LedgerView[];
+  /** The wants on the ledger, in the API's order: never owed, each turned down from its note. */
+  wants: WantView[];
   /** The rings on the back-room wall, in the API's order: what a wait names when one gives way on the way. */
   wall: RingView[];
   /** What the shop holds, in the API's order. */
@@ -127,6 +129,7 @@ export function counterFrom(state: StateView): Counter {
     },
     visit: state.counter,
     ledger: state.ledger,
+    wants: state.wants,
     wall: state.wall,
     stock: state.stock,
     recipes: state.recipes,

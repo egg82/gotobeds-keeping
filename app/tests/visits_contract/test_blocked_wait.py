@@ -1,5 +1,6 @@
-"""The wait the settled counter offers (`engine/supply/blocked.py`): only with work open and blocked on an arrival the
-calendar's own waits can reach, never with someone at the counter, and the arrival that comes first."""
+"""The wait the settled counter offers (`engine/supply/blocked.py`): only with something on the ledger blocked on an
+arrival the calendar's own waits can reach, never for stock alone or with someone at the counter, and the arrival that
+comes first. Wants: `test_wants.py`."""
 from dataclasses import replace
 from typing import Any
 
@@ -43,11 +44,8 @@ def test_no_wait_with_nothing_blocked_nothing_open_or_someone_at_the_counter() -
     assert blocked_wait(nothing_open, w) is None
 
 
-def test_a_held_input_waiting_on_what_an_event_brings_counts_as_blocked_work() -> None:
+def test_broad_stock_with_nothing_on_the_ledger_offers_no_wait() -> None:
     w = world(tea=9)
-    left = apply(b.start(w), Next(), w)  # d_three let go: open on the ledger, owing nothing yet
-    assert left.ledger and left.held("eel") == 1
-    offered = blocked_wait(left, w)  # pickle takes the eel, held, and salt, which Wednesday brings
-    assert offered is not None and offered.id == "wed"
-    no_eel = replace(left, stock=tuple(x for x in left.stock if x[0] != "eel"))
-    assert blocked_wait(no_eel, w) is None, "brew and late hold none of their inputs, and nothing is owed their remedy"
+    left = apply(b.start(w), Next(), w)  # d_three let go: open, owing nothing yet; the eel is held, salt comes Wednesday
+    assert left.ledger and left.held("eel") == 1 and not left.wants
+    assert blocked_wait(left, w) is None, "pickle takes the eel and Wednesday's salt, but nothing on the ledger needs it"

@@ -1,5 +1,5 @@
 {
- "save_id": 44,
+ "save_id": 143,
  "commands": 3,
  "day": 1,
  "month": 2,
@@ -59,6 +59,7 @@
    "declinable": false
   }
  ],
+ "wants": [],
  "stock": [
   {
    "id": "leaf",

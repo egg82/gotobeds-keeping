@@ -1,5 +1,5 @@
 {
- "save_id": 34,
+ "save_id": 263,
  "commands": 207,
  "day": 240,
  "month": 9,
@@ -21,6 +21,7 @@
  "hours_left": 6,
  "counter": null,
  "ledger": [],
+ "wants": [],
  "stock": [
   {
    "id": "bottled_stock",

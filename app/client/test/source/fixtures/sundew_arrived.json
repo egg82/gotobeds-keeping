@@ -1,5 +1,5 @@
 {
- "save_id": 37,
+ "save_id": 266,
  "commands": 21,
  "day": 6,
  "month": 2,
@@ -48,6 +48,7 @@
    "declinable": true
   }
  ],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",

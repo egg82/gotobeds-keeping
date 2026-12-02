@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 25,
+  "save_id": 254,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -110,6 +110,7 @@
     "declinable": false
    }
   ],
+  "wants": [],
   "stock": [
    {
     "id": "angelica",

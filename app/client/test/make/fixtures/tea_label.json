@@ -1,5 +1,5 @@
 {
- "save_id": 16,
+ "save_id": 245,
  "commands": 1,
  "day": 1,
  "month": 2,
@@ -111,6 +111,7 @@
    "declinable": false
   }
  ],
+ "wants": [],
  "stock": [
   {
    "id": "bottled_stock",

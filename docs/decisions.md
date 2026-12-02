@@ -138,18 +138,27 @@ a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End 
 does "Go on" from a done slot. "End morning" stays in the bar for moving on early.
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
-gone, quieter than any primary, whenever work is open and blocked on an arrival, later today or on a later day ("Every
-played day is worth playing", "A wait"). It is one of the calendar's own waits, from the same engine preview, labelled
-with the day it lands on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock work when a recipe that
-cannot be made now, known by then, lacks only what the event brings, and its remedy is owed or the shop already holds
-some of its inputs (Wilf's eel, and the salt the carter brings: `engine/supply/blocked.py`). With nothing open, or
-nothing open blocked, there is no wait button. So the empty salt jar is never the last thing said: Wilf goes, and the
-wait for the cart is the next thing on the counter.
+gone, quieter than any primary, whenever something on the ledger is blocked on an arrival, later today or on a later day
+("Every played day is worth playing", "A wait"). Something on the ledger is an owed remedy, an owed hand-over, a trade
+coming, or a want. It is one of the calendar's own waits, from the same engine preview, labelled with the day it lands
+on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock it when the recipe it needs cannot be made
+now, is known by then, and lacks only what the event brings (`engine/supply/blocked.py`). With nothing on the ledger
+blocked there is no wait button, however much stock the shop holds.
+
+A want is something the shop wants that an event will bring, put on the ledger by a scene's `wants` (the recipe, the
+event and a line) as the scene is seen. Its wall note says the line in the shop's voice and the arrival ("You need salt
+for the eels." over "The carter comes on Tuesday."). A want is shown, never owed: it holds no slot (`slot_done` ignores it), never
+lapses and moves no trust. It clears when a make of its recipe is committed, whatever the make comes to, or when the
+player turns it down from its note ("Turn it down", the same action as on a commission's note). Wilf's salt jar puts
+one up, so the empty jar is never the last thing said: Wilf goes, the want is on the wall, and the wait for the cart is
+the next thing on the counter (`engine/counter/wants.py`).
 
 - **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
   an hour passing, so the front room's hourly sit is gone, and its vignette plays as the slot closes.
 - **Rejected:** a wait offered inside a visit, beside letting the visitor go (both end the visit; the wait is a time
   skip, not a choice about the visitor).
+- **Rejected:** offering the wait whenever the shop holds some of a recipe's inputs (with broad stock it fires almost
+  every slot).
 
 Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `front/idle.json`) is an
 off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is

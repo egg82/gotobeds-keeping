@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 28,
+  "save_id": 257,
   "commands": 109,
   "day": 37,
   "month": 3,
@@ -142,6 +142,7 @@
    "owing": null
   },
   "ledger": [],
+  "wants": [],
   "stock": [
    {
     "id": "bottled_stock",

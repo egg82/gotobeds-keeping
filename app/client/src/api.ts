@@ -15,6 +15,7 @@ export type LineView = components['schemas']['LineView'];
 export type PersonView = components['schemas']['PersonView'];
 export type DayView = components['schemas']['DayView'];
 export type LedgerView = components['schemas']['LedgerView'];
+export type WantView = components['schemas']['WantView'];
 export type TermView = components['schemas']['TermView'];
 export type CommandResult = components['schemas']['CommandResult'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];

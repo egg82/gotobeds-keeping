@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 3,
+  "save_id": 232,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -112,6 +112,7 @@
     "declinable": false
    }
   ],
+  "wants": [],
   "stock": [
    {
     "id": "bottled_stock",

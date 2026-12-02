@@ -19,13 +19,15 @@ first time and the recipe on `State.tried` (`standing/known.py`), then puts one 
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
 says (`stopped` is true). A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
-the first-make hours, since forgetting reset the count. Whether it is stopped keys on the `kept` field alone.
+the first-make hours, since forgetting reset the count. Whether it is stopped keys on the `kept` field alone. Either way
+a want for the recipe leaves the ledger (`counter/wants.py`).
 """
 
 from dataclasses import replace
 
 from .commands import Make
 from .counter.visits import counter
+from .counter.wants import made
 from .content import Recipe
 from .day import ORDER, Slot
 from .errors import Refused
@@ -82,7 +84,7 @@ def make(state: State, world: World, command: Make) -> State:
         raise Refused("book_away")
     after = take(spend(state, world, hours_now(state, recipe)), recipe.inputs)
     kept = {x.id for x in world.content.ingredients if x.kept}
-    after = tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id)
+    after = made(tried(use(after, tuple(x for x, _ in recipe.inputs if x not in kept)), recipe.id), world, recipe.id)
     if stopped(world, recipe):
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
     return put(_mastered(after, recipe), ((recipe.makes, 1),))
