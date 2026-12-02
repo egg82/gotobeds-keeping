@@ -7,6 +7,7 @@ import type { Job } from '../state';
 import { comesOf, goalOf, statusOf } from '../words';
 import { drawBottle, drawTray } from './bottle';
 import { control, type Ui } from './control';
+import { traceRules } from '../../telemetry';
 
 
 function pips(doc: Document, total: number, on: number): HTMLElement {
@@ -18,7 +19,7 @@ function pips(doc: Document, total: number, on: number): HTMLElement {
 
 function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const rules = ui.table.items.map((i) => el(doc, 'li', '', el(doc, 'b', '', i.name), el(doc, 'span', '', i.rule)));
-  return el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules));
+  return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
 }
 
 function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void): HTMLElement {

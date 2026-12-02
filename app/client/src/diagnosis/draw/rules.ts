@@ -1,5 +1,6 @@
 // The rules, on demand: closed until asked for, and absent from the guided first.
 import { el } from '../../counter/dom';
+import { traceRules } from '../../telemetry';
 
 const RULES = [
   'Mark what you saw, Yes or No. A mark crosses out each condition that shows the other answer.',
@@ -9,5 +10,5 @@ const RULES = [
 ];
 
 export function drawRules(doc: Document): HTMLElement {
-  return el(doc, 'details', 'dx-rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...RULES.map((r) => el(doc, 'li', '', r))));
+  return traceRules(el(doc, 'details', 'dx-rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...RULES.map((r) => el(doc, 'li', '', r)))));
 }

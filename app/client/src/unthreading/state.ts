@@ -11,6 +11,7 @@ import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { liveOf, readingOf, type Plan } from './reading';
+import { traceStep } from '../telemetry';
 
 /** A commission's owed releasing as the surface names it. */
 export interface Job {
@@ -38,6 +39,7 @@ export interface Work {
 export type { Done } from '../backroom/working';
 
 export class UnthreadingState extends WorkingState {
+  trace() { return { screen: 'unthreading', case: this.work.table.id }; }
   private plan: Plan = [];
 
   constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
@@ -84,6 +86,7 @@ export class UnthreadingState extends WorkingState {
         this.plan = [];
         break;
     }
+    traceStep(control, action.kind === 'undo' || action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
   }
 }
