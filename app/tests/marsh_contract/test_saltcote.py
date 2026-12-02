@@ -10,7 +10,7 @@ from gotobeds_app.engine import (NO_CONTENT, Assessor, Child, Days, PlayedDay, S
 from gotobeds_app.sim.story.saltcote import check_count
 from tests.marsh_contract.build import calendar_data
 
-LAW = Assessor("cobb", (Stage("weighs", "weighs", "weighing", 2, "weighs", "draft"),), (), "draft")
+LAW = Assessor("cobb", (Stage("weighs", "weighs", "weighs your stock", 2, "weighs", "draft"),), (), "draft")
 KEPT = When("fork", ("seen",))
 """The girl stands while the fork scene was seen; her walk home comes while it was not."""
 COUNT = Saltcote(18, 40, 41, (Child("girl", KEPT, "draft", home="walk"),), "draft")

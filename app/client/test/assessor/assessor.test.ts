@@ -29,7 +29,7 @@ assert.deepEqual(said, ['Back room sealed Thu 5 Mar to Tue 10 Mar', 'Recipe book
 assert.ok(assessorTexts({ ...warned, sealed: null }, 31).includes('Wat warned you: Cobb comes tomorrow at ten'));
 assert.deepEqual(phoneShown(assessorLines(sealed, 33)), [true, false, true], 'a phone drops the book (the mortar says it), never the next visit');
 assert.deepEqual(phoneShown(assessorLines({ ...sealed, next_visit: null }, 33)), [true, true]);
-assert.equal(nextChalkText(warned), 'Thu: sealing', 'a known visit folds into the chalk line as its weekday and stage');
+assert.equal(nextChalkText(warned), 'Thu: back room sealed', 'a known visit folds into the chalk line as its weekday and stage');
 assert.equal(nextChalkText(sealed), null, 'a visit that hangs on Saturday\'s mark is not folded');
 assert.equal(nextChalkText({ ...warned, next_visit: null }), null);
 assert.equal(nextChalkText(null), null);
