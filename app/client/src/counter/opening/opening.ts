@@ -12,7 +12,7 @@ import { el, refuse } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { play } from '../talk/play';
-import { drawBackdrop, fitBackdrop } from './backdrop';
+import { drawBackdrop, fitBackdrop } from '../backdrop';
 import { drawBook, type News } from './book';
 import { drawPage } from './page';
 import { OPENING } from './text';
