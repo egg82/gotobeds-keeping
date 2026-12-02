@@ -1,5 +1,7 @@
-"""Each working's piece-count ceiling and the load-time check against it (`checks.py`, `ceilings.json`)."""
+"""Each working's size plan and ceiling (`data/workings/ceilings.json`), the load-time check against it (`checks.py`)
+and its spread readout (`readout.py`)."""
 
-from .checks import check_ceilings, shipped
+from .checks import built, check_ceilings, shipped
+from .readout import Spread, spread
 
-__all__ = ["check_ceilings", "shipped"]
+__all__ = ["Spread", "built", "check_ceilings", "shipped", "spread"]

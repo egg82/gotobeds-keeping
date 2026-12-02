@@ -1,0 +1,65 @@
+{
+  "note": "Each working's size plan: its cases in the order the player meets them, each with the pieces it opens with (for a releasing, its live charms with every earlier case on its ring released; a row with `settled` names another start it can meet). The content check fails a built case whose size is not its row's. A size changes only by editing this plan in its own reviewed change, signed off by the design session, never one case at a time. The ceilings bound the plan: a row over its working's ceiling carries a `reason`, and so does any start of a releasing over it. Only the owner raises a ceiling, after playtest.",
+  "ceilings": {"diagnosis": 5, "bottle": 6, "threading": 6, "unthreading": 5, "forgetting": 6},
+  "plan": {
+    "diagnosis": [
+      {"case": "bryony_gran_tired", "pieces": 2},
+      {"case": "bryony_tom_cough", "pieces": 2},
+      {"case": "wat_kit_keeping", "pieces": 2},
+      {"case": "lettice_dream", "pieces": 3},
+      {"case": "lettice_coat_let_go", "pieces": 3},
+      {"case": "lettice_coat_held", "pieces": 3},
+      {"case": "lettice_son_walks", "pieces": 3},
+      {"case": "josiah_fog_cough", "pieces": 2},
+      {"case": "abner_maud_sleep", "pieces": 2},
+      {"case": "bryony_friend_awake", "pieces": 2},
+      {"case": "wat_sedge_rings", "pieces": 3},
+      {"case": "bryony_tom_again", "pieces": 2},
+      {"case": "jory_sober", "pieces": 3},
+      {"case": "wat_almswoman_chest", "pieces": 2},
+      {"case": "wat_kit_supper", "pieces": 2},
+      {"case": "wat_kit_grow", "pieces": 2},
+      {"case": "abner_maud_yesterday", "pieces": 2},
+      {"case": "abner_maud_years", "pieces": 2},
+      {"case": "abner_maud_dropsy", "pieces": 2},
+      {"case": "wat_kit_cough", "pieces": 2},
+      {"case": "abner_maud_changing", "pieces": 2},
+      {"case": "abner_maud_water", "pieces": 2}
+    ],
+    "bottle": [
+      {"case": "wat_browband", "pieces": 3},
+      {"case": "hob_moss", "pieces": 3},
+      {"case": "ivy_ring", "pieces": 4},
+      {"case": "amos_bell", "pieces": 4},
+      {"case": "josiah_shawl", "pieces": 5}
+    ],
+    "threading": [
+      {"case": "kit_keeping", "pieces": 4},
+      {"case": "gran_keeping", "pieces": 4},
+      {"case": "ferry_keeping", "pieces": 5},
+      {"case": "alms_keeping", "pieces": 5},
+      {"case": "girl_keeping", "pieces": 5},
+      {"case": "cottage_keeping", "pieces": 4},
+      {"case": "bryony_keeping", "pieces": 5}
+    ],
+    "unthreading": [
+      {"case": "maud_nights", "pieces": 3},
+      {"case": "sedge_ferry_release", "pieces": 5},
+      {"case": "sedge_alms_release", "pieces": 5},
+      {"case": "sedge_girl_release", "pieces": 5},
+      {"case": "gran_undone", "pieces": 4},
+      {"case": "kit_whole", "pieces": 5},
+      {"case": "maud_yesterday", "pieces": 3},
+      {"case": "maud_years", "pieces": 3},
+      {"case": "maud_years", "settled": [], "pieces": 7, "reason": "Her years after both earlier visits were missed: the releasing rolls forward and frees all three subjects at once, so it opens with their three names, three holds and the feather, and no ten-place cord does it with fewer. Rolling forward is the kinder rule: the extra charms come from the player's own misses, in this one start, and freezing a missed subject for good would close Maud's later releases for one slip."},
+      {"case": "maud_whole", "pieces": 4}
+    ],
+    "forgetting": [
+      {"case": "lettice_brother", "pieces": 3},
+      {"case": "wilf_agnes", "pieces": 4},
+      {"case": "ivy_husband", "pieces": 4},
+      {"case": "tom_bryony", "pieces": 5},
+      {"case": "hob_moss_gone", "pieces": 5}
+    ]
+  }
+}

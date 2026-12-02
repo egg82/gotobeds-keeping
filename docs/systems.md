@@ -38,7 +38,7 @@ Pure Python, stdlib only, no clock or I/O: it takes a save's seed and command lo
 
 ## Minigames
 
-One pure rules module each, its solver beside it; each case is data (pieces, goal, the readings it must show). A case's piece count is checked at load against its working's ceiling (`app/gotobeds_app/content/ceilings/`).
+One pure rules module each, its solver beside it; each case is data (pieces, goal, the readings it must show). A case's piece count is checked at load against its row in its working's size plan, bounded by the working's ceiling (`app/gotobeds_app/content/ceilings/`).
 
 | Minigame | Verb | Where | Pattern |
 |---|---|---|---|
