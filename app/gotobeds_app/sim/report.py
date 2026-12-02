@@ -6,8 +6,8 @@ from .. import logs
 from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
+from .policies import Measured
 from .run import Failure, Run
-from .story.reach import Reach
 from .violation import NOT_CHECKED
 
 LOG = logging.getLogger("gotobeds.sim")
@@ -49,11 +49,14 @@ def print_floor(floor: Floor) -> None:
               held=floor.held or "-", violations=len(floor.failures))
 
 
-def print_reach(reach: Reach, world: World) -> None:
-    """Measured against target, per ending; a readout, never a failure."""
-    for ending, target, measured in reach.rows(world):
-        logs.info(LOG, "sim.reach", ending=ending, target="-" if target is None else target, measured=measured,
-                  runs=reach.runs)
+def print_reach(measured: Measured, world: World) -> None:
+    """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure."""
+    reach, policy = measured.reach, measured.policy
+    for ending, target, share in reach.rows(world, measured.aim, policy.light):
+        logs.info(LOG, "sim.reach", policy=policy.name, aim=measured.aim or "-", ending=ending,
+                  target="-" if target is None else target, measured=share, runs=reach.runs)
+    for failure in measured.failures:
+        print_failure(failure)
 
 
 def print_repeats(run: Run, pools: dict[str, int]) -> None:

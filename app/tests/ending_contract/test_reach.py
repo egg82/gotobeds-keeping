@@ -1,5 +1,6 @@
 """Each ending's target reach (`reach` on its row, `light_reach` on the endings) is data, and the simulator reads out how
-often seeded runs reach each ending beside it (`sim/story/reach.py`), a readout that never fails."""
+often a policy's runs reach each ending beside the target of the row it aims at (`sim/story/reach.py`), a readout that
+never fails."""
 from dataclasses import replace
 from typing import Any
 
@@ -45,7 +46,7 @@ def _run(ending: str | None, colouring: str = "sleep") -> Run:
     return Run(1, "p", 2, replace(state, ending=reached), (), (), Readout(), 0)
 
 
-def test_the_readout_counts_each_ending_and_the_light_version_over_every_run():
+def _tally() -> tuple[Reach, str, str]:
     w = world(_first(reach=15))
     endings = w.content.endings
     assert endings is not None
@@ -53,6 +54,25 @@ def test_the_readout_counts_each_ending_and_the_light_version_over_every_run():
     reach = Reach()
     for run in (_run(first), _run(first, "light"), _run(second), _run(None)):
         reach.add(run)
-    rows = {e: (target, measured) for e, target, measured in reach.rows(w)}
+    return reach, first, second
+
+
+def test_the_readout_counts_each_ending_and_the_light_version_over_every_run():
+    reach, first, second = _tally()
+    w = world(_first(reach=15))
+    endings = w.content.endings
+    assert endings is not None
+    rows = {e: (target, measured) for e, target, measured in reach.rows(w, first, False)}
     assert rows[first] == (15, 50.0) and rows[second] == (None, 25.0) and rows["light"] == (None, 25.0)
     assert len(rows) == len(endings.endings) + 1
+
+
+def test_only_the_row_aimed_at_carries_its_target_and_the_light_version_its_own_when_held_against_the_policy():
+    reach, first, second = _tally()
+    w = world(_first(reach=15))
+    assert {e: t for e, t, _ in reach.rows(w, second, False)}[first] is None
+    assert {e: t for e, t, _ in reach.rows(w, None, False)}[first] is None
+    assert {e: t for e, t, _ in reach.rows(w, first, True)}["light"] is None  # the shipped fixture has no light_reach
+    lit = world({**_first(reach=15), "light_reach": 10})
+    assert {e: t for e, t, _ in reach.rows(lit, first, True)}["light"] == 10
+    assert {e: t for e, t, _ in reach.rows(lit, first, False)}["light"] is None

@@ -1,0 +1,26 @@
+"""Named player policies for the reach readout (docs/decisions.md, "Every way and ending has two routes"). The readout
+asks how often a player who aims at an ending reaches it, so each policy is a player a person could be, played with seeded
+noise, and reach is counted per policy and per ending it aims at (`runs.py`), a readout that never fails a build.
+
+`policies.json`:
+
+```
+{"policies": [policy, ...]}
+policy: {"name": text,
+         "aims_at"?: an ending kind (one variant of the policy per ending row of that kind; with `serves`),
+         "serves"?: "trust" (the row's patrons' visits served for the most trust) or "real_problems" (each patron's real
+                    problem met by an outcome that owes no keeping, calling back or forgetting),
+         "miss"?: chance 0..1 (an aimed visit slips and is let go), "neglect"?: chance 0..1 (a visit it does not aim at is
+         let go), "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
+         waiting), "light"?: true (the endings' `light_reach` is held against its runs),
+         "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims}
+```
+
+An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every
+policy plays through the same engine commands the invariant runs check, so the previews each reads are the ones checked
+there. The invariant runs keep the `random`, `diligent` and `obliging` players."""
+
+from .load import Policy, load_policies, variants
+from .runs import Measured, measure
+
+__all__ = ["Measured", "Policy", "load_policies", "measure", "variants"]

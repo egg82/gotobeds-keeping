@@ -1,4 +1,4 @@
-"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--floor]`."""
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--floor | --reach]`."""
 
 import argparse
 import logging
@@ -15,7 +15,7 @@ from .report import (LOG, print_branch, print_failure, print_floor, print_named,
 from .run import Failure, play
 from .sitting import Sitter
 from .content.weather import check_weather
-from .story.reach import Reach
+from .policies import measure
 
 
 def target_day(library: Library) -> int:
@@ -32,10 +32,9 @@ def plain_pools(library: Library) -> dict[str, int]:
 def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
     every slot that offers it (`sitting.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes, and last how often the seeded runs reached each ending (`story/reach.py`)."""
+    it goes."""
     target = days if days is not None else target_day(library)
     world = library.world()
-    reach = Reach()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
@@ -43,12 +42,10 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
         for player in PLAYERS:
             run = play(library, seed, player, target)
             print_run(run, world)
-            reach.add(run)
             failures += run.failures
         sitter = play(library, seed, "sitter", target, using=Sitter())
         print_run(sitter, world)
         print_repeats(sitter, plain_pools(library))
-        reach.add(sitter)
         failures += sitter.failures
     for branch in (*check_branches(library), *check_term_bands(library, world)):
         print_branch(branch)
@@ -57,7 +54,16 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
         print_named(named)
         failures += named.failures
     print_not_checked()
-    print_reach(reach, world)
+    return failures
+
+
+def reach(library: Library, seeds: int) -> list[Failure]:
+    """How often each player policy's runs reach each ending (`policies/`), printed, never a failure; the failures are
+    the invariants its runs broke."""
+    world, failures = library.world(), list[Failure]()
+    for measured in measure(library, seeds):
+        print_reach(measured, world)
+        failures += measured.failures
     return failures
 
 
@@ -76,9 +82,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--seeds", type=int, default=3, help="seeds 1..N, each played by every player")
     parser.add_argument("--days", type=int, default=None, help="play until this day (default: past the last played day)")
     parser.add_argument("--floor", action="store_true", help="run only the route floor (the nightly runs it on its own)")
+    parser.add_argument("--reach", action="store_true",
+                        help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
     args = parser.parse_args(argv)
     logs.setup()
-    failures = floor(load_content()) if args.floor else simulate(load_content(), args.seeds, args.days)
+    library = load_content()
+    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else simulate(library, args.seeds, args.days)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor else args.seeds,
-              floor=args.floor, violations=len(failures))
+              floor=args.floor, reach=args.reach, violations=len(failures))
     return 1 if failures else 0

@@ -24,6 +24,9 @@ through the engine and it fails only on invariants. Rhythm and pacing are printe
   on the way; a `Branch` per run, its `failures` empty when it came.
 - `check_names(library)` (`branches/names.py`): every name on Ebba's list is written in a run steered to each state of
   the beat its `learned` names; a `Named` per run.
+- `python -m gotobeds_app.sim --reach [--seeds N]` (`policies/`): plays each named player policy, each variant of it, with
+  seeds 1..N to the morning after the ending day and prints how often it reaches each ending, beside the target of the one
+  it aims at; the same invariants are checked on the way.
 - `python -m gotobeds_app.sim [--seeds N] [--days D]`: plays seeds 1..N, every player, to day D (default: the day after
   the last played day), then every branch and name, prints logfmt readouts and exits 1 on a violation.
 
