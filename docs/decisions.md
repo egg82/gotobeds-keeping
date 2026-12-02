@@ -56,8 +56,9 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still
-  offered. A make that makes nothing (a kept input, such as Wilf's eel under salt) never holds a slot (#360).
+  nothing owed to make, nothing to hand over, serve or thread), up to the last played day; a morning with work open is
+  still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input, such as Wilf's eel under
+  salt) never does either ("A slot with nothing more in it closes on a vignette").
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
@@ -117,41 +118,52 @@ no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a 
 - **Rejected:** dice on supply or brewing. A miss must trace to the player's scheduling or a gamble they chose.
 - **Rejected:** a chance of a working failing, however small.
 
-## Waiting is a vignette, and the odd one is off
+## A slot with nothing more in it closes on a vignette, and the odd one is off
 
-With nobody at the counter and an hour left in the morning or afternoon, the player can sit an hour in the front room:
-a `wait` of one hour. It spends the hour and shows one short vignette in the shop's voice: a neighbour passing, or
-something in the shop itself. It changes nothing else, so idling is never worth optimising. It is offered only in a
-slot the player is already in, and an empty slot still passes on its own, so a wait never makes a day worth playing.
-It trades an hour for a vignette, so it is as honest as any commitment: when the hour is the slot's last, the sit ends
-the slot in the same command, and the offer says so before it is sent (`ends_slot`): the page reads "Sit out the
-morning" and opens the end-of-slot sheet with the end-slot preview taken after the hour is spent (`idle.ends`), so what
-ending lets go is shown by the one preview, not a second (design sessions on #112 and #214).
+A slot with nothing more in it is done (`slot_done` on the state view): nobody at the counter or still to come, and
+nothing to do that anything open is owed. Nothing is timed, so it never passes by itself: the slip shows the slot's
+closing line, one short vignette in the shop's voice (a neighbour passing, or something in the shop itself), and the
+player's next "Go on" ends the slot. It is shown, not asked. The vignette changes nothing, so it is never worth
+chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
+counter and the remedy it owes (owner rulings on #349 and #353).
 
-The wait's label says what you do and where: "Watch the street for an hour", "Sit by the stove for an hour", "Stand in
-the doorway for an hour", "Mind the shop for an hour" (owner, on #343; this replaces a label that named no place). Every
-vignette has a `place` (`window`, `stove`, `door` or `shop`), and a vignette that fits none is dropped. The season bag is
-a fixed draw, so the offer carries the place of the vignette the wait will draw (`idle.place`), and the page's label
-keys on that field. "Sit out the morning" stays as worded. A wait never follows a conversation as the only thing
-offered: a visit ends on its exit, and the room's tools stay where the eye goes ("Every visit ends with the visitor
-going").
+A make holds a slot only when something open is owed that remedy: an owed commission or hand-over the shop holds too
+few of, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
+ahead is a choice, so it never holds the day: the mortar stays usable until "Go on" passes the slot, and a slot entered
+with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
+makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
 
-- **Rejected:** a sit that leaves the slot at 0 hours for the player to end. A button that leaves you at 0 hours to tap
-  again is friction with no decision in it.
+The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
+a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
+does "Go on" from a done slot. "End morning" stays in the bar for moving on early.
 
-Most vignettes are ordinary village life. One in every `off_one_in` waits (content data, `front/idle.json`) is an off
-customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is a
-shuffle bag drawn through Chance, so every run of that many waits holds exactly one off vignette, and the seed decides
-which wait it is. A second bag per season picks the vignette, so a winter day never says a harvest line, and no
-vignette repeats before its season's pool has come round. A wait at night draws nothing.
+The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
+gone, quieter than any primary, whenever work is open and blocked on an arrival, later today or on a later day ("Every
+played day is worth playing", "A wait"). It is one of the calendar's own waits, from the same engine preview, labelled
+with the day it lands on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock work when a recipe that
+cannot be made now, known by then, lacks only what the event brings, and its remedy is owed or the shop already holds
+some of its inputs (Wilf's eel, and the salt the carter brings: `engine/supply/blocked.py`). With nothing open, or
+nothing open blocked, there is no wait button. So the empty salt jar is never the last thing said: Wilf goes, and the
+wait for the cart is the next thing on the counter.
 
-The vignettes are read again and again across a year, so each season's bag is sized for a player who waits often: one
-who sits once in every slot that offers it. The simulator plays that player each seed and prints, per season, the
-waits sat, the repeats and the pool (`sim.vignettes`), a readout and never a failure. When content grows the year, that
-readout says which bag to grow. A line read that often leans on no tic: no twist ending on every line, no appended
-beat after the sentence is done.
+- **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
+  an hour passing, so the front room's hourly sit is gone, and its vignette plays as the slot closes.
+- **Rejected:** a wait offered inside a visit, beside letting the visitor go (both end the visit; the wait is a time
+  skip, not a choice about the visitor).
 
-- **Rejected:** a rate as an independent roll per wait. It allows long droughts and streaks; a bag keeps the off
+Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `front/idle.json`) is an
+off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is
+a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds exactly one
+off vignette, and the seed decides which one it is. A second bag per season picks the vignette, so a winter day never
+says a harvest line, and no vignette repeats before its season's pool has come round. A night closes on nothing, and
+once an ending is fixed nothing is drawn.
+
+The vignettes are read again and again across a year, so each season's bag is sized for the closings a run passes.
+The simulator prints, for every run, per season, the slots closed on a vignette, the repeats and the pool
+(`sim.vignettes`), a readout and never a failure. When content grows the year, that readout says which bag to grow. A
+line read that often leans on no tic: no twist ending on every line, no appended beat after the sentence is done.
+
+- **Rejected:** a rate as an independent roll per closing. It allows long droughts and streaks; a bag keeps the off
   customer rare and evenly spaced.
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
@@ -282,8 +294,7 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit and no wait is offered while Ebba's label is at the
-counter (a wait is offered only with nobody there: "Waiting is a vignette"). It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
@@ -829,7 +840,7 @@ and print reach with none. The readout is never a failure (owner refinement on #
 still check every invariant, and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
 target disagree, the content moves, never the floor.
 
-- **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`, the sitter). They are there to
+- **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`). They are there to
   break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
   in name only.
@@ -1292,10 +1303,8 @@ advance button shows. Every option says what it does: when a visitor is owed a r
 the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
 not made yet, "Say the sleep tea is not ready". While the owed villager is at the counter the wall note hides its "Hand
 over", so the hand-over is in one place; the note offers it again when they are away. On the guided
-First's hand-over only the hand-over is offered (`leavable` false).
-A scene that offers a wait (`offered_wait`) is a decision too: the wait is the primary, dated from the offer's preview
-("Wait for the carter: Tuesday 3 February"), with "Let Wilf go" quiet beside it. Letting him go costs nothing: the wait
-stays in the calendar sheet until it is refused, and the wall's commissions keep their dates.
+First's hand-over only the hand-over is offered (`leavable` false). A scene never offers a wait: the wait for an
+arrival comes on the settled counter once the visitor has gone ("A slot with nothing more in it closes on a vignette").
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
@@ -1323,7 +1332,8 @@ the current view without changing anything: a sheet's "Close", a working's way b
 names the outcome as the player will see it ("Let Wilf go", "Look into it", "End morning"), and a goes label says where
 the player ends up ("Back to the counter", "Into the back room"). A sheet's "Close" and the end sheet's "Not yet" leave
 the player in the room the sheet lies over, which is already in view. An action that asks first has the outcome of what
-it asks about: "End morning" and an offered wait open the sheet that says what passes. The regions are the slip's foot,
+it asks about: an offered wait opens the sheet that says what passes, and "End morning" does when ending lets
+something go. The regions are the slip's foot,
 the choices row, the edge shelf (the bar), the work surface (the counter top, the back room's table), the wall, a
 sheet, and a working.
 
@@ -1349,9 +1359,8 @@ The gate is `app/client/render/actions.mjs`. It draws every screen in `app/clien
 fixtures at phone and desktop width, and checks each control by its `data-action` id and region, never by its words:
 each sits in its own region with its vocabulary label, no two different actions in a decision share an outcome, no
 action on the same thing is visible twice on the screen (a wall note's action is the counter's own, so the two count as
-one), and at most one control advances the talk. The salt jar scene still offers a wait beside "Let Wilf go", and both end the visit
-(a wait offered in a visit also sends the visitor away). The gate marks exactly that screen as an expected failure
-until #349 takes the wait out of the visit.
+one), and at most one control advances the talk. A screen may be marked as an expected failure with its one expected
+reason, strictly: once it passes, the mark has to go.
 
 - **Rejected:** checking labels by matching words on screen. The gate reads the id the code put there; the words are
   checked only against the vocabulary's own label for that id.
