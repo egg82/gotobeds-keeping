@@ -62,19 +62,3 @@ def test_a_candidate_stays_up_on_free_nights_and_never_works_what_it_refuses():
     run = play(lib, 1, "stays", 12, using=candidate_player(world, Candidate((), BACK_ROOM, stays=FREE)), checked=False)
     assert payments(awake.state)["sleep"] == 0 < payments(run.state)["sleep"]
     assert run.state.workings == ()
-
-
-def test_a_scene_on_a_stuck_mark_leans_toward_renewing_late_and_one_open_to_a_moving_mark_does_not():
-    lib = library()
-    late, = leanings(lib, When(None, ("two", "three"), hold="longest_stuck"))
-    assert (late.late, late.refusals, late.lean) == (True, ((),), {})
-    assert leanings(lib, When(None, ("moving", "two"), hold="stuck")) == ()
-
-
-def test_a_late_candidate_renews_each_ring_on_the_last_night_it_holds():
-    lib = library()
-    world = lib.world()
-    renewals = [[d for d, kind in play(lib, 1, "late", 50, using=candidate_player(world, Candidate((), late=late)),
-                                       checked=False).state.workings if kind == "keeping" and d > 40]
-                for late in (False, True)]
-    assert renewals == [[42, 44, 46], [45, 47, 49]]

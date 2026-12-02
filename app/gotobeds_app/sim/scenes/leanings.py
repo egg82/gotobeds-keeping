@@ -10,22 +10,18 @@ The leanings, by the colouring a scene's `when` waits on:
   renewing; and, once no visit is left before the ending day, stay up on a night whose morning brings nobody while
   that leaves sleep under memories and the payments still few enough for the light version, so memories can lead;
 - light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
-- some or many customers in The shop: every route on file, with the back room never opened.
-
-Beside those, a scene waiting on the water mark stuck (a `when` on `hold`, `stuck` or `longest_stuck`, that leaves out
-`moving`) gets a leaning that renews each ring only on the last night it holds, so a cluster of renewals falling due
-spills over into the next week's reading."""
+- some or many customers in The shop: every route on file, with the back room never opened."""
 
 import random
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    LIGHT_MOST, CallBack, Command, EndSlot, Renew, State, StayUp, Thread, When, World, holds_through, payments,
-    stay_up_offer,
+    LIGHT_MOST, CallBack, Command, EndSlot, Renew, State, StayUp, Thread, When, World, payments, stay_up_offer,
 )
 
 from ..branches.placed import placed_days
+from ..branches.routes import early
 from ..branches.shop import BACK_ROOM
 from ..branches.steer import Aim, once_per_state, steered
 from ..players import Player
@@ -48,7 +44,7 @@ class Candidate:
     stays: str | None = None
     """When its player stays up: `FREE`, `TOPUP` or never."""
     late: bool = False
-    """Its player renews each ring only on the last night it holds."""
+    """Its player renews each ring only on the last night it holds, as its route says."""
 
 
 @dataclass(frozen=True)
@@ -59,7 +55,6 @@ class Leaning:
     stays: str | None = None
     every_route: bool = False
     """It plays every route on file, not only those to the scene's ending."""
-    late: bool = False
 
 
 def forgettings(library: Library) -> dict[str, str]:
@@ -70,13 +65,7 @@ def forgettings(library: Library) -> dict[str, str]:
 
 
 def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
-    """The leaning toward a stuck water mark when `when` waits on one, then those toward the colourings `when`'s
-    conditions on an ending name, when they name only one of them."""
-    stuck = any(c.hold in ("stuck", "longest_stuck") and "moving" not in c.states for c in when.conditions)
-    return ((Leaning({}, ((),), late=True),) if stuck else ()) + _colouring(library, when)
-
-
-def _colouring(library: Library, when: When) -> tuple[Leaning, ...]:
+    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them."""
     named = {s for c in when.conditions if c.ending is not None for s in c.states}
     if named == {"sleep"}:
         return (Leaning({}, ((),), FREE),)
@@ -121,14 +110,8 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         if _stays(state, world, candidate.stays, last):
             return StayUp()
         command = player(state, library, world, rng)
-        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and (
-            command.ring in candidate.unrenewed or candidate.late and _early(state, command.ring))
+        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed \
+            or candidate.late and early(state, command)
         return EndSlot() if refused else command
 
     return once_per_state(chooser)
-
-
-def _early(state: State, ring: str) -> bool:
-    """Ring `ring` would still hold unrenewed tomorrow."""
-    last = next((holds_through(h) for h in state.wall if h.ring == ring), None)
-    return last is not None and state.day < last

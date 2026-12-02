@@ -933,9 +933,9 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A scene waiting on a stuck mark also gets each ring renewed only on the
-last night it holds, so a cluster of renewals spills into the next week's reading (Mother Sedge's three rings, renewed on
-nights 45, 47 and 49, stick the readings of 21 and 28 March). A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds
+(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
+so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
 CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
 yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
