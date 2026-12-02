@@ -2,6 +2,7 @@
 from `model.py` or its kind's own module."""
 
 from dataclasses import dataclass
+from functools import cached_property
 
 from .assessor import Assessor
 from .kinds.figure import Figure
@@ -44,3 +45,17 @@ class Content:
     endings: Endings | None = None
     """Which ending each patron, pair or kind has, and the day one is decided; None: no ending is reached."""
     achievements: tuple[Achievement, ...] = ()
+
+    @cached_property
+    def visit_by_id(self) -> dict[str, Visit]:
+        """The visits by id; the content never changes, and a sim looks beats up thousands of times a run."""
+        return {v.id: v for v in self.visits}
+
+    @cached_property
+    def scene_by_id(self) -> dict[str, Scene]:
+        return {s.id: s for s in self.scenes}
+
+    @cached_property
+    def riding_by_day(self) -> dict[int, tuple[str, ...]]:
+        """The riding scenes that may come on a played day, worked out once per day (`counter/riding.py`)."""
+        return {}

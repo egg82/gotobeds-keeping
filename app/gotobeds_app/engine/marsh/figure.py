@@ -1,6 +1,6 @@
 """Ebba's figure on the causeway (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"; story bible,
 Story tab, "What you see of it"): the post she stands at, derived from `State.workings`, never stored; whether the window
-shows her now; and the scenes that say where she is when it can't.
+shows her now; and when a report of where she is is due, for the scenes that say so when it can't.
 
 Posts are counted from the shop outward: she stands at `FAR_POST`, the furthest the window draws, until the forbidden
 work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays. Every working but a releasing counts
@@ -10,32 +10,24 @@ slot, unless she is at the back step, which the window cannot see.
 
 Once an ending is fixed, its fiction can move her (a `figures` entry of hers on `EndingType`): from its day she stands at
 the post it names, or is off the causeway altogether (`stands_at`), and the window and the simulator's report read that.
-The fiction can also stand the shopkeeper on the causeway (`shopkeeper_at`), the same shape beside hers or in her place. The riders below keep
+The fiction can also stand the shopkeeper on the causeway (`shopkeeper_at`), the same shape beside hers or in her place. The reports keep
 to the workings' post, since an ending fixes nothing until its own scenes say so and riders stop once it is fixed.
 
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
 (`arrival_day`), which is a beat and so stops a skip or a wait, and then on every played day's morning after; on days
-that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). On a played day the content's report for her post rides along after the morning's
-beats, unless the window shows her there today or did on a played clear day since she reached it (it never shows the
-back step, so that post's report always rides). The scene's own `when` says whether Bryony gives it: once, and not
-while she is wary. The content's `gauge` scene, if any, rides along right after whichever report rides, so it is only
-ever told on a morning she has come nearer; its own `when` says which such morning."""
+that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). The
+reports are riding scenes (`days.riding`): a report's `when` names the post on `hold`'s `report` reading, which is her
+post on a played day unless the window shows her there today or did on a played clear day since she reached it
+(`report_due`; it never shows the back step, so that post's report is always due). The scene's own `when` says the rest:
+once, and not while she is wary. The gauge scene rides after them and names every post, so it is only ever told on a
+morning she has come nearer."""
 
 from ..day import Slot
 from ..endings.after import frozen
 from ..content import Stand
 from ..state import State
 from ..world import World
-
-FAR_POST = 7
-BACK_STEP = 0
-WORKINGS_PER_POST = 2
-"""A placeholder under #64. The target: a player who says yes to every patron reaches the back step around when the
-years run out, while one patron's way (four to six keepings and callings back, their renewals and a forgetting) leaves
-her partway up the causeway."""
-STAYS_AWAY = frozenset({"releasing"})
-"""Kinds of working on `State.workings` that never bring her nearer; every other kind does."""
-
+from .posts import BACK_STEP, FAR_POST, STAYS_AWAY, WORKINGS_PER_POST
 
 def _nights(state: State, day: int) -> list[int]:
     """The nights, before `day`, of every working that brings her nearer, in order."""
@@ -116,16 +108,15 @@ def passed(state: State, world: World, days: range) -> tuple[str, ...]:
     return (figure.passing,)
 
 
-def reports(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The report riding along on played day `day`'s morning, after its beats, and the gauge right after it."""
-    figure = world.content.figure
+def report_due(state: State, world: World, day: int) -> int | None:
+    """The post whose report is due on played day `day`'s morning, or None: where she stands, unless that is the far post
+    or the window shows her there on `day` or on a played clear day since she reached it (it never shows the back step,
+    so that post's report is always due)."""
     at = post_on(state, day)
-    scene = None if figure is None or at == FAR_POST else figure.report(at)
-    if figure is None or scene is None:
-        return ()
-    told = (scene,) if figure.gauge is None else (scene, figure.gauge)
+    if at == FAR_POST:
+        return None
     if at == BACK_STEP:
-        return told
+        return at
     since = _reached(state, day)
     shown = is_clear(world, day) or any(since <= d.day < day and is_clear(world, d.day) for d in world.content.days.played)
-    return () if shown else told
+    return None if shown else at

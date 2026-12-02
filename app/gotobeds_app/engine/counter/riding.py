@@ -8,8 +8,11 @@ from ..world import World
 
 
 def _cast(world: World, beat: str) -> tuple[str, ...]:
-    visit = next((v.villager for v in world.content.visits if v.id == beat), None)
-    return (visit,) if visit is not None else next((s.cast for s in world.content.scenes if s.id == beat), ())
+    visit = world.content.visit_by_id.get(beat)
+    if visit is not None:
+        return (visit.villager,)
+    scene = world.content.scene_by_id.get(beat)
+    return () if scene is None else scene.cast
 
 
 def _here(world: World, day: int, ride: Riding) -> bool:
@@ -21,4 +24,7 @@ def _here(world: World, day: int, ride: Riding) -> bool:
 
 def riding(world: World, day: int) -> tuple[str, ...]:
     """The riding scenes that may come on played day `day`'s morning, in data order."""
-    return tuple(r.scene for r in world.content.days.riding if _here(world, day, r))
+    known = world.content.riding_by_day.get(day)
+    if known is None:
+        known = world.content.riding_by_day[day] = tuple(r.scene for r in world.content.days.riding if _here(world, day, r))
+    return known

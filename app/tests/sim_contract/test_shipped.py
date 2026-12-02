@@ -114,7 +114,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
     assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
     assert "repeat_rate=" in out and "plain_pool=" in out
@@ -136,5 +136,6 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     out = capsys.readouterr().out
     assert "policy=aims_one aim=nine_nights ending=nine_nights target=60 measured=100.0 runs=1" in out
     assert "ending=honest_prices target=- measured=0.0" in out and "ending=into_the_marsh target=- measured=0.0" in out
+    assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.done seeds=1 floor=false reach=true violations=0" in out

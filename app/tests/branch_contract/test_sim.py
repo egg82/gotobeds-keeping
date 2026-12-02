@@ -22,7 +22,7 @@ def _riders() -> set[str]:
     law, figure = library().content.assessor, library().content.figure
     out: set[str] = {r.scene for r in library().content.days.riding}
     out |= set() if law is None else {*(s.scene for s in law.stages), *((law.warning,) if law.warning else ())}
-    return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step, *filter(None, (figure.gauge,))})
+    return out | (set() if figure is None else {figure.at_step})
 
 
 def _on_ending() -> set[str]:

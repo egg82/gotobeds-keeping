@@ -34,6 +34,20 @@ def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str,
     return {}
 
 
+def _wrong(visit: Visit, aimed: str, rng: random.Random) -> str:
+    """A plausible wrong outcome for the diagnosis `visit`: another of the outcomes the case's remedies reach (each has a
+    reply in `on_outcome`) than `aimed`; `aimed` when it has no other."""
+    others = sorted(set(visit.on_outcome) - {aimed})
+    return rng.choice(others) if others else aimed
+
+
+def _served(policy: Policy, visit: Visit, outcome: str, slips: random.Random) -> str:
+    """`outcome`, or, with the policy's `diagnosis_error` chance for a diagnosis, a plausible wrong one."""
+    if visit.kind != "diagnosis" or policy.diagnosis_error == 0.0 or slips.random() >= policy.diagnosis_error:
+        return outcome
+    return _wrong(visit, outcome, slips)
+
+
 def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tuple[Aim, ...]:
     """The aims of `policy`, aimed at ending `aim`, for the run of `seed`: for each counter visit placed before the
     ending day, in content order, the aimed outcome or the let-go state, or no aim at all (the visit is played as the
@@ -41,6 +55,7 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
     endings = world.content.endings
     assert endings is not None, "policies need endings content"
     rng = random.Random(f"{seed}:{policy.name}:{aim}")
+    slips = random.Random(f"{seed}:{policy.name}:{aim}:diagnosis")
     aimed, days = _aimed(world, policy, aim, endings.day), placed_days(world)
     out: list[Aim] = []
     for visit in world.content.visits:
@@ -48,7 +63,7 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
         if visit.kind not in LET_GO or days.get(visit.id, endings.day) >= endings.day:
             continue
         if visit.id in aimed:
-            out.append((visit.id, LET_GO[visit.kind] if roll < policy.miss else aimed[visit.id]))
+            out.append((visit.id, LET_GO[visit.kind] if roll < policy.miss else _served(policy, visit, aimed[visit.id], slips)))
         elif roll < policy.neglect:
             out.append((visit.id, LET_GO[visit.kind]))
     return tuple(out)
