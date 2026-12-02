@@ -69,8 +69,14 @@ class OpeningView(BaseModel):
 
     ebba: list[str]
     """Ebba's last entries, in her hand on the ledger's left page; empty when content has no opening."""
+    news_from: int
+    """The index in `lines` from which the ledger shows the unwritten dates and the label, as the news."""
+    unwritten: list[str]
+    """The dated lines after Ebba's last entry, with nothing written beside them (the day she went, then the days
+    after). Empty when content has no opening."""
     lines: list[LineView]
-    """Read one at a time after the player has signed; empty when content has no opening."""
+    """Read one at a time after the player has signed, each naming the picture behind it; empty when content has no
+    opening."""
     label: str | None
     """One of Ebba's jar labels, shown with the last of `lines`; None when content has no opening."""
     skippable: bool
@@ -175,9 +181,10 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
         return None
     opening = content.book.opening
     if opening is None:
-        return OpeningView(ebba=[], lines=[], label=None, skippable=later_save)
+        return OpeningView(ebba=[], news_from=0, unwritten=[], lines=[], label=None, skippable=later_save)
     scene = next(s for s in content.scenes if s.id == opening.scene)
-    return OpeningView(ebba=[e.line for e in opening.ebba], lines=[line_view(content, ln, state) for ln in scene.lines],
+    return OpeningView(ebba=[e.line for e in opening.ebba], news_from=scene.lines.index(opening.news),
+                       unwritten=list(opening.unwritten), lines=[line_view(content, ln, state) for ln in scene.lines],
                        label=opening.label, skippable=later_save)
 
 

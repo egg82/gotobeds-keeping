@@ -1,6 +1,7 @@
 """The wall calendar's schedule as the play routes show it, built from the engine's `schedule`. Certain days and rumoured
 days are separate kinds: a rumoured day has no arrivals field, so nothing on it can be read as a promise."""
 
+from dataclasses import replace
 from typing import Literal
 
 from pydantic import BaseModel
@@ -28,7 +29,8 @@ class ArrivalView(BaseModel):
 
 
 class SupplyDayView(BaseModel):
-    """A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."""
+    """A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):
+    everything on it comes true. The walk's day and the days after it carry no event or feast."""
 
     day: DayView
     arrivals: list[ArrivalView]
@@ -87,8 +89,10 @@ def _rumour(content: engine.Content, state: engine.State, rumour_id: str) -> Rum
 def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     plan = engine.schedule(state, world)
     content = world.content
+    walk = engine.walk_day(state)
     def facts(day: int) -> engine.DayFacts:
-        return engine.day_facts(state, world, day)
+        shown = engine.day_facts(state, world, day)
+        return shown if walk is None or day < walk else replace(shown, events=(), feast=None)
     certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
                              expected=[person(content, v) for v in d.expected], walk=d.walk) for d in plan.certain]
     rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, state, r) for r in d.rumours],

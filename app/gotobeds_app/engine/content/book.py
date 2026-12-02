@@ -9,6 +9,10 @@ opening:  {"scene": scene id (its lines are the opening's, read after the player
                     ending's figure arrives on its anniversary: `content/book_checks.py`),
            "ebba": [{"on": "MM-DD", "text": str}, ...] (at least 1; Ebba's last entries, in her hand on the ledger's
                    left page, each shown as its date and then its text),
+           "news": line id (the line of its scene from which the ledger shows the news: the dated lines with nothing
+                   written, and the jar label),
+           "blank": int >= 1 (how many dated lines follow her last entry, from the day she went, with nothing written
+                    beside them: the ledger shows the news),
            "label": str (one of her jar labels, shown with the opening's last line), "source"}
 page:     {"villager": id, "trades": str (what they trade in kind), "history": [str, ...] (at least 1; the
            shopkeeper's entries), "ebba": [str, ...] (Ebba's labels for them, in her hand), "source"}
@@ -17,9 +21,10 @@ page:     {"villager": id, "trades": str (what they trade in kind), "history": [
 A second page for one villager is `duplicate_id` at `pages[i].villager`. Every string is display text only."""
 
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any
 
-from ..fields import Fault, at, faults_as, listed, month_day, obj, text, texts
+from ..fields import Fault, at, count, faults_as, listed, month_day, obj, text, texts
 from ..when import MonthDay
 from .error import ContentFormatError, source
 
@@ -45,8 +50,17 @@ class Opening:
     scene: str
     went: MonthDay
     ebba: tuple[LedgerEntry, ...]
+    news: str
+    blank: int
     label: str
     source: str
+
+    @property
+    def unwritten(self) -> tuple[str, ...]:
+        """The dated lines after her last entry, each as the ledger shows it: the day she went, then the days after."""
+        first = date(2001, *self.went)
+        days = (first + timedelta(days=n) for n in range(self.blank))
+        return tuple(f"{d.day} {MONTHS[d.month - 1]}." for d in days)
 
 
 @dataclass(frozen=True)
@@ -70,11 +84,11 @@ EMPTY_BOOK = Book()
 
 
 def _opening(data: Any, where: str) -> Opening:
-    o = obj(data, where, ("scene", "went", "ebba", "label", "source"))
+    o = obj(data, where, ("scene", "went", "ebba", "news", "blank", "label", "source"))
     ew = at(where, "ebba")
     entries = tuple(LedgerEntry(*_entry(e, f"{ew}[{i}]")) for i, e in enumerate(listed(o["ebba"], ew, 1)))
     return Opening(text(o["scene"], at(where, "scene")), month_day(o["went"], at(where, "went")), entries,
-                   text(o["label"], at(where, "label")), source(o, where))
+                   text(o["news"], at(where, "news")), count(o["blank"], at(where, "blank"), 1), text(o["label"], at(where, "label")), source(o, where))
 
 
 def _entry(data: Any, where: str) -> tuple[MonthDay, str]:

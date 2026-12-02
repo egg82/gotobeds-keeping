@@ -256,7 +256,11 @@ rumour, and rumour is never presented as a promise. Ingredients are guaranteed f
 within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
 changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
 the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
-else comes; the days it takes are not held to what they showed before (design ruling on #394). The
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The server keeps that
+to the end: the whole week is then served as certain days, the walk's day and every day after carrying no event or feast
+(no rumoured square, so never the dashed "Nothing heard", which would promise something might still be heard), the page
+leaves a deadline off them, and a wait for anything on or after the walk's day is refused, `past_the_walk` (design ruling
+on #402). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
@@ -2038,8 +2042,8 @@ A new game has one start press: "Open the shop" on the front page (the owner's d
 session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
 rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
 player signs.
-The fog covers the title moment on the front page only. Behind the opening's book and lines it stands still, and nothing
-there changes from line to line.
+The fog covers the title moment on the front page only. The opening's counter pictures stand still; its one moving
+picture is the window's own drifting fog on the walking-out line (`The story shows before it tells`, below).
 Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
 and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
 `app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
@@ -2094,6 +2098,25 @@ A line never states an hour, a day or a count that a data field owns (owner, on 
 for an hour" while the card said two, because a recipe's hours fall with each making. Where a line truly needs such a
 figure, its data carries a placeholder field filled from the same function the card uses (no line needs one yet). Lines are
 read for this by a writer, never checked by a pattern over words ("two pats of butter" is not a number to fill).
+
+## The story shows before it tells
+
+Show, don't tell, wherever a picture can (owner, 2026-12-01, on #334). A line never narrates what the screen already
+shows, and carries what a picture can't: who the player is, the ague, that they have never made a remedy. Clue lines a
+decision depends on are still said outright (the three-clue rule); showing comes first, but is never a reason to drop a
+line the player needs.
+
+- **Each line names its picture.** A scene's line may carry a `backdrop` field (`counter` or `window`), never keyed on its
+  words. Every line of the opening has one: the counter, empty and dimmed, for the room the player is about to work in;
+  the window's causeway in fog with nobody on it for the line where Ebba walks out past the third post. The page never
+  draws what didn't happen. Later scenes extend the same field with figures and light (#336).
+- **The ledger shows the news.** Ebba's last entries are written in her hand, each with its date; then the dates carry on
+  from the day she went, with nothing written beside them, and her jar label. The empty lines are the news, and the
+  `news` field names the line they appear with.
+- **Readable a step at a time.** The lines read so far stay above the one being read, so the player sees where they are.
+- **The opening ends by easing into the counter.** The last line is the first morning, with the bell ringing; its button
+  hands the named save to the counter beneath and the layer fades away once, as the first visitor is there. No
+  other picture moves.
 
 ## Lines carry the scene in full sentences, and every name is introduced
 

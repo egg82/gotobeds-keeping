@@ -23,7 +23,7 @@ class WaitableView(BaseModel):
     preview: WaitPreviewView | None
     """What `wait_for` this id would do; None when the rules refuse it, and `refused` says why."""
     refused: str | None
-    """The refusal code (`no_such_day`, `played_day_between`, `lands_empty`); None when `preview` is there."""
+    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `lands_empty`); None when `preview` is there."""
 
 
 class WaitablesView(BaseModel):

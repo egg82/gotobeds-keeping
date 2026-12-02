@@ -19,9 +19,9 @@ rolled.
 - `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
   arrivals (`arrivals_for`, then `coming_on`) and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
-  today, each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
+  today (none once the walk is set: every day of the week is then certain), each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
   carries arrivals: past the certain days nothing is promised. Once the last years are paid (`standing/costs.py`,
-  `walk_day`), the walk's day and every day after it show nothing, since nothing else comes once the shopkeeper walks
+  `walk_day`), the whole week is certain, and the walk's day and every day after it show nothing, since nothing else comes once the shopkeeper walks
   into the marsh, and the walk's day is marked `walk`: it is always a certain day, the dawn after the working's night.
 - `short_between(world, remedy, first, last)`: the inputs of the first recipe (content order) that makes `remedy` which
   are offered on no day from `first` through `last`; empty when none is short or no recipe makes it. Checked content
@@ -159,10 +159,10 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
 
 def schedule(state: State, world: World) -> Schedule:
     today, walk = state.day, walk_day(state)
-    certain = tuple(_supply_day(state, world, d) for d in range(today, today + CERTAIN_DAYS + 1))
-    rumoured = tuple(RumourDay(d, (), ()) if walk is not None and d >= walk else
-                     RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))
-                     for d in range(today + CERTAIN_DAYS + 1, today + WEEK_DAYS))
+    certain_to = today + (WEEK_DAYS if walk is not None else CERTAIN_DAYS + 1)
+    certain = tuple(_supply_day(state, world, d) for d in range(today, certain_to))
+    rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))
+                     for d in range(certain_to, today + WEEK_DAYS))
     return Schedule(certain, rumoured)
 
 

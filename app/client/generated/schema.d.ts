@@ -1217,6 +1217,8 @@ export interface components {
             mood: string;
             /** Spans */
             spans: components["schemas"]["SpanView"][];
+            /** Backdrop */
+            backdrop?: string | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -1327,6 +1329,10 @@ export interface components {
         OpeningView: {
             /** Ebba */
             ebba: string[];
+            /** News From */
+            news_from: number;
+            /** Unwritten */
+            unwritten: string[];
             /** Lines */
             lines: components["schemas"]["LineView"][];
             /** Label */
@@ -1861,7 +1867,8 @@ export interface components {
         };
         /**
          * SupplyDayView
-         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true.
+         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):
+         *     everything on it comes true. The walk's day and the days after it carry no event or feast.
          */
         SupplyDayView: {
             day: components["schemas"]["DayView"];
