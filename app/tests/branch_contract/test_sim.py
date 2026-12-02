@@ -175,8 +175,9 @@ def test_the_chain_of_aims_goes_up_every_beat_a_when_names_not_only_the_first():
 
 
 def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_first():
-    """A lost wish burns one herb more than the recipes offered on no patron's route pay for by then: the run takes Wat's
-    horse chestnuts, on his last visit before the ask, for the chestnut bottle."""
+    """A lost wish burns one herb more than the recipes the herb bed makes sure of by then: the run takes Wat's horse
+    chestnuts, on his last visit before the ask, and Lettice's spirits for the chestnut bottle, since an afternoon the
+    cart comes may pass before the forgetting is owed."""
     lib = library()
     world = lib.world()
     def cond(beat: str, state: str) -> When:
@@ -185,9 +186,10 @@ def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_
         ("wilf_forgot_kept", "wilf_eel_kept", 89), ("wilf_forgot_lost", "wilf_eel_lost", 89),
         ("tom_forgot_kept", "tom_summer_kept", 215), ("tom_forgot_lost", "tom_summer_lost", 215),
         ("hob_forgot_kept", "hob_pup_kept", 276), ("hob_forgot_lost", "hob_pup_lost", 276))}
-    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"),),
-                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"),),
-                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"),)}
+    spirits = ("lettice_forget", "terms:rarity")
+    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"), spirits),
+                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"), spirits),
+                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"), spirits)}
 
 
 def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():

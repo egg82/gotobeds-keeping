@@ -22,7 +22,7 @@ import waitLapse from './fixtures/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 import waitableThirtyFive from './fixtures/waitable_day_thirty_five.json';
 import keptEel from '../make/fixtures/made_kept_eel.json';
-import slotDone from './fixtures/slot_done.json';
+import slotDone from './fixtures/settled/slot_done.json';
 import { endSlot as endTheSlot } from '../../src/counter/time/end';
 import type { PageState, StateStack } from '../../src/shell/stack';
 

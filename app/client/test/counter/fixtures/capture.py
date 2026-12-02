@@ -83,7 +83,7 @@ save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
 save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
 save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
 save('counter/fixtures/empty_counter', play(*EMPTY).last)
-save('counter/fixtures/slot_done', play(TONIC, NEXT).last)  # Bryony served, nothing owed: the morning closes on its vignette
+save('counter/fixtures/settled/slot_done', play(TONIC, NEXT).last)  # Bryony served, nothing owed: the morning closes on its vignette
 save('shelves/fixtures/clue_found', play(('find_clue', {'shelf': 'ebba'})).last)
 s = play(NEXT, END)
 save('counter/fixtures/end_slot_result', s.last)
@@ -91,7 +91,7 @@ save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))
 save('counter/fixtures/night_empty_counter', play(*TO_WILF, NEXT).get('state'))
 save('counter/fixtures/josiah_day_two', play(*TO_WILF, END).last)
 save('make/fixtures/salt_jar', play(*TO_WILF, WILF).last)
-save('counter/fixtures/after_wilf', play(*TO_WILF, WILF, NEXT).last)  # he goes, and the counter offers the wait for the cart
+save('counter/fixtures/settled/after_wilf', play(*TO_WILF, WILF, NEXT).last)  # he goes, and the counter offers the wait for the cart
 save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, NEXT, ('wait_for', {'target': 'carter'})).last)
 tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))

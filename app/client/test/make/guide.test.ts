@@ -5,7 +5,7 @@ import { counterFrom } from '../../src/counter/facts';
 import { makeGuide } from '../../src/counter/make/guide';
 import { waitLabel } from '../../src/actions/vocabulary';
 import bryonyState from '../counter/fixtures/bryony_state.json';
-import afterWilf from '../counter/fixtures/after_wilf.json';
+import afterWilf from '../counter/fixtures/settled/after_wilf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaLabel from './fixtures/tea_label.json';
 
