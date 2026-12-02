@@ -84,11 +84,18 @@ def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[
         assert [c for c in clauses if comes(state, w, c)] == [fate(results)], results
 
 
-def test_exactly_one_wedding_clause_for_every_result_bryony_s_second_visit_can_leave():
-    fates = {"tom_cough": "spread_bryony_wed", "bryony_told": "spread_bryony_free"}
-    _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free"],
-              [{"bryony_tom_cough": r} for r in results_of("bryony_tom_cough")],
-              lambda r: fates.get(r["bryony_tom_cough"], "spread_bryony_married"))
+def _wedding(r: dict[str, str]) -> str:
+    """Told Tom no herself by either visit (her fate), else the wedding Tom's cough put off, else married."""
+    if {"bryony_told", "bryony_told_again"} & set(r.values()):
+        return "spread_bryony_free"
+    if r["bryony_tom_cough"] == "tom_cough":
+        return "spread_bryony_wed"
+    return "spread_bryony_wed_late" if r["bryony_tom_again"] == "tom_cough_again" else "spread_bryony_married"
+
+
+def test_exactly_one_wedding_clause_for_every_result_bryony_s_second_visit_and_its_second_chance_can_leave():
+    _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free", "spread_bryony_wed_late"],
+              result_sets("bryony_tom_cough", "bryony_tom_again"), _wedding)
 
 
 @pytest.mark.parametrize(("asked", "clause"), [((), "spread_bryony_route"), ((("gran", "bryony"),), "spread_bryony_tied")])
