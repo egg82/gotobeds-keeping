@@ -164,6 +164,9 @@ class State:
     let go by `Next`, or acted on, is not listed. `standing/met.py` reads it."""
     wants: tuple[str, ...] = ()
     """The scenes whose want stands on the ledger, in the order seen (`counter/wants.py`)."""
+    wants_passed: tuple[str, ...] = ()
+    """The scenes whose want an `EndSlot` walked past while it held the slot, in order: it never holds a slot again
+    (`counter/wants.py`, `walk_past`)."""
     introducing: bool = False
     """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`."""
     bar_introduced: bool = False

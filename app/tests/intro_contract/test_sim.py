@@ -45,7 +45,7 @@ def _new(lib: Library) -> list[str]:
 def test_a_step_placed_after_its_need_turns_it_red():
     """The want's step waiting for a night that is short of hours never comes, and the want is made all the same."""
     assert _new(_moved(library(), "make_want", "night_short")) == [
-        f"introduced_{p}: make_want needed on day 4 morning before it was introduced" for p in ("diligent", "obliging")]
+        f"introduced_{p}: make_want needed on day 2 morning before it was introduced" for p in ("diligent", "obliging")]
 
 
 def test_without_need_beating_spacing_a_step_comes_late_and_it_turns_red(monkeypatch: pytest.MonkeyPatch):

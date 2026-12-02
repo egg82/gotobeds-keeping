@@ -5,7 +5,8 @@ causeway, post 6 to post 1, never the back step. A content change that moves eit
 read off the workings, which an ending fixing does not move.
 
 The scenes that wait on the back step (`step_scenes`) must come in some run that reaches it, over the seeds the yes
-policy is played with, unless `pace_held.json` holds them under an issue (`scenes/held.py`)."""
+policy is played with, unless `pace_held.json` holds them under an issue (`scenes/held.py`). A route that names a `scene`
+(the front-door signs only a particular way of playing reaches) must bring that scene itself."""
 
 from dataclasses import replace
 from pathlib import Path
@@ -60,7 +61,7 @@ def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, 
     line = None if world.content.figure is None else world.content.figure.at_step
     for policy in marked:
         for aim in variants(world, policy):
-            for seed in range(SEED, seeds + 1):
+            for seed in range(SEED, min(seeds, policy.seeds or seeds) + 1):
                 run = _play(library, world, policy, aim, until, seed)
                 post = post_on(run.state, run.state.day)
                 runs.append(run)
@@ -70,6 +71,9 @@ def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, 
                     failures.append(Failure(seed, run.player, Violation(EBBA_PACE, f"{run.player} {wrong}"), run.log))
                 elif policy.ebba == "back_step" and line is not None and all(b != line for b, _ in run.state.results):
                     detail = f"{run.player} reached the back step and {line} never played"
+                    failures.append(Failure(seed, run.player, Violation(EBBA_PACE, detail), run.log))
+                elif policy.scene is not None and all(b != policy.scene for b, _ in run.state.results):
+                    detail = f"{run.player} reached the back step and {policy.scene} never came"
                     failures.append(Failure(seed, run.player, Violation(EBBA_PACE, detail), run.log))
     return tuple(runs), tuple(failures)
 

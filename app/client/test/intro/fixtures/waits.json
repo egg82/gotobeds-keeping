@@ -1,5 +1,5 @@
 {
- "save_id": 48,
+ "save_id": 109,
  "commands": 13,
  "day": 1,
  "month": 2,
@@ -40,6 +40,8 @@
     ],
     "backdrop": null
    },
+   "come": false,
+   "under": null,
    "event": "carter",
    "event_name": "The carter",
    "arrives": {

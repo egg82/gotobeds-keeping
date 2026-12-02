@@ -4,12 +4,13 @@ import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
 import { choiceSpecs, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
-import { wantArrival } from '../../src/counter/talk/ledger';
+import { wantUnder } from '../../src/counter/talk/ledger';
 import backMade from './fixtures/owing/made.json';
 import backShelf from './fixtures/owing/shelf.json';
 import backUnmade from './fixtures/owing/unmade.json';
 import saltJar from '../make/fixtures/salt_jar.json';
 import afterWilf from './fixtures/settled/after_wilf.json';
+import eelAfternoon from '../make/fixtures/eel_afternoon.json';
 import slotDone from './fixtures/settled/slot_done.json';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
@@ -92,10 +93,14 @@ const settled = counterFrom(gone.state);
 assert.equal(settled.visit, null);
 assert.deepEqual([settled.offeredWait?.id, settled.offeredWait?.preview.arrives.weekday], ['carter', 'tuesday']);
 // The empty jar puts a want on the wall, in the shop's voice, with the arrival it waits on.
-assert.deepEqual(settled.wants.map((w) => [w.scene, w.line.spans.map((s) => s.text).join(''), wantArrival(w, settled.day.number)]),
+assert.deepEqual(settled.wants.map((w) => [w.scene, w.line.spans.map((s) => s.text).join(''), wantUnder(w, settled.day.number)]),
   [['salt_jar_empty', 'You need salt for the eels.', 'The carter comes on Tuesday.']]);
 assert.deepEqual(jar.wants, [], 'it goes up once the scene is seen');
-assert.equal(wantArrival(settled.wants[0]!, settled.wants[0]!.arrives!.day), 'The carter comes today.', 'on the day it comes');
+assert.equal(wantUnder(settled.wants[0]!, settled.wants[0]!.arrives!.day), 'The carter comes today.', 'on the day it comes');
+// Once the salt is in, the note says so and never names the carter again; the line under it is the API's.
+const salted = counterFrom(eelAfternoon as StateView).wants[0]!;
+assert.deepEqual([salted.line.spans[0]!.text, wantUnder(salted, 2)], ['The salt has come.', 'You can salt the eels now.']);
+assert.equal(wantUnder({ ...salted, under: null }, 2), null, 'come, with no line under it from the API: nothing drawn');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);

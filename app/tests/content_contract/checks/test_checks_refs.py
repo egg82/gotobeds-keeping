@@ -80,3 +80,17 @@ def test_an_event_supply_is_checked_against_the_calendars_events_not_its_feasts(
 def test_every_calendar_event_id_is_accepted_for_an_event_supply() -> None:
     for event in ("carter", "market"):
         assert listing(put(data(), ("ingredients", 1, "from", 1, "event"), event)) == []
+
+
+def test_each_line_of_a_scenes_want_must_name_a_line() -> None:
+    want = {"recipe": "r_salve", "event": "carter", "line": "shop_says", "come": "shop_says", "now": "shop_says",
+            "later": "shop_says", "let_go": "shop_says"}
+    recipe = {"id": "r_salve", "inputs": {"mint": 1}, "hours": [1], "makes": "balm", "known_from": {"day": 1, "slot": "morning"},
+              "source": "draft"}
+    def wanting(**lines: str):
+        return put(put(data(), ("recipes",), [recipe]), ("scenes", 0, "wants"), want | lines)
+
+    assert [p for p in listing(wanting()) if p[0].startswith("scenes[0].wants")] == []
+    for field in ("line", "come", "now", "later", "let_go"):
+        got = listing(wanting(**{field: "no_line"}))
+        assert [p for p in got if p[0].startswith("scenes[0].wants")] == [(f"scenes[0].wants.{field}", "unknown_id", ())]

@@ -30,7 +30,8 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 
 
 def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
-    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard"]
+    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
+                            "lets_bryony_down"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
@@ -199,3 +200,38 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
     assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]
+
+
+ROUTES = {"amos_comes_by_front": "keeps_the_years", "bryony_comes_by_front": "lets_bryony_down"}
+
+
+@pytest.fixture(scope="module")
+def routed() -> tuple[Run, ...]:
+    runs, found = pace_failures(shipped(), (YES, *(POLICIES[r] for r in ROUTES.values())), None, seeds=1)
+    assert {f.violation.detail for f in found} == {"no policy leaves her partway"}
+    return runs
+
+
+def test_each_front_door_scene_comes_in_its_own_route_and_none_is_held(routed: tuple[Run, ...]):
+    for scene, route in ROUTES.items():
+        [run] = [r for r in routed if r.player == route]
+        assert scene in {b for b, _ in run.state.results}
+    assert step_failures(WORLD, routed) == ()
+
+
+@pytest.mark.parametrize("route", ROUTES.values())
+def test_a_route_whose_scene_does_not_come_turns_the_pace_check_red(route: str):
+    wrong = replace(POLICIES[route], scene="hob_milk_sours")
+    _, found = pace_failures(shipped(), (wrong,), None, seeds=1)
+    assert [f.violation.detail for f in found if f.player == route] == [
+        f"{route} reached the back step and hob_milk_sours never came"]
+
+
+def test_each_route_names_the_scene_it_brings():
+    assert {p.scene: p.name for p in POLICIES.values() if p.scene} == ROUTES
+
+
+def test_the_routes_play_as_they_are_named(routed: tuple[Run, ...]):
+    keeps, lets = (next(r for r in routed if r.player == POLICIES[n].name) for n in ROUTES.values())
+    assert keeps.state.workings and not any(kind == "walk" for _, kind in keeps.state.workings)
+    assert dict(lets.state.trust)["bryony"] < 0 and any(kind == "forgetting" for _, kind in lets.state.workings)

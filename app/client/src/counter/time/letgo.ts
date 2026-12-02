@@ -1,5 +1,6 @@
-// What ending the slot lets go, drawn from the API's preview: each beat still ahead by what letting it go does, the hours
-// left unspent, and what lapses as the day turns. The page states what the preview says and works nothing out.
+// What ending the slot lets go, drawn from the API's preview: each beat still ahead by what letting it go does, each want
+// let go for the rest of the day in the shop's line, the hours left unspent, and what lapses as the day turns. The page
+// states what the preview says and works nothing out.
 import type { AheadView, EndSlotPreviewView } from '../../api';
 import { dayText } from '../facts';
 
@@ -18,6 +19,7 @@ function aheadLine(beat: AheadView): string {
 export function letGoLines(preview: EndSlotPreviewView): string[] {
   const lines = preview.ahead.map(aheadLine);
   if (lines.length === 0) lines.push('No one is at the counter.');
+  lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
   if (hours > 0) lines.push(`${hours} ${hours === 1 ? 'hour goes' : 'hours go'} unspent.`);
   if (preview.next_slot === 'morning') lines.push('The day ends and the next begins.');

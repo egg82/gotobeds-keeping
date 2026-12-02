@@ -52,8 +52,12 @@ class EndSlotPreviewView(BaseModel):
     them on its own line)."""
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
+    wants: list[LineView]
+    """For each want that holds the slot, the line in the shop's voice saying ending the slot lets it go ("The eels go
+    unsalted today."), in the order the wants were seen. Once walked past, a want holds no slot and is listed here no
+    more."""
     lets_go: bool
-    """Ending the slot lets something go: a beat `ahead`, a lapse or a ring giving way. The page asks first only then;
+    """Ending the slot lets something go: a beat `ahead`, a want, a lapse or a ring giving way. The page asks first only then;
     with nothing to lose it ends the slot as asked."""
 
 
@@ -80,6 +84,11 @@ def _giving(due: engine.Due, state: engine.State, world: engine.World) -> RingVi
     return ring_view(state, world, next(h for h in state.wall if h.ring == due.ref))
 
 
+def _wants(state: engine.State, world: engine.World, scenes: tuple[str, ...]) -> list[LineView]:
+    wants = {s.id: s.wants for s in world.content.scenes}
+    return [line_view(world.content, w.let_go, state) for s in scenes if (w := wants[s]) is not None]
+
+
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
@@ -89,4 +98,5 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
                               skipped=[day_view(d) for d in preview.skipped], skip_line=line,
                               passing=passing_lines(world.content, preview.passing, state),
-                              lets_go=bool(preview.ahead or preview.lapses))
+                              wants=_wants(state, world, preview.wants),
+                              lets_go=bool(preview.ahead or preview.wants or preview.lapses))

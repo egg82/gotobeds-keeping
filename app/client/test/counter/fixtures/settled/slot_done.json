@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 68,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -221,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_geese_drove",
+   "id": "idle_winter_teal",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,7 +230,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A man drives six geese down the street with a long stick. One keeps slipping off round the corner of the shop.",
+     "text": "A fowler walks by with a string of teal over his shoulder. He holds them up to your window as if you had asked.",
      "points_at": [],
      "cue": null
     }
