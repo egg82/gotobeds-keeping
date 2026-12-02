@@ -7,7 +7,7 @@ import pytest
 
 from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
                                  preview_end_slot)
-from tests.ending_contract.shipped_walk import beats, shipped_world, walk
+from tests.ending_contract.shipped_walk import beats, overriding, shipped_world, walk
 
 FIRST, NINTH = 408, 417
 """Tuesday 16 March of the next year, the first of the nine nights; Thursday 25 March, Lady Day, the ninth morning."""
@@ -20,7 +20,7 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
     """The walked save with Nine nights fixed on it, coloured so, with `door` at the door."""
     state = walk()
     return replace(state, ending=Reached("nine_nights", "patron", colouring, door),
-                   results=(*state.results, *results), terms=(*state.terms, *terms))
+                   results=overriding(state, results), terms=(*state.terms, *terms))
 
 
 def _play(state: State, until: int) -> tuple[State, list[tuple[int, str]]]:

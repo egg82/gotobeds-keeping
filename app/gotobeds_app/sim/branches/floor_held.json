@@ -1,18 +1,3 @@
 {
-  "held": [
-    {"target": "led_home", "beat": "bryony_tom_cough", "issue": 267},
-    {"target": "everyone_else", "beat": "bryony_gran_tired", "issue": 270},
-    {"target": "everyone_else", "beat": "bryony_tom_cough", "issue": 270},
-    {"target": "everyone_else", "beat": "wat_kit_renewal", "issue": 270},
-    {"target": "everyone_else", "beat": "wat_sedge_rings", "issue": 270},
-    {"target": "everyone_else", "beat": "wat_kit_grow", "issue": 270},
-    {"target": "everyone_else", "beat": "lettice_dream", "issue": 270},
-    {"target": "everyone_else", "beat": "lettice_coat", "issue": 270},
-    {"target": "everyone_else", "beat": "lettice_son_walks", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_sleep", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_yesterday", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_years", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_dropsy", "issue": 270},
-    {"target": "everyone_else", "beat": "abner_maud_changing", "issue": 270}
-  ]
+  "held": []
 }

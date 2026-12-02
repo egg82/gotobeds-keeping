@@ -47,7 +47,14 @@ def results_of(visit: str) -> list[str]:
 def came(visit: str, results: dict[str, str]) -> bool:
     """The shipped `visit` comes after the earlier `results`: its `when` holds on them."""
     v = next(v for v in shipped_world().content.visits if v.id == visit)
-    return v.when is None or all(results.get(c.beat or "", "unmet") in c.states for c in v.when.conditions)
+    return v.when is None or all(standing_in(results, c.beat or "") in c.states for c in v.when.conditions)
+
+
+def standing_in(results: dict[str, str], beat: str) -> str:
+    """Where `beat` stands in `results`: as its second chance does once that has a result (`engine.stands`)."""
+    again = next((v.id for v in shipped_world().content.visits if v.second_chance_of == beat), None)
+    later = results.get(again or "", "unmet")
+    return results.get(beat, "unmet") if later == "unmet" else later
 
 
 def result_sets(*visits: str) -> list[dict[str, str]]:
@@ -68,11 +75,19 @@ def beats(state: State, limit: int = 20) -> list[str]:
     return out
 
 
+def overriding(state: State, results: tuple[tuple[str, str], ...]) -> tuple[tuple[str, str], ...]:
+    """`state`'s results with `results` added, a visit's earlier result and that of its second chance dropped: the walk
+    let the second chance go, and what it left would stand in for the result being set."""
+    set_here = {b for b, _ in results}
+    again = {v.id for v in shipped_world().content.visits if v.second_chance_of in set_here}
+    return (*(r for r in state.results if r[0] not in again), *results)
+
+
 def fixed(ending: str, kind: str, colouring: str, door: str | None = None, results: tuple[tuple[str, str], ...] = (),
           terms: tuple[tuple[str, str], ...] = ()) -> State:
     """The walked save with `ending` fixed on it, coloured so, with `door` at the door and `results` and `terms` added."""
     state = walk()
-    return replace(state, ending=Reached(ending, kind, colouring, door), results=(*state.results, *results),
+    return replace(state, ending=Reached(ending, kind, colouring, door), results=overriding(state, results),
                    terms=(*state.terms, *terms))
 
 

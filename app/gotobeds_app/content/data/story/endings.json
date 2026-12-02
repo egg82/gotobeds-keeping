@@ -11,7 +11,14 @@
     {"id": "boots_that_fit", "reach": 30, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
     {"id": "the_shop", "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
     {"id": "spread_thin", "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
-    {"id": "everyone_else", "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}], "source": "bible"},
+    {"id": "everyone_else", "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}],
+     "fates": [
+       {"patron": "bryony", "met": [{"beat": "bryony_tom_cough", "is": ["bryony_told"]}, {"beat": "bryony_tom_again", "is": ["bryony_told_again"]}]},
+       {"patron": "lettice", "met": [{"beat": "lettice_dream", "is": ["lettice_confessed"]}, {"beat": "lettice_coat_held", "is": ["coat_held"]}]},
+       {"patron": "wat", "met": [{"beat": "wat_kit_renewal", "is": ["wat_told"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}]},
+       {"patron": "abner", "met": [{"beat": "abner_maud_dropsy", "is": ["abner_angelica"]}, {"beat": "abner_maud_changing", "is": ["maud_changing"]}]}
+     ],
+     "source": "bible"},
     {"id": "into_the_marsh", "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
   ],
   "source": "bible"

@@ -66,6 +66,28 @@
     "truth": {"tom_coughing": "no", "bryony_wants_it": "no"}
   },
   {
+    "id": "bryony_tom_again",
+    "features": [
+      {"id": "tom_ailing", "name": "Tom has a cough"},
+      {"id": "bryony_willing", "name": "Bryony wants the wedding"}
+    ],
+    "conditions": [
+      {"id": "tom_ailing_chesty", "name": "Tom's chesty", "ends": "Cough draught, to bring it up.",
+       "has": {"tom_ailing": "yes", "bryony_willing": "either"}},
+      {"id": "bryony_nervy", "name": "Wedding nerves", "ends": "Settling drops. Every bride shakes.",
+       "has": {"tom_ailing": "either", "bryony_willing": "yes"}},
+      {"id": "bryony_unwilling_again", "name": "She doesn't want him", "ends": "Tonic, and tell her the no has to be hers.",
+       "has": {"tom_ailing": "no", "bryony_willing": "no"}}
+    ],
+    "remedies": [
+      {"id": "again_cough_draught", "name": "Cough draught", "outcome": "tom_cough_again", "did": "Gave her a cough draught for Tom."},
+      {"id": "again_settling_drops", "name": "Settling drops", "outcome": "bryony_settled_again", "did": "Gave her settling drops."},
+      {"id": "again_tonic_told", "name": "Tonic, and tell her straight", "outcome": "bryony_told_again", "did": "Gave her a tonic, and told her straight."}
+    ],
+    "treats": {"tom_ailing_chesty": ["again_cough_draught"], "bryony_nervy": ["again_settling_drops"], "bryony_unwilling_again": ["again_tonic_told"]},
+    "truth": {"tom_ailing": "no", "bryony_willing": "no"}
+  },
+  {
     "id": "lettice_dream",
     "features": [
       {"id": "dream_knocking", "name": "He knocks in the dream"},

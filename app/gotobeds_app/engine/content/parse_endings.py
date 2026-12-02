@@ -4,7 +4,7 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import ENDING_KINDS, FICTIONS, FIGURES, PATRONS_OF_KIND, EndingType, Endings, Stand
+from .model_endings import ENDING_KINDS, FICTIONS, FIGURES, PATRONS_OF_KIND, EndingType, Endings, Fate, Stand
 from .model_when import When
 from .parse_visits import when_from_data
 
@@ -24,7 +24,7 @@ def _figures(data: Any, where: str) -> tuple[Stand, ...]:
 
 def _ending(data: Any, where: str) -> EndingType:
     o = obj(data, where, ("id", "kind", "patrons", "figures", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
-                                                                          "reach", "exempt"))
+                                                                          "reach", "exempt", "fates"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -42,6 +42,8 @@ def _ending(data: Any, where: str) -> EndingType:
     fiction = tuple(choice(f, at(where, "fiction"), FICTIONS) for f in named)
     if len(set(fiction)) != len(fiction):
         raise Fault(at(where, "fiction"), "bad_value")
+    if ("fates" in o) != (kind == "everyone_else"):
+        raise Fault(at(where, "fates"), "missing_field" if kind == "everyone_else" else "bad_value")
     exempt = flag(o["exempt"], at(where, "exempt")) if "exempt" in o else False
     reach = _percent(o.get("reach"), at(where, "reach"))
     if exempt and reach is not None:
@@ -50,18 +52,33 @@ def _ending(data: Any, where: str) -> EndingType:
                       fiction=fiction, scenes=scenes, figures=_figures(o["figures"], at(where, "figures")),
                       card=text(o["card"], at(where, "card")) if "card" in o else None,
                       when=_when(o["when"], at(where, "when"), kind) if "when" in o else None,
-                      reach=reach, exempt=exempt)
+                      reach=reach, exempt=exempt,
+                      fates=tuple(_fate(f, f"{at(where, 'fates')}[{i}]") for i, f in enumerate(listed(o.get("fates", []), at(where, "fates")))))
 
 
 def _percent(data: Any, where: str) -> int | None:
     return None if data is None else count(data, where, 0, 100)
 
 
-def _when(data: Any, where: str, kind: str) -> When:
+def _beats(data: Any, where: str) -> When:
     when = when_from_data(data, where)
-    if kind != "mix" or any(c.beat is None for c in when.conditions):
+    if any(c.beat is None for c in when.conditions):
         raise Fault(where, "bad_value")
     return when
+
+
+def _when(data: Any, where: str, kind: str) -> When:
+    if kind != "mix":
+        raise Fault(where, "bad_value")
+    return _beats(data, where)
+
+
+def _fate(data: Any, where: str) -> Fate:
+    o = obj(data, where, ("patron", "met"))
+    met = tuple(_beats(c, f"{at(where, 'met')}[{i}]") for i, c in enumerate(listed(o["met"], at(where, "met"), 1)))
+    if any(w.also for w in met):
+        raise Fault(at(where, "met"), "bad_value")
+    return Fate(text(o["patron"], at(where, "patron")), met)
 
 
 @faults_as(ContentFormatError)

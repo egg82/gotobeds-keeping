@@ -193,7 +193,7 @@ def test_the_shipped_second_chance_passes() -> None:
 def test_each_way_of_breaking_one_is_named() -> None:
     at = f"visits[{AGAIN_AT}]"
     assert broken(second_chance_of="nobody") == [(f"{at}.second_chance_of", "unknown_id")]
-    assert (f"{at}.second_chance_of", "not_a_second_chance") in broken(second_chance_of="wat_kit_cough")
+    assert (f"{at}.second_chance_of", "not_a_second_chance") in broken(second_chance_of="bryony_keep_gran")
     assert (at, "second_chance_too_soon") in broken(second_chance_of="wat_kit_cough")
     assert broken(unannounced=False) == [(f"{at}.unannounced", "second_chance_unannounced")]
     assert broken(when=waiting("unmet", "left", "owed")) == [(f"{at}.when", "second_chance_when")]
