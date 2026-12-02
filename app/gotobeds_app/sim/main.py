@@ -7,12 +7,12 @@ from collections.abc import Sequence
 from .. import logs
 from gotobeds_app.content import Library, load_content
 
-from .branches import check_branches, check_floor, check_names, check_shop, check_term_bands
+from .branches import check_branches, check_floor, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_named, print_not_checked, print_reach,
-                     print_repeats, print_run, print_shop)
-from .run import Failure, play
+                     print_reached, print_repeats, print_run, print_shop)
+from .run import Failure, Run, play
 from .sitting import Sitter
 from .content.weather import check_weather
 from .policies import measure
@@ -32,7 +32,7 @@ def plain_pools(library: Library) -> dict[str, int]:
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
     every slot that offers it (`sitting.py`), and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes."""
+    it goes; last, every visit and case reached by one of those steered runs (`branches/reached.py`)."""
     target = days if days is not None else target_day(library)
     world = library.world()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
@@ -50,12 +50,18 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         shut = check_shop(library, seed, target)
         print_shop(seed, shut)
         failures += shut
+    steered: list[Run] = []
     for branch in (*check_branches(library, jobs=jobs), *check_term_bands(library, world)):
         print_branch(branch)
         failures += branch.failures
+        steered.append(branch.run)
     for named in check_names(library):
         print_named(named)
         failures += named.failures
+        steered.append(named.run)
+    unreached = check_reached(world, steered)
+    print_reached(world, len(steered), unreached)
+    failures += unreached
     print_not_checked()
     return failures
 

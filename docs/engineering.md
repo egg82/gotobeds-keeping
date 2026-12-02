@@ -156,9 +156,10 @@ Since that depends on tuning, the walk is also played under the same checks from
 (`app/tests/sim_contract/test_walk.py`).
 
 `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach]` runs it; `--seeds 0` runs only the cases, every steered branch and
-every name, the check to run before pushing content with a new `when`. `--jobs` plays the branch runs across that many
-processes, with the same output; `sim-sweep` passes the runner's cores, since played one by one they ran close to the
-job's 3-minute timeout. What runs where:
+every name, then checks that every visit in content comes, and every case it carries is taken on, in one of those steered
+runs (`app/gotobeds_app/sim/branches/reached.py`): the check to run before pushing content with a new `when` or a new
+visit. `--jobs` plays the branch runs across that many processes, with the same output; `sim-sweep` passes the runner's
+cores, since played one by one they ran close to the job's 3-minute timeout. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
@@ -170,6 +171,7 @@ job's 3-minute timeout. What runs where:
 | how often each player policy's runs reach each ending, against the `reach` of the row it aims at (`app/gotobeds_app/sim/policies/`) | the policies on file name real endings and play, and the readout prints each ending beside its target (`app/tests/sim_contract/test_policies.py`) | seeds 1 to 100 of every policy and variant (the careful player's `diagnosis_error` and let-go `miss` are data in `policies.json`), as its own job (`python -m gotobeds_app.sim --reach`), printed, never a failure |
 | the shop (`app/gotobeds_app/sim/branches/shop.py`): a player who never opens the back room reaches The shop on the ending day, every invariant held | the check going red on a planted forced working, over a short run (`app/tests/sim_contract/test_shop.py`); the full run is about a second, over a pull request's per-test budget | every seed, beside the seeded players (`simulate`) |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
+| every visit and case reached by a steered run (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one (`app/tests/sim_contract/test_planted.py`), and in `sim-sweep` over every steered run | by the full sweep |
 | the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending or its door is not steered, and is named not checked; the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
