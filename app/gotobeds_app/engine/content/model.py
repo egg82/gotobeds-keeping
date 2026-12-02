@@ -276,6 +276,16 @@ class Unplaced:
 
 
 @dataclass(frozen=True)
+class Riding:
+    """A scene that rides along on played mornings (docs/decisions.md, "A regular's sign rides along when its condition
+    first holds"): its own `when` says when it comes. With `villager` set it rides only on a played day that has a visit
+    or scene of that villager's."""
+    scene: str
+    villager: str | None = None
+
+
+@dataclass(frozen=True)
 class Days:
     played: tuple[PlayedDay, ...]
     unplaced: tuple[Unplaced, ...]
+    riding: tuple[Riding, ...] = ()

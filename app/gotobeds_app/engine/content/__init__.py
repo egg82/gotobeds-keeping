@@ -118,7 +118,7 @@ ring:       {"id", "name", "villager": id (the patron whose keeping it is), "thr
              the kept thing as it is hung), "source"}
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
              "icon"?: sprite id, "source"}   shown only while its day lies beyond the certain days, never as a promise
-days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
+days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?: [riding, ...]}
   played day: {"day": int >= 1 | "after": {"beat": beat id, "days": int >= 1} (exactly one of the two),
                "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
                (default false; true marks a day that closes an arc, whose skip ends on its line),
@@ -126,6 +126,8 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...]}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
+  riding:     {"scene": scene id (rides along on a played day's morning, its own `when` saying when it comes),
+               "villager"?: villager id (only on a played day that places a visit or scene of theirs)}
 ```
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
@@ -142,7 +144,7 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
+from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Riding, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote
@@ -162,7 +164,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Figure", "Report", "figure_from_data", "Idle", "Vignette", "idle_from_data", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]
