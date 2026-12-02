@@ -17,11 +17,11 @@ from tests.sim_contract.lib import library
 
 
 def _riders() -> set[str]:
-    """The Assessor's scenes ride along with his visits, and the reports of Ebba's post along any played day, instead of
-    being placed; the branch check names both not checked."""
+    """The Assessor's scenes ride along with his visits, and the reports of Ebba's post (and the gauge after them) along
+    any played day, instead of being placed; the branch check names both not checked."""
     law, figure = library().content.assessor, library().content.figure
     out: set[str] = set() if law is None else {*(s.scene for s in law.stages), *((law.warning,) if law.warning else ())}
-    return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step})
+    return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step, *filter(None, (figure.gauge,))})
 
 
 def _on_ending() -> set[str]:

@@ -36,11 +36,15 @@ def _holds(state: State, world: World, learned: Learned) -> bool:
 
 def write(state: State, world: World) -> State:
     """`state` with every entry whose `learned` holds and that is not yet written appended to `learned`, dated today, in
-    data order."""
-    done = {x for x, _ in state.learned}
-    new = tuple((e.id, state.day) for e in world.content.grimoire.entries
-                if e.learned is not None and e.id not in done and _holds(state, world, e.learned))
-    return replace(state, learned=state.learned + new) if new else state
+    data order; repeated until none is new, so an entry keyed on another's writing (a name on Ebba's list read through
+    the hold's `names`) is written the same day."""
+    while True:
+        done = {x for x, _ in state.learned}
+        new = tuple((e.id, state.day) for e in world.content.grimoire.entries
+                    if e.learned is not None and e.id not in done and _holds(state, world, e.learned))
+        if not new:
+            return state
+        state = replace(state, learned=state.learned + new)
 
 
 def use(state: State, ingredients: tuple[str, ...]) -> State:

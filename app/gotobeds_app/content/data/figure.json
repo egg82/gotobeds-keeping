@@ -38,5 +38,6 @@
   ],
   "at_step": "ebba_at_step",
   "passing": "ebba_step_passing",
+  "gauge": "ebba_gauge",
   "source": "bible"
 }

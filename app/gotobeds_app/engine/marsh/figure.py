@@ -17,7 +17,8 @@ When she is at the back step, the content's `at_step` scene comes first on the m
 that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). On a played day the content's report for her post rides along after the morning's
 beats, unless the window shows her there today or did on a played clear day since she reached it (it never shows the
 back step, so that post's report always rides). The scene's own `when` says whether Bryony gives it: once, and not
-while she is wary."""
+while she is wary. The content's `gauge` scene, if any, rides along right after whichever report rides, so it is only
+ever told on a morning she has come nearer; its own `when` says which such morning."""
 
 from ..day import Slot
 from ..endings.after import frozen
@@ -102,14 +103,15 @@ def passed(state: State, world: World, days: range) -> tuple[str, ...]:
 
 
 def reports(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The report riding along on played day `day`'s morning, after its beats."""
+    """The report riding along on played day `day`'s morning, after its beats, and the gauge right after it."""
     figure = world.content.figure
     at = post_on(state, day)
     scene = None if figure is None or at == FAR_POST else figure.report(at)
-    if scene is None:
+    if figure is None or scene is None:
         return ()
+    told = (scene,) if figure.gauge is None else (scene, figure.gauge)
     if at == BACK_STEP:
-        return (scene,)
+        return told
     since = _reached(state, day)
     shown = is_clear(world, day) or any(since <= d.day < day and is_clear(world, d.day) for d in world.content.days.played)
-    return () if shown else (scene,)
+    return () if shown else told
