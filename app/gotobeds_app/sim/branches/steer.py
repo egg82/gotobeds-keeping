@@ -8,8 +8,8 @@ from collections.abc import Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, Slot, State,
-    Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable, memories_at_stake, standing, stopped,
-    takes_last_years,
+    Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable, memories_at_stake, offers,
+    standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget
 
@@ -47,6 +47,19 @@ def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Ser
                 yield Serve(visit.id, condition, r)
 
 
+def _memory(state: State, world: World, fresh: list[Recipe]) -> Command | None:
+    """A step toward making one of `fresh`, a recipe not yet made: the make of the first that can be made now, else a
+    sourcing that brings an input of one, else the make of a remedy a sourcing bringing such an input takes as its
+    price and the shop holds none of; None when none of these is open now."""
+    ready = {r.id for r in makeable(state, world)}
+    wanted = {x for r in fresh for x, _ in r.inputs}
+    priced = {m for o in offers(state, world) if o.refused == "not_in_stock" and any(x in wanted for x, _ in o.sourcing.brings)
+              for m in o.sourcing.wants}
+    return (next((Make(r.id) for r in fresh if r.id in ready), None)
+            or next((c for r in fresh if (c := source_for(state, world, {r.makes}, set())) is not None), None)
+            or next((Make(r.id) for r in makeable(state, world) if r.makes in priced), None))
+
+
 def _burn_toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that works `visit`'s owed forgetting toward the outcome `aim` names (a case with a wish ends two ways):
     a make of a recipe not yet made while the winning plan that ends so would burn more herbs than there are memories to
@@ -59,10 +72,8 @@ def _burn_toward(state: State, library: Library, world: World, visit: Visit, aim
         return None
     herbs = len(forget.reading(case, plan).burnt)
     if len(memories_at_stake(state, herbs)) < herbs:
-        fresh = next((r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)), None)
-        made = None if fresh is None else Make(fresh.id) if any(r.id == fresh.id for r in makeable(state, world)) else source_for(
-            state, world, {fresh.makes}, set())
-        return made or (EndSlot() if state.slot is Slot.NIGHT else None)
+        fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)]
+        return _memory(state, world, fresh) or (EndSlot() if state.slot is Slot.NIGHT else None)
     work = next((w for w in forget_work(state, world) if w.visit == visit.id and w.refused is None), None)
     return None if work is None else Burn(visit.id, plan.light or "", plan.wet, plan.cut)
 

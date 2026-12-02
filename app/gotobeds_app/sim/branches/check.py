@@ -12,18 +12,17 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.content.forgettings import recipes_offered
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
 from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
-from gotobeds_app.minigames import forget
 
 from ..run import Failure, Run
 from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
+from .memories import memory_aims
 from .pool import Steer, play_steered
 from .steer import Aim
 from .asked import asked_aims
-from .trust import trust_aims
+from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
 SEED = 1
@@ -32,19 +31,18 @@ ASSESSOR_UNSTEERED = "branch_reachable_assessor"
 with his visits (`marsh/assessor.py`, `riders`) and the `when` on Wat's warning are not checked here."""
 FIGURE_UNSTEERED = "branch_reachable_figure"
 """Named in `NOT_CHECKED` when content has Ebba's figure: no run is steered up the causeway, so the reports that ride
-along (`marsh/figure.py`) are reached only as far as the seeded players' workings bring her."""
+along (`marsh/figure.py`) are reached only as far as the steered and seeded players' workings bring her (post 3 in the
+sweep). The back step is out of every run's reach while `WORKINGS_PER_POST` is 2: it takes 14 workings that are not
+releasings, and the years allow 7 before the one that walks into the marsh, with 5 forgettings beside them."""
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
 they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each)."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
-"""Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet: that needs trust short
-on the first offer's day and close by its own, which no steered run is (`tests/content/test_wat_later_visits.py` reaches it
-from a seeded state). The state `left` is steered, and is what the route floor lets go."""
+"""Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet and that first
+offer's `when` is not on trust alone: a run holds trust short of it on its day (`trust.short_aims`), and nothing else."""
 MEMORIES_UNSTEERED = "branch_reachable_memories"
-"""Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay: it makes only the
-recipes offered on no patron's route (`content.forgettings.recipes_offered`), never one that wants a patron's terms (the
-chestnut bottle's horse chestnuts), so the outcome that burns a wish too is reached from a seeded state
-(`tests/content/forget/test_forget_later_visits.py`)."""
+"""Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay, even with the
+recipes a patron's rarities make (`memories.py`)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
 skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
@@ -72,17 +70,25 @@ class Branch:
 
 def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     """Condition `c` of `beat` names its first offer `unmet`, a state of a second chance no run is steered to."""
+    return _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
+
+
+def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
     return state == "unmet" and any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits)
 
 
-def unaffordable(library: Library, world: World, c: When, state: str, day: int) -> bool:
-    """Condition `c` names an outcome of a forgetting whose cheapest burn, in herbs, is more memories than a steered run
-    can have made by `day` (`content.forgettings.recipes_offered`)."""
-    visit = next((v for v in world.content.visits if v.id == c.beat), None)
-    cases = [] if visit is None else [library.forgettings[r.forgets] for r in visit.on_outcome.values() if r.forgets and r.forgets in library.forgettings]
-    costs = [len(forget.reading(case, p).burnt) for case in cases for p in forget.winners(case)
-             if case.outcomes[forget.reading(case, p).verdict or ""] == state]
-    return bool(costs) and min(costs) > len(recipes_offered(world, day))
+def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: int) -> tuple[tuple[Aim, ...], tuple[Aim, ...]] | None:
+    """The aims a run steered to `c` in `state` takes beside its conditions' own, ahead of them and after them: a first
+    offer unmet held short of its band (`trust.short_aims`), which the conditions' aims on the same visits give way to,
+    since the steered player falls through to a later aim on a visit an earlier one leaves alone; and a forgetting paid
+    with a patron's rarity (`memories.py`). None, naming it in `NOT_CHECKED`, when no run can be steered so."""
+    short = short_aims(world, c.beat or "") if _unmet_first(world, beat, c, state) else ()
+    paid = memory_aims(library, world, c, state, day)
+    if short is None:
+        NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run holds a first offer's when short but on trust"
+    if paid is None:
+        NOT_CHECKED[MEMORIES_UNSTEERED] = "no steered run can pay a forgetting's memories, a patron's rarities included"
+    return None if short is None or paid is None else (short, paid)
 
 
 def gated(world: World) -> tuple[tuple[str, int, When], ...]:
@@ -116,10 +122,13 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     return (*out, *left_alone(world, [b for b, _ in out]))
 
 
-def left_alone(world: World, beats: Iterable[str]) -> tuple[Aim, ...]:
+def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tuple[Aim, ...]:
     """Each second chance (`Visit.second_chance_of`) of `beats`, aimed `left`: a run steered to a first visit missed is
-    not also steered through its second offer, which would make the first stand otherwise."""
-    return tuple((v.id, "left") for v in world.content.visits if v.second_chance_of in set(beats))
+    not also steered through its second offer, which would make the first stand otherwise. `but`, the second chance a
+    run is steered to, is aimed at its first pick instead, so the work it offers is taken too (and the run drops the
+    `left` aim the chain's own `left_alone` gives it)."""
+    return tuple((v.id, v.picks[0].outcome if v.id == but and v.picks else "left") for v in world.content.visits
+                 if v.second_chance_of in set(beats))
 
 
 def _placed_on(world: World, beat: str) -> int:
@@ -168,15 +177,14 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
-                if unaffordable(library, world, c, state, day):
-                    NOT_CHECKED[MEMORIES_UNSTEERED] = "no steered run can pay a forgetting's memories beyond the recipes offered on no patron's route"
-                    continue
-                if unsteered(world, beat, c, state):
-                    NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run is short of trust on a first offer and close on its second chance"
+                extra = _ahead(library, world, beat, c, state, day)
+                if extra is None:
                     continue
                 aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
-                aims = (*_together(world, aimed, day), *left_alone(world, (o.beat for o, _ in aimed if o.beat)))
-                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, aims))
+                rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
+                held = {b for b, _ in extra[0]}
+                body = tuple(a for a in _together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
+                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs, checked), strict=True))
 
