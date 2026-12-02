@@ -4,6 +4,7 @@ one copy of the readers serves every format and callers only ever see the format
 
 from collections.abc import Callable, Mapping
 from functools import wraps
+from datetime import date
 from typing import Any, TypeGuard
 
 
@@ -108,3 +109,15 @@ def unique(ids: list[str], where: str) -> None:
         if x in seen:
             raise Fault(f"{where}[{i}].id", "duplicate_id")
         seen.add(x)
+
+
+def month_day(data: Any, where: str) -> tuple[int, int]:
+    """A yearly date "MM-DD" as (month, day); never 29 February."""
+    md = text(data, where)
+    try:
+        parsed = date.fromisoformat(f"2025-{md}")  # 2025 is no leap year, so 02-29 is refused
+    except ValueError:
+        raise Fault(where, "bad_value") from None
+    if len(md) != 5:
+        raise Fault(where, "bad_value")
+    return parsed.month, parsed.day
