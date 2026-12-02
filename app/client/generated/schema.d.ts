@@ -741,6 +741,9 @@ export interface components {
             memories_spent: number;
             /** Next Memory */
             next_memory: string | null;
+            /** Forgot Ebba */
+            forgot_ebba: boolean;
+            kept_label: components["schemas"]["KeptLabelView"] | null;
         };
         /**
          * CountView
@@ -961,6 +964,8 @@ export interface components {
             /** Ways */
             ways: components["schemas"]["WayPageView"][];
             blank_list: components["schemas"]["BlankListView"] | null;
+            /** Forgot Ebba */
+            forgot_ebba: boolean;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1087,6 +1092,14 @@ export interface components {
             moved: number;
         };
         JsonValue: unknown;
+        /**
+         * KeptLabelView
+         * @description The label the shopkeeper kept back when the blank labels were written in (State.kept_label).
+         */
+        KeptLabelView: {
+            /** Name */
+            name: string | null;
+        };
         /**
          * LedgerView
          * @description An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None

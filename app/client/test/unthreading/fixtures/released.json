@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 52,
+  "save_id": 43,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -72,7 +72,9 @@
    "mornings_slept": 1,
    "sleep_band": 1,
    "memories_spent": 0,
-   "next_memory": null
+   "next_memory": null,
+   "forgot_ebba": false,
+   "kept_label": null
   },
   "chalk": null,
   "figure": null,

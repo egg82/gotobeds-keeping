@@ -93,7 +93,9 @@
    "mornings_slept": 0,
    "sleep_band": 0,
    "memories_spent": 0,
-   "next_memory": null
+   "next_memory": null,
+   "forgot_ebba": false,
+   "kept_label": null
   },
   "chalk": {
    "readings": [

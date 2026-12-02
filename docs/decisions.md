@@ -470,19 +470,26 @@ Bryony, Wat and Lettice. The bible's light-version pie from Maud is her fate cla
 set for Kit's boots, so it shows whenever she was released whole and never when she went back to the water; the light
 version's warmth is you and Ebba looking the same age. Ebba's last words to Abner (#90) are not in it.
 
-Sent home is built, on two played days. At closing on the ending day Lettice fills the two cups she left on day 120 and
-drinks the first; the shopkeeper drinks to Ebba from the second and forgets her, and by morning a row of labels has gone
-blank. The forgetting is told in the scene, not played as a working, as Honest prices tells its calling, and it is paid
-here rather than mid-year (design ruling on #101). On a foggy morning after the new year (day 337) a woman comes in the
-front door who knows every jar, calls the shopkeeper by name and asks why the sign is in their handwriting. Memories are
-always heavy here (story bible, Story tab, "Sent home"), so every version has her write the blank labels back in; the
-memories, years and sleep versions keep one label the shopkeeper can't place, years and sleep adding their own sign (the
+Sent home is built, on two played days. At closing on the ending day Lettice fills the second of the two cups she left
+on day 120. She doesn't drink: the first cup is hers, the one she drank from in spring to forget her brother, and
+drinking again would cost her someone else, so it stands empty beside the shopkeeper, who drinks to Ebba from the second
+and forgets her (ruling on #108). By morning a row of labels has gone blank. The forgetting is told in the scene, not played as
+a working, as Honest prices tells its calling, and it is paid here rather than mid-year (design ruling on #101). It is
+written into the save as the ending's own scene steps: the drinking blanks every recipe's label (`State.forgotten`, so the
+counter's row of blank labels shows them) and sets `State.forgot_ebba`, after which the page names nothing as hers (the
+row of jars, her notes in the grimoire, her recipe book while the county has it). On a foggy morning at the end of
+November (day 302, a fog day in the calendar's weather) a woman comes in the front door who knows every jar, calls the shopkeeper by name and asks why the sign is in their handwriting. Memories are
+always heavy here (story bible, Story tab, "Sent home"), so every version has her write the blank labels back in, which
+clears them from the save; the memories, years and sleep versions keep one label the shopkeeper can't place, years and sleep adding their own sign (the
 face in the glass, four in the morning), and the light version's kept label is in the shopkeeper's own hand with her
-name on it. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
+name on it. The kept label is written too (`State.kept_label`) and stays beside the counter's row of labels, in the
+light version with her name in the shopkeeper's hand. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
 the kettle boils. What it reads, each through a `when`: Lettice's own forgetting, over the cups, in every version
-(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave. Smallest calls (draft): the cups at the ending day's closing, and
-the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
-played day between 284 and 327 would stop Honest prices' skip short of Christmas.
+(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave.
+Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
+shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
+rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset
+staying reset once the labels are written back, since nothing is made after the ending.
 
 Spread thin is built, as a last week at the counter (story bible, Story tab, "Spread thin"). It has to read as the
 honest result of spreading yourself thin, never a punishment, so every patron who comes in was partly helped and says
@@ -564,8 +571,12 @@ nothing falls due and the previews list nothing due. With nothing open, the chap
 the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
 skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
-the time (day, slot, hours, beat, turn), the scenes it records seen and the grimoire entries written by that ending's
-own scenes (the shopkeeper's line on Ebba's list). The page shows no commission and no shelf to put
+the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
+grimoire entries learned on them (the shopkeeper's line on Ebba's list) and their `step`, exactly as the engine's
+`scene_step` writes it (Sent home's forgetting and labels). A scene's `step` is one of a closed list in code, and the
+content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
+whose beats all wait on another ending has nothing that comes, so its slots pass on their own and the skip shown runs
+on past it: one ending's days never stop another's skip. The page shows no commission and no shelf to put
 in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
 clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
 (`passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
@@ -819,7 +830,7 @@ ending day or past the furthest post. What each ending states, from its scenes:
 |---|---|---|---|
 | Honest prices | 284 | the back step | the calling at that dusk brings her up the causeway to the step |
 | Something new | 284 | off the causeway | she walks in at the back door that dusk |
-| Sent home | 337 | off the causeway | the woman who knows every jar comes in the front door |
+| Sent home | 302 | off the causeway | the woman who knows every jar comes in the front door |
 | Everyone else is all right | 401 | off the causeway | the causeway is empty to the last post |
 | Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
 | Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |

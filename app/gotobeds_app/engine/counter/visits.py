@@ -14,7 +14,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade or ask
-  visit records `"left"`; a scene records `"seen"`. A visit's `hangs` rings go on
+  visit records `"left"`; a scene records `"seen"` and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on
   the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
@@ -65,7 +65,7 @@ from ..marsh.figure import at_dawn, reports
 from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
-from ..endings.after import beats_on
+from ..endings.after import beats_on, scene_step
 from ..passing.beat_state import comes
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -139,13 +139,13 @@ def _record(state: State, beat: str, result: str) -> State:
 
 
 def _seen(state: State, world: World, beat: str) -> State:
-    """The scene `beat` recorded `"seen"`, and its cast letting go of the ring its `lets_go` names."""
+    """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
     after = _record(state, beat, "seen")
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
-    return after
+    return after if scene is None else scene_step(after, world, scene)
 
 
 def go(state: State, world: World, beat: str) -> State:

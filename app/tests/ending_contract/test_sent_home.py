@@ -6,12 +6,12 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
+from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.passing.beat_state import comes
 from tests.ending_contract.shipped_walk import results_of, shipped_world, walk
 
-ENDING_DAY, FOGGY = 284, 337
-"""The ending day, Thursday 12 November; Monday 4 January."""
+ENDING_DAY, FOGGY = 284, 302
+"""The ending day, Thursday 12 November; Monday 30 November."""
 
 
 def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str, str], ...] = ()) -> State:
@@ -77,3 +77,14 @@ def test_another_ending_shows_none_of_it():
     ours = {s.id for s in shipped_world().content.scenes
             if s.when is not None and any(c.ending == "sent_home" for c in s.when.conditions)}
     assert "sent_drink" in ours and not ours & {b for _, _, b in _seen(walk())}
+
+
+@pytest.mark.parametrize(("ending", "lands"), [(Reached("nine_nights", "patron", "light", "wat"), 408),
+                                               (Reached("honest_prices", "patron", "light", "abner"), 327)])
+def test_the_foggy_morning_stops_no_other_ending_s_skip(ending: Reached, lands: int):
+    w, state = shipped_world(), replace(walk(), ending=ending)
+    while counter(state, w) is not None or preview_end_slot(state, w).arrives.day == state.day:
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    preview = preview_end_slot(state, w)
+    assert state.day == ENDING_DAY and preview.arrives.day == lands
+    assert [d.day for d in preview.skipped] == list(range(ENDING_DAY + 1, lands)), "one skip, past every other ending's day"

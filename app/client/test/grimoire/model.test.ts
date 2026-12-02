@@ -69,6 +69,8 @@ const notes = (view: unknown) => sectionsOf(view as GrimoireView).find((s) => s.
 assert.equal(notes(dayOne), undefined, 'no patron met yet: no notes section');
 const last = notes(lastChance)!;
 assert.equal(last.label, "Ebba's notes");
+assert.equal(notes({ ...(lastChance as GrimoireView), forgot_ebba: true })!.label, 'Notes in another hand',
+  'once the shopkeeper has forgotten her, the notes are nobody they remember');
 const bryonyWay = page(last.pages.find((p) => p.id === 'bryony'));
 assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'held', 'blank', 'blank', 'blank', 'blank']);
 assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');

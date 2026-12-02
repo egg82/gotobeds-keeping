@@ -1,5 +1,5 @@
 {
- "save_id": 33,
+ "save_id": 24,
  "commands": 24,
  "day": 7,
  "month": 2,
@@ -327,7 +327,9 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": null
+  "next_memory": null,
+  "forgot_ebba": false,
+  "kept_label": null
  },
  "chalk": {
   "readings": [

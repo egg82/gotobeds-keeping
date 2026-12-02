@@ -4,6 +4,7 @@ import type {
   AssessorView, ChalkView, CounterView, DayView, IdleView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
   YouView,
 } from '../api';
+import type { Blanks } from './make/labels';
 
 const SLOTS: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
 
@@ -66,8 +67,9 @@ export interface Counter {
   /** The afternoon's ways of bringing stock in that come today, each saying whether `source` accepts it now; empty
    * outside the afternoon. */
   sourcing: SourcingView[];
-  /** Memories spent: each is a blank label on Ebba's jars until it is relearned. */
-  memoriesSpent: number;
+  /** The row of labels at the back of the counter: memories spent, each a blank label until it is relearned, and the
+   * label kept back once an ending's scene keeps one. */
+  blanks: Blanks;
   /** The player, and what a name may be. */
   you: YouView;
   /** The opening, while the save waits for the player to sign the ledger; null after. */
@@ -127,7 +129,7 @@ export function counterFrom(state: StateView): Counter {
     stock: state.stock,
     recipes: state.recipes,
     sourcing: state.sourcing,
-    memoriesSpent: state.costs.memories_spent,
+    blanks: { spent: state.costs.memories_spent, kept: state.costs.kept_label, forgotEbba: state.costs.forgot_ebba },
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,

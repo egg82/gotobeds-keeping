@@ -103,6 +103,13 @@ def forget(state: State, n: int = 1) -> State:
     return replace(state, workings=(*state.workings, (state.day, "forgetting"))) if spent else state
 
 
+def blank_all(state: State, recipes: tuple[str, ...]) -> State:
+    """`state` with every one of `recipes` not blank already blanked as `forget` blanks one, and no working recorded."""
+    for recipe in recipes:
+        state = state if recipe in state.forgotten else _blank(state, recipe)
+    return state
+
+
 def walk_day(state: State) -> int | None:
     """The dawn the shopkeeper walks into the marsh: the day after the night of the working that brought the years spent
     to `YEARS_LIMIT`; None before."""

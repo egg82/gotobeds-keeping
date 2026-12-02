@@ -47,7 +47,7 @@ export class MakeSheet implements PageState {
     list.setAttribute('aria-label', 'Recipes');
     const sheet = el(doc, 'div', 'sheet make-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Mortar'), close));
     if (guide !== null) sheet.append(drawGuideWords(doc, guide.make, 'sheet-guide'));
-    const away = bookAwayText(this.counter.assessor);
+    const away = bookAwayText(this.counter.assessor, this.counter.blanks.forgotEbba);
     if (away !== null) sheet.append(el(doc, 'p', 'sheet-guide book-away', away));
     sheet.append(list);
     layer.append(sheet);

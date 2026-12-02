@@ -69,6 +69,8 @@ class GrimoireView(BaseModel):
     """Ebba's notes: a page per patron's way back to her, for each patron met or with a piece written (`ways.py`)."""
     blank_list: BlankListView | None
     """Her list headed "if nobody minded", among the notes once they show or once a name is written (`blank_list.py`)."""
+    forgot_ebba: bool
+    """The shopkeeper has forgotten Ebba (an ending's scene wrote it): the notes are named as nobody's they remember."""
 
 
 def _who(world: engine.World, learned: engine.Learned | None) -> PersonView | None:
@@ -131,4 +133,4 @@ def grimoire_view(state: engine.State, world: engine.World, named: Named) -> Gri
     return GrimoireView(
         ingredients=sorted((p for p in pages if p.tags is not None or p.entries), key=lambda p: p.ingredient.name),
         customers=sorted(customers, key=lambda p: p.villager.name), ways=ways,
-        blank_list=blank_list_view(state, world, bool(ways)))
+        blank_list=blank_list_view(state, world, bool(ways)), forgot_ebba=state.forgot_ebba)

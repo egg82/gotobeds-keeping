@@ -109,10 +109,11 @@ export function drawSigns(doc: Document, a: AssessorView | null): HTMLElement | 
   return box;
 }
 
-/** The mortar sheet's word while the county has the recipe book; null while it is home. */
-export function bookAwayText(a: AssessorView | null): string | null {
+/** The mortar sheet's word while the county has the recipe book; null while it is home. Once the shopkeeper has
+ * forgotten Ebba it is no longer hers. */
+export function bookAwayText(a: AssessorView | null, forgotEbba = false): string | null {
   return a === null || a.book_back === null ? null
-    : `The county has Ebba's recipe book until ${dayText(a.book_back)}. Only what you know by heart can be made.`;
+    : `The county has ${forgotEbba ? 'the' : "Ebba's"} recipe book until ${dayText(a.book_back)}. Only what you know by heart can be made.`;
 }
 
 /** What a visit at the counter says when the seal leaves no night for its work. */
