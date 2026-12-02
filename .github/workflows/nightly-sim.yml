@@ -89,8 +89,10 @@ jobs:
               echo
               echo "**$name**: $conclusion"
               echo '```'
-              gh api "repos/$GH_REPO/actions/jobs/$id/logs" > job.log || true
-              grep -E 'sim\.(violation|done)' job.log | cut -c1-400 | head -n 40 > lines.txt
+              # curl, not gh api: gh refuses a log that carries colour codes.
+              curl -sSfL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GH_REPO/actions/jobs/$id/logs" -o job.log \
+                || echo "(could not fetch the job's log)"
+              sed 's/\x1b\[[0-9;]*m//g' job.log | grep -E 'sim\.(violation|done)' | cut -c1-400 | head -n 40 > lines.txt
               if [ -s lines.txt ]; then cat lines.txt; else echo "(no sim.violation or sim.done lines; read the job's log)"; fi
               echo '```'
             done < failed.txt
