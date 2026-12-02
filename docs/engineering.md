@@ -245,7 +245,8 @@ beside a row older than the column, is unmeasured. Each kind's mean is printed b
 it, so the simulator's prices ("Simulator") can be set from the owner's and testers' play. From `app/`:
 `PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test plays the
 simulator's runs on the shipped content and stamps them from the seconds the running API measured between commands
-(`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale.
+(`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale. The runs are
+steered to the commands the readout prices (`app/tests/tools/fixtures/minutes_runs.py`), never left to a seed that happens to reach them.
 
 ## Tracing a playthrough
 
