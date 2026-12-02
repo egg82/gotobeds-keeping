@@ -2,18 +2,12 @@
 // the rules, each subject against the goal with the sleep pencilled so far, and at the foot what unthreading costs
 // ("You'll sleep through tomorrow morning", and who comes later for it) beside the control that does it. The mock-up's
 // "Unthreading Maud's keeping".
+import type { Leave } from '../../backroom/working';
 import { el, inert } from '../../counter/dom';
 import type { Job } from '../state';
 import { goalOf, statusOf, subjectLines } from '../words';
 import { control, type Ui } from './control';
 import { drawRing } from './ring';
-
-export interface Leave {
-  /** Leave without unthreading (the pencilled plan is dropped). */
-  back(): void;
-  /** Back to the room after a releasing walked through. */
-  done(): void;
-}
 
 function pips(doc: Document, total: number, on: number, className: string): HTMLElement {
   const row = el(doc, 'span', `pips ${className}`);
