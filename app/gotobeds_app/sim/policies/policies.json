@@ -1,7 +1,7 @@
 {"policies": [
   {"name": "aims_one", "aims_at": "patron", "serves": "trust", "miss": 0.1, "neglect": 0.9},
   {"name": "aims_two", "aims_at": "mix", "serves": "trust", "miss": 0.1, "neglect": 0.9},
-  {"name": "careful", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "harmless": true, "light": true},
+  {"name": "careful", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true},
   {"name": "yes_to_everything", "player": "obliging"},
   {"name": "drifts", "neglect": 0.5, "waits": true}
 ]}

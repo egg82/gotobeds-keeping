@@ -59,7 +59,7 @@ def test_the_noise_is_the_run_s_seed_and_nothing_else():
 
 
 def test_the_careful_player_names_only_a_real_problem_met_with_no_keeping_calling_back_or_forgetting_owed():
-    careful = replace(POLICIES["careful"], miss=0.0)
+    careful = replace(POLICIES["careful"], miss=0.0, diagnosis_error=0.0)
     visits = {v.id: v for v in WORLD.content.visits}
     aims = dict(policy_aims(WORLD, careful, "everyone_else", 1))
     served = {b: s for b, s in aims.items() if s not in LET_GO.values()}
@@ -69,6 +69,19 @@ def test_the_careful_player_names_only_a_real_problem_met_with_no_keeping_callin
         assert reply.meets == "real_problem" and reply.works is None and reply.calls is None and reply.forgets is None
     assert {v.id for v in WORLD.content.visits if v.villager == "bryony" and v.kind in LET_GO} <= aims.keys() | {
         "bryony_keep_gran", "bryony_keep_cottage", "bryony_asks_seventeen"}
+
+
+def test_the_careful_player_serves_a_plausible_wrong_outcome_at_its_diagnosis_error_rate_and_nowhere_else():
+    careful = replace(POLICIES["careful"], miss=0.0)
+    assert careful.diagnosis_error == 0.2  # a placeholder until a cold playtest calibrates it
+    visits = {v.id: v for v in WORLD.content.visits}
+    right = dict(policy_aims(WORLD, replace(careful, diagnosis_error=0.0), "everyone_else", 1))
+    wrong = dict(policy_aims(WORLD, replace(careful, diagnosis_error=1.0), "everyone_else", 1))
+    assert wrong.keys() == right.keys() and policy_aims(WORLD, careful, "everyone_else", 1) == policy_aims(
+        WORLD, careful, "everyone_else", 1)
+    diagnoses = {b for b in right if visits[b].kind == "diagnosis" and right[b] not in LET_GO.values()}
+    assert diagnoses and all(wrong[b] != right[b] and wrong[b] in visits[b].on_outcome for b in diagnoses)
+    assert all(wrong[b] == right[b] for b in right.keys() - diagnoses)  # an ask visit is a choice, never a diagnosis
 
 
 def test_a_yes_to_everything_player_is_the_obliging_one_and_the_others_are_steered():
@@ -103,6 +116,7 @@ def test_measure_plays_each_variant_to_the_morning_after_the_ending_day(monkeypa
 
 @pytest.mark.parametrize("change,message", [
     ({"miss": 1.5}, "not a chance"),
+    ({"diagnosis_error": -0.1}, "not a chance"),
     ({"aims_at": "patron"}, "come together"),
     ({"serves": "trust"}, "come together"),
     ({"aims_at": "patron", "serves": "kindly"}, "kindly"),
