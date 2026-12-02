@@ -5,7 +5,7 @@ import './time/time.css';
 import './make/make.css';
 import { postCommand, type Outcome, type PageView, type StateView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
-import type { PageState, StateStack } from '../shell/stack';
+import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
 import { WindowSheet } from './window-sheet';
 import { ShelvesSheet } from './shelves/sheet';
@@ -30,6 +30,9 @@ import type { Payload } from './talk/choices';
 
 export class CounterState implements PageState {
   readonly covers = true;
+  hearing(): Partial<Hearing> {
+    return { place: 'shop', weather: this.counter?.day.weather ?? null };
+  }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private counter: Counter | null = null;
@@ -180,6 +183,7 @@ export class CounterState implements PageState {
   private show(doc: Document, layer: HTMLElement): void {
     this.room = drawCounter(doc, this.shown(), this.reading(), this.hands());
     layer.replaceChildren(this.room);
+    this.stack.retune(); // the day, and with it the weather outside, may have moved
   }
 
   /** Swaps only the visitor's parts: the room around them is left running. */
