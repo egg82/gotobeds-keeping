@@ -11,7 +11,7 @@ from .branches.reached import carried
 from .policies import Measured
 from .readout import RUN_HOURS
 from .run import Failure, Run
-from .violation import NOT_CHECKED
+from .violation import CHECKED_NIGHTLY, NOT_CHECKED
 
 LOG = logging.getLogger("gotobeds.sim")
 
@@ -24,6 +24,8 @@ def command_text(command: Command) -> str:
 def print_not_checked() -> None:
     for invariant, reason in NOT_CHECKED.items():
         logs.info(LOG, "sim.not_checked", invariant=invariant, reason=reason)
+    for invariant, where in CHECKED_NIGHTLY.items():
+        logs.info(LOG, "sim.checked_nightly", invariant=invariant, checked=where)
 
 
 def print_failure(failure: Failure) -> None:
@@ -37,6 +39,16 @@ def print_branch(branch: Branch) -> None:
     logs.info(LOG, "sim.branch", beat=branch.beat, state=branch.state, came=branch.came, final_day=branch.run.state.day,
               commands=len(branch.run.log), violations=len(branch.failures))
     for failure in branch.failures:
+        print_failure(failure)
+
+
+def print_held(branches: tuple[Branch, ...], failures: tuple[Failure, ...]) -> None:
+    """Each steered scene (`scenes/`), whether it came, then every failure: its runs' broken invariants, each scene that
+    did not come and is not held, and each stale held line."""
+    for b in branches:
+        logs.info(LOG, "sim.scene", beat=b.beat, state=b.state, came=b.came, player=b.run.player,
+                  final_day=b.run.state.day, commands=len(b.run.log))
+    for failure in failures:
         print_failure(failure)
 
 
