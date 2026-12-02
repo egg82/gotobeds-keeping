@@ -6,8 +6,6 @@ Josiah, or, if his trust is close by his fourth visit's day, offers it then (the
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
@@ -143,7 +141,6 @@ def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes
         assert not way_open(morning(247, trust=(("wat", wat),)))
 
 
-@pytest.mark.xfail(strict=True, reason="#307: a visit earlier in the same slot is never counted as able to lift trust first")
 def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_his_trust_to_close() -> None:
     start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")

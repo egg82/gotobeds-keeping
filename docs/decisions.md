@@ -367,8 +367,16 @@ show as blank lines whose words the page never receives. Progress is the pieces 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
 simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
-counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true, and the
-simulator fails a way shown closed that opens again. While a way is open, its page names the last chance: the visit on
+counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true. The
+order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
+visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
+one earlier in it: on Wat's fourth visit's morning, handing over Kit's sleep tea can bring his trust to close before
+his second offer of the calling comes. The same function decides whether a
+visit that could finish the way can still come, so a second chance such as Wat's keeps the way open exactly as long as
+it can still arrive (design ruling on #307, 2026-12-01: fix the reading, keep the re-offer). The simulator fails a way
+shown closed that opens again, and a way shown closed when a visit that could finish it comes to the counter: the
+finishing piece's beat or the visit offering it again, with the rest of the piece's `when` already holding. Every
+simulated run checks both, the steered branch runs included. While a way is open, its page names the last chance: the visit on
 the calendar, earliest deadline first, that would close it by going unserved, with the last day it can be served; until
 the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, and a way
