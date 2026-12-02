@@ -4,6 +4,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from .counter import let_go, visits
+from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
 from .counter.hand_over import hand_over
@@ -47,7 +48,8 @@ def _wait_for(state: State, world: World, target: str) -> State:
 
 
 def apply(state: State, command: Command, world: World) -> State:
-    """The state after `command`, its turn advanced by one, any grimoire entry it makes true written
+    """The state after `command`, its turn advanced by one, the beat at the counter still there unless it went
+    (`counter/order.py`, `hold`), any grimoire entry it makes true written
     (`standing/known.py`) and the ending fixed once reached (`endings/pick.py`); Refused leaves `state` as it was. Once an
     ending is fixed only its scenes and the days passing are accepted (`endings/after.py`, `refusal`)."""
     refused = refusal(state, command)
@@ -94,7 +96,7 @@ def apply(state: State, command: Command, world: World) -> State:
             after = burn(state, world, command)
         case FindClue():
             after = find_clue(state, world, command)
-    return fix(write(replace(after, turn=state.turn + 1), world), world)
+    return fix(write(replace(hold(state, after, world), turn=state.turn + 1), world), world)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World, start: State | None = None) -> State:
