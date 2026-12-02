@@ -1,6 +1,6 @@
 {
- "save_id": 51,
- "commands": 4,
+ "save_id": 143,
+ "commands": 3,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -59,6 +59,7 @@
    "declinable": false
   }
  ],
+ "wants": [],
  "stock": [
   {
    "id": "leaf",
@@ -183,7 +184,8 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": null,
  "shelves": []
 }

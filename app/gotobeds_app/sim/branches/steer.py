@@ -23,7 +23,7 @@ LEAVE_ALONE = frozenset({"none", "open", "owed"})
 """Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
 
 
-def _ends(library: Library, outcome: str, reply: Reply | None) -> set[str]:
+def results_left(library: Library, outcome: str, reply: Reply | None) -> set[str]:
     """What a serve ending in `outcome` can leave its visit's result as: the outcome, or, when its reply owes a ring,
     each result the ring's threading records once it holds, or, when it owes a releasing, the result that records."""
     ring = None if reply is None or reply.works is None else next(
@@ -43,7 +43,7 @@ def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Ser
             o = case.remedy(r).outcome
             reply = visit.on_outcome.get(o)
             owes = reply is not None and reply.owes_work
-            if (outcome in _ends(library, o, reply)) if outcome is not None else owes:
+            if (outcome in results_left(library, o, reply)) if outcome is not None else owes:
                 yield Serve(visit.id, condition, r)
 
 
@@ -121,6 +121,23 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
         return command
 
     return player
+
+
+def pinned(player: Player, aims: tuple[Aim, ...]) -> Player:
+    """`player`, except that each aimed beat is played into its state as `steered` plays it. Everything else is the
+    player's own choice: a test that rides on a story pick names it here instead of on the seed's random stream, and
+    still runs the policy it tests. `player` is asked at every step, so its draws from the run's `rng` are the ones it
+    makes unpinned and the rest of the run plays as it does for the seed."""
+    def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        own = player(state, library, world, rng)
+        for beat, aim in aims:
+            visit = next((v for v in world.content.visits if v.id == beat), None)
+            command = _toward(state, library, world, visit, aim) if visit is not None else None
+            if command is not None:
+                return command
+        return own
+
+    return chooser
 
 
 def once_per_state(player: Player) -> Player:

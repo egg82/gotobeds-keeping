@@ -25,9 +25,13 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
-  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading`, and
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading` when a reply works it or no visit hangs it (a hung ring
+  no reply works is only renewed from the wall, and plays no case), and
   `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
   shop's own threading dates it).
+  `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
+  `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
+  holding rings.
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
@@ -130,8 +134,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      no ingredient, an `on_outcome.<k>.credits` naming no villager (or `not_patron` there for one who is not a patron),
      a `picks[j].lines[m]` naming no
      line, or a `when.beat` naming no visit or scene; a
-     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `offers_wait` (no
-     feast or event) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
+     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `wants.recipe` (no recipe), `wants.event` (no calendar event) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
      (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
      line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).

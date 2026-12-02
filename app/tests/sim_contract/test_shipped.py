@@ -4,23 +4,32 @@ from functools import partial
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Reached, World, keepings_paid, new_game, walk_day, when_of
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
+from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
+from gotobeds_app.sim.branches.check import FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names, names
-from gotobeds_app.sim.branches.steer import once_per_state, steered
+from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
+from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim import Failure, Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
+from gotobeds_app.sim.scenes import Climbed
 from gotobeds_app.sim.story.reach import Reach
 from tests.sim_contract.lib import library
 
 SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
 """The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
+GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
+"""Day 22's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
+pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
+
+
+def _playing(seed: int, player: str, asked_by: str):
+    return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], GRAN_ASKED_BY[asked_by]))
 
 
 def per_pr_day(lib: Library) -> int:
@@ -62,20 +71,20 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
     assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
+    assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
-    told = play(library(), 3, "diligent", MAY_FAIR_ENDS)
+    told = _playing(3, "diligent", "bryony_asked")
     assert told.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 5  # Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
 
 
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
-    renewed = play(library(), 1, "obliging", MAY_FAIR_ENDS)
+    renewed = _playing(1, "obliging", "you_asked")
     assert renewed.failures == ()
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 6  # Kit's, Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's, and all three of Mother Sedge's renewed
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
@@ -89,11 +98,23 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
+@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
 @pytest.mark.parametrize("player", ["diligent", "obliging"])
-def test_gran_is_kept_whoever_asked(player: str):
-    run = play(library(), 1, player, MAY_FAIR_ENDS, checked=False)
+def test_gran_is_kept_whoever_asked(player: str, asked_by: str):
+    run = _playing(1, player, asked_by)
     assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
     assert [ring for ring, _ in run.state.asked].count("gran") == 1
+
+
+@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
+def test_a_pinned_pick_is_taken_on_every_seed_and_leaves_the_rest_of_the_run_alone(asked_by: str):
+    """Seeds 1 to 5 of the diligent player pick both ways unpinned; pinned, each takes the aimed one, and only the pick
+    differs from the seed's own run."""
+    for seed in range(1, 6):
+        own = play(library(), seed, "diligent", 23, checked=False)
+        pinned_run = play(library(), seed, "diligent", 23, using=pinned(PLAYERS["diligent"], GRAN_ASKED_BY[asked_by]), checked=False)
+        assert [c.pick for c in pinned_run.log if isinstance(c, Choose)] == [asked_by]
+        assert [c for c in own.log if not isinstance(c, Choose)] == [c for c in pinned_run.log if not isinstance(c, Choose)]
 
 
 def test_a_seed_plays_the_same_every_time():
@@ -111,10 +132,11 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    """The Assessor's ride-along scenes, the reports of Ebba's post, the regulars' riding signs and the beats waiting on an ending go unchecked, named
-    once a branch check that meets them runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the forager's price as paid
-    (`sim/deadlines.py`), named on import."""
-    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, ENDING_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
+    """The reports of Ebba's post and the regulars' riding signs go unchecked, named once a branch check that meets them
+    runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
+    forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
+    beats waiting on an ending nightly (`sim/scenes/`)."""
+    assert set(NOT_CHECKED) <= {FIGURE_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 
@@ -142,13 +164,17 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_reached", all_reached)
+    def no_climb(lib: Library, jobs: int) -> Climbed:  # its own test: branch_contract/test_assessor_reach.py
+        return Climbed((), ())
+
+    monkeypatch.setattr(sim_main, "check_assessor", no_climb)
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.done"):
         assert f"event={event}" in out
-    assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
-    assert "repeat_rate=" in out and "plain_pool=" in out
+    assert out.count("event=sim.run") == 3 and "minutes=" in out  # each player
+    assert "closed=" in out and "repeat_rate=" in out and "plain_pool=" in out
 
 
 def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(
@@ -170,4 +196,4 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 band=10-14 runs=1" in out
-    assert "event=sim.done seeds=1 floor=false reach=true violations=0" in out
+    assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out

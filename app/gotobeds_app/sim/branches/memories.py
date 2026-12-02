@@ -1,12 +1,13 @@
-"""A forgetting's outcome paid for beyond the recipes offered on no patron's route: when its cheapest burn costs more
-memories than `recipes_offered` by the gated beat's day, the run takes a rarity from a patron to make one recipe more.
-A recipe counts when it is known by then and each input the offered supply lacks is brought by a rarity term on a visit
-placed before the forgetting's own visit whose every rarity brings it; the run plays the last such visit into owing its
+"""A forgetting's outcome paid for beyond the recipes a run can be sure of: when its cheapest burn costs more memories
+than the recipes offered by the gated beat's day (`recipes_offered`) whose every input grows in the herb bed, the run takes
+a rarity from a patron to make one recipe more. Nothing else is sure: a slot is held only for work owed, so an afternoon
+the cart comes may pass before the forgetting is owed. A recipe counts when it is known by then and each input the herb
+bed lacks is brought by a rarity term on a visit placed before the forgetting's own visit whose every rarity brings it; the run plays the last such visit into owing its
 work and takes a rarity (`terms.py`), and the steered player makes the recipe before the burn (`steer.py`)."""
 
 from gotobeds_app.content import Library
 from gotobeds_app.content.forgettings import recipes_offered
-from gotobeds_app.engine import Recipe, When, World, offered, stopped
+from gotobeds_app.engine import Recipe, When, World, stopped
 from gotobeds_app.minigames import forget
 
 from .placed import placed_days
@@ -38,10 +39,15 @@ def _bringing(world: World, item: str, day: int) -> str | None:
     return None
 
 
-def _rarities(world: World, recipe: Recipe, day: int, asked: int) -> list[str] | None:
-    """The visits placed before `asked` whose rarities bring what the offered supply lacks for `recipe` by `day`; None
-    when one is missing."""
-    lacking = [x for x, _ in recipe.inputs if not any(offered(world, x, d) for d in range(1, day + 1))]
+def _to_hand(world: World, item: str) -> bool:
+    """`item` grows in the herb bed, so it is offered every day (`supply/schedule.py`, `offered`)."""
+    return any(i.id == item and any(s.kind == "herb_bed" for s in i.supplies) for i in world.content.ingredients)
+
+
+def _rarities(world: World, recipe: Recipe, asked: int) -> list[str] | None:
+    """The visits placed before `asked` whose rarities bring what the herb bed lacks for `recipe`; None when one is
+    missing."""
+    lacking = [x for x, _ in recipe.inputs if not _to_hand(world, x)]
     found = [_bringing(world, x, asked) for x in lacking]
     return None if None in found else [v for v in found if v is not None]
 
@@ -49,12 +55,14 @@ def _rarities(world: World, recipe: Recipe, day: int, asked: int) -> list[str] |
 def memory_aims(library: Library, world: World, c: When, state: str, day: int) -> tuple[Aim, ...] | None:
     """The rarity aims that let a steered run pay for `c`'s outcome `state` by `day`: empty when the offered recipes
     already pay, None when no rarity makes up the difference."""
-    cost, offer = cheapest(library, world, c, state), recipes_offered(world, day)
+    recipes = {r.id: r for r in world.content.recipes}
+    offer = [r for r in recipes_offered(world, day) if all(_to_hand(world, x) for x, _ in recipes[r].inputs)]
+    cost = cheapest(library, world, c, state)
     if cost is None or cost <= len(offer):
         return ()
     asked = placed_days(world).get(c.beat or "", day)
     more = [found for r in world.content.recipes if r.id not in offer and r.known_day <= day and not stopped(world, r)
-            and (found := _rarities(world, r, day, asked)) is not None]
+            and (found := _rarities(world, r, asked)) is not None]
     if len(offer) + len(more) < cost:
         return None
     return tuple(dict.fromkeys((v, PREFIX + "rarity") for found in more[:cost - len(offer)] for v in found))

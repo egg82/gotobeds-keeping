@@ -103,7 +103,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
                       (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
-                      "spread" | "stuck" | "names", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
+                      a key of `HOLD_BANDS`, "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
                       promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
@@ -116,10 +116,11 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       `when`; or a list of these (at least 1), holding only while every one does, each reported at
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
-             "offers_wait"?: feast or event id (the scene offers waiting for it),
              "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
              "leaves"?: line id (showing the cast go, said as the scene leaves the counter),
-             "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day)}
+             "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day),
+             "wants"?: {"recipe": id, "event": calendar event id, "line": line id} (a want put on the ledger as the
+                      scene is seen)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
@@ -152,7 +153,7 @@ from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, M
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
 from .model import Line, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
-from .model_days import Days, PlayedDay, Riding, Scene, Unplaced
+from .model_days import Days, PlayedDay, Riding, Scene, Unplaced, Want
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote
@@ -172,7 +173,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Villager", "Visit", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]

@@ -20,7 +20,9 @@ rolled.
   arrivals (`arrivals_for`, then `coming_on`) and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
   today, each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
-  carries arrivals: past the certain days nothing is promised.
+  carries arrivals: past the certain days nothing is promised. Once the last years are paid (`standing/costs.py`,
+  `walk_day`), the walk's day and every day after it show nothing, since nothing else comes once the shopkeeper walks
+  into the marsh, and the walk's day is marked `walk`: it is always a certain day, the dawn after the working's night.
 - `short_between(world, remedy, first, last)`: the inputs of the first recipe (content order) that makes `remedy` which
   are offered on no day from `first` through `last`; empty when none is short or no recipe makes it. Checked content
   leaves nothing short for work accepted at the counter, from the visit's played day through its due day
@@ -28,8 +30,9 @@ rolled.
 
 from dataclasses import dataclass
 
-from ..content import Recipe
+from ..content import Recipe, Visit
 from ..passing.beat_state import holds
+from ..standing.costs import walk_day
 from ..state import Open, State
 from ..world import World
 
@@ -56,6 +59,8 @@ class SupplyDay:
     arrivals: tuple[Arrival, ...]
     expected: tuple[str, ...]
     """Villager ids."""
+    walk: bool = False
+    """The shopkeeper walks into the marsh at this day's dawn."""
 
 
 @dataclass(frozen=True)
@@ -119,6 +124,12 @@ def offered(world: World, ingredient: str, day: int) -> bool:
     return any(ingredient in a.ingredients for a in arrivals_on(world, day))
 
 
+def placed_on(state: State, world: World, day: int) -> tuple[Visit, ...]:
+    """The visits placed on `day` whose `when` holds in `state`, in slot then beat order."""
+    visits = {v.id: v for v in world.content.visits}
+    return tuple(visits[b] for b in _placed(world, day) if b in visits and holds(state, world, visits[b].when))
+
+
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
     visits = {v.id: v for v in world.content.visits}
     who = [visits[b].villager for b in _placed(world, day)
@@ -137,6 +148,9 @@ def _wants(world: World, entry: Open) -> frozenset[str]:
 
 
 def _supply_day(state: State, world: World, day: int) -> SupplyDay:
+    walk = walk_day(state)
+    if walk is not None and day >= walk:
+        return SupplyDay(day, (), (), walk=day == walk)
     owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
     arrivals = tuple(Arrival(a.by, a.ref, a.ingredients, tuple(o.visit for o, wants in owed if wants & set(a.ingredients)))
                      for a in (*arrivals_for(state, world, day), *coming_on(state, world, day)))
@@ -144,9 +158,10 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
 
 
 def schedule(state: State, world: World) -> Schedule:
-    today = state.day
+    today, walk = state.day, walk_day(state)
     certain = tuple(_supply_day(state, world, d) for d in range(today, today + CERTAIN_DAYS + 1))
-    rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))
+    rumoured = tuple(RumourDay(d, (), ()) if walk is not None and d >= walk else
+                     RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))
                      for d in range(today + CERTAIN_DAYS + 1, today + WEEK_DAYS))
     return Schedule(certain, rumoured)
 

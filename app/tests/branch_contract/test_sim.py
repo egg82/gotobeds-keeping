@@ -9,9 +9,9 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
-from gotobeds_app.sim.violation import NOT_CHECKED
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
@@ -47,16 +47,16 @@ def test_every_shipped_when_is_on_a_placed_beat():
     assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending()) - at_the_walk
 
 
-def test_the_beats_on_an_ending_are_named_not_checked():
+def test_the_beats_on_an_ending_are_left_to_the_nightly():
     assert _on_ending()
     assert check_branches(library(), frozenset(_on_ending())) == ()
-    assert ENDING_UNSTEERED in NOT_CHECKED
+    assert CHECKED_NIGHTLY[ENDING_UNSTEERED] == "per-scene: nightly (--endings)" and ENDING_UNSTEERED not in NOT_CHECKED
 
 
-def test_the_assessor_scenes_are_named_not_checked():
+def test_ebbas_reports_are_named_not_checked():
     assert _riders()
     check_branches(library(), frozenset())
-    assert ASSESSOR_UNSTEERED in NOT_CHECKED and FIGURE_UNSTEERED in NOT_CHECKED
+    assert FIGURE_UNSTEERED in NOT_CHECKED
     assert any(s.when is not None and s.when.trust is not None for s in library().content.scenes), "no trust when shipped"
 
 
@@ -64,7 +64,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
     """Which steering a branch exercises. Every `"declined"` is one class: the loader already proves each offer has its
     echo (`check_echoes`). Any other is the kind of condition steered (`condition_kind`), the patron it hangs on (the
     visitor of the beat it waits on; the patron a trust, asking or terms `when` names; or the marsh), and whether other
-    conditions are steered beside it (`check._together`)."""
+    conditions are steered beside it (`check.together`)."""
     content = library().content
     when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
     assert when is not None and not any(c.on_ending for c in when.conditions), "a beat on an ending is never steered"
@@ -175,8 +175,9 @@ def test_the_chain_of_aims_goes_up_every_beat_a_when_names_not_only_the_first():
 
 
 def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_first():
-    """A lost wish burns one herb more than the recipes offered on no patron's route pay for by then: the run takes Wat's
-    horse chestnuts, on his last visit before the ask, for the chestnut bottle."""
+    """A lost wish burns one herb more than the recipes the herb bed makes sure of by then: the run takes Wat's horse
+    chestnuts, on his last visit before the ask, and Lettice's spirits for the chestnut bottle, since an afternoon the
+    cart comes may pass before the forgetting is owed."""
     lib = library()
     world = lib.world()
     def cond(beat: str, state: str) -> When:
@@ -185,9 +186,10 @@ def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_
         ("wilf_forgot_kept", "wilf_eel_kept", 89), ("wilf_forgot_lost", "wilf_eel_lost", 89),
         ("tom_forgot_kept", "tom_summer_kept", 215), ("tom_forgot_lost", "tom_summer_lost", 215),
         ("hob_forgot_kept", "hob_pup_kept", 276), ("hob_forgot_lost", "hob_pup_lost", 276))}
-    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"),),
-                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"),),
-                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"),)}
+    spirits = ("lettice_forget", "terms:rarity")
+    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"), spirits),
+                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"), spirits),
+                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"), spirits)}
 
 
 def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():

@@ -64,7 +64,14 @@ def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_
     on_day = _on(state, ENDING_DAY)
     assert on_day[0] == "spread_notes"
     assert ("spread_kept" in on_day) is (hold_band(state, w, "spread") != "none")
-    assert ("spread_stuck" in on_day) is (hold_band(state, w, "stuck") in ("two", "three", "four"))
+    assert "spread_stuck" not in on_day and hold_band(state, w, "longest_stuck") in ("moving", "one")
+
+
+def test_the_stuck_chalk_reads_the_year_s_longest_run_long_after_the_mark_moved_on():
+    w, state = shipped_world(), _in()
+    march = replace(state, workings=(*state.workings, *((d, "keeping") for d in (42, 43, 44, 49, 50, 51))))
+    assert (hold_band(march, w, "stuck"), hold_band(march, w, "longest_stuck")) == ("moving", "two")
+    assert "spread_stuck" in _on(march, ENDING_DAY)
 
 
 @pytest.mark.parametrize(("colouring", "first", "after"), [("memories", [], ["spread_memories"]),
@@ -168,18 +175,27 @@ def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_
     _one_each(["spread_lettice_forgot", "spread_lettice_remembers"],
               [{"lettice_forget": r} for r in results_of("lettice_forget")],
               lambda r: "spread_lettice_forgot" if r["lettice_forget"] == "brother_burnt" else "spread_lettice_remembers")
-    boy = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home"}
-    _one_each(["spread_boy_sleeps", "spread_boy_home", "spread_boy_walks"],
-              [{"lettice_son_walks": r} for r in results_of("lettice_son_walks")],
-              lambda r: boy.get(r["lettice_son_walks"], "spread_boy_walks"))
+    walks = [r for r in results_of("lettice_son_walks") if r not in HELPED]
+    _one_each(["spread_boy_walks"], [{"lettice_son_walks": r} for r in walks], lambda r: "spread_boy_walks")
+
+
+HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home"}
+"""Her boy's results that take her trust to close with her confession, so they come only while her way is unstarted."""
+
+
+@pytest.mark.parametrize(("result", "clause"), HELPED.items())
+def test_her_boy_helped_brings_lettice_in_only_while_her_way_is_unstarted(result: str, clause: str):
+    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause]
+    assert not {"spread_lettice_boy", clause} & set(_on(_in(results=(("lettice_son_walks", result),)), LETTICE))
+    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == []
 
 
 @pytest.mark.parametrize("colouring", COLOURINGS)
 def test_every_fate_is_told_whatever_was_spent(colouring: str):
     told = _in(colouring, results=(("wat_kit_grow", "kit_grows"), ("abner_maud_water", "abner_let_go"),
-                                   ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_awake")))
+                                   ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_myrtle")))
     seen = {b for _, _, b in _seen(told, LETTICE)}
-    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_home"} <= seen
+    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks"} <= seen
 
 
 def test_another_ending_shows_none_of_it():

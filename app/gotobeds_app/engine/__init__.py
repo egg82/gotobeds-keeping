@@ -33,12 +33,11 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   reason code; a refused command leaves nothing changed (states are immutable values).
 - Slots: morning, afternoon, night, then the next day's morning. Entering a slot gives it its full hours, except a slot
   the calendar closes on that day, which has 0.
-- `Wait(hours)` spends `hours` of the current slot. Refusal codes, checked in this order: `bad_hours` (hours < 1),
-  `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). In the front room it draws
-  `vignette(state, world)` and, on the slot's last hour, ends the slot as `EndSlot()` does (`sit_end` previews it, `counter/idle.py`).
+- `Wait(hours)` spends `hours` of the slot and nothing else; refused, in order: `bad_hours` (< 1), `slot_closed`, `not_enough_hours`.
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
   passed by it. Ending a night with nothing open may also skip to the next played day's morning (`skip.py`), and with
-  content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`).
+  content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`); from a
+  done slot it counts the draws of its closing vignette (`counter/idle.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
@@ -70,7 +69,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
-- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `idles(state, world)`: the `Sit` of `IDLE_HOURS` offered, or None.
+- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `blocked_wait(state, world)`: the counter's `Waitable` (`supply/blocked.py`).
 
 # Content
 
@@ -105,7 +104,7 @@ page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str})`, `(
 Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due,
 holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A ring left slack
 past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's `lets_go`)
-is released; `State.released` records both. `Renew(ring, charms)` renews a slack ring at night (`back_room/renewal.py`;
+is released; `State.released` records both. `Renew(ring)` renews a slack ring at night in one tap (`back_room/renewal.py`;
 `renewals(state, world)` lists them with price and refusal). A serve whose reply names `works` leaves the visit owed a
 threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing the ring's case as the world's
 `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its price and refusal). Each
@@ -114,7 +113,7 @@ after the working that reaches `YEARS_LIMIT` (the walk into the marsh, an ending
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes or
 a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band of
 `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
-"charms": [str, ...]})`, `("renew", {"ring": str, "charms": [str, ...]})`.
+"charms": [str, ...]})`, `("renew", {"ring": str})`.
 
 # Releasing
 
@@ -246,7 +245,7 @@ from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
-                              sealed_until, stage_now)
+                              sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
 from .endings.after import frozen, has_scenes, scene_step
@@ -263,7 +262,8 @@ from .counter.order import counter
 from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
-from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
+from .counter.idle import closing, slot_done
+from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .slots import day_facts, enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
@@ -292,9 +292,9 @@ __all__ = [
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "closing", "slot_done", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

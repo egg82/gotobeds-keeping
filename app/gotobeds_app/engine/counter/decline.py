@@ -9,7 +9,7 @@ any slot. It leaves the ledger, records `"declined"` as its result, and its `han
 go would hang them; if it was at the counter its beat goes behind the player. It moves no trust and owes nothing: the
 cost is the echo, a later line in content keyed on the result (a `when` naming the visit in state `"declined"`).
 Refused: `not_here` (`visit` is neither an offer at the counter nor open on the ledger), then `already_owed` (work for
-it was promised)."""
+it was promised). Naming a scene whose want stands turns the want down instead (`wants.py`)."""
 
 from dataclasses import replace
 
@@ -20,6 +20,7 @@ from ..state import State
 from ..world import World
 from .order import behind, counter
 from .visits import visit_of
+from .wants import turn_down
 
 DECLINED = "declined"
 """The result a declined offer records, which its echo's `when` names."""
@@ -32,6 +33,8 @@ def is_offer(world: World, beat: str) -> bool:
 
 
 def decline(state: State, world: World, command: Decline) -> State:
+    if command.visit in state.wants:
+        return turn_down(state, command.visit)
     visit = visit_of(world, command.visit)
     at_counter = counter(state, world) == command.visit
     opened = next((o for o in state.ledger if o.visit == command.visit), None)

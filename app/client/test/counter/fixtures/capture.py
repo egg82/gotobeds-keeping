@@ -58,7 +58,8 @@ END, NEXT = ('end_slot',), ('next',)
 SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'})
 WILF = ('trade', {'visit': 'wilf_eels'})
 TO_WILF = (NEXT, END, END)  # Bryony let go, Ebba's label and day one's afternoon ended: Wilf is at the counter that night
-EMPTY = (NEXT, NEXT)  # Bryony let go, then Ebba's label read: the morning's counter is empty
+EMPTY = (NEXT, NEXT)  # Bryony let go, then Ebba's label read: the morning's counter is empty, her case still open
+TONIC = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})
 
 
 def play(*commands):
@@ -82,17 +83,16 @@ save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
 save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
 save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
 save('counter/fixtures/empty_counter', play(*EMPTY).last)
-save('counter/fixtures/idle/wait_result', play(*EMPTY, ('wait', {'hours': 1})).last)
-save('counter/fixtures/idle/last_hour', play(*EMPTY, *[('wait', {'hours': 1})] * 3).last)
-save('counter/fixtures/idle/sit_out_result', play(*EMPTY, *[('wait', {'hours': 1})] * 4).last)
+save('counter/fixtures/settled/slot_done', play(TONIC, NEXT).last)  # Bryony served, nothing owed: the morning closes on its vignette
 save('shelves/fixtures/clue_found', play(('find_clue', {'shelf': 'ebba'})).last)
 s = play(NEXT, END)
 save('counter/fixtures/end_slot_result', s.last)
 save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))
 save('counter/fixtures/night_empty_counter', play(*TO_WILF, NEXT).get('state'))
 save('counter/fixtures/josiah_day_two', play(*TO_WILF, END).last)
-save('make/fixtures/salt_jar_offers_wait', play(*TO_WILF, WILF).last)
-save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, ('wait_for', {'target': 'carter'})).last)
+save('make/fixtures/salt_jar', play(*TO_WILF, WILF).last)
+save('counter/fixtures/settled/after_wilf', play(*TO_WILF, WILF, NEXT).last)  # he goes, and the counter offers the wait for the cart
+save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, NEXT, ('wait_for', {'target': 'carter'})).last)
 tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))
 save('make/fixtures/tea_label', play(SLEEP_TEA).get('state'))
@@ -151,7 +151,7 @@ def at_wat_night():
 s = at_wat_night()
 save('backroom/fixtures/night_at_wat', s.get('state'))
 save('threading/fixtures/kit_keeping', B.call('GET', '/api/threadings/kit_keeping')[1])
-save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'grass'])[1])
+save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'feather', 'grass'])[1])
 
 
 def at_keep_gran():
@@ -167,24 +167,21 @@ save('ask/fixtures/keep_gran_you_asked', at_keep_gran().do('choose', visit='bryo
 
 
 def at_michaelmas_night():
-    """Wat told Kit's keeping isn't due, the story's played days let go, a wait to Michaelmas, then on to its night."""
+    """Wat told Kit's keeping isn't due, then the story's played days let go up to Michaelmas: with nothing open no slot
+    holds before it, and the slack ring's renewal holds its first night."""
     s = Save()
     while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
         assert s.do('end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
-    def michaelmas_open():
-        return any(w['id'] == 'michaelmas' and w['refused'] is None for w in s.get('waitable')['items'])
-    while not michaelmas_open():
+    while not any(r['ring'] == 'kit' and r['is_due'] for r in s.get('state')['wall']):
         assert s.do('end_slot')[0] == 200
-    assert s.do('wait_for', target='michaelmas')[0] == 200
-    while s.get('state')['slot'] != 'night':
-        assert s.do('end_slot')[0] == 200
+    assert s.get('state')['slot'] == 'night'
     return s
 
 
 s = at_michaelmas_night()
 save('backroom/fixtures/night_slack_kit', s.get('state'))
-save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit', charms=['tooth', 'bit', 'grass'])[1])
+save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit')[1])
 s = at_michaelmas_night()
 kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
 while s.get('state')['day'] < kit['holds_through']['day']:
@@ -222,13 +219,23 @@ def wat_told():
 
 
 save('grimoire/fixtures/wat_told', wat_told().get('grimoire'))
-GRAN_CORDIAL = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_low', 'remedy': 'cordial'})
-s = ended_until(play(GRAN_CORDIAL), lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
-assert s.do('serve', visit='bryony_tom_cough', condition='tom_chesty', remedy='cough_draught')[0] == 200
-s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_keep_gran')
-save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # neither real problem met: it hangs on keeping Gran
-assert s.do('next')[0] == 200
-save('grimoire/fixtures/bryony_too_late', s.get('grimoire'))  # Gran's keeping let go: her trust can't reach the bond
+
+
+def bryony_reach(s):
+    """Bryony's way as the grimoire shows it; None until she has been met."""
+    return next((w['reach'] for w in s.get('grimoire')['ways'] if w['patron']['id'] == 'bryony'), None)
+
+
+def let_go_until(s, status):
+    """Every visit let go, her day-one visit and its make-up among them, until Bryony's way reads `status`."""
+    while (bryony_reach(s) or {}).get('status') != status:
+        assert s.do('next' if s.get('state')['counter'] else 'end_slot')[0] == 200
+    return s
+
+
+s = let_go_until(play(), 'last_chance')
+save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # Gran's tiredness and its day-37 make-up both missed: Tom's second visit is left
+save('grimoire/fixtures/bryony_too_late', let_go_until(s, 'closed').get('grimoire'))  # that last chance let go
 s = ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == 'lettice_dream')
 assert s.do('serve', visit='lettice_dream', condition='guilt', remedy='ask_door')[0] == 200
 s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'lettice_coat')

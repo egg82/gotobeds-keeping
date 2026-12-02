@@ -60,7 +60,7 @@ def test_after_the_ending_no_work_is_offered_or_accepted_and_no_deadline_is_show
     w, state = shipped_world(), frozen_night()
     assert (renewals(state, w), night_work(state, w), stay_up_offer(state, w)) == ((), (), None)
     with pytest.raises(Refused) as refused:
-        apply(state, Renew("kit", ("tooth", "bit", "grass")), w)
+        apply(state, Renew("kit"), w)
     assert refused.value.reason == "ending_reached"
     assert ledger_view(state, w) == [] and shelves_view(state, w.content) == []
     assert [(r.due, r.holds_through, r.is_due, r.renewal) for r in wall_view(state, w)] == [(None, None, False, None)]

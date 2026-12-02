@@ -64,5 +64,6 @@
  "gives_way": [],
  "skipped": [],
  "skip_line": null,
- "passing": []
+ "passing": [],
+ "lets_go": true
 }

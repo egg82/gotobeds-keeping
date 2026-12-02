@@ -2,15 +2,16 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs, goOnSpec, idleSpec, lookOffer } from '../../src/counter/talk/choices';
+import { choiceSpecs, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
+import { wantArrival } from '../../src/counter/talk/ledger';
 import backMade from './fixtures/owing/made.json';
 import backUnmade from './fixtures/owing/unmade.json';
-import saltJar from '../make/fixtures/salt_jar_offers_wait.json';
+import saltJar from '../make/fixtures/salt_jar.json';
+import afterWilf from './fixtures/settled/after_wilf.json';
+import slotDone from './fixtures/settled/slot_done.json';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
-import idleWait from './fixtures/idle/wait_result.json';
-import idleLastHour from './fixtures/idle/last_hour.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
 import josiah from './fixtures/josiah_day_two.json';
 import walkScene from './fixtures/walk_scene.json';
@@ -42,7 +43,7 @@ const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);
 const trade = choiceSpecs(wilf.visit!);
 assert.equal(wilf.visit?.trade?.takeable, true);
-assert.deepEqual(labels(trade), ['Take the trade', 'Let them go']);
+assert.deepEqual(labels(trade), ['Take the trade', 'Let Wilf go'], 'letting a trade go names the visitor');
 assert.deepEqual(trade[0], { action: 'take_trade', fill: {}, label: 'Take the trade', command: { kind: 'trade', payload: { visit: 'wilf_eels' } } });
 assert.deepEqual(trade[1]?.command, { kind: 'next', payload: {} }, 'letting a trade go is next');
 assert.equal(wilf.visit?.trade?.hours, 1);
@@ -51,9 +52,9 @@ assert.equal(wilf.visit?.trade?.hours, 1);
 // not drawn at all, whatever the slot's hours say. The captured trade with its one field turned.
 const untakeable = { ...wilf.visit!, trade: { ...wilf.visit!.trade!, takeable: false } };
 assert.deepEqual(choiceSpecs(untakeable).map((s) => s.command), [{ kind: 'next', payload: {} }]);
-assert.deepEqual(labels(choiceSpecs(untakeable)), ['Let them go']);
+assert.deepEqual(labels(choiceSpecs(untakeable)), ['Let Wilf go']);
 const tight = counterFrom({ ...wilfState, hours_left: 0 });
-assert.deepEqual(labels(choiceSpecs(tight.visit!)), ['Take the trade', 'Let them go'], 'the page trusts takeable, not its own reading of the hours');
+assert.deepEqual(labels(choiceSpecs(tight.visit!)), ['Take the trade', 'Let Wilf go'], 'the page trusts takeable, not its own reading of the hours');
 
 const day2 = counterFrom((josiah as CommandResult).state);
 assert.equal(day2.visit?.who[0]?.id, 'josiah');
@@ -76,14 +77,23 @@ const unguided = { ...made.visit!, owing: { ...made.visit!.owing!, leavable: tru
 assert.deepEqual(labels(choiceSpecs(unguided)), ['Hand over the sleep tea', 'Let Bryony go without it'], 'later hand-overs can be left');
 assert.equal(choiceSpecs(unguided)[1]?.quiet, true);
 assert.equal(choiceSpecs(unguided)[0]?.lit, undefined);
-// Wilf's empty salt jar offers a wait for the carter: the wait is the first choice (drawn by drawChoices), letting him go
-// is beside it, and the scene has no Go on while the wait stands.
+// Wilf's empty salt jar is a scene like any other: no decision, a plain Go on, and no wait while he is there. The wait
+// for the cart comes once he has gone, on the settled counter.
 const jar = counterFrom((saltJar as CommandResult).state);
 assert.equal(jar.visit?.kind, 'scene');
-assert.deepEqual(labels(choiceSpecs(jar.visit!, true)), ['Let Wilf go']);
-assert.equal(choiceSpecs(jar.visit!, true)[0]?.quiet, true);
-assert.equal(goOnSpec(jar.visit!, true), null);
-assert.notEqual(goOnSpec(jar.visit!, false), null, 'with no wait offered it is a plain Go on');
+assert.deepEqual(labels(choiceSpecs(jar.visit!)), []);
+assert.notEqual(goOnSpec(jar.visit!), null);
+assert.equal(jar.offeredWait, null, 'a visit never offers a wait');
+const gone = afterWilf as CommandResult;
+assert.deepEqual(gone.said.map((l) => l.id), ['wilf_leaves_pail']);
+const settled = counterFrom(gone.state);
+assert.equal(settled.visit, null);
+assert.deepEqual([settled.offeredWait?.id, settled.offeredWait?.preview.arrives.weekday], ['carter', 'tuesday']);
+// The empty jar puts a want on the wall, in the shop's voice, with the arrival it waits on.
+assert.deepEqual(settled.wants.map((w) => [w.scene, w.line.spans.map((s) => s.text).join(''), wantArrival(w, settled.day.number)]),
+  [['salt_jar_empty', 'You need salt for the eels.', 'The carter comes on Tuesday.']]);
+assert.deepEqual(jar.wants, [], 'it goes up once the scene is seen');
+assert.equal(wantArrival(settled.wants[0]!, settled.wants[0]!.arrives!.day), 'The carter comes today.', 'on the day it comes');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);
@@ -95,30 +105,15 @@ assert.equal(dayText(wilf.ledger[0]!.due), 'Saturday 14 February');
 assert.equal(counterFrom((emptyCounter as CommandResult).state).visit, null);
 assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1, 'the commission stays on the wall with the counter empty');
 
-// Sitting in the front room: offered only with nobody at the counter, by the hours the API names, and what it says
-// comes back as the shop's own line, read like any reply. The slot's last hour says it sits the slot out.
-const idle = counterFrom((emptyCounter as CommandResult).state);
-assert.deepEqual({ ...idle.idle, place: null }, { hours: 1, ends_slot: false, ends: null, place: null });
-const sitOut = (): void => {};
-const SAYS = { window: 'Watch the street for an hour', stove: 'Sit by the stove for an hour', door: 'Stand in the doorway for an hour',
-  shop: 'Mind the shop for an hour' } as const;
-const place = idle.idle!.place;
-assert.deepEqual(idleSpec(idle.idle!, idle.slot.label, sitOut),
-  { action: 'sit', fill: { hours: 1, place }, label: SAYS[place], command: { kind: 'wait', payload: { hours: 1 } } },
-  'the label says what you do and where, from the place the API names');
-for (const p of ['window', 'stove', 'door', 'shop'] as const) {
-  assert.equal((idleSpec({ ...idle.idle!, place: p }, idle.slot.label, sitOut) as { label: string }).label, SAYS[p]);
-}
-const last = counterFrom((idleLastHour as CommandResult).state);
-assert.equal(last.slot.hoursLeft, 1);
-assert.equal(last.idle?.ends_slot, true);
-assert.deepEqual(idleSpec(last.idle!, last.slot.label, sitOut), { action: 'sit_out', fill: { slot: 'Morning' }, label: 'Sit out the morning', open: sitOut },
-  'the slot\'s last hour opens what ending it lets go, and sends nothing itself');
-assert.equal(bryony.idle, null, 'nobody sits by the window while Bryony waits at the counter');
-assert.equal(counterFrom(nightEmpty as StateView).idle, null, 'the back room at night offers no front-room wait');
-const waited = idleWait as CommandResult;
-assert.equal(waited.said.length, 1);
-assert.equal(waited.said[0]?.speaker.kind, 'shop');
-assert.equal(waited.state.hours_left, idle.slot.hoursLeft - 1, 'the hour is spent');
-assert.equal(waited.state.counter, null);
-assert.deepEqual(talkFor(null, waited.said.map((line) => ({ line, people: [] }))).items.map((i) => i.line.id), [waited.said[0]?.id]);
+// A done slot: nobody at the counter, nothing owed that can be done. The slip closes on the vignette the API names, after
+// any reply, and nothing else is on offer.
+const done = counterFrom((slotDone as CommandResult).state);
+assert.equal(done.visit, null);
+assert.equal(done.slotDone, true);
+assert.equal(done.closing?.speaker.kind, 'shop');
+const replies = (slotDone as CommandResult).said.map((line) => ({ line, people: [] }));
+assert.deepEqual(talkFor(null, replies, done.closing).items.map((i) => i.line.id), [...replies.map((r) => r.line.id), done.closing!.id]);
+assert.deepEqual(talkFor(bryony.visit, [], done.closing).items.length, bryony.visit!.lines.length, 'a visitor\'s lines never close on it');
+assert.equal(counterFrom((emptyCounter as CommandResult).state).slotDone, false, 'an open case on the wall keeps the slot');
+assert.equal(bryony.slotDone, false);
+assert.equal(counterFrom(nightEmpty as StateView).closing, null, 'a night closes on no vignette');

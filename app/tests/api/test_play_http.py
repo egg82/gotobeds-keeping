@@ -26,7 +26,7 @@ def start(make_client: Maker) -> tuple[TestClient, int]:
 def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_client: Maker):
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
-    assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == []  # day one's counter: test_counter_http.py
+    assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == [] and state.pop("wants") == []  # day one's counter: test_counter_http.py
     assert state.pop("recipes") == [] and state.pop("stock")  # day one's stock: test_make_http.py
     assert state.pop("sourcing") == []  # Bryony's day-one visit is guided: nothing to ask her for
     for back_room in ("wall", "night_work", "release_work", "call_work", "trust", "costs"):  # test_back_room_http.py, test_release_http.py,
@@ -36,8 +36,8 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("stay_up") is None  # test_back_room_http.py
     assert state.pop("you") is not None  # test_you_http.py
     assert state.pop("opening") is not None  # test_opening_http.py
-    assert state.pop("offered_wait") is None  # the salt jar's wait for the cart: test_counter_day_one.py
-    assert state.pop("idle") is None  # Bryony is at the counter: tests/api/test_wait_http.py
+    assert state.pop("offered_wait") is None  # the wait for the cart after Wilf goes: test_counter_day_one.py
+    assert (state.pop("slot_done"), state.pop("closing")) == (False, None)  # Bryony is at the counter: test_wait_http.py
     assert [s["id"] for s in state.pop("shelves")] == ["front", "ebba"]  # tests/content_contract/test_shelves.py
     assert state.pop("chalk") is not None  # test_hold_http.py
     assert state.pop("figures") == []  # day one is fog: tests/marsh_contract/test_figure_http.py

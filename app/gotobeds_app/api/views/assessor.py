@@ -89,7 +89,7 @@ class AssessorView(BaseModel):
     sealed: SealView | None
     """The back room's seal that holds tonight or comes later; None when no sealed night is known."""
     warning: list[LineView]
-    """Wat's warning, the day before a visit that acts, when he gives it; empty otherwise."""
+    """Wat's warning, the day before a visit at the stage he warns of or higher, when he gives it; empty otherwise."""
     signs: list[SignView]
     """The village's signs of turning at today's stage, in content order."""
     count: CountView | None
@@ -142,7 +142,7 @@ def _seal(state: engine.State, world: engine.World) -> SealView | None:
 
 
 def _warning(state: engine.State, world: engine.World, law: engine.Assessor, nxt: engine.Upcoming | None) -> list[LineView]:
-    if law.warning is None or nxt is None or not nxt.known or nxt.stage is None or nxt.day != state.day + 1:
+    if law.warning is None or nxt is None or not nxt.known or not engine.warns_of(world, nxt.stage) or nxt.day != state.day + 1:
         return []
     scene = next(s for s in world.content.scenes if s.id == law.warning)
     return _scene_lines(state, world, scene.id) if engine.holds(state, world, scene.when) else []

@@ -1,0 +1,163 @@
+"""Every scene that waits on an ending comes (docs/decisions.md, "Once an ending is fixed, play is its own scenes"), in
+the nightly simulator's own job (`--endings`). For each beat placed on a played day whose `when` names an ending (its
+colouring, the patron at its door, or a fiction it carries), steered runs are played to the day after the beat's day
+until one brings it. The candidates, in order:
+
+- each route on file (`branches/routes.json`) to an ending the `when` names, a fiction naming each ending that carries it;
+- with nothing ahead of the route's aims, then with the aims of the `when`'s other conditions ahead (`check.together`);
+- with nothing more, then with the patron at its door, or whose way it waits on started, served for the most trust up to
+  each of their visits in turn (`trust.py`);
+- played as the route plays, then never paying years, then with no keeping, renewal, calling back or forgetting worked
+  (a harmless route only so), then with each visit the route leaves unserved served by an outcome that owes a
+  releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`);
+- then, only when one of these has something to add, the same routes, patrons and leans again, with the scene's
+  conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, and
+  the leaning toward the one colouring it waits on, if any (`leanings.py`), which for The shop plays every route on
+  file.
+
+The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
+unless `endings_held.json` holds it (`held.py`)."""
+
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import When, World
+
+from ..branches.check import Branch, gated, together
+from ..branches.placed import LET_GO
+from ..branches.pool import map_forked
+from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
+from ..branches.steer import Aim
+from ..branches.trust import trust_aims
+from ..run import Failure, Run, play
+from .alternatives import alternatives
+from .held import judged, load_held
+from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, unrenewed
+
+HELD_FILE = Path(__file__).with_name("endings_held.json")
+SEED = 1
+OWING = ("releases", "forgets", "works")
+"""The reply fields an outcome lean serves by, each the night work of one cost."""
+
+
+@dataclass(frozen=True)
+class Scenes:
+    branches: tuple[Branch, ...]
+    failures: tuple[Failure, ...]
+    """Each run's broken invariants, each beat that did not come and is not held, and each stale held line."""
+
+
+def ending_beats(world: World) -> tuple[tuple[str, int, When], ...]:
+    """Each beat on a played day whose `when` waits on an ending, with its day."""
+    return tuple((b, d, w) for b, d, w in gated(world) if any(c.on_ending for c in w.conditions))
+
+
+def _endings(world: World, when: When) -> set[str]:
+    """The endings `when` can come after: those every condition on an ending names."""
+    rows = world.content.endings.endings if world.content.endings is not None else ()
+    out = {e.id for e in rows}
+    for c in when.conditions:
+        out &= {c.ending} if c.ending else {c.door} if c.door else {e.id for e in rows if c.fiction in e.fiction} \
+            if c.fiction else out
+    return out
+
+
+def _steerable(c: When) -> bool:
+    return not c.on_ending and c.hold is None and c.way is None and c.ring is None and c.heavier is None
+
+
+def _prefixes(world: World, when: When, day: int) -> Iterator[tuple[Aim, ...]]:
+    """Nothing, then for the patron at the door or whose way is waited on started, their first visits served for the
+    most trust, one more at a time."""
+    yield ()
+    for patron in [*(s for c in when.conditions if c.door for s in c.states),
+                   *(c.way for c in when.conditions if c.way and "started" in c.states)]:
+        best = trust_aims(world, patron, "close", day)
+        yield from (best[:k] for k in range(1, len(best) + 1))
+
+
+def _owing(world: World, field: str) -> dict[str, str]:
+    """Each counter visit with an outcome whose reply owes `field`'s night work, with the first such outcome."""
+    return {v.id: o for v in world.content.visits if v.kind in LET_GO
+            for o in [next((o for o, r in v.on_outcome.items() if getattr(r, field) is not None), None)] if o}
+
+
+def _leaned(aims: tuple[Aim, ...], lean: dict[str, str]) -> tuple[Aim, ...]:
+    """`aims` with each visit they leave unserved, or do not name, served by its outcome in `lean` instead."""
+    rest = dict(lean)
+    out = tuple((b, rest.pop(b) if b in rest and s in UNSERVED else s) for b, s in aims)
+    return (*out, *rest.items())
+
+
+def _routed(route: Route, head: tuple[Aim, ...]) -> tuple[Aim, ...]:
+    named = {b for b, _ in head}
+    return (*head, *(a for a in route.aims if a[0] not in named))
+
+
+def candidates(library: Library, beat: str, day: int, when: When) -> Iterator[Candidate]:
+    """Each candidate, in search order."""
+    world = library.world()
+    steer = [c for c in when.conditions if _steerable(c)]
+    conds = together(world, [(c, c.states[0]) for c in steer], day)
+    leans = [_owing(world, f) for f in OWING]
+    routes = [r for r in load_routes(world) if r.to in _endings(world, when)]
+    for route in routes:
+        for ahead in ((), conds) if conds else ((),):
+            for prefix in _prefixes(world, when, day):
+                aims = _routed(route, (*prefix, *ahead))
+                yield from (Candidate(aims, refuse, late=route.late)
+                            for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
+                if not route.harmless:
+                    yield from (Candidate(_leaned(aims, lean), late=route.late) for lean in leans)
+    yield from _further(library, when, day, routes, conds, alternatives(library, steer, day))
+
+
+def _further(library: Library, when: When, day: int, routes: list[Route], conds: tuple[Aim, ...],
+             others: list[tuple[Aim, ...]]) -> Iterator[Candidate]:
+    """The candidates of the conditions' other ways, a ring left to lapse and a leaning toward one colouring; none when
+    the scene has none of these, since the candidates before them already played everything else."""
+    world, off, toward = library.world(), unrenewed(when), leanings(library, when)
+    plain = Leaning({}, ((),))
+    if not (others or off or toward):
+        return
+    for leaning in (*toward, plain):
+        new = leaning is not plain or bool(off)
+        played = load_routes(world) if leaning.every_route else routes
+        for route in played:
+            for ahead in ((conds,) if new else ()) + tuple(others):
+                for prefix in _prefixes(world, when, day):
+                    aims = _leaned(_routed(route, (*prefix, *ahead)), leaning.lean) if leaning.lean else \
+                        _routed(route, (*prefix, *ahead))
+                    for refuse in leaning.refusals:
+                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
+                                        route.late)
+
+
+def _came(run: Run, beat: str) -> bool:
+    return any(b == beat for b, _ in run.state.results)
+
+
+def search(library: Library, target: tuple[str, int, When]) -> Branch:
+    """The branch of one ending beat: the first candidate whose run brings it, played again checked; otherwise the last
+    candidate's run, unchecked, and the beat not come."""
+    beat, day, when = target
+    world, run, wanted = library.world(), None, ",".join(sorted(_endings(library.world(), when))) or "-"
+    for candidate in candidates(library, beat, day, when):
+        run = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate), checked=False)
+        if _came(run, beat):
+            checked = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate))
+            return Branch(beat, wanted, checked, _came(checked, beat), "its ending")
+    run = run or play(library, SEED, f"ending:{beat}", 1, checked=False)
+    return Branch(beat, wanted, run, False, "its ending")
+
+
+def check_ending_scenes(library: Library, jobs: int = 1, only: frozenset[str] | None = None,
+                        held_file: Path = HELD_FILE) -> Scenes:
+    """Every ending beat's branch (`only` limits it to those beats), searched across `jobs` processes, judged against
+    the held list; with `only`, held lines outside it are not judged stale."""
+    beats = [t for t in ending_beats(library.world()) if only is None or t[0] in only]
+    branches = tuple(map_forked(library, search, beats, jobs))
+    held = {b: n for b, n in load_held(held_file).items() if only is None or b in only}
+    return Scenes(branches, judged(branches, held, "endings"))

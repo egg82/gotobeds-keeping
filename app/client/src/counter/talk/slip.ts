@@ -25,7 +25,11 @@ function pips(doc: Document, total: number, index: number): HTMLElement {
 export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: () => void, idle: string | null,
   finish: ((control: HTMLElement) => void) | null = null): HTMLElement {
   const item = talk.items[index];
-  if (item === undefined) return el(doc, 'div', 'slip empty narration', ...(idle === null ? [] : [el(doc, 'p', 'line', idle)]));
+  if (item === undefined) {
+    const empty = el(doc, 'div', 'slip empty narration', ...(idle === null ? [] : [el(doc, 'p', 'line', idle)]));
+    if (finish !== null) empty.append(region(el(doc, 'div', 'foot', actionButton(doc, 'go_on', {}, 'obj go', finish)), 'foot'));
+    return empty;
+  }
   const speaker = item.line.speaker;
   const slip = el(doc, 'div', speaker.kind === 'shop' ? 'slip narration' : 'slip');
   slip.dataset['line'] = item.line.id;

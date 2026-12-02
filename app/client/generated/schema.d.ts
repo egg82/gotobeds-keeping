@@ -915,6 +915,8 @@ export interface components {
             skip_line: components["schemas"]["LineView"] | null;
             /** Passing */
             passing: components["schemas"]["LineView"][];
+            /** Lets Go */
+            lets_go: boolean;
         };
         /**
          * EntryView
@@ -1087,22 +1089,6 @@ export interface components {
             label: string | null;
             /** Owed */
             owed: components["schemas"]["OwedView"][];
-        };
-        /**
-         * IdleView
-         * @description The `wait` offered to sit in the front room, with what it does to the slot before it is sent.
-         */
-        IdleView: {
-            /** Hours */
-            hours: number;
-            /** Ends Slot */
-            ends_slot: boolean;
-            ends: components["schemas"]["EndSlotPreviewView"] | null;
-            /**
-             * Place
-             * @enum {string}
-             */
-            place: "window" | "stove" | "door" | "shop";
         };
         /** IngredientPageView */
         IngredientPageView: {
@@ -1323,7 +1309,7 @@ export interface components {
         };
         /**
          * OfferedWaitView
-         * @description A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do.
+         * @description The wait the settled counter offers: the event, by name, and what waiting for it would do.
          */
         OfferedWaitView: {
             /** Id */
@@ -1509,8 +1495,6 @@ export interface components {
          * @description Renewing a slack ring from the wall, done at night by the `renew` command.
          */
         RenewalView: {
-            /** Threading */
-            threading: string;
             /** Hours */
             hours: number;
             /** Years */
@@ -1759,6 +1743,8 @@ export interface components {
             counter: components["schemas"]["CounterView"] | null;
             /** Ledger */
             ledger: components["schemas"]["LedgerView"][];
+            /** Wants */
+            wants: components["schemas"]["WantView"][];
             /** Stock */
             stock: components["schemas"]["StockView"][];
             /** Recipes */
@@ -1785,8 +1771,10 @@ export interface components {
             assessor: components["schemas"]["AssessorView"] | null;
             you: components["schemas"]["YouView"];
             opening: components["schemas"]["OpeningView"] | null;
+            /** Slot Done */
+            slot_done: boolean;
+            closing: components["schemas"]["LineView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
-            idle: components["schemas"]["IdleView"] | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
         };
@@ -1885,6 +1873,8 @@ export interface components {
             arrivals: components["schemas"]["ArrivalView"][];
             /** Expected */
             expected: components["schemas"]["PersonView"][];
+            /** Walk */
+            walk: boolean;
         };
         /** TagView */
         TagView: {
@@ -2059,6 +2049,23 @@ export interface components {
         WaitablesView: {
             /** Items */
             items: components["schemas"]["WaitableView"][];
+        };
+        /**
+         * WantView
+         * @description Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and
+         *     moves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it.
+         */
+        WantView: {
+            /** Scene */
+            scene: string;
+            /** Recipe */
+            recipe: string;
+            line: components["schemas"]["LineView"];
+            /** Event */
+            event: string;
+            /** Event Name */
+            event_name: string;
+            arrives: components["schemas"]["DayView"] | null;
         };
         /** WayPageView */
         WayPageView: {

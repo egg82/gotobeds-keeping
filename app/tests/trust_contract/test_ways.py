@@ -10,7 +10,9 @@ from gotobeds_app.engine import (
 from gotobeds_app.engine.content import When
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.sim import play
+from gotobeds_app.sim.branches.steer import pinned
 from gotobeds_app.sim.main import target_day
+from gotobeds_app.sim.players import PLAYERS
 from tests.sim_contract.lib import library
 from tests.trust_contract.build import data, with_trust
 from tests.trust_contract.build import world as trust_world
@@ -94,7 +96,7 @@ def test_letting_her_ask_for_gran_closes_it_however_close_she_is() -> None:
 
 def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
     lib = library()
-    run = play(lib, 1, "diligent", target_day(lib), checked=False)
+    run = play(lib, 1, "diligent", target_day(lib), using=pinned(PLAYERS["diligent"], (("bryony_keep_gran", "you_asked"),)), checked=False)
     w = lib.world()
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
@@ -147,3 +149,12 @@ def test_a_visit_that_only_moves_trust_can_be_the_last_chance() -> None:
     start = new_game(1, w)
     assert reach(with_trust(start, 1), w, "pat") == Reach(finished=False, open=True)
     assert reach(with_trust(start, -1), w, "pat") == Reach(finished=False, open=True, risk="v_pat", by=3)
+
+
+def test_once_the_last_years_are_paid_every_way_reads_closed_before_the_walk() -> None:
+    w = _world()
+    start = new_game(1, w)
+    room = replace(start, workings=((1, "keeping"),) * 7)  # 42 years: the walk is not set
+    walking = replace(start, workings=((1, "keeping"),) * 8)  # 52 years: the walk is tomorrow's dawn
+    assert all(r is not None and r.open for r in (reach(room, w, p) for p in way_patrons(w)))
+    assert [reach(walking, w, p) for p in way_patrons(w)] == [Reach(finished=False, open=False)] * 4

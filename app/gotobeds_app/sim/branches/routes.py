@@ -4,11 +4,11 @@
 ```
 {"routes": [route, ...]}
 route: {"to": ending id (the ending it is a route to), "name": text (says what sets it apart),
-        "aims"?: [[visit id, state], ...] (each visit played into that state: one of its outcomes, "none", "left" or
-                 "declined"), "best"?: [patron, ...] (each of their visits before the ending day served for the most
-                 trust, `trust.py`), "let_go"?: [patron, ...] (each of their visits let go),
+        "aims"?: [[visit id, state], ...] (each visit played into that state: one of its outcomes, "none", "left",
+                 "declined", or "owed": promised and its work left undone, so the promise lapses),
+        "best"?: [patron, ...] (each of their visits before the ending day served for the most trust, `trust.py`), "let_go"?: [patron, ...] (each of their visits let go),
         "let_go_every_visit"?: true (every visit of anyone let go), "harmless"?: true (no keeping, renewal, calling back
-        or forgetting is ever worked)}
+        or forgetting is ever worked), "renews_late"?: true (each ring renewed only on the last night it holds)}
 ```
 
 Aims come first, then `best`, then the let-go aims, and a visit takes the first aim naming it. A route reaching no
@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, Thread, World
+from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, Thread, World, holds_through
 
 from ..players import Player
 from .placed import LET_GO, placed_days
@@ -30,7 +30,9 @@ from .trust import trust_aims
 
 ROUTES_FILE = Path(__file__).with_name("routes.json")
 UNSERVED = ("none", "left", "declined")
-"""States an aim may name beside a visit's outcomes."""
+"""States an aim may name beside a visit's outcomes that leave it unserved."""
+OWED = "owed"
+"""The state an aim may name for a promise made and broken."""
 HARMFUL = (Thread, Renew, CallBack, Burn)
 """The workings a harmless route never does: a releasing undoes harm and is allowed."""
 
@@ -43,6 +45,8 @@ class Route:
     harmless: bool = False
     best: tuple[str, ...] = ()
     """The patrons whose visits it serves for the most trust."""
+    late: bool = False
+    """It renews each ring only on the last night it holds."""
 
 
 def _patron_visits(world: World, patrons: list[str], every: bool) -> tuple[Aim, ...]:
@@ -71,30 +75,38 @@ def bad_aims(world: World, route: Route) -> list[str]:
     """Each aim of `route` naming a visit the content lacks, or a state that visit cannot stand in."""
     visits = {v.id: v for v in world.content.visits}
     return [f"{b}:{s}" for b, s in route.aims
-            if b not in visits or (s not in visits[b].on_outcome and s not in UNSERVED)]
+            if b not in visits or (s not in visits[b].on_outcome and s not in (*UNSERVED, OWED))]
 
 
 def load_routes(world: World, path: Path = ROUTES_FILE) -> tuple[Route, ...]:
     data = json.loads(path.read_text())
     return tuple(Route(str(r["to"]), str(r["name"]), _aims(world, r), bool(r.get("harmless", False)),
-                       tuple(str(p) for p in r.get("best", ())))
+                       tuple(str(p) for p in r.get("best", ())), bool(r.get("renews_late", False)))
                  for r in data["routes"])
 
 
 def missing(route: Route, beat: str, kind: str) -> Route:
     """`route` with `beat` let go, whatever it aimed it at."""
     aims = ((beat, LET_GO[kind]), *(a for a in route.aims if a[0] != beat))
-    return Route(route.to, route.name, aims, route.harmless, route.best)
+    return Route(route.to, route.name, aims, route.harmless, route.best, route.late)
+
+
+def early(state: State, command: Command) -> bool:
+    """`command` renews a ring that would still hold unrenewed tomorrow."""
+    last = isinstance(command, Renew) and next((holds_through(h) for h in state.wall if h.ring == command.ring), None)
+    return isinstance(last, int) and state.day < last
 
 
 def route_player(route: Route) -> Player:
-    """The steered player for `route`'s aims; a harmless route's player ends the slot in place of a harmful working."""
+    """The steered player for `route`'s aims; it ends the slot in place of a harmful working on a harmless route, and
+    of a renewal before the ring's last night on a route that renews late."""
     player = steered(route.aims)
-    if not route.harmless:
+    if not (route.harmless or route.late):
         return once_per_state(player)
 
-    def harmless(state: State, library: Library, world: World, rng: random.Random) -> Command:
+    def held(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
-        return EndSlot() if isinstance(command, HARMFUL) else command
+        return EndSlot() if route.harmless and isinstance(command, HARMFUL) or route.late and early(state, command) \
+            else command
 
-    return once_per_state(harmless)
+    return once_per_state(held)

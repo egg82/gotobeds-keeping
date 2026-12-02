@@ -154,12 +154,16 @@ jobs:
 
   # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, and every screen's
   # controls held to the action vocabulary, against the built bundle with its API and art stubbed, so it needs neither
-  # the server nor the bought art.
+  # the server nor the bought art. Two legs side by side, since the browser's setup alone takes a minute.
   render:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [layout, actions]
     defaults:
       run:
         working-directory: app/client
@@ -172,8 +176,19 @@ jobs:
           cache-dependency-path: app/client/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: npx playwright-core install --with-deps chromium-headless-shell
-      - run: npm run test:render
+      # The browser is cached per playwright-core version: a fresh download sometimes hangs (#329). The runner image
+      # already carries the browser's system libraries, so no apt step.
+      - id: pw
+        run: echo "version=$(node -p 'require("playwright-core/package.json").version')" >> "$GITHUB_OUTPUT"
+      - id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-headless-shell
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 1
+        run: npx playwright-core install chromium-headless-shell
+      - run: npm run test:render:${{ matrix.part }}
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
   # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget;
