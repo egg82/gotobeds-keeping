@@ -129,7 +129,7 @@
   {"id": "honest_terms_chestnuts", "cast": ["wat"], "lines": ["honest_terms_chestnuts"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["rarity"]}], "source": "draft"},
   {"id": "honest_terms_spirits", "cast": ["wat"], "lines": ["honest_terms_spirits"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["secret"]}], "source": "draft"},
   {"id": "honest_terms_nothing", "cast": ["wat"], "lines": ["honest_terms_nothing"], "when": [{"ending": "honest_prices", "is": ["memories", "sleep", "years", "light"]}, {"terms": "wat", "is": ["nothing"]}], "source": "draft"},
-  {"id": "cobb_back_door", "cast": ["cobb", "wat"], "lines": ["cobb_round_by_yard", "cobb_stopped_reading", "cobb_someone_at_home", "cobb_writes_price"], "when": {"fiction": "three_parishes", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
+  {"id": "cobb_back_door", "cast": ["cobb", "wat"], "lines": ["cobb_round_by_yard", "cobb_stopped_reading", "cobb_someone_at_home", "cobb_says_please", "cobb_writes_price"], "when": {"fiction": "three_parishes", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
   {"id": "honest_memories", "cast": [], "lines": ["honest_memories_blank"], "when": {"ending": "honest_prices", "is": ["memories"]}, "source": "bible"},
   {"id": "honest_years", "cast": [], "lines": ["honest_years_carter", "honest_years_laugh"], "when": {"ending": "honest_prices", "is": ["years"]}, "source": "bible"},
   {"id": "honest_sleep", "cast": [], "lines": ["honest_sleep_girl", "honest_sleep_sedge"], "when": {"ending": "honest_prices", "is": ["sleep"]}, "source": "bible"},
