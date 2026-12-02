@@ -214,7 +214,7 @@ from .commands import (
     Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor, from_wire, to_wire)
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, LedgerEntry, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
+from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
@@ -294,7 +294,7 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
-    "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
+    "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
 ]

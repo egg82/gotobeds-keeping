@@ -61,7 +61,7 @@ from ..commands import HandOver, Serve, Trade
 from ..day import Slot
 from ..errors import Refused
 from ..marsh.assessor import riders
-from ..marsh.figure import at_dawn, reports
+from ..marsh.figure import at_dawn
 from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
@@ -89,15 +89,15 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The placed beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the Assessor's
-    scenes, the riding scenes and the report of Ebba's post riding along after them (`marsh/assessor.py`, `counter/riding.py`,
-    `marsh/figure.py`)."""
+    scenes and then the riding scenes, Ebba's reports among them, riding along after them (`marsh/assessor.py`,
+    `counter/riding.py`)."""
     here = placed(world, day, slot)
     if slot is not Slot.MORNING:
         return here
     dawn = at_dawn(state, world, day)
     if not any(d.day == day for d in world.content.days.played):
         return dawn + here
-    return dawn + here + riders(state, world, day) + riding(world, day) + reports(state, world, day)
+    return dawn + here + riders(state, world, day) + riding(world, day)
 
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
