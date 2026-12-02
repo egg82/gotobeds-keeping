@@ -33,13 +33,13 @@ def test_a_guided_first_that_does_not_end_held_goes_red() -> None:
     assert kit.guide is not None
     steps = [replace(s, act=Place("feather", s.act.at)) if isinstance(s.act, Place) and s.act.charm == "grass" else s
              for s in kit.guide.steps]
-    found = check_cases(_with(lib, kit_keeping=replace(kit, guide=Guide(tuple(steps), kit.guide.walk))))
+    found = check_cases(_with(lib, kit_keeping=replace(kit, guide=Guide(tuple(steps), kit.guide.done))))
     assert [v.detail for v in found] == ["kit_keeping fails guide_slack", "kit_keeping: the guided ring does not hold"]
 
 
 def test_a_guide_whose_step_the_rules_refuse_goes_red_without_crashing() -> None:
     lib = library()
     kit = lib.threadings["kit_keeping"]
-    guide = Guide((Step(Place("tooth", 0), (), "d", "w"), Step(Place("bit", 0), (), "d", "w"), Step(Commit(), (), "d", "w")), ("w",))
+    guide = Guide((Step(Place("tooth", 0), (), "d", "w"), Step(Place("bit", 0), (), "d", "w"), Step(Commit(), (), "d", "w")), "w")
     found = check_cases(_with(lib, kit_keeping=replace(kit, guide=guide)))
     assert [v.detail for v in found] == ["kit_keeping fails guide_refused", "kit_keeping: the guide's step is refused as place_taken"]

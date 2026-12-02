@@ -601,8 +601,8 @@ export interface components {
             layers: number;
             /** Guide */
             guide: components["schemas"]["BottleStepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** BringView */
         BringView: {
@@ -1012,8 +1012,8 @@ export interface components {
             wish: string | null;
             /** Guide */
             guide: components["schemas"]["BurnStepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** GrimoireView */
         GrimoireView: {
@@ -1902,8 +1902,8 @@ export interface components {
             goal: string;
             /** Guide */
             guide: components["schemas"]["StepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** TieView */
         TieView: {
@@ -1967,8 +1967,8 @@ export interface components {
             hours: number;
             /** Guide */
             guide: components["schemas"]["StepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** ValidationError */
         ValidationError: {

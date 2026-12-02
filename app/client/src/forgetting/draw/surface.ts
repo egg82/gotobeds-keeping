@@ -1,6 +1,7 @@
 // The forgetting surface, drawn whole from the hand: the forgetting's name and the goal, the bundle on the hearth, the
 // guide or the rules, the live verdict, and at the foot what lighting costs (the night, and a memory per herb burnt with
 // each blank label named) beside the control that does it. The mock-up's "Burning Lettice's bundle".
+import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el, inert } from '../../counter/dom';
 import type { Job } from '../state';
@@ -24,13 +25,7 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
 }
 
 function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void): HTMLElement {
-  if (walking) {
-    const go = el(doc, 'button', 'obj target leave', 'Back to the back room');
-    go.type = 'button';
-    go.dataset['key'] = 'leave';
-    go.addEventListener('click', done);
-    return el(doc, 'div', 'th-guide walk', el(doc, 'ul', 'why', ...ui.table.walk.map((w) => el(doc, 'li', '', w))), go);
-  }
+  if (walking) return doneBox(doc, ui.table.done, done);
   const step = ui.hand.step;
   if (!ui.hand.guided || step === null) return rulesBox(doc, ui);
   const steps = ui.table.guide;
@@ -48,6 +43,7 @@ function verdict(doc: Document, ui: Ui): HTMLElement {
 }
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+  if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !leave.firstRuns && !ui.hand.locked;
   const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
   if (leaving) {
@@ -55,7 +51,6 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
     back.addEventListener('click', () => leave.back());
   }
   back.dataset['key'] = 'back';
-  if (walking) return el(doc, 'div', 'th-foot', back);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const light = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Light the bundle');
   const price = el(doc, 'span', 'price', el(doc, 'span', '', work.price),
