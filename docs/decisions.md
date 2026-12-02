@@ -640,9 +640,13 @@ Where any visit counts, passing the floor means at least two routes that differ 
   failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
   to reach.
 - What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
-  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; the visits that can owe a
-  keeping or a calling back for the marsh; nothing for The shop and Spread thin, which are reached by leaving work
-  undone.
+  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; nothing for The shop,
+  which is reached by leaving work undone.
+- **An ending nobody aims for is marked `exempt` on its row** (Spread thin and Into the marsh; design ruling on #271,
+  2026-12-01). It is the price of what the player did, and a failure ending owes no second route, so the floor counts no
+  visit toward it and its row carries no `reach` (the parser refuses both). A route on file must still reach it. The
+  marsh's high reach under the old seeded players was a symptom of those players, not a reason to put more years on
+  offer; if it stays high under realistic ones, that is a tuning finding for the years curve under #64.
 - A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
   sets it yet.
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its

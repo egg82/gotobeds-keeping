@@ -18,7 +18,8 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           for a `when` on `fiction`), "figures": [figure, ...] (required: who stands on the causeway in this ending's
           fiction once it is fixed; empty when Ebba stays where the gauge left her and no one else is out there),
           "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
-          readout: `sim/story/reach.py`; null for no target), "source"}
+          readout: `sim/story/reach.py`; null for no target), "exempt"?: true (nobody aims for it, it is the price of
+          what the player did: the route floor owes it no second route and it carries no `reach`), "source"}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
           fixed, for an ending that falls on no fixed day), "post": int >= 0 (the causeway post; 0 is the back step)
           or null (off the causeway: indoors, or gone from it)}
@@ -83,6 +84,8 @@ class EndingType:
     """A mix's condition on beats' results, which must hold for it to play beside its ways; None for no condition."""
     reach: int | None = None
     """The percent of seeded runs that should reach it; None for no target."""
+    exempt: bool = False
+    """Nobody aims for it: the route floor owes it no second route, and it carries no `reach`."""
 
 
 @dataclass(frozen=True)

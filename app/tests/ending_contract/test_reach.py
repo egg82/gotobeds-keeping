@@ -30,6 +30,14 @@ def test_reach_out_of_range_or_not_a_whole_percent_is_refused(value: Any):
     assert e.value.where == "endings[0].reach"
 
 
+def test_an_exempt_ending_has_no_target_and_is_refused_one():
+    assert endings_from_data(_first(exempt=True)).endings[0].exempt
+    assert not endings_from_data(_first()).endings[0].exempt
+    with pytest.raises(ContentFormatError) as e:
+        endings_from_data(_first(exempt=True, reach=15))
+    assert e.value.where == "endings[0].reach"
+
+
 def _run(ending: str | None, colouring: str = "sleep") -> Run:
     w = world()
     state = new_game(1, w)
