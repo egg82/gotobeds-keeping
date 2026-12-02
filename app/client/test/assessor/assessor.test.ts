@@ -2,7 +2,7 @@
 // counter's line when the seal leaves a visit's night work no night.
 import assert from 'node:assert/strict';
 import type { AssessorView, StateView } from '../../src/api';
-import { assessorLines, assessorTexts, bookAwayText, inWords, phoneShown, sealedText, signsText } from '../../src/counter/room/assessor';
+import { assessorLines, assessorTexts, bookAwayText, inWords, nextChalkText, phoneShown, sealedText, signsText } from '../../src/counter/room/assessor';
 import { choiceSpecs } from '../../src/counter/talk/choices';
 import askJson from '../ask/fixtures/keep_gran_ask.json';
 import climbingJson from './fixtures/climbing.json';
@@ -29,6 +29,12 @@ assert.deepEqual(said, ['Back room sealed Thu 5 Mar to Tue 10 Mar', 'Recipe book
 assert.ok(assessorTexts({ ...warned, sealed: null }, 31).includes('Wat warned you: Cobb comes tomorrow at ten'));
 assert.deepEqual(phoneShown(assessorLines(sealed, 33)), [true, false, true], 'a phone drops the book (the mortar says it), never the next visit');
 assert.deepEqual(phoneShown(assessorLines({ ...sealed, next_visit: null }, 33)), [true, true]);
+assert.equal(nextChalkText(warned), 'Thu: back room sealed', 'a known visit folds into the chalk line as its weekday and stage');
+assert.equal(nextChalkText(sealed), null, 'a visit that hangs on Saturday\'s mark is not folded');
+assert.equal(nextChalkText({ ...warned, next_visit: null }), null);
+assert.equal(nextChalkText(null), null);
+assert.deepEqual(phoneShown(assessorLines(warned, 31), true), [true, false, false], 'a folded next visit is not drawn twice on a phone');
+assert.deepEqual(phoneShown(assessorLines(warned, 31)), [true, false, true], 'unfolded, it is never the line that goes');
 assert.ok(assessorTexts({ ...warned, sealed: null, book_back: null }, 31).includes('Cobb, Thu 5 Mar: seals the back room'),
   'a known visit says what it will do');
 

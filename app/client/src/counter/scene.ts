@@ -15,7 +15,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
-import { assessorLines, drawSigns, phoneShown, signsText } from './room/assessor';
+import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -46,13 +46,14 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   if (day.feast !== null) box.append(el(doc, 'span', 'feast', day.feast));
   if (day.moon !== null) box.append(el(doc, 'span', 'moon', day.moon));
   box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
-  const water = counter.chalk === null ? null : waterText(counter.chalk);
+  const chalked = nextChalkText(counter.assessor);
+  const water = counter.chalk === null ? null : waterText(counter.chalk, chalked);
   if (water !== null) box.append(el(doc, 'span', 'water', water));
   const signs = signsText(counter.assessor);
   if (signs !== null) box.append(el(doc, 'span', 'sign', signs));
   if (counter.assessor !== null) {
     const lines = assessorLines(counter.assessor, day.number);
-    const phone = phoneShown(lines);
+    const phone = phoneShown(lines, water !== null && chalked !== null);
     box.append(...lines.map((l, i) => el(doc, 'span', phone[i] ? 'law' : 'law wide-only', l.text)));
   }
   return box;

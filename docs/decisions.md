@@ -854,7 +854,10 @@ village's signs (the inspector no longer accepting tea, a child dared to touch y
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
 since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
-sealed line, the mortar sheet). His visits earn no played day: on a Thursday already played his scene
+sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
+and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("4′11″ · stuck 2 weeks ·
+Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
+plaque's line stays. A wide screen is unchanged. His visits earn no played day: on a Thursday already played his scene
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 
