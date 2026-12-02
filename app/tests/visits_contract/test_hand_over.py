@@ -50,10 +50,20 @@ def test_an_owed_visit_cannot_be_served_again() -> None:
 
 def test_hand_over_takes_the_remedy_concludes_the_visit_and_is_free() -> None:
     w = s.world()
-    state = apply(apply(new_game(1, w), CURED, w), Wait(b.hours("morning")), w)
+    state = apply(apply(new_game(1, w), CURED, w), Next(), w)
+    assert counter(state, w) == "t_one"
     handed = apply(state, HandOver("d_three"), w)
-    assert (handed.held("tea"), handed.ledger, handed.results) == (8, (), (("d_three", "cured_a"),))
-    assert (handed.hours_left, handed.beat, handed.turn) == (0, state.beat, state.turn + 1)
+    assert (handed.held("tea"), handed.ledger, handed.results[-1]) == (8, (), ("d_three", "cured_a"))
+    assert (handed.hours_left, handed.beat, handed.turn) == (state.hours_left, state.beat, state.turn + 1)
+
+
+def test_handing_over_to_a_villager_whose_scene_is_at_the_counter_ends_the_scene() -> None:
+    w = s.world()
+    state = apply(apply(new_game(1, w), CURED, w), Wait(b.hours("morning")), w)
+    assert counter(state, w) == "s_one" and "wilf" in next(x for x in w.content.scenes if x.id == "s_one").cast
+    handed = apply(state, HandOver("d_three"), w)
+    assert handed.results == (("d_three", "cured_a"), ("s_one", "seen"))
+    assert (handed.hours_left, handed.beat) == (0, state.beat + 1)
     assert owed(state, "d_three") is not None and owed(handed, "d_three") is None
 
 

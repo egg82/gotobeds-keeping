@@ -106,8 +106,8 @@ class ThreadingView(BaseModel):
     """The subject id the keeping is for."""
     guide: list[StepView]
     """The guided First, in order; empty when the case is not guided."""
-    walk: list[str]
-    """The guided First's closing walk-through, line by line; empty when not guided."""
+    done: str
+    """The line the guided First ends on; empty when not guided."""
 
 
 @router.get("/threadings/{case_id}", response_model=ThreadingView, responses={404: {"model": ErrorBody}})
@@ -116,7 +116,7 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
     if account is None or table is None:
         raise NotFound()
     return ThreadingView(
-        id=table.id, places=table.places, goal=table.goal, walk=list(table.walk),
+        id=table.id, places=table.places, goal=table.goal, done=table.done,
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
@@ -153,5 +153,6 @@ class UnthreadingView(BaseModel):
     """The most charms that can come off: each costs an hour of the night's sleep."""
     guide: list[StepView]
     """The guided First, in order (`act` "take" or "commit"); empty when the case is not guided."""
-    walk: list[str]
+    done: str
+    """The line the guided First ends on; empty when not guided."""
 

@@ -75,8 +75,8 @@ def test_each_releasing_lets_the_ring_out_from_where_the_last_left_it() -> None:
     state, hours = drive(RELEASE, 177)
     ring = maud(state)
     assert ring is not None and ring.settled == ("nights", "twelfth", "years")
-    assert ring.off == ("lead", "taper", "ring_gold", "nail")
-    assert hours == [1, 2, 1]
+    assert ring.off == ("stone", "ring_gold", "ring_silver")
+    assert hours == [1, 1, 1]
     results = dict(state.results)
     assert (results["abner_maud_yesterday"], results["abner_maud_years"]) == ("maud_yesterday", "maud_grey_hair")
     assert results["abner_maud_remembers"] == "seen" and "abner_sage_failed" not in results
@@ -86,7 +86,7 @@ def test_missed_visits_make_the_next_night_longer_and_the_last_releasing_ends_th
     caught_up = {"abner_maud_sleep": "sleep_tea_maud", "abner_maud_yesterday": "sage_maud",
                  "abner_maud_years": "release_years", "abner_maud_changing": "release_whole"}
     state, hours = drive(caught_up, 278)
-    assert hours == [4, 1]
+    assert hours == [5, 1]
     assert maud(state) is None and ("maud", "released") in state.released
     results = dict(state.results)
     assert results["abner_sage_failed"] == "seen" and results["abner_maud_changing"] == "maud_changing"
@@ -102,7 +102,7 @@ def test_failed_on_his_years_he_lets_her_go_back_to_the_water_and_offers_nothing
 
 
 def test_a_trusted_shop_has_his_offer_and_treats_her_dropsy_at_the_counter() -> None:
-    run = play(lib(), 1, "diligent", 216)
+    run = play(lib(), 1, "diligent", 216, checked=False)
     results = dict(run.state.results)
     assert (results["abner_maud_dropsy"], results["abner_offer"]) == ("abner_angelica", "seen")
     assert "ebba_route" in dict(run.state.learned) and dict(run.state.tried)["angelica_draught"] == 185

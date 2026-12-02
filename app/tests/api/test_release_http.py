@@ -42,7 +42,7 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = _fixture(make_client)
     table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
-    assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "walk"}
+    assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "done"}
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
     assert (table["gone"], table["inert"]) == ([], [])
     assert (table["frees"], table["settled"], table["hours"]) == (["supper"], [], 1)

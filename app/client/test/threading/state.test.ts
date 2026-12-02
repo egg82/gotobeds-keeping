@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import type { Outcome, ThreadingView } from '../../src/api';
 import { StateStack } from '../../src/shell/stack';
 import { ThreadingState, type Job } from '../../src/threading/state';
-import { FakeDocument, FakeElement, asDom, serve, settle, stubObserver, tap } from '../dom';
+import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import kitJson from './fixtures/kit_keeping.json';
 
 stubObserver();
@@ -66,7 +66,8 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
     payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'grass'] } } }], 'one command, however often it was tapped');
   assert.equal(stack.depth, 1, 'the page stays up for the walk-through');
   assert.deepEqual(done, []);
-  assert.ok(layer.querySelector('.walk') !== null && !hasKey(layer, 'commit'), 'the walk-through replaces the controls');
+  assert.deepEqual(closingOf(layer), { line: table.done, shape: ['p', 'button'], live: ['Back to the back room'] }, 'one line, one way back');
+  assert.ok(!hasKey(layer, 'commit'));
   assert.equal(focusedKey(doc), 'leave');
   doc.press('Escape');
   assert.equal(stack.depth, 1, 'Escape does not skip the walk-through');

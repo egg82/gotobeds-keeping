@@ -83,7 +83,7 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 `Diagnosis`, which `gotobeds_app.content` builds) where the sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Decline` (`counter/decline.py`), `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
-deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter. A visit or scene whose `when`
+deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
 does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
 (`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
@@ -123,7 +123,7 @@ A serve whose reply names `releases` leaves the visit owed a releasing of that u
 `release_work(state, world)` lists what is owed, with the morning it sleeps through and the beats that come later). A
 releasing costs the next morning: `State.slept` records it, `State.asleep(day, slot)` reads it, and
 `is_shut(state, world, day, slot)` is whether any slot is open to the player, calendar and sleep together
-(`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/visits.py`);
+(`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/order.py`);
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
 off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
 
@@ -259,7 +259,8 @@ from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
-from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
+from .counter.order import counter
+from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
@@ -291,8 +292,7 @@ __all__ = [
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
-    "Upcoming", "last_call", "next_call", "stage_now",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",

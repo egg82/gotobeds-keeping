@@ -45,7 +45,7 @@ def test_the_case_check_plays_each_releasing_and_its_guide() -> None:
     assert check_cases(sound) == []
     case = first()
     assert case.guide is not None
-    bad = replace(case, guide=Guide((replace(case.guide.steps[0], act=Take("thread")), case.guide.steps[1]), case.guide.walk))
+    bad = replace(case, guide=Guide((replace(case.guide.steps[0], act=Take("thread")), case.guide.steps[1]), case.guide.done))
     found = check_cases(replace(lib, unthreadings={"first": Unthreading("r", bad)}))
     assert [v.detail for v in found] == ["first fails guide_unreleased", "first: the guided plan does not release"]
 

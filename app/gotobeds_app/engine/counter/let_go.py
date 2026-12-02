@@ -9,7 +9,8 @@ from ..passing.beat_state import comes
 from ..state import State
 from ..world import World
 from . import terms
-from .visits import go, let_go_one, slot_beats
+from .order import slot_beats
+from .visits import go, let_go_one
 
 
 def _unreached(state: State, beat: str) -> State:

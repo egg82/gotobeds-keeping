@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { cueClass } from '../../src/counter/portrait';
-import { atEnd, cueOf, personOf, pointsOf, talkFor, type Item } from '../../src/counter/talk/talk';
+import { atEnd, cueOf, personOf, pointsOf, sameShowing, talkFor, type Item } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
 import handedOver from '../make/fixtures/handed_over.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
+import madeTea from '../make/fixtures/made_tea.json';
+import teaLabel from '../make/fixtures/tea_label.json';
 
 const bryony = counterFrom(bryonyState as StateView);
 const talk = talkFor(bryony.visit, []);
@@ -67,3 +69,16 @@ assert.equal(personOf(narration)?.id, walk.visit?.who[0]?.id);
 const spoken = walkTalk.items.find((i) => i.line.speaker.kind === 'villager') as Item;
 assert.equal(personOf(spoken)?.id, spoken.line.speaker.id);
 assert.equal(talkFor(null, []).items.length, 0, 'an empty counter has nothing to read');
+
+// A make at the mortar leaves Ebba's label at the counter: the same showing, so the slip keeps its place and her lines
+// are not read again. Another beat, another slot, or something newly said starts the slip afresh.
+const label = counterFrom(teaLabel as StateView);
+const labelMade = counterFrom((madeTea as CommandResult).state);
+assert.equal(label.visit?.beat, labelMade.visit?.beat, 'the make leaves the label at the counter');
+assert.deepEqual(label.visit?.lines.map((l) => l.id), labelMade.visit?.lines.map((l) => l.id), 'and the API serves its lines again');
+assert.equal(sameShowing(label, labelMade, []), true);
+assert.equal(sameShowing(null, labelMade, []), false, 'a first draw reads from the top');
+assert.equal(sameShowing(label, labelMade, talk.items), false, 'a reply to the command is read first');
+assert.equal(sameShowing(label, bryony, []), false, 'another beat');
+assert.equal(sameShowing(label, { ...labelMade, slot: { ...labelMade.slot, id: 'night' } }, []), false, 'another slot');
+assert.equal(sameShowing(label, { ...labelMade, day: { ...labelMade.day, number: 2 } }, []), false, 'another day');

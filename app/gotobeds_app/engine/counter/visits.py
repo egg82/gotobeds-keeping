@@ -1,13 +1,5 @@
-"""Visits and scenes played from content (docs/systems.md, "Day and slots"; docs/decisions.md, "Every played day is
-worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
-
-The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
-played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
-back later, ahead of the afternoon's own. `State.beat` counts the current slot's beats behind the player and is 0 on entering
-any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
-that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
-the counter is empty. A slot the calendar
-closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
+"""Visits and scenes played from content (docs/systems.md, "Day and slots"): what the beat at the counter does, and
+what the player does with it and with the ledger. The order they come in is `order.py`'s.
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
 
@@ -36,7 +28,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
   commission from the ledger, records its `outcome` as the result and moves the patron's trust by that outcome's
-  `meets`. Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
+  `meets`. A scene at the counter whose `cast` holds the visit's villager (back for it) goes as by `Next()`
+  (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
 - `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
   `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
   holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of
@@ -57,17 +50,14 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from ..commands import HandOver, Serve, Trade
+from ..commands import Serve, Trade
 from ..day import Slot
 from ..errors import Refused
-from ..marsh.assessor import riders
-from ..marsh.figure import at_dawn
 from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
-from .riding import riding
-from ..endings.after import beats_on, scene_step
-from ..passing.beat_state import comes
+from ..endings.after import scene_step
+from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State
@@ -77,67 +67,6 @@ from ..world import World
 
 TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""
-
-
-def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The beats content places in `slot` on `day`."""
-    for played in world.content.days.played:
-        if played.day == day:
-            return played.beats[slot]
-    return ()
-
-
-def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The placed beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the Assessor's
-    scenes and then the riding scenes, Ebba's reports among them, riding along after them (`marsh/assessor.py`,
-    `counter/riding.py`)."""
-    here = placed(world, day, slot)
-    if slot is not Slot.MORNING:
-        return here
-    dawn = at_dawn(state, world, day)
-    if not any(d.day == day for d in world.content.days.played):
-        return dawn + here
-    rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
-    return dawn + here + riders(state, world, day) + rides
-
-
-def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
-    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats. Around an ending,
-    what of them comes is `endings/after.py`'s."""
-    if state.asleep(day, slot):
-        return ()
-    if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
-        return (beats_on(state, world, day, Slot.MORNING, _with_riders(state, world, day, Slot.MORNING))
-                + beats_on(state, world, day, slot, placed(world, day, slot)))
-    return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
-
-
-_last_at: list[tuple[State, World, tuple[int, str] | None]] = []
-
-
-def _at(state: State, world: World) -> tuple[int, str] | None:
-    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now. Kept
-    for the state asked about last: a player asks the same state's counter many times over."""
-    if _last_at and _last_at[0][0] is state and _last_at[0][1] is world:
-        return _last_at[0][2]
-    beats = slot_beats(state, world, state.day, state.slot)
-    at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
-    _last_at[:] = [(state, world, at)]
-    return at
-
-
-def counter(state: State, world: World) -> str | None:
-    """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind or none
-    still ahead comes now (a scene whose `when` does not hold is passed over, `passing/beat_state.py`)."""
-    at = _at(state, world)
-    return None if at is None else at[1]
-
-
-def behind(state: State, world: World) -> int:
-    """`State.beat` once the beat at the counter is behind the player."""
-    at = _at(state, world)
-    return state.beat if at is None else at[0] + 1
 
 
 def visit_of(world: World, beat: str) -> Visit | None:
@@ -174,8 +103,8 @@ def go(state: State, world: World, beat: str) -> State:
 
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
     """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
-    at = _at(state, world)
-    return None if at is None else (at[1], replace(go(state, world, at[1]), beat=at[0] + 1))
+    at = showing(state, world)
+    return None if at is None else (at[1], gone(go(state, world, at[1]), at))
 
 
 def next_beat(state: State, world: World) -> State:
@@ -263,24 +192,12 @@ def serve(state: State, world: World, command: Serve) -> State:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after
     stays = terms.asking(after, visit.id) is not None
-    return replace(after, beat=behind(state, world)) if at_counter and not stays else after
+    return behind(after, state, world) if at_counter and not stays else after
 
 
 def owed(state: State, visit: str) -> Open | None:
     """The commission for `visit` that owes a counter remedy, or None."""
     return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
-
-
-def hand_over(state: State, world: World, command: HandOver) -> State:
-    entry = owed(state, command.visit)
-    if entry is None or entry.owes is None or entry.outcome is None:
-        raise Refused("not_owed")
-    after = take(state, ((entry.owes, 1),))
-    after = replace(_record(after, entry.visit, entry.outcome), ledger=tuple(o for o in state.ledger if o is not entry))
-    visit = visit_of(world, entry.visit)
-    if visit is None:
-        return after
-    return concluded(after, world, visit, visit.on_outcome[entry.outcome])
 
 
 def trade(state: State, world: World, command: Trade) -> State:
@@ -292,4 +209,4 @@ def trade(state: State, world: World, command: Trade) -> State:
     if price is None:
         raise Refused("not_in_stock")
     after = put(take(after, ((price, 1),)), tuple((x, 1) for x in visit.offers))
-    return replace(_record(after, visit.id, "traded"), beat=behind(state, world))
+    return behind(_record(after, visit.id, "traded"), state, world)

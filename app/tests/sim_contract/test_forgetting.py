@@ -48,6 +48,6 @@ def test_the_case_check_plays_each_forgetting_and_its_guide() -> None:
     case = first()
     assert case.guide is not None
     steps = (case.guide.steps[0], replace(case.guide.steps[1], act=Cut("door_wed")), case.guide.steps[2])
-    bad = replace(case, guide=Guide(steps, case.guide.walk))
+    bad = replace(case, guide=Guide(steps, case.guide.done))
     found = check_cases(replace(lib, forgettings={"first": bad}))
     assert [v.detail for v in found] == ["first fails guide_unforgotten", "first: the guided plan does not forget"]

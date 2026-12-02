@@ -175,7 +175,8 @@ jobs:
       - run: npm run test:render
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
-  # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget.
+  # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget;
+  # the branch runs are independent, so sim-sweep plays them across the runner's cores.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -190,7 +191,9 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
-        run: python -m gotobeds_app.sim --seeds 0
+        run: |
+          echo "nproc=$(nproc)"
+          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)"
 
   sim-floor:
     needs: changes

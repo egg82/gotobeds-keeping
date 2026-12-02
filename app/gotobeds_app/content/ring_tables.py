@@ -45,7 +45,7 @@ class RingTable:
     goal: str
     steps: tuple[RingStep, ...]
     """The guided First's steps in order; empty for a case with no guide."""
-    walk: tuple[str, ...]
+    done: str
 
 
 def _step(step: ring.Step) -> RingStep:
@@ -59,7 +59,7 @@ def ring_table_of(case: ring.Case) -> RingTable:
     guide = case.guide
     return RingTable(case.id, case.places, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                      tuple((s.id, s.name) for s in case.subjects), case.goal,
-                     () if guide is None else tuple(_step(s) for s in guide.steps), () if guide is None else guide.walk)
+                     () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done)
 
 
 def ring_tables_of(threadings: Mapping[str, ring.Case]) -> Mapping[str, RingTable]:
@@ -84,7 +84,7 @@ class UnthreadTable:
     """The most charms that can come off."""
     steps: tuple[RingStep, ...]
     """The guided First's steps in order, act "take" (`charm`) or "commit"; empty for a case with no guide."""
-    walk: tuple[str, ...]
+    done: str
 
 
 def _take_step(step: unthread.Step) -> RingStep:
@@ -100,7 +100,7 @@ def unthread_table_of(case: unthread.Case) -> UnthreadTable:
     return UnthreadTable(case.id, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                          tuple(c for c, s in by.items() if s == "gone"), tuple(c for c, s in by.items() if s == "inert"),
                          tuple((s.id, s.name) for s in case.subjects), case.frees, case.settled, case.hours,
-                         () if guide is None else tuple(_take_step(s) for s in guide.steps), () if guide is None else guide.walk)
+                         () if guide is None else tuple(_take_step(s) for s in guide.steps), "" if guide is None else guide.done)
 
 
 def unthread_table_hanging(u: Unthreading, off: tuple[str, ...], settled: tuple[str, ...]) -> UnthreadTable:
