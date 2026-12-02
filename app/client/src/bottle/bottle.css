@@ -5,7 +5,7 @@
 .bt-bottle { display: grid; justify-items: center; margin: 0 auto calc(var(--u) * 2px); width: min(100%, 18em); }
 .bt-cork { width: 38%; height: calc(var(--iu) * 6px); background: var(--g4); border: calc(var(--iu) * 1px) solid var(--g5); border-bottom: 0; }
 .bt-body { --fr: var(--f-tray); list-style: none; margin: 0; padding: .4em; width: 100%; display: grid; gap: .3em;
-  border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; box-shadow: var(--lift); }
+  border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; }
 .bt-body .bt-layer { display: flex; align-items: center; gap: .5em; min-height: calc(var(--iu) * 20px); padding: .15em .4em;
   background: rgba(150, 130, 190, .16); }
 .bt-body .bt-layer .cap { background: none; text-align: left; white-space: normal; padding: 0; }
