@@ -67,7 +67,7 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
-    told = play(library(), 1, "diligent", MAY_FAIR_ENDS)
+    told = play(library(), 3, "diligent", MAY_FAIR_ENDS)
     assert told.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 5  # Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
 
