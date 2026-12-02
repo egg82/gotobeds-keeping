@@ -234,7 +234,7 @@ the request that matter are linked to the pieces they name, as data on the reque
 words. A clue is always in the text (her break in speech, then a beat in the shop's voice for the yawn); the portrait carries
 it too only when the owned art has the expression. At the end it walks through why the puzzle was solved that
 way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
-a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
+a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case and up to the working's ceiling (below); previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
 grimoire fails visibly in the fiction and costs a retry. The page gets only the grimoire's public table of a case;
@@ -249,12 +249,35 @@ placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the 
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
-piece count rising. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
+piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (a dog
 gone into the fen, a lost ring, a voice). Lettice's brother Jory is not one: in the story bible he walks back up out of
 the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).
+
+Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
+work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
+they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
+pieces a case opens with, and a content check at load refuses a case over its working's:
+
+| Working | Ceiling | Counted as |
+|---|---|---|
+| Diagnosis | 5 | features |
+| Witch bottle | 6 | items |
+| Threading | 6 | charms |
+| Unthreading | 5 | live charms, worst over every start the ring's earlier cases can leave |
+| Forgetting | 6 | herbs (two rows of three fit the 28 em bundle) |
+
+The playtest ranking behind them. Difficulty, easiest first: diagnosis, bottle, threading and forgetting (tied),
+unthreading. Fun, most first: bottle, forgetting, diagnosis, threading, unthreading. How each ramps: diagnosis slowest per case, with the most room; the
+bottle adds a piece every two or three cases; threading adds one rarely, at a patron's turning point; unthreading stays
+flat, its difficulty coming from structure rather than size, since the story needs it often (Abner four times, Gran,
+Kit, Mother Sedge); forgetting ramps slowly, like threading, and comes back more often than threading
+because it is fun. Only the owner raises a
+ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 charms and are held over the
+ceiling in the same file until #298 makes only the visit's own subject's charms live; a held line may only shrink, and
+comes off when its case is at or under the ceiling.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.

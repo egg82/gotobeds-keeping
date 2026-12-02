@@ -13,6 +13,7 @@ from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .callings import BottleCalling, callings_from_data, check_callings
 from .cases import cases_from_data
+from .ceilings import check_ceilings
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingRelease
@@ -100,7 +101,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content) + check_second_chances(content)
-                + check_endings(content, cal) + check_achievements(content))
+                + check_endings(content, cal) + check_achievements(content)
+                + check_ceilings(content, cases, callings, threadings, unthreadings, forgettings))
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings),

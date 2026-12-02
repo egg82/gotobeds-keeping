@@ -56,20 +56,41 @@ def _checked(case: unthread.Case, start: Start) -> tuple[tuple[str, ...], tuple[
     return check.failures, check.winners
 
 
-def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+def _walk(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[tuple[str, Start, tuple[str, ...]]]:
+    """Each case in `order` from each start the ring's earlier cases can leave, with the solver's failures from there."""
     starts: set[Start] = {((), ())}
     for case_id in order:
         case = unthreadings[case_id].case
         reached = set(starts)
         for start in sorted(starts):
             failures, winners = _checked(case, start)
-            if failures:
-                where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
-                yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))
-                continue
-            for plan in winners:
+            yield case_id, start, failures
+            for plan in () if failures else winners:
                 reached.add(_canonical(case, {*start[0], *plan}, {*start[1], *case.frees}))
         starts = reached
+
+
+def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+    for case_id, start, failures in _walk(order, unthreadings):
+        if failures:
+            where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
+            yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))
+
+
+def live_charms(case: unthread.Case, start: Start) -> int:
+    """The charms of `case` that count as in play from `start`: today every charm still on the cord, since none is
+    inert (#298 dims the other subjects' unsettled charms, and this is the one place that changes)."""
+    return len(case.charms) - len(start[0])
+
+
+def worst_in_play(content: Content, unthreadings: Mapping[str, Unthreading]) -> dict[str, int]:
+    """Each case's most live charms (`live_charms`) when it opens, over every start its ring's earlier cases can leave."""
+    out: dict[str, int] = {}
+    order = _owing_order(content, unthreadings)
+    for ring in dict.fromkeys(unthreadings[c].ring for c in order):
+        for case_id, start, _ in _walk([c for c in order if unthreadings[c].ring == ring], unthreadings):
+            out[case_id] = max(out.get(case_id, 0), live_charms(unthreadings[case_id].case, start))
+    return out
 
 
 def _replies(content: Content, unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
