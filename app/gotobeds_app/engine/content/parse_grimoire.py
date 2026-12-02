@@ -5,7 +5,7 @@ Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Whic
 ```
 grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "real_trouble", "not_seen_to"}}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
-entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id} (exactly one key),
+entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id or "you"} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
            "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "went"?: {outcome id: text, ...}, "source"}
 learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}
@@ -20,7 +20,9 @@ learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [ba
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
 never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. `finishes`: on a
 way's page, writing this entry finishes the way. An entry about `list` writes that patron's name on Ebba's list; its
-`text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. An
+`text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. One
+about `{"list": "you"}` is the shopkeeper's own line, written in the save's own name, so its `text` is only what the
+content calls it. An
 entry learned by `case` is that visit's record: its `text` is what was asked and `went` says how each outcome went;
 `record` holds the words every record shares (display text). A
 repeated tag or

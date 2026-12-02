@@ -14,7 +14,7 @@ class ListLineView(BaseModel):
     written: DayView | None
     """The day it was written; None while blank."""
     yours: bool
-    """The last line, the shopkeeper's own: only the hardest ending writes it."""
+    """The last line, the shopkeeper's own: only the hardest ending writes it, in the save's own name."""
 
 
 class BlankListView(BaseModel):
@@ -33,4 +33,7 @@ def blank_list_view(state: engine.State, world: engine.World, notes_shown: bool)
     lines = [ListLineView(name=text[n.entry], written=day_view(engine.day_facts(state, world, n.day)), yours=False) for n in names]
     blanks = engine.list_lines(world) - 1 - len(lines)
     lines += [ListLineView(name=None, written=None, yours=False) for _ in range(blanks)]
-    return BlankListView(lines=[*lines, ListLineView(name=None, written=None, yours=True)], pinned=bool(names))
+    day = engine.yours_written(state, world)
+    yours = ListLineView(name=None, written=None, yours=True) if day is None else \
+        ListLineView(name=state.name, written=day_view(engine.day_facts(state, world, day)), yours=True)
+    return BlankListView(lines=[*lines, yours], pinned=bool(names))

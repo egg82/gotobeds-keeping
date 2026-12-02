@@ -85,7 +85,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_grimoire(content, threadings, unthreadings)` (`grimoire_checks.py`): `unknown_id` at `ingredients[i].tags[j]` for a tag the
   grimoire does not list; then per entry, at `grimoire.entries[i]`: `unknown_id` at `.about.<kind>` for no such
   ingredient or villager, `not_patron` at `.about.way` or `.about.list` for a way's page or a name on Ebba's list whose
-  villager is not a patron, `missing_field` at `.learned` for a name on the list with no `learned`; `cannot_finish`
+  villager is not a patron (`.about.list` may also be `"you"`, the shopkeeper's own line), `missing_field` at `.learned` for
+  a name on the list with no `learned`; `not_hardest` at `.learned` for the shopkeeper's line unless it is learned by a
+  `when` on a scene that waits on Everyone else is all right (the only ending that writes it); `cannot_finish`
   at `.finishes` unless the entry is on a way's page with a `learned` on a beat, trust, the hold or asking, and
   `duplicate_finish` there for a second finishing entry on the same page; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
   there for one that is kept or that no recipe takes; for a `learned` on `recipe`, `unknown_id` at `.learned.recipe`

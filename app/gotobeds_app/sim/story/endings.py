@@ -4,17 +4,19 @@ says of the save holds. The shop only when no working was ever done; Spread thin
 Everyone else is all right only when no keeping, calling back or forgetting was done; a patron's or a pair's ending
 only for a patron whose way is finished, and never with one of its own patrons at the door; a mix only with both
 patrons' trust above 0 and the ways its row requires finished, or unfinished, standing so; the marsh only from the walk's
-dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn) and the scenes it
-records seen (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
+dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn), the scenes it
+records seen, and the grimoire entries written by that ending's own scenes (docs/decisions.md, "Once an ending is fixed,
+play is its own scenes")."""
 
 from dataclasses import fields
 
-from gotobeds_app.engine import Reached, State, World, ending, finishing_piece, trust, walk_day
+from gotobeds_app.engine import Reached, State, When, World, ending, finishing_piece, trust, walk_day, when_of
 
 from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
 
-TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results"})
-"""The fields a command may change once an ending is fixed; `results` only by scenes recorded seen."""
+TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results", "learned"})
+"""The fields a command may change once an ending is fixed; `results` only by scenes recorded seen, `learned` only by
+entries written by a scene of the fixed ending."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
 
@@ -70,7 +72,18 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
     new = after.results[len(state.results):]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
         moved.append("results")
+    if after.learned[:len(state.learned)] != state.learned or \
+            not all(_by_ending(world, state, x) for x, _ in after.learned[len(state.learned):]):
+        moved.append("learned")
     return moved
+
+
+def _by_ending(world: World, state: State, entry: str) -> bool:
+    """`entry` is written by a scene that waits on the save's fixed ending."""
+    e = next(e for e in world.content.grimoire.entries if e.id == entry)
+    beat = e.learned.beat if isinstance(e.learned, When) else None
+    when = when_of(world, beat) if beat is not None else None
+    return state.ending is not None and when is not None and any(c.ending == state.ending.id for c in when.conditions)
 
 
 def check_ending(state: State, after: State, world: World) -> list[Violation]:
