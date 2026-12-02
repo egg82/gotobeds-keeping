@@ -17,6 +17,7 @@ The API, the page and the simulator all read this one function."""
 from dataclasses import dataclass
 
 from ..content import When
+from ..day import Slot
 from ..passing.reach import placed_at, possible, to_come
 from ..passing.beat_state import holds, standing
 from ..supply.schedule import WEEK_DAYS
@@ -35,6 +36,8 @@ class Reach:
     one would, or none the calendar shows yet."""
     by: int | None = None
     """The last day on which serving `risk` still keeps the way open, counting what waits on its result."""
+    slot: Slot | None = None
+    """The last slot of that day in which serving `risk` still keeps it open; None when the whole day does."""
 
 
 def on_calendar(state: State, world: World, visit: str) -> bool:
