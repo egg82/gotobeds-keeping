@@ -1,0 +1,143 @@
+// The threading page state as the player meets it, over a fake DOM and a stand-in server: the guided First that steps
+// through the ring and holds the answer for its walk-through, and the unguided ring that leaves on Escape, shakes when
+// the shop refuses and hands the room the answer. Pins what the page does so moving its shared parts (backroom/working.ts)
+// changes none of it.
+import assert from 'node:assert/strict';
+import type { Outcome, ThreadingView } from '../../src/api';
+import { StateStack } from '../../src/shell/stack';
+import { ThreadingState, type Job } from '../../src/threading/state';
+import { FakeDocument, FakeElement, asDom, serve, settle, stubObserver, tap } from '../dom';
+import kitJson from './fixtures/kit_keeping.json';
+
+stubObserver();
+const table = kitJson as ThreadingView;
+const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', guided: true, title: 'Kit', who: 'Wat',
+  due: 'Friday', price: 'Takes the night' };
+
+function open(job: Job, ...replies: { status: number; body?: unknown }[]) {
+  const doc = new FakeDocument();
+  const root = new FakeElement('main', doc);
+  const stack = new StateStack(asDom(root));
+  const done: (Outcome | null)[] = [];
+  const server = serve(...replies);
+  stack.push(new ThreadingState(stack, { saveId: 7, commands: 3, job, table }, (o) => done.push(o)));
+  return { doc, stack, done, server, layer: root.kids[0] as FakeElement };
+}
+const hasKey = (layer: FakeElement, key: string): boolean => layer.querySelector(`[data-key="${key}"]`) !== null;
+const cls = (layer: FakeElement, key: string): string => layer.querySelector<FakeElement>(`[data-key="${key}"]`)?.className ?? '';
+const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.dataset['key'];
+
+// The layer takes the scale and its class; the guided First lights the first charm, which holds focus.
+{
+  const { doc, layer, stack } = open(thread);
+  assert.ok(layer.classList.contains('threading-layer'));
+  assert.equal(layer.dataset['layout'], 'wide');
+  assert.equal(layer.style.props['--u'], '5');
+  assert.equal(focusedKey(doc), 'charm-tooth');
+  assert.match(cls(layer, 'charm-tooth'), /target/);
+  assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Thread the milk tooth.');
+
+  // Nothing but the lit step acts: another charm shakes and changes nothing; Escape and Back do nothing.
+  tap(layer, '[data-key="charm-bit"]');
+  assert.match(cls(layer, 'charm-bit'), /refused/);
+  doc.press('Escape');
+  assert.equal(stack.depth, 1);
+  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], 'true');
+  stack.pop();
+  assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
+}
+
+// The guided First, step by step; the tie is held for the walk-through, then handed to the room on the way back.
+{
+  const { doc, layer, stack, done, server } = open(thread, { status: 200, body: { state: 'after' } });
+  for (const [pick, place, next] of [['charm-tooth', 'place-0', 'charm-bit'], ['charm-bit', 'place-1', 'charm-grass'],
+    ['charm-grass', 'place-2', 'commit']] as const) {
+    assert.equal(focusedKey(doc), pick);
+    tap(layer, `[data-key="${pick}"]`);
+    assert.equal(focusedKey(doc), place);
+    tap(layer, `[data-key="${place}"]`);
+    assert.equal(focusedKey(doc), next);
+  }
+  assert.match(cls(layer, 'place-1'), /place/);
+  tap(layer, '[data-key="commit"]');
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.deepEqual(server.posted, [{ url: '/api/saves/7/commands', body: { after: 3, kind: 'thread',
+    payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'grass'] } } }], 'one command, however often it was tapped');
+  assert.equal(stack.depth, 1, 'the page stays up for the walk-through');
+  assert.deepEqual(done, []);
+  assert.ok(layer.querySelector('.walk') !== null && !hasKey(layer, 'commit'), 'the walk-through replaces the controls');
+  assert.equal(focusedKey(doc), 'leave');
+  doc.press('Escape');
+  assert.equal(stack.depth, 1, 'Escape does not skip the walk-through');
+  tap(layer, '[data-key="leave"]');
+  assert.equal(stack.depth, 0);
+  assert.deepEqual(done, [{ kind: 'played', result: { state: 'after' } }]);
+  server.restore();
+}
+
+// Unguided: Escape leaves with nothing; a tapped charm keeps focus; the rules stay open across a redraw.
+{
+  const { doc, layer, stack, done, server } = open({ ...thread, guided: false });
+  assert.ok(layer.querySelector('details.rules') !== null, 'unguided, the rules are on offer');
+  layer.querySelector<FakeElement>('details.rules')!.open = true;
+  tap(layer, '[data-key="charm-bit"]');
+  assert.equal(focusedKey(doc), 'charm-bit');
+  assert.match(cls(layer, 'charm-bit'), /set/);
+  assert.equal(layer.querySelector<FakeElement>('details.rules')?.open, true);
+  tap(layer, '[data-key="charm-bit"]');
+  assert.doesNotMatch(cls(layer, 'charm-bit'), /set/, 'tapping the charm in hand puts it down');
+  doc.press('Escape');
+  assert.equal(stack.depth, 0);
+  assert.deepEqual(done, [null]);
+  assert.deepEqual(server.posted, []);
+  server.restore();
+}
+
+// Unguided: an unfinished ring cannot be tied; a refusal shakes the control and keeps the ring; an answer ends the page.
+{
+  const { layer, stack, done, server } = open({ ...thread, guided: false }, { status: 422, body: { error: 'x' } },
+    { status: 409 });
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.match(cls(layer, 'commit'), /refused/);
+  assert.deepEqual(server.posted, [], 'a ring with an empty place sends nothing');
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['grass', 2]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.equal(server.posted.length, 1);
+  assert.match(cls(layer, 'commit'), /refused/);
+  assert.equal(stack.depth, 1, 'a refused tie leaves the page up');
+  assert.match(cls(layer, 'charm-bit'), /threaded/, 'and the ring stays for another try');
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.equal(server.posted.length, 2);
+  assert.equal(stack.depth, 0, 'an unguided answer goes straight back to the room');
+  assert.deepEqual(done, [{ kind: 'stale' }]);
+  server.restore();
+}
+
+// A slack ring renewed on the wall is sent as `renew`, and an unreachable shop is the same shake.
+{
+  const { layer, done, server } = open({ ...thread, guided: false, tie: { kind: 'renew', ring: 'band' } }, { status: 500 },
+    { status: 200, body: { state: 'after' } });
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['grass', 2]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.match(cls(layer, 'commit'), /refused/);
+  assert.deepEqual(done, []);
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.deepEqual(server.posted.map((p) => p.body), [
+    { after: 3, kind: 'renew', payload: { ring: 'band', charms: ['tooth', 'bit', 'grass'] } },
+    { after: 3, kind: 'renew', payload: { ring: 'band', charms: ['tooth', 'bit', 'grass'] } },
+  ]);
+  assert.equal(done.length, 1);
+  server.restore();
+}
