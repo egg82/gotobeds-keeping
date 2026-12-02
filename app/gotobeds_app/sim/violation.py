@@ -35,6 +35,9 @@ SQUEEZE_UNRULED = "squeeze_unruled"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""
+CHECKED_NIGHTLY: dict[str, str] = {}
+"""Invariants this run leaves to a nightly job, each with where it is checked; printed on every run beside
+`NOT_CHECKED`."""
 
 
 @dataclass(frozen=True)

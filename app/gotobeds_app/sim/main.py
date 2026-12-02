@@ -1,4 +1,4 @@
-"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach]`."""
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings]`."""
 
 import argparse
 import logging
@@ -11,9 +11,10 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_branches, check_floor, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_branch, print_failure, print_floor, print_named, print_not_checked, print_reach,
-                     print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
+from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_named, print_not_checked,
+                     print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
+from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
 
@@ -32,7 +33,8 @@ def plain_pools(library: Library) -> dict[str, int]:
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette repeats,
     and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes; last, every visit and case reached by one of those steered runs (`branches/reached.py`)."""
+    it goes; then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
+    scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
     target = days if days is not None else target_day(library)
     world = library.world()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
@@ -59,6 +61,9 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     unreached = check_reached(world, steered)
     print_reached(world, len(steered), unreached)
     failures += unreached
+    climbed = check_assessor(library, jobs)
+    print_held(climbed.branches, climbed.failures)
+    failures += climbed.failures
     print_not_checked()
     return failures
 
@@ -73,6 +78,13 @@ def reach(library: Library, seeds: int) -> list[Failure]:
         print_reach(measured, world)
         failures += measured.failures
     return failures
+
+
+def endings(library: Library, jobs: int) -> list[Failure]:
+    """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure."""
+    scenes = check_ending_scenes(library, jobs)
+    print_held(scenes.branches, scenes.failures)
+    return list(scenes.failures)
 
 
 def floor(library: Library) -> list[Failure]:
@@ -93,12 +105,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--floor", action="store_true", help="run only the route floor (the nightly runs it on its own)")
     parser.add_argument("--reach", action="store_true",
                         help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
+    parser.add_argument("--endings", action="store_true",
+                        help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--jobs", type=int, default=1,
                         help="processes the branch runs are played across (the pull request's sim-sweep passes its runner's cores)")
     args = parser.parse_args(argv)
     logs.setup()
     library = load_content()
-    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else simulate(library, args.seeds, args.days, args.jobs)
-    logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor else args.seeds,
-              floor=args.floor, reach=args.reach, violations=len(failures))
+    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else \
+        endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
+    logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
+              floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))
     return 1 if failures else 0
