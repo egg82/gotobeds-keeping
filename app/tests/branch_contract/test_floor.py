@@ -17,6 +17,7 @@ from gotobeds_app.sim.branches import floor
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
 from gotobeds_app.sim.readout import Readout
+from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.violation import SQUEEZE_UNRULED
 
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
@@ -156,7 +157,11 @@ def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_r
     clean = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     assert clean.squeezed == 0 and not any(f.violation.invariant == SQUEEZE_UNRULED for f in clean.failures)
     real, squeezed = floor.play, _squeezed()
-    monkeypatch.setattr(floor, "play", lambda *a, **k: replace(real(*a, **k), readout=squeezed))
+
+    def planted_play(*args: Any, **kwargs: Any) -> Run:
+        return replace(real(*args, **kwargs), readout=squeezed)
+
+    monkeypatch.setattr(floor, "play", planted_play)
     planted = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     [squeeze] = [f.violation.detail for f in planted.failures if f.violation.invariant == SQUEEZE_UNRULED]
     assert planted.squeezed == planted.runs > 0 and squeeze.startswith(f"{planted.runs} of {planted.runs} floor runs")
