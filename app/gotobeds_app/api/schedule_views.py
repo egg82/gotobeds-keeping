@@ -34,6 +34,9 @@ class SupplyDayView(BaseModel):
     arrivals: list[ArrivalView]
     expected: list[PersonView]
     """Who comes to the counter that day, as content places them."""
+    walk: bool
+    """The shopkeeper walks into the marsh at this day's dawn: the last years are paid, so this day and every one after
+    it bring nothing and expect no one."""
 
 
 class RumourView(BaseModel):
@@ -87,7 +90,7 @@ def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     def facts(day: int) -> engine.DayFacts:
         return engine.day_facts(state, world, day)
     certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
-                             expected=[person(content, v) for v in d.expected]) for d in plan.certain]
+                             expected=[person(content, v) for v in d.expected], walk=d.walk) for d in plan.certain]
     rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, state, r) for r in d.rumours],
                               expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
     return ScheduleView(certain=certain, rumoured=rumoured)

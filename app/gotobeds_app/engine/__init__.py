@@ -104,7 +104,7 @@ page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str[, "asi
 Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due,
 holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A ring left slack
 past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's `lets_go`)
-is released; `State.released` records both. `Renew(ring, charms)` renews a slack ring at night (`back_room/renewal.py`;
+is released; `State.released` records both. `Renew(ring)` renews a slack ring at night in one tap (`back_room/renewal.py`;
 `renewals(state, world)` lists them with price and refusal). A serve whose reply names `works` leaves the visit owed a
 threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing the ring's case as the world's
 `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its price and refusal). Each
@@ -113,7 +113,7 @@ after the working that reaches `YEARS_LIMIT` (the walk into the marsh, an ending
 (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes or
 a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band of
 `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
-"charms": [str, ...]})`, `("renew", {"ring": str, "charms": [str, ...]})`.
+"charms": [str, ...]})`, `("renew", {"ring": str})`.
 
 # Releasing
 
@@ -245,7 +245,7 @@ from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
-                              sealed_until, stage_now)
+                              sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
 from .endings.after import frozen, has_scenes, scene_step
@@ -292,7 +292,7 @@ __all__ = [
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",

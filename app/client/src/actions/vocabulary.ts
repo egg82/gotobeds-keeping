@@ -52,7 +52,7 @@ export const ACTIONS = {
   note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
-  renew: { label: fixed('Renew'), outcome: 'opens_working', region: 'wall', content: true },
+  renew: { label: fixed('Renew'), outcome: 'commits', region: 'wall', content: true },
 
   open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
   open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'surface' },

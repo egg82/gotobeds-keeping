@@ -4,7 +4,8 @@ Format, in `assessor.json` (an optional content kind; without it nobody comes):
 
 ```
 assessor: {"visits_on": calendar event id, "stages": [stage, ...] (at least 1, `level` rising),
-           "warning"?: scene id (the day before a visit that acts; the scene's own `when` decides who warns),
+           "warning"?: scene id (the day before a visit at `warning_from` or higher; the scene's own `when` decides
+           who warns), "warning_from"?: stage id (default the first stage),
            "signs": [sign, ...], "source"}
 stage:    {"id", "name": str (what a visit at this stage does, as the page says it after "Cobb"),
            "label": str (one or two plain words for it, where the page has no room for the name),
@@ -16,7 +17,8 @@ sign:     {"id", "from": stage id (shown while he stands at that stage or higher
            "label": str (a few words for beside the chalk: display text only), "source"}
 ```
 
-Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`. What the ids name is
+Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`; a `warning_from` naming no
+stage is `unknown_id`. What the ids name is
 checked across kinds (`content/checks.py`). The numbers are placeholders under #64."""
 
 from dataclasses import dataclass
@@ -61,6 +63,8 @@ class Assessor:
     signs: tuple[Sign, ...]
     source: str
     warning: str | None = None
+    warning_from: int = 1
+    """The lowest `level` whose visit Wat warns of: the `warning_from` stage's."""
 
 
 def _stage(data: Any, where: str) -> Stage:
@@ -79,7 +83,7 @@ def _sign(data: Any, where: str) -> Sign:
 
 @faults_as(ContentFormatError)
 def assessor_from_data(data: Any, where: str = "") -> Assessor:
-    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning",))
+    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning", "warning_from"))
     sw, gw = at(where, "stages"), at(where, "signs")
     stages = tuple(_stage(s, f"{sw}[{i}]") for i, s in enumerate(listed(o["stages"], sw, 1)))
     signs = tuple(_sign(s, f"{gw}[{i}]") for i, s in enumerate(listed(o["signs"], gw)))
@@ -89,4 +93,9 @@ def assessor_from_data(data: Any, where: str = "") -> Assessor:
         if stages[i].level <= stages[i - 1].level:
             raise Fault(f"{sw}[{i}].level", "bad_value")
     warning = text(o["warning"], at(where, "warning")) if "warning" in o else None
-    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning)
+    fw = at(where, "warning_from")
+    first = text(o["warning_from"], fw) if "warning_from" in o else stages[0].id
+    level = next((s.level for s in stages if s.id == first), None)
+    if level is None:
+        raise Fault(fw, "unknown_id")
+    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning, level)

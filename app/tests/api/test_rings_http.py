@@ -52,7 +52,7 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_at_night(make_cl
     ring = kit(save.state()["wall"])
     assert ring["is_due"] is True and ring["due"]["day"] == save.state()["day"]
     assert ring["holds_through"]["day"] == ring["due"]["day"] + engine.SLACK_DAYS - 1
-    assert ring["renewal"] == {"threading": "kit_keeping", "hours": 6, "years": 3, "workable": True,
+    assert ring["renewal"] == {"hours": 6, "years": 3, "workable": True,
                               "sticks_mark": True}
 
 
@@ -61,9 +61,9 @@ def test_renewing_kits_ring_at_night_pays_and_hangs_it_tight_a_year_on(make_clie
     end_slots_until(save, lambda s: s["slot"] == "night")
     ring = kit(save.state()["wall"])
     assert ring["renewal"]["workable"] is True
-    slack = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "feather"]})
-    assert (slack.status_code, slack.json()) == (422, {"error": "slack"})
-    tied = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "grass"]}).json()
+    charms = save.send("renew", {"ring": "kit", "charms": ["tooth", "bit", "feather"]})
+    assert (charms.status_code, charms.json()) == (422, {"error": "bad_payload"}), "a renewal plays no threading"
+    tied = save.send("renew", {"ring": "kit"}).json()
     after = kit(tied["state"]["wall"])
     assert (after["is_due"], after["renewal"], after["due"]["day"]) == (False, None, ring["due"]["day"] + 365)
     assert tied["state"]["costs"]["years_spent"] == 3 and tied["said"] == [] and tied["meets"] is None

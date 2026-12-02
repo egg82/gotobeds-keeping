@@ -64,7 +64,14 @@ def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_
     on_day = _on(state, ENDING_DAY)
     assert on_day[0] == "spread_notes"
     assert ("spread_kept" in on_day) is (hold_band(state, w, "spread") != "none")
-    assert ("spread_stuck" in on_day) is (hold_band(state, w, "stuck") in ("two", "three", "four"))
+    assert "spread_stuck" not in on_day and hold_band(state, w, "longest_stuck") in ("moving", "one")
+
+
+def test_the_stuck_chalk_reads_the_year_s_longest_run_long_after_the_mark_moved_on():
+    w, state = shipped_world(), _in()
+    march = replace(state, workings=(*state.workings, *((d, "keeping") for d in (42, 43, 44, 49, 50, 51))))
+    assert (hold_band(march, w, "stuck"), hold_band(march, w, "longest_stuck")) == ("moving", "two")
+    assert "spread_stuck" in _on(march, ENDING_DAY)
 
 
 @pytest.mark.parametrize(("colouring", "first", "after"), [("memories", [], ["spread_memories"]),

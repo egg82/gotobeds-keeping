@@ -21,8 +21,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  command (`standing/you.py`).
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
-    Renew(ring, charms)  ("renew", {"ring": str, "charms": [str, ...]}): renew a slack ring on the back-room wall at
-                 night, `charms[i]` at place i, and tie it off (`back_room/renewal.py`).
+    Renew(ring)  ("renew", {"ring": str}): renew a slack ring on the back-room wall at night, one tap with no threading
+                 (`back_room/renewal.py`).
     Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
                  offers, by its `outcome` id (`counter/ask.py`).
     Source(sourcing)  ("source", {"sourcing": str}): bring stock in by the afternoon's sourcing with that id
@@ -112,7 +112,6 @@ class Thread:
 @dataclass(frozen=True)
 class Renew:
     ring: str
-    charms: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -197,8 +196,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "hand_over", {"visit": visit}
         case Thread(visit=visit, charms=charms):
             return "thread", {"visit": visit, "charms": list(charms)}
-        case Renew(ring=ring, charms=charms):
-            return "renew", {"ring": ring, "charms": list(charms)}
+        case Renew(ring=ring):
+            return "renew", {"ring": ring}
         case Name(name=name, gender=gender):
             return "name", {"name": name, "gender": gender}
         case Choose(visit=visit, pick=pick):
@@ -264,7 +263,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "set_aside": (frozenset({"visit"}), lambda p: SetAside(_str(p, "visit"))),
     "hand_over": (frozenset({"visit"}), lambda p: HandOver(_str(p, "visit"))),
     "thread": (frozenset({"visit", "charms"}), lambda p: Thread(_str(p, "visit"), _strs(p, "charms"))),
-    "renew": (frozenset({"ring", "charms"}), lambda p: Renew(_str(p, "ring"), _strs(p, "charms"))),
+    "renew": (frozenset({"ring"}), lambda p: Renew(_str(p, "ring"))),
     "name": (frozenset({"name", "gender"}), lambda p: Name(_str(p, "name"), _str(p, "gender"))),
     "choose": (frozenset({"visit", "pick"}), lambda p: Choose(_str(p, "visit"), _str(p, "pick"))),
     "source": (frozenset({"sourcing"}), lambda p: Source(_str(p, "sourcing"))),

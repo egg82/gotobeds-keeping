@@ -1,6 +1,6 @@
 {
  "id": "kit_keeping",
- "places": 3,
+ "places": 4,
  "charms": [
   {
    "id": "tooth",
@@ -80,7 +80,7 @@
   {
    "act": "place",
    "charm": "grass",
-   "at": 2,
+   "at": 3,
    "lights": [
     {
      "kind": "charm",
@@ -88,11 +88,24 @@
     },
     {
      "kind": "charm",
+     "id": "tooth"
+    }
+   ],
+   "do": "Thread the fen grass on the tooth's other side.",
+   "why": "Fen grass roots what the charms beside it name, so no feather can free Kit while it sits beside the tooth."
+  },
+  {
+   "act": "place",
+   "charm": "feather",
+   "at": 2,
+   "lights": [
+    {
+     "kind": "charm",
      "id": "feather"
     }
    ],
-   "do": "Thread the fen grass in the last place.",
-   "why": "Every place needs a charm, and the last place sits beside both the tooth and the bit. A feather there would free Kit, but the grass roots him."
+   "do": "Thread the wren's feather in the last place.",
+   "why": "Every place needs a charm. The last place sits beside the bit and the grass, not the tooth, so the feather has nobody to free."
   },
   {
    "act": "commit",

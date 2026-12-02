@@ -294,7 +294,10 @@ too little stock: the player decides who a scarce jar is for (owner direction on
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
 rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
-within its window; a diagnosis the player starts later from the wall has the shorter window they chose. The
+within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
+changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
+the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
@@ -361,8 +364,18 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
-bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is four charms on four places (milk tooth, bridle bit,
+fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
+takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
+the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/rings/tied_released.py`).
+
+- **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
+  that was tied.
+- **Rejected:** a releasing that threads a charm on first, and a later visit adding the feather. Each is a new rule to
+  save a smaller tutorial.
+
+The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
@@ -428,6 +441,21 @@ a working whose cases bunch at the ceiling is raised in review.
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
+## Every mechanic is pointed at once, the first time it is needed
+
+"Players need to be directed to things the first time or they'll miss entire mechanics" (the owner, 2026-12-02, after
+reading the tester's first session). Every mechanic's first use is pointed at once, in the world, at the moment it is
+first needed, and never again. Spelling a thing out is still fine where the player goes looking for it: a working's
+rules on demand, the grimoire.
+
+The workings keep their guided Firsts. Everything else is introduced the way the bar's controls are (#353 part D): a
+step at a quiet moment, with the guide's highlight and one line in the shop's voice, a skip for each introduction, and
+one Settings switch, "Introduce the shop", that turns them all off together. The list is data: each mechanic has an id,
+the moment it is introduced, keyed on a field (the first want on the wall, the first night with work to do), and its
+line. A want the shop can make now and the mortar are one introduction: it points at the mortar. A steered play of the
+first days checks that each introduction comes before the first moment its mechanic is needed; a mechanic needed
+before it has been introduced fails the check.
+
 ## Every visit and case is reached
 
 Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
@@ -467,7 +495,8 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
 
 - **Bryony.** Close, she says "we" (day 7). Wary, she leaves her basket on the step and goes without coming in (days
   15 and 40). She cannot be wary before day 13, so her day-10 gossip comes whatever her trust.
-- **Wat.** Close, he warns of the Assessor the day before a visit that acts ("The Assessor reads the chalk"). Wary, his
+- **Wat.** Close, he warns of the Assessor the day before a visit that serves a notice or seals ("The Assessor reads
+  the chalk"). Wary, his
   price goes up: a term may carry `trust`, the bands of the paying patron it is offered in, and on Mother Sedge's rings
   a wary Wat offers one horse chestnut where an even one offers two. The term taken is recorded by id, so what it
   showed is what is paid, wherever trust goes before the work is done.
@@ -549,9 +578,11 @@ morning once the tea is owed, so the reading also gives the last slot of that da
 with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
 open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
-trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
+trust or asking changed, and no working done) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
 moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
-the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
+the point of no return before passing it. The working that pays the last years is such a point: the walk at the next dawn is certain
+from then, so the days after it read as the marsh's that night, and every way the walk ends reads "Too late to finish" on
+the working itself, whose price already said so, never at the dawn with nothing done (#391). The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
 about reach, never a guess.
 
@@ -744,7 +775,10 @@ honest result of spreading yourself thin, never a punishment, so every patron wh
 what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
 the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
 have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
-(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+(`hold` `spread` above `none`), and, when the mark stuck two weeks or more running at any point in the year (`hold`
+`longest_stuck`), the sexton chalked the same mark for weeks earlier in the year. It reads the longest run, in the past
+tense, because by the ending day the work has wound down and the mark as it stands can't be stuck (design ruling on
+#388); the line names no season, since the run the simulator finds falls in mid-March, in the calendar's thaw. The week
 runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
 at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
 (a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
@@ -989,12 +1023,13 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds
+(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
+so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
-CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
-the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
-reading counts. The list may only shrink: a held scene that comes fails too.
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1125,7 +1160,11 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
+First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
@@ -1142,6 +1181,8 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
   a ring needs tending or it doesn't.
+- **Rejected:** replaying the ring's threading case for a renewal. It asked again for an answer the player already
+  gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
@@ -1161,7 +1202,7 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
 spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
-for four or more. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+for four or more: `stuck` for the run up to the latest reading, `longest_stuck` for the longest run of the year so far. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
 the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
 placeholders under #64.
 
@@ -1175,15 +1216,16 @@ Cobb, the county's inspector of remedies, comes on Thursdays at ten and reads th
 "The law"). His stage is derived from the readings, never stored: each stuck reading takes him up one, to the top
 stage, and each moving reading takes him down one, never below none. A quiet week moves the mark, so it counts too, and
 a releasing turns a worked week into a moving one. That is how releases "move him back a stage" (design ruling on #92,
-2026-12-01). The stages are content: two, he weighs your rare stock against the ledger, a warning with no effect;
-three, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
-not extend; four, the back room is sealed for five nights from his visit's own, again each Thursday he reads four.
+2026-12-01). The stages are content: one, he weighs your rare stock against the ledger, a warning with no effect;
+two, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
+not extend; three, the back room is sealed for five nights from his visit's own, again each Thursday he reads three.
 While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
 list. The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
 
 Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
 stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
-book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
+book comes back and which nights are sealed. Wat warns the day before a visit that serves a notice or seals, once he
+trusts you: the stage he warns from is `warning_from` in `assessor.json`, since a weighing has no effect. The
 village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
@@ -1195,6 +1237,27 @@ plaque's line stays. A wide screen is unchanged. His visits earn no played day: 
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 
+**A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
+rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
+county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
+back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
+number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
+the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
+stale. Each visit that acted is
+told once: the morning tells every stage read since the played day before, each scene once, in the order they came.
+Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
+effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
+
+- **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+
+**The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
+two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player
+got past a weighing, and a law that never bites makes the forbidden work free. The numbers stay placeholders under
+#64; what a stage does, and the steps up and down, are unchanged.
+
+- **Rejected:** the ladder as it was (weighs at two, notice at three, seal at four), which no content could climb past
+  a warning.
+
 The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
 says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
 leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
@@ -1204,12 +1267,15 @@ policy `works_hard` takes the forbidden work and never writes a name on Ebba's l
 that owes a keeping, a calling back or a forgetting and writes no name, or else with one that owes no releasing. Its hours
 print beside the other policies'. The pull request's sweep plays it steered up Cobb's ladder (`app/gotobeds_app/sim/scenes/assessor.py`):
 an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
-bring Cobb to a stage on one of his visits. Each stage is aimed at his visits on played days, since only a played
-morning carries his scene, and Wat's warning at his visits whose day before is played, with the warning's own `when`
-steered too. Every stage scene and the warning must come in one of those runs. The warning comes (Cobb weighs on day
-60 and Wat warns on day 59). No stage scene does: before day 81 the forbidden work comes in windows too short to stick
-two readings in a row ahead of any of his played visits. All three are held in
-`app/gotobeds_app/sim/scenes/assessor_held.json` under #380, which asks how such a player should meet Cobb in play.
+bring Cobb to a stage on one of his visits. Each stage is aimed at each of his visits in turn, played past the morning
+that tells it, and Wat's warning at his visits whose day before is played, with the warning's own `when` steered too.
+Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
+the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
+notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
+meets the weighing on every one of 100 seeds and the notice on none. The seal needs three readings stuck running, and no content yet sticks three weeks running: the same limit as Amos's church
+clock ("A regular's sign points at one patron's work, and only once the shop has done it"). It is held in
+`app/gotobeds_app/sim/scenes/assessor_held.json` under #380 until content can, and no forbidden work is added to force
+it, since new content needs its own design.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
@@ -1236,6 +1302,7 @@ picks none of them.
   every save would see Hob's churn whatever the player did.
 - **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
   stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
+  Cobb's seal waits on the same limit ("The Assessor reads the chalk").
 
 ## Cobb counts the Saltcote children
 

@@ -62,6 +62,17 @@ def test_weeks_stuck_counts_stuck_readings_in_a_row_and_bands_from_four() -> Non
     assert gap is not None and gap.weeks_stuck == 1
 
 
+@pytest.mark.parametrize(("day", "keepings", "stuck", "longest"), [
+    (5, (1, 8), "moving", "moving"), (6, (1, 8), "one", "one"), (13, (1, 8), "two", "two"),
+    (34, (1, 8), "moving", "two"), (27, (1, 8, 22), "one", "two"), (34, (1, 15, 29), "one", "one"),
+    (34, (1, 15, 22, 29), "three", "three"),
+])
+def test_the_longest_stuck_run_of_the_year_keeps_its_band_after_the_mark_moves_on(
+        day: int, keepings: tuple[int, ...], stuck: str, longest: str) -> None:
+    state = on(day, keepings=keepings)
+    assert (hold_band(state, W, "stuck"), hold_band(state, W, "longest_stuck")) == (stuck, longest)
+
+
 @pytest.mark.parametrize(("state", "working", "expected"), [
     (on(2), 1, True), (on(2), -1, False),
     (on(2, keepings=(1,)), -1, False), (on(2, keepings=(1,)), 1, True),

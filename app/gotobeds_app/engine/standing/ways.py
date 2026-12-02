@@ -47,7 +47,7 @@ def on_calendar(state: State, world: World, visit: str) -> bool:
     if any(o.visit == visit for o in state.ledger):
         return True
     at = to_come(state, world, visit)
-    v = next((x for x in world.content.visits if x.id == visit), None)
+    v = world.content.visit_by_id.get(visit)
     return v is not None and at is not None and at[0] < state.day + WEEK_DAYS and holds(state, world, v.when)
 
 
