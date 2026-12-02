@@ -50,7 +50,7 @@ def _shown(ending_id: str, kind: str, until: int, content: Content | None = None
     """Every card that comes to a save with `ending_id` fixed, walked from the ending day to day `until`."""
     w = shipped_world()
     w = w if content is None else replace(w, content=content)
-    state = replace(walk(), ending=Reached(ending_id, kind, "none", None, ()))
+    state = replace(walk(), ending=Reached(ending_id, kind, "none"))
     out: list[tuple[int, Slot, str]] = []
     while state.day < until:
         beat = counter(state, w)

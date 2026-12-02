@@ -24,7 +24,7 @@ def _unfixed(state: State) -> State:
 def test_a_save_that_never_works_a_night_reaches_the_shop_the_day_after_martinmas():
     state = _martinmas()
     assert not state.workings and (state.day, state.beat) == (284, 0)
-    assert state.ending == Reached("the_shop", "shop", "few", None, ("bryony",)), "fixed by the command that reached it"
+    assert state.ending == Reached("the_shop", "shop", "few", None), "fixed by the command that reached it"
     assert _beats(state) == ["shop_last_morning", "shop_few", "shop_new_label"]
 
 
@@ -41,7 +41,7 @@ def test_wat_comes_to_the_window_when_kit_went_to_saltcote():
 
 
 def test_a_save_that_worked_a_night_never_sees_the_shop():
-    assert _beats(_unfixed(replace(_martinmas(), workings=((40, "keeping"),)))) == []
+    assert _beats(_unfixed(replace(_martinmas(), workings=((40, "keeping"),)))) == ["spread_notes", "spread_kept"]
 
 
 def test_abner_s_last_offer_turned_down_is_echoed_on_the_ending_morning():

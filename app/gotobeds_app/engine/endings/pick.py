@@ -23,7 +23,7 @@ from dataclasses import replace
 
 from ..content import Content, EndingType, Endings, When
 from ..standing.costs import walk_day
-from ..standing.pages import finishing_piece, progress
+from ..standing.pages import finishing_piece
 from ..standing.patrons import trust
 from ..state import State
 from ..world import World
@@ -97,8 +97,7 @@ def ending(state: State, world: World) -> Reached | None:
     if chosen is None:
         return None
     colouring = by_counter(state, world) if chosen.kind == "shop" else by_cost(state)
-    started = tuple(p for p in _patrons(world) if progress(state, world, p)[0] > 0)
-    return Reached(chosen.id, chosen.kind, colouring, door, started)
+    return Reached(chosen.id, chosen.kind, colouring, door)
 
 
 def fix(state: State, world: World) -> State:

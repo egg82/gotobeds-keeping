@@ -15,9 +15,11 @@ class When:
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
     (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
     with one of them at the door in its last scene. With `fiction` set, `states` name colourings: the beat comes only once
-    the ending reached carries that fiction (`EndingType.fiction`), coloured so, whichever ending it is. Exactly one of
-    `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door` and `fiction` is set; `also` holds further conditions, all
-    of which must hold too."""
+    the ending reached carries that fiction (`EndingType.fiction`), coloured so, whichever ending it is. With `way` set,
+    `states` say how far that patron's way has come (`standing/pages.py`, `WAY_STATES`), and with `ring` set where that
+    ring stands (`back_room/wall.py`, `RING_STATES`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`,
+    `door`, `fiction`, `way` and `ring` is set; `also` holds further conditions, all of which
+    must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -36,6 +38,10 @@ class When:
     """The ending whose patron at the door `states` names, or None."""
     fiction: str | None = None
     """The fiction (`FICTIONS`) the ending reached must carry for `states` to name its colouring, or None."""
+    way: str | None = None
+    """The patron whose way's progress `states` names, or None."""
+    ring: str | None = None
+    """The content ring whose state `states` names, or None."""
 
     @property
     def on_ending(self) -> bool:
@@ -46,4 +52,5 @@ class When:
     def conditions(self) -> tuple["When", ...]:
         """This condition without `also`, then each of `also`."""
         return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
-                     door=self.door, fiction=self.fiction), *self.also)
+                     door=self.door, fiction=self.fiction, way=self.way,
+                     ring=self.ring), *self.also)

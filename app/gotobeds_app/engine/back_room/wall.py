@@ -37,6 +37,17 @@ def hung(state: State, ring_id: str) -> Hung | None:
     return next((h for h in state.wall if h.ring == ring_id), None)
 
 
+RING_STATES = ("unhung", "hung", "lapsed", "let_go", "released")
+"""Where a ring stands, for a `when` on `ring`: never hung, on the wall, or how its keeping ended (`State.released`)."""
+
+
+def ring_state(state: State, ring_id: str) -> str:
+    """Where ring `ring_id` stands among `RING_STATES`: on the wall wins over an earlier ending."""
+    if hung(state, ring_id) is not None:
+        return "hung"
+    return next((how for r, how in reversed(state.released) if r == ring_id), "unhung")
+
+
 def threading_of(world: World, ring_id: str) -> str:
     """The ring threading case that ties or renews the ring; Refused `no_renewal` for a calling back, which has none."""
     threading = ring_of(world, ring_id).threading
