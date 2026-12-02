@@ -56,7 +56,7 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing owed to make, nothing to hand over, serve or thread), up to the last played day; a morning with work open is
+  nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input, such as Wilf's eel under
   salt) never does either ("A slot with nothing more in it closes on a vignette").
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
@@ -69,7 +69,8 @@ cheated of time:
 
 On a played day the story's visits come to the counter one at a time. Letting a visitor go costs nothing and hides
 nothing: a commission stays on the ledger until its due day, shown with that date, and only then lapses; a trade
-visitor just leaves. Handing over a remedy is free; a trade states its hours.
+visitor just leaves. Setting a remedy aside is free, and so is the villager's call-back for it; a trade states its
+hours.
 
 Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
 text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
@@ -127,17 +128,16 @@ player's next "Go on" ends the slot. It is shown, not asked. The vignette change
 chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
 counter and the remedy it owes (owner rulings on #349 and #353).
 
-A make holds a slot only when something open is owed that remedy: an owed commission or hand-over the shop holds too
-few of, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
+A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
+shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
 ahead is a choice, so it never holds the day: the mortar stays usable until "Go on" passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
 makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
 
-A held remedy owed to a villager whose return is still to come holds no slot either: a beat of theirs placed in a later
-slot, up to the commission's due day, whose `when` holds, hands it over when it comes (`passing/empty.py`, `returns`). So
-the guided morning closes once the sleep tea is made, and Bryony takes it in the afternoon. With no return to come, or
-once it has come, the held remedy holds the slot as before. The wall note's "Hand over" stays, optional. No guided
-step is passed this way: each is held by its beat at the counter (design ruling on #369, the first part of #347).
+A remedy set aside holds no slot either: its villager calls back for it at the next front-room slot ("A promised remedy
+is set aside, and collected"). So the guided morning closes once the sleep tea is made for Bryony, and she takes it in
+the afternoon. An owed remedy on the shelf with nothing set aside holds the slot, since setting one aside is something
+to do. No guided step is passed this way: each is held by its beat at the counter (design rulings on #369 and #347).
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
 a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
@@ -227,9 +227,9 @@ does not count.
 
 Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
 chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
-its remedy too), and the villager answers what was promised. Handing it over later is free, takes the remedy from
-stock, and only then does the villager say what the remedy meant. Owed work lapses on its due day like any other
-commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
+its remedy too), and the villager answers what was promised. The remedy reaches them when they call back for it
+("A promised remedy is set aside, and collected"), and only then does the villager say what the remedy meant. Owed
+work with nothing set aside lapses on its due day like any other commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
 once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
 when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
 that is said. This keys on the ingredient's `kept` field, never on words.
@@ -237,6 +237,41 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
+
+## A promised remedy is set aside, and collected
+
+There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
+owed and holding it back means nothing in the rules. The choice that stays is the squeeze, when too many promises want
+too little stock: the player decides who a scarce jar is for (owner direction on #347).
+
+- **Setting one aside.** An owed commission's `set_aside` field holds the unit set aside for it, taken out of stock, so
+  no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
+  reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
+  sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
+  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
+  other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
+  unit set aside is already spoken for.
+- **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
+  shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
+  the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
+  words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
+  over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
+  `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
+  chapter skip passes it, and a wait that would pass the slot it calls back in is refused. It costs no hours.
+- **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
+  ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
+  that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
+- **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
+  nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
+  (`sim/collected.py`), and the floor reads out how many of its runs met two promises owing one remedy at once.
+- **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
+  Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
+- `HandOver` stays an engine command for the logs that hold it; the page never sends it.
+
+- **Rejected:** a Hand over button (no choice behind it).
+- **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
+- **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).
 
 ## Every shown number comes true
 
@@ -264,19 +299,19 @@ days, and unaffected.
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
-something the player does while one beat is at the counter can make an earlier one come: on Wat's fourth visit's
-morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
+something the player does while one beat is at the counter can make an earlier one come: a command that moves a
+patron's trust, say, can bring a visit of theirs that waits on it.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352). When the same command also lets the beat at the counter go (handing over a
-remedy ends the scene of its villager waiting for it), the beats it brought come next. So a beat that a command brings
+came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
+come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
-- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose
-  Wat's second offer that morning, which the reach rulings (#307, #313) keep open until it comes.
+- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose a
+  visit brought on by what the player did at the counter, which the reach rulings (#307, #313) keep open until it comes.
 
 ## Choices are open sets
 
@@ -1054,7 +1089,7 @@ ingredient for the renewal can always arrive in time. It is still a tuning numbe
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
-that concludes it (Wat takes the sleep tea home for Kit); it never sits beside night work. Both endings are recorded on
+that concludes it (Wat takes the sleep tea home for Kit when he calls back for it); it never sits beside night work. Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
@@ -1307,7 +1342,7 @@ does, so declining is how the player clears the wall of work they will not do.
 The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
 The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
 commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
-label for declining, at the counter and on a wall note, where "Hand over" is the lit choice and "Turn it down" quiet. On
+label for declining, at the counter and on a wall note, where it is quiet. On
 a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
 keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
 the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
@@ -1315,11 +1350,10 @@ the rules, and the page draws what the API offers, as it does for a guided step 
 Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
 way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
 "Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
-advance button shows. Every option says what it does: when a visitor is owed a remedy, the API's `owing` names it, and
-the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
-not made yet, "Say the sleep tea is not ready". While the owed villager is at the counter the wall note hides its "Hand
-over", so the hand-over is in one place; the note offers it again when they are away. On the guided
-First's hand-over only the hand-over is offered (`leavable` false). A scene never offers a wait: the wait for an
+advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
+`owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
+aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
+on" sees them take it. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone ("A slot with nothing more in it closes on a vignette").
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
@@ -1367,7 +1401,7 @@ sheet, and a working.
   action drawn once per option, labelled from the option's own fields. A diagnosis's case opens from "Look into it"
   alone; the counter top shows no second way in.
 - **One action, one place, on one screen.** The same action on the same thing is never visible twice on a screen, in
-  any region: while the owed villager is at the counter, the hand-over is in the choices row alone.
+  any region: a remedy is set aside from its wall note alone, wherever its villager is.
 - **Not actions:** a working's own controls (placing, marking, undoing), the grimoire's tabs and page turns, moving jars
   on the shelves, and the wait sheet's "Back" to its list. They carry `data-control` instead. The opening and the
   screens outside the shop (title, saves, settings) keep their own text.
@@ -1393,9 +1427,8 @@ work), `left` (let go, by "Not now" or by ending the slot over them), `declined`
 leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
 day it is promised by. The server picks it from the save's result and ledger, never from
 words, and says it after the path's own lines whenever a command takes the visitor off the counter
-(`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
-it. A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
-the page never reads "she is back on the step" after she has gone. A visit whose villager stays on into a scene (Wilf,
+(`api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
