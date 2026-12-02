@@ -17,7 +17,7 @@ What a scene writes as it is seen (`scene_step`, by its `step`; the content chec
 on an ending): `forget_ebba` blanks the label of every recipe as a memory spent, with no working recorded
 (`standing/costs.py`, `blank_all`), and sets `State.forgot_ebba`; `write_labels` writes every blank label back in,
 emptying `State.forgotten` (the mastery the blanking reset stays reset); `keep_blank_label` and `keep_named_label` set
-`State.kept_label`."""
+`State.kept_label`, and `keep_label` sets it to the scene's own id, whose `label` the counter shows (The shop's)."""
 
 from dataclasses import replace
 
@@ -55,6 +55,8 @@ def scene_step(state: State, world: World, scene: Scene) -> State:
         return replace(blank_all(state, tuple(r.id for r in world.content.recipes)), forgot_ebba=True)
     if scene.step == "write_labels":
         return replace(state, forgotten=())
+    if scene.step == "keep_label":
+        return replace(state, kept_label=scene.id)
     return state if scene.step is None else replace(state, kept_label=KEPT[scene.step])
 
 

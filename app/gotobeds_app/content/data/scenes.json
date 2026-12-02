@@ -128,7 +128,7 @@
   {"id": "shop_some", "cast": [], "lines": ["shop_some_in"], "when": {"ending": "the_shop", "is": ["some"]}, "source": "bible"},
   {"id": "shop_many", "cast": [], "lines": ["shop_many_in"], "when": {"ending": "the_shop", "is": ["many"]}, "source": "bible"},
   {"id": "shop_kit_saltcote", "cast": ["wat"], "lines": ["shop_wat_window"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "wat_kit_cough", "is": ["kit_to_saltcote"]}], "source": "draft"},
-  {"id": "shop_new_label", "cast": [], "lines": ["shop_ebba_held", "shop_whole", "shop_new_label"], "when": {"ending": "the_shop", "is": ["few", "some", "many"]}, "source": "bible"},
+  {"id": "shop_new_label", "cast": [], "lines": ["shop_ebba_held", "shop_whole", "shop_new_label"], "when": {"ending": "the_shop", "is": ["few", "some", "many"]}, "step": "keep_label", "label": "Chest linctus", "source": "bible"},
   {"id": "nine_dusk", "cast": ["bryony"], "lines": ["nine_dusk_door", "nine_dusk_low", "nine_dusk_lamp", "nine_dusk_dark"], "when": {"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
   {"id": "nine_scarf", "cast": ["bryony"], "lines": ["nine_scarf_given", "nine_scarf_gran"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"beat": "bryony_keep_gran", "is": ["gran_kept"]}], "source": "design"},
   {"id": "nine_sundew_paid", "cast": ["bryony"], "lines": ["nine_sundew_route"], "when": [{"ending": "nine_nights", "is": ["memories", "sleep", "years", "light"]}, {"terms": "bryony", "is": ["rarity"]}], "source": "draft"},

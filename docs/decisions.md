@@ -764,7 +764,10 @@ can name.
 
 The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
 on time), its customers by colouring, Wat at the window if Kit went to Saltcote, and a new label in the shopkeeper's
-hand beside Ebba's.
+hand beside Ebba's. That label is the counter's label row's own kept label, written by the scene's `keep_label` step
+(`State.kept_label` holds the scene's id) and drawn as Sent home's named label is, in the shopkeeper's upright hand. It
+reads "Chest linctus", the name Ebba's book gives it, and the words are the scene's `label` in content (design ruling
+on #417).
 
 Nine nights is built, and plays at the next year's nine nights, since the water is lowest then. Once the ending is fixed
 the ledger and the wall are frozen, so the chapter skip from the ending day lands on the first of them, Tuesday 16 March
