@@ -1117,6 +1117,22 @@ because it was hers, since a calling back works only on what the asker loves. It
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
 case, as on every content entry).
 
+A teaching missed is offered again (design ruling on #268): nothing in the fiction ties Wat's teaching to day 150, so a Wat
+whose trust is not close that day, or whose offer was passed over unanswered, makes it on his fourth visit's day, 246,
+when his trust is close then. It is a second time to qualify and no way around trust: lost trust still loses the calling
+back. A taught offer or a declined one is never made again. It is a second visit, `wat_teaches_again`, placed on Wat 4's
+day, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
+not. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
+is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
+of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
+teaching skips both: Hob is a regular and loses nothing. A declined late offer is echoed by Josiah on day 276.
+The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
+steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
+
+- **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
+  settling.
+
 The First stays callable after its commission lapses (design ruling on #225: Wat leaves the band with you). The lapse
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
