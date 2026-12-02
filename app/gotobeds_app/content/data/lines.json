@@ -1073,7 +1073,7 @@
   ]},
   {"id": "abner_back_for_angelica", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner is back for the angelica draught. He holds his cap in both hands while he waits."},
   {"id": "wat_back_for_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes back in for the sleep tea, and he doesn't sit down."},
-  {"id": "lettice_back_for_boy_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice is back for her boy's sleep tea, her shawl still damp from the causeway."},
+  {"id": "lettice_back_for_boy_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice is back for her boy's sleep tea. Her shawl is still damp from the causeway."},
   {"id": "josiah_back_for_syrup", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah puts his head round the door for the fog syrup. The cart is waiting outside."},
   {"id": "lettice_back_for_jory_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice comes in for the stranger's sleep tea. She keeps glancing back at the door."}
 ]
