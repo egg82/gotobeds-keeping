@@ -106,6 +106,8 @@ def _condition(data: Any, here: str) -> When:
     if len(named) != 1:
         raise Fault(here, "conflicting_fields")
     states = texts(w["is"], at(here, "is"), 1)
+    if named[0] == "heavier":
+        return When(None, states, heavier=texts(w["heavier"], at(here, "heavier")))
     on = text(w[named[0]], at(here, named[0]))
     if named[0] == "beat":
         return When(on, states)
@@ -123,8 +125,6 @@ def _condition(data: Any, here: str) -> When:
         return When(None, states, way=on)
     if named[0] == "ring":
         return When(None, states, ring=on)
-    if named[0] == "heavier":
-        return When(None, states, heavier=on)
     return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
 
 

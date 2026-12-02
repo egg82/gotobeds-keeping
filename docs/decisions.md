@@ -94,7 +94,8 @@ Replay starts from the save's snapshot: the state after its latest command, writ
 statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
 digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
 request replay the whole log once, and no build ever reads a state another build's rules produced. Without it a
-late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost").
+late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
+read (the wrong shape) is skipped and the whole log replayed.
 
 - **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
   page; the digest drops them exactly when the code or content replay reads changes.
@@ -577,9 +578,10 @@ Cobb, the inspector, in it, because you are the only one in the fen who can keep
 tab, "The broker"). Years against sleep always decides whether she stays, as the bible says (ruling on #258): years
 heavier (the calling's price, ties included, as colouring ties go), she stays; sleep heavier (the releasing's), she goes
 free at four in the morning, out of the front door toward the Coldhythe road. A scene reads that through a `when` on
-`heavier` (`{"heavier": "years_sleep", "is": ["years"]}`), naming a pair of costs from a closed list in code
-(`endings/colour.py`, `PAIRS`) and which of the two was paid more often; the costs move until the ending is fixed, so the
-content checks refuse one in a `when` that names no ending (`heavier_unended`). Memories never decides: when it is the
+`heavier` (`{"heavier": ["years", "sleep"], "is": ["years"]}`), naming any two distinct costs and which of the two was
+paid more often, by the payment count and tie order colouring uses (`endings/colour.py`, `heavier`), so a later ending
+that compares two costs adds no token; the costs move until the ending is fixed, so the content checks refuse one in a
+`when` that names no ending (`heavier_unended`), and a list that is not exactly two distinct known costs. Memories never decides: when it is the
 heaviest cost it only adds its sign, the blank labels, which she writes back in if she stays and which stay blank if she
 goes. Light: she stays, and you turn Mr Cobb away. She has crossed the doorstep in every version, so Ebba is off the
 causeway from the ending day (ruling on #258). Abner's line for #90 is not in it.
