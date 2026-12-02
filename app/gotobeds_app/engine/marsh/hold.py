@@ -103,12 +103,15 @@ def readings(state: State, world: World) -> tuple[Reading, ...] | None:
 def chalk(state: State, world: World) -> Chalk | None:
     """The water mark as it stands on `state.day`; None when the calendar has no water."""
     every = readings(state, world)
-    if every is None:
-        return None
+    return None if every is None else Chalk(every[-SHOWN:], _run(every))
+
+
+def _run(every: tuple[Reading, ...]) -> int:
+    """The stuck readings in a row up to the latest in `every`."""
     stuck = 0
     for reading in every:
         stuck = stuck + 1 if reading.stuck else 0
-    return Chalk(every[-SHOWN:], stuck)
+    return stuck
 
 
 def sticks_next(state: State, world: World, working: int) -> bool | None:
@@ -135,8 +138,8 @@ def spread_band(state: State) -> str:
 
 
 def stuck_band(state: State, world: World) -> str:
-    mark = chalk(state, world)
-    weeks = 0 if mark is None else mark.weeks_stuck
+    every = readings(state, world)
+    weeks = 0 if every is None else _run(every)
     return STUCK_BANDS[min(weeks, len(STUCK_BANDS) - 1)]
 
 
