@@ -5,10 +5,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Connection, Row, delete, func, insert, select, update
+from sqlalchemy import Connection, Row, and_, delete, func, insert, or_, select, update
+from sqlalchemy.dialects.postgresql import insert as upsert
 
 from . import accounts as account_rows
-from .tables import save_commands, saves
+from .tables import save_commands, save_snapshots, saves
 
 Json = dict[str, object]
 
@@ -29,6 +30,12 @@ class SaveRecord:
 class CommandRecord:
     kind: str
     payload: Json
+
+
+@dataclass(frozen=True)
+class SnapshotRecord:
+    position: int
+    state: Json
 
 
 def _record(row: Row[Any]) -> SaveRecord:
@@ -74,15 +81,22 @@ def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
     return [_record(r) for r in found]
 
 
-def with_commands(conn: Connection, account_id: int, save_id: int) -> tuple[SaveRecord, list[CommandRecord]] | None:
-    """One save and its whole log, from a single statement so they agree; None when the account has no such save."""
+def with_commands(conn: Connection, account_id: int, save_id: int,
+                  rules: str) -> tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None] | None:
+    """One save, its whole log and its snapshot made under `rules`, from a single statement so they agree; None when the
+    account has no such save. The snapshot is joined to the first row only, so its state is sent once."""
+    first = func.coalesce(save_commands.c.position, 0) == 0
     rows = conn.execute(
-        select(*saves.c, save_commands.c.kind, save_commands.c.payload)
-        .select_from(saves.outerjoin(save_commands, save_commands.c.save_id == saves.c.id))
+        select(*saves.c, save_commands.c.kind, save_commands.c.payload, save_snapshots.c.position.label("snap_position"),
+               save_snapshots.c.state.label("snap_state"))
+        .select_from(saves.outerjoin(save_commands, save_commands.c.save_id == saves.c.id)
+                     .outerjoin(save_snapshots, and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules, first)))
         .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position)).all()
     if not rows:
         return None
-    return _record(rows[0]), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None]
+    head = rows[0]
+    snapshot = None if head.snap_position is None else SnapshotRecord(head.snap_position, dict(head.snap_state))
+    return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot
 
 
 def lock(conn: Connection, account_id: int, save_id: int) -> SaveRecord | None:
@@ -92,14 +106,23 @@ def lock(conn: Connection, account_id: int, save_id: int) -> SaveRecord | None:
     return None if row is None else _record(row)
 
 
-def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int) -> SaveRecord:
-    """Adds `commands` to the log of a save `lock` returned, and records the count, the time and the writing build."""
+def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int,
+           snapshot: tuple[str, Json] | None = None) -> SaveRecord:
+    """Adds `commands` to the log of a save `lock` returned, and records the count, the time and the writing build.
+    `snapshot`, (rules, state), is the state the grown log gives: it replaces the save's snapshot when that is older or
+    made under other rules, in the same statement as the count."""
+    total = held.commands + len(commands)
     conn.execute(insert(save_commands), [{"save_id": held.id, "position": held.commands + i, "kind": c.kind,
                                           "payload": c.payload} for i, c in enumerate(commands)])
-    row = conn.execute(update(saves).where(saves.c.id == held.id)
-                       .values(commands=held.commands + len(commands), updated_at=now, release=release)
-                       .returning(*saves.c)).one()
-    return _record(row)
+    counted = update(saves).where(saves.c.id == held.id).values(commands=total, updated_at=now, release=release)
+    if snapshot is not None:
+        new = upsert(save_snapshots).values(save_id=held.id, position=total, rules=snapshot[0], state=snapshot[1])
+        new = new.on_conflict_do_update(
+            index_elements=[save_snapshots.c.save_id],
+            set_={"position": new.excluded.position, "rules": new.excluded.rules, "state": new.excluded.state},
+            where=or_(save_snapshots.c.position < new.excluded.position, save_snapshots.c.rules != new.excluded.rules))
+        counted = counted.add_cte(new.cte("snapshot"))
+    return _record(conn.execute(counted.returning(*saves.c)).one())
 
 
 def delete_save(conn: Connection, account_id: int, save_id: int) -> bool:

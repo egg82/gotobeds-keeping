@@ -1,8 +1,12 @@
-"""Replay equals live play: a save is its seed plus its accepted commands."""
+"""Replay equals live play: a save is its seed plus its accepted commands, and a snapshot of any state on the way plus
+the commands after it."""
+import json
+
 import pytest
 
-from gotobeds_app.engine import EndSlot, Refused, Wait
-from tests.engine_contract.plain import apply, new_game, replay
+from gotobeds_app import engine
+from gotobeds_app.engine import EndSlot, Refused, Wait, state_from_wire, state_to_wire
+from tests.engine_contract.plain import WORLD, apply, new_game, replay
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 
 
@@ -57,3 +61,20 @@ def test_replay_equals_applying_one_by_one() -> None:
 def test_seed_is_kept_and_different_seeds_are_different_games() -> None:
     assert [new_game(s).seed for s in SEEDS] == list(SEEDS)
     assert len({new_game(s) for s in SEEDS}) == len(SEEDS)
+
+
+@pytest.mark.parametrize("n", range(20))
+def test_every_state_survives_its_stored_form_and_resumes_replay(n: int) -> None:
+    seed = SEEDS[n % len(SEEDS)]
+    run = play_live(seed, random_commands(2000 + n, 25))
+    for k, state in enumerate(run.states):
+        stored = json.loads(json.dumps(state_to_wire(state)))
+        assert state_from_wire(stored) == state
+        assert engine.replay(seed, run.accepted[k:], WORLD, start=state_from_wire(stored)) == run.final
+
+
+@pytest.mark.parametrize("change", [{"day": True}, {"day": "3"}, {"slot": "dusk"}, {"ledger": {}}, {"extra": 1}])
+def test_a_stored_state_of_another_shape_is_refused(change: dict[str, object]) -> None:
+    stored = state_to_wire(new_game(SEEDS[0])) | change
+    with pytest.raises(ValueError):
+        state_from_wire(stored)

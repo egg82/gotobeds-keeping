@@ -51,3 +51,18 @@ assert.deepEqual(log, [
   'enter counter', 'enter sheet', 'enter surface', 'exit surface', 'exit sheet', 'exit counter', 'enter backroom',
   'exit backroom',
 ]);
+
+// The hearing: each field from the topmost state that gives it, told to the listener on every push, pop and retune.
+const heard: string[] = [];
+const sounds = new StateStack(new FakeElement() as unknown as HTMLElement); // a fake DOM node -- node has no DOM
+let weather: string | null = 'rain';
+const hearing = (h: PageState['hearing']): PageState => ({ ...state('s', true, []), hearing: h });
+sounds.onHearing((h) => heard.push(`${h.place}/${h.weather}`));
+sounds.push(hearing(() => ({ place: 'shop', weather })));
+sounds.push(state('sheet', false, []));
+sounds.push(hearing(() => ({ place: 'back' })));
+weather = 'fog';
+sounds.retune();
+sounds.pop();
+assert.deepEqual(heard, ['null/null', 'shop/rain', 'shop/rain', 'back/rain', 'back/fog', 'shop/fog'],
+  'a sheet changes nothing; the back room takes the weather from the counter beneath it');

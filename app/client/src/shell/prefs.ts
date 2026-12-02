@@ -1,11 +1,13 @@
-// How this browser shows the game: text size, the pixel or plain font, and motion. Kept per browser, never per account
-// (a phone and a desk want different sizes), and only the choices the player made: motion the player never set keeps
-// following the device's reduced-motion setting.
+// How this browser shows the game: text size, the pixel or plain font, motion and sound. Kept per browser, never per
+// account (a phone and a desk want different sizes), and only the choices the player made: motion the player never set
+// keeps following the device's reduced-motion setting. Sound starts on (the owner's direction for the shop's sound).
 
 export const CHOICES = {
   size: ['normal', 'large', 'larger'],
   font: ['pixel', 'plain'],
   motion: ['on', 'off'],
+  sound: ['on', 'off'],
+  volume: ['quiet', 'medium', 'loud'],
 } as const;
 
 export type Setting = keyof typeof CHOICES;
@@ -36,7 +38,10 @@ export function parseChosen(raw: string | null): Chosen {
 }
 
 export function resolve(chosen: Chosen, reducedMotion: boolean): Prefs {
-  return { size: chosen.size ?? 'normal', font: chosen.font ?? 'pixel', motion: chosen.motion ?? (reducedMotion ? 'off' : 'on') };
+  return {
+    size: chosen.size ?? 'normal', font: chosen.font ?? 'pixel', motion: chosen.motion ?? (reducedMotion ? 'off' : 'on'),
+    sound: chosen.sound ?? 'on', volume: chosen.volume ?? 'medium',
+  };
 }
 
 function readChosen(): Chosen {

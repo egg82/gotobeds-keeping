@@ -16,7 +16,7 @@ import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE } from '../counter/talk/play';
 import { EndSheet } from '../counter/time/end';
-import type { PageState, StateStack } from '../shell/stack';
+import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
 import { openBottle } from '../bottle/open';
@@ -35,6 +35,9 @@ export interface Links {
 
 export class BackRoomState implements PageState {
   readonly covers = true;
+  hearing(): Partial<Hearing> {
+    return { place: 'back' };
+  }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;

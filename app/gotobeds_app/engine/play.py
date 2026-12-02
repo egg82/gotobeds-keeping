@@ -96,8 +96,8 @@ def apply(state: State, command: Command, world: World) -> State:
     return fix(write(replace(after, turn=state.turn + 1), world), world)
 
 
-def replay(seed: int, commands: Iterable[Command], world: World) -> State:
-    state = new_game(seed, world)
+def replay(seed: int, commands: Iterable[Command], world: World, start: State | None = None) -> State:
+    state = new_game(seed, world) if start is None else start
     for command in commands:
         state = apply(state, command, world)
     return state

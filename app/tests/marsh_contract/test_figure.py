@@ -16,6 +16,7 @@ FOG = {"id": "fog", "when": {"each_year": [{"from": "01-01", "to": "02-09"}, {"f
                                           {"from": "02-21", "to": "12-31"}]}}
 REPORTS = tuple(Report(p, f"post_{p}", "draft") for p in range(FAR_POST))
 FIGURE = Figure(REPORTS, "at_step", "passing", "draft")
+GAUGED = Figure(REPORTS, "at_step", "passing", "draft", "gauge")
 
 
 def played_day(day: int, *beats: str) -> PlayedDay:
@@ -25,7 +26,8 @@ def played_day(day: int, *beats: str) -> PlayedDay:
 def _scenes() -> tuple[Scene, ...]:
     reports = tuple(Scene(r.scene, ("bryony",), (), "draft", when=When(None, ("even", "close"), trust="bryony", also=(When(r.scene, ("unmet",)),)))
                     for r in REPORTS)
-    return (Scene("placed", (), (), "draft"), Scene("at_step", (), (), "draft"), *reports)
+    gauge = Scene("gauge", ("bryony",), (), "draft", when=When(None, ("even", "close"), trust="bryony", also=(When("gauge", ("unmet",)),)))
+    return (Scene("placed", (), (), "draft"), Scene("at_step", (), (), "draft"), *reports, gauge)
 
 
 def world(figure: Figure | None = FIGURE, played: tuple[PlayedDay, ...] | None = None) -> World:
@@ -104,6 +106,19 @@ def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_every
     assert counter(on(9, *step, slot=Slot.AFTERNOON), w) is None
 
 
+def test_the_gauge_rides_right_after_a_report_once_and_never_alone() -> None:
+    w, moved = world(GAUGED), nights(1, 2)
+    assert counter(on(5, *moved, beat=1), w) == "post_6"
+    assert counter(on(5, *moved, beat=2), w) == "gauge", "right after the report"
+    assert counter(on(5, *moved, trust=-1, beat=1), w) is None, "not while she is wary"
+    assert counter(on(5, *moved, beat=2, results=(("gauge", "seen"),)), w) is None, "once"
+    assert counter(on(5, beat=1), w) is None, "she has not come nearer, so nothing rides"
+    assert counter(on(12, *moved), w) is None, "the window took the report, so the gauge goes with it"
+    step = nights(*range(1, 5), 1, 1, 1, 2, 2, 2, 3, 3, 3, 4)
+    assert counter(on(9, *step, beat=2), w) == "gauge", "after the back step's report too"
+    assert counter(on(5, *moved, beat=2), world()) is None, "no gauge in the content, none rides"
+
+
 def test_no_figure_content_says_nothing() -> None:
     assert counter(on(5, *nights(*range(1, 20)), beat=1), world(None)) is None
 
@@ -119,3 +134,9 @@ def test_reports_are_checked_against_the_window_and_count_as_placed() -> None:
     assert ("figure.passing", "unknown_id") in problems, "the preview line is a line the content has"
     assert ("scenes[1]", "unplaced") not in problems, "at_step is placed by the figure"
     assert ("scenes[3]", "unplaced") in problems, "post_1 is no longer reported, so nothing places it"
+    gauged = figure_from_data({"reports": [{"post": 1, "scene": "post_1", "source": "draft"}], "at_step": "at_step",
+                               "passing": "passing", "gauge": "nope", "source": "draft"}, "figure")
+    w = world(gauged)
+    problems = {(p.where, p.reason) for p in check_content(w.content, w.calendar, {})}
+    assert gauged.gauge == "nope" and ("figure.gauge", "unknown_id") in problems
+    assert ("scenes[9]", "unplaced") in problems, "the gauge scene is placed only by a figure that names it"

@@ -90,6 +90,17 @@ villager comes in and what they say, through seeded shuffle bags drawn from one 
 whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
 player's commands, so any save can be replayed exactly.
 
+Replay starts from the save's snapshot: the state after its latest command, written beside the log in the same
+statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
+digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
+request replay the whole log once, and no build ever reads a state another build's rules produced. Without it a
+late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost").
+
+- **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
+  page; the digest drops them exactly when the code or content replay reads changes.
+- **Rejected:** pickling the state. The stored form is JSON the engine writes and reads back field by field, so a
+  snapshot from the database can never run code.
+
 Before release, saves are test data (owner, 2026-11-30). A rule change that stops older saves replaying is allowed: the
 player tables are backed up and wiped when it deploys, and the tests that replayed logs stored under older rules are
 retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split
@@ -481,7 +492,7 @@ last three visits can leave, read from the shipped visits, so a result added lat
 Abner's terms for her whole release, the job no visit of his answers, and the patron at the door, a scene each for
 Bryony, Wat and Lettice. The bible's light-version pie from Maud is her fate clause, the pattern the #106 ruling
 set for Kit's boots, so it shows whenever she was released whole and never when she went back to the water; the light
-version's warmth is you and Ebba looking the same age. Ebba's last words to Abner (#90) are not in it.
+version's warmth is you and Ebba looking the same age. Ebba's last words to Abner are not in it; he gives them at his offer.
 
 Sent home is built, on two played days. At closing on the ending day Lettice fills the second of the two cups she left
 on day 120. She doesn't drink: the first cup is hers, the one she drank from in spring to forget her brother, and
@@ -621,6 +632,21 @@ rulings on #94, 2026-12-01):
   written. The content check refuses it learned by anything but a scene of that ending. It is not a patron's name, so
   the `names` reading, the water mark and the jars never count it.
 
+The game says the fifth line is the shopkeeper's three times, so no single missed scene hides it (the three-clue rule,
+#257). The list's lines themselves still never say whose they are.
+
+- **The first name written:** the shopkeeper's own note on Ebba's page (`list_counted`), keyed on the `names` reading
+  leaving `none`, counts five lines and four people holding on, and can't think who the fifth is for. Every route that
+  writes a name writes it, the hardest included. A grimoire entry keyed on another entry's writing is written in the
+  same command, so the note bears the name's day.
+- **Bryony's report:** on a morning she reports Ebba a post nearer, she says the marsh's people only come toward someone
+  who can't let them go, so it is the shopkeeper's holding on that brings her (the bible's gauge rule). It is the
+  figure content's `gauge` scene, riding right after whichever report rides, once, and not while she is wary. On the
+  hardest route Ebba never moves, so there is no report and no line: it teaches a first run what a second can act on.
+- **Ebba's last words to Abner**, in his offer and the entry it writes (`ebba_route`), in the owner's words (ruling on
+  #90): "The last line on my list is for the one I kept. When they stop holding on, the marsh lets me go." Only a
+  trusting Abner gives them, which is why they are not the only clue.
+
 Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
 week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
 and a working's preview of the next chalk counts a name already written that week. Content can also key on how many
@@ -633,6 +659,7 @@ not a name is written, since the hint matters most to a player who hasn't writte
 - **Rejected:** a name written the day Bryony is told to say no herself (day 4). It put her ahead of Lettice for most
   players, and she says it on Lady Day, not when she is told to.
 - **Rejected:** a stored list. Every name is already a written-once grimoire entry, as a way's pieces are.
+- **Rejected:** Bryony's gauge line added to every report. Said at each of six posts, a clue turns into a refrain.
 
 ## What the workings cost, and why each cost bites
 
@@ -1218,6 +1245,37 @@ The bought art never enters git or a public image (`docs/engineering.md`, "Asset
 README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
+
+## Sound is presentation
+
+The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
+The page plays music by place: a quiet, sparse loop outside the door on the title, an adaptive folk track in the shop
+with every layer, and the same track thinned to its slowest layer in the back room. Outside the window it plays rain
+only on a day the calendar says rains, and wind on any other (design ruling on #113). Stepping from the shop into the
+back room fades the full mix to the thinned one in step, quiets the weather, brings a clock up and lets in one gust at
+the door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
+of it plays under the shop's own music. The place is a field each page state gives (`hearing()`), and the weather is
+the calendar's id on the day, never a roll or the wall clock. Nothing is timed and no server state changes: the fades
+are presentation, and the only thing kept is the player's Sound and Volume choice, per browser with the other prefs.
+Sound is on by default and begins with the player's first tap or key, since browsers hold audio until then; there is
+no autoplay and no prompt to enable it (design ruling on #113).
+
+A phone holds no more than 48 MB of decoded sound at once (a decoded second is 4 bytes a channel at 48 kHz), in any
+place and while crossing between two: the page decodes only the current place's sounds and drops the rest once they
+have faded out, the shop's music is one whole phrase of 60 s or less, chosen where the bars after it sound most like
+its first bars, and every bed and the gust are mono. The causeway's loop stays whole, in mono, because its bars do not
+fall on an even grid to cut on. `app/client/test/sound/budget.test.ts` sums it from sizes captured from the real cut
+set.
+
+What plays where, and how loud, is data in `app/client/src/sound/mix.ts`; which file each role is, its window and the
+loudness it is levelled to are data in `tools/assets/specs/sound.py`, so a re-pick is a data change. Every pick was
+made by measurement and description and waits on the owner's ears: the listening room (the `audio-curation` skill)
+puts three levelled candidates per job beside the shipped one. Audio is cut set content like the art, served from the
+assets volume and never in git or the image.
+
+- **Rejected:** fading stems at runtime. Each track's stems are mixed by the cutter into two loops of one length (full
+  and thinned), so the page decodes two buffers per track, not four, and they stay sample-locked to fade across.
+- **Rejected:** `<audio>` elements. Two of them drift apart and loop with a gap; Web Audio buffers do neither.
 
 ## Lines are written before they ship, never at runtime
 

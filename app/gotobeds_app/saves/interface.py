@@ -44,6 +44,15 @@ class Info:
 
 
 @dataclass(frozen=True)
+class Snapshot:
+    """The state the log's first `position` commands give, in the engine's stored form: a cache beside the log, made
+    under this build's rules, so replay may start from it and play only the commands after."""
+
+    position: int
+    state: Json
+
+
+@dataclass(frozen=True)
 class Stored:
     """A whole save, for the engine to replay."""
 
@@ -52,6 +61,8 @@ class Stored:
     """Non-negative, below 2**63; chosen by the store when the save is made, never by the caller."""
     commands: tuple[Command, ...]
     """In the order they were appended."""
+    snapshot: Snapshot | None = None
+    """The latest snapshot made under this build's rules, at most the log's length; None when there is none."""
 
 
 class SaveError(Exception):
@@ -96,9 +107,10 @@ class Saves(Protocol):
         """NotFound; Unavailable("newer_build")."""
         ...
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands.
-        NotFound; Stale; Unavailable("newer_build"). The save then records this build's release."""
+        NotFound; Stale; Unavailable("newer_build"). The save then records this build's release. `snapshot`, the state
+        the grown log gives in the engine's stored form, is written with them as the save's snapshot."""
         ...
 
     def delete(self, account_id: int, save_id: int) -> None:
@@ -119,7 +131,7 @@ class NullSaves:
     def load(self, account_id: int, save_id: int) -> Stored:
         raise Unavailable("database")
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         raise Unavailable("database")
 
     def delete(self, account_id: int, save_id: int) -> None:

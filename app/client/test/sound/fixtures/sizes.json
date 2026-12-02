@@ -1,0 +1,30 @@
+{
+ "ambience/clock": {
+  "channels": 1,
+  "seconds": 6.839
+ },
+ "ambience/gust": {
+  "channels": 1,
+  "seconds": 3.0
+ },
+ "ambience/rain": {
+  "channels": 1,
+  "seconds": 30.5
+ },
+ "ambience/wind": {
+  "channels": 1,
+  "seconds": 30.5
+ },
+ "music/back_room": {
+  "channels": 2,
+  "seconds": 43.1667
+ },
+ "music/outside": {
+  "channels": 1,
+  "seconds": 88.9506
+ },
+ "music/shop": {
+  "channels": 2,
+  "seconds": 43.1667
+ }
+}
