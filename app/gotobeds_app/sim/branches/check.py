@@ -142,7 +142,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                     continue
                 aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
                 run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                           using=steered(_together(world, aimed, day)))
+                           using=steered(_together(world, aimed, day), walks=False))
                 if c.beat is not None or c.hold is not None:
                     at = _anchor(world, c)
                     out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
