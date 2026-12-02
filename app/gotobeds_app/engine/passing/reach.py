@@ -20,7 +20,7 @@ lets come (the ending's own scenes) count. The marsh's hold still reads as the d
 from collections.abc import Iterable
 
 from ..back_room.call import stayed
-from ..content import Visit, When
+from ..content import Content, Visit, When
 from ..counter.visits import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
@@ -32,22 +32,35 @@ from ..endings.fixed import fate_state, fates
 from .beat_state import holds, standing, when_of
 from .stood import missed, second_of, stands
 
-Pos = tuple[int, int]
-"""(day, slot index in `ORDER`)."""
-END: Pos = (1 << 30, 0)
+Pos = tuple[int, int, int]
+"""(day, slot index in `ORDER`, index among the slot's beats, `slot_beats`): what the player does now comes before the
+beat at `here`'s index and every one after it, so a visit earlier in a slot can move what a later one waits on."""
+END: Pos = (1 << 30, 0, 0)
 """After every placed beat: a `when` with no deadline."""
 ANY = frozenset({"*"})
 """Any state at all: what a visit that owes a keeping or a releasing can record."""
 _UNSETTLED = ("open", "owed", "unmet")
 
 
-def placed_at(world: World, beat: str) -> Pos | None:
-    """Where content places `beat`, or None when it is placed nowhere."""
-    for d in world.content.days.played:
-        for i, slot in enumerate(ORDER):
-            if beat in d.beats[slot]:
-                return d.day, i
-    return None
+_placed: list[tuple[Content, dict[str, tuple[int, int]]]] = []
+
+
+def placed_at(world: World, beat: str) -> tuple[int, int] | None:
+    """The day and slot index content places `beat` in, or None when it is placed nowhere. Indexed once per content: the
+    readers above ask it for every beat still to come, many times a state."""
+    if not _placed or _placed[0][0] is not world.content:
+        index: dict[str, tuple[int, int]] = {}
+        for d in world.content.days.played:
+            for i, slot in enumerate(ORDER):
+                for b in d.beats[slot]:
+                    index.setdefault(b, (d.day, i))
+        _placed[:] = [(world.content, index)]
+    return _placed[0][1].get(beat)
+
+
+def here(state: State) -> Pos:
+    """The player's place: anything done now comes ahead of the slot's beats from `state.beat` on."""
+    return state.day, ORDER.index(state.slot), state.beat
 
 
 def to_come(state: State, world: World, beat: str) -> Pos | None:
@@ -59,13 +72,11 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
     day, i = at
     if ORDER[i] is Slot.MORNING and state.asleep(day, Slot.MORNING):
         i = ORDER.index(Slot.AFTERNOON)
-    here = (state.day, ORDER.index(state.slot))
-    if frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
+    if (day, i) < here(state)[:2] or frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
         return None
-    if (day, i) != here:
-        return (day, i) if (day, i) > here else None
     beats = slot_beats(state, world, day, ORDER[i])
-    return (day, i) if beat in beats[state.beat:] else None
+    k = beats.index(beat) if beat in beats else -1
+    return (day, i, k) if k >= 0 and (day, i, k) >= here(state) else None
 
 
 def _visit(world: World, beat: str) -> Visit | None:
@@ -142,7 +153,7 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
         return True
     reached = _records(world, beat)
     if now != "unmet":
-        return not frozen(state) and (state.day, ORDER.index(state.slot)) < before and (reached is ANY or bool(states & reached))
+        return not frozen(state) and here(state) <= before and (reached is ANY or bool(states & reached))
     at = to_come(state, world, beat)
     if at is None or at >= before or not _comes(state, world, beat, at, gone, (*path, beat)):
         return False
@@ -170,13 +181,13 @@ def _can_break(visit: Visit) -> bool:
 def _trust_range(state: State, world: World, patron: str, before: Pos, gone: frozenset[str],
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
-    now = (state.day, ORDER.index(state.slot))
+    now = here(state)
     live: list[tuple[Visit, Pos | None]] = []
     for v in world.content.visits:
         if v.id in gone or v.id in path or (v.villager != patron and _gain(v, patron) == 0):
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and now < before:
+        if at in ("open", "owed") and now <= before:
             live.append((v, None))
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None and pos < before \
                 and _comes(state, world, v.id, pos, gone, (*path, v.id)):

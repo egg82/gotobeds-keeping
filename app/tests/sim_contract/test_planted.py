@@ -6,7 +6,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor, Waitable,
+    Command, Due, EndSlot, EndSlotPreview, HandOver, Make, Next, Open, Reach, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor, Waitable,
     World,
     apply, counter, makeable, new_game, preview_end_slot, preview_wait, replay, waitable,
 )
@@ -16,6 +16,7 @@ from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from gotobeds_app.sim import replay as replay_check
 from gotobeds_app.sim.replay import check_replay
+from gotobeds_app.sim.story import ways
 from gotobeds_app.sim.story.ways import check_ways
 from tests.sim_contract.lib import day_one_world, library
 
@@ -202,6 +203,21 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
     assert check_ways(s, s, world) == []
     planted = replace(s, results=(*s.results, ("bryony_keep_gran", "left")))
     assert [v.invariant for v in check_ways(s, planted, world)] == ["way_closed"]
+
+
+def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes_red(monkeypatch: pytest.MonkeyPatch):
+    world = library().world()
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
+    handed = apply(owed, HandOver("wat_kit_cough"), world)
+    assert counter(handed, world) == "wat_teaches_again" and check_ways(owed, handed, world) == []
+    def closed(state: State, world: World, patron: str, last_chance: bool = True) -> Reach:  # planted: every way shown closed
+        return Reach(finished=False, open=False)
+
+    monkeypatch.setattr(ways, "_last", None)
+    monkeypatch.setattr(ways, "reach", closed)
+    assert [v.detail for v in check_ways(owed, handed, world)] == [
+        "wat's way was shown closed and wat_teaches_again, which could finish it, came"]
 
 
 @pytest.mark.parametrize(("seed", "day"), [(140, 7), (187, 7), (8, 74), (20, 74)])

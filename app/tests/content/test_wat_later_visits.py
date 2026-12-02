@@ -141,6 +141,14 @@ def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes
         assert not way_open(morning(247, trust=(("wat", wat),)))
 
 
+def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_his_trust_to_close() -> None:
+    start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
+    owed = serve(start, "wat_kit_cough", "easy_end_kit")
+    handed = apply(owed, HandOver("wat_kit_cough"), WORLD)
+    assert counter(handed, WORLD) == AGAIN
+    assert way_open(start) and way_open(owed)
+
+
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
     assert beats_at_counter(morning(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
 
