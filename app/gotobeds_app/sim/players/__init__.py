@@ -22,7 +22,7 @@ from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.minigames.diagnosis import winners
 
-from .deadlines import calling_needs
+from ..deadlines import calling_needs
 
 Player = Callable[[State, Library, World, random.Random], Command]
 
