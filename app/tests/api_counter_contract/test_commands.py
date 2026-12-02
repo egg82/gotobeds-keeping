@@ -11,17 +11,21 @@ WILF = {"visit": "wilf_eels"}
 SAID_FOR = {"sleep_tea": ("bryony_takes_sleep_tea", "real_problem"), "tonic": ("bryony_takes_tonic", "request"),
             "cordial": ("bryony_takes_cordial", "neither")}
 TREATS = {"sleep_tea": "bryony_sleepless", "tonic": "gran_tired", "cordial": "gran_low"}
+GOES = {"served": "bryony_goes_served", "owed": "bryony_goes_owed", "left": "bryony_goes_left"}
+"""The visit's `leaves`: her exit, said last by how her visit ended while she is in the shop."""
 
 
-def test_next_moves_the_counter_on_for_no_hours_and_says_nothing(make_client: Maker):
+def test_next_moves_the_counter_on_for_no_hours_and_shows_her_go(make_client: Maker):
     play = start(make_client)
     before = play.state().json()
     result = play.send("next")
     assert result.status_code == 200
     body = result.json()
-    assert (body["said"], body["meets"], body["passed"]) == ([], None, [])
+    assert ([s["id"] for s in body["said"]], body["meets"], body["passed"]) == ([GOES["left"]], None, [])
+    assert body["said"][0]["speaker"]["kind"] == "shop"
+    assert [s["cue"] for s in body["said"][0]["spans"] if s["cue"]] == ["door"]
     assert body["state"]["commands"] == 1 and body["state"]["hours_left"] == before["hours_left"]
-    assert body["state"]["counter"] is None
+    assert body["state"]["counter"]["beat"] == "sleep_tea_label"
 
 
 @pytest.mark.parametrize("remedy", ["cordial", "tonic"])
@@ -29,29 +33,29 @@ def test_serve_gives_what_the_visit_says_and_how_the_remedy_meets(make_client: M
     play = start(make_client)
     result = play.send("serve", {"visit": CASE, "condition": TREATS[remedy], "remedy": remedy}).json()
     line, meets = SAID_FOR[remedy]
-    assert [said["id"] for said in result["said"]] == [line]
+    assert [said["id"] for said in result["said"]] == [line, GOES["served"]]
     assert result["said"][0]["speaker"] == {"kind": "villager", "id": "bryony", "name": "Bryony Teale"}
     assert result["meets"] == meets
     assert result["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING]
-    assert result["state"]["counter"] is None and result["state"]["ledger"] == []
+    assert result["state"]["counter"]["beat"] == "sleep_tea_label" and result["state"]["ledger"] == []
 
 
-def test_the_sleep_tea_is_promised_at_the_counter_made_in_the_afternoon_and_handed_over(make_client: Maker):
+def test_the_sleep_tea_is_promised_at_the_counter_made_under_the_label_and_handed_over(make_client: Maker):
     play = start(make_client)
     promised = play.send("serve", {"visit": CASE, "condition": TREATS["sleep_tea"], "remedy": "sleep_tea"}).json()
-    assert ([said["id"] for said in promised["said"]], promised["meets"]) == (["bryony_promised_sleep_tea"], None)
-    assert promised["said"][0]["speaker"]["id"] == "bryony"
+    said = [(s["id"], s["speaker"]["kind"]) for s in promised["said"]]
+    assert said == [("bryony_promised_sleep_tea", "villager"), ("you_tell_bryony_tea", "shop"),
+                    ("bryony_caught_out", "villager"), (GOES["owed"], "shop")] and promised["meets"] is None
     (owed,) = promised["state"]["ledger"]
     assert (owed["visit"], owed["owes"], owed["handable"]) == (CASE, {"id": "sleep_tea", "name": "Sleep tea"}, False)
-    assert promised["state"]["counter"] is None
+    assert promised["state"]["counter"]["beat"] == "sleep_tea_label"
     refused(play, "hand_over", {"visit": CASE}, "not_in_stock")
-    assert play.send("end_slot").json()["state"]["counter"]["beat"] == "sleep_tea_label"
     made = play.send("make", {"recipe": "sleep_tea"}).json()
     assert (made["said"], made["meets"]) == ([], None) and made["state"]["ledger"][0]["handable"] is True
     handed = play.send("hand_over", {"visit": CASE}).json()
     line, meets = SAID_FOR["sleep_tea"]
-    assert ([said["id"] for said in handed["said"]], handed["meets"]) == ([line], meets)
-    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.AFTERNOON] - 2
+    assert ([said["id"] for said in handed["said"]], handed["meets"]) == ([line, GOES["served"]], meets)
+    assert handed["state"]["hours_left"] == engine.SLOT_HOURS[engine.Slot.MORNING] - 2
     assert handed["state"]["ledger"] == []
     refused(play, "hand_over", {"visit": CASE}, "not_owed")
 
@@ -64,7 +68,7 @@ def at_wilf(make_client: Maker) -> Play:
     return play
 
 
-def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
+def test_trade_costs_its_hours_and_shows_no_exit_while_wilf_stays_for_the_salt_jar(make_client: Maker):
     play = at_wilf(make_client)
     result = play.send("trade", WILF).json()
     assert (result["said"], result["meets"]) == ([], None)
@@ -72,12 +76,13 @@ def test_trade_costs_its_hours_and_says_nothing(make_client: Maker):
     assert result["state"]["counter"]["beat"] == "salt_jar_empty"
 
 
-def test_the_other_commands_say_nothing_either(make_client: Maker):
+def test_the_other_commands_say_nothing_but_her_exit_when_the_slot_ends_over_her(make_client: Maker):
     play = start(make_client)
     waited = play.send("wait", {"hours": 1}).json()  # a front-room wait says its vignette: tests/api/test_wait_http.py
     assert [line["speaker"]["kind"] for line in waited["said"]] == ["shop"] and waited["meets"] is None
+    assert waited["state"]["counter"]["beat"] == CASE
     body = play.send("end_slot", {}).json()
-    assert (body["said"], body["meets"]) == ([], None)
+    assert ([s["id"] for s in body["said"]], body["meets"]) == ([GOES["left"]], None)
 
 
 def refused(play: Play, kind: str, payload: Mapping[str, object], reason: str) -> None:
@@ -160,4 +165,4 @@ def test_saves_do_not_share_a_counter(make_client: Maker):
     other = another_save(play)
     play.send("next")
     assert other.state().json()["counter"]["beat"] == CASE
-    assert play.state().json()["counter"] is None
+    assert play.state().json()["counter"]["beat"] == "sleep_tea_label"

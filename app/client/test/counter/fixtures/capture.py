@@ -57,7 +57,8 @@ def save(path, body):
 END, NEXT = ('end_slot',), ('next',)
 SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'})
 WILF = ('trade', {'visit': 'wilf_eels'})
-TO_WILF = (NEXT, END, END)  # Bryony let go, day one's afternoon ended: Wilf is at the counter that night
+TO_WILF = (NEXT, END, END)  # Bryony let go, Ebba's label and day one's afternoon ended: Wilf is at the counter that night
+EMPTY = (NEXT, NEXT)  # Bryony let go, then Ebba's label read: the morning's counter is empty
 
 
 def play(*commands):
@@ -80,10 +81,10 @@ save('counter/fixtures/served_tonic', play(('serve', {'visit': 'bryony_gran_tire
 save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
 save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
 save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
-save('counter/fixtures/empty_counter', play(NEXT).last)
-save('counter/fixtures/idle/wait_result', play(NEXT, ('wait', {'hours': 1})).last)
-save('counter/fixtures/idle/last_hour', play(NEXT, *[('wait', {'hours': 1})] * 3).last)
-save('counter/fixtures/idle/sit_out_result', play(NEXT, *[('wait', {'hours': 1})] * 4).last)
+save('counter/fixtures/empty_counter', play(*EMPTY).last)
+save('counter/fixtures/idle/wait_result', play(*EMPTY, ('wait', {'hours': 1})).last)
+save('counter/fixtures/idle/last_hour', play(*EMPTY, *[('wait', {'hours': 1})] * 3).last)
+save('counter/fixtures/idle/sit_out_result', play(*EMPTY, *[('wait', {'hours': 1})] * 4).last)
 save('shelves/fixtures/clue_found', play(('find_clue', {'shelf': 'ebba'})).last)
 s = play(NEXT, END)
 save('counter/fixtures/end_slot_result', s.last)
@@ -94,10 +95,11 @@ save('make/fixtures/salt_jar_offers_wait', play(*TO_WILF, WILF).last)
 save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, ('wait_for', {'target': 'carter'})).last)
 tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))
-save('make/fixtures/made_tea', play(*tea, ('make', {'recipe': 'sleep_tea'})).last)
-save('make/fixtures/handed_over', play(*tea, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
-for name, steps in (('owing/unmade', (NEXT,)), ('owing/made', (('make', {'recipe': 'sleep_tea'}), NEXT))):
-    state = play(*tea, *steps).get('state')
+save('make/fixtures/tea_label', play(SLEEP_TEA).get('state'))
+save('make/fixtures/made_tea', play(SLEEP_TEA, ('make', {'recipe': 'sleep_tea'})).last)
+save('make/fixtures/handed_over', play(SLEEP_TEA, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
+for name, steps in (('owing/unmade', tea), ('owing/made', (SLEEP_TEA, ('make', {'recipe': 'sleep_tea'}), END))):
+    state = play(*steps).get('state')
     assert state['counter']['beat'] == 'bryony_back_for_tea', state['counter']['beat']
     save('counter/fixtures/' + name, state)
 eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)

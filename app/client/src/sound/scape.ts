@@ -4,7 +4,8 @@
 import { currentPrefs, PREFS_EVENT, type Prefs } from '../shell/prefs';
 import type { Hearing, StateStack } from '../shell/stack';
 import { fetchBytes, Mixer, type FetchBytes, type Later } from './engine';
-import { crossing, FADE_S, fadeFor, levels, THRESHOLD, VOLUME_DB } from './mix';
+import { CUE_EVENT } from './cue';
+import { crossing, CUE_SHOTS, FADE_S, fadeFor, levels, THRESHOLD, VOLUME_DB } from './mix';
 
 export interface SoundPorts {
   context(): AudioContext;
@@ -49,6 +50,10 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
   });
   // No prompt and no autoplay: sound is on by default and simply begins with the player's first tap or key.
   doc.addEventListener('visibilitychange', () => apply());
+  doc.addEventListener(CUE_EVENT, (event) => {
+    const shot = CUE_SHOTS[(event as CustomEvent<string>).detail];
+    if (shot !== undefined && mixer !== null && prefs.sound === 'on' && !doc.hidden) void mixer.play(shot.sound, shot.db);
+  });
   stack.onHearing((next) => {
     const shot = crossing(hearing.place, next.place);
     const fade = fadeFor(hearing.place);

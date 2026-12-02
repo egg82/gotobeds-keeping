@@ -6,7 +6,8 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 `"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
 absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`), and `"assessor": {...}` and
 `"saltcote": {...}`, `"figure": {...}`, `"idle": {...}` and `"endings": {...}`, each None when absent (formats in
-`assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py` and `model_endings.py`), `"shelves": {...}`, empty when absent (format in `shelves.py`), and `"achievements": [...]`, empty when absent (`achievements.py`). Each entry kind also has its own
+`assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py` and `model_endings.py`), `"shelves": {...}`, empty when absent (format in `shelves.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
+how a visit ended, None when absent (`parse_visits.py`). Each entry kind also has its own
 parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -50,16 +51,18 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
             arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
-  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn",
-             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat at this span; you: the
+  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
+             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's
+             sound ("door") at this span; you: the
              span refers to the player, and says `text` until the player has earned their name ("address") or has a
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
-visit:      {"id", "villager", "kind", "source", ...}
+visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded": line id}
+            (at least 1; the line showing the visitor go, by how the visit ended), ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
-                                                         "promised"?: line id, "works"?: ring id,
+                                                         "promised"?: [line id, ...] (at least 1), "works"?: ring id,
                                                          "releases"?: releasing case id,
                                                          "forgets"?: forgetting case id,
                                                          "asker"?: villager id | "shop",
@@ -71,7 +74,7 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     from stock, when `line` is said; works: the serve leaves it owed a threading of
                                     that ring at night, when `line` is said; releases: the serve leaves it owed
                                     that releasing at night, when `line` is said; forgets: the serve leaves it owed that
-                                    forgetting at night, when `line` is said; promised: said at that serve; asker:
+                                    forgetting at night, when `line` is said; promised: said in order at that serve; asker:
                                     who asked outright for that keeping, "shop" being the shopkeeper themself;
                                     lets_go: the visit's villager lets go of that keeping when the visit concludes
                                     (at the hand-over, beside hands_over, or as a forgetting burns, beside forgets; never beside other night
@@ -114,6 +117,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
              "offers_wait"?: feast or event id (the scene offers waiting for it),
              "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
+             "leaves"?: line id (showing the cast go, said as the scene leaves the counter),
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
@@ -134,7 +138,7 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
 nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
-each pick's lines, then each reply's line and promised line. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
+each pick's lines, then each reply's line, promised lines and terms' lines, then the leaves' lines. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
 playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
 `7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
 text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by
@@ -146,7 +150,8 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Riding, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
+from .model import Line, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
+from .model_days import Days, PlayedDay, Riding, Scene, Unplaced
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote

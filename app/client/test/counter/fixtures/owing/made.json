@@ -1,6 +1,6 @@
 {
- "save_id": 20,
- "commands": 4,
+ "save_id": 198,
+ "commands": 3,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -16,7 +16,7 @@
  "weather": "fog",
  "slot": "afternoon",
  "slot_closed": false,
- "hours_left": 2,
+ "hours_left": 4,
  "counter": {
   "beat": "bryony_back_for_tea",
   "kind": "scene",

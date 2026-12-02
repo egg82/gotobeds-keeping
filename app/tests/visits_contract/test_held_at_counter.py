@@ -1,7 +1,8 @@
 """A beat at the counter stays there until it goes: a command that makes a beat passed over earlier in the slot come now
 brings that beat after the one at the counter, never in its place, so nothing comes to the counter twice
 (docs/decisions.md, "A beat at the counter stays until it goes"). Here `s_two` comes only once `d_three` is cured, which
-happens when its owed tea is handed over from the ledger."""
+happens when its owed tea is handed over from the ledger. The scenes' cast is `nell`, not d_three's villager `wilf`, so
+handing the tea over ends no scene (`counter/hand_over.py`), except where a test casts `wilf` as the one waiting."""
 from dataclasses import replace
 from typing import Any
 
@@ -13,9 +14,12 @@ from tests.visits_contract import stocked as s
 CURED = Serve("d_three", "c1", "r1")  # cured_a: owes tea, nine held
 
 
-def held_world(morning: list[str]) -> World:
+def held_world(morning: list[str], waiting: str | None = None) -> World:
+    """`morning`'s beats, `s_two` coming once d_three is cured; the scene `waiting`, if any, is `wilf` waiting for the tea."""
     data: dict[str, Any] = s.content_data([(1, b.day_of(morning))])
+    data["villagers"].append({"id": "nell", "name": "Nell", "role": "patron", "source": "draft"})
     for scene in data["scenes"]:
+        scene["cast"] = ["wilf"] if scene["id"] == waiting else ["nell"]
         if scene["id"] == "s_two":
             scene["when"] = {"beat": "d_three", "is": ["cured_a"]}
     return World(b.calendar(), content_from_data(data), b.cases())
@@ -37,6 +41,16 @@ def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_afte
     handed = apply(served, HandOver("d_three"), w)
     assert counter(handed, w) == "s_one"
     assert at_counter(handed, w) == ["s_one", "s_two", "t_one"]
+
+
+def test_a_hand_over_that_ends_the_scene_waiting_for_it_still_brings_the_beat_it_cures_next() -> None:
+    w = held_world(["d_three", "s_two", "s_one", "t_one"], waiting="s_one")
+    served = apply(b.start(w), CURED, w)
+    assert counter(served, w) == "s_one"
+    handed = apply(served, HandOver("d_three"), w)
+    assert handed.results.count(("s_one", "seen")) == 1
+    assert counter(handed, w) == "s_two"
+    assert at_counter(handed, w) == ["s_two", "t_one"]
 
 
 def test_a_visit_at_the_counter_stays_too_and_trading_with_it_brings_the_next() -> None:

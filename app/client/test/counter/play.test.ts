@@ -28,10 +28,10 @@ const played = await play(bryony, 'serve', { visit: 'bryony_gran_tired', conditi
 assert.deepEqual(sent.calls, [`POST /api/saves/${bryony.saveId}/commands {"after":0,"kind":"serve","payload":{"visit":"bryony_gran_tired","condition":"gran_tired","remedy":"tonic"}}`]);
 assert.equal(played.kind, 'moved');
 if (played.kind === 'moved') {
-  assert.equal(played.counter.visit, null, 'the morning holds only Bryony');
+  assert.equal(played.counter.visit?.beat, 'sleep_tea_label', "Ebba's label comes straight after Bryony");
   assert.equal(played.counter.commands, (servedTonic as CommandResult).state.commands);
-  assert.deepEqual(played.replies.map((r) => r.line.id), ['bryony_takes_tonic']);
-  assert.equal(played.replies[0]?.people[0]?.id, 'bryony');
+  assert.deepEqual(played.replies.map((r) => r.line.id), ['bryony_takes_tonic', 'bryony_goes_served']);
+  assert.deepEqual(played.replies.map((r) => r.people[0]?.id), ['bryony', 'bryony'], 'her exit is drawn with her');
 }
 
 // A command sent after another has landed names the newer log length.

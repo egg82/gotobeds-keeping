@@ -128,6 +128,14 @@ the slot in the same command, and the offer says so before it is sent (`ends_slo
 morning" and opens the end-of-slot sheet with the end-slot preview taken after the hour is spent (`idle.ends`), so what
 ending lets go is shown by the one preview, not a second (design sessions on #112 and #214).
 
+The wait's label says what you do and where: "Watch the street for an hour", "Sit by the stove for an hour", "Stand in
+the doorway for an hour", "Mind the shop for an hour" (owner, on #343; this replaces a label that named no place). Every
+vignette has a `place` (`window`, `stove`, `door` or `shop`), and a vignette that fits none is dropped. The season bag is
+a fixed draw, so the offer carries the place of the vignette the wait will draw (`idle.place`), and the page's label
+keys on that field. "Sit out the morning" stays as worded. A wait never follows a conversation as the only thing
+offered: a visit ends on its exit, and the room's tools stay where the eye goes ("Every visit ends with the visitor
+going").
+
 - **Rejected:** a sit that leaves the slot at 0 hours for the player to end. A button that leaves you at 0 hours to tap
   again is friction with no decision in it.
 
@@ -232,7 +240,10 @@ something the player does while one beat is at the counter can make an earlier o
 morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352).
+came round again once it went (#352). When the same command also lets the beat at the counter go (handing over a
+remedy ends the scene of its villager waiting for it), the beats it brought come next. So a beat that a command brings
+is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
+when a later beat goes stays behind for the rest of the slot.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
@@ -270,8 +281,9 @@ A solver checks every case: it has few winning answers, no shortcut, and the ans
 player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
-before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) is day one's afternoon,
-placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
+before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
+Bryony's visit that morning, so the mortar is the next thing lit and no wait is offered while Ebba's label is at the
+counter (a wait is offered only with nobody there: "Waiting is a vignette"). It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
@@ -1279,6 +1291,46 @@ with the coat she never confessed about.
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
 
+## Every visit ends with the visitor going
+
+A visit never ends with the visitor vanishing and the empty counter in their place (owner, on #343). Whichever way it
+ends while the visitor is in the shop, the last thing on screen is their last word, then their exit: one line showing
+them go, then the door's sound as they go, then the counter settles on "No one is at the counter", which is the resting
+state after an exit and never instead of one. The exit is content keyed on how the visit ended, the visit's `leaves`:
+`served` (a serve that concludes it, or a hand-over), `owed` (a counter remedy they will come back for), `promised` (night
+work), `left` (let go, by "Not now" or by ending the slot over them), `declined` or `traded`. An exit for an ending that
+leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
+day it is promised by. The server picks it from the save's result and ledger, never from
+words, and says it after the path's own lines whenever a command takes the visitor off the counter
+(`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it. A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
+the page never reads "she is back on the step" after she has gone. A visit whose villager stays on into a scene (Wilf,
+traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
+`leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
+
+A visit with no exit of its own for an ending says one of the shared exits for it (`content/data/counter/exits.json`), in the
+shop's voice. Its spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
+written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
+neighbouring visits differ and the same visit always says the same one: over a sim year no shared exit is said more
+than about six times. The content check holds the rule (`content/exits/checks.py`): every ending but a trade has a
+shared exit, a visit's own exits are for endings it can reach, every trade has an exit of its own or a scene after it
+that carries one, and every exit line has the door's cue.
+
+The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
+line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
+
+Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
+Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
+telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
+coming back for it once it is made. Then she goes. A reply's `promised` is a list for this.
+
+- **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
+  one: a visit is seen once, on one path, so its exit is never read twice.
+- **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
+  year; two or three per ending, picked by the visit, keep any one to a handful.
+- **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
+
 ## A releasing is paid in the morning it sleeps through
 
 A releasing (unthreading a keeping) takes the whole night, like a threading, and costs the next morning: the
@@ -1771,6 +1823,24 @@ README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 
+## One start press, and motion that comes to rest
+
+A new game has one start press: "Open the shop" on the front page (the owner's direction, 2026-12-01, via the design
+session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
+rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
+player signs.
+The fog covers the title moment on the front page only. Behind the opening's book and lines it stands still, and nothing
+there changes from line to line.
+Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
+and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
+`app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
+layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
+and the name then shows clear at once.
+
+- **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
+  its drop shadow as a second button.
+- **Rejected:** fog that drifts forever. Even moved by `transform` alone, a full-width layer is composited every frame.
+
 ## Sound is presentation
 
 The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
@@ -1810,6 +1880,11 @@ it is true in every state it can fire in.
 
 - **Rejected:** runtime generation. It would bring prompts, rates, fallbacks and a cost budget into a game whose
   lines can all be known in advance.
+
+A line never states an hour, a day or a count that a data field owns (owner, on #343): the recipe label said "steeped
+for an hour" while the card said two, because a recipe's hours fall with each making. Where a line truly needs such a
+figure, its data carries a placeholder field filled from the same function the card uses (no line needs one yet). Lines are
+read for this by a writer, never checked by a pattern over words ("two pats of butter" is not a number to fill).
 
 ## Lines carry the scene in full sentences, and every name is introduced
 
