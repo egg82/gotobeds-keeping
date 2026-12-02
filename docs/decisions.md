@@ -707,9 +707,11 @@ fair, her ring still on its peg; every other result of that ask leaves her as th
 keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
 any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
 for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
-prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
-her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
-walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
+prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, her boy still
+walking, then Lettice herself walking in her sleep. Helping her boy (asleep on the tea, or home from the reeds since she
+followed him) brings her trust to close on top of her confession, and her cups then finish her way, so those two fates
+come only when her way is unstarted: she comes in that morning for her boy alone (design ruling on #389).
+Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
@@ -937,11 +939,9 @@ route on file with the back room never opened. A route may renew each ring only 
 (`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
 so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
-CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
-the rules rule each one out: Lettice's two boy scenes in Spread thin (#389), since her started way and the boy's result
-make her trust close by day 35, so her cups scene finishes her way. The list may only shrink: a held scene that comes
-fails too.
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
