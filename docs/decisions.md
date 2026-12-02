@@ -157,8 +157,10 @@ event and a line) as the scene is seen. Its wall note says the line in the shop'
 for the eels." over "The carter comes on Tuesday."). A want is shown, never owed: it holds no slot (`slot_done` ignores it), never
 lapses and moves no trust. It clears when a make of its recipe is committed, whatever the make comes to, or when the
 player turns it down from its note ("Turn it down", the same action as on a commission's note). Wilf's salt jar puts
-one up, so the empty jar is never the last thing said: Wilf goes, the want is on the wall, and the wait for the cart is
-the next thing on the counter (`engine/counter/wants.py`).
+one up, so the empty jar is never the last thing said: Wilf takes his salve first, in his own line, so the trade reads
+as done; the jar says the eels will wait for the carter; Wilf goes with the eels tipped into the tub; the want is on the
+wall, and the wait for the cart is the next thing on the counter (`engine/counter/wants.py`). Josiah's salt arrives as
+Ebba's standing order, so nothing keys on the want.
 
 - **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
   an hour passing, so the front room's hourly sit is gone, and its vignette plays as the slot closes.
