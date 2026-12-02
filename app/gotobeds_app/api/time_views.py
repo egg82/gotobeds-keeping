@@ -33,13 +33,10 @@ class WaitablesView(BaseModel):
 
 def passing(before: engine.State, command: engine.Command, world: engine.World) -> tuple[list[DayView], list[LineView]]:
     """The days a command passes and the shop's line on them, from the preview it takes its result from: a `wait_for`'s
-    days, or the days an `end_slot` skips and an arc's line, or the same for a `wait` that spends the slot's last hour and
-    so ends it; nothing for any other command or an end of slot with no skip."""
+    days, or the days an `end_slot` skips and an arc's line; nothing for any other command or an end of slot with no skip."""
     if isinstance(command, engine.WaitFor):
         return [day_view(d) for d in engine.preview_wait(before, world, command.target).days], []
-    if isinstance(command, engine.Wait):
-        preview = engine.sit_end(before, world, command.hours)
-    elif isinstance(command, engine.EndSlot):
+    if isinstance(command, engine.EndSlot):
         preview = engine.preview_end_slot(before, world)
     else:
         preview = None

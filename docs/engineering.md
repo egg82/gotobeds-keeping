@@ -210,7 +210,8 @@ nodes are slower than a desktop, so scale by each node's factor: the same in-pro
 deployed image on that node, with the api's limits, against the desktop.
 
 Measured 2026-12-01 on a shared Ryzen 7 7800X3D, 40 samples per case, milliseconds, each cell the slowest of the three
-kinds, the longest simulator log first (the sitter at seed 40, 320 commands by day 284; seeds 1 to 3 give 144 to 206;
+kinds, the longest simulator log first (then a player who sat an hour in every slot, at seed 40, 320 commands by day
+284; with that sit gone the longest is the random player's at seed 1, 247; seeds 1 to 3 give 144 to 206;
 no run of seeds 1 to 40 plays more than nine commands after day 284, since the chapter skip passes empty days without a
 command):
 

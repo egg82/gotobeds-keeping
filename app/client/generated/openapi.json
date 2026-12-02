@@ -2895,6 +2895,10 @@
             },
             "type": "array",
             "title": "Passing"
+          },
+          "lets_go": {
+            "type": "boolean",
+            "title": "Lets Go"
           }
         },
         "type": "object",
@@ -2907,7 +2911,8 @@
           "gives_way",
           "skipped",
           "skip_line",
-          "passing"
+          "passing",
+          "lets_go"
         ],
         "title": "EndSlotPreviewView",
         "description": "What an `end_slot` command would do, exactly."
@@ -3435,47 +3440,6 @@
         ],
         "title": "HoldingView",
         "description": "What the shop holds of one thing a trade moves, now and once the trade is taken."
-      },
-      "IdleView": {
-        "properties": {
-          "hours": {
-            "type": "integer",
-            "title": "Hours"
-          },
-          "ends_slot": {
-            "type": "boolean",
-            "title": "Ends Slot"
-          },
-          "ends": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EndSlotPreviewView"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "place": {
-            "type": "string",
-            "enum": [
-              "window",
-              "stove",
-              "door",
-              "shop"
-            ],
-            "title": "Place"
-          }
-        },
-        "type": "object",
-        "required": [
-          "hours",
-          "ends_slot",
-          "ends",
-          "place"
-        ],
-        "title": "IdleView",
-        "description": "The `wait` offered to sit in the front room, with what it does to the slot before it is sent."
       },
       "IngredientPageView": {
         "properties": {
@@ -4211,7 +4175,7 @@
           "preview"
         ],
         "title": "OfferedWaitView",
-        "description": "A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do."
+        "description": "The wait the settled counter offers: the event, by name, and what waiting for it would do."
       },
       "OpeningView": {
         "properties": {
@@ -5533,20 +5497,24 @@
               }
             ]
           },
-          "offered_wait": {
+          "slot_done": {
+            "type": "boolean",
+            "title": "Slot Done"
+          },
+          "closing": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/OfferedWaitView"
+                "$ref": "#/components/schemas/LineView"
               },
               {
                 "type": "null"
               }
             ]
           },
-          "idle": {
+          "offered_wait": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/IdleView"
+                "$ref": "#/components/schemas/OfferedWaitView"
               },
               {
                 "type": "null"
@@ -5595,8 +5563,9 @@
           "assessor",
           "you",
           "opening",
+          "slot_done",
+          "closing",
           "offered_wait",
-          "idle",
           "shelves"
         ],
         "title": "StateView"

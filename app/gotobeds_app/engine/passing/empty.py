@@ -1,7 +1,7 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
-is coming to the counter and the player could do nothing in it: no recipe `Make` would accept that makes something (a
-kept input makes nothing, `make.stopped`, so it never holds a slot), no owed remedy held to
-hand over, no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
+is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
+accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
+no owed remedy held to hand over, no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
 day or for one that comes with a calendar event).
 
@@ -12,6 +12,7 @@ anything on the ledger (while anything is open the game never passes a day; a wa
 ending is fixed the ledger is frozen and stops nothing (`endings/after.py`)."""
 
 from ..back_room.call import call_work
+from ..content import Recipe
 from ..back_room.forgetting import forget_work
 from ..back_room.night import night_work
 from ..back_room.release import release_work
@@ -21,8 +22,24 @@ from ..endings.after import frozen
 from ..make import makeable, stopped
 from ..state import State
 from ..counter.order import counter
+from ..supply.schedule import CERTAIN_DAYS, placed_on
 from ..supply.source import stops
 from ..world import World
+
+
+def owed_make(state: State, world: World, recipe: Recipe) -> bool:
+    """Making `recipe` serves something open: it makes something (no kept input) and its remedy is owed, either by more
+    commissions on the ledger than the shop holds of it, or to a trade the calendar shows coming for certain (placed today
+    or in the `CERTAIN_DAYS` after, its `when` holding, not yet gone) that takes it while the shop holds nothing it takes."""
+    if stopped(world, recipe):
+        return False
+    remedy = recipe.makes
+    if sum(o.owes == remedy for o in state.ledger) > state.held(remedy):
+        return True
+    gone = {b for b, _ in state.results} | set(state.passed)
+    return any(remedy in v.wants and not any(state.held(x) for x in v.wants)
+               for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
+               if v.kind == "trade" and v.id not in gone)
 
 
 def is_empty(state: State, world: World) -> bool:
@@ -30,7 +47,7 @@ def is_empty(state: State, world: World) -> bool:
         return False
     if any((o.owes is not None and state.held(o.owes) > 0) or not o.promised for o in state.ledger):
         return False
-    if any(not stopped(world, r) for r in makeable(state, world)) or stops(state, world):
+    if any(owed_make(state, world, r) for r in makeable(state, world)) or stops(state, world):
         return False
     work = (*night_work(state, world), *renewals(state, world), *release_work(state, world), *call_work(state, world),
             *forget_work(state, world))

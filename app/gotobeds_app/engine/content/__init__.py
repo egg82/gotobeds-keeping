@@ -115,7 +115,6 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       `when`; or a list of these (at least 1), holding only while every one does, each reported at
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
-             "offers_wait"?: feast or event id (the scene offers waiting for it),
              "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
              "leaves"?: line id (showing the cast go, said as the scene leaves the counter),
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day)}

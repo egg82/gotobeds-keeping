@@ -37,13 +37,12 @@ def test_serving_gives_the_reply_and_wilfs_trade_comes_that_night(make_client: M
     body = served.json()
     assert [ln["id"] for ln in body["said"]] == ["bryony_takes_tonic", "bryony_goes_served"] and body["meets"] == "request"
     assert body["state"]["counter"]["beat"] == "sleep_tea_label"
-    send(client, save_id, 1, "end_slot", {})
-    counter = send(client, save_id, 2, "end_slot", {}).json()["state"]["counter"]
+    counter = send(client, save_id, 1, "end_slot", {}).json()["state"]["counter"]  # nothing is owed, so the afternoon passes
     assert (counter["beat"], counter["kind"], counter["case"], counter["guided"]) == ("wilf_eels", "trade", None, None)
     trade = counter["trade"]
     assert [o["id"] for o in trade["offers"]] == ["cold_eel"] and [w["id"] for w in trade["wants"]] == ["reed_salve"]
     assert trade["hours"] == 1 and trade["offers"][0]["name"] and "icon" in trade["offers"][0]
-    traded = send(client, save_id, 3, "trade", {"visit": "wilf_eels"}).json()
+    traded = send(client, save_id, 2, "trade", {"visit": "wilf_eels"}).json()
     assert traded["said"] == [] and traded["meets"] is None and traded["state"]["counter"]["beat"] == "salt_jar_empty"
 
 

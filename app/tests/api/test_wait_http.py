@@ -1,13 +1,11 @@
 """Days, closed slots and the wait over HTTP: the state view carries the day's calendar facts, the preview is read-only,
-and a committed wait passes exactly the days the preview named. Also the front room: the last-hour sit ends the slot as
-its preview says, and `find_clue` records a shelf's clue."""
+and a committed wait passes exactly the days the preview named. Also the front room: a done slot closes on its vignette
+and ending it lands where its preview says, and `find_clue` records a shelf's clue."""
 from collections.abc import Callable
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.services import shipped
 from tests.api.seeded import seed
 from tests.api.test_make_http import Save
 
@@ -79,59 +77,23 @@ def test_the_nine_nights_are_open_nights_in_year_one(make_client: Maker):
     assert save.send("wait", {"hours": 1}).status_code == 200
 
 
-def _place_of(line: str) -> str:
-    idle = shipped().content.idle
-    assert idle is not None
-    return next(v.place for v in idle.vignettes if v.line == line)
-
-
-def test_a_front_room_wait_is_offered_with_the_counter_empty_and_says_its_vignette(make_client: Maker):
+def test_a_done_slot_closes_on_its_vignette_and_ending_it_lands_where_its_preview_says(make_client: Maker):
     client, save_id = start(make_client)
     first = client.get(f"/api/saves/{save_id}/state").json()
-    assert first["counter"] is not None and first["idle"] is None, "nobody sits by the window while Bryony waits"
-    label = send(client, save_id, 0, "next", {}).json()["state"]
-    assert label["counter"]["beat"] == "sleep_tea_label" and label["idle"] is None, "nor while Ebba's label is read"
-    empty = send(client, save_id, 1, "next", {}).json()["state"]
-    assert empty["counter"] is None and {**empty["idle"], "place": None} == {
-        "hours": engine.IDLE_HOURS, "ends_slot": False, "ends": None, "place": None}
-    waited = send(client, save_id, 2, "wait", {"hours": empty["idle"]["hours"]}).json()
-    assert waited["state"]["hours_left"] == empty["hours_left"] - engine.IDLE_HOURS and waited["passed"] == []
-    [line] = waited["said"]
+    assert (first["slot_done"], first["closing"]) == (False, None), "a slot is never done while Bryony waits"
+    assert client.get(f"/api/saves/{save_id}/end-slot-preview").json()["lets_go"] is True, "ending it lets her go"
+    served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
+    label = served.json()["state"]
+    assert label["counter"]["beat"] == "sleep_tea_label" and label["slot_done"] is False, "nor while Ebba's label is read"
+    done = send(client, save_id, 1, "next", {}).json()["state"]
+    assert (done["counter"], done["ledger"], done["slot_done"], done["offered_wait"]) == (None, [], True, None)
+    line = done["closing"]
     assert line["speaker"]["kind"] == "shop" and line["id"].startswith("idle_")
-    assert empty["idle"]["place"] == _place_of(line["id"]), "the offer names the place of the vignette the wait draws"
-
-def at_the_last_hour(make_client: Maker) -> Save:
-    save = Save(make_client)
-    app = save.client.app
-    assert isinstance(app, FastAPI)
-    world = app.state.services.world
-
-    def step(s: engine.State) -> engine.Command | None:
-        if engine.counter(s, world) is not None:
-            return engine.Next()
-        return engine.Wait(s.hours_left - 1) if s.hours_left > engine.IDLE_HOURS else None
-
-    seed(save, step)
-    save.log = save.state()["commands"]
-    return save
-
-
-def test_the_last_hour_sit_is_offered_as_ending_the_slot_and_ends_it_as_its_preview_says(make_client: Maker):
-    save = at_the_last_hour(make_client)
-    before = save.state()
-    shown = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
-    assert shown["hours_unspent"] == engine.IDLE_HOURS and before["hours_left"] == engine.IDLE_HOURS
-    assert before["idle"] == {"hours": engine.IDLE_HOURS, "ends_slot": True, "ends": {**shown, "hours_unspent": 0},
-                              "place": before["idle"]["place"]}, "the sit's preview is the end-slot preview, with the hour spent"
-    sat = save.send("wait", {"hours": engine.IDLE_HOURS})
-    assert sat.status_code == 200
-    after = sat.json()["state"]
-    assert (after["slot"], after["day"]) == (shown["next_slot"], shown["arrives"]["day"])
-    assert after["hours_left"] > 0 and after["slot"] != before["slot"]
-    assert sat.json()["passed"] == shown["skipped"]
-    [line] = sat.json()["said"]
-    assert line["id"].startswith("idle_"), "the vignette it drew is still said"
-    assert before["idle"]["place"] == _place_of(line["id"])
+    shown = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
+    assert shown["lets_go"] is False, "nothing to lose, so the page ends it without asking"
+    ended = send(client, save_id, 2, "end_slot", {}).json()
+    assert (ended["state"]["slot"], ended["state"]["day"]) == (shown["next_slot"], shown["arrives"]["day"])
+    assert ended["said"] == [] and ended["passed"] == shown["skipped"], "the vignette was the slot's last line, not said again"
 
 
 def test_find_clue_records_the_clue_once_and_refuses_what_has_none(make_client: Maker):

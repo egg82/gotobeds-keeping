@@ -31,8 +31,7 @@ def test_making_spends_its_hours_takes_its_inputs_and_adds_one_remedy() -> None:
 
 def test_a_kept_input_makes_nothing_keeps_the_kept_input_and_still_uses_the_rest() -> None:
     w = s.world(QUIET)
-    before = apply(new_game(1, w), WaitFor("tue"), w)
-    assert before.day == 2
+    before = b.place(w, 2, "morning")  # pickle is known: making it ahead holds no slot, so the day is placed, not reached
     after = apply(before, Make("pickle"), w)
     assert after.stock == (("eel", 1), ("salt", 2), ("tea", 9))
     assert after.held("brine") == 0
