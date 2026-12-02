@@ -20,8 +20,7 @@
         "do": "Seal the bottle.",
         "why": "Nothing is spent until now. Sealing it is the calling back, and it costs the night and years off your life, as a keeping does."}
      ],
-     "walk": ["The water called the browband up, and the honey on top made the call gentle.",
-              "Honey at the bottom would have done nothing: there was no call beneath it yet."]
+     "done": "Your first bottle is sealed, and Wat's browband is called."
    }},
   {"ring": "moss", "source": "draft", "id": "hob_moss", "layers": 3, "outcome": "moss_called",
    "items": [
@@ -39,8 +38,7 @@
         "do": "Put the sundew in first, at the bottom.",
         "why": "Moss went into the fen past the third post, and the taken in the fen answer only with sundew beneath. Any call you lay over it will reach that far."}
      ],
-     "walk": ["The sundew at the bottom let the call reach past the third post, where Moss was standing.",
-              "Without the sundew under it, the ditch water would have called into the fen and nothing would have answered."]
+     "done": "The bottle is sealed, and Hob's dog Moss is called."
    }},
   {"ring": "wedding_ring", "source": "draft", "id": "ivy_ring", "layers": 3, "outcome": "ring_called",
    "items": [
@@ -63,8 +61,7 @@
         "do": "Put the braid of Ivy's hair in over the water.",
         "why": "A calling back works only on what the asker loves. The braid narrows the call beneath it to Ivy's ring, so nothing else comes up with it."}
      ],
-     "walk": ["The braid over the water narrowed the call to Ivy's ring, and the honey made it come gentle.",
-              "Without the braid, everything the landing stage ever took would have come up with the ring."]
+     "done": "The bottle is sealed, and Ivy's ring is called."
    }},
   {"ring": "church_bell", "source": "draft", "id": "amos_bell", "layers": 3, "outcome": "bell_called",
    "items": [
@@ -86,8 +83,7 @@
         "do": "Put the piece of mirror in over the water.",
         "why": "A mirror turns back anything living in the call beneath it. The eels are alive, so they stay in the mud and the bell comes up alone."}
      ],
-     "walk": ["The mirror over the mere water turned the eels back, and the honey made the bell come gentle.",
-              "Without the mirror, every eel in the mud below the tower would have come up with the bell."]
+     "done": "The bottle is sealed, and Amos's bell is called."
    }},
   {"ring": "shawl", "source": "draft", "id": "josiah_shawl", "layers": 4, "outcome": "shawl_called",
    "items": [

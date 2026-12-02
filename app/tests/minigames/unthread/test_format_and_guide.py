@@ -33,7 +33,7 @@ CHARMS = first_data()["charms"]
     (("charms",), [*CHARMS, charm("lead", "lead")], "charms", "duplicate_id"),
     (("guide", "steps", 0, "act", "charm"), "nope", "guide.steps[0].act.charm", "unknown_id"),
     (("guide", "steps", 0, "act", "kind"), "place", "guide.steps[0].act.kind", "bad_value"),
-    (("guide", "walk"), [], "guide.walk", "too_few"),
+    (("guide", "done"), "", "guide.done", "bad_type"),
 ])
 def test_bad_data_is_refused_where_it_is(path: tuple[Any, ...], value: object, where: str, reason: str) -> None:
     data = first_data()

@@ -10,7 +10,7 @@ import { caseOf } from '../../src/diagnosis/visit';
 import { complete, EMPTY_PLAN, pencil, pickCondition, pickRemedy, readingOf, type Plan } from '../../src/diagnosis/reading';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import { drawSurface } from '../../src/diagnosis/draw/surface';
-import { FakeDocument, type FakeElement } from '../dom';
+import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
 import walkScene from '../counter/fixtures/walk_scene.json';
 import served from './fixtures/case_bryony.json';
 
@@ -67,7 +67,7 @@ assert.deepEqual(allowedNow(uiFor(plan, false, true)), [], 'once committed nothi
 // Committed, the surface ends on the one line and the one control that goes back: nothing else acts, and nothing restates the steps.
 const doc = new FakeDocument();
 const left: string[] = [];
-const ended = drawSurface(doc as unknown as Document, uiFor(plan, false, true), visit, script, true, { back: () => left.push('back'), done: () => left.push('done') }) as unknown as FakeElement;
+const ended = asFake(drawSurface(asDoc(doc), uiFor(plan, false, true), visit, script, true, { back: () => left.push('back'), done: () => left.push('done') }));
 const buttons = ended.all().filter((e) => e.tag === 'button' && e.attrs['aria-disabled'] === undefined);
 assert.deepEqual(buttons.map((b) => b.text), ['Back to the counter'], 'one control, and it is the way back');
 buttons[0]!.click();

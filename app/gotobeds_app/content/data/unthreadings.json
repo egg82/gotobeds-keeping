@@ -65,10 +65,7 @@
             "why": "The cord closed up, so the feather sits beside the taper now. Unthreading does it for real, and you sleep through tomorrow morning."
           }
         ],
-        "walk": [
-          "With the lead off, the feather sat beside the taper and freed her nights.",
-          "The grass woke beside the ribbon and rooted Maud, so the rings still hold her and her days."
-        ]
+        "done": "Maud's nights are free, and that is the first unthreading you have done."
       }
     },
     {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},

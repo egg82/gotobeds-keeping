@@ -1,5 +1,6 @@
 // Beside the ring: the guide's words (or each charm's rule, on demand, once the guide has stepped back), the charms to
 // thread, and the goal as the ring reads it now.
+import { doneBox } from '../../backroom/done';
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { statusOf } from '../words';
@@ -23,24 +24,13 @@ function stepBox(doc: Document, ui: Ui): HTMLElement {
   return box;
 }
 
-/** After the tie: why the ring was threaded that way, and the one control that goes back to the room. */
-function walkBox(doc: Document, ui: Ui, back: () => void): HTMLElement {
-  const go = el(doc, 'button', 'obj target leave', 'Back to the back room');
-  go.type = 'button';
-  go.dataset['key'] = 'leave';
-  go.addEventListener('click', back);
-  const box = el(doc, 'div', 'th-guide walk', el(doc, 'ul', 'why', ...ui.table.walk.map((w) => el(doc, 'li', '', w))), go);
-  box.setAttribute('role', 'status');
-  return box;
-}
-
 function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const rules = ui.table.charms.map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
   return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
 }
 
 export function guideBox(doc: Document, ui: Ui, walking: boolean, back: () => void): HTMLElement {
-  if (walking) return walkBox(doc, ui, back);
+  if (walking) return doneBox(doc, ui.table.done, back);
   return ui.hand.guided ? stepBox(doc, ui) : rulesBox(doc, ui);
 }
 
