@@ -9,8 +9,10 @@ from gotobeds_app.minigames.forget import Case, case_from_data
 RULE = "r"
 
 
-def herb(ident: str, kind: str, **extra: Any) -> dict[str, Any]:
-    out: dict[str, Any] = {"id": ident, "short": ident.title(), "kind": kind, "rule": RULE, **extra}
+def herb(ident: str, kind: str, slot: int, **extra: Any) -> dict[str, Any]:
+    """A herb whose card sits in place `slot` of a grid three across, clear of its neighbours at both widths."""
+    at = {"x": (18, 50, 82)[slot % 3], "y": 4 + 10 * (slot // 3)}
+    out: dict[str, Any] = {"id": ident, "short": ident.title(), "kind": kind, "rule": RULE, "at": at, **extra}
     if kind != "moss":
         out.setdefault("memory", f"the {ident}")
     return out
@@ -22,7 +24,7 @@ def tie(a: str, b: str) -> dict[str, Any]:
 
 FIRST: dict[str, Any] = {
     "id": "first",
-    "herbs": [herb("wed", "moss"), herb("door", "reed"), herb("son", "myrtle", catches_from="door")],
+    "herbs": [herb("wed", "moss", 0), herb("door", "reed", 1), herb("son", "myrtle", 2, catches_from="door")],
     "ties": [tie("door", "son"), tie("door", "wed")],
     "burn": ["door"],
     "spare": ["son"],
@@ -42,9 +44,9 @@ FIRST: dict[str, Any] = {
 
 BUNDLE: dict[str, Any] = {
     "id": "bundle",
-    "herbs": [herb("wed", "moss"), herb("door", "reed"), herb("skate", "reed"), herb("knock", "reed"),
-              herb("son", "reed"), herb("dyke", "myrtle", catches_from="door", passes_to="coat"),
-              herb("coat", "myrtle", catches_from="dyke", passes_to="knock")],
+    "herbs": [herb("wed", "moss", 0), herb("door", "reed", 1), herb("skate", "reed", 2), herb("knock", "reed", 3),
+              herb("son", "reed", 4), herb("dyke", "myrtle", 5, catches_from="door", passes_to="coat"),
+              herb("coat", "myrtle", 7, catches_from="dyke", passes_to="knock")],
     "ties": [tie("wed", "door"), tie("wed", "knock"), tie("door", "skate"), tie("skate", "knock"), tie("door", "son"),
              tie("door", "dyke"), tie("son", "dyke"), tie("dyke", "coat"), tie("coat", "knock")],
     "burn": ["door", "knock"],

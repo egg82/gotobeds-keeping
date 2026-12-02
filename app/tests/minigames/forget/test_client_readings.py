@@ -22,7 +22,8 @@ def table_of(case: Case) -> dict[str, Any]:
     return {
         "id": t.id, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "walk": [],
         "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "kind": h.kind, "catches_from": h.catches_from,
-                   "passes_to": h.passes_to, "rule": h.rule} for h in t.herbs],
+                   "passes_to": h.passes_to, "rule": h.rule, "x": h.x, "y": h.y} for h in t.herbs],
+        "height": t.height,
         "ties": [{"id": i, "herbs": [a, b]} for i, a, b in t.ties],
     }
 

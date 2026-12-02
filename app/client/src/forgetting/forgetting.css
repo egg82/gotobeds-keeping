@@ -12,7 +12,7 @@
 .th.hearth .th-guide .price { color: var(--amb); opacity: 1; }
 
 /* The bundle: herbs at their places, the threads under them, a knot at each thread's middle. */
-.fg-bundle { position: relative; width: min(100%, 28em); height: calc(var(--rows) * 10em); margin: 0 auto calc(var(--u) * 2px); }
+.fg-bundle { position: relative; width: min(100%, 28em); height: calc(var(--height) * 1em); margin: 0 auto calc(var(--u) * 2px); }
 .fg-ties { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .fg-ties .tie { stroke: #050605; stroke-width: calc(var(--iu) * 2.5px); vector-effect: non-scaling-stroke; }
 .fg-ties .tie.fire { stroke: var(--amb); }

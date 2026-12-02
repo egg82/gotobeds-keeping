@@ -11,7 +11,7 @@ from gotobeds_app.content.forgettings import check_forgettings, forgettings_from
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import forget
 from tests.content_contract.build import GONE, calendar, content, data, put, write
-from tests.minigames.forget.sample import first_data
+from tests.minigames.forget.sample import first_data, herb
 from tests.sim_contract.lib import library
 
 
@@ -50,8 +50,7 @@ def test_each_problem_is_reported_where_it_is() -> None:
 
 
 def test_a_case_the_solver_fails_is_reported() -> None:
-    easy = {"id": "easy", "herbs": [{"id": "a", "short": "A", "kind": "reed", "memory": "a", "rule": "r"},
-                                    {"id": "b", "short": "B", "kind": "reed", "memory": "b", "rule": "r"}],
+    easy = {"id": "easy", "herbs": [herb("a", "reed", 0), herb("b", "reed", 1)],
             "ties": [{"id": "ab", "herbs": ["a", "b"]}], "burn": ["a"], "spare": [], "outcomes": {"done": "o"}}
     assert check_forgettings(content(data()), forgettings_from_data([easy])) == (
         Problem("forgettings.easy", "case_fails", ("shortcut_guess",)),)

@@ -8,7 +8,9 @@
    "kind": "moss",
    "catches_from": null,
    "passes_to": null,
-   "rule": "r"
+   "rule": "r",
+   "x": 18.0,
+   "y": 4.0
   },
   {
    "id": "door",
@@ -17,7 +19,9 @@
    "kind": "reed",
    "catches_from": null,
    "passes_to": null,
-   "rule": "r"
+   "rule": "r",
+   "x": 50.0,
+   "y": 4.0
   },
   {
    "id": "son",
@@ -26,9 +30,12 @@
    "kind": "myrtle",
    "catches_from": "door",
    "passes_to": null,
-   "rule": "r"
+   "rule": "r",
+   "x": 82.0,
+   "y": 4.0
   }
  ],
+ "height": 8.0,
  "ties": [
   {
    "id": "door_son",

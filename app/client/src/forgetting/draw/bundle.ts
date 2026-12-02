@@ -2,37 +2,24 @@
 // bound in black thread, never a ring, so it cannot read as a cord. Each herb sits in its pixel frame with its cut icon,
 // label and what the pencilled fire does to it, and its own Light and Wet; each tie has a knot to cut at its middle. A
 // herb the plan would burn is framed charred in amber, the lit one has real fire, the wetted one is darkened; a thread
-// the fire would cross is drawn amber, a cut one broken, and a myrtle's one way is an arrowhead on its thread. Herbs are
-// laid in data order, rows of `COLUMNS`, the rows staggered.
+// the fire would cross is drawn amber, a cut one broken, and a myrtle's one way is an arrowhead on its thread. Each herb
+// sits where the case puts it: `x` a percentage of the bundle's width, `y` in em from its top (minigames/forget/layout.py
+// checks that no thread runs through a card).
 import type { ForgettingView } from '../../api';
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { captionOf } from '../words';
 import { control, type Ui } from './control';
 
-const COLUMNS = 3;
 const ICON: Record<string, string> = { reed: 'reed_herb', myrtle: 'myrtle', moss: 'moss' };
 const SVG = 'http://www.w3.org/2000/svg';
 
 type Tie = ForgettingView['ties'][number];
 
-/** Where herb `i` of `n` sits, as percentages of the bundle's width and height: rows of up to `COLUMNS` (two for a
- * small bundle), each odd row shifted half a place so threads run between the herbs rather than through them. */
-export function placeOf(i: number, n: number): [number, number] {
-  const cols = columnsFor(n);
-  const row = Math.floor(i / cols);
-  const x = ((i % cols) + 0.5 + (row % 2) * 0.5) / (cols + 0.5);
-  const y = (row + 0.5) / Math.ceil(n / cols);
-  return [Number((x * 100).toFixed(2)), Number((y * 100).toFixed(2))];
-}
-
-function columnsFor(n: number): number {
-  return n <= 4 ? 2 : COLUMNS;
-}
-
+/** Where herb `id` sits, as percentages of the bundle's width and height (the threads' drawing space). */
 function at(ui: Ui, id: string): [number, number] {
-  const i = ui.table.herbs.findIndex((h) => h.id === id);
-  return placeOf(i, ui.table.herbs.length);
+  const h = ui.table.herbs.find((x) => x.id === id);
+  return [h?.x ?? 0, ((h?.y ?? 0) / ui.table.height) * 100];
 }
 
 /** The way fire may cross `tie` when a myrtle makes it one-way: [from, to], else null. */
@@ -113,16 +100,14 @@ function herb(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLEl
   if (h.kind !== 'moss') tools.push(tool(doc, ui, { kind: 'wet', herb: h.id }, plan.wet === h.id, 'Wet', h.short));
   const card = el(doc, 'div', `fg-herb${burns ? ' burns' : ''}`, pad,
     el(doc, 'span', 'cap', el(doc, 'b', '', h.short), caption), el(doc, 'span', 'fg-tools', ...tools));
-  const [x, y] = at(ui, h.id);
-  card.style.left = `${x}%`;
-  card.style.top = `${y}%`;
+  card.style.left = `${h.x}%`;
+  card.style.top = `${h.y}em`;
   return card;
 }
 
 export function drawBundle(doc: Document, ui: Ui): HTMLElement {
   const bundle = el(doc, 'div', 'fg-bundle', threads(doc, ui));
-  const rows = Math.ceil(ui.table.herbs.length / columnsFor(ui.table.herbs.length));
-  bundle.style.setProperty('--rows', String(rows));
+  bundle.style.setProperty('--height', String(ui.table.height));
   bundle.append(...ui.table.ties.map((t) => knot(doc, ui, t)), ...ui.table.herbs.map((h) => herb(doc, ui, h)));
   bundle.setAttribute('role', 'group');
   bundle.setAttribute('aria-label', 'The bundle');
