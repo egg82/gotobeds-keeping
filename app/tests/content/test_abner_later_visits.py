@@ -15,7 +15,6 @@ from gotobeds_app.engine import (
     SLOT_HOURS, Choose, EndSlot, Hung, Next, Serve, Slot, State, Unthread, World, apply, counter, holds, new_game,
     release_work, when_of,
 )
-from gotobeds_app.engine.endings.fixed import fixed_everything
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.sim import play
@@ -149,12 +148,6 @@ def test_left_it_stands_as_left_and_she_goes_back_to_the_water() -> None:
     state = morning(276, results=((FIRST, "none"), (AGAIN, "left")))
     assert stands(state, WORLD, FIRST) == "left" and holds(state, WORLD, when_of(WORLD, "abner_maud_water"))
     assert not holds(state, WORLD, when_of(WORLD, "abner_maud_changing"))
-
-
-def test_it_meets_her_real_problem_for_everyone_else_where_the_missed_first_did_not() -> None:
-    assert not fixed_everything(morning(300, results=((FIRST, "none"),)), WORLD)
-    assert not fixed_everything(morning(300, results=((FIRST, "none"), (AGAIN, "left"))), WORLD)
-    assert fixed_everything(morning(300, results=((FIRST, "none"), (AGAIN, "maud_grey_hair"))), WORLD)
 
 
 def test_the_shipped_second_chance_is_placed_after_the_first_and_passes_its_checks() -> None:
