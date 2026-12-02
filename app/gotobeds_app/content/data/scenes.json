@@ -104,6 +104,7 @@
   {"id": "echo_abner_maud_dropsy", "cast": ["abner"], "lines": ["echo_abner_passing", "echo_dropsy_no"], "when": {"beat": "abner_maud_dropsy", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_wat_kit_grow", "cast": ["wat"], "lines": ["echo_wat_window", "echo_kit_grow_no"], "when": {"beat": "wat_kit_grow", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_wat_teaches_calling", "cast": ["josiah"], "lines": ["echo_teaches_no"], "when": {"beat": "wat_teaches_calling", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_wat_teaches_again", "cast": ["josiah"], "lines": ["echo_teaches_again_no"], "when": {"beat": "wat_teaches_again", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_hob_moss", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_no"], "when": {"beat": "hob_moss", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_son_walks", "cast": ["lettice"], "lines": ["echo_lettice_breath", "echo_son_walks_no"], "when": {"beat": "lettice_son_walks", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_josiah_fog_cough", "cast": ["josiah"], "lines": ["echo_josiah_hoarse", "echo_fog_cough_no"], "when": {"beat": "josiah_fog_cough", "is": ["declined"]}, "source": "draft"},
