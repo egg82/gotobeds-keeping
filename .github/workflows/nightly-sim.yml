@@ -47,7 +47,7 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
-        run: echo 'level=error event=sim.violation seed=0 invariant=PLANT_report_job'; exit 1
+        run: python -m gotobeds_app.sim --floor
   reach:
     # How often each player policy's runs reach each ending (docs/decisions.md, "Every way and ending has two routes").
     runs-on: ubuntu-latest
