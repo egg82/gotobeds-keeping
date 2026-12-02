@@ -56,7 +56,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "tom_reeder_recalled",
@@ -72,7 +73,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_tom_never_ill",
@@ -103,7 +105,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_who_wants_it",
@@ -119,7 +122,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_counts_them",
@@ -150,7 +154,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": "bryony_tom_cough",
@@ -552,7 +557,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false

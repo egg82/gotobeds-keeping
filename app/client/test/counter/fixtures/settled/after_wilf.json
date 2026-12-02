@@ -77,7 +77,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     "come": false,
     "under": null,
@@ -458,7 +459,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false
@@ -491,7 +493,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   }
  ],
  "meets": null

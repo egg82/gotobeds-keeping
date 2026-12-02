@@ -62,7 +62,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_yawns",
@@ -93,7 +94,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_asks_again",
@@ -124,7 +126,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_gran_sharp",
@@ -155,7 +158,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": "bryony_gran_tired",
@@ -462,7 +466,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false

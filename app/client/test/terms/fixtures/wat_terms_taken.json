@@ -524,7 +524,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false
@@ -547,7 +548,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   },
   {
    "id": "exit_promised",
@@ -588,7 +590,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   }
  ],
  "meets": null

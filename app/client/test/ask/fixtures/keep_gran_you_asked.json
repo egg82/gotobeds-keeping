@@ -39,7 +39,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_not_finished",
@@ -55,7 +56,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": null,
@@ -580,7 +582,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false
@@ -603,7 +606,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   },
   {
    "id": "bryony_not_finished",
@@ -619,7 +623,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   }
  ],
  "meets": null

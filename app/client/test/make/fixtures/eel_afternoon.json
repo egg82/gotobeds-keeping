@@ -77,7 +77,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    },
    "come": true,
    "under": {
@@ -94,7 +95,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    },
    "event": "carter",
    "event_name": "The carter",
@@ -622,7 +624,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "found": false

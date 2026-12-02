@@ -41,7 +41,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_sedge_door",
@@ -57,7 +58,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_sedge_age",
@@ -73,7 +75,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "josiah_wants_bottles",
@@ -89,7 +92,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": null,
@@ -499,7 +503,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false
@@ -532,7 +537,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   }
  ],
  "meets": null

@@ -42,7 +42,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   ],
   "case": null,
@@ -493,7 +494,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "found": false

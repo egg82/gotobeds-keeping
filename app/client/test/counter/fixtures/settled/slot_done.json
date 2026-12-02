@@ -219,7 +219,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_turf",
+   "id": "idle_rush_ring",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -228,11 +228,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The stove wants feeding. You put a turf on. It smokes for a while before it catches.",
+     "text": "A girl sits on your step plaiting a rush into a ring. She leaves it there when she goes.",
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   },
   "offered_wait": null,
   "shelves": [
@@ -330,7 +331,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false
