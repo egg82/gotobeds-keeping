@@ -57,7 +57,7 @@ def plant(monkeypatch: pytest.MonkeyPatch, years: int = 0, hours: int = 0, refus
 
 def test_a_renewal_is_quiet_when_the_listing_comes_true() -> None:
     w = world()
-    after, found = attempt_thread(night_of(hung_and_clear(w), RING_DUE_DAY), Renew("r", RING), w)
+    after, found = attempt_thread(night_of(hung_and_clear(w), RING_DUE_DAY), Renew("r"), w)
     assert after is not None and found == []
 
 
@@ -66,7 +66,7 @@ def test_a_renewal_listing_that_does_not_come_true_goes_red(monkeypatch: pytest.
                                                             refused: str | None) -> None:
     plant(monkeypatch, years, hours, refused)
     w = world()
-    _, found = attempt_thread(night_of(hung_and_clear(w), RING_DUE_DAY), Renew("r", RING), w)
+    _, found = attempt_thread(night_of(hung_and_clear(w), RING_DUE_DAY), Renew("r"), w)
     assert [v.invariant for v in found] == ["night_work_shown"]
 
 
@@ -74,7 +74,7 @@ def test_a_refused_renewal_listed_as_open_goes_red(monkeypatch: pytest.MonkeyPat
     plant(monkeypatch, refused=None)
     w = world()
     morning = replace(night_of(hung_and_clear(w), RING_DUE_DAY), slot=hung_and_clear(w).slot)
-    _, found = attempt_thread(morning, Renew("r", RING), w)
+    _, found = attempt_thread(morning, Renew("r"), w)
     assert [v.invariant for v in found] == ["night_work_shown"]
 
 

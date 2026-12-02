@@ -11,9 +11,11 @@ import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, StayUp
 import { drawWall } from './wall';
 
 export interface RoomActions {
-  /** Lays the threading surface for one piece of night work or a slack ring's renewal, or the releasing surface for an
-   * owed releasing, the bottle surface for an owed calling back, or the hearth for an owed forgetting, over the room. */
-  openWork(work: WorkFacts | RenewFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void;
+  /** Lays the threading surface for one piece of night work, the releasing surface for an owed releasing, the bottle
+   * surface for an owed calling back, or the hearth for an owed forgetting, over the room. */
+  openWork(work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void;
+  /** Renews a slack ring on the wall: one tap, no threading. */
+  renew(renew: RenewFacts, control: HTMLElement): void;
   /** Stays up the night: another night's hours for tomorrow's morning. */
   stayUp(control: HTMLElement): void;
   openCalendar(): void;
@@ -30,7 +32,7 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   years.setAttribute('aria-label', `The workings so far: ${room.years}`);
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(winSlot(doc, counter), plaque(doc, counter), years,
-    drawWall(doc, room.rings, (renew, control) => actions.openWork(renew, control)), choices(doc, room.stayUp, actions));
+    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, room.stayUp, actions));
   return wall;
 }
 

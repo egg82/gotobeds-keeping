@@ -181,7 +181,7 @@ def at_michaelmas_night():
 
 s = at_michaelmas_night()
 save('backroom/fixtures/night_slack_kit', s.get('state'))
-save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit', charms=['tooth', 'bit', 'grass'])[1])
+save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit')[1])
 s = at_michaelmas_night()
 kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
 while s.get('state')['day'] < kit['holds_through']['day']:

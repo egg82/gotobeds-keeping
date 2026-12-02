@@ -11,16 +11,23 @@ import kitJson from './fixtures/kit_keeping.json';
 
 stubObserver();
 const table = kitJson as ThreadingView;
-const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', guided: true, title: 'Kit', who: 'Wat',
+const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat',
   due: 'Friday', price: 'Takes the night' };
 
+/** The same case with no guide: a keeping after the First plays unguided. */
+const unguided: ThreadingView = { ...table, guide: [] };
+
 function open(job: Job, ...replies: { status: number; body?: unknown }[]) {
+  return openOn(table, job, ...replies);
+}
+
+function openOn(on: ThreadingView, job: Job, ...replies: { status: number; body?: unknown }[]) {
   const doc = new FakeDocument();
   const root = new FakeElement('main', doc);
   const stack = new StateStack(asDom(root));
   const done: (Outcome | null)[] = [];
   const server = serve(...replies);
-  stack.push(new ThreadingState(stack, { saveId: 7, commands: 3, job, table }, (o) => done.push(o)));
+  stack.push(new ThreadingState(stack, { saveId: 7, commands: 3, job, table: on }, (o) => done.push(o)));
   return { doc, stack, done, server, layer: root.kids[0] as FakeElement };
 }
 const hasKey = (layer: FakeElement, key: string): boolean => layer.querySelector(`[data-key="${key}"]`) !== null;
@@ -79,7 +86,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 
 // Unguided: Escape leaves with nothing; a tapped charm keeps focus; the rules stay open across a redraw.
 {
-  const { doc, layer, stack, done, server } = open({ ...thread, guided: false });
+  const { doc, layer, stack, done, server } = openOn(unguided, thread);
   assert.ok(layer.querySelector('details.rules') !== null, 'unguided, the rules are on offer');
   layer.querySelector<FakeElement>('details.rules')!.open = true;
   tap(layer, '[data-key="charm-bit"]');
@@ -97,7 +104,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 
 // Unguided: an unfinished ring cannot be tied; a refusal shakes the control and keeps the ring; an answer ends the page.
 {
-  const { layer, stack, done, server } = open({ ...thread, guided: false }, { status: 422, body: { error: 'x' } },
+  const { layer, stack, done, server } = openOn(unguided, thread, { status: 422, body: { error: 'x' } },
     { status: 409 });
   tap(layer, '[data-key="commit"]');
   await settle();
@@ -121,10 +128,9 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   server.restore();
 }
 
-// A slack ring renewed on the wall is sent as `renew`, and an unreachable shop is the same shake.
+// An unreachable shop is the same shake as a refusal, and the next tie sends the same `thread`.
 {
-  const { layer, done, server } = open({ ...thread, guided: false, tie: { kind: 'renew', ring: 'band' } }, { status: 500 },
-    { status: 200, body: { state: 'after' } });
+  const { layer, done, server } = openOn(unguided, thread, { status: 500 }, { status: 200, body: { state: 'after' } });
   for (const [charm, at] of [['tooth', 0], ['bit', 1], ['grass', 2]] as const) {
     tap(layer, `[data-key="charm-${charm}"]`);
     tap(layer, `[data-key="place-${at}"]`);
@@ -136,8 +142,8 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   await settle();
   assert.deepEqual(server.posted.map((p) => p.body), [
-    { after: 3, kind: 'renew', payload: { ring: 'band', charms: ['tooth', 'bit', 'grass'] } },
-    { after: 3, kind: 'renew', payload: { ring: 'band', charms: ['tooth', 'bit', 'grass'] } },
+    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'grass'] } },
+    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'grass'] } },
   ]);
   assert.equal(done.length, 1);
   server.restore();
