@@ -15,7 +15,7 @@ from .passing.empty import passes
 from .skip import stop_day
 from .slots import day_facts, enter
 from .state import State
-from .counter import visits
+from .counter import let_go, visits
 from .world import World
 
 
@@ -69,7 +69,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     stop = stop_day(state)
     if visits.played_between(world, state.day, arrival) or (stop is not None and stop < arrival):
         raise Refused("played_day_between")
-    gone = visits.let_go_day(state, world)
+    gone = let_go.let_go_day(state, world)
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),

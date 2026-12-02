@@ -9,7 +9,7 @@ from typing import Literal
 
 from .back_room.call import staying
 from .back_room.wall import giving_way
-from .counter import visits
+from .counter import let_go, visits
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
@@ -99,7 +99,7 @@ def _landing(state: State) -> tuple[Slot, int]:
 def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterSkip | None]:
     """One slot ended: every beat still to come goes, the next slot is entered (after the night, the next day, or the
     next played day when a skip follows) and what is past due lapses. Also what lapsed and the skip, if any."""
-    gone = visits.let_go_slot(state, world)
+    gone = let_go.let_go_slot(state, world)
     slot, day = _landing(state)
     if day == state.day:
         return enter(gone, world, day, slot), (), None
