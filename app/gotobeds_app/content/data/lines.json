@@ -51,25 +51,27 @@
    "text": "I bet you my best hook this eel goes to sleep."},
   {"id": "wilf_dare_lost", "speaker": "wilf", "mood": "worried", "source": "draft",
    "text": "It's still looking at me."},
-  {"id": "bryony_never_asked", "speaker": "bryony", "mood": "worried", "source": "bible",
+  {"id": "bryony_never_asked", "speaker": "bryony", "mood": "worried", "source": "bible", "backdrop": "window", "figures": [4, 5, 6, 7, 7, 7],
    "text": "Never asked, never owed. I've never asked the marsh for anything, so it can't hold me."},
   {"id": "wilf_goes_unsalved", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wilf carries his pail of eels home without the salve. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
   ]},
   {"id": "wilf_leaves_pail", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Wilf picks up his pail and goes off into the fog. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
+    {"text": "Wilf tips the eels into the tub on your step and goes off into the fog with his empty pail. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
   ]},
+  {"id": "wilf_takes_salve", "speaker": "wilf", "mood": "glad", "source": "draft",
+   "text": "That's cooled the cuts already."},
   {"id": "wilf_wants_salve", "speaker": "wilf", "mood": "sheepish", "source": "draft",
    "text": "Swap you for some salve? The reeds have cut me up."},
-  {"id": "walk_clear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "No fog this morning. You can see the posts all the way out."},
-  {"id": "walk_window", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Someone is standing at the window. By the time you have the door open, she is out at the first post."},
-  {"id": "walk_shallows", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Past the third post, people are standing in the shallows as far out as you can see. Not one of them shows a breath in the cold."},
-  {"id": "walk_ebba", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the far end, in the apron she wore to fill the jars."},
-  {"id": "walk_hand", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You take her hand, and it is cold. She will not come with you."},
-  {"id": "walk_cold", "speaker": "shop", "mood": "worried", "source": "draft", "text": "The cold creeps into your fingers, and then up into your wrist."},
+  {"id": "walk_clear", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [7], "text": "No fog this morning. You can see the posts all the way out."},
+  {"id": "walk_window", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [1, 7], "text": "Someone is standing at the window. By the time you have the door open, she is out at the first post."},
+  {"id": "walk_shallows", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "window", "figures": [4, 5, 6, 7], "text": "Past the third post, people are standing in the shallows as far out as you can see. Not one of them shows a breath in the cold."},
+  {"id": "walk_ebba", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "window", "figures": [4, 5, 6, 7], "text": "Ebba is standing at the far end, in the apron she wore to fill the jars."},
+  {"id": "walk_hand", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [4, 5, 6, 7, 7], "text": "You take her hand, and it is cold. She will not come with you."},
+  {"id": "walk_cold", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "window", "figures": [4, 5, 6, 7, 7], "text": "The cold creeps into your fingers, and then up into your wrist."},
   {"id": "week_one_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody knocks for a while. The fog comes back over the posts. The cold goes out of your hand a finger at a time."},
-  {"id": "bryony_wades_in", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "Let go of her hand. Take mine instead."},
-  {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Here's your salt, two sacks of it, like you asked. They've come through the fog dry, which is more than I have."},
+  {"id": "bryony_wades_in", "speaker": "bryony", "mood": "cross", "source": "draft", "backdrop": "window", "figures": [4, 5, 6, 7, 7, 7], "text": "Let go of her hand. Take mine instead."},
+  {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Here's your salt, two sacks of it, the same as Ebba always had. They've come through the fog dry, which is more than I have."},
   {"id": "josiah_sedge_door", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "I knocked at Mother Sedge's on my way out of Coldhythe. There was smoke coming from her chimney, but she wouldn't come to the door."},
   {"id": "josiah_sedge_age", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Forty-four, she is. My sister was at school with her. You'd say a hundred and four."},
   {"id": "eel_salt_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it."},
@@ -106,7 +108,7 @@
   {"id": "sleep_tea_label", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba wrote the label on the valerian jar, back when she kept this shop with you."},
   {"id": "sleep_tea_recipe", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It says one root, steeped well, for anyone who can't sleep."},
   {"id": "bryony_back_on_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is back on the step, waiting for her sleep tea."},
-  {"id": "salt_jar_empty", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Wilf watches you lift the lid of the salt jar. There's nothing in it but a grey crust at the bottom."},
+  {"id": "salt_jar_empty", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Wilf watches you lift the lid of the salt jar. There is nothing in it but a grey crust at the bottom. The eels won't die while they wait, though, and the carter brings salt on Tuesday."},
   {"id": "want_salt_for_eels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You need salt for the eels."},
   {"id": "want_salt_come", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The salt has come."},
   {"id": "want_salt_now", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You can salt the eels now."},
@@ -192,8 +194,8 @@
     {"text": "it stopped dead at your step", "points_at": [{"kind": "feature", "id": "came_in"}]},
     {"text": ". It's hanging on your rail outside."}
   ]},
-  {"id": "coat_burns", "speaker": "shop", "mood": "neutral", "source": "bible", "text": "You open the stove, and Lettice lays the coat on the coals herself. The collar catches first. She stays until there is nothing left of it but the buttons."},
-  {"id": "coat_dried_burns", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You dry the coat by the stove for an hour and then put it on the fire. It burns like any old coat, and Lettice watches it go with her arms folded."},
+  {"id": "coat_burns", "speaker": "shop", "mood": "neutral", "source": "bible", "backdrop": "counter", "text": "You open the stove, and Lettice lays the coat on the coals herself. The collar catches first. She stays until there is nothing left of it but the buttons."},
+  {"id": "coat_dried_burns", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You dry the coat by the stove for an hour and then put it on the fire. It burns like any old coat, and Lettice watches it go with her arms folded."},
   {"id": "lettice_carried_it", "speaker": "lettice", "mood": "cross", "source": "draft", "text": "Holding on? I carried the thing in here myself. Burn it, or give it back."},
   {"id": "lettice_nobody_bothers", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "Somebody holding on to him? There's nobody left in Mardle who'd bother with Jory. Nobody but me. I bolted the door on him on our wedding night, and he knocked for a long while, and then he stopped."},
   {"id": "coat_wont_dry", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The coat won't come inside, so you build a fire in the yard and hang it over the flames. By noon the fire is ash, and the coat is as cold as when she brought it."},
@@ -279,7 +281,7 @@
   {"id": "bryony_church_gate", "speaker": "bryony", "mood": "worried", "source": "draft", "spans": [{"text": "I walk to the church every evening, and "}, {"text": "I can't make my feet turn in at the gate", "points_at": [{"kind": "feature", "id": "bryony_willing"}]}, {"text": "."}]},
   {"id": "echo_bryony_with_the_cake", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in with a cake box she plainly doesn't want to be carrying."},
   {"id": "echo_tom_again_no", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "You wouldn't help me, so I was married on Wednesday. Gran cried through the whole service, and Tom's mam cried louder."},
-  {"id": "coat_burns_late", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice takes Jory's coat down from the rail outside and carries it in. This time it lies on the stove coals and burns, the collar first, and she stays until there is nothing left of it but the buttons."},
+  {"id": "coat_burns_late", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "Lettice takes Jory's coat down from the rail outside and carries it in. This time it lies on the stove coals and burns, the collar first, and she stays until there is nothing left of it but the buttons."},
   {"id": "bryony_in_from_fair", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in from the fair with a ribbon still tied round her wrist."},
   {"id": "bryony_offers_sundew_way", "speaker": "bryony", "mood": "glad", "source": "bible", "text": "I've never asked the marsh for anything, and Ebba said that mattered. I know Ebba's way to the sundew."},
   {"id": "bryony_eighteen_soon", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I'll be eighteen in ten days. Everyone keeps telling me what a grown woman does."},
@@ -401,7 +403,7 @@
   {"id": "ebba_gauge", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "You know why she's coming nearer, don't you? The ones the marsh keeps only ever come toward somebody who can't let them go. It's you holding on to her that brings her up the causeway."},
   {"id": "ebba_post_0_gate", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Bryony stops at the gate and calls across the yard instead of coming in."},
   {"id": "ebba_post_0", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "She's at your back step. I'll not cross the yard while she's standing there."},
-  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."},
+  {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."},
   {"id": "hob_milk_sours", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "That churn I left standing has gone sour. Sour right through, and I stood in the dairy grinning at it like a fool. I'm a bit ashamed of how glad I was."},
   {"id": "bryony_comes_by_front", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I come by the front now. I'll not go round to your back door, not with her stood on that step."},
   {"id": "hob_comes_by_front", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I came in by the front door today, mind. I'd sooner not go past your back step at the minute."},
@@ -684,13 +686,13 @@
   {"id": "shop_some_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The bell over the door keeps going all morning. People you kept your word to come back for more, and one or two bring a neighbour."},
   {"id": "shop_many_in", "speaker": "shop", "mood": "glad", "source": "draft", "text": "By ten there is a queue out of the door and along the wall. Everyone you ever kept a promise to seems to have sent someone, and you don't sit down until noon."},
   {"id": "shop_wat_window", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner comes in, buys nothing, and stands at the window for a while. He took Kit to Saltcote on Friday's cart a month ago, and he doesn't speak of it."},
-  {"id": "shop_ebba_held", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On clear mornings Ebba is still out at the far post. You still look for her before you light the stove."},
+  {"id": "shop_ebba_held", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [7], "light": "dawn", "text": "On clear mornings Ebba is still out at the far post. You still look for her before you light the stove."},
   {"id": "shop_whole", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You sleep the night through, you look your age, and you can read every label on the shelf."},
   {"id": "shop_new_label", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When the shop is quiet you write a label for your own linctus and paste it on the shelf, your hand beside hers."},
   {"id": "nine_dusk_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk Bryony is at the back door with her skirts tied up and her boots laced to the knee."},
   {"id": "nine_dusk_low", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "The water's as low as it gets all year. I'm going out along Ebba's way to the sundew, past the third post, and I'm fetching her back."},
   {"id": "nine_dusk_lamp", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "You keep that lamp in the window all night. I'll be walking toward it, so don't you let it go out."},
-  {"id": "nine_dusk_dark", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You fill the lamp and set it in the window. The back room stays dark: for nine nights the only work is keeping the wick trimmed."},
+  {"id": "nine_dusk_dark", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "light": "lamp", "text": "You fill the lamp and set it in the window. The back room stays dark: for nine nights the only work is keeping the wick trimmed."},
   {"id": "nine_scarf_given", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Before she goes she pushes a scarf into your hands: grey wool, one red stripe near the end, the knitting tight and even."},
   {"id": "nine_scarf_gran", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Gran finished it over Christmas. She says you'll be sat up all night, so you'll want it."},
   {"id": "nine_sundew_route", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "It's the same way I went for that sundew you had off me, for Gran. Ebba showed me it when I was nine. I never said."},
@@ -699,8 +701,8 @@
   {"id": "nine_report_first", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I only got as far as the first post. I lost sight of the lamp past it, so I came back."},
   {"id": "nine_report_second", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "I got past the second post. Ebba looked at me."},
   {"id": "nine_report_seventh", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Ebba walked part of the way with me last night. Not near me, just going the same way I was."},
-  {"id": "nine_ninth_knock", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On the ninth morning there are two of them on the step."},
-  {"id": "nine_ebba_muddy", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba comes in muddy to the knee, holding Bryony's hand."},
+  {"id": "nine_ninth_knock", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0, 0], "light": "dawn", "text": "On the ninth morning there are two of them on the step."},
+  {"id": "nine_ebba_muddy", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0, 0], "light": "dawn", "text": "Ebba comes in muddy to the knee, holding Bryony's hand."},
   {"id": "nine_ebba_heard", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She tells Bryony she was nearer than she thought, that first night, when she turned back at the post."},
   {"id": "nine_memories_jars", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba looks along the shelves at her own jars, their labels gone blank, and then at you."},
   {"id": "nine_memories_who", "speaker": "shop", "mood": "worried", "source": "draft", "text": "\"Bryony,\" she says, low, \"who's this?\""},
@@ -717,12 +719,12 @@
   {"id": "honest_wat_bottle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk Wat Fenner is at the back door with an empty bottle under his arm and a jar of honey."},
   {"id": "honest_wat_water", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "The water's low at the landing stage tonight. Fetch something of Ebba's that she loved, and do it the way I showed you."},
   {"id": "honest_sealed", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You take her blue apron off the hook behind the door. At the waterline you fill the bottle with fen water, pour the honey over it, push a strip of the apron in on top and seal it."},
-  {"id": "honest_ebba_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba comes up the causeway in the last of the light. The mud of the morning she walked out, three winters ago, is still wet on her boots."},
-  {"id": "honest_sill", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She stops at the back step. The door stands open and the stove is lit, but she can't put a foot over the sill."},
+  {"id": "honest_ebba_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [3], "light": "dusk", "text": "Ebba comes up the causeway in the last of the light. The mud of the morning she walked out, three winters ago, is still wet on her boots."},
+  {"id": "honest_sill", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "She stops at the back step. The door stands open and the stove is lit, but she can't put a foot over the sill."},
   {"id": "honest_wat_mare", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Nothing kept comes indoors. My mare's stood out in the paddock six years in the same winter coat."},
-  {"id": "honest_first_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You pour a cup of tea and hand it to her over the step. Her fingers are wet from the fen."},
-  {"id": "honest_dusk_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On Christmas Day, as at every dusk, you carry a cup of tea out to the back step. Ebba waits on the far side of the sill."},
-  {"id": "honest_dusk_jars", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She drinks it looking past you at the shelves. \"That's sage in the valerian jar,\" she says. \"Who taught you to tell a leaf?\""},
+  {"id": "honest_first_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "You pour a cup of tea and hand it to her over the step. Her fingers are wet from the fen."},
+  {"id": "honest_dusk_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "On Christmas Day, as at every dusk, you carry a cup of tea out to the back step. Ebba waits on the far side of the sill."},
+  {"id": "honest_dusk_jars", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "She drinks it looking past you at the shelves. \"That's sage in the valerian jar,\" she says. \"Who taught you to tell a leaf?\""},
   {"id": "honest_parishes_keep", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The back-room wall is hung with rings from end to end. You and Wat do the keepings for three parishes now, as far up the river as Coldhythe."},
   {"id": "honest_parishes_price", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat brings the work to the back door and names the price before anyone asks. Nobody up or down the river has caught him asking too much."},
   {"id": "honest_terms_chestnuts", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Coldhythe pays us in eels and the farms pay in peat. You took horse chestnuts off me once, so I'll not complain."},
@@ -747,12 +749,12 @@
   {"id": "honest_door_bryony", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes round by the back with the basket. She sees who is on the step, sets the basket down at Ebba's feet and goes home the long way."},
   {"id": "honest_door_abner", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew stops at the yard gate on his way home. He takes his hat off to Ebba and doesn't ask her anything."},
   {"id": "honest_door_lettice", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane brings a jug of hot ale up from the inn as far as the yard gate. She looks a long time at the open door Ebba can't come through, then hands you the jug over the gate."},
-  {"id": "honest_step_out", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When the cup is empty you don't carry it in. You fetch your coat and step out over the sill yourself."},
+  {"id": "honest_step_out", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "When the cup is empty you don't carry it in. You fetch your coat and step out over the sill yourself."},
   {"id": "honest_step_room", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba moves along the step to make room for you."},
   {"id": "new_carried_autumn", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "All that autumn, every morning before light, Abner walked out along the dyke past the third post with the cord you had unpicked for Ebba the night before, and left it in the reeds at her feet."},
   {"id": "new_carried_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "This afternoon he is at the back door with his boots wet to the knee and the cord still in his hand."},
   {"id": "new_carried_gone", "speaker": "abner", "mood": "worried", "source": "draft", "text": "She wasn't at the post this morning. I went out as far as the fourth, looking. I'm sorry, I didn't know what to do with it."},
-  {"id": "new_walks_in_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk the back door opens and Ebba walks in, straight over the step, and shuts the door behind her."},
+  {"id": "new_walks_in_door", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "At dusk the back door opens and Ebba walks in, straight over the step, and shuts the door behind her."},
   {"id": "new_walks_in_grey", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "There is grey at her temples that wasn't there the March morning she left. She coughs into her sleeve, the dry cough she had that winter."},
   {"id": "new_cross_room", "speaker": "shop", "mood": "cross", "source": "draft", "text": "She looks past you at the back-room door, standing open, and the cords laid out on the table."},
   {"id": "new_cross_life", "speaker": "shop", "mood": "cross", "source": "draft", "text": "\"I didn't pay for your life so you could spend it in there,\" she says."},
@@ -784,7 +786,7 @@
   {"id": "sent_drink_gone", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When you set the cup down, you can't think whose name you said."},
   {"id": "sent_drink_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice leaves both cups on the counter and goes home without a word. By morning a row of labels on the jars has gone blank. You can't remember what you kept in them."},
   {"id": "sent_sleep_lamp", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It is four in the morning, and you are at the counter with the lamp lit, as you are most nights now."},
-  {"id": "sent_stranger_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Fog stands in the street. The bell over the front door rings, and a woman comes in with dried marsh mud on her boots."},
+  {"id": "sent_stranger_in", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "front", "light": "dawn", "text": "Fog stands in the street. The bell over the front door rings, and a woman comes in with dried marsh mud on her boots."},
   {"id": "sent_stranger_jars", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She walks along your shelves touching the jars, and she knows what is in each one before she reads its label."},
   {"id": "sent_stranger_sign", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She calls you by your name, as if she has said it every morning for years. \"Why is the sign over the door in your handwriting?\" she asks."},
   {"id": "sent_labels_written", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She takes the pen from beside the ledger and writes the blank labels back in, one after another, without asking what goes in them."},
@@ -797,7 +799,7 @@
   {"id": "sent_kettle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go through to put the kettle on. She has already taken down two cups."},
   {"id": "broker_wat_bottle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk Wat Fenner comes round to the back door with a stoppered bottle and a pot of honey. Abner Thew comes behind him, carrying a lamp."},
   {"id": "broker_sealed", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The three of you walk down to the waterline. You seal the calling with a button off Ebba's old coat, and Wat sets the bottle in the reeds."},
-  {"id": "broker_ebba_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When you get back, Ebba is standing at the back step, exactly as she went. She stops at the sill as if it were a wall. She is still kept, and nothing kept can come in."},
+  {"id": "broker_ebba_step", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "When you get back, Ebba is standing at the back step, exactly as she went. She stops at the sill as if it were a wall. She is still kept, and nothing kept can come in."},
   {"id": "broker_abner_hem", "speaker": "abner", "mood": "worried", "source": "draft", "text": "Ebba's page on Maud says a keeping can be let out a little at a time, like letting out a hem. I'll hold the lamp for you every evening it takes."},
   {"id": "broker_kit_grows", "speaker": "wat", "mood": "glad", "source": "draft", "text": "Kit's grown out of his boots again. That's twice since the spring. I've told him the next pair he can pay for himself."},
   {"id": "broker_kit_letter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat has a letter from Saltcote folded small in his coat. He hands it to Ebba over the sill and asks her to read it to him, and she does."},
@@ -810,22 +812,22 @@
   {"id": "broker_terms_sundew", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "That sundew I brought you for Maud: if you want more of it for Ebba, I know where it grows."},
   {"id": "broker_terms_salt", "speaker": "abner", "mood": "glad", "source": "draft", "text": "I've done your back roof with the salted reed, the way I told you. She'll have a dry roof over her when she comes in."},
   {"id": "broker_terms_nothing", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You'd take nothing off me for Maud. So I'll take nothing for the lamp, and we're square."},
-  {"id": "broker_winter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "All winter, every evening, you let out a little more of the calling while Abner held the lamp. Every evening Ebba stood a little easier on the step."},
-  {"id": "broker_crosses", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On Candlemas evening, the second of February, she puts one foot over the sill, and then the other, and stands in the back room."},
+  {"id": "broker_winter", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "All winter, every evening, you let out a little more of the calling while Abner held the lamp. Every evening Ebba stood a little easier on the step."},
+  {"id": "broker_crosses", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "light": "dusk", "text": "On Candlemas evening, the second of February, she puts one foot over the sill, and then the other, and stands in the back room."},
   {"id": "broker_queue_word", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Word has gone round the fen that you can both keep and release, and nobody else in the fen can. Most evenings now there is a queue at the back door."},
   {"id": "broker_queue_cobb", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tonight Mr Cobb, the county's inspector of remedies, is standing in it with his hat in his hands."},
   {"id": "broker_stays", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba sees your face in the window glass, grey from the calling. She looks at it a long time, then takes off her coat and hangs it on the peg. She stays."},
-  {"id": "broker_goes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You haven't slept a whole night since Martinmas, in mid-November. At four in the morning she kisses the top of your head where you sit at the counter, and goes out by the front door onto the Coldhythe road. She is free now, and she doesn't look back."},
+  {"id": "broker_goes", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "front", "light": "four_am", "text": "You haven't slept a whole night since Martinmas, in mid-November. At four in the morning she kisses the top of your head where you sit at the counter, and goes out by the front door onto the Coldhythe road. She is free now, and she doesn't look back."},
   {"id": "broker_memories_written", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Then she walks along the shelves, stopping at each jar whose label has gone blank, and writes it back in."},
   {"id": "broker_memories_blank", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the morning the labels that went blank are still blank. Nobody is left who knows what goes in those jars."},
   {"id": "broker_light_stays", "speaker": "shop", "mood": "glad", "source": "draft", "text": "She stays. She hangs her coat on the peg as if she had never taken it down."},
   {"id": "broker_light_cobb", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When Mr Cobb reaches the front of the queue, you tell him there's nothing for him here tonight, and you shut the door."},
   {"id": "led_dusk_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk Bryony Teale comes to the back door with her skirts tied up and her boots laced to the knee."},
   {"id": "led_dusk_lamp", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Will you put a lamp in your window tonight and keep it lit till I'm back? I'll be walking toward it."},
-  {"id": "led_dusk_who", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She won't say who she is going out for. You fill the lamp and set it in the window anyway."},
+  {"id": "led_dusk_who", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "light": "lamp", "text": "She won't say who she is going out for. You fill the lamp and set it in the window anyway."},
   {"id": "led_nan_scarf", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Gran knitted me this scarf over Christmas. She says it's cold out past the posts."},
   {"id": "led_nan_shawl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She has her Nan's old shawl on. Nan Teale died in the spring, and Bryony has worn it every cold night since."},
-  {"id": "led_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Before the lamp has burnt down, Bryony is back at the back door. She has a woman by the hand, muddy to the knee."},
+  {"id": "led_back", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0, 0], "light": "lamp", "text": "Before the lamp has burnt down, Bryony is back at the back door. She has a woman by the hand, muddy to the knee."},
   {"id": "led_found", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "She was on the causeway already, before I'd got to the first post. Nobody was holding her out there any more."},
   {"id": "led_stranger", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The woman looks round the shop as if she knows every corner of it. She looks at you as if she ought to know you too. Bryony says her name is Ebba, and that this was her shop."},
   {"id": "led_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She takes the pen from beside the ledger and writes the blank labels back in, one jar after another, while Bryony tells you who she is: who she was to you, and why you can't remember her."},
@@ -835,7 +837,7 @@
   {"id": "led_light", "speaker": "shop", "mood": "glad", "source": "draft", "text": "Bryony hasn't finished telling it, and already you believe her."},
   {"id": "led_stays", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the morning she ties on an apron and helps you open the shop. She moves two of your jars to where she says they belong, and tells you that you run the place well."},
   {"id": "boots_low", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Tonight the water is as low as it goes all year. Ebba's notes say this is when her way to the sundew can be walked, but nobody walks it."},
-  {"id": "boots_wat_nights", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner's work filled every night you had this winter. There is no lamp in the window."},
+  {"id": "boots_wat_nights", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "light": "dusk", "text": "Wat Fenner's work filled every night you had this winter. There is no lamp in the window."},
   {"id": "boots_kit_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes by with Kit, Wat's boy, still nine and in the boots he wore to the May fair. They still fit him."},
   {"id": "boots_kit_wat", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At Kit's renewal in February, Wat said he would let him go at last. Bryony couldn't. She had grown too fond of the boy."},
   {"id": "boots_kit_tied", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tied Kit's ring myself, with you showing me the knots. I know what it means. I can't walk out to Ebba now, not ever."},
@@ -884,10 +886,10 @@
   {"id": "spread_boy_home", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "My boy hasn't gone out to the reeds since the night I followed him."},
   {"id": "spread_boy_walks", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "My boy still gets up in the night and makes for the back door. I sit up and turn him round."},
   {"id": "spread_lettice_walks", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Then she tells you the rest. Twice this month the Bells' ostler has found her at the yard gate in her nightgown, facing the causeway, with no memory of getting up."},
-  {"id": "spread_sleep_four", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At four in the morning you are at the counter with the lamp lit, as you are most nights now. Out past the yard there is a shape in the fog, and you sit and wait for it to lift so you can tell whether it's her."},
-  {"id": "spread_clear_lifts", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The fog lifts on Tuesday morning, the first clear morning in weeks."},
-  {"id": "spread_clear_post", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba is standing at the first post, the one just across the yard from your back door. She is close enough that you can see her face, and no closer."},
-  {"id": "spread_clear_why", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are still holding on to her as hard as ever, and that is what brought her this far. None of the ways in her notes was finished, so nobody could bring her the last few yards."},
+  {"id": "spread_sleep_four", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [1], "light": "four_am", "text": "At four in the morning you are at the counter with the lamp lit, as you are most nights now. Out past the yard there is a shape in the fog, and you sit and wait for it to lift so you can tell whether it's her."},
+  {"id": "spread_clear_lifts", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [1], "light": "dawn", "text": "The fog lifts on Tuesday morning, the first clear morning in weeks."},
+  {"id": "spread_clear_post", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [1], "light": "dawn", "text": "Ebba is standing at the first post, the one just across the yard from your back door. She is close enough that you can see her face, and no closer."},
+  {"id": "spread_clear_why", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [1], "light": "dawn", "text": "You are still holding on to her as hard as ever, and that is what brought her this far. None of the ways in her notes was finished, so nobody could bring her the last few yards."},
   {"id": "spread_memories_face", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You look at her face for a long time, and you can't be sure it's hers."},
   {"id": "spread_years_glass", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the window glass your own face is greyer than hers. She looks younger than you now, by more than the years she has been gone."},
   {"id": "spread_light_whole", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You slept last night, and you can still read every label on the shelves. You are whole enough to try again."},
@@ -910,12 +912,12 @@
 {"id": "abner_years_sundew", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I brought the best sundew I could find for her years. I went out further than Maud likes me to. I'm sorry it's only the one."},
 {"id": "abner_years_salt", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "All you'd take for her years was the bit about the salt. I'm sorry. I keep thinking you should have had more."},
 {"id": "abner_years_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You took nothing for her years. Maud says I'm to stop saying sorry about it, so I'll only say it the once. I'm sorry."},
-{"id": "marsh_dawn_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At first light the back door is standing open, and the fog has come in as far as the brewing table."},
+{"id": "marsh_dawn_door", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "light": "dawn", "text": "At first light the back door is standing open, and the fog has come in as far as the brewing table."},
 {"id": "marsh_dawn_shop", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody unbolts the front. The kettle is cold, and the sign on the door still says open."},
 {"id": "marsh_years_grey", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You had gone grey long before your time."},
 {"id": "marsh_sleep_lamp", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The lamp in the back room is still lit. You hadn't slept a whole night in weeks."},
 {"id": "marsh_memories_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The blank jar labels stay blank. Nobody left in Mardle can say what was in them."},
-{"id": "marsh_figure_post", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On the next clear morning there is a figure out on the causeway, past the third post, where Ebba stood."},
+{"id": "marsh_figure_post", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "figures": [3], "light": "dawn", "text": "On the next clear morning there is a figure out on the causeway, past the third post, where Ebba stood."},
 {"id": "marsh_list_names", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba's list is still pinned beside her notes, with the names you wrote under it."},
 {"id": "allright_slow", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It is a slow afternoon. People come in who don't need anything much, and stay to talk."},
 {"id": "allright_bryony_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes in with the week's basket, and for once she doesn't look as if she has been up all night."},
@@ -932,14 +934,13 @@
 {"id": "allright_saltcote_agnes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Agnes Teale plays in the lane with the other children now, and she has grown since April."},
 {"id": "allright_signs_chalk", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Across the street, the sexton's chalk marks on the church door have started moving again from one Saturday to the next."},
 {"id": "allright_signs_milk", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage looks in to tell you his milk turned on Tuesday, two days after milking, like anybody's. He sounds pleased about it."},
-{"id": "allright_sleep_four", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It is four in the morning, and you are at the counter with the lamp lit. You haven't slept a whole night since the autumn."},
-{"id": "allright_light_slept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You slept the whole night through. In the morning you prop the shop door open to let the air in."},
+{"id": "allright_sleep_four", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "light": "four_am", "text": "It is four in the morning, and you are at the counter with the lamp lit. You haven't slept a whole night since the autumn."},
+{"id": "allright_light_slept", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "front", "light": "dawn", "text": "You slept the whole night through. In the morning you prop the shop door open to let the air in."},
 {"id": "allright_ninth", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It is the ninth of March. Ebba walked out past the third post on this date, years ago now."},
-{"id": "allright_clear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "There is no fog, and you can see the causeway all the way out to the last post."},
-{"id": "allright_empty", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody is standing at any of the posts. At the far one, where Ebba has stood on every clear morning since she went, there is only the post."},
+{"id": "allright_empty", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "light": "dawn", "text": "Nobody is standing at any of the posts. At the far one, where Ebba has stood on every clear morning since she went, there is only the post."},
 {"id": "allright_list_down", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You take Ebba's list down from beside her notes, the sheet headed \"If nobody minded\". Every other line on it has a name already."},
 {"id": "allright_list_yours", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You write your own name on the last line, and pin the sheet back up."},
-{"id": "allright_sleep_relief", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You stay at the window until the sky goes grey over the fen. You can't tell whether what you feel is relief."},
+{"id": "allright_sleep_relief", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "window", "light": "dawn", "text": "You stay at the window until the sky goes grey over the fen. You can't tell whether what you feel is relief."},
 {"id": "allright_light_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You stand in the open doorway with the broom in your hand for a long time. Then you go in and light the stove."},
 {"id": "allright_carter_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah Thurlow's cart comes in from Coldhythe with the week's news."},
 {"id": "allright_carter_woman", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "I passed a woman on the Coldhythe road at first light, walking. I asked her name and whether she wanted a ride, and she wouldn't give me either."},
@@ -1029,6 +1030,707 @@
   {"id": "wat_takes_settling", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Something to settle me, is it? It isn't me that needs settling, but I'll take it."},
   {"id": "wat_hears_fetch_nephew", "speaker": "wat", "mood": "worried", "source": "draft", "text": "It's her nephew she's waiting on. I should have gone to him in March, and I put it off. I'll take Josiah's cart up on Friday and bring him down myself."},
   {"id": "echo_wat_alms_no", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "I came about the almswoman's chest, and you sent me off. She's no better. The nephew still hasn't come, and I haven't gone to fetch him."},
+  {"id": "josiah_cart_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Nothing bottled, then. The salt goes back on the cart with me.\" Josiah heaves the sacks back onto his shoulder and "},
+    {"text": "backs out through the door with them", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_renewal_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat nods once, the way he does when a deal is done, jams his cap on and "},
+    {"text": "goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_renewal_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat "},
+    {"text": "goes out without looking back at the ring", "cue": "door"},
+    {"text": ". You have until "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": " to renew it."}
+  ]},
+  {"id": "wat_kit_renewal_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll not wait long on you, mind.\" Wat leaves his boy's ring on your counter and "},
+    {"text": "is gone before you can answer", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_renewal_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'd have paid you fair for it,\" Wat says. He leaves his boy's ring on your counter all the same, because there is nobody else to take it to, and "},
+    {"text": "strides out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_keep_gran_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "hurries out, rubbing her cold fingers", "cue": "door"},
+    {"text": ". The keeping is promised by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_keep_gran_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony shuts her mouth on the rest of the question. \"Another day, maybe,\" she says, and "},
+    {"text": "ducks out with her basket", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_keep_gran_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"She'll walk into church however she is,\" Bryony says. She hitches her basket up her arm and "},
+    {"text": "goes off into the fog", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_tom_cough_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony stops on the step to pull her shawl up over her head, then "},
+    {"text": "sets off up the street", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_tom_cough_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"You'll think about it, won't you?\" Bryony says "},
+    {"text": "from the doorway, halfway out already", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_tom_cough_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll have to think of something else.\" "},
+    {"text": "Bryony goes without saying goodbye", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_tom_again_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "goes out and turns towards the church", "cue": "door"},
+    {"text": ", the way she does every evening now."}
+  ]},
+  {"id": "bryony_tom_again_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Think on it. There's only the week left,\" Bryony says, "},
+    {"text": "backing out of the door", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_tom_again_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony lifts her chin. \"I'll get through it on my own,\" she says, and "},
+    {"text": "walks out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_dream_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice pulls her shawl tight and "},
+    {"text": "heads back to the Five Bells", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_dream_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll sleep on it, if he lets me,\" Lettice says, "},
+    {"text": "and she's out of the door", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_dream_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll lie awake and listen to him knock, the same as ever.\" "},
+    {"text": "Lettice sweeps out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice gives you a short nod, the one she gives a carter who has brought the right barrels, and "},
+    {"text": "goes back to the Bells", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice gathers the coat back over her arm. \"I'll hang it up again till you've made your mind up,\" she says, and "},
+    {"text": "carries it out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"It can hang in the back bar till it rots, if it ever does,\" Lettice says. She "},
+    {"text": "takes the coat and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_held_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "walks back up the street to the Bells", "cue": "door"},
+    {"text": " without a glance at your rail."}
+  ]},
+  {"id": "lettice_coat_held_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"It'll keep on your rail a while, I dare say. It keeps everywhere else,\" Lettice says, "},
+    {"text": "already on her way out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_coat_held_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll hang it back on its peg in the back bar,\" Lettice says. "},
+    {"text": "She goes out", "cue": "door"},
+    {"text": ", and through the window you see her lift the coat off your rail."}
+  ]},
+  {"id": "wat_sedge_rings_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat pulls his cap down and "},
+    {"text": "goes off to tell their people himself", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_sedge_rings_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat leaves the three rings with you and "},
+    {"text": "goes back to Josiah's cart", "cue": "door"},
+    {"text": ". The release is to be done by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wat_sedge_rings_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat leaves the three rings on your counter. \"Don't take long about choosing. They won't wait for you,\" he says, "},
+    {"text": "already halfway out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_sedge_rings_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll tell all three of them myself,\" Wat says. He leaves the rings on your counter anyway and "},
+    {"text": "yanks the door open on his way out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_sleep_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "goes out to Maud on the step", "cue": "door"},
+    {"text": " and offers her his arm."}
+  ]},
+  {"id": "abner_maud_sleep_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "goes out to tell Maud she'll sleep soon", "cue": "door"},
+    {"text": ". The release is promised by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_sleep_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'm sorry, I've kept you long enough.\" "},
+    {"text": "Abner backs out with his hat in his hands", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_sleep_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"No, of course. I shouldn't have asked,\" Abner says. He "},
+    {"text": "closes the door as quietly as he can", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "nan_undo_gran_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Nan Teale "},
+    {"text": "stumps off across the yard at her own pace", "cue": "door"},
+    {"text": ". Nan wants it by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "nan_undo_gran_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Don't think I'll stop asking,\" Nan says, and "},
+    {"text": "she turns her back on your step and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "nan_undo_gran_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll walk round that fair on good knees and hate every step,\" Nan says. "},
+    {"text": "You shut the back door after her", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_keep_cottage_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "goes with her hands empty", "cue": "door"},
+    {"text": ", because Gran's key is in yours now. You have until "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": " to do the keeping."}
+  ]},
+  {"id": "bryony_keep_cottage_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll not move a thing in the meantime,\" Bryony says, and "},
+    {"text": "lets herself out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_keep_cottage_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Then I'll have to wash her cup myself,\" Bryony says. "},
+    {"text": "She is gone up the street before you can say anything", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_asks_seventeen_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "goes out with a bare wrist where the ribbon was", "cue": "door"},
+    {"text": ". The keeping is to be done by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_asks_seventeen_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony ties the ribbon back round her wrist. \"Never mind. It was a daft thing to want,\" she says, and "},
+    {"text": "goes back out to the fair", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_asks_seventeen_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Eighteen like everyone else, I suppose,\" Bryony says, tying the ribbon back round her wrist "},
+    {"text": "as she goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_yesterday_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "thanks you twice on his way out to Maud", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_yesterday_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "walks Maud home", "cue": "door"},
+    {"text": ", slowly, the way she likes. You have until "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": " to release the one day."}
+  ]},
+  {"id": "abner_maud_yesterday_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll come back once you've had a think. I'm sorry to rush you,\" Abner says, "},
+    {"text": "holding the door so it won't bang", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_yesterday_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"That's all right. We'll have the gate to talk about, the same as ever,\" Abner says. He "},
+    {"text": "tips his hat to you and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_years_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner mops his head again and "},
+    {"text": "goes back out into the heat", "cue": "door"},
+    {"text": ", where Maud is waiting."}
+  ]},
+  {"id": "abner_maud_years_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner lets himself out", "cue": "door"},
+    {"text": ", and through the window you see him take Maud's hand on the step. The release is promised by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_years_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll ask you again another day, if you don't mind. I've had the practice now.\" "},
+    {"text": "Abner puts his hat on and leaves", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_years_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"No. No, I suppose it was a lot to ask,\" Abner says, "},
+    {"text": "going out with his eyes on the floor", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_dropsy_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "goes home to Maud", "cue": "door"},
+    {"text": ", who will have something to say about it."}
+  ]},
+  {"id": "abner_maud_dropsy_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "goes home to tell Maud the draught is coming", "cue": "door"},
+    {"text": ". He'll be back for it by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_dropsy_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"She'll be cross with me for coming home without it,\" Abner says, and he sounds pleased about it "},
+    {"text": "as he goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_dropsy_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Well. She's breathing, and she's cross with me. I'll count that.\" Abner "},
+    {"text": "pulls the door to gently", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_changing_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner steps out to Maud", "cue": "door"},
+    {"text": ", and she starts telling him something before he has his hat on."}
+  ]},
+  {"id": "abner_maud_changing_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "joins Maud on the step", "cue": "door"},
+    {"text": " and offers her his arm. She takes it, grumbling. You promised it for "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_changing_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Take your time. She'll be cross with me either way,\" Abner says, "},
+    {"text": "smiling as he goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_changing_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll be glad of what we've had,\" Abner says, and "},
+    {"text": "he goes out to her quietly", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_water_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner "},
+    {"text": "goes out to Maud in her winter shawl", "cue": "door"},
+    {"text": ", and they walk off together, arm in arm."}
+  ]},
+  {"id": "abner_maud_water_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I've made up my mind, so I can wait for yours,\" Abner says. "},
+    {"text": "He goes to Maud without hurrying", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_maud_water_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner says, very quietly, \"We'll go on as we are.\" "},
+    {"text": "He goes back out to her", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_years_again_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Abner puts his hat back on and "},
+    {"text": "goes, still thanking you", "cue": "door"},
+    {"text": ". The release is to be done by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "abner_years_again_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I won't ask you again. I'm sorry I did.\" "},
+    {"text": "Abner is out of the door before you can say otherwise", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "abner_years_again_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"It's too late. I thought it might be,\" Abner says, and "},
+    {"text": "he leaves before you can see his face", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_grow_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat "},
+    {"text": "goes out to Kit on the step", "cue": "door"},
+    {"text": ", and the two of them set off up the street."}
+  ]},
+  {"id": "wat_kit_grow_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat "},
+    {"text": "goes out and sits down on the step beside Kit", "cue": "door"},
+    {"text": ". The release is promised by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_grow_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Before the May fair, mind,\" Wat says. Through the window you see him "},
+    {"text": "take Kit by the shoulder and steer him home", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_grow_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"So I tell him there's nothing to be had,\" Wat says. He "},
+    {"text": "pulls the door to hard", "cue": "door"},
+    {"text": ", and outside Kit stops kicking the step."}
+  ]},
+  {"id": "wat_kit_again_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat "},
+    {"text": "goes with his cap still in his hands", "cue": "door"},
+    {"text": ". The releasing is due by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_again_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll ask him anyway.\" "},
+    {"text": "Wat walks out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_again_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat puts his cap on. \"Then he stays nine,\" he says, "},
+    {"text": "on his way out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_teaches_calling_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat leaves the bottle, the jug and the honey on your counter and "},
+    {"text": "lets himself out", "cue": "door"},
+    {"text": ". You have until "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": " to seal the bottle."}
+  ]},
+  {"id": "wat_teaches_calling_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat picks up his bottle and his jug. \"We'll do it another time,\" he says, and "},
+    {"text": "carries them out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_teaches_calling_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll find somebody at Coldhythe to teach.\" Wat tucks the honey back under his arm, "},
+    {"text": "and he's off", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_teaches_again_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat sets the honey down beside the bottle and "},
+    {"text": "goes back out to his horse", "cue": "door"},
+    {"text": ". The calling back is to be done by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wat_teaches_again_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll not come asking a third time.\" Wat "},
+    {"text": "takes his bottle and his jug and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_teaches_again_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"The lad at Coldhythe will have to do,\" Wat says, and "},
+    {"text": "he leaves with the honey under his arm", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "hob_moss_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Hob "},
+    {"text": "goes out", "cue": "door"},
+    {"text": ", and no collie gets up from the step to follow him. You have until "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": " to call her back."}
+  ]},
+  {"id": "hob_moss_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll be at the drove gate, whistling, if you change your mind,\" Hob says, "},
+    {"text": "and the door shuts behind him", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "hob_moss_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Right. I'll stop whistling for her.\" "},
+    {"text": "Hob trudges off to his cows", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_reed_cuts_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll wrap my hands in dock leaves,\" Bryony says, and "},
+    {"text": "she takes her basket and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_fen_edge_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony pulls her sleeves down over her scratched wrists. \"Never mind. They'll heal,\" she says, and "},
+    {"text": "goes off into the fog", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_ring_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Ivy "},
+    {"text": "goes out with her bare hand tucked into her shawl", "cue": "door"},
+    {"text": ". The calling back is promised by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_ring_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll wait. I've waited this long,\" Ivy says softly, and "},
+    {"text": "slips out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_ring_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Perhaps it's better off in the water,\" Ivy says, rubbing the bare place on her finger "},
+    {"text": "as she leaves", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "amos_bell_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Amos "},
+    {"text": "goes back across to the church with his hat in both hands", "cue": "door"},
+    {"text": ". You promised it for "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "amos_bell_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"It's waited in the mere for years. It can wait a little longer.\" "},
+    {"text": "Amos crosses back to the church", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "amos_bell_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"The handbell will have to do,\" Amos says, and he "},
+    {"text": "lets the door close softly", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_shawl_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Josiah "},
+    {"text": "goes back out to the Tuesday cart", "cue": "door"},
+    {"text": ". He wants the shawl back by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_shawl_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Josiah "},
+    {"text": "climbs back up behind the horse", "cue": "door"},
+    {"text": ". \"I'll keep an eye out for it from the cart seat in the meantime,\" he calls down."}
+  ]},
+  {"id": "josiah_shawl_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Then I'll drive cold this winter,\" Josiah says. He "},
+    {"text": "goes out to his cart", "cue": "door"},
+    {"text": " with his collar turned up."}
+  ]},
+  {"id": "wat_kit_cough_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat turns his collar up and "},
+    {"text": "goes out into the cold", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_cough_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat "},
+    {"text": "lifts Kit off the step outside and carries him home", "cue": "door"},
+    {"text": ". He'll be back for the sleep tea by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_cough_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Don't make me ask you twice. I couldn't face it again,\" Wat says, "},
+    {"text": "and he's gone", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_cough_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat nods as if he expected it. \"I'll choose on my own,\" he says, "},
+    {"text": "and the door shuts behind him", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_son_walks_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "hurries back to the Bells to see to her boy", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_son_walks_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "goes back to the Bells to sit up with her boy until it's ready", "cue": "door"},
+    {"text": ". She'll be in for the sleep tea by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_son_walks_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll be sitting up again tonight,\" Lettice says, "},
+    {"text": "pulling her shawl round her as she goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_son_walks_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll tie his ankle to the bedpost,\" Lettice says, and she doesn't sound as if she's joking. "},
+    {"text": "She marches back to the Bells", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_fog_cough_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Josiah raises a hand to you from the doorway, and "},
+    {"text": "then he's back up on the cart", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_fog_cough_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Josiah "},
+    {"text": "goes out coughing to see to the horse", "cue": "door"},
+    {"text": ". He'll call back for the fog syrup by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_fog_cough_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll cough at the horse. He's heard worse from me.\" "},
+    {"text": "Josiah goes out to it", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "josiah_fog_cough_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"It's honey and hot water at home, with my sister telling me so,\" Josiah says, and "},
+    {"text": "he heads out to the cart", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "goes without looking round", "cue": "door"},
+    {"text": ". The forgetting is to be done by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_forget_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll be saying his name at supper again tonight,\" Lettice says, "},
+    {"text": "and the door shuts behind her", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "lettice_forget_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice folds her arms. \"I'll go on remembering him, since nobody else will,\" she says, "},
+    {"text": "on her way out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "jory_knocks_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "goes back to the Bells", "cue": "door"},
+    {"text": ", where the stranger is waiting by her fire."}
+  ]},
+  {"id": "jory_knocks_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Lettice "},
+    {"text": "goes back to keep the stranger off the drink", "cue": "door"},
+    {"text": ". She'll call for the sleep tea by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "jory_knocks_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"He'll have to sit in my kitchen a while longer.\" "},
+    {"text": "Lettice goes back to him", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "jory_knocks_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Then Josiah can take him drunk or not at all.\" "},
+    {"text": "Lettice lets the door bang", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wilf_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wilf "},
+    {"text": "runs off down the lane towards his trap", "cue": "door"},
+    {"text": ". Wilf wants it by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "wilf_forget_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll keep my eyes off the causeway,\" Wilf says, but "},
+    {"text": "he looks at it all the way down the step", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wilf_forget_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll go the long way round to my trap, so I don't have to pass it.\" "},
+    {"text": "Wilf clatters off down the step", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Ivy "},
+    {"text": "goes without having sat down once", "cue": "door"},
+    {"text": ". You promised it for "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_forget_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll sit with it a while longer,\" Ivy says quietly, "},
+    {"text": "and then she is gone", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_forget_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll keep all of it. Perhaps I ought to.\" "},
+    {"text": "Ivy lets herself out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "tom_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Tom "},
+    {"text": "goes back out to the reed beds", "cue": "door"},
+    {"text": ". The forgetting is due by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "tom_forget_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll cut reed till you make your mind up.\" "},
+    {"text": "Tom heads back out to the beds", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "tom_forget_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll keep cutting till I stop thinking about her,\" Tom says, "},
+    {"text": "and the door shuts behind him", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "hob_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Hob "},
+    {"text": "steps over Moss on his way out", "cue": "door"},
+    {"text": " without looking down. The forgetting is due by "},
+    {"text": "the day it falls due", "fills": "due"},
+    {"text": "."}
+  ]},
+  {"id": "hob_forget_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"She'll be on your step a while yet,\" Hob says. "},
+    {"text": "He goes off up the road", "cue": "door"},
+    {"text": ", and Moss watches him all the way."}
+  ]},
+  {"id": "hob_forget_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Then we'll both go on waiting, her on your step and me in the road,\" Hob says, "},
+    {"text": "on his way out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_friend_awake_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony "},
+    {"text": "goes without once setting the basket down", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_friend_awake_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony yawns. \"My friend will manage another night,\" she says, and "},
+    {"text": "slips out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_friend_awake_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"She'll just have to go on counting the days,\" Bryony says, and "},
+    {"text": "she slips away up the street", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_supper_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat puts his cap back on in the doorway and "},
+    {"text": "goes home to set the table", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_supper_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"He'll be at the table tonight with his empty plate, the same as always,\" Wat says, "},
+    {"text": "pulling his cap on as he goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_kit_supper_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wat says, \"I'll go on setting his plate,\" and "},
+    {"text": "lets the door bang", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_almswoman_chest_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Still turning his cap by the brim, "},
+    {"text": "Wat lets himself out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_almswoman_chest_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"The women will keep her in tea a while,\" Wat says. "},
+    {"text": "He goes without another word", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wat_almswoman_chest_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"The women will nurse her on their own, the way they have been,\" Wat says. He "},
+    {"text": "puts his cap on hard and goes", "cue": "door"},
+    {"text": "."}
+  ]},
   {"id": "exit_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They", "fills": "visitor"}, {"text": " goes back out, and "}, {"text": "the door shuts", "cue": "door"}, {"text": "."}
   ]},

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 3,
+  "save_id": 91,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -38,7 +38,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     },
     {
      "id": "sleep_tea_recipe",
@@ -55,7 +57,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "case": null,
@@ -444,7 +448,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false
@@ -473,7 +479,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   {
    "id": "you_tell_bryony_tea",
@@ -490,7 +498,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   {
    "id": "bryony_caught_out",
@@ -507,7 +517,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   {
    "id": "bryony_goes_owed",
@@ -534,7 +546,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   }
  ],
  "meets": null

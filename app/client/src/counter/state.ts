@@ -25,6 +25,7 @@ import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { atEnd, keptIndex, talkFor, type Item, type Talk } from './talk/talk';
+import { fitBackdrop } from './backdrop';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
 
@@ -122,8 +123,7 @@ export class CounterState implements PageState {
     };
   }
 
-  /** An introduction's step done (`intro/intro.ts`): the room redraws ungreyed, says `line` if given, then `then` runs
-   * whether or not the server answered, so an introduction never blocks its control. */
+  /** An introduction's step done (`intro/intro.ts`): the room redraws, says `line` if given, and `then` runs either way. */
   private introduce(intro: string, line: string | null, then: () => void): void {
     const { counter, layer } = this;
     if (counter === null || layer === undefined || this.sending) return;
@@ -131,8 +131,7 @@ export class CounterState implements PageState {
     void postCommand(counter.saveId, counter.commands, 'introduce', { intro }).then((outcome) => {
       this.sending = false;
       if (outcome.kind === 'played') {
-        this.counter = counterFrom(outcome.result.state);
-        this.message = line;
+        [this.counter, this.message] = [counterFrom(outcome.result.state), line];
         this.show(layer.ownerDocument, layer);
       }
       then();
@@ -203,6 +202,7 @@ export class CounterState implements PageState {
   private show(doc: Document, layer: HTMLElement): void {
     this.room = drawCounter(doc, this.shown(), this.reading(), this.hands());
     layer.replaceChildren(this.room);
+    fitBackdrop(this.room.querySelector<HTMLElement>('.scene-pane:not(.none)'));
     this.stack.retune(); // the day, and with it the weather outside, may have moved
   }
 

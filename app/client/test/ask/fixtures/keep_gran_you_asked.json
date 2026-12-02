@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 36,
+  "save_id": 124,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -40,7 +40,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     },
     {
      "id": "bryony_not_finished",
@@ -57,7 +59,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "case": null,
@@ -587,7 +591,9 @@
         "cue": null
        }
       ],
-      "backdrop": null
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false
@@ -616,7 +622,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   {
    "id": "bryony_not_finished",
@@ -633,7 +641,9 @@
      "cue": null
     }
    ],
-   "backdrop": null
+   "backdrop": null,
+   "figures": [],
+   "light": null
   }
  ],
  "meets": null

@@ -90,6 +90,7 @@ function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HT
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
+    stove(doc),
     winSlot(doc, counter),
     plaque(doc, counter),
     wallNotes(doc, counter, actions),
@@ -104,6 +105,14 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
   flame.setAttribute('role', 'img');
   flame.setAttribute('aria-label', 'Candle');
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
+}
+
+/** The iron stove against the back wall, its coals glowing: the one the shop's lines light, open and burn things in. */
+function stove(doc: Document): HTMLElement {
+  const coals = el(doc, 'span', 'stove');
+  coals.setAttribute('role', 'img');
+  coals.setAttribute('aria-label', 'Stove');
+  return coals;
 }
 
 /** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
@@ -217,6 +226,7 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const quiet = read && quietNow(counter, reading.talk.items[reading.index], reading.page !== null);
   const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
-  room.append(topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide), shelf(doc, lit, actions, guide !== null));
+  room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),
+    shelf(doc, lit, actions, guide !== null));
   return room;
 }

@@ -5,6 +5,7 @@ from typing import Any
 
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
+from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
@@ -15,7 +16,13 @@ SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage":
 SOURCING_KINDS = ("herb_bed", "event", "forage")
 """The supply kinds a sourcing may come from; trades come as visits."""
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
-BACKDROPS = ("counter", "window")
+BACKDROPS = ("counter", "window", "front", "step")
+"""The counter itself; the causeway through the window; the shop's front seen from outside, its door standing open; the
+causeway from the back door, with its step in the foreground."""
+SHOWN_POSTS: dict[str, range] = {"counter": range(0), "front": range(0), "window": range(BACK_STEP + 1, FAR_POST + 1),
+                                 "step": range(BACK_STEP, FAR_POST + 1)}
+"""The posts each backdrop can stand a figure at: the window never sees the back step."""
+LIGHTS = ("dawn", "four_am", "dusk", "lamp")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door")
 FILLS = ("visitor", "due")
@@ -126,9 +133,26 @@ def _span(data: Any, where: str) -> Span:
     return Span(text(o["text"], at(where, "text")), pieces, cue, you, fills)
 
 
+def _picture(o: Any, where: str) -> tuple[str | None, tuple[int, ...], str | None]:
+    """A line's `backdrop`, the posts its `figures` stand at, and its `light`. Figures and light belong to a picture, so
+    either without a backdrop is a fault, and so is a figure at a post its backdrop cannot show."""
+    if "backdrop" not in o:
+        if "figures" in o or "light" in o:
+            raise Fault(at(where, "backdrop"), "missing_field")
+        return None, (), None
+    backdrop = choice(o["backdrop"], at(where, "backdrop"), BACKDROPS)
+    w = at(where, "figures")
+    figures = tuple(count(f, f"{w}[{i}]", 0, FAR_POST) for i, f in enumerate(listed(o["figures"], w, 1))) \
+        if "figures" in o else ()
+    for i, post in enumerate(figures):
+        if post not in SHOWN_POSTS[backdrop]:
+            raise Fault(f"{w}[{i}]", "not_shown")
+    return backdrop, figures, choice(o["light"], at(where, "light"), LIGHTS) if "light" in o else None
+
+
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -138,9 +162,9 @@ def line_from_data(data: Any, where: str = "") -> Line:
         spans = (Span(text(o["text"], at(where, "text")), (), None),)
     else:
         raise Fault(at(where, "text"), "missing_field")
+    backdrop, figures, light = _picture(o, where)
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
-                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where),
-                choice(o["backdrop"], at(where, "backdrop"), BACKDROPS) if "backdrop" in o else None)
+                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light)
 
 
 @faults_as(ContentFormatError)

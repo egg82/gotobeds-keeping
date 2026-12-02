@@ -1,5 +1,5 @@
 {
- "save_id": 100,
+ "save_id": 39,
  "commands": 13,
  "day": 4,
  "month": 2,
@@ -56,7 +56,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "tom_reeder_recalled",
@@ -73,7 +75,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "bryony_tom_never_ill",
@@ -105,7 +109,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "bryony_who_wants_it",
@@ -122,7 +128,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "bryony_counts_them",
@@ -154,7 +162,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   ],
   "case": "bryony_tom_cough",
@@ -564,7 +574,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

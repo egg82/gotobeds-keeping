@@ -1262,7 +1262,14 @@ export interface components {
             /** Spans */
             spans: components["schemas"]["SpanView"][];
             /** Backdrop */
-            backdrop?: string | null;
+            backdrop?: ("counter" | "window" | "front" | "step") | null;
+            /**
+             * Figures
+             * @default []
+             */
+            figures: number[];
+            /** Light */
+            light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
         };
         /** ListLineView */
         ListLineView: {

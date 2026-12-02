@@ -1,5 +1,5 @@
 {
- "save_id": 34,
+ "save_id": 122,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -39,7 +39,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "bryony_gran_church",
@@ -56,7 +58,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "bryony_starts_asking",
@@ -73,7 +77,9 @@
       "cue": null
      }
     ],
-    "backdrop": null
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   ],
   "case": null,
@@ -530,7 +536,9 @@
        "cue": null
       }
      ],
-     "backdrop": null
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

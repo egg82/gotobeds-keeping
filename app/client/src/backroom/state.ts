@@ -106,7 +106,7 @@ export class BackRoomState implements PageState {
     this.sending = false;
     if (outcome.kind === 'played') {
       this.view = outcome.result.state;
-      const said: LineView = { id: intro, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text: line ?? '', points_at: [], cue: null }] };
+      const said: LineView = { id: intro, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text: line ?? '', points_at: [], cue: null }], figures: [] };
       this.lines = line === null ? [] : [said];
       this.links.sync(outcome.result.state);
       this.draw();

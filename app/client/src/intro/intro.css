@@ -3,8 +3,9 @@
    row in the style of a shop line. */
 .obj.greyed { opacity: .45; filter: grayscale(1); }
 .obj.greyed.target { opacity: 1; filter: none; }
-.ledger.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: calc(var(--u) * 1px); animation: make-glow 1.8s ease-in-out infinite; }
-:root[data-motion="off"] .ledger.target { animation: none; }
+/* The wall's notes glow one by one, so the light stays on the notes and off the room behind them (the stove). */
+.ledger.target .note { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: calc(var(--u) * 1px); animation: make-glow 1.8s ease-in-out infinite; }
+:root[data-motion="off"] .ledger.target .note { animation: none; }
 .intro-step { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .3em .6em; }
 /* The shop's line reads as talk.css's .shop-line does: on a dark band, ruled in amber, over the wall's planks. */
 .intro-line { margin: 0; padding: .35em .6em; line-height: 1.35; background: rgba(17, 23, 21, .8); border-left: calc(var(--u) * 1px) solid var(--amb); color: var(--g8); }

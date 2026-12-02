@@ -130,7 +130,7 @@ assert.ok(madeStep.kind === 'moved' && madeStep.replies.length === 1 && madeStep
 
 // What rides along unseen as days pass is listed in the line's own words.
 const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null }, mood: 'worried',
-  spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }] };
+  spans: [{ text: 'Ebba is ', points_at: [], cue: null }, { text: 'at the back step.', points_at: [], cue: null }], figures: [] };
 assert.deepEqual(passingText([step] as LineView[]), ['Ebba is at the back step.']);
 assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'nothing passes unseen on a wait with no figure');
 

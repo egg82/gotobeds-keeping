@@ -1,12 +1,13 @@
-// The visitor's parts of the counter (portrait, talk slip, the choices and the card beside them) drawn from what is being
-// read, and swapped in place as the player goes on, so the rest of the room (the window's drifting fog, the candle)
+// The visitor's parts of the counter (the picture the line names, portrait, talk slip, the choices and the card beside
+// them) drawn from what is being read, and swapped in place as the player goes on, so the rest of the room (the window's drifting fog, the candle)
 // carries on undisturbed.
 import { atEnd, cueOf, personOf, type Talk } from './talk';
 import { drawChoices, drawWork, goOnSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import { drawPage } from './page';
-import type { PageView } from '../../api';
+import type { LineView, PageView } from '../../api';
+import { drawBackdrop, fitBackdrop } from '../backdrop';
 import { dayText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
@@ -47,6 +48,8 @@ const ON_COUNTER = [WALL, 'wait_offer', 'open_mortar', 'open_shelves', 'go_on_sl
   'end_slot', 'to_back_room'];
 
 export interface Parts {
+  /** The picture the line being read names, over the room behind the talk; a hidden placeholder when it names none. */
+  scene: HTMLElement;
   portrait: HTMLElement;
   slip: HTMLElement;
   work: HTMLElement;
@@ -79,6 +82,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
       : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase);
   if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce));
   return {
+    scene: drawScene(doc, counter, page === null ? item?.line ?? null : null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
       : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish,
@@ -86,6 +90,13 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     work: drawWork(doc, shown, ready),
     choices,
   };
+}
+
+function drawScene(doc: Document, counter: Counter | null, line: LineView | null): HTMLElement {
+  const pane = counter === null ? null : drawBackdrop(doc, counter, line, 'counter-view');
+  const scene = pane ?? el(doc, 'div', 'scene-pane none');
+  scene.dataset['key'] = pane === null ? '' : JSON.stringify([line?.backdrop, line?.figures, line?.light]);
+  return scene;
 }
 
 /** Puts keyboard focus back on the control that carries the player on: the next-line button, else the guide's lit
@@ -97,6 +108,11 @@ export function refocus(room: HTMLElement): void {
 /** Swaps freshly drawn parts into a drawn room, each in the place of its predecessor. Focus follows if it was in the room. */
 export function refresh(room: HTMLElement, parts: Parts): void {
   const focused = room.contains(room.ownerDocument.activeElement);
+  const shown = room.querySelector<HTMLElement>('.scene-pane');
+  if (shown?.dataset['key'] !== parts.scene.dataset['key']) {
+    shown?.replaceWith(parts.scene);
+    fitBackdrop(parts.scene);
+  }
   room.querySelector('.portrait')?.replaceWith(parts.portrait);
   room.querySelector('.slip')?.replaceWith(parts.slip);
   room.querySelector('.case-slot')?.replaceWith(parts.work);

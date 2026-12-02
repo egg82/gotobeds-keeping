@@ -19,8 +19,8 @@ from gotobeds_app.db.saves import TimedCommand
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import readout
 from gotobeds_app.sim.main import target_day
-from gotobeds_app.sim.run import play
 from tests.db.impl_fixture import impl_template, impl_url
+from tests.tools.fixtures.minutes_runs import play_run
 
 __all__ = ["impl_template", "impl_url"]
 
@@ -32,7 +32,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 def _stored(seed: int, player: str, gaps: list[float]) -> tuple[int, list[TimedCommand]]:
     """The run as a save would hold it: each command stamped a captured gap after the one before."""
     stamp, log = START, list[TimedCommand]()
-    for i, command in enumerate(play(shipped(), seed, player, target_day(shipped()), checked=False).log):
+    for i, command in enumerate(play_run(shipped(), seed, player, target_day(shipped())).log):
         stamp += timedelta(seconds=gaps[(i - 1) % len(gaps)] if i else 0)
         kind, payload = engine.to_wire(command)
         log.append(TimedCommand(i, kind, payload, stamp))
@@ -77,7 +77,7 @@ def test_every_command_gets_the_kind_the_readout_prices_and_each_next_is_a_scene
     assert pm.UNREPLAYED not in kinds
     assert kinds["scene"] + kinds["let_go"] + kinds["closes_terms"] == wire["next"]
     closed = sum(_terms_closed(seed, log) for seed, log in SAVES)
-    assert closed > 0, "no run reaches a terms asking: pick a seed or player in RUNS (fixtures/capture_minutes.py and minutes_gaps.json) that does"
+    assert closed > 0, "no run reaches a terms asking: steer a run in RUNS (fixtures/minutes_runs.py) into one"
     assert kinds["closes_terms"] == closed
     missing = set(readout.MINUTES) - set(kinds)
     never = {"stay_up", "find_clue", "name", "hand_over", "introduce"}  # the simulator never sends these

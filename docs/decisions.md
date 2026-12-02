@@ -171,8 +171,8 @@ their own. Once walked past it stays on the wall as a note, with "Turn it down",
 end-of-slot sheet again, on any later day. A want waiting on its goods holds nothing (`passing/empty.py`, `holding`;
 the walked-past mark is `State.wants_passed`, set by the end of the slot). It clears when a make of its recipe is committed, whatever the make
 comes to, or when the player turns it down from its note ("Turn it down", the same action as on a commission's note).
-Wilf's salt jar puts one up, so the empty jar is never the last thing said: Wilf goes, the want is on the wall, and the
-wait for the cart is the next thing on the counter. Josiah's salt comes on day 2's morning, and the eels can be salted
+Wilf's salt jar puts one up, so the empty jar is never the last thing said: Wilf takes his salve first, in his own line, so the
+trade reads as done; the jar says the eels will wait for the carter; Wilf goes with the eels tipped into the tub; the want is on the wall, and the wait for the cart is the next thing on the counter. Josiah's salt comes on day 2's morning, and the eels can be salted
 that morning (design rulings on #397, `engine/counter/wants.py`).
 
 - **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
@@ -1644,14 +1644,18 @@ it: their return scene, or any beat of theirs, ends on the visit's `served` exit
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
-A visit with no exit of its own for an ending says one of the shared exits for it (`content/data/counter/exits.json`), in the
-shop's voice. Its spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+Every named villager (a patron or a regular) has an exit of their own for every ending their visit can reach, in their
+own manner. Let go or turned down, they say a last word in their own voice, quoted inside the exit line, because
+nothing else is said on those endings. Work owed or promised names its day through the `due` fill, as the shared exits
+do. A visit with no exit of its own for an ending says one of the shared exits for it
+(`content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
+spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
 villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
 written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
-neighbouring visits differ and the same visit always says the same one: over a sim year no shared exit is said more
-than about six times. The content check holds the rule (`content/exits/checks.py`): every ending but a trade has a
-shared exit, a visit's own exits are for endings it can reach, every trade has an exit of its own or a scene after it
-that carries one, and every exit line has the door's cue.
+neighbouring visits differ and the same visit always says the same one. The content check holds the rule
+(`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
+reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
+it that carries one, and every exit line has the door's cue.
 
 The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
 line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
@@ -2239,10 +2243,34 @@ shows, and carries what a picture can't: who the player is, the ague, that they 
 decision depends on are still said outright (the three-clue rule); showing comes first, but is never a reason to drop a
 line the player needs.
 
-- **Each line names its picture.** A scene's line may carry a `backdrop` field (`counter` or `window`), never keyed on its
-  words. Every line of the opening has one: the counter, empty and dimmed, for the room the player is about to work in;
-  the window's causeway in fog with nobody on it for the line where Ebba walks out past the third post. The page never
-  draws what didn't happen. Later scenes extend the same field with figures and light (#336).
+- **Each line names its picture.** Any scene's line may carry its picture as explicit fields, never keyed on its words
+  (#336): a `backdrop` (the counter; the causeway through the window; the shop's front, as the front page draws it,
+  with its door open; or the causeway from the back door, with the step across the foreground), the posts its still
+  `figures` stand at (0 is the back step, which only the step's picture shows), and a `light` (dawn, four in the
+  morning, dusk, or a lamp-lit night, which also stands a lamp on the window's sill). The parser refuses a figure or
+  light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
+  has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
+  with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
+  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room; on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
+  its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
+  in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
+  needs art the kit lacks has none until that art is picked from the packs. No owned pack has a child that reads as one
+  as a silhouette (the Elements core pack's children all have ribbon or pigtail tufts that read as ears), so Agnes
+  walking up the causeway has no picture, and an adult never stands in for her.
+- **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
+  Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
+  from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
+  (`render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
+  under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
+  Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
+- **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
+  third post on day 7, Ebba first at the back step, the empty causeway (Everyone else is all right), Ebba at the step
+  at dusk with tea over the sill (Honest prices), the lamp in the window and the two on the step on the ninth morning
+  (Nine nights), Ebba walking in at the back door (Something new), the shop's front in fog with its door open (Sent
+  home), Ebba at the far post (The shop), at the first post (Spread thin), the figure at the third post (the marsh
+  walk), and the mixes at the back step and the front door. A line that only described what its picture now shows was
+  cut (the clear causeway, before "Nobody is standing at any of the posts").
 - **The ledger shows the news.** Ebba's last entries are written in her hand, each with its date; then the dates carry on
   from the day she went, with nothing written beside them, and her jar label. The empty lines are the news, and the
   `news` field names the line they appear with.
