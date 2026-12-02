@@ -37,12 +37,22 @@ def _fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dic
     return out
 
 
+def handed(before: engine.State, after: engine.State) -> list[engine.Open]:
+    """The commissions `before` had a remedy set aside for that are gone from the ledger in `after`: handed over as a
+    beat of their villager's went (`engine/counter/aside.py`)."""
+    left = {o.visit for o in after.ledger}
+    return [o for o in before.ledger if o.set_aside and o.visit not in left]
+
+
 def exit_of(before: engine.State, after: engine.State, command: engine.Command,
           world: engine.World) -> tuple[str, dict[str, str]] | None:
     """The line showing a visitor go and its fills, when `command` sees one out: the one handed a remedy (they came in
-    for it), else the beat at the counter once the command has taken it off (by how its visit ended, or its scene's)."""
-    if isinstance(command, engine.HandOver):
-        visit = next(v for v in world.content.visits if v.id == command.visit)
+    for it, or called back for the one set aside for them as a `next` let their beat go), else the beat at the counter
+    once the command has taken it off (by how its visit ended, or its scene's)."""
+    took = handed(before, after) if isinstance(command, engine.Next) else []
+    given = took[-1].visit if took else command.visit if isinstance(command, engine.HandOver) else None
+    if given is not None:
+        visit = next(v for v in world.content.visits if v.id == given)
         line = exit_line(world, visit, "served")
         return None if line is None else (line, _fills(after, world, visit))
     here = engine.counter(before, world)

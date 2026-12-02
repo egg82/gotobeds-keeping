@@ -5,7 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next,
-                                 Renew, Serve, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
+                                 Renew, Serve, SetAside, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
                                  closing, ending, level_now, post_on, promises_kept, sealed_nights)
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
@@ -16,6 +16,7 @@ MINUTES_SERVE = 6.0
 """A diagnosis served: reading the table, pencilling, committing."""
 MINUTES_MAKE = 0.0
 MINUTES_HAND_OVER = 6.0
+MINUTES_SET_ASIDE = 0.0
 MINUTES_KEEPING = 6.0
 """A ring threaded at night."""
 MINUTES_RELEASING = 6.0
@@ -43,7 +44,7 @@ MINUTES_STAY_UP = 0.0
 MINUTES_FIND_CLUE = 0.0
 MINUTES_NAME = 0.0
 
-MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "keeping": MINUTES_KEEPING,
+MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING,
            "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING,
            "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO,
            "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE,
@@ -53,7 +54,7 @@ MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HA
 """Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
 
 KINDS: dict[type[Command], str] = {
-    Serve: "serve", Make: "make", HandOver: "hand_over", Thread: "keeping", Unthread: "releasing",
+    Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
     CallBack: "calling_back", Burn: "forgetting", Renew: "renew", Wait: "wait", Trade: "trade", Decline: "decline",
     Choose: "choose", Terms: "terms", Source: "source", EndSlot: "end_slot", WaitFor: "wait_for", StayUp: "stay_up",
     FindClue: "find_clue", Name: "name"}
@@ -90,7 +91,13 @@ class Readout:
     makes: int = 0
     """Remedies made (or tried on a kept input) at the counter."""
     hand_overs: int = 0
-    """Owed remedies handed over."""
+    """Owed remedies handed over (as a villager's return or other beat took what was set aside, or by a logged
+    `HandOver`)."""
+    set_asides: int = 0
+    """Remedies set aside for a promise, at making or from the shelf."""
+    contested: int = 0
+    """Commands after which two or more owed commissions with nothing set aside owed the same remedy: the squeeze the
+    player settles by setting one aside (docs/decisions.md, "A promised remedy is set aside, and collected")."""
     threadings: int = 0
     """Rings threaded at night."""
     releasings: int = 0
@@ -141,7 +148,11 @@ class Readout:
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
-        self.hand_overs += isinstance(command, HandOver)
+        owing = {o.visit for o in before.ledger if o.owes is not None}
+        self.hand_overs += sum(b in owing and r != "none" for b, r in after.results[len(before.results):])
+        self.set_asides += sum(o.set_aside for o in after.ledger) > sum(o.set_aside for o in before.ledger)
+        waiting = [o.owes for o in after.ledger if o.owes is not None and not o.set_aside]
+        self.contested += len(waiting) > len(set(waiting))
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
         self.forgettings += isinstance(command, Burn)

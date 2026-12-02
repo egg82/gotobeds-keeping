@@ -129,7 +129,7 @@ def test_ending_the_morning_over_her_and_the_label_brings_an_afternoon_with_no_o
 
 
 def test_the_guided_route_shows_no_line_twice(make_client: Maker):
-    """What the page reads along Bryony's visit, the serve, the label, the make, her return and the hand-over: a command's
+    """What the page reads along Bryony's visit, the serve, the label, the make for her, and her return for it: a command's
     replies, and a beat's lines each time the beat at the counter changes (the API serves them again while it stays)."""
     play, read, at = start(make_client), list[str](), None
 
@@ -144,7 +144,7 @@ def test_the_guided_route_shows_no_line_twice(make_client: Maker):
 
     take([], play.state().json())
     for kind, payload in [("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}),
-                          ("make", {"recipe": "sleep_tea"}), ("next", {}), ("end_slot", {}), ("hand_over", {"visit": CASE})]:
+                          ("make", {"recipe": "sleep_tea", "aside": CASE}), ("next", {}), ("end_slot", {}), ("next", {})]:
         sent = play.send(kind, payload).json()
         take(sent["said"], sent["state"])
     assert {"sleep_tea_label", "bryony_back_on_step", "bryony_takes_sleep_tea"} <= set(read)
@@ -152,18 +152,24 @@ def test_the_guided_route_shows_no_line_twice(make_client: Maker):
 
 
 def test_the_guided_day_plays_to_evening_and_no_guided_step_is_passed_by_a_done_slot(make_client: Maker):
-    """#349's point 5 with the made tea held: every guided step keeps its slot, and only once the tea is made, with
-    Bryony still to come back for it in the afternoon, does the morning close on its vignette."""
+    """#349's point 5 with the tea made for Bryony: every guided step keeps its slot, and only once the tea is made and
+    set aside for her does the morning close on its vignette. The guided First's hand-over is her call-back: she comes
+    first in the afternoon, and "Go on" (`next`) sees her take it and go, with nothing else to press."""
     play = start(make_client)
     assert play.state().json()["slot_done"] is False, "the guided diagnosis"
     label = play.send("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}).json()["state"]
     assert (label["counter"]["guides_make"], label["slot_done"]) == ("sleep_tea", False), "the guided make"
-    made = play.send("make", {"recipe": "sleep_tea"}).json()["state"]
+    preselected = next(r for r in label["recipes"] if r["id"] == "sleep_tea")["preselected"]
+    assert preselected == CASE, "the make sheet asks who it is for, and she is chosen"
+    made = play.send("make", {"recipe": "sleep_tea", "aside": preselected}).json()["state"]
     assert made["slot_done"] is False, "the label is still at the counter"
+    assert [(e["set_aside"], e["calls_back"]["slot"]) for e in made["ledger"]] == [(True, "afternoon")]
     done = play.send("next").json()["state"]
     assert (done["counter"], done["slot_done"], done["closing"] is not None) == (None, True, True), "her return hands it over"
     back = play.send("end_slot").json()["state"]
-    assert (back["slot"], back["counter"]["beat"], back["counter"]["owing"]["leavable"]) == ("afternoon", "bryony_back_for_tea", False)
-    handed = play.send("hand_over", {"visit": CASE}).json()["state"]
+    assert (back["slot"], back["counter"]["beat"], back["counter"]["owing"]["set_aside"]) == ("afternoon", "bryony_back_for_tea", True)
+    taken = play.send("next").json()
+    assert [line["id"] for line in taken["said"]][0] == "bryony_takes_sleep_tea" and taken["state"]["ledger"] == []
+    handed = taken["state"]
     evening = play.send("end_slot").json()["state"] if handed["counter"] is None else handed
     assert evening["slot"] == "night" and evening["counter"]["beat"] == "wilf_eels"

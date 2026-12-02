@@ -1532,6 +1532,13 @@
                 "type": "null"
               }
             ]
+          },
+          "takes": {
+            "items": {
+              "$ref": "#/components/schemas/CounterRemedyView"
+            },
+            "type": "array",
+            "title": "Takes"
           }
         },
         "type": "object",
@@ -1540,7 +1547,8 @@
           "kind",
           "effect",
           "who",
-          "due"
+          "due",
+          "takes"
         ],
         "title": "AheadView",
         "description": "A beat still ahead in the slot, and what letting it go does."
@@ -1998,6 +2006,28 @@
         ],
         "title": "BurnStepView",
         "description": "One guided step: only `act` is allowed while it is current."
+      },
+      "CallBackView": {
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon"
+            ],
+            "title": "Slot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "slot"
+        ],
+        "title": "CallBackView",
+        "description": "The front-room slot a villager calls back in."
       },
       "CallWorkView": {
         "properties": {
@@ -3083,6 +3113,28 @@
         ],
         "title": "FeatureView"
       },
+      "ForView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "villager",
+          "due"
+        ],
+        "title": "ForView",
+        "description": "An owed commission a remedy being made can be set aside for: what `make` names as `aside`."
+      },
       "ForgetWorkView": {
         "properties": {
           "visit": {
@@ -3781,9 +3833,23 @@
             ],
             "title": "Forgets"
           },
-          "handable": {
+          "set_aside": {
             "type": "boolean",
-            "title": "Handable"
+            "title": "Set Aside"
+          },
+          "asidable": {
+            "type": "boolean",
+            "title": "Asidable"
+          },
+          "calls_back": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallBackView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "terms": {
             "items": {
@@ -3817,7 +3883,9 @@
           "releases",
           "calls",
           "forgets",
-          "handable",
+          "set_aside",
+          "asidable",
+          "calls_back",
           "terms",
           "taken",
           "declinable"
@@ -4270,24 +4338,24 @@
           "remedy": {
             "$ref": "#/components/schemas/CounterRemedyView"
           },
-          "handable": {
+          "set_aside": {
             "type": "boolean",
-            "title": "Handable"
+            "title": "Set Aside"
           },
-          "leavable": {
+          "asidable": {
             "type": "boolean",
-            "title": "Leavable"
+            "title": "Asidable"
           }
         },
         "type": "object",
         "required": [
           "visit",
           "remedy",
-          "handable",
-          "leavable"
+          "set_aside",
+          "asidable"
         ],
         "title": "OwingView",
-        "description": "What the shop owes someone at the counter, and whether it may be handed over now."
+        "description": "What the shop owes someone at the counter, and where it stands."
       },
       "PageView": {
         "properties": {
@@ -4509,6 +4577,24 @@
           "hours": {
             "type": "integer",
             "title": "Hours"
+          },
+          "owed_to": {
+            "items": {
+              "$ref": "#/components/schemas/ForView"
+            },
+            "type": "array",
+            "title": "Owed To"
+          },
+          "preselected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preselected"
           }
         },
         "type": "object",
@@ -4518,7 +4604,9 @@
           "inputs",
           "author",
           "forgotten",
-          "hours"
+          "hours",
+          "owed_to",
+          "preselected"
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now."

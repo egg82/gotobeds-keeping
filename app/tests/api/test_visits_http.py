@@ -63,7 +63,7 @@ def test_a_diagnosis_that_is_not_the_guided_first_offers_keeping_it_and_turning_
     assert (counter["declinable"], counter["deferrable"]) == (True, True)
 
 
-def test_bryony_back_for_the_tea_is_owed_it_and_the_guided_hand_over_cannot_be_left(make_client: Maker):
+def test_with_the_tea_made_for_the_shelf_the_wall_sets_one_aside_and_bryony_calls_back_next_slot(make_client: Maker):
     client, save_id = start(make_client)
     tea: dict[str, object] = {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"}
     assert send(client, save_id, 0, "serve", tea).status_code == 200
@@ -71,9 +71,21 @@ def test_bryony_back_for_the_tea_is_owed_it_and_the_guided_hand_over_cannot_be_l
     assert (label["beat"], label["owing"]) == ("sleep_tea_label", None), "the scene after her is no one's debt"
     assert send(client, save_id, 1, "next", {}).status_code == 200
     assert send(client, save_id, 2, "end_slot", {}).status_code == 200
-    unmade = client.get(f"/api/saves/{save_id}/state").json()["counter"]
-    assert (unmade["beat"], unmade["owing"]["handable"]) == ("bryony_back_for_tea", False)
+    noon = client.get(f"/api/saves/{save_id}/state").json()
+    assert noon["counter"] is None, "no tea set aside: nobody calls back"
     assert send(client, save_id, 3, "make", {"recipe": "sleep_tea"}).status_code == 200
-    counter = client.get(f"/api/saves/{save_id}/state").json()["counter"]
-    assert counter["owing"] == {"visit": "bryony_gran_tired", "remedy": {"id": "sleep_tea", "name": "Sleep tea"}, "handable": True,
-                                "leavable": False}
+    shelf = client.get(f"/api/saves/{save_id}/state").json()
+    [note] = shelf["ledger"]
+    assert (note["set_aside"], note["asidable"], note["calls_back"], shelf["slot_done"]) == (False, True, None, False)
+    assert send(client, save_id, 4, "set_aside", {"visit": "bryony_gran_tired"}).status_code == 200
+    aside = client.get(f"/api/saves/{save_id}/state").json()
+    [note] = aside["ledger"]
+    assert (note["set_aside"], note["calls_back"]["day"]["day"], note["calls_back"]["slot"]) == (True, 2, "morning")
+    assert send(client, save_id, 5, "end_slot", {}).status_code == 200
+    morning = client.get(f"/api/saves/{save_id}/state").json()
+    while morning["slot"] != "morning":
+        assert send(client, save_id, morning["commands"], "next" if morning["counter"] else "end_slot", {}).status_code == 200
+        morning = client.get(f"/api/saves/{save_id}/state").json()
+    assert morning["counter"]["beat"] == "bryony_back_for_tea"
+    assert morning["counter"]["owing"] == {"visit": "bryony_gran_tired", "remedy": {"id": "sleep_tea", "name": "Sleep tea"},
+                                           "set_aside": True, "asidable": False}

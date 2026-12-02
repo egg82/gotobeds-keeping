@@ -54,8 +54,9 @@ class HoldingView(BaseModel):
     label: str | None
     """Ebba's label for a counter remedy: what it treats and for whom; None for an ingredient or when she left none."""
     owed: list[OwedView]
-    """For a counter remedy this trade takes: the owed commissions, in ledger order, that the shop could no longer all
-    hand over after it; empty for an ingredient, a remedy the trade leaves alone, or when stock still covers them."""
+    """For a counter remedy this trade takes: the owed commissions with none set aside, in ledger order, that the shop
+    could no longer all set one aside for after it (one set aside is out of stock, spoken for); empty for an
+    ingredient, a remedy the trade leaves alone, or when stock still covers them."""
 
 
 def person(content: engine.Content, villager_id: str) -> PersonView:
@@ -66,7 +67,7 @@ def person(content: engine.Content, villager_id: str) -> PersonView:
 def _owed_short(state: engine.State, after: engine.State, world: engine.World, item: str) -> list[OwedView]:
     if after.held(item) >= state.held(item):
         return []
-    owing = [o for o in state.ledger if o.owes == item]
+    owing = [o for o in state.ledger if o.owes == item and not o.set_aside]
     return [OwedView(villager=person(world.content, next(v.villager for v in world.content.visits if v.id == o.visit)),
                      left_after=after.held(item)) for n, o in enumerate(owing, 1) if after.held(item) < n]
 

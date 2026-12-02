@@ -170,7 +170,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
      `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
-     A scene in `days.riding` counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
+     A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
      `days.riding[i].villager` for no villager; at `days.riding[i].scene`, `ride_without_once` for a scene whose `when`
      lacks `{"beat": <itself>, "is": ["unmet"]}` and `ride_without_condition` for one with no condition of any other kind.
   7. Supply (`supply_checks.py`). `not_offered_in_time` at `visits[i].on_outcome.<k>.hands_over`, detail the short
@@ -205,6 +205,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      visit's day, unless held in `afford_held.json`, and `held_affordable` there for a held one now in reach; and
      (`grimoire_checks.py`) `forgetting_lets_go` at `grimoire.entries[i].learned.is[j]` for a list entry keyed on a
      forgetting's outcome.
+  13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
+     in the cast and no `when`, and only such a visit names one.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

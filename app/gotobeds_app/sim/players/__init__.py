@@ -1,30 +1,29 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused,
 declining now and then);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
-needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
-(sourcing an input it can't make it from), serves every commission
+needs), burns the bundles it owes and renews the slack rings on the wall, sets a shelf remedy aside for what it owes, makes
+what it owes and lacks for the promise it sets it aside for (sourcing an input it can't make it from), serves every commission
 with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when its memories pay the
 cheapest burn), then lets the day go, reading the years price (`price.py`); `obliging` does the same but serves what each
-villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh."""
+villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh.
+Each settles a scarce remedy its own way (`for_whom`): `diligent` sets it aside for the promise due soonest, `obliging`
+for the one made first, `random` for any owed one or none."""
 
 import random
 from collections.abc import Callable, Iterator
-from functools import cache
 
 from gotobeds_app.content import Library
-from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import (
-    TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
-    Thread, Terms, Trade, Unthread, Visit, terms_offered,
+    TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
+    Terms, Trade, Visit, terms_offered,
     Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
     recipe_for, release_work, renewals, sourceable, waitable,
 )
-from gotobeds_app.minigames import bottle, forget, ring
-from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.minigames.diagnosis import winners
 
 from ..deadlines import calling_needs
 from .price import heeding_price
+from .workings import threads
 
 Player = Callable[[State, Library, World, random.Random], Command]
 
@@ -69,75 +68,6 @@ def _answers(library: Library, visit: Visit) -> Iterator[Serve]:
     return (Serve(visit.id, c.id, r.id) for c in case.conditions for r in case.remedies)
 
 
-_TRIED: dict[tuple[int, bool], tuple[ring.Case, list[tuple[str, ...]]]] = {}
-
-
-def _tried(library: Library, threading: str, holding_only: bool) -> list[tuple[str, ...]]:
-    """A threading's charm lists, winners first. A case is unhashable and the player asks about it every step, so the
-    answer is kept by the case's identity."""
-    case = library.threadings[threading]
-    kept = _TRIED.get((id(case), holding_only))
-    if kept is None or kept[0] is not case:
-        extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
-        kept = (case, [r.charms for r in dict.fromkeys((*ring.winners(case), *extra))])
-        _TRIED[(id(case), holding_only)] = kept
-    return list(kept[1])
-
-
-def _plans(library: Library, work: ReleaseWork, winning_only: bool) -> list[tuple[str, ...]]:
-    return list(_ordered_plans(hanging(library.unthreadings[work.release].case, work.off, work.settled), winning_only))
-
-
-def _burns(case: forget.Case, winning_only: bool) -> tuple[forget.Plan, ...]:
-    """A forgetting's winning plans first, then (unless `winning_only`) every other."""
-    return tuple(dict.fromkeys((*forget.winners(case), *(() if winning_only else forget.plans(case)))))
-
-
-@cache
-def _ordered_plans(case: unthread.Case, winning_only: bool) -> tuple[tuple[str, ...], ...]:
-    """The winning plans first, then (unless `winning_only`) every other: a releasing's plans are asked for at every
-    step of a night it is owed, and a nine-charm ring has thousands."""
-    every = unthread.plans(case)
-    won = tuple(p for p in every if unthread.reading(case, unthread.Plan(p)).status == "released")
-    return tuple(dict.fromkeys((*won, *(() if winning_only else every))))
-
-
-type Working = Thread | Renew | Unthread | CallBack | Burn
-
-
-_threads_of: list[tuple[State, World, bool, tuple[Working, ...]]] = []
-
-
-def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
-    """A `Thread` per ring of each night's work listed, then an `Unthread` per plan of each releasing listed, then a
-    `CallBack` per bottle of each calling back listed, then a `Burn` per plan of each forgetting listed, then a `Renew`
-    of each slack ring listed: the ones that hold, release, call or forget first, or only those. Worked out
-    once for the state and `holding_only` asked about last, as `waits` is."""
-    if _threads_of and _threads_of[0][0] is state and _threads_of[0][1] is world and _threads_of[0][2] == holding_only:
-        return list(_threads_of[0][3])
-    out = _working(state, library, world, holding_only)
-    _threads_of[:] = [(state, world, holding_only, tuple(out))]
-    return out
-
-
-def _working(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
-    out: list[Working] = []
-    for work in night_work(state, world):
-        out += [Thread(work.visit, c) for c in _tried(library, work.threading, holding_only)]
-    for release in release_work(state, world):
-        out += [Unthread(release.visit, p) for p in _plans(library, release, holding_only)]
-    for calling in call_work(state, world):
-        case = library.callings[calling.calling].case
-        tried = bottle.winners(case) if holding_only else (*bottle.winners(case), *bottle.bottles(case))
-        out += [CallBack(calling.visit, b) for b in dict.fromkeys(tried)]
-    for burning in forget_work(state, world):
-        out += [Burn(burning.visit, p.light or "", p.wet, p.cut)
-                for p in _burns(library.forgettings[burning.forgetting], holding_only)]
-    for renewal in renewals(state, world):
-        out.append(Renew(renewal.ring))
-    return out
-
-
 def every_command(state: State, library: Library, world: World) -> Iterator[Command]:
     """Every command worth trying from `state`, the ones most likely accepted first, ending in `EndSlot`."""
     beat = counter(state, world)
@@ -148,9 +78,10 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield from term_picks(state, world)
     for visit in serve_targets(state, library, world):
         yield from _answers(library, visit)
-    yield from (HandOver(o.visit) for o in state.ledger if o.owes is not None)
+    yield from (SetAside(o.visit) for o in state.ledger if o.owes is not None)
     yield from threads(state, library, world, holding_only=False)
     yield from (Make(r.id) for r in world.content.recipes)
+    yield from (Make(r.id, o.visit) for r in world.content.recipes for o in state.ledger if o.owes == r.makes)
     yield from (Source(s.id) for s in world.content.sourcing)
     yield Wait(1)
     yield from (WaitFor(w.id) for w in waits(state, world))
@@ -170,7 +101,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
     if term_picks(state, world):
         kinds["terms"] = 5
     if state.ledger:
-        kinds["hand_over"] = 3
+        kinds["set_aside"] = 3
     rings = threads(state, library, world, holding_only=False)
     if rings:
         kinds["thread"] = 3
@@ -189,9 +120,9 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "terms":
             return rng.choice(term_picks(state, world))
         case "make":
-            return Make(rng.choice(world.content.recipes).id) if world.content.recipes else EndSlot()
-        case "hand_over":
-            return HandOver(rng.choice(state.ledger).visit)
+            return _random_make(state, world, rng)
+        case "set_aside":
+            return SetAside(rng.choice(state.ledger).visit)
         case "source":
             here = [o.sourcing for o in offers(state, world)] or list(world.content.sourcing)
             return Source(rng.choice(here).id) if here else EndSlot()
@@ -205,9 +136,25 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
             return EndSlot()
 
 
-def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
-    """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make of a
-    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`."""
+def _random_make(state: State, world: World, rng: random.Random) -> Command:
+    """A make of any recipe, set aside for any commission owed what it makes, or for none."""
+    if not world.content.recipes:
+        return EndSlot()
+    recipe = rng.choice(world.content.recipes)
+    owed = [o.visit for o in state.ledger if o.owes == recipe.makes and not o.set_aside]
+    return Make(recipe.id, rng.choice([None, *owed]))
+
+
+def for_whom(owing: list[Open], obliging: bool) -> Open:
+    """Which of the promises `owing` (in ledger order) a scarce remedy goes to: the one due soonest, or for an obliging
+    player the one made first."""
+    return owing[0] if obliging else min(owing, key=lambda o: o.due)
+
+
+def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> Command | None:
+    """A holding threading or renewal the night allows now, else a remedy on the shelf set aside for a promise (`for_whom`),
+    else a make of a remedy owed and not held that `make` would accept now, set aside for its promise; none of them for a
+    visit in `avoid`."""
     listed = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     ready = {w.visit for w in listed if w.refused is None} - avoid
     ready |= {r.ring for r in renewals(state, world) if r.refused is None}
@@ -215,15 +162,17 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
                    if (t.ring if isinstance(t, Renew) else t.visit) in ready), None)
     if thread is not None:
         return thread
-    owing = [o for o in state.ledger if o.owes is not None and o.visit not in avoid]
-    handable = next((o for o in owing if state.held(o.owes or "") > 0), None)
-    if handable is not None:
-        return HandOver(handable.visit)
-    lacking = {o.owes for o in owing if state.held(o.owes or "") == 0}
+    owing = [o for o in state.ledger if o.owes is not None and not o.set_aside and o.visit not in avoid]
+    held = [o for o in owing if state.held(o.owes or "") > 0]
+    if held:
+        return SetAside(for_whom(held, obliging).visit)
+    lacking = {o.owes for o in owing}
     recipe = next((r for r in makeable(state, world) if r.makes in lacking), None) if lacking else None
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
-    return Make(recipe.id) if recipe is not None else source_for(state, world, lacking, needed)
+    if recipe is None:
+        return source_for(state, world, lacking, needed)
+    return Make(recipe.id, for_whom([o for o in owing if o.owes == recipe.makes], obliging).visit)
 
 
 def source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
@@ -266,7 +215,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
                    avoid: frozenset[str] = frozenset()) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
-    work = _owed_work(state, library, world, avoid)
+    work = _owed_work(state, library, world, avoid, obliging)
     if work is not None:
         return work
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
@@ -285,7 +234,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     later = [w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
     if not (later and rng.random() < 0.25):
         return EndSlot()
-    lacking = any(o.owes is not None and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
+    lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
     return EndSlot() if lacking else WaitFor(rng.choice(later).id)  # a wait would give up the afternoon that sources it
 
 

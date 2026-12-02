@@ -1,15 +1,15 @@
 """An `on_outcome` entry that owes a counter remedy (`hands_over`) and the line said when it is promised (`promised`)."""
 import pytest
 
-from tests.content_contract.build import GONE, Data, content, data, line, listing, put
+from tests.content_contract.build import GONE, Data, content, data, line, listing, put, returning
 from tests.content_contract.test_format import refused
 
 OWES = ("visits", 0, "on_outcome", "o_tea")
 
 
 def owing(promised: tuple[str, ...] | None = ("ann_promise",)) -> Data:
-    """`data()` with ann's tea outcome owing balm, promised with ann's own line `ann_promise`."""
-    d = data()
+    """`data()` with ann's tea outcome owing balm, promised with ann's own line `ann_promise`, and her return scene."""
+    d = returning(data())
     d["lines"].append(line("ann_promise", "ann", "For me?"))
     put(d, (*OWES, "hands_over"), "balm")
     if promised is not None:
@@ -36,7 +36,8 @@ CHECKS: list[tuple[str, Data, list[tuple[str, str]]]] = [
      [("visits[0].on_outcome.o_tea.promised[0]", "unknown_id"), ("lines[8]", "unused_line")]),
     ("speaker", put(owing(), (*OWES, "promised"), ["bo_hi"]), [("visits[0]:bo_hi", "wrong_speaker"), ("lines[8]", "unused_line")]),
     ("no_due", put(owing(), ("visits", 0, "due_in_days"), GONE), [("visits[0].on_outcome.o_tea.hands_over", "owes_without_due")]),
-    ("no_owes", put(owing(), (*OWES, "hands_over"), GONE), [("visits[0].on_outcome.o_tea.promised", "promised_without_hands_over")]),
+    ("no_owes", put(owing(), (*OWES, "hands_over"), GONE), [("visits[0].on_outcome.o_tea.promised", "promised_without_hands_over"),
+                                                            ("visits[0].returns", "return_without_hands_over")]),
 ]
 
 

@@ -61,7 +61,7 @@ def test_a_record_is_written_once_dated_by_the_command_that_concludes_its_visit(
 
 def test_an_owed_visit_is_recorded_at_the_hand_over_not_the_serve() -> None:
     w = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
-    owed = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
+    owed = vb.owing(vb.to_counter(vb.start(w), w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
     assert "case_d_owe" not in [x for x, _ in owed.learned]
     handed = apply(owed, HandOver("d_owe"), w)
     assert records(w, handed) == [("asked at d_owe", {"lines": ["Found: Chill", "Rubbed it in.", "handed over", "What was wrong."]})]
@@ -76,7 +76,7 @@ def test_the_record_names_what_was_named_and_given_even_when_it_was_wrong() -> N
 
 def test_a_lapsed_case_and_lapsed_owed_work_say_not_seen_to_and_nothing_more() -> None:
     w = world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
-    state = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r1"), w)
+    state = vb.owing(vb.to_counter(vb.start(w), w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
     while len(state.learned) < 2:
         state = apply(state, EndSlot(), w)
     nothing = {"lines": ["Not seen to."]}

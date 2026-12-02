@@ -29,7 +29,7 @@ from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece
 from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..run import Failure, Run, play
-from ..violation import ROUTE_FLOOR, Violation
+from ..violation import ROUTE_FLOOR, SQUEEZE_UNRULED, Violation
 from .placed import LET_GO, placed_days
 from .routes import Route, bad_aims, load_routes, missing, route_player
 
@@ -68,10 +68,18 @@ class Checked:
     """Each invariant a route's run broke, a let-go run's included, and each route aiming at what content lacks, or a
     held line no longer checked."""
     runs: int
+    squeezed: int = 0
+    """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`). Any is a
+    failure: a set-aside unit stays with its promise, and moving one between promises is rejected only while no content
+    owes one remedy twice at once (docs/decisions.md, "A promised remedy is set aside, and collected")."""
 
     @property
     def failures(self) -> tuple[Failure, ...]:
-        return self.broken + tuple(x for f in self.floors for x in f.failures)
+        squeeze = () if not self.squeezed else (Failure(0, "floor", Violation(SQUEEZE_UNRULED, (
+            f"{self.squeezed} of {self.runs} floor runs had two promises owing one remedy at once; a set-aside unit stays "
+            "with its promise only while no content does this, so content that makes the squeeze brings a rule for "
+            "moving a set-aside unit (docs/decisions.md, \"A promised remedy is set aside, and collected\")")), ()),)
+        return self.broken + tuple(x for f in self.floors for x in f.failures) + squeeze
 
 
 def _failure(detail: str) -> Failure:
@@ -214,7 +222,8 @@ def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
                for (t, b), i in holding.items() if (only is None or t in only) and (t, b) not in seen]
     broken += _unreached_best(runs, world, routes, only)
     broken += [f for run in runs.kept.values() for f in run.failures]
-    return Checked(tuple(floors), tuple(broken), len(runs.kept))
+    squeezed = sum(run.readout.contested > 0 for run in runs.kept.values())
+    return Checked(tuple(floors), tuple(broken), len(runs.kept), squeezed)
 
 
 def check_best_play(library: Library, routes: tuple[Route, ...] | None = None,

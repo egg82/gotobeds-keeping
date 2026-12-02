@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 232,
+  "save_id": 3,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -106,7 +106,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false
@@ -155,7 +157,39 @@
     ],
     "author": "ebba",
     "forgotten": false,
-    "hours": 2
+    "hours": 2,
+    "owed_to": [
+     {
+      "visit": "bryony_gran_tired",
+      "villager": {
+       "id": "bryony",
+       "name": "Bryony Teale",
+       "portrait": "bryony"
+      },
+      "due": {
+       "day": 13,
+       "month": 2,
+       "day_of_month": 14,
+       "weekday": "saturday",
+       "feast": null,
+       "village_names": [
+        "Chalk"
+       ],
+       "moon": "waning_crescent",
+       "events": [
+        {
+         "id": "chalk",
+         "name": "The chalk",
+         "hour": null
+        }
+       ],
+       "closed": [],
+       "season": "winter",
+       "weather": "fog"
+      }
+     }
+    ],
+    "preselected": "bryony_gran_tired"
    }
   ],
   "sourcing": [],

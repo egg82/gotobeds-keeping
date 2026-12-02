@@ -79,6 +79,11 @@ class Content:
         return {s.id: s for s in self.scenes}
 
     @cached_property
+    def returning(self) -> dict[str, str]:
+        """Each return scene's visit: the visit whose `returns` names it (`counter/aside.py`)."""
+        return {v.returns: v.id for v in self.visits if v.returns is not None}
+
+    @cached_property
     def riding_by_day(self) -> dict[int, tuple[tuple[str, tuple[str, ...] | None], ...]]:
         """The riding scenes that may come on a played day, worked out once per day (`counter/riding.py`)."""
         return {}

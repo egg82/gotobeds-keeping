@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ..back_room_views import RingView, ring_view
-from ..counter_views import LedgerView, PersonView, ledger_entry, person
+from ..counter_views import CounterRemedyView, LedgerView, PersonView, ledger_entry, person
 from ..day_views import DayView, day_view
 from ..line_views import LineView, line_view, passing_lines
 
@@ -24,6 +24,8 @@ class AheadView(BaseModel):
     """The visit's villager, or a scene's cast."""
     due: DayView | None
     """The last day the commission may be served; None unless `effect` is "commission"."""
+    takes: list[CounterRemedyView]
+    """Each remedy set aside that the villager takes as the beat goes, in ledger order; empty for most beats."""
 
 
 class EndSlotPreviewView(BaseModel):
@@ -63,7 +65,10 @@ def _who(world: engine.World, beat: str) -> list[PersonView]:
 
 def _ahead(one: engine.Ahead, state: engine.State, world: engine.World) -> AheadView:
     due = None if one.due is None else day_view(engine.day_facts(state, world, one.due))
-    return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due)
+    owes = {o.visit: o.owes or "" for o in state.ledger}
+    names = {r.id: r.name for r in world.content.remedies}
+    return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due,
+                     takes=[CounterRemedyView(id=owes[v], name=names[owes[v]]) for v in one.takes])
 
 
 def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerView:

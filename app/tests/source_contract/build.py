@@ -48,7 +48,7 @@ def world(on_hand: dict[str, int] | None = None, sourcing: list[dict[str, Any]] 
 
 def owe(w: World) -> State:
     """Day 1's morning with `d_owe` diagnosed and owed its tea."""
-    return apply(vb.start(w), Serve("d_owe", "c1", "r1"), w)
+    return vb.owing(vb.start(w), w, Serve("d_owe", "c1", "r1"), "tea")
 
 
 def refuses(state: State, command: Command, w: World, code: str) -> None:

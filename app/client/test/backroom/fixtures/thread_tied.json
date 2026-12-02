@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 259,
+  "save_id": 32,
   "commands": 32,
   "day": 10,
   "month": 2,
@@ -49,7 +49,9 @@
     "releases": null,
     "calls": null,
     "forgets": null,
-    "handable": false,
+    "set_aside": false,
+    "asidable": false,
+    "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": true

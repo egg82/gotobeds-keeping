@@ -7,8 +7,9 @@ from gotobeds_app.engine import Recipe, State, World, hours_now, stopped
 from .violation import MAKE_SHOWN, Violation
 
 
-def check_make(before: State, after: State, shown: Recipe, world: World) -> list[Violation]:
-    """`after` is a committed `Make(shown.id)` from `before`, where `shown` is the recipe as `makeable` listed it."""
+def check_make(before: State, after: State, shown: Recipe, world: World, aside: str | None = None) -> list[Violation]:
+    """`after` is a committed `Make(shown.id, aside)` from `before`, where `shown` is the recipe as `makeable` listed it:
+    the remedy made is in stock, or set aside for `aside`'s commission and not in stock."""
     found: list[Violation] = []
     spent = before.hours_left - after.hours_left
     shown_hours = hours_now(before, shown)
@@ -24,6 +25,8 @@ def check_make(before: State, after: State, shown: Recipe, world: World) -> list
     if hours_now(after, shown) > shown_hours:
         found.append(Violation(MAKE_SHOWN, f"{shown.id}: hours rose from {shown_hours} to {hours_now(after, shown)}"))
     made = after.held(shown.makes) - before.held(shown.makes)
-    if made != (0 if stopped(world, shown) else 1):
+    if aside is not None and not any(o.visit == aside and o.set_aside for o in after.ledger):
+        found.append(Violation(MAKE_SHOWN, f"{shown.id}: made for {aside}, not set aside"))
+    if made != (0 if stopped(world, shown) or aside is not None else 1):
         found.append(Violation(MAKE_SHOWN, f"{shown.id}: {made} {shown.makes} made"))
     return found

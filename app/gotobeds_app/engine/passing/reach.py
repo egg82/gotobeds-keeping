@@ -4,7 +4,8 @@ read from where the calendar places the beats still to come, the ledger, the rec
 It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
 engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
-(`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's) and fall by one per promise that can still break, never below the bond once
+(`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's; a remedy owed at the counter
+moves it only once it can be handed over, `handed.py`) and fall by one per promise that can still break, never below the bond once
 reached; asking cannot be unsaid, nor a way's piece unwritten, nor an entry meeting a fate unwritten, and one not
 written yet can come to be while its `learned` can still hold; a ring, the marsh's hold and the heavier of two costs may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
@@ -32,6 +33,7 @@ from ..world import World
 from ..endings.after import beats_on, frozen
 from ..endings.fixed import fate_entries, fate_holds, fate_written
 from .beat_state import holds, standing, when_of
+from .handed import gain_by
 from .kept import Kept
 from .stood import missed, second_of, stands
 
@@ -241,17 +243,18 @@ def _trust_range(state: State, world: World, patron: str, before: Pos, given: Gi
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
     now = here(state)
-    live: list[tuple[Visit, Pos | None]] = []
+    live: list[tuple[Visit, int]] = []
     for v in _movers(world, patron):
         if v.id in given.gone or v.id in path:
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and given.first(v.id, now) <= before:
-            live.append((v, None))
+        if at in ("open", "owed") and (settle := given.first(v.id, now)) <= before:
+            live.append((v, gain_by(state, world, v, patron, settle, False, before)))
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None \
-                and given.first(v.id, _after(pos)) <= before and _comes(state, world, v.id, pos, given, (*path, v.id)):
-            live.append((v, pos))
-    gains = _alternatives(live, patron)
+                and (settle := given.first(v.id, _after(pos))) <= before \
+                and _comes(state, world, v.id, pos, given, (*path, v.id)):
+            live.append((v, gain_by(state, world, v, patron, settle, settle == _after(pos), before)))
+    gains = _alternatives(live)
     t = trust(state, patron)
     falls = sum(1 for v, _ in live if v.villager == patron and _can_break(v))
     return (t if t >= BOND else t - falls), t + sum(gains)
@@ -272,14 +275,14 @@ def _exclusive(a: Visit, b: Visit) -> bool:
     return any(w is not None and w[0] == other.id and w[1] <= {"none", "left"} for w, other in ((x, b), (y, a)))
 
 
-def _alternatives(live: Iterable[tuple[Visit, Pos | None]], patron: str) -> list[int]:
+def _alternatives(live: Iterable[tuple[Visit, int]]) -> list[int]:
     """The best gain of each group of visits only one of which can move trust (`_exclusive` pairwise); any other visit
     counts on its own."""
-    groups: list[list[Visit]] = []
-    for v, _ in live:
-        home = next((g for g in groups if all(_exclusive(v, u) for u in g)), None)
+    groups: list[list[tuple[Visit, int]]] = []
+    for v, gain in live:
+        home = next((g for g in groups if all(_exclusive(v, u) for u, _ in g)), None)
         if home is None:
-            groups.append([v])
+            groups.append([(v, gain)])
         else:
-            home.append(v)
-    return [max(_gain(v, patron) for v in g) for g in groups]
+            home.append((v, gain))
+    return [max(gain for _, gain in g) for g in groups]

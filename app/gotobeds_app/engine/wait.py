@@ -17,6 +17,7 @@ from .slots import day_facts, enter
 from .standing.costs import walk_day
 from .state import State
 from .counter import let_go, visits
+from .counter.aside import calls_back
 from .world import World
 
 
@@ -46,11 +47,11 @@ class WaitPreview:
 
 
 def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
-    """The open commissions whose `due` is on days `first` to `last`, and the rings whose last day is, by day; within a
+    """The open commissions with nothing set aside whose `due` is on days `first` to `last`, and the rings whose last day is, by day; within a
     day commissions in ledger order, then rings in wall order. None once an ending is fixed (`endings/after.py`)."""
     if frozen(state):
         return ()
-    owed = [Due(o.due, "commission", o.visit) for o in state.ledger]
+    owed = [Due(o.due, "commission", o.visit) for o in state.ledger if not o.set_aside]
     rings = [Due(through, "ring", h.ring) for h in state.wall if (through := holds_through(h)) is not None]
     return tuple(d for d in sorted(owed + rings, key=lambda d: (d.day, d.kind != "commission")) if first <= d.day <= last)
 
@@ -60,7 +61,8 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days; Refused("past_the_walk") when
     the last years are paid and it begins on the walk's day or after, which nothing but the walk reaches;
     Refused("played_day_between") when a played day, or a beat with nothing placed (`skip.py`, `stop_day`: Ebba's
-    arrival at the back step, the walk's dawn), lies before the arrival; Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
+    arrival at the back step, the walk's dawn; or a villager calling back for a remedy set aside, `counter/aside.py`),
+    lies before the arrival; Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
     Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
@@ -75,6 +77,8 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     if visits.played_between(world, state.day, arrival) or (stop is not None and stop < arrival):
         raise Refused("played_day_between")
     gone = let_go.let_go_day(state, world)
+    if any(o.set_aside and calls_back(gone, world, o.visit)[0] < arrival for o in gone.ledger):
+        raise Refused("played_day_between")
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),
