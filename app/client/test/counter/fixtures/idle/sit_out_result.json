@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 59,
+  "save_id": 186,
   "commands": 6,
   "day": 1,
   "month": 2,
@@ -476,7 +476,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_winter_boys",
+   "id": "idle_winter_horse",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -485,7 +485,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Boys go along the street knocking for anything going. They skip your door, then come back for it.",
+     "text": "A horse stands tied in the road with a blanket over its back, steaming, while its owner talks in a doorway.",
      "points_at": [],
      "cue": null
     }

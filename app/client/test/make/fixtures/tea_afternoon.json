@@ -1,5 +1,5 @@
 {
- "save_id": 66,
+ "save_id": 193,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -54,7 +54,17 @@
   "terms": null,
   "sealed_until": null,
   "declinable": false,
-  "blank_list": null
+  "deferrable": false,
+  "blank_list": null,
+  "owing": {
+   "visit": "bryony_gran_tired",
+   "remedy": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "handable": false,
+   "leavable": true
+  }
  },
  "ledger": [
   {

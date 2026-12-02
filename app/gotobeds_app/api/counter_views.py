@@ -47,6 +47,19 @@ class PickView(BaseModel):
     name: str
 
 
+class OwingView(BaseModel):
+    """What the shop owes someone at the counter, and whether it may be handed over now."""
+
+    visit: str
+    """The commission's visit id: what a `hand_over` command names as `visit`."""
+    remedy: CounterRemedyView
+    handable: bool
+    """A `hand_over` command naming `visit` would be accepted now: the remedy is in stock."""
+    leavable: bool
+    """Letting them go without it is offered: False while the hand-over is the guided First's, which is the only live
+    action."""
+
+
 class CounterView(BaseModel):
     """The beat at the counter: a visit or a scene, and what to show of it now."""
 
@@ -81,10 +94,16 @@ class CounterView(BaseModel):
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
     out every pick that owes it. None otherwise."""
     declinable: bool
-    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
+    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet. False on
+    a guided First's diagnosis visit, where only the guided action is offered (the engine would still accept it)."""
+    deferrable: bool
+    """A diagnosis visit may be let go for later (`next`), its commission staying on the wall: True for a diagnosis visit
+    that is not a guided First, False for the guided one, where only the guided action is offered, and for any other beat."""
     blank_list: BlankListView | None
     """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
     (the marsh ending's last); None for any other beat."""
+    owing: OwingView | None
+    """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
 
 
 class LedgerView(BaseModel):
@@ -145,6 +164,19 @@ def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) ->
                                *(holding_view(state, after, world, r, "remedy") for r in visit.wants)])
 
 
+def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, ...]) -> OwingView | None:
+    visits = {v.id: v for v in world.content.visits}
+    for entry in state.ledger:
+        owed = engine.owed(state, entry.visit)
+        if entry.visit == beat or visits[entry.visit].villager not in who or owed is None or owed.owes is None:
+            continue
+        remedy = next(r for r in world.content.remedies if r.id == owed.owes)
+        handable = _accepted(state, engine.HandOver(entry.visit), world)
+        return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), handable=handable,
+                         leavable=not (handable and visits[entry.visit].guided))
+    return None
+
+
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
     beat = engine.counter(state, world)
     if beat is None:
@@ -155,10 +187,11 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
-                           pages=pages_view(state, content, scene.cast),
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False,
+                           owing=_owing(state, world, beat, scene.cast), pages=pages_view(state, content, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
+    guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     shut = _sealed_until(state, world, visit)
@@ -172,8 +205,9 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
-                       declinable=_accepted(state, engine.Decline(visit.id), world),
-                       pages=pages_view(state, content, (visit.villager,)), blank_list=None)
+                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided,
+                       pages=pages_view(state, content, (visit.villager,)), blank_list=None,
+                       owing=_owing(state, world, beat, (visit.villager,)))
 
 
 def _night(reply: engine.Reply | None) -> bool:

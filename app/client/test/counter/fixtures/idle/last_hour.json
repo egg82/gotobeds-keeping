@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 58,
+  "save_id": 185,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -371,7 +371,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_scales",
+   "id": "idle_rush_ring",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -380,7 +380,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You polish the brass pan of the scales until the window shows in it.",
+     "text": "A girl sits on your step plaiting a rush into a ring. She leaves it there when she goes.",
      "points_at": [],
      "cue": null
     }

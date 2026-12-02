@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 57,
+  "save_id": 184,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -366,7 +366,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_sieve",
+   "id": "idle_off_cough",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -375,7 +375,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Two women stop outside the window to argue over a borrowed sieve. When they walk on, neither of them is carrying it.",
+     "text": "A small girl asks for something for her mother's cough. When you ask which house, she points out of the window, at the fen.",
      "points_at": [],
      "cue": null
     }
