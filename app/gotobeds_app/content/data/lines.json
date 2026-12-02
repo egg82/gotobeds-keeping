@@ -31,7 +31,7 @@
     {"text": "Bryony tucks the cloth back over her basket and "}, {"text": "ducks out under the low lintel", "cue": "door"}, {"text": ". Gran will have an opinion on whatever is in it by supper."}
   ]},
   {"id": "bryony_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony "}, {"text": "steps down into the yard with her empty basket", "cue": "door"}, {"text": ". She will be back for the tea by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
+    {"text": "Bryony "}, {"text": "steps down into the yard with her empty basket", "cue": "door"}, {"text": "."}
   ]},
   {"id": "bryony_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"Gran will have to grumble a while longer, then,\" Bryony says. She "}, {"text": "goes out into the fog", "cue": "door"}, {"text": " with nothing to take back to Gran yet."}
@@ -1290,8 +1290,6 @@
   {"id": "abner_maud_dropsy_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Abner "},
     {"text": "goes home to tell Maud the draught is coming", "cue": "door"},
-    {"text": ". He'll be back for it by "},
-    {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "abner_maud_dropsy_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1516,8 +1514,6 @@
   {"id": "wat_kit_cough_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wat "},
     {"text": "lifts Kit off the step outside and carries him home", "cue": "door"},
-    {"text": ". He'll be back for the sleep tea by "},
-    {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "wat_kit_cough_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1538,8 +1534,6 @@
   {"id": "lettice_son_walks_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Lettice "},
     {"text": "goes back to the Bells to sit up with her boy until it's ready", "cue": "door"},
-    {"text": ". She'll be in for the sleep tea by "},
-    {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "lettice_son_walks_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1560,8 +1554,6 @@
   {"id": "josiah_fog_cough_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Josiah "},
     {"text": "goes out coughing to see to the horse", "cue": "door"},
-    {"text": ". He'll call back for the fog syrup by "},
-    {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "josiah_fog_cough_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1599,8 +1591,6 @@
   {"id": "jory_knocks_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Lettice "},
     {"text": "goes back to keep the stranger off the drink", "cue": "door"},
-    {"text": ". She'll call for the sleep tea by "},
-    {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "jory_knocks_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1755,9 +1745,6 @@
   ]},
   {"id": "exit_served_street", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They", "fills": "visitor"}, {"text": " goes out into the street, and "}, {"text": "the door bangs shut", "cue": "door"}, {"text": "."}
-  ]},
-  {"id": "exit_owed_back", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "They", "fills": "visitor"}, {"text": " goes out and will be back for it by "}, {"text": "the day it falls due", "fills": "due"}, {"text": ". "}, {"text": "The door shuts", "cue": "door"}, {"text": "."}
   ]},
   {"id": "exit_promised_until", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They", "fills": "visitor"}, {"text": " goes out, and "}, {"text": "the door clicks shut", "cue": "door"}, {"text": ". You have until "}, {"text": "the day it falls due", "fills": "due"}, {"text": " to do the work."}
