@@ -72,7 +72,7 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
     assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
-    assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
+    assert (run.readout.makes, run.readout.hand_overs) == (5, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():

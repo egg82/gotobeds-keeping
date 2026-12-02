@@ -71,7 +71,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         if s.guides_make is not None and s.guides_make not in {r.id for r in content.recipes}:
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         yield from (Problem(f"scenes[{i}].wants.{k}", "unknown_id") for k, x, known in (() if s.wants is None else (
-            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), ("event", s.wants.event, events))) if x not in known)
+            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), ("event", s.wants.event, events),
+            *((k, getattr(s.wants, k), lines) for k in ("line", "come", "now", "let_go")))) if x not in known)
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"
         yield from (Problem(f"{w}.inputs.{x}", "unknown_id") for x, _ in r.inputs if x not in ingredients)
@@ -82,9 +83,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     yield from (Problem(f"rings[{i}].villager", "unknown_id") for i, r in enumerate(content.rings) if r.villager not in villagers)
     yield from (Problem(f"rings[{i}].holders[{j}]", "unknown_id") for i, r in enumerate(content.rings)
                 for j, x in enumerate(r.holders) if x not in villagers)
-    for i, d in enumerate(content.days.played):
-        if d.skip_line is not None and d.skip_line not in lines:
-            yield Problem(f"days.played[{i}].skip_line", "unknown_id")
+    yield from (Problem(f"days.played[{i}].skip_line", "unknown_id") for i, d in enumerate(content.days.played)
+                if d.skip_line is not None and d.skip_line not in lines)
     yield from (Problem(f"rumours[{i}].line", "unknown_id") for i, r in enumerate(content.rumours) if r.line not in lines)
 
 
@@ -95,7 +95,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
-    speakers += [(f"scenes[{i}].wants", (s.wants.line,), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
+    speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()

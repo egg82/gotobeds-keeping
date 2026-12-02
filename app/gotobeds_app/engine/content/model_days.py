@@ -14,11 +14,18 @@ SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_la
 
 @dataclass(frozen=True)
 class Want:
-    """Something the shop wants that a calendar event will bring: the recipe it is wanted for, the event, and the line in
-    the shop's voice its wall note says. It stands from the scene seen until the recipe is made or it is turned down."""
+    """Something the shop wants that a calendar event will bring: the recipe it is wanted for, the event, and its lines in
+    the shop's voice. It stands from the scene seen until the recipe is made or it is turned down."""
     recipe: str
     event: str
     line: str
+    """What its wall note says while the event's goods are still to come."""
+    come: str
+    """What the note says once they have come."""
+    now: str
+    """What the note says under `come` while the recipe can be made now."""
+    let_go: str
+    """What the end-of-slot sheet says when ending the slot lets it go for the rest of the day."""
 
 
 @dataclass(frozen=True)

@@ -118,8 +118,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
              "leaves"?: line id (showing the cast go, said as the scene leaves the counter),
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day),
-             "wants"?: {"recipe": id, "event": calendar event id, "line": line id} (a want put on the ledger as the
-                      scene is seen)}
+             "wants"?: {"recipe": id, "event": calendar event id, "line", "come", "now", "let_go": line ids} (a want
+                      put on the ledger as the scene is seen: its note while the event's goods are to come, once they
+                      have, under that while the recipe can be made now, and the end-of-slot sheet's line)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}

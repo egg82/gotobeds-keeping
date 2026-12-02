@@ -105,6 +105,7 @@ for name, steps in (('owing/unmade', tea), ('owing/made', (SLEEP_TEA, ('make', {
 eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
+save('counter/fixtures/want/end_slot_preview', play(*eel[:-1]).get('end-slot-preview'))  # the salt in on Tuesday morning: ending lets the want go
 cart = (SLEEP_TEA, END, END, WILF, END, NEXT, END)  # Josiah let go on Tuesday morning: the bottles are still held
 save('source/fixtures/cart_afternoon', play(*cart).get('state'))
 save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter_order'})).last)

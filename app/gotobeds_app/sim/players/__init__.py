@@ -1,9 +1,8 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused,
-declining now and then);
-`diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
-needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
-(sourcing an input it can't make it from), serves every commission
-with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when its memories pay the
+declining now and then); `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes
+(asking for the sundew a bottle needs), burns the bundles it owes and renews the slack rings on the wall, hands over what
+it owes, makes what it owes and lacks or a want holding the slot names (sourcing an input it can't make it from), serves
+every commission with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when its memories pay the
 cheapest burn), then lets the day go, reading the years price (`price.py`); `obliging` does the same but serves what each
 villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh."""
 
@@ -19,6 +18,7 @@ from gotobeds_app.engine import (
     Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
     recipe_for, release_work, renewals, sourceable, waitable,
 )
+from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.minigames.diagnosis import winners
@@ -206,8 +206,8 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
 
 
 def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str]) -> Command | None:
-    """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make of a
-    remedy owed and not held that `make` would accept now; none of them for a visit in `avoid`."""
+    """A holding threading or renewal the night allows now, else a hand-over the shop can make now, else a make `make`
+    would accept now of a remedy owed and not held or of a want holding the slot; none of them for a visit in `avoid`."""
     listed = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     ready = {w.visit for w in listed if w.refused is None} - avoid
     ready |= {r.ring for r in renewals(state, world) if r.refused is None}
@@ -220,7 +220,7 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
     if handable is not None:
         return HandOver(handable.visit)
     lacking = {o.owes for o in owing if state.held(o.owes or "") == 0}
-    recipe = next((r for r in makeable(state, world) if r.makes in lacking), None) if lacking else None
+    recipe = next((r for r in makeable(state, world) if r.makes in lacking or r.id in wanted_now(state, world)), None)
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
     return Make(recipe.id) if recipe is not None else source_for(state, world, lacking, needed)

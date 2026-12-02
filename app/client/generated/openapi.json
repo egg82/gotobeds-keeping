@@ -2896,6 +2896,13 @@
             "type": "array",
             "title": "Passing"
           },
+          "wants": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Wants"
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -2912,6 +2919,7 @@
           "skipped",
           "skip_line",
           "passing",
+          "wants",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -6347,6 +6355,20 @@
           "line": {
             "$ref": "#/components/schemas/LineView"
           },
+          "come": {
+            "type": "boolean",
+            "title": "Come"
+          },
+          "now": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "event": {
             "type": "string",
             "title": "Event"
@@ -6371,12 +6393,14 @@
           "scene",
           "recipe",
           "line",
+          "come",
+          "now",
           "event",
           "event_name",
           "arrives"
         ],
         "title": "WantView",
-        "description": "Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and\nmoves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it."
+        "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it\ndown; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`."
       },
       "WayPageView": {
         "properties": {

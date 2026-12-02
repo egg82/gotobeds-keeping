@@ -1,36 +1,52 @@
 """The wants on the ledger as the play routes show them (`engine/counter/wants.py`; docs/decisions.md, "A slot with
-nothing more in it closes on a vignette"): each with its line in the shop's voice and the arrival it waits on."""
+nothing more in it closes on a vignette"): each with its lines in the shop's voice and the arrival it waits on until its
+goods have come."""
 
 from pydantic import BaseModel
 
 from ... import engine
-from ...engine.counter.wants import standing
+from ...engine.counter.wants import arrived, standing
 from ..day_views import DayView, day_view
 from ..line_views import LineView, line_view
 
 
 class WantView(BaseModel):
-    """Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and
-    moves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it."""
+    """Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it
+    holds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it
+    down; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`."""
 
     scene: str
     """The scene that put it on the ledger: what `decline` names to turn it down."""
     recipe: str
     line: LineView
-    """What its note says, in the shop's voice."""
+    """What its note says first, in the shop's voice: what the shop needs while the goods are still to come (`come` is
+    false), and that they have come once they have."""
+    come: bool
+    """The shop holds enough of every input of `recipe` the event brings: the arrival is no longer to come, so `arrives`
+    is None and the note names no arrival."""
+    now: LineView | None
+    """The line under `line` while `recipe` can be made now (`come` is then true); None otherwise."""
     event: str
     event_name: str
     arrives: DayView | None
-    """The day the event comes: today while it holds today, else the next day it begins; None when the calendar has no
-    later one."""
+    """The day the event comes while its goods are still to come: today while it holds today, else the next day it
+    begins. None once `come` is true, or when the calendar has no later one."""
+
+
+def _arrives(state: engine.State, world: engine.World, event: str) -> DayView | None:
+    here = any(e.id == event for e in world.calendar.facts(state.day).events)
+    day = state.day if here else world.calendar.next_start(state.day, event)
+    return None if day is None else day_view(engine.day_facts(state, world, day))
 
 
 def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
+    ready = {r.id for r in engine.makeable(state, world)}
     out: list[WantView] = []
     for scene, want in standing(state, world):
-        here = any(e.id == want.event for e in world.calendar.facts(state.day).events)
-        day = state.day if here else world.calendar.next_start(state.day, want.event)
-        out.append(WantView(scene=scene, recipe=want.recipe, line=line_view(world.content, want.line, state), event=want.event,
-                            event_name=next(e.name for e in world.calendar.events if e.id == want.event),
-                            arrives=None if day is None else day_view(engine.day_facts(state, world, day))))
+        come = arrived(state, world, want)
+        out.append(WantView(scene=scene, recipe=want.recipe, come=come,
+                            line=line_view(world.content, want.come if come else want.line, state),
+                            now=line_view(world.content, want.now, state) if want.recipe in ready else None,
+                            event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),
+                            arrives=None if come else _arrives(state, world, want.event)))
     return out

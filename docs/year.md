@@ -48,7 +48,7 @@ issue that writes the slot.
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 1 | Mon 2 Feb, Candlemas | Bryony 1: `bryony_gran_tired`; Wilf's eels, `wilf_eels` | 12 | counter | day | built |
-| 2 | Tue 3 Feb | Josiah's cart, `josiah_cart`; Wilf's eel dare | | | day | built |
+| 2 | Tue 3 Feb | Josiah's cart, `josiah_cart`, bringing the salt in the morning, when the eels can be salted; Wilf's eel dare | | | day | built |
 | 4 | Thu 5 Feb | Bryony 2: `bryony_tom_cough` | 3 | counter | day | built |
 | 7 | Sun 8 Feb | The walk to the third post. Ends the arc | | | day | built |
 

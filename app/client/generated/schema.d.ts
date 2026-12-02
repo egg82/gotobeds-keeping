@@ -915,6 +915,8 @@ export interface components {
             skip_line: components["schemas"]["LineView"] | null;
             /** Passing */
             passing: components["schemas"]["LineView"][];
+            /** Wants */
+            wants: components["schemas"]["LineView"][];
             /** Lets Go */
             lets_go: boolean;
         };
@@ -2046,8 +2048,9 @@ export interface components {
         };
         /**
          * WantView
-         * @description Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and
-         *     moves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it.
+         * @description Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it
+         *     holds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it
+         *     down; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`.
          */
         WantView: {
             /** Scene */
@@ -2055,6 +2058,9 @@ export interface components {
             /** Recipe */
             recipe: string;
             line: components["schemas"]["LineView"];
+            /** Come */
+            come: boolean;
+            now: components["schemas"]["LineView"] | null;
             /** Event */
             event: string;
             /** Event Name */
