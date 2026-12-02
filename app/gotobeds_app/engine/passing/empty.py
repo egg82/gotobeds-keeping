@@ -19,7 +19,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..make import makeable
 from ..state import State
-from ..counter.visits import counter
+from ..counter.order import counter
 from ..supply.source import stops
 from ..world import World
 

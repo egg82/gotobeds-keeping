@@ -23,7 +23,8 @@ from ..commands import Choose, Terms
 from ..errors import Refused
 from ..state import State
 from . import terms
-from .visits import behind, counter, owe, visit_of
+from .order import behind, counter
+from .visits import owe, visit_of
 from ..world import World
 
 

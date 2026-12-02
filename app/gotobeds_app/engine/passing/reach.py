@@ -23,7 +23,7 @@ from dataclasses import dataclass
 
 from ..back_room.call import stayed
 from ..content import Content, Visit, When
-from ..counter.visits import slot_beats
+from ..counter.order import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
 from ..standing.patrons import BOND, never_asked, trust, worth

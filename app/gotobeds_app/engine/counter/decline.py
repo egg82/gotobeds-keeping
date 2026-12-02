@@ -18,7 +18,8 @@ from ..commands import Decline
 from ..errors import Refused
 from ..state import State
 from ..world import World
-from .visits import behind, counter, visit_of
+from .order import behind, counter
+from .visits import visit_of
 
 DECLINED = "declined"
 """The result a declined offer records, which its echo's `when` names."""
