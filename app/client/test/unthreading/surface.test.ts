@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView, UnthreadingView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
 import { allows, currentStep, isTarget, type Hand } from '../../src/unthreading/guide';
-import { readingOf, type Plan } from '../../src/unthreading/reading';
+import { liveOf, readingOf, type Plan } from '../../src/unthreading/reading';
 import { captionOf, goalOf, laterText, statusOf, subjectLines } from '../../src/unthreading/words';
 import tableJson from './fixtures/first.json';
 import nightJson from './fixtures/release_night.json';
@@ -16,7 +16,7 @@ const night = nightJson as StateView;
 const released = releasedJson as CommandResult;
 
 function hand(plan: Plan, guided: boolean): Hand {
-  return { plan, reading: readingOf(table, plan), hours: table.hours, guided, locked: false,
+  return { plan, reading: readingOf(table, plan), hours: table.hours, live: liveOf(table), guided, locked: false,
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
@@ -66,3 +66,11 @@ assert.equal(goalOf(named), 'Free Maud.');
 assert.equal(statusOf(r), 'Unthreading this plan releases it.');
 assert.equal(laterText([]), '');
 assert.equal(laterText(['Reg', 'Bo', 'Ann']), 'Reg, Bo and Ann come back in the afternoon.');
+
+// Another visit's charm can't come off and says so; a charm gone earlier is gone.
+const visits = { ...table, inert: ['grass'], gone: ['thread'] };
+const other: Hand = { ...hand([], false), live: liveOf(visits) };
+assert.ok(!allows(other, { kind: 'take', charm: 'grass' }) && !allows(other, { kind: 'take', charm: 'thread' }));
+assert.ok(allows(other, { kind: 'take', charm: 'lead' }));
+assert.equal(captionOf(visits, [], readingOf(visits, []), 2), 'not tonight');
+assert.equal(captionOf(visits, [], readingOf(visits, []), 0), 'gone');
