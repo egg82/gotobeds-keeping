@@ -1532,6 +1532,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Label */
+            label: string;
             /** Level */
             level: number;
             /** Book Away Days */

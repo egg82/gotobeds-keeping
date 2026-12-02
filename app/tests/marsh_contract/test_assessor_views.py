@@ -21,6 +21,7 @@ def test_the_block_says_the_seal_the_book_and_what_saturday_decides() -> None:
     nxt = view.next_visit
     assert nxt is not None and (nxt.on.day, nxt.known, nxt.if_stuck, nxt.if_moving) == (39, False, "seal", "notice")
     assert [s.id for s in view.stages] == ["weighs", "notice", "seal"] and len(view.signs) == 2
+    assert [s.label for s in view.stages] == ["weighing", "notice", "sealing"]
     assert view.warning == [], "the day after a visit carries no warning"
 
 
