@@ -16,18 +16,18 @@ for (const { table, readings } of cases) {
     checked++;
   }
 }
-assert.equal(checked, 73 + 1904, 'every shipped ring and the sample slice were compared');
+assert.equal(checked, 13 + 1904, 'every shipped ring and the sample slice were compared');
 
 // The control: a mirror that let a feather free what a root holds would not match the generated readings.
 const freeBeatsRoot = (acts: Act[]): string => (acts.some((a) => a.kind === 'free') ? 'freed' : acts.some((a) => a.kind === 'hold') ? 'held' : 'unheld');
 const stateOf = (r: Expected): string => r.subjects[cases[0]!.table.goal]?.state ?? '';
 assert.ok(cases.some(({ readings }) => readings.some((r) => freeBeatsRoot(r.acts) !== stateOf(r))), 'the fixture can tell a wrong rule apart');
 const ring: Ring = ['tooth', 'grass', 'feather'];
-assert.equal(readingOf(cases[0]!.table, ring).verdict, 'unheld', 'a root keeps a feather from freeing');
+assert.equal(readingOf(cases[1]!.table, ring).verdict, 'unheld', 'a root keeps a feather from freeing');
 
 // An empty place keeps two charms apart, and an empty ring reads as unheld.
 assert.deepEqual(neighbours(['tooth', null, 'bit'], 0), [2]);
 assert.deepEqual(neighbours(['tooth', null, null, 'bit'], 0), [3]);
 const kit = cases[0]!.table;
-assert.deepEqual(emptyRing(kit), [null, null, null]);
+assert.deepEqual(emptyRing(kit), [null, null]);
 assert.equal(readingOf(kit, emptyRing(kit)).verdict, 'unheld');

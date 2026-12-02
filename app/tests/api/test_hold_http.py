@@ -26,7 +26,7 @@ def test_a_keeping_says_it_sticks_the_next_chalk_and_then_does(make_client: Make
     [work] = save.state()["night_work"]
     assert work["sticks_mark"] is True
     before = save.state()["chalk"]["readings"][-1]["inches"]
-    save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "grass"]})
+    save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit"]})
     while save.state()["weekday"] != "saturday":
         state = save.state()
         save.send("next" if state["counter"] is not None else "end_slot")

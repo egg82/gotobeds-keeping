@@ -310,7 +310,9 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is three charms on a cord of two places (the size
+plan's 3, #317): on three places every ring of three charms is the same ring turned, so it would hold however it was
+filled and teach nothing; on two, the milk tooth beside the bit holds Kit and the feather beside either does not. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes

@@ -1,6 +1,6 @@
 {
  "id": "kit_keeping",
- "places": 3,
+ "places": 2,
  "charms": [
   {
    "id": "tooth",
@@ -17,14 +17,6 @@
    "names": null,
    "asks": false,
    "rule": "Holds what the charms beside it name."
-  },
-  {
-   "id": "grass",
-   "name": "Fen grass",
-   "kind": "root",
-   "names": null,
-   "asks": false,
-   "rule": "Roots what the charms beside it name. A feather can't free it."
   },
   {
    "id": "feather",
@@ -72,27 +64,14 @@
     {
      "kind": "charm",
      "id": "tooth"
-    }
-   ],
-   "do": "Thread the bridle bit beside the tooth.",
-   "why": "A bit holds what the charms beside it name, and the tooth names Kit."
-  },
-  {
-   "act": "place",
-   "charm": "grass",
-   "at": 2,
-   "lights": [
-    {
-     "kind": "charm",
-     "id": "grass"
     },
     {
      "kind": "charm",
      "id": "feather"
     }
    ],
-   "do": "Thread the fen grass in the last place.",
-   "why": "Every place needs a charm, and the last place sits beside both the tooth and the bit. A feather there would free Kit, but the grass roots him."
+   "do": "Thread the bridle bit beside the tooth.",
+   "why": "A bit holds what the charms beside it name, and the tooth names Kit. The feather would free him, so it stays off the cord."
   },
   {
    "act": "commit",

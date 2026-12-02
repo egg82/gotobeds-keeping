@@ -31,7 +31,7 @@ def test_a_guided_first_that_does_not_end_held_goes_red() -> None:
     lib = library()
     kit = lib.threadings["kit_keeping"]
     assert kit.guide is not None
-    steps = [replace(s, act=Place("feather", s.act.at)) if isinstance(s.act, Place) and s.act.charm == "grass" else s
+    steps = [replace(s, act=Place("feather", s.act.at)) if isinstance(s.act, Place) and s.act.charm == "bit" else s
              for s in kit.guide.steps]
     found = check_cases(_with(lib, kit_keeping=replace(kit, guide=Guide(tuple(steps), kit.guide.done))))
     assert [v.detail for v in found] == ["kit_keeping fails guide_slack", "kit_keeping: the guided ring does not hold"]

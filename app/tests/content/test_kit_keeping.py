@@ -12,7 +12,7 @@ def kit() -> Case:
 
 def test_kit_keeping_is_tiny_guided_and_passes_the_solver() -> None:
     keeping = kit()
-    assert keeping.places == 3 and keeping.guide is not None
+    assert (keeping.places, len(keeping.charms)) == (2, 3) and keeping.guide is not None
     assert check_case(keeping).ok
 
 
@@ -21,7 +21,7 @@ def test_the_one_winning_ring_is_the_guided_ring() -> None:
     assert keeping.guide is not None
     guided = tuple(s.act.charm for s in keeping.guide.steps if isinstance(s.act, Place))
     [won] = winners(keeping)
-    assert len(rings(keeping)) == 4 and won.verdict == "fast"
+    assert len(rings(keeping)) == 3 and won.verdict == "fast"
     assert sorted(won.charms) == sorted(guided)
     outcome = commit(keeping, Plan(guided))
     assert (outcome.kind, outcome.outcome) == ("held", "kit_kept")
