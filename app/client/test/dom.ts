@@ -8,6 +8,8 @@ export class FakeDocument {
   focused: FakeElement | null = null;
   readonly listeners: Record<string, Listener[]> = {};
   createElement(tag: string): FakeElement { return new FakeElement(tag, this); }
+  createTextNode(text: string): string { return text; }
+  createElementNS(_ns: string, tag: string): FakeElement { return new FakeElement(tag, this); }
   addEventListener(type: string, fn: Listener): void { (this.listeners[type] ??= []).push(fn); }
   removeEventListener(type: string, fn: Listener): void {
     this.listeners[type] = (this.listeners[type] ?? []).filter((l) => l !== fn);
@@ -68,12 +70,27 @@ export class FakeElement {
 /** The element as the page's own type, for handing to code written against the real DOM. */
 export const asDom = (e: FakeElement): HTMLElement => e as unknown as HTMLElement; // a fake DOM node -- node has no DOM
 
+/** The fake document as the page's own type. */
+export const asDoc = (d: FakeDocument): Document => d as unknown as Document; // a fake document -- node has no DOM
+/** What the page drew, as the fake it is. */
+export const asFake = (e: HTMLElement): FakeElement => e as unknown as FakeElement; // drawn over the fake document -- node has no DOM
+
 /** The fake as a test sees it: tap by selector. */
 export function tap(layer: FakeElement, sel: string): FakeElement {
   const hit = layer.querySelector<FakeElement>(sel);
   if (hit === null) throw new Error(`nothing matches ${sel}`);
   hit.click();
   return hit;
+}
+
+/** A guided First's closing screen: the one line, then the one control back, and nothing else live on the page. */
+export function closingOf(layer: FakeElement): { line: string; shape: string[]; live: string[] } {
+  const box = layer.querySelector<FakeElement>('.th-guide.done');
+  if (box === null) throw new Error('no closing line');
+  return {
+    line: box.querySelector<FakeElement>('.now')?.text ?? '', shape: box.all().map((e) => e.tag),
+    live: layer.all().filter((e) => e.tag === 'button' && e.attrs['aria-disabled'] === undefined).map((e) => e.text),
+  };
 }
 
 /** Lets a tapped control's awaited command settle. */

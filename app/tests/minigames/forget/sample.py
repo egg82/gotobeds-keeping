@@ -38,7 +38,7 @@ FIRST: dict[str, Any] = {
             {"act": {"kind": "commit"}, "lights": [{"kind": "herb", "id": "wed"}],
              "do": "Light it.", "why": "The wedding is moss and never burns, so only the door will go."},
         ],
-        "walk": ["The door burned. The cut tie kept her boy safe, and the fire stopped at the moss."],
+        "done": "The bundle is burned.",
     },
 }
 

@@ -34,10 +34,7 @@
           "why": "The wedding is damp moss and never burns, so only the door will go. Lighting it is when you pay."
         }
       ],
-      "walk": [
-        "The door burned, and the fire stopped at the wedding, which is damp moss.",
-        "Her boy's tie was cut, so the fire never reached his name."
-      ]
+      "done": "The bundle has burned to ash. Your first forgetting is done."
     }
   },
   {

@@ -73,9 +73,9 @@ class Step:
 
 @dataclass(frozen=True)
 class Guide:
-    """A guided First: its steps in order, the last of them the only `Seal`, and the closing walk-through."""
+    """A guided First: its steps in order, the last of them the only `Seal`, and the one line it ends on."""
     steps: tuple[Step, ...]
-    walk: tuple[str, ...]
+    done: str
 
 
 @dataclass(frozen=True)

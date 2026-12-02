@@ -250,6 +250,13 @@ before the next one comes. Diagnosis is day one; making's First (open the mortar
 placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
+Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
+straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
+it never explains why the answer worked, and each working writes its own (`done` in the guide's data; diagnosis's is in
+`app/client/src/diagnosis/guide/bryony_gran_tired.ts`). The per-step "why" lines and the line that ties a result to its
+action stay. Rejected: a closing walk-back through why the puzzle was solved that way (it repeats the steps). Making's
+First has no closing restatement, so it is unchanged.
+
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (Hob's
