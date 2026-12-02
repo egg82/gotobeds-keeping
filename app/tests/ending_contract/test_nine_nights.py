@@ -19,7 +19,7 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
         terms: tuple[tuple[str, str], ...] = ()) -> State:
     """The walked save with Nine nights fixed on it, coloured so, with `door` at the door."""
     state = walk()
-    return replace(state, ending=Reached("nine_nights", "patron", colouring, door, ("bryony",)),
+    return replace(state, ending=Reached("nine_nights", "patron", colouring, door),
                    results=(*state.results, *results), terms=(*state.terms, *terms))
 
 

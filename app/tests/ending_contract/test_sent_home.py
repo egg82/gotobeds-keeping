@@ -17,7 +17,7 @@ ENDING_DAY, FOGGY = 284, 337
 def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str, str], ...] = ()) -> State:
     """The walked save with Sent home fixed on it, coloured so, with `door` at the door."""
     state = walk()
-    return replace(state, ending=Reached("sent_home", "patron", colouring, door, ("lettice", "abner")),
+    return replace(state, ending=Reached("sent_home", "patron", colouring, door),
                    results=(*state.results, *results))
 
 

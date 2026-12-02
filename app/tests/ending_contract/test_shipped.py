@@ -24,7 +24,7 @@ def _unfixed(state: State) -> State:
 def test_a_save_that_never_works_a_night_reaches_the_shop_the_day_after_martinmas():
     state = _martinmas()
     assert not state.workings and (state.day, state.beat) == (284, 0)
-    assert state.ending == Reached("the_shop", "shop", "few", None, ("bryony",)), "fixed by the command that reached it"
+    assert state.ending == Reached("the_shop", "shop", "few", None), "fixed by the command that reached it"
     assert _beats(state) == ["shop_last_morning", "shop_few", "shop_new_label"]
 
 

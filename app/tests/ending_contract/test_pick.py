@@ -27,9 +27,9 @@ def test_remedies_and_releases_alone_with_every_real_problem_met_is_everyone_els
     assert _picked(on(workings=("releasing", "keeping"), trust={"a": 4}, finished={"a": 1}, results=(("a_ill", "cured"),))) == ("a_own", "b")
 
 
-def test_no_way_finished_is_spread_thin_and_names_the_ways_started():
+def test_no_way_finished_is_spread_thin():
     reached = ending(on(trust={"a": 5}, started=("c", "a")), W)
-    assert reached is not None and (reached.id, reached.door, reached.started) == ("thin", None, ("a", "c"))
+    assert reached is not None and (reached.id, reached.door) == ("thin", None)
 
 
 def test_the_most_trusted_patron_with_a_finished_way_decides_and_the_next_waits_at_the_door():
