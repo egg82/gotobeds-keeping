@@ -2926,6 +2926,13 @@
             "type": "array",
             "title": "Passing"
           },
+          "wants": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Wants"
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -2942,6 +2949,7 @@
           "skipped",
           "skip_line",
           "passing",
+          "wants",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -6459,6 +6467,20 @@
           "line": {
             "$ref": "#/components/schemas/LineView"
           },
+          "come": {
+            "type": "boolean",
+            "title": "Come"
+          },
+          "under": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "event": {
             "type": "string",
             "title": "Event"
@@ -6483,12 +6505,14 @@
           "scene",
           "recipe",
           "line",
+          "come",
+          "under",
           "event",
           "event_name",
           "arrives"
         ],
         "title": "WantView",
-        "description": "Something the shop wants that a calendar event will bring. Shown, never owed: it holds no slot, never lapses and\nmoves no trust. `decline` naming `scene` turns it down; a `make` of `recipe` clears it."
+        "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming\n`scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the\narrival `arrives` while `come` is false."
       },
       "WayPageView": {
         "properties": {

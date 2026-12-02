@@ -181,7 +181,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      },
      "icon": "fish"
     }
@@ -233,7 +234,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      },
      "icon": null
     }
@@ -279,7 +281,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      },
      "icon": null
     }
