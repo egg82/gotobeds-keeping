@@ -14,7 +14,7 @@ from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_named, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes)
 from .run import Failure, Run, play
-from .story.pace import pace_failures
+from .story.pace import pace_failures, step_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
@@ -58,7 +58,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     paced, pace = pace_failures(library)
     for run in paced:
         print_pace(run)
-    failures += pace
+    failures += [*pace, *step_failures(world, paced)]
     for named in check_names(library):
         print_named(named)
         failures += named.failures

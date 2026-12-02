@@ -88,6 +88,6 @@ def test_bryony_says_whose_holding_on_brings_ebba_only_right_after_a_report():
     hardest = engine.new_game(1, WORLD)
     played = [d.day for d in LIB.content.days.played]
     assert all(engine.hold_band(replace(hardest, day=d), WORLD, "report") == "none" for d in played), "Ebba never moves on the hardest route"
-    moved = replace(hardest, workings=((1, "keeping"), (2, "keeping")))
+    moved = replace(hardest, workings=((1, "keeping"),))
     told = {engine.hold_band(replace(moved, day=d), WORLD, "report") for d in played}
     assert told == {"none", "6"}

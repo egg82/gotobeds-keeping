@@ -27,10 +27,10 @@ from .terms import terms_aims
 
 SEED = 1
 RIDING_UNSTEERED = "branch_reachable_riding"
-"""Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
-they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each).
-The scenes on the back step (`ebba_post_0`, `ebba_at_step`, each `*_comes_by_front`) come only where a run reaches the
-step before its years run out: the yes-to-every-patron run reaches it the day they do (`sim/story/pace.py`)."""
+"""Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or post they wait on, so they are
+reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each). The ones
+that wait on the back step are checked in the sweep (`sim/story/pace.py`); Ebba's reports of her nearer posts and Hob's
+milk are not."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 """Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet and that first
 offer's `when` is not on trust alone: a run holds trust short of it on its day (`trust.short_aims`), and nothing else."""
@@ -159,7 +159,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     judges: list[Callable[[Run], Branch]] = []
     if world.content.days.riding:
         NOT_CHECKED[RIDING_UNSTEERED] = ("no steered run aims at a riding scene's name or post; they ride along unchecked, "
-                                         "and the yes-to-every-patron run reaches the back step as its years run out")
+                                         "except those on the back step (`sim/story/pace.py`)")
     for beat, day, when in gated(world):
         if only is not None and beat not in only:
             continue

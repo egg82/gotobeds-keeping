@@ -168,7 +168,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return Climbed((), ())
 
     monkeypatch.setattr(sim_main, "check_assessor", no_climb)
-    monkeypatch.setattr(sim_main, "pace_failures", lambda lib: ((), ()))  # its own tests: sim_contract/test_policies.py
+    def no_pace(lib: Library) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:  # its own tests: test_policies.py
+        return (), ()
+
+    monkeypatch.setattr(sim_main, "pace_failures", no_pace)
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
