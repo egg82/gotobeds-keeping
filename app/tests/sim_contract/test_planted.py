@@ -14,6 +14,7 @@ from gotobeds_app.sim import Failure, Violation, check_cases, play
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
 from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
+from gotobeds_app.sim import replay as replay_check
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim.story.ways import check_ways
 from tests.sim_contract.lib import day_one_world, library
@@ -77,6 +78,21 @@ def test_a_log_that_does_not_replay_to_the_state_goes_red():
     assert check_replay(5, log, world, final) == []
     assert check_replay(5, log, world, replace(final, hours_left=final.hours_left + 1))
     assert check_replay(5, (Wait(99),), world, final)
+
+
+def test_a_state_that_changes_through_its_stored_form_goes_red(monkeypatch: pytest.MonkeyPatch):
+    world = day_one_world()
+    log = (Wait(1), EndSlot())
+    final = replay(5, log, world)
+    assert check_replay(5, log, world, final) == []
+    real = replay_check.state_from_wire
+
+    def lossy(data: dict[str, object]) -> State:
+        return replace(real(data), hours_left=0)
+
+    monkeypatch.setattr(replay_check, "state_from_wire", lossy)
+    found = check_replay(5, log, world, final)
+    assert found and all(v.invariant == "replay" for v in found)
 
 
 def test_a_case_with_no_solution_goes_red():

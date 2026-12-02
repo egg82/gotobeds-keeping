@@ -39,10 +39,13 @@ class SaveInfo(BaseModel):
 
 
 def replayed(stored: Stored, world: engine.World) -> engine.State:
-    """The state the stored log gives. A log the current rules refuse is a defect in a rules change, not the player's:
-    it raises, and the request answers 500."""
+    """The state the stored log gives, replayed from its snapshot when it has one. A log the current rules refuse is a
+    defect in a rules change, not the player's: it raises, and the request answers 500."""
+    snapshot = stored.snapshot
+    start = None if snapshot is None else engine.state_from_wire(snapshot.state)
+    tail = stored.commands[0 if snapshot is None else snapshot.position:]
     try:
-        return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.commands], world)
+        return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in tail], world, start=start)
     except engine.Refused as refused:
         raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
 
