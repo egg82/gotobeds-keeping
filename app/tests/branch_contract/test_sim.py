@@ -64,7 +64,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
     """Which steering a branch exercises. Every `"declined"` is one class: the loader already proves each offer has its
     echo (`check_echoes`). Any other is the kind of condition steered (`condition_kind`), the patron it hangs on (the
     visitor of the beat it waits on; the patron a trust, asking or terms `when` names; or the marsh), and whether other
-    conditions are steered beside it (`check._together`)."""
+    conditions are steered beside it (`check.together`)."""
     content = library().content
     when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
     assert when is not None and not any(c.on_ending for c in when.conditions), "a beat on an ending is never steered"

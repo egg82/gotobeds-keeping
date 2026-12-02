@@ -116,7 +116,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]
         out += [(c.beat, c.states[0]) for c in up.conditions if c.beat in ahead]
         steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms or c.fate]
-        out += _together(world, steer, _placed_on(world, at)) if steer else ()
+        out += together(world, steer, _placed_on(world, at)) if steer else ()
         seen.update(ahead)
         queue += ahead
     return (*out, *left_alone(world, [b for b, _ in out]))
@@ -183,7 +183,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
-                body = tuple(a for a in _together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
+                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
                 steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs, checked), strict=True))
@@ -257,7 +257,7 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     return aims(world, c.beat or "", state)
 
 
-def _together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
+def together(world: World, aimed: list[tuple[When, str]], day: int) -> tuple[Aim, ...]:
     """Every condition's aims, those on asking first and those on terms last: the steered player follows the first aim
     for a beat, a trust aim would let an asking visit go that the asking condition needs answered, and a beat aim picks
     which reply owes the work that a terms aim on the same visit then takes its term on."""
