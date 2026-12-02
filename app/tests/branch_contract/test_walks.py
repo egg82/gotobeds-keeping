@@ -8,7 +8,7 @@ from gotobeds_app.engine import Command, EndSlot, Renew, Slot, State, takes_last
 from gotobeds_app.sim.branches import steer
 from tests.sim_contract.lib import library
 
-RENEW = Renew("kit", ("bit", "grass", "tooth"))
+RENEW = Renew("kit")
 
 
 def _state(keepings: int) -> State:

@@ -1,6 +1,6 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
 is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
-accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
+accept whose remedy is owed (`owed_remedies`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
 no owed remedy held to hand over whose villager has no return still to come (`returns`: a beat of theirs placed in a
 later slot, up to the commission's due day, whose `when` holds; there the return hands it over, so the wall note's hand-
 over is optional and holds nothing), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
@@ -14,14 +14,13 @@ anything on the ledger (while anything is open the game never passes a day; a wa
 ending is fixed the ledger is frozen and stops nothing (`endings/after.py`)."""
 
 from ..back_room.call import call_work
-from ..content import Recipe
 from ..back_room.forgetting import forget_work
 from ..back_room.night import night_work
 from ..back_room.release import release_work
 from ..back_room.renewal import renewals
 from ..day import ORDER, Slot
 from ..endings.after import frozen
-from ..make import makeable, stopped
+from ..make import accepts, stopped
 from ..state import Open, State
 from ..counter.order import counter, slot_beats
 from .beat_state import comes
@@ -42,10 +41,12 @@ def owed_remedies(state: State, world: World) -> frozenset[str]:
     return frozenset(owed | traded)
 
 
-def owed_make(state: State, world: World, recipe: Recipe) -> bool:
-    """Making `recipe` serves something open: it makes something (no kept input) and its remedy is owed
-    (`owed_remedies`). A want on the ledger never holds a slot (`counter/wants.py`)."""
-    return not stopped(world, recipe) and recipe.makes in owed_remedies(state, world)
+def owed_make(state: State, world: World) -> bool:
+    """Some recipe `Make` would accept serves something open: it makes something (no kept input) and its remedy is owed
+    (`owed_remedies`). A want on the ledger never holds a slot (`counter/wants.py`). Whether `Make` accepts a recipe is
+    asked last: it tries the make, and most recipes are ruled out without that."""
+    owed = owed_remedies(state, world)
+    return any(r.makes in owed and not stopped(world, r) and accepts(state, world, r) for r in world.content.recipes)
 
 
 def returns(state: State, world: World, entry: Open) -> bool:
@@ -65,7 +66,7 @@ def is_empty(state: State, world: World) -> bool:
     if any((o.owes is not None and state.held(o.owes) > 0 and not returns(state, world, o)) or not o.promised
            for o in state.ledger):
         return False
-    if any(owed_make(state, world, r) for r in makeable(state, world)) or stops(state, world):
+    if owed_make(state, world) or stops(state, world):
         return False
     work = (*night_work(state, world), *renewals(state, world), *release_work(state, world), *call_work(state, world),
             *forget_work(state, world))

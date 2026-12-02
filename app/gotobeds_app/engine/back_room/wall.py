@@ -49,7 +49,8 @@ def ring_state(state: State, ring_id: str) -> str:
 
 
 def threading_of(world: World, ring_id: str) -> str:
-    """The ring threading case that ties or renews the ring; Refused `no_renewal` for a calling back, which has none."""
+    """The ring threading case that ties the ring a commission owes; Refused `no_renewal` for a ring with none (a calling
+    back, or a ring only ever renewed from the wall)."""
     threading = ring_of(world, ring_id).threading
     if threading is None:
         raise Refused("no_renewal")

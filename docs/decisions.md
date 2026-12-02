@@ -310,8 +310,18 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
-bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is four charms on four places (milk tooth, bridle bit,
+fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
+takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
+the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/rings/tied_released.py`).
+
+- **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
+  that was tied.
+- **Rejected:** a releasing that threads a charm on first, and a later visit adding the feather. Each is a new rule to
+  save a smaller tutorial.
+
+The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
@@ -705,9 +715,11 @@ fair, her ring still on its peg; every other result of that ask leaves her as th
 keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
 any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
 for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
-prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
-her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
-walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
+prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, her boy still
+walking, then Lettice herself walking in her sleep. Helping her boy (asleep on the tea, or home from the reeds since she
+followed him) brings her trust to close on top of her confession, and her cups then finish her way, so those two fates
+come only when her way is unstarted: she comes in that morning for her boy alone (design ruling on #389).
+Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
@@ -925,11 +937,18 @@ the marsh cannot come after another ending. On any day after the one the ending 
 simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
 carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim/scenes/endings.py`). The search tries
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
-way's patron served for trust, and a leaning in what it pays. A scene no run brings fails the job. The pull request's
+way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
+its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
+each visit that offers it), any ring it waits on lapsed left unrenewed, and the leaning toward the one colouring it
+waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
+which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
+stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
+route on file with the back room never opened. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
 CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json` under #381. The list may only shrink: a held scene that
-comes fails too.
+yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
+the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
+reading counts. The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1060,7 +1079,11 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
+First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
@@ -1077,6 +1100,8 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
   a ring needs tending or it doesn't.
+- **Rejected:** replaying the ring's threading case for a renewal. It asked again for an answer the player already
+  gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 

@@ -34,6 +34,7 @@ from ..stock import take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from .wall import hung, ring_of
+from ..passing.kept import Kept
 from ..endings.after import frozen
 
 
@@ -61,11 +62,23 @@ def staying(state: State, world: World, day: int) -> tuple[Open, ...]:
     is on the ledger as `day` begins; `due` is `day`."""
     lapsing = {o.visit: o.outcome for o in state.ledger if o.due < day}
     on = {o.visit for o in state.ledger if o.due >= day}
-    return tuple(Open(v.id, day, outcome=key, calls=r.calls)
-                 for v in world.content.visits if v.id not in on
-                 for key, r in v.on_outcome.items()
-                 if r.stays_until is not None and day <= r.stays_until
-                 and (lapsing.get(v.id) == key or next((x for b, x in reversed(state.results) if b == v.id), "") == "none"))
+    return tuple(Open(v, day, outcome=key, calls=calls)
+                 for v, key, until, calls in _stay_replies(world) if v not in on and day <= until
+                 and (lapsing.get(v) == key or next((x for b, x in reversed(state.results) if b == v), "") == "none"))
+
+
+_stays = Kept[None, tuple[tuple[str, str, int, str | None], ...]]()
+
+
+def _stay_replies(world: World) -> tuple[tuple[str, str, int, str | None], ...]:
+    """(visit, outcome, `stays_until`, `calls`) of every reply that stays, in data order; kept per content (`kept.py`)."""
+    kept = _stays.of(world.content)
+    found = kept.get(None)
+    if found is None:
+        found = tuple((v.id, key, r.stays_until, r.calls) for v in world.content.visits
+                      for key, r in v.on_outcome.items() if r.stays_until is not None)
+        kept[None] = found
+    return found
 
 
 def stayed(state: State, world: World) -> tuple[Open, ...]:

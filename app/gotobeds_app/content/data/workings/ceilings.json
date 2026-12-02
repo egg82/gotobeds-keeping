@@ -36,9 +36,6 @@
     "threading": [
       {"case": "kit_keeping", "pieces": 4},
       {"case": "gran_keeping", "pieces": 4},
-      {"case": "ferry_keeping", "pieces": 5},
-      {"case": "alms_keeping", "pieces": 5},
-      {"case": "girl_keeping", "pieces": 5},
       {"case": "cottage_keeping", "pieces": 4},
       {"case": "bryony_keeping", "pieces": 5}
     ],
@@ -48,7 +45,7 @@
       {"case": "sedge_alms_release", "pieces": 5},
       {"case": "sedge_girl_release", "pieces": 5},
       {"case": "gran_undone", "pieces": 4},
-      {"case": "kit_whole", "pieces": 5},
+      {"case": "kit_whole", "pieces": 4},
       {"case": "maud_yesterday", "pieces": 3},
       {"case": "maud_years", "pieces": 3},
       {"case": "maud_years", "settled": [], "pieces": 7, "reason": "Her years after both earlier visits were missed: the releasing rolls forward and frees all three subjects at once, so it opens with their three names, three holds and the feather, and no ten-place cord does it with fewer. Rolling forward is the kinder rule: the extra charms come from the player's own misses, in this one start, and freezing a missed subject for good would close Maud's later releases for one slip."},

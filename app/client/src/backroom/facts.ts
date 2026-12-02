@@ -9,18 +9,16 @@ import type { Job as ForgetJob } from '../forgetting/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
 
-/** Renewing a slack ring, as its frame offers it and the threading surface names it. */
+/** Renewing a slack ring, as its frame offers it: one tap sends `renew`, with no threading to play. */
 export interface RenewFacts {
-  tie: Tie;
-  threading: string;
+  ring: string;
   title: string;
   who: string;
   /** "Gives way after Saturday 3 October": the ring's last day, from the API. */
   due: string;
-  /** What tying it off costs, said before the player commits: the night's hours and the years. */
+  /** What renewing it costs, said on the control before it is tapped: the night's hours and the years. */
   price: string;
   workable: boolean;
-  guided: boolean;
 }
 
 export interface RingFacts {
@@ -83,15 +81,13 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   const renewal = ring.renewal;
   if (renewal === null || ring.holds_through === null) return null;
   return {
-    tie: { kind: 'renew', ring: ring.ring },
-    threading: renewal.threading,
+    ring: ring.ring,
     title: ring.name,
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
     price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false),
       yearsAfterText(costs), lastYearsText(costs)]),
     workable: renewal.workable,
-    guided: costs.years_spent === 0,
   };
 }
 
@@ -117,7 +113,6 @@ export interface WorkFacts {
   visit: string;
   tie: Tie;
   threading: string;
-  guided: boolean;
   title: string;
   who: string;
   due: string;
@@ -132,7 +127,6 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     visit: work.visit,
     tie: { kind: 'thread', visit: work.visit },
     threading: work.threading,
-    guided: true,
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
