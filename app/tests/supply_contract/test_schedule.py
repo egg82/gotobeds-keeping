@@ -87,3 +87,16 @@ def test_an_arrival_names_the_owed_commissions_it_can_supply_while_they_are_open
     assert schedule(lapsed, w).certain[1].arrivals[0].wanted_by == ()
     undiagnosed = replace(state, ledger=(Open("ann_visit", 4),))
     assert schedule(undiagnosed, w).certain[0].arrivals[0].wanted_by == ()
+
+
+@pytest.mark.xfail(strict=True, reason="#391: the calendar shows the days after the walk as if they still came")
+def test_once_the_last_years_are_paid_the_walk_day_shows_the_walk_and_nothing_after_it() -> None:
+    w = world()
+    night = replace(new_game(1, w), day=2, slot=Slot.NIGHT)
+    room = schedule(replace(night, workings=((2, "keeping"),) * 7), w)  # 42 years: no walk
+    assert [d.walk for d in room.certain] == [False] * 3
+    assert room.certain[2].arrivals and {d.day: d.rumours for d in room.rumoured}[6] == ("fog",)
+    walking = schedule(replace(night, workings=((2, "keeping"),) * 8), w)  # the walk at day 3's dawn
+    assert [(d.day, d.walk) for d in walking.certain] == [(2, False), (3, True), (4, False)]
+    assert all(d.arrivals == () and d.expected == () for d in walking.certain[1:])
+    assert all(d.rumours == () and d.expected == () for d in walking.rumoured)
