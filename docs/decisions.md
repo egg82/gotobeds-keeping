@@ -94,7 +94,8 @@ Replay starts from the save's snapshot: the state after its latest command, writ
 statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
 digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
 request replay the whole log once, and no build ever reads a state another build's rules produced. Without it a
-late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost").
+late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
+read (the wrong shape) is skipped and the whole log replayed.
 
 - **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
   page; the digest drops them exactly when the code or content replay reads changes.
