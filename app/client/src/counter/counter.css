@@ -110,6 +110,11 @@
 .candle.candle_2 { background-image: var(--art-candle_2); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
 @keyframes flame { to { background-position: calc(-48px * var(--cu)) 0; } }
+/* The stove stands on the wall's foot at the right, behind the talk (it is first in the band), clear of every control. */
+.stove { position: absolute; right: 3%; bottom: 0; width: calc(16px * var(--cu)); height: calc(23px * var(--cu)); pointer-events: none;
+  background: var(--art-stove) 0 0 / calc(64px * var(--cu)) calc(32px * var(--cu)) no-repeat; image-rendering: pixelated;
+  filter: grayscale(.5) brightness(.85); animation: coals .9s steps(4) infinite; }
+@keyframes coals { to { background-position-x: calc(-64px * var(--cu)); } }
 .glow {
   position: absolute; z-index: 2; pointer-events: none; border-radius: 50%;
   width: calc(46px * var(--cu)); height: calc(46px * var(--cu)); left: 50%; top: 20%; translate: -50% -50%;
@@ -194,5 +199,5 @@
 [data-layout="tall"] .band-top:has(.portrait.empty) { grid-template-areas: "plaque plaque win" "talk talk talk" "notes notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
-:root[data-motion="off"] :is(.view .fog, .candle, .glow) { animation: none; }
+:root[data-motion="off"] :is(.view .fog, .candle, .glow, .stove) { animation: none; }
 .plaque:empty { visibility: hidden; }

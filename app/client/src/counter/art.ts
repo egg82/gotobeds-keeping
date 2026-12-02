@@ -64,6 +64,7 @@ export function artVars(): Record<string, string> {
     '--art-pin_head': css('frames', 'pin_head'),
     '--art-stain_a': css('paper', 'stain_a'),
     '--art-fire': css('anim', 'fire'),
+    '--art-stove': css('anim', 'stove'),
     '--art-hearth': css('tiles', 'hearth'),
   };
   for (const n of [0, 1, 2, 3]) vars[`--art-candle_${n}`] = css('anim', `candle_${n}`);

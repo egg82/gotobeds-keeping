@@ -66,3 +66,9 @@ def test_a_shipped_line_shows_its_picture_through_the_api() -> None:
     assert (view.backdrop, view.figures, view.light) == ("window", [3], "dawn")
     plain = line_view(content, "agnes_asks_mam", STATE)
     assert (plain.backdrop, plain.figures, plain.light) == (None, [], None)
+
+
+def test_the_coat_on_the_stove_is_pictured_by_the_room() -> None:
+    for line_id in ("coat_burns", "coat_dried_burns", "coat_burns_late"):
+        view = line_view(shipped().content, line_id, STATE)
+        assert (view.backdrop, view.figures) == ("counter", []), line_id
