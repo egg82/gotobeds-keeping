@@ -143,7 +143,7 @@ the world's `Forgetting` (`back_room/forgetting.py`, `forget_work`), each herb b
 # The player's name
 
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
-`not_at_start`, `bad_name`, `bad_gender`). A concluding reply with `off_book` sets `State.earned_name`; `said(state,
+`not_at_start`, `bad_name`, `bad_gender`). A reply that concludes by handing over a remedy whose recipe has author `"you"` sets `State.earned_name`; `said(state,
 span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
 
 # Asking for a keeping

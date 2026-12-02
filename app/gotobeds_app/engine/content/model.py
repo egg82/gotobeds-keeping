@@ -82,9 +82,6 @@ class Reply:
     stays_until: int | None = None
     """The last day a lapsed commission for this reply's `calls` can still be called back, from the night listing, as
     the guided First (`back_room/call.py`); None: a lapse ends it. Set only beside `calls`."""
-    off_book: bool = False
-    """The remedy this reply concludes with is not in Ebba's book: the first one the player sells earns them their
-    own name (`standing/you.py`)."""
     asker: str | None = None
     """Who asked outright for the keeping `works` promises (story bible, "Never asked, never owed"): a villager id, or
     `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""

@@ -17,6 +17,7 @@ SOURCING_KINDS = ("herb_bed", "event", "forage")
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn",)
+AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 
 
@@ -78,7 +79,7 @@ def _hours(data: Any, where: str) -> tuple[int, ...]:
 
 @faults_as(ContentFormatError)
 def recipe_from_data(data: Any, where: str = "") -> Recipe:
-    o = obj(data, where, ("id", "inputs", "hours", "makes", "known_from", "source"), ("unchanged",))
+    o = obj(data, where, ("id", "inputs", "hours", "makes", "known_from", "source"), ("unchanged", "author"))
     kw = at(where, "known_from")
     known = obj(o["known_from"], kw, ("day", "slot"))
     slot = choice(known["slot"], at(kw, "slot"), tuple(s.value for s in ORDER))
@@ -87,6 +88,7 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
         hours=_hours(o["hours"], at(where, "hours")), makes=text(o["makes"], at(where, "makes")),
         unchanged=text(o["unchanged"], at(where, "unchanged")) if "unchanged" in o else None,
         known_day=count(known["day"], at(kw, "day")), known_slot=Slot(slot), source=source(o, where),
+        author=choice(o["author"], at(where, "author"), AUTHORS) if "author" in o else "ebba",
     )
 
 

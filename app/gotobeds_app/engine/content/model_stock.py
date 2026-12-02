@@ -52,7 +52,9 @@ class Recipe:
     """A known remedy the front counter makes: `inputs` (ingredient id, count) pairs in data order, taken from stock,
     for `hours` of the slot, giving one `makes` counter remedy. `hours[n]` is the cost once it has been made `n` times,
     the last entry holding after that; never rising (mastery shortens a known brew). `unchanged` is the shop's line when an input is kept
-    (and nothing is made), or None. Makeable from `known_day`'s `known_slot` onward."""
+    (and nothing is made), or None. Makeable from `known_day`'s `known_slot` onward. `author` is whose hand wrote the
+    recipe: `"ebba"` (in her book) or `"you"` (the shopkeeper worked it out; the first such remedy handed over earns the
+    player's name, `standing/you.py`)."""
     id: str
     inputs: tuple[tuple[str, int], ...]
     hours: tuple[int, ...]
@@ -61,6 +63,7 @@ class Recipe:
     known_day: int
     known_slot: Slot
     source: str
+    author: str = "ebba"
 
 
 @dataclass(frozen=True)

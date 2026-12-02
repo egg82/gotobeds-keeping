@@ -41,7 +41,7 @@ remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day 
             a counter remedy: a trade's price, or what a diagnosis remedy's serve hands over
 recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1 | [int >= 1, ...] (never rising), "makes": remedy id,
              "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,
-             "source"}   unchanged: the shop's line when an input is kept, so nothing is made;
+             "author"?: "ebba" (default) | "you", "source"}   unchanged: the shop's line when an input is kept, so nothing is made;
             hours: a list is the cost by times made, the last entry holding after that
 sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "hours": int >= 1,
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
@@ -62,8 +62,6 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "promised"?: line id, "works"?: ring id,
                                                          "releases"?: releasing case id,
                                                          "forgets"?: forgetting case id,
-                                                         "off_book"?: bool (default false; the remedy is not in
-                                                         Ebba's book: the first one sold earns the player's name),
                                                          "asker"?: villager id | "shop",
                                                          "lets_go"?: ring id, "credits"?: patron id,
                                                          "pays"?: {ingredient id: int >= 1, ...} (at least 1),

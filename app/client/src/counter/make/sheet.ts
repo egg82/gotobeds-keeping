@@ -22,7 +22,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLEle
   make.setAttribute('aria-label', row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`);
   if (lit !== false) make.addEventListener('click', () => send(row.command.kind, row.command.payload, make));
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
-  const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', 'makes', row.makes);
+  const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', row.author === 'ebba' ? 'makes ebba' : 'makes', row.makes);
   return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, el(doc, 'b', 'cost', row.cost), make);
 }
 
