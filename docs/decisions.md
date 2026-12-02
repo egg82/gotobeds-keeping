@@ -434,6 +434,39 @@ comes to the step alone; and the patron at the door, a scene each for Bryony, Ab
 (draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
 bible gives no date and the years, sleep and three parishes all need time to pass.
 
+Something new is built, on the ending day alone, at dusk (day 284, afternoon), since the bible says only "in November"
+and the ending day is 12 November (design ruling on #107). It opens on the bible's "all one autumn": every morning
+Abner carried the cord you unpicked for Ebba out past the third post, so the walk-in lands as the end of a season. This
+afternoon he comes back with the cord because she wasn't there; then Ebba walks in at the back door, over the step,
+grey at the temples and coughing, ageing again from the March morning she left, and is cross about the back room. The
+carrying is told in the scene, not played, since no working is done after the ending. Then Maud's fate, the colouring,
+the patron at the door, and the night: she sleeps on the sleep you gave up, except in the sleep version, where you
+don't sleep at all and, having slept on the sleep you gave up, she sits up with you at the counter (story bible, Story
+tab, "Something new"). What it reads, each through a `when`: Maud's fate, in every colouring, each reading differently
+(ruling on #107): released whole (`abner_maud_changing` standing `maud_changing`), Abner brings a new pie from her; let
+out only to the grey hair, she is cross with him about the gate and has still only the one grey hair; never released,
+it is still her twelfth of October, the same pie on his table and the same question about the gate; let go to the
+water (`abner_maud_water` standing `abner_let_go`), Abner comes alone. Exactly one fate shows for every result her
+last three visits can leave, read from the shipped visits, so a result added later fails the ending's tests. Then
+Abner's terms for her whole release, the job no visit of his answers, and the patron at the door, a scene each for
+Bryony, Wat and Lettice. The bible's light-version pie from Maud is her fate clause, the pattern the #106 ruling
+set for Kit's boots, so it shows whenever she was released whole and never when she went back to the water; the light
+version's warmth is you and Ebba looking the same age. Ebba's last words to Abner (#90) are not in it.
+
+Sent home is built, on two played days. At closing on the ending day Lettice fills the two cups she left on day 120 and
+drinks the first; the shopkeeper drinks to Ebba from the second and forgets her, and by morning a row of labels has gone
+blank. The forgetting is told in the scene, not played as a working, as Honest prices tells its calling, and it is paid
+here rather than mid-year (design ruling on #101). On a foggy morning after the new year (day 337) a woman comes in the
+front door who knows every jar, calls the shopkeeper by name and asks why the sign is in their handwriting. Memories are
+always heavy here (story bible, Story tab, "Sent home"), so every version has her write the blank labels back in; the
+memories, years and sleep versions keep one label the shopkeeper can't place, years and sleep adding their own sign (the
+face in the glass, four in the morning), and the light version's kept label is in the shopkeeper's own hand with her
+name on it. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
+the kettle boils. What it reads, each through a `when`: Lettice's own forgetting, over the cups, in every version
+(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave. Smallest calls (draft): the cups at the ending day's closing, and
+the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
+played day between 284 and 327 would stop Honest prices' skip short of Christmas.
+
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
