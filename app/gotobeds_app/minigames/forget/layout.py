@@ -85,3 +85,8 @@ def blocked(spots: dict[str, Spot], ties: Sequence[tuple[str, str, str]], width:
             elif knot[0] < card[2] and card[0] < knot[2] and knot[1] < card[3] and card[1] < knot[3]:
                 found.append((tie, herb))
     return found
+
+
+def crossings(spots: dict[str, Spot], ties: Sequence[tuple[str, str, str]]) -> list[str]:
+    """`blocked` at every width in `WIDTHS`, each finding as `<width name>:<tie id>:<herb id>`."""
+    return [f"{name}:{tie}:{herb}" for name, width in WIDTHS.items() for tie, herb in blocked(spots, ties, width)]

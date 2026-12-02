@@ -2,7 +2,9 @@
 their checks, and each case as the engine's `Forgetting`: the only place the two meet.
 
 `check_forgettings(content, forgettings)`: `case_fails` at `forgettings.<case id>` for a case `forget.check_case` does
-not pass, detail its failure codes; then per visit reply naming `forgets`, `unknown_id` at
+not pass, detail its failure codes; `thread_crosses_card` at the same path for a case whose thread runs through a
+card it does not tie or whose knot lands on one, at the phone's width or the desktop's, detail each as
+`<width>:<tie id>:<herb id>`; then per visit reply naming `forgets`, `unknown_id` at
 `visits[i].on_outcome.<k>.forgets` for a case not here and `owes_without_due` there when the visit has no
 `due_in_days`."""
 
@@ -40,6 +42,8 @@ def _problems(content: Content, forgettings: Mapping[str, forget.Case]) -> Itera
     for case_id, case in forgettings.items():
         if not (verdict := forget.check_case(case)).ok:
             yield Problem(f"forgettings.{case_id}", "case_fails", verdict.failures)
+        if found := forget.layout.crossings({h.id: h.at for h in case.herbs}, [(t.id, *t.herbs) for t in case.ties]):
+            yield Problem(f"forgettings.{case_id}", "thread_crosses_card", tuple(found))
     for i, v in enumerate(content.visits):
         for k, reply in v.on_outcome.items():
             if reply.forgets is None:

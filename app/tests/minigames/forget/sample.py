@@ -11,7 +11,7 @@ RULE = "r"
 
 def herb(ident: str, kind: str, slot: int, **extra: Any) -> dict[str, Any]:
     """A herb whose card sits in place `slot` of a grid three across, clear of its neighbours at both widths."""
-    at = {"x": (18, 50, 82)[slot % 3], "y": 4 + 10 * (slot // 3)}
+    at = {"x": (14, 50, 86)[slot % 3], "y": 4 + 11 * (slot // 3)}
     out: dict[str, Any] = {"id": ident, "short": ident.title(), "kind": kind, "rule": RULE, "at": at, **extra}
     if kind != "moss":
         out.setdefault("memory", f"the {ident}")
