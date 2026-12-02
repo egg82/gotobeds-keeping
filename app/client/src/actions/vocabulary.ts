@@ -23,6 +23,9 @@ export interface Action {
   content?: true;
   /** The same action drawn in another region (a wall note's term is the counter's): never both on one screen. */
   same?: string;
+  /** It ends the slot: at most one such control is live on a screen, so a done slot's "Go on" and the bar's End are
+   * never both offered (they would be one button). */
+  passes?: true;
 }
 
 /** "Wait for the carter": an event's name, its leading article lowered to sit mid-sentence. */
@@ -36,6 +39,8 @@ const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
 
 export const ACTIONS = {
   go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
+  // A done slot's last line: its "Go on" passes the slot, so the bar's End stands down meanwhile (`passes`).
+  go_on_slot: { label: fixed('Go on'), outcome: 'next_line', region: 'foot', passes: true },
   close_book: { label: fixed('Close the book'), outcome: 'next_line', region: 'foot' },
 
   look_into_it: { label: fixed('Look into it'), outcome: 'opens_working', region: 'choices' },
@@ -48,6 +53,8 @@ export const ACTIONS = {
   pick: { label: named, outcome: 'commits', region: 'choices', content: true },
   ask_term: { label: named, outcome: 'commits', region: 'choices', content: true },
   wait_offer: { label: (f) => `${waitLabel(String(f['event']))}: ${String(f['day'])}`, outcome: 'spends_time', region: 'choices' },
+  // An introduction's step turned down: its control is ungreyed and the step never comes back (intro/intro.ts).
+  skip_intro: { label: fixed('Skip'), outcome: 'declines', region: 'choices' },
 
   note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
@@ -65,7 +72,7 @@ export const ACTIONS = {
   open_cords: { label: fixed('Cords'), outcome: 'opens_sheet', region: 'bar' },
   open_window: { label: fixed('Window'), outcome: 'opens_sheet', region: 'bar' },
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
-  end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar' },
+  end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar', passes: true },
   menu: { label: fixed('Menu'), outcome: 'goes', region: 'bar' },
   // In the bar a door's destination is its outcome, so the bare place name says what it does, and fits a phone's bar on
   // one line. Leaving something (a working, a walk-through's end) says "Back to the …" (`back_to_room`).
@@ -78,7 +85,7 @@ export const ACTIONS = {
   wait_for: { label: named, outcome: 'spends_time', region: 'sheet', content: true },
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },
-  end_slot_go: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'sheet' },
+  end_slot_go: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'sheet', passes: true },
 
   back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
   settle_on_it: { label: fixed('Settle on it'), outcome: 'commits', region: 'working' },

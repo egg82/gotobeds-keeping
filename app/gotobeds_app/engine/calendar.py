@@ -1,6 +1,27 @@
 """The calendar: an immutable value built from content data (`calendar_from_data`), passed to the engine explicitly.
 It lays game days onto real dates (7-day weeks, real months) and says what each day holds. A year is never part of
-a day's facts, so none can reach the page."""
+a day's facts, so none can reach the page.
+
+`Calendar` is an immutable value built from content data by `calendar_from_data(data)` (format and
+`CalendarFormatError(where, reason)`: `calendar_parse.py`; the app's data file and loader: `gotobeds_app.content`).
+It is passed to `new_game`, `apply` and `replay` explicitly; the engine holds no calendar of its own, and replaying a log
+under a different calendar may give a different state or a refusal. Game day 1 is `calendar.first_day`; later days are
+consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day reports.
+
+`calendar.facts(day) -> DayFacts` is a pure function of the calendar and the day number (>= 1). Its fields: `day`,
+`month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
+first listed feast whose rule holds that date), `village_names` (the `village_name` of every event that holds, in data
+order, events without one adding nothing), `events` (a `Mark` for every event that holds, in data order), `closed`
+(the slots the calendar closes that day, in slot order), `moon`, `season` (the id of the first listed season that
+holds, the data covering the whole year) and `weather` (the id of the first listed weather that holds, or None).
+
+A feast or event holds on a date when its rule matches: a weekday, a yearly month-day range (inclusive, repeating
+every year), or an explicit date. Ids are unique across feasts and events together.
+
+`moon` is a `Moon` or None. On a principal phase date (new, first_quarter, full, last_quarter, as listed in the data)
+it is that phase; on the dates between two listed phases it is the one after the earlier: waxing_crescent after new,
+waxing_gibbous after first_quarter, waning_gibbous after full, waning_crescent after last_quarter. Before the first
+listed date or after the last it is None (unknown), never extrapolated. With no phases listed it is always None."""
 
 from dataclasses import dataclass
 from datetime import date, timedelta

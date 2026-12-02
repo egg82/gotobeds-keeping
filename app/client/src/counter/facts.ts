@@ -1,7 +1,7 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
-  AssessorView, ChalkView, CounterView, DayView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
+  AssessorView, ChalkView, CounterView, DayView, IntroductionsView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
   WantView, YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
@@ -92,6 +92,8 @@ export interface Counter {
   figures: number[];
   /** Cobb, who reads that door each Thursday, and what his visits do; null when nobody comes. */
   assessor: AssessorView | null;
+  /** The step the shop shows now and the bar's controls still greyed, as the API decides (intro/intro.ts draws them). */
+  introductions: IntroductionsView;
 }
 
 /** A save with no name and no commands yet: the first thing it needs is the player's name. */
@@ -146,6 +148,7 @@ export function counterFrom(state: StateView): Counter {
     chalk: state.chalk,
     figures: state.figures,
     assessor: state.assessor,
+    introductions: state.introductions,
   };
 }
 

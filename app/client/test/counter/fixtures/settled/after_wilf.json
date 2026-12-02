@@ -471,7 +471,12 @@
     ],
     "found": false
    }
-  ]
+  ],
+  "introductions": {
+   "on": false,
+   "step": null,
+   "greyed": []
+  }
  },
  "passed": [],
  "said": [

@@ -167,6 +167,15 @@ class State:
     wants_passed: tuple[str, ...] = ()
     """The scenes whose want an `EndSlot` walked past while it held the slot, in order: it never holds a slot again
     (`counter/wants.py`, `walk_past`)."""
+    introducing: bool = False
+    """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`."""
+    bar_introduced: bool = False
+    """Every step for a bar control counts as done: the save was named before introductions existed, so nothing in it
+    greys mid-story, though its mechanics' steps still come (`standing/you.py`)."""
+    introduced: tuple[tuple[str, int, Slot, bool], ...] = ()
+    """(introduction id, day, slot, shown) for each step done or skipped, in order; `shown` when it was the step on
+    screen, which uses up that slot's quiet moment. Kept while the switch is off, so turning it back on brings back only
+    the steps not done."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

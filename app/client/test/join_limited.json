@@ -1,0 +1,6 @@
+{
+ "body": {
+  "error": "rate_limited"
+ },
+ "status": 429
+}

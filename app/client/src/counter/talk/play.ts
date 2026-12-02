@@ -29,7 +29,7 @@ async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
 }
 
 export async function play(
-  current: Counter, kind: string, payload: Record<string, string | number>, fetcher: typeof fetch = fetch,
+  current: Counter, kind: string, payload: Record<string, string | number | boolean>, fetcher: typeof fetch = fetch,
 ): Promise<Step> {
   return settle(current, await postCommand(current.saveId, current.commands, kind, payload, fetcher), fetcher);
 }

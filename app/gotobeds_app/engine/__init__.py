@@ -4,26 +4,7 @@ decides flavour only" and "Time is spent, never raced"). Callers import from `go
 
 # The calendar
 
-`Calendar` is an immutable value built from content data by `calendar_from_data(data)` (format and
-`CalendarFormatError(where, reason)`: `calendar_parse.py`; the app's data file and loader: `gotobeds_app.content`).
-It is passed to `new_game`, `apply` and `replay` explicitly; the engine holds no calendar of its own, and replaying a log
-under a different calendar may give a different state or a refusal. Game day 1 is `calendar.first_day`; later days are
-consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day reports.
-
-`calendar.facts(day) -> DayFacts` is a pure function of the calendar and the day number (>= 1). Its fields: `day`,
-`month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
-first listed feast whose rule holds that date), `village_names` (the `village_name` of every event that holds, in data
-order, events without one adding nothing), `events` (a `Mark` for every event that holds, in data order), `closed`
-(the slots the calendar closes that day, in slot order), `moon`, `season` (the id of the first listed season that
-holds, the data covering the whole year) and `weather` (the id of the first listed weather that holds, or None).
-
-A feast or event holds on a date when its rule matches: a weekday, a yearly month-day range (inclusive, repeating
-every year), or an explicit date. Ids are unique across feasts and events together.
-
-`moon` is a `Moon` or None. On a principal phase date (new, first_quarter, full, last_quarter, as listed in the data)
-it is that phase; on the dates between two listed phases it is the one after the earlier: waxing_crescent after new,
-waxing_gibbous after first_quarter, waning_gibbous after full, waning_crescent after last_quarter. Before the first
-listed date or after the last it is None (unknown), never extrapolated. With no phases listed it is always None.
+`Calendar`, built by `calendar_from_data(data)`, is passed to `new_game`, `apply` and `replay` explicitly (`calendar.py`).
 
 # Commands and rules
 
@@ -62,6 +43,9 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   step, `marsh/figure.py`; `WaitPreview.passing` too). `apply` of `EndSlot` commits the state it previews (`end_slot.run_end_slot`).
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
+- `Introduce(intro)` marks an introduction step done and `IntroduceShop(on)` turns the save's switch; neither spends
+  time or gates another command. `introduction_step(state, world)` is the step now and `greyed(state, world)` the bar's
+  controls still to introduce (`counter/introduce.py`).
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire` raise it.
 - `replay(seed, commands, calendar, start=None) -> State`: `new_game` (or `start`, the state the log's earlier commands gave) then `apply` of each, in order; `Refused` if any is refused. `state_to_wire(state)` is a state as JSON-shaped data, a save's snapshot, and `state_from_wire` reads it back exactly (`state.py`).
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a
@@ -210,10 +194,11 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
-    Unthread, Wait, WaitFor, from_wire, to_wire)
+    Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
+    Unthread, Wait, WaitFor)
+from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
-from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
+from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
@@ -264,6 +249,7 @@ from .counter.aside import calls_back
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import closing, slot_done
+from .counter.introduce import greyed, step as introduction_step
 from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .slots import day_facts, enter, is_shut
@@ -296,5 +282,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "closing", "slot_done", "blocked_wait", "Decline", "DECLINED", "is_offer",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "closing", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

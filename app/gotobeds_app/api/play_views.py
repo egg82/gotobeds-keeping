@@ -16,6 +16,7 @@ from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
+from .views.introductions import IntroductionsView, introductions_view
 from .views.wants import WantView, wants_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
@@ -147,9 +148,9 @@ class StateView(BaseModel):
     opening: OpeningView | None
     """Present exactly while the save waits for its `name` command; None once the player has signed."""
     slot_done: bool
-    """The slot holds nothing more: nobody at the counter or still to come, and nothing to do that anything open is owed
-    (making ahead never holds a slot). The page shows `closing` as the slot's last line, and its next "Go on" sends
-    `end_slot`."""
+    """The slot holds nothing more: nobody at the counter or still to come, nothing to do that anything open is owed
+    (making ahead never holds a slot), and no introduction step pending but the one about the slot passing. The page
+    shows `closing` as the slot's last line, and its next "Go on" sends `end_slot`."""
     closing: LineView | None
     """The vignette a done front-room slot closes on, which its `end_slot` draws; None when the slot is not done, at
     night, or with no vignettes in content."""
@@ -158,6 +159,7 @@ class StateView(BaseModel):
     (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
+    introductions: IntroductionsView
 
 
 class CommandResult(BaseModel):
@@ -210,7 +212,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world), closing=closing_line(state, world),
-                     offered_wait=offered_wait(state, world), shelves=shelves_view(state, world.content))
+                     offered_wait=offered_wait(state, world), shelves=shelves_view(state, world.content),
+                     introductions=introductions_view(state, world))
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:

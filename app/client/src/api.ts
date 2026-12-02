@@ -21,6 +21,8 @@ export type CommandResult = components['schemas']['CommandResult'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type OfferedWaitView = components['schemas']['OfferedWaitView'];
 export type ShelfView = components['schemas']['ShelfView'];
+export type IntroductionsView = components['schemas']['IntroductionsView'];
+export type IntroductionView = components['schemas']['IntroductionView'];
 export type JarView = components['schemas']['JarView'];
 export type DueView = components['schemas']['DueView'];
 export type CaseView = components['schemas']['CaseView'];
@@ -127,7 +129,7 @@ async function errorCode(response: Response): Promise<string> {
 }
 
 export async function postCommand(
-  saveId: number, after: number, kind: string, payload: Record<string, string | number | readonly string[] | null>, fetcher: typeof fetch = fetch,
+  saveId: number, after: number, kind: string, payload: Record<string, string | number | boolean | readonly string[] | null>, fetcher: typeof fetch = fetch,
 ): Promise<Outcome> {
   try {
     const response = await fetcher(`/api/saves/${saveId}/commands`, {

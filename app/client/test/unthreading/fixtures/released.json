@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 47,
+  "save_id": 61,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -96,7 +96,12 @@
   "slot_done": true,
   "closing": null,
   "offered_wait": null,
-  "shelves": []
+  "shelves": [],
+  "introductions": {
+   "on": false,
+   "step": null,
+   "greyed": []
+  }
  },
  "passed": [],
  "said": [

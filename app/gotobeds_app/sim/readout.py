@@ -4,7 +4,8 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next,
+from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name,
+                                 Next,
                                  Renew, Serve, SetAside, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
                                  closing, ending, level_now, post_on, promises_kept, sealed_nights)
 
@@ -43,6 +44,7 @@ MINUTES_WAIT_FOR = 0.0
 MINUTES_STAY_UP = 0.0
 MINUTES_FIND_CLUE = 0.0
 MINUTES_NAME = 0.0
+MINUTES_INTRODUCE = 0.0
 
 MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING,
            "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING,
@@ -50,14 +52,14 @@ MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HA
            "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE,
            "choose": MINUTES_CHOOSE, "terms": MINUTES_TERMS, "source": MINUTES_SOURCE, "end_slot": MINUTES_END_SLOT,
            "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE,
-           "name": MINUTES_NAME}
+           "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
 """Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
 
 KINDS: dict[type[Command], str] = {
     Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
     CallBack: "calling_back", Burn: "forgetting", Renew: "renew", Wait: "wait", Trade: "trade", Decline: "decline",
     Choose: "choose", Terms: "terms", Source: "source", EndSlot: "end_slot", WaitFor: "wait_for", StayUp: "stay_up",
-    FindClue: "find_clue", Name: "name"}
+    FindClue: "find_clue", Name: "name", Introduce: "introduce", IntroduceShop: "introduce"}
 """The kind of every command but Next, whose kind depends on what it did; a night working by `State.workings`'s name."""
 
 
