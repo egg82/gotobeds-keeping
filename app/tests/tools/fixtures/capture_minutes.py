@@ -1,8 +1,9 @@
-"""Captures `minutes_save.json`, saves as the running API stores them, for tools/play_minutes.py's test: each of RUNS
-sent command by command over HTTP as its own save, with pauses between, then the save's rows read back with the time
-the API stamped on each. Between them the two runs play every kind the readout prices but `stay_up`, `find_clue`
-and `name`, which the simulator's players never send. The pauses are this script's, so the minutes it gives are not
-play; what the fixture holds is the server's own record of them.
+"""Captures `minutes_gaps.json`, what the running API measured, for tools/play_minutes.py's test: each of RUNS sent
+command by command over HTTP as its own save, with pauses between, then the seconds the API stamped between each
+command and the one before it. Only the gaps are kept: the test plays the same runs on the shipped content and stamps
+the commands from them, so a content change cannot leave the fixture stale. Between them the two runs play every kind
+the readout prices but `stay_up`, `find_clue` and `name`, which the simulator's players never send. The pauses are
+this script's, so the minutes it gives are not play; what the fixture holds is the server's own record of them.
 
     cd app && PYTHONPATH=.:../tools python tests/tools/fixtures/capture_minutes.py --api http://127.0.0.1:8991 \\
         --database postgresql+psycopg://…/scratch
@@ -25,11 +26,11 @@ from replay_cost import Api
 
 RUNS = ((1, "obliging"), (1, "random"))
 """The obliging run plays every night working, a trade and waits; the random one also closes a terms asking."""
-OUT = Path(__file__).with_name("minutes_save.json")
+OUT = Path(__file__).with_name("minutes_gaps.json")
 
 
 def capture(api: Api, db: Engine, seed: int, player: str, pause: random.Random) -> dict[str, object]:
-    """One run stored as a save over HTTP, read back as the fixture holds it."""
+    """One run stored as a save over HTTP, read back as the seconds between its stamped commands."""
     library = shipped()
     log = play(library, seed, player, target_day(library)).log
     status, made, _ = api.call("POST", "/api/saves")
@@ -46,9 +47,10 @@ def capture(api: Api, db: Engine, seed: int, player: str, pause: random.Random) 
         found = rows.timed_log(conn, save_id)
     assert found is not None
     head, stored = found
-    return {"seed": head.seed, "commands": [
-        {"position": c.position, "kind": c.kind, "payload": c.payload,
-         "committed_at": None if c.committed_at is None else c.committed_at.isoformat()} for c in stored]}
+    stamps = [c.committed_at for c in stored]
+    assert all(s is not None for s in stamps)
+    return {"seed": head.seed, "player": player, "gaps": [round((b - a).total_seconds(), 3)
+                                                          for a, b in zip(stamps, stamps[1:]) if a and b]}
 
 
 def main() -> None:
@@ -58,8 +60,8 @@ def main() -> None:
     args = parser.parse_args()
     api, db, pause = Api(args.api), create_engine(args.database), random.Random(0)
     found = [capture(api, db, seed, player, pause) for seed, player in RUNS]
-    OUT.write_text(json.dumps({"saves": found}, indent=1) + "\n")
-    print(f"wrote {OUT.name}: {len(found)} saves")
+    OUT.write_text("{\n \"runs\": [\n" + ",\n".join("  " + json.dumps(r) for r in found) + "\n ]\n}\n")
+    print(f"wrote {OUT.name}: {len(found)} runs")
 
 
 if __name__ == "__main__":

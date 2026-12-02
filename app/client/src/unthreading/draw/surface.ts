@@ -8,6 +8,7 @@ import type { Job } from '../state';
 import { goalOf, statusOf, subjectLines } from '../words';
 import { control, type Ui } from './control';
 import { drawRing } from './ring';
+import { traceRules } from '../../telemetry';
 
 function pips(doc: Document, total: number, on: number, className: string): HTMLElement {
   const row = el(doc, 'span', `pips ${className}`);
@@ -34,7 +35,7 @@ function guideBox(doc: Document, ui: Ui, walking: boolean, done: () => void): HT
   }
   const rules = ui.table.charms.filter((c) => ui.hand.live.includes(c.id))
     .map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
-  return el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules));
+  return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
 }
 
 function planBox(doc: Document, ui: Ui): HTMLElement {

@@ -19,6 +19,7 @@ import { OPENING } from './text';
 type Step = 'sign' | 'ledger' | 'lines';
 
 export class OpeningState implements PageState {
+  trace() { return { screen: 'opening' }; }
   readonly covers = true;
   private layer: HTMLElement | undefined;
   private step: Step = 'sign';

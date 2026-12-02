@@ -34,6 +34,7 @@ function page(doc: Document, day: DayView, index: number): HTMLElement {
 }
 
 export class PassedSheet implements PageState {
+  trace() { return { screen: 'days_passed' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

@@ -418,6 +418,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/page-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Page Event
+         * @description Logs one report. An unknown kind or a field outside its limits is refused (422) and not logged; a field the
+         *     schema does not name is dropped.
+         */
+        post: operations["post_page_event_api_page_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -851,6 +872,22 @@ export interface components {
             /** Ref */
             ref: string;
         };
+        /** DwellEvent */
+        DwellEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "dwell";
+            /** Line */
+            line: string;
+            /** Seconds */
+            seconds: number;
+        };
         /**
          * EndSlotPreviewView
          * @description What an `end_slot` command would do, exactly.
@@ -905,6 +942,22 @@ export interface components {
         ErrorBody: {
             /** Error */
             error: string;
+        };
+        /** ErrorEvent */
+        ErrorEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "error";
+            /** Name */
+            name: string;
+            /** Source */
+            source: string;
         };
         /** FeatureView */
         FeatureView: {
@@ -1111,6 +1164,24 @@ export interface components {
             /** Name */
             name: string | null;
         };
+        /** LeaveEvent */
+        LeaveEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "leave";
+            /** Screen */
+            screen: string;
+            /** Minigame */
+            minigame?: string | null;
+            /** Case */
+            case?: string | null;
+        };
         /**
          * LedgerView
          * @description An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
@@ -1172,6 +1243,40 @@ export interface components {
         Me: {
             /** Account */
             account: boolean;
+        };
+        /** MinigameCloseEvent */
+        MinigameCloseEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "minigame_close";
+            /** Minigame */
+            minigame: string;
+            /** Case */
+            case: string;
+            /** Seconds */
+            seconds: number;
+        };
+        /** MinigameOpenEvent */
+        MinigameOpenEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "minigame_open";
+            /** Minigame */
+            minigame: string;
+            /** Case */
+            case: string;
         };
         /** NextVisitView */
         NextVisitView: {
@@ -1255,6 +1360,20 @@ export interface components {
             /** Ebba */
             ebba: string[];
         };
+        /** PanelOpenEvent */
+        PanelOpenEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "panel_open";
+            /** Panel */
+            panel: string;
+        };
         /**
          * PersonView
          * @description A villager.
@@ -1309,6 +1428,20 @@ export interface components {
             forgotten: boolean;
             /** Hours */
             hours: number;
+        };
+        /** RefusedEvent */
+        RefusedEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "refused";
+            /** Target */
+            target: string;
         };
         /**
          * ReleaseWorkView
@@ -1373,6 +1506,20 @@ export interface components {
             is_due: boolean;
             holds_through: components["schemas"]["DayView"] | null;
             renewal: components["schemas"]["RenewalView"] | null;
+        };
+        /** RulesOpenEvent */
+        RulesOpenEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "rules_open";
+            /** Minigame */
+            minigame: string;
         };
         /**
          * RumourDayView
@@ -1626,6 +1773,34 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+        };
+        /** StepAddEvent */
+        StepAddEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "step_add";
+            /** Piece */
+            piece: string;
+        };
+        /** StepUndoEvent */
+        StepUndoEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "step_undo";
+            /** Piece */
+            piece: string;
         };
         /**
          * StepView
@@ -2974,6 +3149,46 @@ export interface operations {
             };
             /** @description Service Unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    post_page_event_api_page_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["ErrorEvent"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
