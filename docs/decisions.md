@@ -1571,14 +1571,18 @@ it: their return scene, or any beat of theirs, ends on the visit's `served` exit
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
-A visit with no exit of its own for an ending says one of the shared exits for it (`content/data/counter/exits.json`), in the
-shop's voice. Its spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+Every named villager (a patron or a regular) has an exit of their own for every ending their visit can reach, in their
+own manner. Let go or turned down, they say a last word in their own voice, quoted inside the exit line, because
+nothing else is said on those endings. Work owed or promised names its day through the `due` fill, as the shared exits
+do. A visit with no exit of its own for an ending says one of the shared exits for it
+(`content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
+spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
 villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
 written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
-neighbouring visits differ and the same visit always says the same one: over a sim year no shared exit is said more
-than about six times. The content check holds the rule (`content/exits/checks.py`): every ending but a trade has a
-shared exit, a visit's own exits are for endings it can reach, every trade has an exit of its own or a scene after it
-that carries one, and every exit line has the door's cue.
+neighbouring visits differ and the same visit always says the same one. The content check holds the rule
+(`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
+reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
+it that carries one, and every exit line has the door's cue.
 
 The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
 line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
