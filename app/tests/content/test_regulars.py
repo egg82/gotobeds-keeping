@@ -1,10 +1,14 @@
 """The regulars' signs as shipped (story bible, "The regulars"; design ruling on #97): Hob's sweet churn on day fifteen
 comes only once the shop has renewed Kit's ring, so a save that never opened the back room never sees it; on day 215
 Hob tells of Abner following Maud into the marsh while Abner's trust is wary or even, in Abner's offer's place; Amos's
-pear comes whatever was done."""
+pear comes whatever was done. Then the two signs that ride along when their condition first holds (design rulings on #191
+and #193): Hob's milk souring on the first name written on Ebba's list, and Bryony, Hob and Amos each coming in by the
+front once Ebba stands at the back step."""
 from dataclasses import replace
 
 from gotobeds_app import engine
+from gotobeds_app.content import check_content
+from gotobeds_app.engine.counter.visits import slot_beats
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -43,3 +47,72 @@ def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear
     past_offer = days[215][engine.Slot.MORNING].index("abner_offer") + 1
     close = replace(morning(215, past_offer), trust=(("abner", engine.BOND),))
     assert engine.counter(close, WORLD) == "amos_pear"
+
+
+SEEN = ("hob_sweet_churn", "seen")
+AT_STEP = tuple((d, "keeping") for d in range(100, 114))
+"""Fourteen keepings, the last on the night of day 113: Ebba stands at the back step from day 114."""
+NAME = (("list_lettice", 60),)
+
+
+def _after(day: int, scene: str, **changes: object) -> str | None:
+    """The beat the morning of `day` brings once everything ahead of `scene` is behind the player."""
+    state = replace(engine.new_game(1, WORLD), day=day, **changes)
+    beats = slot_beats(state, WORLD, day, engine.Slot.MORNING)
+    if scene not in beats:
+        return None
+    return engine.counter(replace(state, beat=beats.index(scene)), WORLD)
+
+
+def test_hob_s_milk_sours_on_a_name_written_once_his_sweet_churn_was_heard() -> None:
+    assert _after(31, "hob_milk_sours", learned=NAME, results=(SEEN,)) == "hob_milk_sours"
+    assert _after(31, "hob_milk_sours", results=(SEEN,)) != "hob_milk_sours", "no name written"
+    assert _after(31, "hob_milk_sours", learned=NAME) != "hob_milk_sours", "his churn was never heard to stay sweet"
+    told = (SEEN, ("hob_milk_sours", "seen"))
+    assert _after(31, "hob_milk_sours", learned=NAME, results=told) != "hob_milk_sours", "once"
+
+
+def test_a_later_name_does_not_bring_the_milk_again() -> None:
+    names = (*NAME, ("list_abner_water", 70))
+    assert _after(31, "hob_milk_sours", learned=names, results=(SEEN,)) == "hob_milk_sours", "the first name was missed"
+    told = (SEEN, ("hob_milk_sours", "seen"))
+    assert _after(31, "hob_milk_sours", learned=names, results=told) != "hob_milk_sours"
+
+
+def test_each_regular_comes_by_the_front_on_their_first_visit_once_ebba_is_at_the_step() -> None:
+    posted = (("ebba_post_0", "seen"),)
+    for day, scene, results in ((120, "bryony_comes_by_front", posted), (215, "hob_comes_by_front", ()),
+                                (215, "amos_comes_by_front", ())):
+        assert _after(day, scene, workings=AT_STEP, results=results) == scene, scene
+        assert _after(day, scene, workings=AT_STEP[1:], results=results) != scene, f"{scene}: one post short"
+        again = (*results, (scene, "seen"))
+        assert _after(day, scene, workings=AT_STEP, results=again) != scene, f"{scene}: once"
+
+
+def test_bryony_says_it_only_after_her_report_that_she_will_not_cross_the_yard() -> None:
+    assert _after(120, "bryony_comes_by_front", workings=AT_STEP) != "bryony_comes_by_front"
+
+
+def test_a_regular_rides_only_on_a_day_that_has_a_visit_of_theirs() -> None:
+    for day in (246, 276):
+        state = replace(engine.new_game(1, WORLD), day=day, workings=AT_STEP)
+        assert {"hob_comes_by_front", "amos_comes_by_front"}.isdisjoint(slot_beats(state, WORLD, day, engine.Slot.MORNING)), day
+    assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {
+        "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos"}
+
+
+def test_a_riding_scene_without_its_once_or_its_condition_is_refused() -> None:
+    def problems(**when: tuple[engine.When, ...]) -> set[tuple[str, str]]:
+        scenes = tuple(replace(s, when=engine.When(None, ("step",), hold="post", also=when["also"]))
+                       if s.id == "hob_comes_by_front" else s for s in LIB.content.scenes)
+        found = check_content(replace(LIB.content, scenes=scenes), WORLD.calendar, LIB.cases)
+        return {(p.where, p.reason) for p in found}
+    once = engine.When("hob_comes_by_front", ("unmet",))
+    assert problems(also=(once,)) == set()
+    [riding] = [i for i, r in enumerate(LIB.content.days.riding) if r.scene == "hob_comes_by_front"]
+    where = f"days.riding[{riding}].scene"
+    assert problems(also=()) == {(where, "ride_without_once")}
+    assert problems(also=(engine.When("hob_comes_by_front", ("seen",)),)) == {(where, "ride_without_once")}
+    bare = replace(LIB.content, scenes=tuple(replace(s, when=engine.When("hob_comes_by_front", ("unmet",)))
+                                             if s.id == "hob_comes_by_front" else s for s in LIB.content.scenes))
+    assert {(p.where, p.reason) for p in check_content(bare, WORLD.calendar, LIB.cases)} == {(where, "ride_without_condition")}

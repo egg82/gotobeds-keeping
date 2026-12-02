@@ -40,5 +40,11 @@
     {"day": 423, "morning": ["spread_lettice", "spread_lettice_forgot", "spread_lettice_remembers", "spread_boy_sleeps", "spread_boy_home", "spread_boy_walks", "spread_lettice_walks"], "afternoon": [], "night": [], "source": "design"},
     {"day": 429, "morning": ["spread_sleep", "spread_clear", "spread_memories", "spread_years", "spread_light"], "afternoon": [], "night": [], "source": "design"}
   ],
-  "unplaced": []
+  "unplaced": [],
+  "riding": [
+    {"scene": "hob_milk_sours"},
+    {"scene": "bryony_comes_by_front", "villager": "bryony"},
+    {"scene": "hob_comes_by_front", "villager": "hob"},
+    {"scene": "amos_comes_by_front", "villager": "amos"}
+  ]
 }

@@ -737,7 +737,7 @@ Each name changes something the player can see. The Saturday reading after a nam
 week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
 and a working's preview of the next chalk counts a name already written that week. Content can also key on how many
 names are written, through a `when` on `hold` with the reading `names` (`none` to `four`), which is what the regulars'
-signs of it (the milk souring, a kept thing changing again) key on; none is written yet. Amos explains Ebba's saying once, at his pear on day 215, whether or
+signs of it (the milk souring, a kept thing changing again) key on; the milk is built (below), the kept thing is not. Amos explains Ebba's saying once, at his pear on day 215, whether or
 not a name is written, since the hint matters most to a player who hasn't written one.
 
 - **Rejected:** a name counting as one releasing in its week. In a busy week the mark could stay stuck, and the bible
@@ -975,7 +975,33 @@ the difference between dawn and dusk on day 284.
 - **Rejected:** a stored count of her post. The workings already record everything she answers to.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
   the shopkeeper, and the bible makes the back step the end of the gauge.
-- **Not built yet:** the regulars no longer using the back door once she stands there.
+- **Built:** the regulars no longer using the back door once she stands there (the next section).
+
+## A regular's sign rides along when its condition first holds
+
+Most signs have a day in `year.md`. Two cannot, because the player decides when their condition first holds: the first
+name written on Ebba's list, and Ebba reaching the back step. Those are riding scenes (`days.riding` in `days.json`),
+which come on a played day's morning after its beats and the Assessor's scenes and ahead of Ebba's report, whichever
+day that is, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
+one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
+morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
+may name a `villager`, and then rides only on a played day that places a visit or scene of theirs, which is that
+regular's visit; "their first visit after" is the first such day on which the `when` holds.
+
+- **Hob's milk sours** (`hob_milk_sours`) comes once, when any name is written on the list and his sweet churn
+  (`hob_sweet_churn`) was seen. It keys on the `names` reading being past `none` rather than on `one` alone, so a
+  save that writes two names before the next played morning still gets it once. A save that never heard the churn
+  stay sweet never hears it sour.
+- **The back door** is `hold` `post`, a reading of where Ebba stands by the workings (`far`, `near`, `step`;
+  `marsh/hold.py`, `POST_BANDS`). Bryony, Hob and Amos each come in by the front on their first visit after she is at
+  the step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`); Bryony's waits on her report that
+  she will not cross the yard (`ebba_post_0`), so a wary Bryony, who gives no gossip, says nothing. Nan, who is the
+  fourth regular who could, is left out: three are enough to read as a village keeping off the back step.
+- **Nothing moves to the front step.** The page draws no basket or pail at any step; Bryony's basket and Wilf's pail
+  exist only in the shop's lines, so the signs are lines only.
+- **Rejected:** a flag on the save for "told once". A scene's own `unmet` says it, as every report does.
+- **Rejected:** one scene with a line per regular. Each regular's line comes on their own visit, and a scene that
+  rides is one beat.
 
 ## A deadline falls where the player can act
 
