@@ -1318,6 +1318,14 @@ while someone can't let go"): the burn concludes the visit, the ring leaves the 
 `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read it.
 Each bundle is solved to a few winning plans, a handful of which keep the wish.
 
+Losing the wish burns one herb more, so it costs one more memory, and a shop has made only the recipes it knows: the
+sleep tea, the fog syrup and the chestnut bottle (which wants a patron's horse chestnuts), then the angelica draught
+from day 185. So Wilf's and Ivy's losing outcomes need all three of the first, and Tom's needs four, which is why his
+ask stays open twelve days and his answer waits for day 215. A plan the shop cannot pay for is greyed with its reason
+before the bundle is opened, as for any forgetting. The simulator's branch check plays a run to each outcome the
+recipes a sourcing alone supplies can pay for and names the others not checked; the forgetting tests reach those from
+seeded states.
+
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
   (`ask_without_work`), and Wilf has no counter remedy to make his visit a diagnosis.
 - **Rejected:** a separate ring state for a forgotten keeping. One state, one representation: a holder who forgets is a
