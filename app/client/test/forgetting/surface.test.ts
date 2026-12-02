@@ -8,6 +8,8 @@ import { oneWay } from '../../src/forgetting/draw/bundle';
 import { after, allows, currentStep, isTarget, type Hand } from '../../src/forgetting/guide';
 import { readingOf, type Plan } from '../../src/forgetting/reading';
 import { captionOf, goalOf, priceOf, statusOf } from '../../src/forgetting/words';
+import { drawSurface } from '../../src/forgetting/draw/surface';
+import { FakeDocument, asDoc, asFake, closingOf, type FakeElement } from '../dom';
 import tableJson from './fixtures/first.json';
 import nightJson from './fixtures/forget_night.json';
 import forgottenJson from './fixtures/forgotten.json';
@@ -75,3 +77,15 @@ const [doorSon] = table.ties;
 assert.ok(doorSon !== undefined);
 assert.deepEqual(oneWay(table, doorSon), ['door', 'son']);
 assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
+
+// Burnt, the First ends on its one line and the one control back to the room.
+{
+  const job = { visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: '', price: '', blanks: [] };
+  const burnt = { ...hand({ light: 'door', wet: null, cut: 'door_son' }, true), locked: true, step: null };
+  const left: string[] = [];
+  const page = asFake(drawSurface(asDoc(new FakeDocument()), { table, hand: burnt, act: () => undefined }, job, true,
+    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }));
+  assert.deepEqual(closingOf(page), { line: table.done, shape: ['p', 'button'], live: ['Back to the back room'] });
+  page.querySelector<FakeElement>('[data-key="leave"]')!.click();
+  assert.deepEqual(left, ['done']);
+}

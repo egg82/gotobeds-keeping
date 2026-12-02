@@ -7,6 +7,8 @@ import { backRoomFrom } from '../../src/backroom/facts';
 import { allows, currentStep, isTarget, type Hand } from '../../src/bottle/guide';
 import { readingOf, type Plan } from '../../src/bottle/reading';
 import { captionOf, comesOf, goalOf, statusOf } from '../../src/bottle/words';
+import { drawSurface } from '../../src/bottle/draw/surface';
+import { FakeDocument, asDoc, asFake, closingOf, type FakeElement } from '../dom';
 import firstJson from './fixtures/first.json';
 import letticeJson from './fixtures/lettice.json';
 import nightJson from './fixtures/call_night.json';
@@ -68,3 +70,15 @@ assert.equal(goalOf(lettice), 'Jory comes alone, gentle.');
 assert.equal(goalOf({ ...lettice, comes: ['jory', 'lettice'], gentle: false }), 'Jory and lettice come, angry, and no one else.');
 assert.equal(statusOf(readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey'])), 'Sealing this bottle answers the calling.');
 assert.equal(statusOf(r), 'Not what the calling asks for yet.');
+
+// Sealed, the First ends on its one line and the one control back to the room.
+{
+  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: '', years: '', held: {} };
+  const sealed = { ...hand(first, ['water', 'honey'], true), locked: true, step: null };
+  const left: string[] = [];
+  const page = asFake(drawSurface(asDoc(new FakeDocument()), { table: first, hand: sealed, held: {}, act: () => undefined }, job, true,
+    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }));
+  assert.deepEqual(closingOf(page), { line: first.done, shape: ['p', 'button'], live: ['Back to the back room'] });
+  page.querySelector<FakeElement>('[data-key="leave"]')!.click();
+  assert.deepEqual(left, ['done']);
+}

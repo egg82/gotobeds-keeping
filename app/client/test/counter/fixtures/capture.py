@@ -96,6 +96,10 @@ tea = (SLEEP_TEA, END)
 save('make/fixtures/tea_afternoon', play(*tea).get('state'))
 save('make/fixtures/made_tea', play(*tea, ('make', {'recipe': 'sleep_tea'})).last)
 save('make/fixtures/handed_over', play(*tea, ('make', {'recipe': 'sleep_tea'}), ('hand_over', {'visit': 'bryony_gran_tired'})).last)
+for name, steps in (('owing/unmade', (NEXT,)), ('owing/made', (('make', {'recipe': 'sleep_tea'}), NEXT))):
+    state = play(*tea, *steps).get('state')
+    assert state['counter']['beat'] == 'bryony_back_for_tea', state['counter']['beat']
+    save('counter/fixtures/' + name, state)
 eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)

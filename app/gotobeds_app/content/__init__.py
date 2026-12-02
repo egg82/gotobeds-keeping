@@ -12,7 +12,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   wrapped to its `Keeping`: `keeping.py`; `tie` raises `Refused("slack")` for a ring that does not hold). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
 - `ring_tables_of(threadings) -> Mapping[str, RingTable]` (`ring_tables.py`): each ring threading case as the page may
-  see it: places, charms, subjects, goal and its guided First's steps and walk; never which verdicts hold or their
+  see it: places, charms, subjects, goal and its guided First's steps and closing line; never which verdicts hold or their
   `outcome` ids.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
   grimoire's `has` marks, remedies with the conditions they treat. The case's truth and each remedy's `outcome` id are

@@ -77,7 +77,13 @@
      "wanted_by": []
     }
    ],
-   "expected": []
+   "expected": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ]
   }
  ],
  "rumoured": [

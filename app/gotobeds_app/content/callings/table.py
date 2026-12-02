@@ -56,7 +56,7 @@ class BottleTable:
     steps: tuple[BottleStep, ...]
     """The guide's steps in order; empty for a case with none. With no "seal" step it is a teach: once its layers are in,
     the player plays alone."""
-    walk: tuple[str, ...]
+    done: str
 
 
 def _step(step: bottle.Step) -> BottleStep:
@@ -71,7 +71,7 @@ def bottle_table_of(case: bottle.Case) -> BottleTable:
     return BottleTable(case.id, tuple(BottleItem(i.id, i.name, i.kind, i.calls, i.ingredient, i.rule) for i in case.items),
                        tuple(BottleSubject(s.id, s.name, s.living, s.fen) for s in case.subjects),
                        case.goal.comes, case.goal.gentle, case.layers,
-                       () if guide is None else tuple(_step(s) for s in guide.steps), () if guide is None else guide.walk)
+                       () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done)
 
 
 def bottle_tables_of(callings: Mapping[str, BottleCalling]) -> Mapping[str, BottleTable]:

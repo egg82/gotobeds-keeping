@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 26,
+  "save_id": 28,
   "commands": 110,
   "day": 37,
   "month": 3,
@@ -16,7 +16,131 @@
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
-  "counter": null,
+  "counter": {
+   "beat": "bryony_friend_awake",
+   "kind": "diagnosis",
+   "who": [
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ],
+   "lines": [
+    {
+     "id": "bryony_back_for_a_friend",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Bryony comes in with the basket on her arm and doesn't set it down, as if she might leave again.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_friend_asks",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "I want something for a friend who can't sleep. ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "I'd rather not say who it is.",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "friend_unnamed"
+        }
+       ],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_friend_eyes",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "She looks as if she hasn't slept in a week. ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "The skin under her eyes is as dark as a bruise.",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "dark_eyes"
+        }
+       ],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_friend_since",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "She's lain awake since Candlemas, at the start of February, counting on her fingers the days to Lady Day, when she's to be married.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "bryony_friend_gran",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Gran says a girl outgrows that sort of thing. Gran was in bed by eight on the night she said it.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": "bryony_friend_awake",
+   "guided": false,
+   "trade": null,
+   "picks": null,
+   "pages": [],
+   "guides_make": null,
+   "terms": null,
+   "sealed_until": null,
+   "declinable": true,
+   "deferrable": true,
+   "blank_list": null,
+   "owing": null
+  },
   "ledger": [],
   "stock": [
    {
@@ -63,7 +187,65 @@
     "hours": 2
    }
   ],
-  "sourcing": [],
+  "sourcing": [
+   {
+    "id": "bryony_sundew",
+    "name": "Ask Bryony for sundew",
+    "comes_with": null,
+    "brought_by": "Bryony Teale",
+    "arrives": {
+     "day": 39,
+     "month": 3,
+     "day_of_month": 12,
+     "weekday": "thursday",
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "hours": 1,
+    "brings": [
+     {
+      "ingredient": {
+       "id": "sundew",
+       "name": "Sundew",
+       "icon": "sundew"
+      },
+      "count": 1
+     }
+    ],
+    "wants": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea"
+     }
+    ],
+    "takeable": false,
+    "holdings": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "owed": []
+     }
+    ]
+   }
+  ],
   "wall": [
    {
     "ring": "kit",
@@ -264,7 +446,7 @@
     },
     "stage": null,
     "lines": [],
-    "news": false
+    "news": true
    },
    "next_visit": {
     "on": {
@@ -311,11 +493,7 @@
   },
   "opening": null,
   "offered_wait": null,
-  "idle": {
-   "hours": 1,
-   "ends_slot": false,
-   "ends": null
-  },
+  "idle": null,
   "shelves": [
    {
     "id": "front",
