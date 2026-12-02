@@ -52,11 +52,13 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
     if visit.kind == "trade":
         return {"unmet", "traded", "left"}
     results = _results(content, threadings, unthreadings, visit, callings or {}, forgettings)
+    again = {s for v in content.visits if v.second_chance_of == beat
+             for s in beat_states(content, threadings, unthreadings, v.id, callings, forgettings)}
     if visit.kind == "ask":
-        return {"unmet", "left", "none", "owed", DECLINED, *results}
+        return {"unmet", "left", "none", "owed", DECLINED, *results, *again}
     owes = any(r.owes_work for r in visit.on_outcome.values())
     return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
-            *(["left"] if visit.due_in_days is None else [DECLINED])}
+            *(["left"] if visit.due_in_days is None else [DECLINED]), *again}
 
 
 def placed_days(content: Content) -> dict[str, int]:

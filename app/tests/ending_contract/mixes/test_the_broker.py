@@ -9,7 +9,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.passing.beat_state import comes
-from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, walk
+from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
 
 ENDING_DAY, CANDLEMAS = 284, 366
 """The ending day, Thursday 12 November; Tuesday 2 February."""
@@ -71,14 +71,14 @@ def _maud(results: dict[str, str]) -> str:
         return "changing"
     if results["abner_maud_water"] == "abner_let_go":
         return "water"
-    return "grey" if results["abner_maud_years"] == "maud_grey_hair" else "same"
+    return "grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
     w = shipped_world()
     fates = {f"broker_maud_{k}": k for k in ("changing", "grey", "same", "water")}
     for colouring in COLOURINGS:
-        for results in result_sets("abner_maud_years", "abner_maud_changing", "abner_maud_water"):
+        for results in result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"):
             state = _in(colouring, results=tuple(results.items()))
             assert [fates[f] for f in fates if comes(state, w, f)] == [_maud(results)], (colouring, results)
 

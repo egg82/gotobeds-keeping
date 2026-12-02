@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, State, World, visit_from_data
+from gotobeds_app.engine import ContentFormatError, State, World, standing, visit_from_data
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.branches import floor
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
@@ -18,6 +18,8 @@ from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
 BRYONY_WAY_DAY = 90
 """The morning after Bryony offers Ebba's way, the day 89 scene that finishes her way."""
+LETTICE_COAT_DAY = 33
+"""A day after Lettice's coat visit, which waits ten days on her dream."""
 
 
 def test_every_route_names_real_visits_and_states_and_every_ending_has_one():
@@ -76,6 +78,26 @@ def test_a_single_point_of_failure_not_held_fails(monkeypatch: pytest.MonkeyPatc
     checked = check_floor(shipped(), (route,), {}, frozenset({"way:bryony"}), day=BRYONY_WAY_DAY)
     assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("bryony_gran_tired", False)]
     assert [f.violation.detail for f in checked.failures] == ["way:bryony reached by no route with bryony_gran_tired let go"]
+
+
+def test_a_prerequisite_that_meets_no_target_is_let_go_too_and_fails_unheld(monkeypatch: pytest.MonkeyPatch):
+    """Lettice's coat waits on her dream being confessed. Counting only the coat, and the target reached only with the
+    coat served, the dream is a prerequisite that counts toward nothing itself: let go, the coat never comes."""
+    w = shipped().world()
+    route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
+
+    def coat_only(world: World, state: State, target: str) -> tuple[str, ...]:
+        return ("lettice_coat",)
+
+    def coat_served(world: World, state: State, target: str) -> bool:
+        return standing(state, "lettice_coat") == "coat_burns"
+
+    monkeypatch.setattr(floor, "counting", coat_only)
+    monkeypatch.setattr(floor, "reached", coat_served)
+    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY)
+    assert [f.beat for f in checked.floors] == [None, "lettice_coat", "lettice_dream"]
+    assert [f.violation.detail for f in checked.failures] == [
+        "led_home reached by no route with lettice_coat let go", "led_home reached by no route with lettice_dream let go"]
 
 
 def test_a_target_no_route_reaches_and_a_held_line_no_longer_checked_both_fail():

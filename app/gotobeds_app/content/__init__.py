@@ -85,10 +85,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
-  there for a first that is not an ask visit of the same villager, is itself a second chance, or has another;
+  there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;
   `second_chance_too_soon` at `visits[i]` unless it is placed after the first's last open day; `second_chance_unannounced`
   at `visits[i].unannounced` unless it is unannounced; `second_chance_when` at `visits[i].when` unless it waits on the first
-  in `unmet` and `left` alone.
+  in the states of a miss alone (`engine/passing/stood.py`, `missed`: `unmet` and `left` for an ask, `none` and the outcomes that do not meet its real problem for a diagnosis).
   `check_term_readers(content)` (`terms/readers.py`): `term_without_reader` at `visits[i]`, `detail` the kind, for a
   placed job offering a kind of term that no scene answers: one whose `when` names that patron's last terms in that
   kind (and the job's own beat, after the patron's first terms job), placed after the job is settled and no later than

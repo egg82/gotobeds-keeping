@@ -678,6 +678,10 @@ Where any visit counts, passing the floor means at least two routes that differ 
   visit toward it and its row carries no `reach` (the parser refuses both). A route on file must still reach it. The
   marsh's high reach under the old seeded players was a symptom of those players, not a reason to put more years on
   offer; if it stays high under realistic ones, that is a tuning finding for the years curve under #64.
+- **A prerequisite counts too** (design ruling on #286, 2026-12-01): a missable visit that every route to an ending
+  passes through is a single point of failure whether or not it meets a fate itself. Each visit a counted visit's `when`
+  waits on, transitively, and that the route served, is let go in turn as well (`prerequisites` in `floor.py`); it is
+  held and fixed like any other.
 - A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
   sets it yet.
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
@@ -688,6 +692,9 @@ Where any visit counts, passing the floor means at least two routes that differ 
   adds a visit the bible doesn't list, provided it re-offers the same real problem in the patron's voice, invents no new
   secret or canon fact, and never comes back after an explicit decline. Bryony's second chance at Tom
   (`bryony_tom_again`) is one.
+- **Who approves what (the owner's standing delegation, 2026-12-01):** the owner judges the overall arc and the story
+  bible, and gives general guidance. Detail-level content that leaves the bible as it is (regulars' cases, small story
+  facts) is the design session's to rule; a change to the bible or the arc still goes to the owner.
 
 **Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
 of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
@@ -1199,6 +1206,14 @@ of the next played day. Hob's Moss stays keyed on the First sealed by day 162 an
 teaching skips both: Hob is a regular and loses nothing. A declined late offer is echoed by Josiah on day 276.
 The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
 steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
+
+Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
+`second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
+does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
+has a result `stands` reads Abner 3 as it, so Maud's later visits read the make-up; left or turned down, her years stand
+`left` or `declined` and she goes back to the water. Everyone else is all right does not ask for her years: Abner's
+fate there is met by her dropsy or her changing (#285). The simulator's branch runs steer a second chance `left` so a
+first missed stands missed.
 
 - **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
   settling.

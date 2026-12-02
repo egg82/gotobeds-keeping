@@ -7,7 +7,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
 from gotobeds_app.engine.passing.beat_state import comes
-from tests.ending_contract.shipped_walk import result_sets, shipped_world, walk
+from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_world, standing_in, walk
 
 ENDING_DAY = 284
 """Thursday 12 November."""
@@ -20,7 +20,7 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
     """The walked save with Something new fixed on it, coloured so, with `door` at the door."""
     state = walk()
     return replace(state, ending=Reached("something_new", "patron", colouring, door),
-                   results=(*state.results, *results), terms=(*state.terms, *terms))
+                   results=overriding(state, results), terms=(*state.terms, *terms))
 
 
 def _seen(state: State) -> list[tuple[Slot, str]]:
@@ -69,7 +69,7 @@ def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], 
 
 def _maud_results() -> list[dict[str, str]]:
     """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
-    return result_sets("abner_maud_years", "abner_maud_changing", "abner_maud_water")
+    return result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
 
 
 def _fate(results: dict[str, str]) -> str:
@@ -78,7 +78,7 @@ def _fate(results: dict[str, str]) -> str:
         return "new_maud_changing"
     if results["abner_maud_water"] == "abner_let_go":
         return "new_maud_water"
-    return "new_maud_grey" if results["abner_maud_years"] == "maud_grey_hair" else "new_maud_same"
+    return "new_maud_grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "new_maud_same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():

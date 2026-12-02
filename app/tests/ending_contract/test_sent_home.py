@@ -8,7 +8,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.passing.beat_state import comes
-from tests.ending_contract.shipped_walk import results_of, shipped_world, walk
+from tests.ending_contract.shipped_walk import overriding, results_of, shipped_world, walk
 
 ENDING_DAY, FOGGY = 284, 302
 """The ending day, Thursday 12 November; Monday 30 November."""
@@ -18,7 +18,7 @@ def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str,
     """The walked save with Sent home fixed on it, coloured so, with `door` at the door."""
     state = walk()
     return replace(state, ending=Reached("sent_home", "patron", colouring, door),
-                   results=(*state.results, *results))
+                   results=overriding(state, results))
 
 
 def _seen(state: State, until: int = FOGGY) -> list[tuple[int, Slot, str]]:

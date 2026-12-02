@@ -9,7 +9,10 @@ with that visit let go still reaches it, every invariant held. Which visits coun
 - an ending marked `exempt` (Spread thin, the marsh): none. A route on file still reaches it, but it owes no second
   route, since nobody aims for it.
 
-A visit whose `fixed_by_date` is set never counts. The search is the routes on file, each with the one visit let go: a
+A visit whose `fixed_by_date` is set never counts. A counted visit's `when` can wait on another visit's result, so each
+visit that waits on, transitively and in a state the route served, is let go in turn too (`prerequisites`), though it
+counts toward nothing itself: a missable visit every route passes through is a single point of failure all the same.
+The search is the routes on file, each with the one visit let go: a
 visit found to be a single point of failure stops being one when a route is added that reaches the target without it.
 The failures known today are held in `floor_held.json`, each with its follow-up issue, a list that may only shrink: a
 held failure that no longer fails is a failure too, until its line is removed."""
@@ -114,6 +117,24 @@ def counting(world: World, state: State, target: str) -> tuple[str, ...]:
                  if days.get(v.id, end) < end and counts_toward(world, target, v) and standing(state, v.id) not in UNSERVED)
 
 
+def prerequisites(world: World, state: State, counted: tuple[str, ...]) -> tuple[str, ...]:
+    """The visits `state` stands served in that the `when` of a counted visit waits on, transitively and in order, apart
+    from the counted ones: a prerequisite a route must serve, though it meets no target itself."""
+    by_id = {v.id: v for v in world.content.visits}
+    found: dict[str, None] = {}
+    queue = list(counted)
+    while queue:
+        visit = by_id[queue.pop(0)]
+        for c in visit.when.conditions if visit.when is not None else ():
+            need = by_id.get(c.beat) if c.beat is not None else None
+            if need is None or need.id in counted or need.id in found or need.fixed_by_date or need.kind not in LET_GO \
+                    or standing(state, need.id) in UNSERVED:
+                continue
+            found[need.id] = None
+            queue.append(need.id)
+    return tuple(found)
+
+
 def held(path: Path = HELD_FILE) -> dict[tuple[str, str], int]:
     """The held single points of failure, (target, visit) to the follow-up issue."""
     return {(str(h["target"]), str(h["beat"])): int(h["issue"]) for h in json.loads(path.read_text())["held"]}
@@ -162,7 +183,11 @@ def _target(runs: _Runs, world: World, target: str, routes: tuple[Route, ...],
     base = [(r, runs.run(r, None)) for r in tried]
     good = [r for r, run in base if not run.failures and reached(world, run.state, target)]
     out = [Floor(target, None, good[0].name if good else None)]
-    beats = dict.fromkeys(b for r in good for b in counting(world, runs.run(r, None).state, target))
+    beats: dict[str, None] = {}
+    for r in good:
+        state = runs.run(r, None).state
+        counted = counting(world, state, target)
+        beats.update(dict.fromkeys(counted + prerequisites(world, state, counted)))
     for beat in beats:
         saved = next((r.name for r in good if _reaches(runs, world, r, beat, target)), None)
         out.append(Floor(target, beat, saved, holding.get((target, beat))))

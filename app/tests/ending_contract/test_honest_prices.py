@@ -9,7 +9,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.visits import slot_beats
-from tests.ending_contract.shipped_walk import shipped_world, walk
+from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"
 """The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept."""
@@ -23,7 +23,7 @@ def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str,
     """The walked save with Honest prices fixed on it, coloured so, with `door` at the door."""
     state = walk()
     return replace(state, ending=Reached("honest_prices", "patron", colouring, door),
-                   results=(*state.results, *results), terms=(*state.terms, *terms))
+                   results=overriding(state, results), terms=(*state.terms, *terms))
 
 
 def _seen(state: State, until: int = CHRISTMAS) -> list[tuple[int, Slot, str]]:

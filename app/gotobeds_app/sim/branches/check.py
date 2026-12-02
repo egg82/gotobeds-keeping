@@ -6,11 +6,12 @@ and every invariant holds on the way. A `when` on a patron's trust gets one stee
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
+from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run, play
 from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
@@ -90,7 +91,13 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
             break
         seen.add(c.beat)
         at, up = c.beat, when_of(world, c.beat)
-    return tuple(out)
+    return (*out, *left_alone(world, [b for b, _ in out]))
+
+
+def left_alone(world: World, beats: Iterable[str]) -> tuple[Aim, ...]:
+    """Each second chance (`Visit.second_chance_of`) of `beats`, aimed `left`: a run steered to a first visit missed is
+    not also steered through its second offer, which would make the first stand otherwise."""
+    return tuple((v.id, "left") for v in world.content.visits if v.second_chance_of in set(beats))
 
 
 def _placed_on(world: World, beat: str) -> int:
@@ -140,11 +147,12 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 if unsteered(world, beat, c, state):
                     NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run is short of trust on a first offer and close on its second chance"
                     continue
-                aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
+                aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                           using=steered(_together(world, aimed, day), walks=False))
+                           using=steered((*_together(world, aimed, day), *left_alone(world, (o.beat for o, _ in aimed if o.beat))),
+                                         walks=False))
                 if c.beat is not None or c.hold is not None:
-                    at = _anchor(world, c)
+                    at = _anchor(world, c, state)
                     out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
                 else:
                     out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms)))
@@ -162,12 +170,21 @@ def condition_kind(c: When) -> str:
     return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else "beat"
 
 
-def _anchor(world: World, c: When) -> Callable[[State], str]:
+def _raw(world: World, c: When, state: str) -> str:
+    """The state to steer `c`'s beat into for it to stand `state`: a diagnosis stands `left` only as its second chance
+    left stands in for it, so it is let go itself."""
+    first = next((v for v in world.content.visits if v.id == c.beat), None)
+    return "none" if state == "left" and first is not None and first.kind == "diagnosis" else state
+
+
+def _anchor(world: World, c: When, state: str) -> Callable[[State], str]:
     """Where condition `c`, on a beat or the marsh's hold, stands in a state."""
     if c.hold is not None:
         reading = c.hold
         return lambda s: hold_band(s, world, reading)
     anchor = c.beat or ""
+    if _raw(world, c, state) != state:
+        return lambda s: stands(s, world, anchor)
     return lambda s: standing(s, anchor)
 
 
