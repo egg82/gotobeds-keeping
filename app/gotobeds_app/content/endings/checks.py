@@ -10,8 +10,9 @@ Everyone else is all right, one ending per patron and one mix per pair); `before
 for a figure's day before the ending day, and `bad_value` at `endings.endings[i].figures[j].post` for a post past
 `engine.FAR_POST`, which the window never draws; `unknown_id` at `endings.endings[i].when` for a mix's condition on a
 beat that is no visit or scene; for a condition on `heavier`, `heavier_unended` at it when its `when` names no
-ending (the costs still move until one is fixed), `unknown_id` at `.heavier` for a pair not in `engine.PAIRS`'s ids, and
-`unknown_state` at `.is[j]` for a cost not in that pair; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
+ending (the costs still move until one is fixed), at `.heavier` `bad_value` for a list that is not exactly two,
+`unknown_id` for a cost not in `engine.COSTS` and `duplicate_id` for one named twice, and `unknown_state` at `.is[j]` for
+a cost not in the pair; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
 `when` names no ending, since only an ending's own scenes write the save once it is fixed.
 
 `ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`, on `door` or on `fiction`: `unknown_id` at
@@ -23,7 +24,7 @@ its day; and `before_ending` at `<where>` for a beat placed before the ending da
 
 from collections.abc import Iterator
 
-from ...engine import FAR_POST, NO_DOOR, PAIRS, Calendar, Content, EndingType, When, colours_of, has_scenes
+from ...engine import COSTS, FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
 
 
@@ -80,11 +81,20 @@ def _heavier(content: Content) -> Iterator[Problem]:
             at = where if len(found) == 1 else f"{where}[{k}]"
             if all(x.ending is None for x in found):
                 yield Problem(at, "heavier_unended")
-            pair = PAIRS.get(c.heavier)
-            if pair is None:
-                yield Problem(f"{at}.heavier", "unknown_id")
+            pair = _cost_pair(c.heavier)
+            if isinstance(pair, str):
+                yield Problem(f"{at}.heavier", pair)
             yield from (Problem(f"{at}.is[{j}]", "unknown_state")
-                        for j, x in enumerate(c.states) if pair is not None and x not in pair)
+                        for j, x in enumerate(c.states) if not isinstance(pair, str) and x not in pair)
+
+
+def _cost_pair(costs: tuple[str, ...]) -> tuple[str, ...] | str:
+    """The pair if it is two distinct known costs, else the reason it is refused."""
+    if len(costs) != 2:
+        return "bad_value"
+    if any(x not in COSTS for x in costs):
+        return "unknown_id"
+    return "duplicate_id" if costs[0] == costs[1] else costs
 
 
 def _card(content: Content, e: EndingType, where: str) -> Iterator[Problem]:

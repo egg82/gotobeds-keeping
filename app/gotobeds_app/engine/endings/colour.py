@@ -40,13 +40,9 @@ def by_cost(state: State) -> str:
     return max(COSTS, key=lambda c: paid[c])
 
 
-PAIRS = {"years_sleep": ("years", "sleep")}
-"""Pairs of costs a `when` on `heavier` may compare, by id."""
-
-
-def heavier(state: State, pair: str) -> str:
-    """Which cost of `PAIRS[pair]` was paid more often; a tie goes to the first, as colouring ties do."""
-    first, second = PAIRS[pair]
+def heavier(state: State, pair: tuple[str, str]) -> str:
+    """Which of two `COSTS` was paid more often; a tie goes to the first named, as colouring ties do."""
+    first, second = pair
     paid = payments(state)
     return first if paid[first] >= paid[second] else second
 

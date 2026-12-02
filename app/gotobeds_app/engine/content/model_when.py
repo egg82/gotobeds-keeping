@@ -18,7 +18,7 @@ class When:
     the ending reached carries that fiction (`EndingType.fiction`), coloured so, whichever ending it is. With `way` set,
     `states` say how far that patron's way has come (`standing/pages.py`, `WAY_STATES`), and with `ring` set where that
     ring stands (`back_room/wall.py`, `RING_STATES`). With `heavier` set, `states` name which cost of that pair was paid
-    more often (`endings/colour.py`, `PAIRS`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`,
+    more often (`endings/colour.py`, `heavier`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`,
     `door`, `fiction`, `way`, `ring` and `heavier` is set; `also` holds further conditions, all of which
     must hold too."""
     beat: str | None
@@ -43,8 +43,8 @@ class When:
     """The patron whose way's progress `states` names, or None."""
     ring: str | None = None
     """The content ring whose state `states` names, or None."""
-    heavier: str | None = None
-    """The pair of costs (`PAIRS`) whose heavier one `states` names, or None."""
+    heavier: tuple[str, ...] | None = None
+    """The two costs (`COSTS`) whose heavier one `states` names, in tie order, or None."""
 
     @property
     def on_ending(self) -> bool:
