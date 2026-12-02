@@ -225,8 +225,9 @@ charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away 
 is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
 beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
 it, so the simulator's prices ("Simulator") can be set from the owner's and testers' play. From `app/`:
-`PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test reads saves the
-running API stored (`app/tests/tools/fixtures/capture_minutes.py` captures it).
+`PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test plays the
+simulator's runs on the shipped content and stamps them from the seconds the running API measured between commands
+(`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale.
 
 ## Tracing a playthrough
 
