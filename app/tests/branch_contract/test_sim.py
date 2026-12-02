@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -22,7 +22,7 @@ def _riders() -> set[str]:
     law, figure = library().content.assessor, library().content.figure
     out: set[str] = {r.scene for r in library().content.days.riding}
     out |= set() if law is None else {*(s.scene for s in law.stages), *((law.warning,) if law.warning else ())}
-    return out | (set() if figure is None else {*(r.scene for r in figure.reports), figure.at_step, *filter(None, (figure.gauge,))})
+    return out | (set() if figure is None else {figure.at_step})
 
 
 def _on_ending() -> set[str]:
@@ -33,7 +33,7 @@ def _on_ending() -> set[str]:
 def _named() -> set[tuple[str, str]]:
     beats = (*library().content.scenes, *library().content.visits)
     return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders() | _on_ending()
-            for c in b.when.conditions for x in c.states}
+            for c in b.when.conditions for x in c.states if not unsteered(library().world(), b.id, c, x)}
 
 
 GATED = sorted({beat for beat, _, _ in gated(library().world())})

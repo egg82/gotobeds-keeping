@@ -36,8 +36,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
-  Ebba's figure, after the Assessor: `bad_value` at `figure.reports[i].post` for a post at or past `engine.FAR_POST`,
-  where she starts. Each report's scene, `at_step` and `gauge` count as placed (`unknown_id` there for no scene); `unknown_id` at
+  Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
   `figure.passing` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
@@ -85,6 +84,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
+  `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
+  there for a first that is not an ask visit of the same villager, is itself a second chance, or has another;
+  `second_chance_too_soon` at `visits[i]` unless it is placed after the first's last open day; `second_chance_unannounced`
+  at `visits[i].unannounced` unless it is unannounced; `second_chance_when` at `visits[i].when` unless it waits on the first
+  in `unmet` and `left` alone.
   `check_term_readers(content)` (`terms/readers.py`): `term_without_reader` at `visits[i]`, `detail` the kind, for a
   placed job offering a kind of term that no scene answers: one whose `when` names that patron's last terms in that
   kind (and the job's own beat, after the patron's first terms job), placed after the job is settled and no later than

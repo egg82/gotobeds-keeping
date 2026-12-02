@@ -18,7 +18,7 @@ from ..standing.pages import way_state
 from ..standing.patrons import asking, band
 from ..state import State
 from ..world import World
-from .stood import standing
+from .stood import standing as standing, stands
 
 
 def holds(state: State, world: World, when: When | None) -> bool:
@@ -47,7 +47,7 @@ def _at(state: State, world: World, c: When) -> str:
         return band(state, c.trust)
     if c.terms is not None:
         return last_kind(state, world, c.terms)
-    return asking(state, c.asked) if c.asked is not None else standing(state, c.beat or "")
+    return asking(state, c.asked) if c.asked is not None else stands(state, world, c.beat or "")
 
 
 def when_of(world: World, beat: str) -> When | None:

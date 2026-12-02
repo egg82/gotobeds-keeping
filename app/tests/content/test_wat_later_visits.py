@@ -2,14 +2,17 @@
 kept, so the answer at the third visit is releasing him, and he goes to the May fair growing; kept, he coughs again by
 the fourth, and Wat goes away with Saltcote, which the endings read off the visit's result, or with an easy end, letting
 him go; and a Wat who trusts the shop teaches the calling back, its guided First, where one who doesn't sends word by
-Josiah. Each test starts from a state on the visit's day, since walking there costs the whole spring."""
+Josiah, or, if his trust is close by his fourth visit's day, offers it then (the second chance, #268). Each test starts
+from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
+from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, apply, counter,
-    holds, when_of,
+    SLOT_HOURS, CallBack, Choose, EndSlot, HandOver, Hung, Next, Serve, Slot, State, Terms, Unthread, When, apply,
+    call_work, counter, holds, when_of,
 )
+from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.engine.standing.ways import reach
 
 LIB = shipped()
@@ -104,3 +107,94 @@ def test_a_trusted_wat_teaches_the_calling_back_and_that_finishes_his_way() -> N
 def test_a_wat_who_does_not_trust_the_shop_sends_word_by_josiah_instead() -> None:
     for trust in (2, -1):
         assert beats_at_counter(morning(150, trust=(("wat", trust),))) == ["josiah_wat_coldhythe"]
+
+
+BAND = ("water", "honey")
+FIRST, AGAIN = "wat_teaches_calling", "wat_teaches_again"
+CONTENT = LIB.content
+ENDING_DAY = CONTENT.endings.day if CONTENT.endings is not None else 0
+
+
+def way_open(state: State) -> bool:
+    found = reach(state, WORLD, "wat")
+    assert found is not None
+    return found.open
+
+
+def test_a_wat_who_was_not_close_on_day_150_but_is_by_his_fourth_visit_teaches_then() -> None:
+    assert beats_at_counter(morning(150, trust=(("wat", 2),))) == ["josiah_wat_coldhythe"]
+    state = morning(246, trust=(("wat", 3),))
+    assert beats_at_counter(state) == [AGAIN]
+    state = apply(state, Choose(AGAIN, "wat_teaches"), WORLD)
+    assert [o.calls for o in state.ledger] == ["wat_browband"] and "wat_way_taught" in dict(state.learned)
+    assert stands(state, WORLD, FIRST) == "owed"
+    done = reach(state, WORLD, "wat")
+    assert done is not None and done.finished
+    state = apply(to_night(state), CallBack(AGAIN, BAND), WORLD)
+    [band] = [h for h in state.wall if h.ring == "browband"]
+    assert band.called == ("wat_browband", 246) and (246, "calling_back") in state.workings
+
+
+def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes() -> None:
+    for wat in (2, -1):
+        assert beats_at_counter(morning(246, trust=(("wat", wat),))) == []
+        assert not way_open(morning(247, trust=(("wat", wat),)))
+
+
+def test_trust_lost_since_day_150_loses_it_as_before() -> None:
+    assert beats_at_counter(morning(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
+
+
+def test_it_comes_only_while_the_first_offer_was_never_taken_or_turned_down() -> None:
+    for result, comes in (("left", True), ("declined", False), ("none", False), ("browband_called", False)):
+        state = morning(246, trust=(("wat", 3),), results=((FIRST, result),))
+        assert (beats_at_counter(state) == [AGAIN]) == comes, result
+
+
+def test_the_late_first_lapses_and_stays_on_the_night_listing_through_day_255() -> None:
+    state = apply(morning(246, trust=(("wat", 3),)), Choose(AGAIN, "wat_teaches"), WORLD)
+    while state.day < 250:
+        state = apply(state, Next() if counter(state, WORLD) else EndSlot(), WORLD)
+    assert state.ledger == () and dict(state.results)[AGAIN] == "none"
+    night = replace(state, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], beat=0)
+    assert [w.refused for w in call_work(replace(night, day=255), WORLD)] == [None]
+    assert call_work(replace(night, day=256), WORLD) == ()
+    late = apply(replace(night, day=252), CallBack(AGAIN, BAND), WORLD)
+    assert stands(late, WORLD, FIRST) == "browband_called"
+
+
+def test_a_late_teaching_skips_the_dog_and_the_way_stays_open_for_it_beforehand() -> None:
+    assert DAYS["hob_moss"] < DAYS[AGAIN] and DAYS["bryony_reed_cuts"] < DAYS[AGAIN]
+    assert DAYS[AGAIN] == DAYS["wat_kit_cough"] and DAYS[AGAIN] < ENDING_DAY
+    assert way_open(morning(200, trust=(("wat", 3),)))
+
+
+AGAIN_AT = next(i for i, v in enumerate(CONTENT.visits) if v.id == AGAIN)
+
+
+def broken(**fields: object) -> list[tuple[str, str]]:
+    visits = list(CONTENT.visits)
+    visits[AGAIN_AT] = replace(visits[AGAIN_AT], **fields)
+    return [(p.where, p.reason) for p in check_second_chances(replace(CONTENT, visits=tuple(visits)))]
+
+
+def waiting(*states: str) -> When:
+    """The shipped `when` with its condition on the first offer naming `states`."""
+    again = CONTENT.visits[AGAIN_AT]
+    assert again.when is not None
+    trust = tuple(c for c in again.when.conditions if c.trust is not None)
+    return When("wat_teaches_calling", states, also=trust)
+
+
+def test_the_shipped_second_chance_passes() -> None:
+    assert check_second_chances(CONTENT) == ()
+
+
+def test_each_way_of_breaking_one_is_named() -> None:
+    at = f"visits[{AGAIN_AT}]"
+    assert broken(second_chance_of="nobody") == [(f"{at}.second_chance_of", "unknown_id")]
+    assert (f"{at}.second_chance_of", "not_a_second_chance") in broken(second_chance_of="wat_kit_cough")
+    assert (at, "second_chance_too_soon") in broken(second_chance_of="wat_kit_cough")
+    assert broken(unannounced=False) == [(f"{at}.unannounced", "second_chance_unannounced")]
+    assert broken(when=waiting("unmet", "left", "owed")) == [(f"{at}.when", "second_chance_when")]
+    assert broken(when=waiting()) == [(f"{at}.when", "second_chance_when")]

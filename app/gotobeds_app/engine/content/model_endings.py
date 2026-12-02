@@ -19,7 +19,8 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           fiction once it is fixed; empty when Ebba stays where the gauge left her and no one else is out there),
           "fates": [fate, ...] (Everyone else is all right only, and required there: one per patron whose fate its
           scenes show), "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
-          readout: `sim/story/reach.py`; null for no target), "source"}
+          readout: `sim/story/reach.py`; null for no target), "exempt"?: true (nobody aims for it, it is the price of
+          what the player did: the route floor owes it no second route and it carries no `reach`), "source"}
 fate:    {"patron": villager id, "met": [`when` on one beat, ...] (the results that leave this patron's fate met: any one
           standing so meets it, so each is a visit that can)}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
@@ -85,8 +86,6 @@ class EndingType:
     """What is true in the ending's world that a `when` on `fiction` keys on (`FICTIONS`)."""
     scenes: tuple[str, ...] = ()
     """The marsh's scenes, in the order they come at the walk's dawn; empty for every other kind."""
-    fates: tuple[Fate, ...] = ()
-    """Everyone else is all right's per-patron fates, each of which must be met; empty for every other kind."""
     figures: tuple[Stand, ...] = ()
     """Who stands on the causeway in this ending; Ebba stays where the gauge left her unless a figure of hers moves her."""
     card: str | None = None
@@ -95,6 +94,10 @@ class EndingType:
     """A mix's condition on beats' results, which must hold for it to play beside its ways; None for no condition."""
     reach: int | None = None
     """The percent of seeded runs that should reach it; None for no target."""
+    fates: tuple[Fate, ...] = ()
+    """Everyone else is all right's per-patron fates, each of which must be met; empty for every other kind."""
+    exempt: bool = False
+    """Nobody aims for it: the route floor owes it no second route, and it carries no `reach`."""
 
 
 @dataclass(frozen=True)

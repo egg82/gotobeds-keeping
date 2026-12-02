@@ -648,23 +648,49 @@ Where any visit counts, passing the floor means at least two routes that differ 
   failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
   to reach.
 - What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
-  a patron's ending or a mix; every visit that can meet a patron's fate for Everyone else is all right; the visits that can owe a
-  keeping or a calling back for the marsh; nothing for The shop and Spread thin, which are reached by leaving work
-  undone.
+  a patron's ending or a mix; every visit that can meet a patron's fate for Everyone else is all right; nothing for The shop,
+  which is reached by leaving work undone.
+- **An ending nobody aims for is marked `exempt` on its row** (Spread thin and Into the marsh; design ruling on #271,
+  2026-12-01). It is the price of what the player did, and a failure ending owes no second route, so the floor counts no
+  visit toward it and its row carries no `reach` (the parser refuses both). A route on file must still reach it. The
+  marsh's high reach under the old seeded players was a symptom of those players, not a reason to put more years on
+  offer; if it stays high under realistic ones, that is a tuning finding for the years curve under #64.
 - A visit the fiction fixes to its day is exempt through `fixed_by_date` on the visit, never by its id or text. No visit
   sets it yet.
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
   follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
   content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
 
-**Above the floor, each ending row carries a target reach**: `reach`, the percent of the nightly simulator's seeded runs
-that should reach it, and `light_reach` on the endings for the light version of any ending. The simulator prints the
-measured share beside it (`sim.reach`, `app/gotobeds_app/sim/story/reach.py`). It is a readout and never fails (owner
-refinement on #253). The design session's placeholders, for tuning to move: the single-patron endings and The shop 15,
-the three mixes 5, Everyone else is all right and the light version 2; Spread thin has no target, since it is what
-happens rather than an aim, and the marsh has none yet. When measured and target disagree, the content moves, never the
-floor.
+**Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
+of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
+version of any ending, held against the careful player. A reach number means something only for a player a person could
+be (design ruling on #281, 2026-12-01: hold simulations to a typical player who uses the tools), so the readout does not
+blend the invariant runs. It plays five named policies, each with seeded noise
+(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`):
 
+- **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
+  served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
+  then. The aimed ending is the row its target sits on.
+- **the careful counter player**: meets each patron's real problem with a remedy or a releasing, never a keeping, a
+  calling back or a forgetting. Its target is Everyone else is all right, and the light version's. It diagnoses as a
+  person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate
+  `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
+  seeded.
+- **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
+  targets. They show what the game does to a player who does not aim.
+
+The targets are placeholders under #64, for tuning to move: a patron's ending about 60, a mix about 30, Everyone else is
+all right and the light version about 10. The shop carries no target and no policy aims at it: a player who never opens the back
+room reaches it every time, so a policy's reach would measure nothing. It is an invariant instead (design ruling on #289):
+one seeded run that never opens the back room (no threading, keeping, releasing, calling back or forgetting) must reach
+the shop, which fails when content ever forces a working (`app/gotobeds_app/sim/branches/shop.py`, in the nightly
+simulator's seeded runs). Its reach prints under every policy as a readout. Into the marsh and Spread thin are `exempt`
+and print reach with none. The readout is never a failure (owner refinement on #253), its runs
+still check every invariant, and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
+target disagree, the content moves, never the floor.
+
+- **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`, the sitter). They are there to
+  break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
   in name only.
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
@@ -735,7 +761,8 @@ The game says the fifth line is the shopkeeper's three times, so no single misse
   same command, so the note bears the name's day.
 - **Bryony's report:** on a morning she reports Ebba a post nearer, she says the marsh's people only come toward someone
   who can't let them go, so it is the shopkeeper's holding on that brings her (the bible's gauge rule). It is the
-  figure content's `gauge` scene, riding right after whichever report rides, once, and not while she is wary. On the
+  `ebba_gauge` scene, riding right after the reports, told once on a morning a report is due (`hold` `report` in any
+  post's band), and not while she is wary. On the
   hardest route Ebba never moves, so there is no report and no line: it teaches a first run what a second can act on.
 - **Ebba's last words to Abner**, in his offer and the entry it writes (`ebba_route`), in the owner's words (ruling on
   #90): "The last line on my list is for the one I kept. When they stop holding on, the marsh lets me go." Only a
@@ -955,8 +982,11 @@ causeway is also the Released ending's picture, so a line saying she stands at t
 arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
 dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
 only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
-(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The scenes are content (`figure.json`), one per
-post.
+(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The
+reports are scenes, one per post, each a riding scene (`days.riding`) whose `when` names its post on `hold` `report`:
+the post whose report is due today (`marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
+her post unless the window has shown her there since she reached it. The back step is never shown, so its report is always
+due.
 
 **Once an ending is fixed, her figure follows its fiction** (design ruling on #106, 2026-12-01). Every ending's content
 states who stands on the causeway (`figures`, required, so a new ending cannot leave it out), each entry a person (Ebba
@@ -996,8 +1026,8 @@ the difference between dawn and dusk on day 284.
 
 Most signs have a day in `year.md`. Two cannot, because the player decides when their condition first holds: the first
 name written on Ebba's list, and Ebba reaching the back step. Those are riding scenes (`days.riding` in `days.json`),
-which come on a played day's morning after its beats and the Assessor's scenes and ahead of Ebba's report, whichever
-day that is, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
+which come on a played day's morning after its beats and the Assessor's scenes, whichever
+day that is, with Ebba's reports and the gauge last among them, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
 one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
 morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
 may name a `villager`, and then rides only on a played day that places a visit or scene of theirs, which is that
@@ -1017,6 +1047,10 @@ regular's visit; "their first visit after" is the first such day on which the `w
 - **Nothing moves to the front step.** The page draws no basket or pail at any step; Bryony's basket and Wilf's pail
   exist only in the shop's lines, so the signs are lines only.
 - **Rejected:** a flag on the save for "told once". A scene's own `unmet` says it, as every report does.
+- **Not on this list:** the Assessor's scenes and Wat's warning. A visit's scene comes at every visit that stands at its
+  stage, so it cannot be once-only (the check above), and no `when` says "the Assessor's visit stands at this stage
+  today" or "tomorrow's visit acts"; they ride from `marsh/assessor.py`'s ladder, ahead of this list. Ebba's line at
+  the back step is a beat that stops a skip, which a riding scene never does, so it stays too.
 - **Rejected:** one scene with a line per regular. Each regular's line comes on their own visit, and a scene that
   rides is one beat.
 
@@ -1124,6 +1158,22 @@ one pick owes the calling. Two layers, the call and honey on top, on his drowned
 because it was hers, since a calling back works only on what the asker loves. It pays its full price and hangs its
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
 case, as on every content entry).
+
+A teaching missed is offered again (design ruling on #268): nothing in the fiction ties Wat's teaching to day 150, so a Wat
+whose trust is not close that day, or whose offer was passed over unanswered, makes it on his fourth visit's day, 246,
+when his trust is close then. It is a second time to qualify and no way around trust: lost trust still loses the calling
+back. A taught offer or a declined one is never made again. It is a second visit, `wat_teaches_again`, placed on Wat 4's
+day, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
+not. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
+is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
+of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
+teaching skips both: Hob is a regular and loses nothing. A declined late offer is echoed by Josiah on day 276.
+The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
+steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
+
+- **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
+  settling.
 
 The First stays callable after its commission lapses (design ruling on #225: Wat leaves the band with you). The lapse
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no

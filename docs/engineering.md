@@ -155,7 +155,7 @@ before the ending day (the obliging player at seed 3 does, on day 241) and plays
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
 (`app/tests/sim_contract/test_walk.py`).
 
-`python -m gotobeds_app.sim [--seeds N] [--days D]` runs it; `--seeds 0` runs only the cases, every steered branch and
+`python -m gotobeds_app.sim [--seeds N] [--days D] [--floor | --reach]` runs it; `--seeds 0` runs only the cases, every steered branch and
 every name, the check to run before pushing content with a new `when`. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
@@ -164,7 +164,8 @@ every name, the check to run before pushing content with a new `when`. What runs
 | steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
 | the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
 | the route floor (`app/gotobeds_app/sim/branches/floor.py`): every ending and way reached with any one visit counting toward it let go | the routes on file name real content and cover every ending, the held list names real failures, and the check going red, on Bryony's way to day 90 (`app/tests/branch_contract/test_floor.py`) | every target, as its own job (`python -m gotobeds_app.sim --floor`) |
-| how often the seeded runs reach each ending, against its row's `reach` | printed by the seeded runs' check | printed after seeds 1 to 300, never a failure |
+| how often each player policy's runs reach each ending, against the `reach` of the row it aims at (`app/gotobeds_app/sim/policies/`) | the policies on file name real endings and play, and the readout prints each ending beside its target (`app/tests/sim_contract/test_policies.py`) | seeds 1 to 100 of every policy and variant (the careful player's `diagnosis_error` and let-go `miss` are data in `policies.json`), as its own job (`python -m gotobeds_app.sim --reach`), printed, never a failure |
+| the shop (`app/gotobeds_app/sim/branches/shop.py`): a player who never opens the back room reaches The shop on the ending day, every invariant held | the check going red on a planted forced working, over a short run (`app/tests/sim_contract/test_shop.py`); the full run is about a second, over a pull request's per-test budget | every seed, beside the seeded players (`simulate`) |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
 | the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending or its door is not steered, and is named not checked; the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 

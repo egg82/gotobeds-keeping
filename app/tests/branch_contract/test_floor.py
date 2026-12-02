@@ -44,6 +44,18 @@ def test_a_visit_fixed_by_date_never_counts():
     assert not counts_toward(w, "way:bryony", replace(visit, fixed_by_date=True))
 
 
+def test_an_exempt_ending_counts_no_visit_and_only_the_marsh_and_spread_thin_are_exempt():
+    w = shipped().world()
+    endings = w.content.endings
+    assert endings is not None
+    assert {e.id for e in endings.endings if e.exempt} == {"into_the_marsh", "spread_thin"}
+    visit = next(v for v in w.content.visits if v.id == "bryony_gran_tired")
+    assert counts_toward(w, "nine_nights", visit)
+    marked = tuple(replace(e, exempt=True, reach=None) if e.id == "nine_nights" else e for e in endings.endings)
+    exempt = replace(w, content=replace(w.content, endings=replace(endings, endings=marked)))
+    assert not counts_toward(exempt, "nine_nights", visit)
+
+
 def test_a_floor_fails_unheld_and_stale_never_held_and_failing():
     assert len(Floor("led_home", "bryony_gran_tired", None).failures) == 1
     assert Floor("led_home", "bryony_gran_tired", None, held=9).failures == ()

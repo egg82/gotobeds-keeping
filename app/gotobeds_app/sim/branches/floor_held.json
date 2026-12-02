@@ -1,18 +1,13 @@
 {
   "held": [
     {"target": "way:bryony", "beat": "bryony_gran_tired", "issue": 267},
+    {"target": "way:bryony", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "nine_nights", "beat": "bryony_gran_tired", "issue": 267},
+    {"target": "nine_nights", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "led_home", "beat": "bryony_gran_tired", "issue": 267},
-    {"target": "way:wat", "beat": "wat_teaches_calling", "issue": 268},
-    {"target": "honest_prices", "beat": "wat_teaches_calling", "issue": 268},
-    {"target": "the_broker", "beat": "wat_teaches_calling", "issue": 268},
-    {"target": "boots_that_fit", "beat": "wat_teaches_calling", "issue": 268},
+    {"target": "led_home", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "the_broker", "beat": "wat_kit_renewal", "issue": 269},
     {"target": "the_broker", "beat": "wat_sedge_rings", "issue": 269},
-    {"target": "boots_that_fit", "beat": "wat_sedge_rings", "issue": 269},
-    {"target": "into_the_marsh", "beat": "wat_kit_renewal", "issue": 271},
-    {"target": "into_the_marsh", "beat": "bryony_asks_seventeen", "issue": 271},
-    {"target": "into_the_marsh", "beat": "wat_teaches_calling", "issue": 271},
-    {"target": "into_the_marsh", "beat": "hob_moss", "issue": 271}
+    {"target": "boots_that_fit", "beat": "wat_sedge_rings", "issue": 269}
   ]
 }

@@ -67,8 +67,9 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     return next(_serves(library, visit, None if aim == "owed" else aim), None)
 
 
-def steered(aims: tuple[Aim, ...]) -> Player:
-    """A player that plays each aimed beat into its state and otherwise plays as `diligent` does."""
+def steered(aims: tuple[Aim, ...], waits: bool = False) -> Player:
+    """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
+    a wait lets an aimed beat go unplayed, unless `waits`."""
     avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
 
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
@@ -78,7 +79,7 @@ def steered(aims: tuple[Aim, ...]) -> Player:
             if command is not None:
                 return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
-        return EndSlot() if isinstance(command, WaitFor) else command  # a wait lets an aimed beat go unplayed
+        return EndSlot() if isinstance(command, WaitFor) and not waits else command
 
     return player
 
