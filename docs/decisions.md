@@ -708,9 +708,9 @@ Abner (10, 6) and Lettice (8, 6) are unchanged; their numbers are what the pair'
   `worth`, `standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
   Bryony's sleep tea and her told no are worth 4 each, so her two visits reach Lettice's 8, and Wat's release of Kit and
   the easy end are worth 3, so his four reach 8. His 8 is a ceiling, not a start: with Abner's `abner_maud_years` let go
-  Abner stands at 6, and 8 is the most Wat may have against that. Anything more he is given must be a way back, never
-  more points.
-- **A way back is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
+  Abner stands at 6, and 8 is the most Wat may have against that. Anything more he is given must be a second chance,
+  never more points.
+- **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
   for her coat, and worth what the missed one was: Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, when
   her day-1 visit was not met), Wat's almswoman (`wat_almswoman_chest`, day 59, when he went unanswered about
   Mother Sedge's rings) and Kit's supper (`wat_kit_supper`, day 66, when he went unanswered about Kit's ring). Wat's
@@ -718,13 +718,13 @@ Abner (10, 6) and Lettice (8, 6) are unchanged; their numbers are what the pair'
   plainly, so it adds no keeping and, since it is not on the path of anyone who met the visit it replaces, it is not one
   more single point of failure in Everyone else is all right.
 - **Rejected:** more visits that always come. Each would be another real problem Everyone else is all right needs met.
-- **Rejected:** a way back that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
+- **Rejected:** a second chance that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
   expected visitors change under the player who was shown them, and the supply check fails.
 - **Rejected:** a term that moves trust. A missed visit takes its term with it, so it raises the ceiling and not the
   floor, and terms stay out of trust ("Patrons pay on terms").
 
-Left: Bryony's day-4 visit, let go, leaves her at 4, short of Lettice in Led home (held under #267) until it has a way
-back too.
+Left: Bryony's day-4 visit, let go, leaves her at 4, short of Lettice in Led home (held under #267) until it has a second
+chance too.
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
   patron back, the reverse of the design (ruling on #111, for #258).
 

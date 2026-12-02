@@ -178,8 +178,8 @@ def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
 
 def check_best_play(library: Library, routes: tuple[Route, ...] | None = None,
                     only: frozenset[str] | None = None) -> list[Failure]:
-    """`check_floor`'s first half for the mixes alone: each mix (of `only`, when given) its best-play route does not
-    reach, in a run per mix."""
+    """The mixes (of `only`, when given) their best-play route does not reach, one run per mix; `check_floor` makes this
+    check among its others."""
     world = library.world()
     return _unreached_best(_Runs(library, None), world, load_routes(world) if routes is None else routes, only)
 
