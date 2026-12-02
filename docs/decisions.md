@@ -1134,7 +1134,10 @@ played day's plaque.
 **A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
 rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
 county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
-back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. Each visit that acted is
+back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
+number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
+the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
+stale. Each visit that acted is
 told once: the morning tells every stage read since the played day before, each scene once, in the order they came.
 Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
 effects (the book going, the seal) happen on the Thursday as before; only the telling moves.

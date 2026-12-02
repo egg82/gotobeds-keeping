@@ -6,12 +6,13 @@ from functools import partial
 
 import pytest
 
+from gotobeds_app.api.views.assessor import assessor_view
 from gotobeds_app.engine import calls
 from gotobeds_app.sim import play
 from gotobeds_app.sim.scenes import assessor
-from gotobeds_app.sim.scenes.assessor import WARNING, Target, climb, targets
+from gotobeds_app.sim.scenes.assessor import SEED, WARNING, Target, climb, targets
 from gotobeds_app.sim.scenes.held import judged
-from gotobeds_app.sim.scenes.workings import naming, working_aims
+from gotobeds_app.sim.scenes.workings import naming, paced, working_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
@@ -54,6 +55,18 @@ def test_the_notice_on_thursday_60_is_warned_of_on_59_and_told_on_the_next_playe
     assert branch.came and acted.get(60) == "notice" and not any(s != "weighs" for d, s in acted.items() if d != 60)
     seen = [b for b, _ in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice")]
     assert seen == ["wat_warns_cobb", "cobb_notice"], "warned the day before, told on day 66 after a Thursday unplayed"
+
+
+def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_before_it():
+    """The sweep's notice run: once Saturday 27's chalk is up, the played days before Thursday 32 know what he brings."""
+    world = library().world()
+    notice = next(t for t in targets(world) if t.stage == "notice")
+    assert climb(library(), replace(notice, visits=((32, 38),))).came
+    eve = max(d.day for d in world.content.days.played if d.day < 32)
+    run = play(library(), SEED, "assessor:notice:32", eve, using=paced(tuple(working_aims(world).items()), 2, 32))
+    view = assessor_view(run.state, world)
+    assert run.state.day == eve and view is not None and view.next_visit is not None
+    assert (view.next_visit.on.day, view.next_visit.known, view.next_visit.stage) == (32, True, "notice")
 
 
 def test_every_stage_and_the_warning_is_a_target_on_a_day_its_scene_can_ride():
