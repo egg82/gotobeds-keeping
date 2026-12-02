@@ -1404,9 +1404,9 @@ and no ending reads any of them. Herbs climb slowly toward the ceiling, one more
 Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
 design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. He comes after either route
 where Bryony tells him no herself, her answer to his cough on day 4 or to the second chance on day 46, and never after
-she married him. A `when` lists conditions that must all hold, so his waits on the one beat both routes reach: her
-day-54 scene saying she called the wedding off (`bryony_called_it_off`), which keys on her fate, and her fate is exactly
-those two results. Gran's release and letting the cottage go are not part of it, so they never bring him. Hob is the
+she married him. His `when` reads her fate by the two entries her day-54 news writes, one per route
+(`{"fate": "bryony", "is": ["list_bryony_tom", "list_bryony_tom_late"]}`), which holds once either is written. Gran's
+release and letting the cottage go meet her fate too, but write other entries, so they never bring him. Hob is the
 only holder of Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules,
 "It holds only while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released`
 records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read
