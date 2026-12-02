@@ -5,7 +5,7 @@ It is an upper bound, so a "no" is always true: a beat already settled stands wh
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
 engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
 (`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's) and fall by one per promise that can still break, never below the bond once
-reached; asking cannot be unsaid; the marsh's hold may stand in any band. Visits only one of which can move trust (waiting on one
+reached; asking cannot be unsaid, nor a way's piece unwritten; a ring and the marsh's hold may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
 
 A lapsed calling that stays (`back_room/call.py`) is still owed until its last day.
@@ -22,6 +22,7 @@ from ..back_room.call import stayed
 from ..content import Visit, When
 from ..counter.visits import slot_beats
 from ..day import ORDER, Slot
+from ..standing.pages import way_state
 from ..standing.patrons import BOND, TRUST_FOR, never_asked, trust
 from ..state import State
 from ..world import World
@@ -93,6 +94,10 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
         return True
     if c.asked is not None:
         return "asked" in c.states or never_asked(state, c.asked)
+    if c.ring is not None:
+        return True
+    if c.way is not None:
+        return any(s != "unstarted" for s in c.states) or way_state(state, world, c.way) == "unstarted"
     if c.trust is not None:
         low, high = _trust_range(state, world, c.trust, before, gone, path)
         return any(_overlaps(band, low, high) for band in c.states)

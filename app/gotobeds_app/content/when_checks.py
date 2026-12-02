@@ -1,4 +1,4 @@
-"""The checks on a beat's `when`, on a beat's state, a patron's trust or last terms, the marsh's hold or a villager's asking, each
+"""The checks on a beat's `when`, on a beat's state, a patron's trust, last terms or way, a ring, the marsh's hold or a villager's asking, each
 condition of a `when` checked alone, on the `when` each Saltcote child stands by, and on every offer having its echo
 (docs/decisions.md, "Declining is a verb on every offer": a beat whose `when` is the offer standing `"declined"` and
 nothing else, placed after the last day it can still be turned down, so it always comes once it has been; an offer with
@@ -7,7 +7,7 @@ no played day after that day leaves its decline to the endings) (the reasons and
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, TRUST_FOR, Calendar, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, TRUST_FOR, RING_STATES, WAY_STATES, Calendar, Content, Visit, When
 from ..minigames import forget, ring
 from .problem import Problem
 from .endings.checks import ending_when
@@ -153,6 +153,28 @@ def asked_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def way_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on how far a patron's way has come. A piece can still be written, so a visit may not wait on it."""
+    if all(e.about != ("way", when.way) for e in content.grimoire.entries):
+        yield Problem(f"{where}.way", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in WAY_STATES:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
+def ring_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on where a ring stands. A ring can still be hung, renewed or let go, so a visit may not wait on it."""
+    if all(r.id != when.ring for r in content.rings):
+        yield Problem(f"{where}.ring", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in RING_STATES:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
 def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
     """A `when` on the marsh's hold. Its bands move with the night's work, so a visit may not wait on one, as on trust."""
     bands = HOLD_BANDS.get(when.hold or "")
@@ -193,6 +215,10 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from terms_when(content, at, c, is_visit)
             if c.on_ending:
                 yield from ending_when(content, at, c, beat, is_visit)
+            if c.way is not None:
+                yield from way_when(content, at, c, is_visit)
+            if c.ring is not None:
+                yield from ring_when(content, at, c, is_visit)
             if c.beat is None or c.beat not in beats:
                 continue
             can = beat_states(content, threadings, unthreadings, c.beat, callings, forgettings)

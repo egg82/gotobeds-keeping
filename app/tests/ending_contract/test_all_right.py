@@ -12,7 +12,7 @@ from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, World
 from gotobeds_app.engine.endings.fixed import met_by
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.story.endings import changed_after
-from tests.ending_contract.shipped_walk import shipped_world, walk
+from tests.ending_contract.shipped_walk import results_of, shipped_world, walk
 
 ENDING_DAY, CLEAR, FRIDAY = 284, 401, 404
 """Thursday 12 November; Tuesday 9 March, the first clear morning after it and the date Ebba walked out; Friday 12
@@ -28,8 +28,7 @@ def _forced(w: World, visit: str) -> set[str]:
     """The results `visit` can be left standing at when this ending is reached: those meeting its real problem (`fixed.py`
     reads every other result of a patron's real-problem visit as the ending ruled out)."""
     v = next(v for v in w.content.visits if v.id == visit)
-    released = {w.releases[r.releases].outcome for r in v.on_outcome.values() if r.releases is not None}
-    return {r for r in {*v.on_outcome, *released, "none", "left", "declined"} if met_by(w, v, r) == "real_problem"}
+    return {r for r in results_of(visit) if r != "unmet" and met_by(w, v, r) == "real_problem"}
 
 
 def _in(colouring: str = "light") -> State:
@@ -40,7 +39,7 @@ def _in(colouring: str = "light") -> State:
     met = (("bryony_tom_cough", "bryony_told"), ("lettice_dream", "lettice_confessed"), ("lettice_coat", "coat_burns"),
            ("wat_kit_grow", "kit_grows"), ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing"))
     learned = (*state.learned, *((n, 100) for n in NAMES))
-    out = replace(state, ending=Reached("everyone_else", "everyone_else", colouring, None, ()), results=(*results, *met),
+    out = replace(state, ending=Reached("everyone_else", "everyone_else", colouring), results=(*results, *met),
                   learned=learned)
     assert len(list_names(out, w)) == 4
     return out

@@ -16,7 +16,7 @@ ENDING_DAY, FOGGY = 284, 302
 
 def _in(colouring: str, forgotten: tuple[str, ...] = ()) -> State:
     state = walk()
-    return replace(state, ending=Reached("sent_home", "patron", colouring, "abner", ("lettice",)), forgotten=forgotten)
+    return replace(state, ending=Reached("sent_home", "patron", colouring, "abner"), forgotten=forgotten)
 
 
 def _after(state: State, beat: str) -> State:
@@ -50,7 +50,7 @@ def test_the_freeze_takes_the_ending_s_own_steps_and_nothing_more():
     assert drunk.results[-1] == ("sent_drink", "seen") and changed_after(state, drunk, w) == []
     assert changed_after(state, replace(drunk, forgotten=drunk.forgotten[1:]), w) == ["forgotten"]
     assert changed_after(state, replace(drunk, kept_label="blank"), w) == ["kept_label"]
-    other = replace(state, ending=Reached("the_shop", "shop", "few", None, ("bryony",)))
+    other = replace(state, ending=Reached("the_shop", "shop", "few", None))
     assert changed_after(other, replace(drunk, ending=other.ending), w) == ["forgotten", "forgot_ebba"], \
         "another ending's scene writes nothing"
 
