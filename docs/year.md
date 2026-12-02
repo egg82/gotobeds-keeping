@@ -52,6 +52,12 @@ issue that writes the slot.
 | 4 | Thu 5 Feb | Bryony 2: `bryony_tom_cough` | 3 | counter | day | built |
 | 7 | Sun 8 Feb | The walk to the third post. Ends the arc | | | day | built |
 
+With "Introduce the shop" on, days 1 and 2's quiet moments also introduce the bar's controls, one to a moment
+(grimoire, calendar, window, End), beside the steps a moment needs: the notes on the wall, the slot passing on "Go on",
+the wait for the cart after Wilf goes, and on day 2's night the mortar, for the daytime. The salt eels' step at the mortar comes on day 4, the first morning the shop can
+make them, and the back room's door at the first night with work there (`decisions.md`, "Every mechanic is pointed at
+once, the first time it is needed").
+
 ### Lent: days 10 to 42
 
 Wat and Lettice open their arcs, Gran is kept or not, and everything builds toward the nine nights.

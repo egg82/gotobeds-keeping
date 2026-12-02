@@ -126,7 +126,9 @@ nothing to do that anything open is owed. Nothing is timed, so it never passes b
 closing line, one short vignette in the shop's voice (a neighbour passing, or something in the shop itself), and the
 player's next "Go on" ends the slot. It is shown, not asked. The vignette changes nothing, so it is never worth
 chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
-counter and the remedy it owes (owner rulings on #349 and #353).
+counter and the remedy it owes (owner rulings on #349 and #353). Nor is one with an introduction step pending, so the
+step comes before the pass; the one exception is the step about the slot passing, which points at that "Go on" itself
+("Every mechanic is pointed at once, the first time it is needed").
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
 shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
@@ -141,7 +143,8 @@ to do. No guided step is passed this way: each is held by its beat at the counte
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
 a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
-does "Go on" from a done slot. "End morning" stays in the bar for moving on early. A line the page builds from a
+does "Go on" from a done slot. "End morning" stays in the bar for moving on early, but stands down (drawn, inert) while
+a done slot's "Go on" shows: the two would end the slot the same way, so they would be one button (#353). A line the page builds from a
 villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
@@ -459,6 +462,41 @@ the moment it is introduced, keyed on a field (the first want on the wall, the f
 line. A want the shop can make now and the mortar are one introduction: it points at the mortar. A steered play of the
 first days checks that each introduction comes before the first moment its mechanic is needed; a mechanic needed
 before it has been introduced fails the check.
+
+How it is built (#353 part D):
+
+- **The list** is `front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
+  id, or `"wall"` for the notes on the counter's wall), `when` (one of a fixed set of moments, each a field of the
+  state: a note on the wall, a wait offered, a want the shop can make now, a want that could be made by day while it is
+  night, the first night with work in the back room, a night short of hours, a quiet moment, the slot passing), its
+  line, and `greys` for a control on the bar. The engine decides the step now and the greyed controls
+  (`engine/counter/introduce.py`) and the state view carries both; the page only draws them.
+- **When a step comes.** Only while nobody is at the counter, so a step never interrupts a visit or a guided First. The
+  first step in the list whose moment is now comes first, so a mechanic's step comes at its need, and the bar's
+  controls come one to a quiet moment (a `quiet` step waits for a slot where no other `quiet` step was done). On days 1
+  and 2 that is the grimoire with Ebba's notes, the calendar, the window and End; the back room's door comes at the
+  first night with work there. A want the shop can make points at the mortar; at night it points at the mortar to say
+  making is for the daytime.
+- **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
+  mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
+  The cords have no step and are never greyed, since they do nothing yet; nor is the back room's jar shelf, which no
+  step introduces.
+- **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
+  `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
+  opens it. Each step has its own quiet "Skip" (outcome: declines), which marks it done.
+- **The switch** "Introduce the shop" is a field of the save, set by its `name` command and turned by `introduce_shop`
+  from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice
+  for the next new save, so a returning player can start a run with it off. Off ungreys everything and shows no
+  steps; on again brings back only the steps not done, since the record of what was introduced is kept. A save from
+  before introductions has no field and reads off, so nothing in a live run greys mid-story.
+- **The check** is `app/gotobeds_app/sim/branches/introduced.py`, in `--seeds 0`: two players with the switch on (one
+  deciding the rest as the diligent player does, one as the obliging) play the first days, each doing every step as
+  it comes. It fails when a command needs something whose step is not done yet (a want made, a back-room working, End
+  from a slot that is not done, and the grimoire, calendar, window and End by day 3's dawn), and when a state's only
+  ways forward are greyed controls no step lights. The needs come from the commands, never from the step's own moment.
+- **Rejected:** a separate tour engine beside the guided Firsts. The guided First's shape (one lit control, one line,
+  the rest left alone) carries an introduction as it is; what it lacked was a record on the save, which is what the
+  steps add. **Rejected:** one "Skip the tour" for all of them (owner, #353): each step has its own.
 
 ## Every visit and case is reached
 
@@ -1549,7 +1587,9 @@ The gate is `app/client/render/actions.mjs`. It draws every screen in `app/clien
 fixtures at phone and desktop width, and checks each control by its `data-action` id and region, never by its words:
 each sits in its own region with its vocabulary label, no two different actions in a decision share an outcome, no
 action on the same thing is visible twice on the screen (a wall note's action is the counter's own, so the two count as
-one), and at most one control advances the talk. A screen may be marked as an expected failure with its one expected
+one), at most one control advances the talk, and at most one live control ends the slot (the vocabulary marks those
+that do: End, the end sheet's End, and a done slot's "Go on", `go_on_slot`). A control greyed until it is introduced
+keeps its vocabulary name with ", not yet introduced" added, and Menu is never greyed. A screen may be marked as an expected failure with its one expected
 reason, strictly: once it passes, the mark has to go.
 
 - **Rejected:** checking labels by matching words on screen. The gate reads the id the code put there; the words are
