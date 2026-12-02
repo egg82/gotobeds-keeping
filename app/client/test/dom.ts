@@ -66,7 +66,7 @@ export class FakeElement {
 }
 
 /** The element as the page's own type, for handing to code written against the real DOM. */
-export const asDom = (e: FakeElement): HTMLElement => e as unknown as HTMLElement;
+export const asDom = (e: FakeElement): HTMLElement => e as unknown as HTMLElement; // a fake DOM node -- node has no DOM
 
 /** The fake as a test sees it: tap by selector. */
 export function tap(layer: FakeElement, sel: string): FakeElement {
@@ -89,7 +89,7 @@ export function serve(...replies: Reply[]): { posted: { url: string; body: unkno
     posted.push({ url, body: JSON.parse(String(init.body)) });
     const reply = replies.shift() ?? { status: 500 };
     return { ok: reply.status === 200, status: reply.status, json: async () => reply.body ?? {} };
-  }) as unknown as typeof fetch;
+  }) as unknown as typeof fetch; // the stand-in answers only what postCommand reads -- not a whole Response
   return { posted, restore: () => { globalThis.fetch = real; } };
 }
 
