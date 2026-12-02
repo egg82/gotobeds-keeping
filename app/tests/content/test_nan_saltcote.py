@@ -19,7 +19,7 @@ COUNTED = LIB.content.saltcote.day if LIB.content.saltcote is not None else 0
 
 @cache
 def run(aims: tuple[Aim, ...]) -> Run:
-    return play(LIB, 1, "steered", COUNTED + 1, using=steered(aims))
+    return play(LIB, 1, "steered", COUNTED + 1, using=steered(aims), checked=False)
 
 
 def test_kept_nan_comes_to_the_back_step_agnes_stays_and_the_count_is_forty_one() -> None:

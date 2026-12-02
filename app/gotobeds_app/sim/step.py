@@ -20,7 +20,7 @@ from .story.endings import check_ending
 from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 
-def _plain(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
+def plain(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     try:
         return apply(state, command, world), []
     except Refused:
@@ -40,7 +40,7 @@ def _end_slot(state: State, world: World) -> tuple[State | None, list[Violation]
 def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | None, list[Violation]]:
     entry = next((w for w in waitable(state, world) if w.id == command.target), None)
     if entry is None:
-        return _plain(state, command, world)
+        return plain(state, command, world)
     try:
         after = apply(state, command, world)
     except Refused as refused:
@@ -97,6 +97,6 @@ def _checked(state: State, command: Command, world: World) -> tuple[State | None
         case Source():
             return attempt_source(state, command, world)
         case _:
-            return _plain(state, command, world)
+            return plain(state, command, world)
 
 

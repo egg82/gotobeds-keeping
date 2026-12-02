@@ -1,4 +1,5 @@
 from dataclasses import replace
+from functools import partial
 
 import pytest
 
@@ -7,8 +8,9 @@ from gotobeds_app.engine import Reached, World, keepings_paid, new_game, walk_da
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
+from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.branches import Branch, Named, check_names
+from gotobeds_app.sim.branches import Branch, Named, check_names, names
 from gotobeds_app.sim.branches.steer import once_per_state, steered
 from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.main import main, target_day
@@ -29,11 +31,26 @@ def per_pr_day(lib: Library) -> int:
     return target_day(lib) if endings is None else min(target_day(lib), endings.day + 1)
 
 
+WINDOWS = (range(0, 40), range(40, 120), range(120, 10_000))
+"""The days each test of a seeded run checks, so that each is under the per-test ceiling with room: the early days hold the
+most steps. Each plays the run from the start, the days before its own unchecked, and stops where its own end."""
+
+
+@pytest.mark.parametrize("window", WINDOWS, ids=lambda w: f"from day {w.start}")
 @pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 @pytest.mark.parametrize("seed", SEEDS)
-def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: str):
-    run = play(library(), seed, player, per_pr_day(library()))
+def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: str, window: range):
+    run = play(library(), seed, player, min(window.stop, per_pr_day(library())), checked=window)
     assert run.failures == ()
+
+
+@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
+@pytest.mark.parametrize("seed", SEEDS)
+def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed: int, player: str):
+    """The run the window tests check, played to the end with nothing checked on the way: its log replays to its state,
+    and the days it played are those the content has."""
+    run = play(library(), seed, player, per_pr_day(library()), checked=False)
+    assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
     assert run.state.day >= per_pr_day(library())
     walked = walk_day(run.state)  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
@@ -43,17 +60,21 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", per_pr_day(library()))
+    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
     assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
-def test_wats_visit_is_played_both_ways_with_nothing_broken():
-    """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
-    told, renewed = (play(library(), 1, player, MAY_FAIR_ENDS) for player in ("diligent", "obliging"))
-    assert told.failures == renewed.failures == ()
+def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
+    told = play(library(), 1, "diligent", MAY_FAIR_ENDS)
+    assert told.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 5  # Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
+
+
+def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
+    renewed = play(library(), 1, "obliging", MAY_FAIR_ENDS)
+    assert renewed.failures == ()
     assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 6  # Kit's, Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
 
 
@@ -70,7 +91,7 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
 
 @pytest.mark.parametrize("player", ["diligent", "obliging"])
 def test_gran_is_kept_whoever_asked(player: str):
-    run = play(library(), 1, player, MAY_FAIR_ENDS)
+    run = play(library(), 1, player, MAY_FAIR_ENDS, checked=False)
     assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
     assert [ring for ring, _ in run.state.asked].count("gran") == 1
 
@@ -107,14 +128,16 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
     def one_name(lib: Library) -> tuple[Named, ...]:
-        return check_names(lib, frozenset({"list_lettice"}))
+        monkeypatch.setattr(names, "play", partial(play, checked=False))  # the printing is under test, not the run's checks
+        return check_names(lib, frozenset({"list_lettice_late"}))
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
     def no_term_bands(lib: Library, world: World) -> list[Branch]:
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
-    assert main(["--seeds", "1", "--days", "8"]) == 0
+    monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
+    assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.done"):
         assert f"event={event}" in out

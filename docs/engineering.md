@@ -134,6 +134,13 @@ the shipped content once, through `gotobeds_app.services.shipped()`; a test call
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
 representative of each class and nightly for all ("Simulator").
 
+**Keep each test under about 0.5 s locally** (`pytest -n 6 --durations=40`): CI runs about four times slower against the
+4 s ceiling. A test that reads a played run's state (a route's end, a branch's reach, a walk to snapshot) plays it with
+`play(..., checked=False)`, since the invariants of those runs are the sweep's, the route floor's and the seeded runs'
+(`sim-sweep`, `sim-floor`, `test_shipped.py`); the seeded runs are checked a window of days to a test, and replayed in one
+more. Reach a late state over HTTP with `tests/api/seeded.py`, never by walking commands, and wait for a lock with
+`tests/pg.py`'s `wait_until_blocked`, never a guessed pause.
+
 Test depth follows risk:
 
 | Tier | Code | Tests |
