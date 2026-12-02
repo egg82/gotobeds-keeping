@@ -71,7 +71,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
         return ("declined",)
     c = next(c for c in when.conditions if state in c.states)
     visitor = {v.id: v.villager for v in content.visits}
-    patron = "marsh" if c.hold else visitor.get(c.beat or "", c.beat) or c.trust or c.asked or c.terms or beat
+    patron = "marsh" if c.hold else visitor.get(c.beat or "", c.beat) or c.trust or c.asked or c.terms or c.fate or beat
     return (condition_kind(c), patron, "together" if len(when.conditions) > 1 else "alone")
 
 

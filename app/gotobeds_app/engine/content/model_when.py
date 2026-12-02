@@ -18,8 +18,10 @@ class When:
     the ending reached carries that fiction (`EndingType.fiction`), coloured so, whichever ending it is. With `way` set,
     `states` say how far that patron's way has come (`standing/pages.py`, `WAY_STATES`), and with `ring` set where that
     ring stands (`back_room/wall.py`, `RING_STATES`). With `heavier` set, `states` name which cost of that pair was paid
-    more often (`endings/colour.py`, `heavier`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`,
-    `door`, `fiction`, `way`, `ring` and `heavier` is set; `also` holds further conditions, all of which
+    more often (`endings/colour.py`, `heavier`). With `fate` set, `states` say whether that patron's fate stands met
+    (`endings/fixed.py`, `FATE_STATES`), read from Everyone else is all right's `fates`, so it holds whichever of the
+    patron's visits met it. Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`, `fiction`,
+    `way`, `ring`, `heavier` and `fate` is set; `also` holds further conditions, all of which
     must hold too."""
     beat: str | None
     states: tuple[str, ...]
@@ -45,6 +47,8 @@ class When:
     """The content ring whose state `states` names, or None."""
     heavier: tuple[str, ...] | None = None
     """The two costs (`COSTS`) whose heavier one `states` names, in tie order, or None."""
+    fate: str | None = None
+    """The patron whose fate `states` names as met or unmet, or None."""
 
     @property
     def on_ending(self) -> bool:
@@ -56,4 +60,4 @@ class When:
         """This condition without `also`, then each of `also`."""
         return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
                      door=self.door, fiction=self.fiction, way=self.way,
-                     ring=self.ring, heavier=self.heavier), *self.also)
+                     ring=self.ring, heavier=self.heavier, fate=self.fate), *self.also)

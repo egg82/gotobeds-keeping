@@ -404,7 +404,14 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    wants, Maud is cross with Abner about the gate. It is read from results, as `fates` on the ending's row (a `when` on
    one beat for each visit that can meet it, any one of which counts), so a later visit makes up a missed one, and a
    releasing counts by its case's outcome. Every patron has at least two such visits, which a test on the shipped content
-   holds.
+   holds. That row is the one place a fate is defined, and every ending reads it the same way (ruling on #287): a scene
+   that says a patron's fate was met keys on it with a `when` on `fate` (`{"fate": "bryony", "is": ["met"]}`), never on
+   the visits, so a fate met by any of its visits reads as met everywhere and a new route is one line on the row; a test
+   refuses two scenes with the same lines that differ only in which of a fate's visits they read. Bryony's day-54 news
+   that she called the wedding off and her Spread thin wedding read her fate so. Kit's and Maud's clauses in
+   the other endings read something else, whether their keeping was released: telling Wat what Kit wants leaves Kit
+   kept, so those endings show him still nine; and the angelica draught comes only after Maud's grey hair was let out,
+   and the endings' clauses for that already show her cross with Abner about the gate. No other ending reads Lettice's fate.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
@@ -563,7 +570,7 @@ sleep version opens on the shape seen from the counter at four in the morning, t
 almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
 every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
 #109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
-herself (`bryony_told`, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+herself (her fate, met by either visit, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
 wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
 keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Kept at seventeen
 (`bryony_asks_seventeen` standing `bryony_kept`), she is a year older by the parish book with the face she had at the May
@@ -773,12 +780,13 @@ that endings read: each name is a grimoire entry about that patron's line, writt
 and a patron with several ways of letting go has an entry for each, the first written being their name (design
 rulings on #94, 2026-12-01):
 
-- Lettice: Jory's coat burns (`lettice_coat`, either burning result), usually the first name.
+- Lettice: Jory's coat burns (`lettice_coat`, either burning result, or `lettice_coat_burns_late`, where it burns at her
+  next beat after she said what she did at the held-coat visit), usually the first name.
 - Abner: he walks Maud down to the water (`abner_maud_water`), or her keeping is released whole and she keeps changing
   (`abner_maud_changing`).
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
-  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
-  result, or `bryony_called_it_off_late`, after the second chance on day 46). That last covers the hardest route, which has no keeping in it.
+  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, keyed on her fate, so after Bryony
+  2's real-problem result or the second chance on day 46). That last covers the hardest route, which has no keeping in it.
 - Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
   or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).
