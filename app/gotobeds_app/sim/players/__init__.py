@@ -3,9 +3,9 @@ declining now and then);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
 needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
 (sourcing an input it can't make it from), serves every commission
-with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when the memories it holds
-already pay its cheapest burn), then lets the day go; `obliging` does the same but serves what each villager asked for where a
-remedy meets the request, so it plays the back room's promised work."""
+with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when its memories pay the
+cheapest burn), then lets the day go, reading the years price (`price.py`); `obliging` does the same but serves what each
+villager asked for where a remedy meets the request, so it plays the back room's promised work and pays into the marsh."""
 
 import random
 from collections.abc import Callable, Iterator
@@ -23,7 +23,8 @@ from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.minigames.diagnosis import winners
 
-from .deadlines import calling_needs
+from ..deadlines import calling_needs
+from .price import heeding_price
 
 Player = Callable[[State, Library, World, random.Random], Command]
 
@@ -289,7 +290,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-    return working_player(state, library, world, rng, obliging=False)
+    return heeding_price(state, world, working_player(state, library, world, rng, obliging=False))
 
 
 def obliging_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
