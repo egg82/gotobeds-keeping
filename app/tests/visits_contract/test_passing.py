@@ -38,7 +38,7 @@ def test_something_owed_to_make_or_hand_over_keeps_a_slot_and_making_ahead_does_
     ahead = apply(b.start(w), EndSlot(), w)  # brew can be made, but nothing is owed its tea
     assert (ahead.day, ahead.slot, counter(ahead, w)) == (5, Slot.MORNING, "s_two")
     held = s.world(((1, b.day_of(["d_three"])), (5, b.day_of(["s_two"]))), salt=0)
-    served = apply(b.start(held), Serve("d_three", "c1", "r1"), held)  # owes tea, and nine are held
+    served = b.owing(b.start(held), held, Serve("d_three", "c1", "r1"), "tea")  # owes tea, and nine are held
     assert apply(served, EndSlot(), held).slot is Slot.AFTERNOON
     unmade = s.world(((1, b.day_of(["d_three"])), (5, b.day_of(["s_two"]))), tea=0)
     owed = apply(b.start(unmade), Serve("d_three", "c1", "r1"), unmade)  # owes tea, none held, and brew makes it
@@ -47,7 +47,7 @@ def test_something_owed_to_make_or_hand_over_keeps_a_slot_and_making_ahead_does_
 
 def test_a_held_remedy_holds_the_slot_until_one_is_set_aside_for_it() -> None:
     w = s.world(((1, b.day_of(["d_three"], ["s_one"])), (9, b.day_of(["s_two"]))))
-    served = apply(b.start(w), Serve("d_three", "c1", "r1"), w)  # owes tea, and nine are held
+    served = b.owing(b.start(w), w, Serve("d_three", "c1", "r1"), "tea")  # owes tea, and nine are held
     assert counter(served, w) is None and not slot_done(served, w), "a jar on the shelf could be set aside: the slot holds"
     aside = apply(served, SetAside("d_three"), w)
     assert slot_done(aside, w), "set aside, the tea holds nothing: Wilf's return hands it over"

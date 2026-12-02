@@ -208,9 +208,10 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
 
 def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
-    back = apply(apply(owed, SetAside("wat_kit_cough"), world), EndSlot(), world)  # he calls back for the tea after noon
+    tea = replace(owed, stock=(("sleep_tea", 1),))
+    back = apply(apply(tea, SetAside("wat_kit_cough"), world), EndSlot(), world)  # he calls back for the tea after noon
     handed = apply(back, Next(), world)
     assert counter(handed, world) == "wat_teaches_again" and check_ways(back, handed, world) == []
     def closed(state: State, world: World, patron: str, last_chance: bool = True) -> Reach:  # planted: every way shown closed
@@ -235,27 +236,25 @@ def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int], slot: Sl
 
 def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
-    afternoon = apply(owed, EndSlot(), world)  # Kit's sleep tea kept back: he never calls back, so wat_teaches_again never comes
-    night = apply(afternoon, EndSlot(), world)
-    assert check_ways(afternoon, night, world) == []
+    afternoon = apply(owed, EndSlot(), world)  # no tea set aside by noon: he cannot call back before his offer
+    assert check_ways(owed, afternoon, world) == []
     _dated(monkeypatch, lambda _: 250)  # planted: Kit's visit's due day, as #313 found it
-    assert [v.detail for v in check_ways(afternoon, night, world)] == [
+    assert [v.detail for v in check_ways(owed, afternoon, world)] == [
         "wat's way closed on day 246 with time alone, not after day 250, its last chance wat_kit_cough's last slot"]
 
 
 def test_a_way_closing_with_time_alone_within_its_last_chances_slot_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     afternoon = apply(owed, EndSlot(), world)
-    night = apply(afternoon, EndSlot(), world)
-    shown = reach(afternoon, world, "wat")
-    assert shown is not None and shown.slot is None and check_ways(afternoon, night, world) == []
-    _dated(monkeypatch, lambda state: state.day, Slot.NIGHT)  # planted: a chance that outlasts the afternoon
-    assert [v.detail for v in check_ways(afternoon, night, world)] == [
-        "wat's way closed on day 246 with time alone, not after day 246's night, its last chance wat_kit_cough's last slot"]
+    shown = reach(owed, world, "wat")
+    assert shown is not None and shown.slot is Slot.MORNING and check_ways(owed, afternoon, world) == []
+    _dated(monkeypatch, lambda state: state.day, Slot.AFTERNOON)  # planted: a chance that outlasts the morning
+    assert [v.detail for v in check_ways(owed, afternoon, world)] == [
+        "wat's way closed on day 246 with time alone, not after day 246's afternoon, its last chance wat_kit_cough's last slot"]
 
 
 def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
@@ -282,7 +281,7 @@ def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monke
         f"{patron}'s way stayed open past day {dawn.day}'s morning, its last chance {last.risk}'s last slot, with that visit unserved"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(17, 7), (94, 7), (5, 74), (19, 74)])
+@pytest.mark.parametrize(("seed", "day"), [(17, 7), (94, 7), (0, 74), (19, 74)])
 def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
     """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
     already shown certain."""

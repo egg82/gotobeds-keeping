@@ -7,7 +7,7 @@ from tests.visits_contract import build as vb
 
 def owed(w: World) -> State:
     state = vb.to_counter(vb.start(w), w, "d_owe")
-    return apply(state, Serve("d_owe", "c1", "r1"), w)
+    return vb.owing(state, w, Serve("d_owe", "c1", "r1"), "draught")
 
 
 def test_hand_over_takes_the_remedy_concludes_and_costs_no_hours() -> None:

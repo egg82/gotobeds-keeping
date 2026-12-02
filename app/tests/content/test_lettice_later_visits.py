@@ -4,7 +4,7 @@ shopkeeper's first memory; only then does Jory knock at the inn, a counter job; 
 Lettice offers the two cups, which finish her way; and a wary one passes on her gossip a visit late. Each test starts on
 the visit's day, since walking there costs the whole spring."""
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import Burn, Choose, EndSlot, HandOver, apply, band, forget_work, list_names, reach, trust
+from gotobeds_app.engine import Burn, Choose, EndSlot, apply, band, forget_work, list_names, reach, trust
 from gotobeds_app.minigames.diagnosis import check_case
 from tests.content.test_wat_later_visits import beats_at_counter, morning, serve, to_night
 
@@ -33,7 +33,7 @@ def test_her_boy_is_awake_and_saying_so_meets_the_real_problem() -> None:
 def test_sleep_tea_for_the_boy_is_owed_and_a_lapse_leaves_an_even_lettice_wary() -> None:
     owed = serve(morning(30), "lettice_son_walks", "bedtime_tea")
     assert [o.owes for o in owed.ledger] == ["sleep_tea"]
-    handed = apply(serve(morning(30, stock=(("sleep_tea", 1),)), "lettice_son_walks", "bedtime_tea"), HandOver("lettice_son_walks"), WORLD)
+    handed = serve(morning(30, stock=(("sleep_tea", 1),)), "lettice_son_walks", "bedtime_tea")  # she takes it then
     assert dict(handed.results)["lettice_son_walks"] == "boy_sleep_tea" and trust(handed, "lettice") == 1
     lapsed = apply(to_night(morning(35, ledger=owed.ledger)), EndSlot(), WORLD)
     assert lapsed.day > 35 and dict(lapsed.results)["lettice_son_walks"] == "none"
@@ -65,9 +65,9 @@ def test_jory_knocks_only_once_she_has_forgotten_him_and_sleeping_it_off_sobers_
     assert "jory_knocks" not in beats_at_counter(morning(54))
     assert "jory_knocks" in beats_at_counter(morning(54, results=BURNT))
     [win] = check_case(LIB.cases["jory_sober"]).winners
-    owed = serve(morning(54, results=BURNT, stock=(("sleep_tea", 1),)), "jory_knocks", win.remedy)
+    owed = serve(morning(54, results=BURNT), "jory_knocks", win.remedy)
     assert [o.owes for o in owed.ledger] == ["sleep_tea"] and owed.wall == ()
-    done = apply(owed, HandOver("jory_knocks"), WORLD)
+    done = serve(morning(54, results=BURNT, stock=(("sleep_tea", 1),)), "jory_knocks", win.remedy)  # he takes it then
     assert dict(done.results)["jory_knocks"] == "jory_sleeps" and "lettice_stranger" in dict(done.learned)
 
 

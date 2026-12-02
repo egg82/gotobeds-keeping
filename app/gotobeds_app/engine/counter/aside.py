@@ -49,7 +49,13 @@ def calls_back(state: State, world: World, visit: str) -> tuple[int, Slot]:
     scene is still to come in it, else the next front-room slot that the shopkeeper is not asleep in."""
     if world.content.visit_by_id[visit].returns in state.next_up:
         return state.day, state.slot
-    day, i = state.day, ORDER.index(state.slot)
+    return next_front_room(state, state.day, state.slot)
+
+
+def next_front_room(state: State, day: int, slot: Slot) -> tuple[int, Slot]:
+    """The first front-room slot after `slot` on `day` that the shopkeeper is not asleep in: where a remedy set aside in
+    `slot` is called back for."""
+    i = ORDER.index(slot)
     while True:
         i += 1
         if i == len(ORDER):

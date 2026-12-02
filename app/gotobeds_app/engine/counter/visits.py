@@ -18,9 +18,11 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   (`back_room/wall.py`). When the entry names one, the visit is not concluded: it is owed, as
   `Open(visit, due, owes=hands_over, outcome, works, releases, forgets)` in the commission's place on the ledger, or appended
   with `due` = today + `due_in_days` when it was not on the ledger (checked content gives every visit that can owe a
-  due day). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
+  due day). Served at the counter while the shop holds one of a `hands_over` remedy (stock holds only what is not set
+  aside), it is handed over at once, as `HandOver` does, unless the reply asks `terms`; otherwise the villager calls
+  back once one is set aside for them (`aside.py`). It lapses as any commission does; a ring it owes is threaded at night (`back_room/night.py`), and its
   `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
-  (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Stock is untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
+  (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Owing leaves stock untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
   served at the counter stays there until a term is taken or it is let go (`Next` closes the asking on nothing). Refused: `not_here` (the visit is neither at the counter as a
   diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
@@ -219,6 +221,8 @@ def serve(state: State, world: World, command: Serve) -> State:
     after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))
     if reply is not None and reply.owes_work:
         after = owe(after, world, visit, reply, outcome)
+        if at_counter and reply.hands_over is not None and not reply.terms and after.held(reply.hands_over) > 0:
+            after = give(take(after, ((reply.hands_over, 1),)), world, next(o for o in after.ledger if o.visit == visit.id))
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
         after = concluded(after, world, visit, reply) if reply is not None else after

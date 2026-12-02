@@ -6,7 +6,7 @@ from typing import Any
 from gotobeds_app.engine import TRUST_FOR, EndSlot, Next, Serve, State, World, apply, content_from_data, new_game, trust
 from tests.back_room_contract.build import Case, Keeping, content_data
 from tests.content_contract.build import data as checked_data, entry, listing
-from tests.visits_contract.build import calendar, do
+from tests.visits_contract.build import calendar, do, owing
 
 
 def _world(reply: str) -> World:
@@ -27,7 +27,7 @@ def test_a_regulars_work_credited_to_a_patron_moves_that_patrons_trust() -> None
 
 def test_a_broken_promise_falls_on_the_visits_villager_not_the_credited_patron() -> None:
     w = _world("o_tea")
-    owed = _served(w, "tea")
+    owed = owing(apply(new_game(1, w), Next(), w), w, Serve("v_reg", "c1", "tea"), "tea")
     assert [o.visit for o in owed.ledger if o.owes is not None] == ["v_reg"]
     state = owed
     while any(o.visit == "v_reg" for o in state.ledger):

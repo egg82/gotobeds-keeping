@@ -86,7 +86,7 @@ def test_a_line_calls_the_player_ebbas_one_until_the_name_is_earned() -> None:
 
 def test_a_line_uses_the_name_once_it_is_earned() -> None:
     w = b.world()
-    earned = apply(apply(b.named(w), WORSE, w), HandOver("d_three"), w)
+    earned = apply(b.named(w), WORSE, w)
     assert words(w, earned) == "Morning, Ysolde. Is she in? Ask her about her jars."
 
 
@@ -99,15 +99,14 @@ def test_a_span_with_no_you_is_never_touched() -> None:
 def test_a_remedy_of_ebbas_recipe_earns_nothing_and_a_serve_with_no_remedy_earns_nothing() -> None:
     w = b.world()
     start = b.named(w)
-    owed = apply(start, CURED, w)
-    assert owed.earned_name is False
-    assert apply(owed, HandOver("d_three"), w).earned_name is False
+    handed = apply(start, CURED, w)  # held, so handed over at once
+    assert handed.ledger == () and handed.earned_name is False
     assert apply(start, SLEPT, w).earned_name is False
 
 
 def test_a_remedy_of_the_players_own_recipe_handed_over_earns_the_name_and_a_second_changes_nothing() -> None:
     w = b.world()
-    owed = apply(b.named(w), WORSE, w)
+    owed = vb.owing(b.named(w), w, WORSE, "brine")
     assert owed.earned_name is False  # promised, not yet sold
     handed = apply(owed, HandOver("d_three"), w)
     assert handed.earned_name is True
@@ -117,4 +116,4 @@ def test_a_remedy_of_the_players_own_recipe_handed_over_earns_the_name_and_a_sec
 
 def test_the_trigger_reads_the_recipe_not_the_remedy_text() -> None:
     w = b.world(own=False)
-    assert apply(apply(b.named(w), WORSE, w), HandOver("d_three"), w).earned_name is False  # the same remedy, Ebba's recipe
+    assert apply(b.named(w), WORSE, w).earned_name is False  # the same remedy, Ebba's recipe

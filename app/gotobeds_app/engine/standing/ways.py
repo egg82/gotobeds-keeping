@@ -52,8 +52,9 @@ def on_calendar(state: State, world: World, visit: str) -> bool:
 
 
 def _pending(state: State, world: World) -> list[tuple[int, str]]:
-    """(deadline, visit) for every visit on the calendar still to settle, earliest first."""
-    out = [(o.due, o.visit) for o in state.ledger]
+    """(deadline, visit) for every visit on the calendar that could still settle unserved, earliest first: a commission
+    with a remedy set aside never lapses (`counter/aside.py`), so it is no one's last chance."""
+    out = [(o.due, o.visit) for o in state.ledger if not o.set_aside]
     for v in world.content.visits:
         if standing(state, v.id) == "unmet" and on_calendar(state, world, v.id):
             day = (placed_at(world, v.id) or (state.day, 0))[0]

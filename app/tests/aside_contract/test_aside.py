@@ -17,7 +17,7 @@ WORSE = Serve("d_three", "c1", "r2")  # worse_a: owes brine, which nothing holds
 
 def owed(played: tuple[tuple[int, dict[str, list[str]]], ...] = ((1, b.day_of(["d_three"], ["s_one"])),), tea: int = 9):
     w = s.world(played, tea=tea)
-    return w, apply(b.start(w), CURED, w)
+    return w, b.owing(b.start(w), w, CURED, "tea")
 
 
 def test_setting_one_aside_takes_it_from_stock_marks_the_commission_and_costs_nothing() -> None:

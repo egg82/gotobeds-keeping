@@ -227,8 +227,9 @@ does not count.
 
 Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
 chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
-its remedy too), and the villager answers what was promised. The remedy reaches them when they call back for it
-("A promised remedy is set aside, and collected"), and only then does the villager say what the remedy meant. Owed
+its remedy too), and the villager answers what was promised. The remedy reaches them at once when the shop has one
+free as they are served at the counter, or else when they call back for it ("A promised remedy is set aside, and
+collected"), and only then does the villager say what the remedy meant. Owed
 work with nothing set aside lapses on its due day like any other commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
 once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
 when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
@@ -252,6 +253,12 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
   other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
   unit set aside is already spoken for.
+- **In hand, they take it then.** A villager served at the counter while the shop holds one of their remedy that is
+  not set aside takes it in that beat: the hand-over runs with the serve, they say what it meant, and they go, on the
+  `served` exit (`engine/counter/visits.py`, `serve`). The call-back is only for a remedy the shop has no free unit of
+  when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
+  where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
+  committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
@@ -270,6 +277,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it.
 
 - **Rejected:** a Hand over button (no choice behind it).
+- **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
 - **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
 - **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).
 
@@ -508,11 +516,16 @@ show as blank lines whose words the page never receives. Progress is the pieces 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
 simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
-counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true. The
+counting once the visits only one of which can move trust, and a remedy owed at the counter moving it only from the
+first place it can be handed over (as the villager is served, else at the next beat of theirs or their call-back,
+`engine/passing/handed.py`). It is an upper bound, so "too late" is always true. The
 order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
 visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
-one earlier in it: on Wat's fourth visit's morning, handing over Kit's sleep tea can bring his trust to close before
-his second offer of the calling comes. The same function decides whether a
+one earlier in it. On Wat's fourth visit's day, Kit's sleep tea handed over as he is served, or set aside by noon so he
+calls back for it first thing that afternoon, can bring his trust to close before his second offer of the calling
+comes; once the afternoon begins with nothing set aside he cannot call back before it, and the way reads closed. Until
+the tea is owed the last chance is the whole day (Saltcote, served from the wall after noon, still brings him to close);
+once it is owed, it is that morning (design ruling on #385). The same function decides whether a
 visit that could finish the way can still come, so a second chance such as Wat's keeps the way open exactly as long as
 it can still arrive (design ruling on #307, 2026-12-01: fix the reading, keep the re-offer). The simulator fails a way
 shown closed that opens again, and a way shown closed when a visit that could finish it comes to the counter: the
@@ -520,11 +533,12 @@ finishing piece's beat or the visit offering it again, with the rest of the piec
 simulated run checks both, the steered branch runs included. While a way is open, its page names the last chance: the visit on
 the calendar, earliest deadline first, that would close it by going unserved, with the last day on which serving it
 still keeps the way open. That day is read from the same function, with the visit served no earlier than that day, so
-it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's morning, Kit's
-visit is due on day 250, but handing it over lifts Wat's trust in time only before his second offer of the calling comes
-that same morning, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
-morning, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
-#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's day, Kit's
+visit is due on day 250, but handing over the tea lifts Wat's trust in time only before his second offer of the calling
+comes that afternoon, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
+morning once the tea is owed, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
+#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". A commission
+with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
 open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
 trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
@@ -1089,7 +1103,7 @@ ingredient for the renewal can always arrive in time. It is still a tuning numbe
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
-that concludes it (Wat takes the sleep tea home for Kit when he calls back for it); it never sits beside night work. Both endings are recorded on
+that concludes it (Wat takes the sleep tea home for Kit when it is handed over, as he is served or when he calls back for it); it never sits beside night work. Both endings are recorded on
 the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
@@ -1550,8 +1564,10 @@ A teaching missed is offered again (design ruling on #268): nothing in the ficti
 whose trust is not close that day, or whose offer was passed over unanswered, makes it on his fourth visit's day, 246,
 when his trust is close then. It is a second time to qualify and no way around trust: lost trust still loses the calling
 back. A taught offer or a declined one is never made again. It is a second visit, `wat_teaches_again`, placed on Wat 4's
-day, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
-not. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+day, in its afternoon, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
+not. The afternoon is so Kit's sleep tea can reach Wat before it whichever way it comes: as he is served when the shop
+has it, or at his call-back when it is made after; an offer in the morning would come before any call-back (design
+ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
 second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late

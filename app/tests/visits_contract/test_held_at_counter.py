@@ -36,7 +36,7 @@ def at_counter(state: State, w: World) -> list[str]:
 
 def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_after_it() -> None:
     w = held_world(["d_three", "s_two", "s_one", "t_one"])
-    served = apply(b.start(w), CURED, w)
+    served = b.owing(b.start(w), w, CURED, "tea")
     assert counter(served, w) == "s_one"  # s_two passed over: d_three is owed, not yet cured
     handed = apply(served, HandOver("d_three"), w)
     assert counter(handed, w) == "s_one"
@@ -45,7 +45,7 @@ def test_a_scene_at_the_counter_stays_and_the_beat_a_hand_over_brings_comes_afte
 
 def test_a_hand_over_that_ends_the_scene_waiting_for_it_still_brings_the_beat_it_cures_next() -> None:
     w = held_world(["d_three", "s_two", "s_one", "t_one"], waiting="s_one")
-    served = apply(b.start(w), CURED, w)
+    served = b.owing(b.start(w), w, CURED, "tea")
     assert counter(served, w) == "s_one"
     handed = apply(served, HandOver("d_three"), w)
     assert handed.results.count(("s_one", "seen")) == 1
@@ -55,7 +55,7 @@ def test_a_hand_over_that_ends_the_scene_waiting_for_it_still_brings_the_beat_it
 
 def test_a_visit_at_the_counter_stays_too_and_trading_with_it_brings_the_next() -> None:
     w = held_world(["d_three", "s_two", "t_one"])
-    handed = apply(apply(b.start(w), CURED, w), HandOver("d_three"), w)
+    handed = apply(b.owing(b.start(w), w, CURED, "tea"), HandOver("d_three"), w)
     assert counter(handed, w) == "t_one"
     traded = apply(handed, Trade("t_one"), w)
     assert counter(traded, w) == "s_two"
@@ -64,7 +64,7 @@ def test_a_visit_at_the_counter_stays_too_and_trading_with_it_brings_the_next() 
 
 def test_ending_the_slot_lets_the_held_beat_go_first_and_the_one_brought_after_it() -> None:
     w = held_world(["d_three", "s_two", "s_one"])
-    handed = apply(apply(b.start(w), CURED, w), HandOver("d_three"), w)
+    handed = apply(b.owing(b.start(w), w, CURED, "tea"), HandOver("d_three"), w)
     ended = apply(handed, EndSlot(), w)
     assert [r for r in ended.results if r[1] == "seen"] == [("s_one", "seen"), ("s_two", "seen")]
     assert ended.passed == ("s_two",)
@@ -72,13 +72,13 @@ def test_ending_the_slot_lets_the_held_beat_go_first_and_the_one_brought_after_i
 
 def test_a_beat_passed_over_that_never_comes_stays_behind_once_a_later_one_goes() -> None:
     w = held_world(["d_three", "s_two", "s_one"])
-    gone = apply(apply(b.start(w), CURED, w), Next(), w)
+    gone = apply(b.owing(b.start(w), w, CURED, "tea"), Next(), w)
     assert counter(apply(gone, HandOver("d_three"), w), w) is None
 
 
 def test_a_beat_held_from_an_earlier_command_stays_too_when_one_queued_ahead_of_it_comes_back() -> None:
     w = held_world(["d_three", "t_one"])
-    served = apply(b.start(w), CURED, w)
+    served = b.owing(b.start(w), w, CURED, "tea")
     queued = replace(served, next_up=("s_two", "s_one"))  # s_two waits on the cure; s_one is at the counter
     assert counter(queued, w) == "s_one"
     handed = apply(queued, HandOver("d_three"), w)
@@ -87,6 +87,6 @@ def test_a_beat_held_from_an_earlier_command_stays_too_when_one_queued_ahead_of_
 
 def test_one_queued_that_does_not_come_goes_behind_with_the_beat_after_it() -> None:
     w = held_world(["d_three", "t_one", "s_one"])
-    queued = replace(apply(b.start(w), CURED, w), next_up=("s_two",))  # s_two waits on the cure
+    queued = replace(b.owing(b.start(w), w, CURED, "tea"), next_up=("s_two",))  # s_two waits on the cure
     gone = apply(queued, Next(), w)  # t_one goes, and s_two with it
     assert at_counter(apply(gone, HandOver("d_three"), w), w) == ["s_one"]
