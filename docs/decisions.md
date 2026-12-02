@@ -1211,6 +1211,9 @@ text). Ebba's hand is the same face slanted. A glyph that reads as another lette
 and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
 Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
+A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
+a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
+real browser at 360 and 390 wide.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

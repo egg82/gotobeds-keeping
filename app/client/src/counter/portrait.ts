@@ -22,7 +22,7 @@ export function drawPortrait(doc: Document, person: PersonView | null, cue: stri
     return frame;
   }
   const face = sprite(doc, 'faces', person.portrait, 'face');
-  face.style.width = face.style.height = 'calc(48px * var(--u))'; // every face sits in the same box, whatever its cut size
+  face.style.width = face.style.height = '100%'; // every face fills the frame, whatever its cut size; the frame sets the size
   face.setAttribute('role', 'img');
   face.setAttribute('aria-label', person.name);
   if (beat !== null) {

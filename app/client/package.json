@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test.mjs",
+    "test:render": "node render/phone-counter.mjs",
     "typecheck": "tsc --noEmit",
     "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
   },
@@ -15,6 +16,7 @@
     "@types/node": "22.20.7",
     "esbuild": "0.28.2",
     "openapi-typescript": "7.13.0",
+    "playwright-core": "^1.65.2",
     "typescript": "5.9.3"
   }
 }

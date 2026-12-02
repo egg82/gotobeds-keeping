@@ -152,6 +152,28 @@ jobs:
       - run: npm run build
       - run: test -s build/game.js && test -s build/game.css
 
+  # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, against the built bundle
+  # with its API and art stubbed, so it needs neither the server nor the bought art.
+  render:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: app/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright-core install --with-deps chromium-headless-shell
+      - run: npm run test:render
+
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
   app-image:
@@ -195,7 +217,7 @@ jobs:
   # unless every job this run was meant to run succeeded and every other one was skipped.
   ci-ok:
     if: always()
-    needs: [changes, docs, tests, pyright, client, app-image]
+    needs: [changes, docs, tests, pyright, client, render, app-image]
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -205,7 +227,7 @@ jobs:
         run: |
           echo "$NEEDS" | jq -c 'map_values(.result)'
           echo "$NEEDS" | jq -e --arg code "$CODE" '
-            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "app-image"] else ["docs"] end)) as $wanted
+            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "render", "app-image"] else ["docs"] end)) as $wanted
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null
