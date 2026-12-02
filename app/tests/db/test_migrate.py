@@ -22,7 +22,7 @@ def test_migrate_builds_the_schema_and_runs_again_harmlessly(impl_url: str):
 
 def test_two_pods_migrating_at_once_take_turns(impl_url: str):
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE achievements, tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     errors: list[BaseException] = []
 
     def run() -> None:
@@ -65,7 +65,7 @@ def test_the_save_numbers_migration_numbers_existing_saves_in_creation_order_and
         if later.name >= "0003":   # 0003 and every revision built on it
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE achievements, tries, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at) VALUES (now()), (now()), (now())")

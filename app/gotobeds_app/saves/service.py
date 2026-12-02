@@ -15,7 +15,8 @@ from ..clock import Clock
 from ..db import accounts as account_rows
 from ..db import failover, unit
 from ..db import saves as rows
-from .interface import MAX_SAVES, Command, Info, NotFound, Stale, Stored, TooManySaves, Unavailable
+from .interface import MAX_SAVES, Command, Info, Json, NotFound, Snapshot, Stale, Stored, TooManySaves, Unavailable
+from .rules import rules_digest
 
 log = logging.getLogger("gotobeds.saves")
 
@@ -31,10 +32,12 @@ def _unavailable() -> Unavailable:
 
 
 class PgSaves:
-    def __init__(self, engine: Engine, clock: Clock, release: int) -> None:
+    def __init__(self, engine: Engine, clock: Clock, release: int, rules: str | None = None) -> None:
+        """`rules` names the rules snapshots are made and read under; by default this build's (`rules_digest`)."""
         self._engine = engine
         self._clock = clock
         self._release = release
+        self._rules = rules_digest() if rules is None else rules
 
     def create(self, account_id: int) -> Info:
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
@@ -64,16 +67,18 @@ class PgSaves:
         return [_info(r) for r in found]
 
     def load(self, account_id: int, save_id: int) -> Stored:
-        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id),
+        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, self._rules),
                                lambda f: f is None or f[0].number is not None)
         if found is None:
             raise NotFound()
-        record, commands = found
+        record, commands, snap = found
         if record.release > self._release:
             raise Unavailable("newer_build")
-        return Stored(info=_info(record), seed=record.seed, commands=tuple(Command(c.kind, c.payload) for c in commands))
+        snapshot = None if snap is None or snap.position > len(commands) else Snapshot(snap.position, snap.state)
+        return Stored(info=_info(record), seed=record.seed, commands=tuple(Command(c.kind, c.payload) for c in commands),
+                      snapshot=snapshot)
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         if not commands:
             raise ValueError("append takes at least one command")
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
@@ -88,7 +93,7 @@ class PgSaves:
             if held.commands != after:
                 raise Stale(held.commands)
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
-                                 self._clock(), self._release)
+                                 self._clock(), self._release, None if snapshot is None else (self._rules, snapshot))
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
         return _info(record)
 

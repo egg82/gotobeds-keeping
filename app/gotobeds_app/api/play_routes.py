@@ -121,7 +121,7 @@ def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) ->
     state = engine.apply(before, command, svc.world)
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
-    svc.saves.append(account, save_id, body.after, [Command(kind, payload)])
+    svc.saves.append(account, save_id, body.after, [Command(kind, payload)], snapshot=engine.state_to_wire(state))
     keep_earned(svc, account, state)
     said, meets = said_lines(before, state, command, svc.world)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)

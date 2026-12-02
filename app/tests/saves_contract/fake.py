@@ -10,7 +10,7 @@ from datetime import datetime
 from gotobeds_app.accounts.interface import (CODE_TTL_S, CODES_PER_ACCOUNT, BadCode, Joined, JoinPreview, JoinRefused,
                                           NewAccount, NewCode, RateLimited)
 from gotobeds_app.clock import Clock
-from gotobeds_app.saves.interface import (MAX_SAVES, Command, Info, NotFound, Stale, Stored, TooManySaves,
+from gotobeds_app.saves.interface import (MAX_SAVES, Command, Info, Json, NotFound, Stale, Stored, TooManySaves,
                                           Unavailable)
 
 ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
@@ -84,7 +84,7 @@ class FakeSaves:
                 raise Unavailable("newer_build")
             return Stored(self._info(save_id), r.seed, tuple(r.commands))
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command]) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         with self.s.lock:
             r = self._own(account_id, save_id)
             if r.release > self.release:
