@@ -255,6 +255,8 @@
   "next_keeping_years": 3,
   "years_limit": 45,
   "takes_last_years": false,
+  "years_after_next": 3,
+  "room_after_next": 6,
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
@@ -359,8 +361,8 @@
  },
  "opening": {
   "ebba": [
-   "9 March. Hob Dunnage, chest syrup. Two pats of butter for it.",
-   "11 March. Bryony brought the first nettles. I owe her honey."
+   "5 March. Hob Dunnage, chest syrup. Two pats of butter for it.",
+   "8 March. Bryony brought the first nettles. I owe her honey."
   ],
   "lines": [
    {

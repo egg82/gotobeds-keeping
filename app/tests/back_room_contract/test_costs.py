@@ -3,7 +3,8 @@ renewal counts as one, and the working that brings the years to 45 is done that 
 next dawn (the ending: `tests/ending_contract/test_walk.py`)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import State, keeping_price, new_game, takes_last_years, walk_day, years_spent
+from gotobeds_app.engine import (State, keeping_price, new_game, room_after_next, takes_last_years, walk_day,
+                                 years_after_next, years_spent)
 from tests.back_room_contract.build import world
 
 
@@ -30,3 +31,8 @@ def test_the_walk_is_the_dawn_after_the_night_of_the_keeping_that_reaches_45_yea
 
 def test_only_the_working_that_reaches_45_years_says_it_takes_the_last_years() -> None:
     assert [takes_last_years(paid(k)) for k in (0, 6, 7, 8)] == [False, False, True, False]
+
+
+def test_each_price_says_the_years_it_leaves_and_how_many_more_fit_before_the_one_that_takes_the_last() -> None:
+    assert [years_after_next(paid(k)) for k in (0, 5, 6, 7)] == [3, 33, 42, 52]
+    assert [room_after_next(paid(k)) for k in range(9)] == [6, 5, 4, 3, 2, 1, 0, None, None]

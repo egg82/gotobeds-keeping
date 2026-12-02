@@ -3,13 +3,20 @@ only when `night_work` listed it as open, an `Unthread` only when `release_work`
 `call_work` did, a `Burn` only when `forget_work` did, and a `Renew` only when `renewals` did; a listed refusal is the
 one the engine gives, and an accepted working spends exactly the hours and years the listing showed. An accepted
 `Unthread` also sleeps through exactly the morning it showed, and an accepted `Burn` blanks the first of the labels it
-showed, in order. Once an ending is fixed nothing is listed, and a working is refused as `ENDING_REACHED`."""
+showed, in order. Once an ending is fixed nothing is listed, and a working is refused as `ENDING_REACHED`.
 
-from gotobeds_app.engine import (Burn, CallBack, Refused, Renew, State, Thread, Unthread, World, apply, call_work,
-                                 forget_work, night_work,
-                                 release_work, renewals, years_spent)
+A working paid in years also leaves exactly the `years_after_next` shown before it, and the `room_after_next` shown on
+each one paid so far holds at the prices that followed: that many more kept the years under `YEARS_LIMIT`, and the one
+after them took the last years. What an earlier working showed is read again from the workings before it, since every
+cost is derived from `State.workings`."""
 
-from .violation import NIGHT_WORK_SHOWN, Violation
+from dataclasses import replace
+
+from gotobeds_app.engine import (YEARS_LIMIT, Burn, CallBack, Refused, Renew, State, Thread, Unthread, World, apply,
+                                 call_work, forget_work, keepings_paid, night_work, release_work, renewals,
+                                 room_after_next, years_after_next, years_spent)
+
+from .violation import NIGHT_WORK_SHOWN, YEARS_AFTER_SHOWN, Violation
 
 BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "no_calling", "no_forgetting", "not_night",
                              "slot_closed", "not_enough_hours"})
@@ -65,7 +72,7 @@ def attempt_thread(state: State, command: Working, world: World) -> tuple[State 
     slept = after.slept[len(state.slept):]
     if (spent, paid, slept) != (hours, years, sleeps):
         return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: {hours}h {years}y {sleeps} shown, {spent}h {paid}y {slept} spent")]
-    return after, _blanked(state, after, command, world)
+    return after, _blanked(state, after, command, world) + check_years_after(state, after)
 
 
 def _blanked(state: State, after: State, command: Working, world: World) -> list[Violation]:
@@ -77,3 +84,27 @@ def _blanked(state: State, after: State, command: Working, world: World) -> list
     if not spent or spent != shown[:len(spent)]:
         return [Violation(NIGHT_WORK_SHOWN, f"{command.visit}: blanks {shown} shown, {spent} spent")]
     return []
+
+
+def _before_each(state: State) -> list[State]:
+    """`state` as it stood before each working paid in years so far, in order."""
+    prefixes = [replace(state, workings=state.workings[:i]) for i in range(len(state.workings) + 1)]
+    return [b for b, a in zip(prefixes, prefixes[1:]) if keepings_paid(a) > keepings_paid(b)]
+
+
+def check_years_after(state: State, after: State) -> list[Violation]:
+    """When `after` paid one more working in years than `state`: it leaves the years shown, and every room shown on an
+    earlier working says rightly whether this one takes the last years."""
+    k = keepings_paid(after)
+    if k != keepings_paid(state) + 1:
+        return []
+    found: list[Violation] = []
+    if years_spent(after) != (shown := years_after_next(state)):
+        found.append(Violation(YEARS_AFTER_SHOWN, f"working {k}: {shown} years shown after it, {years_spent(after)} spent"))
+    took_last = years_spent(state) < YEARS_LIMIT <= years_spent(after)
+    for j, before in enumerate(_before_each(state), start=1):
+        room = room_after_next(before)
+        if room is not None and k <= j + room + 1 and took_last != (k == j + room + 1):
+            found.append(Violation(YEARS_AFTER_SHOWN, f"working {j} showed room for {room} more, working {k} "
+                                                      f"{'took' if took_last else 'did not take'} the last years"))
+    return found
