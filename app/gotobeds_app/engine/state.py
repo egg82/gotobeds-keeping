@@ -126,7 +126,7 @@ class State:
     gender: str | None = None
     """`"she"`, `"he"` or `"they"`: how lines refer to the player; set with `name`."""
     earned_name: bool = False
-    """The first off-book remedy has been sold: from here lines may call the player by `name`."""
+    """The first remedy of the player's own recipe has been handed over: from here lines may call the player by `name`."""
 
     learned: tuple[tuple[str, int], ...] = ()
     """(grimoire entry id, day) for every entry written, in the order written: the first time its `learned` held

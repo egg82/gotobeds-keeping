@@ -20,7 +20,7 @@ assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is 
 // Day one's afternoon: the tea, from the one valerian, for its stated hour.
 const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map(rowOf), [{
-  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours', forgotten: false,
+  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours', author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
 }]);
 
@@ -37,6 +37,7 @@ assert.deepEqual(afternoon.stock.map(heldOf), [
   { id: 'reed_salve', name: 'Salve for reed cuts', icon: 'honey', count: '×1' },
   { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
 ]);
+assert.equal(rowOf({ ...afternoon.recipes[0]!, author: 'you' }).author, 'you', 'a recipe in the shopkeeper\'s own hand says so');
 assert.equal(heldOf({ ...afternoon.stock[0]!, icon: null }).icon, null, 'an item with no icon gets none');
 
 // On the counter top the stock sits in trays by its kind field, the kinds in the order the API first lists them.

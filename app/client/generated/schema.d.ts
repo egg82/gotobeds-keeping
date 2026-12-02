@@ -1295,6 +1295,11 @@ export interface components {
             makes: components["schemas"]["CounterRemedyView"];
             /** Inputs */
             inputs: components["schemas"]["InputView"][];
+            /**
+             * Author
+             * @enum {string}
+             */
+            author: "ebba" | "you";
             /** Forgotten */
             forgotten: boolean;
             /** Hours */

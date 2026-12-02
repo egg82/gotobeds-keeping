@@ -1,5 +1,5 @@
-"""The player's name: the first command, its refusals, replay, how a line says it, and the first off-book remedy that
-earns it. Fixtures: `build.py`."""
+"""The player's name: the first command, its refusals, replay, how a line says it, and the first remedy of their own
+recipe that earns it. Fixtures: `build.py`."""
 import json
 
 import pytest
@@ -10,9 +10,9 @@ from gotobeds_app.engine import (GENDERS, NAME_MAX, HandOver, Name, Next, Refuse
 from tests.visits_contract import build as vb
 from tests.you_contract import build as b
 
-SLEPT = Serve("d_three", "c2", "r2")  # concludes slept_a: off book
-CURED = Serve("d_three", "c1", "r1")  # owes tea: in the book
-WORSE = Serve("d_three", "c1", "r2")  # owes brine: off book
+SLEPT = Serve("d_three", "c2", "r2")  # concludes slept_a: nothing to hand over
+CURED = Serve("d_three", "c1", "r1")  # owes tea: Ebba's recipe
+WORSE = Serve("d_three", "c1", "r2")  # owes brine: the shopkeeper's own recipe
 
 
 def words(w: World, state: State) -> str:
@@ -86,7 +86,7 @@ def test_a_line_calls_the_player_ebbas_one_until_the_name_is_earned() -> None:
 
 def test_a_line_uses_the_name_once_it_is_earned() -> None:
     w = b.world()
-    earned = apply(b.named(w), SLEPT, w)
+    earned = apply(apply(b.named(w), WORSE, w), HandOver("d_three"), w)
     assert words(w, earned) == "Morning, Ysolde. Is she in? Ask her about her jars."
 
 
@@ -96,16 +96,16 @@ def test_a_span_with_no_you_is_never_touched() -> None:
     assert said(apply(b.named(w), SLEPT, w), plain) == plain.text
 
 
-def test_the_first_off_book_remedy_earns_the_name_and_a_book_remedy_does_not() -> None:
+def test_a_remedy_of_ebbas_recipe_earns_nothing_and_a_serve_with_no_remedy_earns_nothing() -> None:
     w = b.world()
     start = b.named(w)
     owed = apply(start, CURED, w)
     assert owed.earned_name is False
     assert apply(owed, HandOver("d_three"), w).earned_name is False
-    assert apply(start, SLEPT, w).earned_name is True
+    assert apply(start, SLEPT, w).earned_name is False
 
 
-def test_an_off_book_remedy_handed_over_earns_it_and_a_second_changes_nothing() -> None:
+def test_a_remedy_of_the_players_own_recipe_handed_over_earns_the_name_and_a_second_changes_nothing() -> None:
     w = b.world()
     owed = apply(b.named(w), WORSE, w)
     assert owed.earned_name is False  # promised, not yet sold
@@ -115,6 +115,6 @@ def test_an_off_book_remedy_handed_over_earns_it_and_a_second_changes_nothing() 
     assert again.earned_name is True
 
 
-def test_the_trigger_reads_the_field_not_the_remedy_text() -> None:
-    d = vb.world(vb.STANDARD)
-    assert apply(new_game(1, d), SLEPT, d).earned_name is False  # the same outcome without the field
+def test_the_trigger_reads_the_recipe_not_the_remedy_text() -> None:
+    w = b.world(own=False)
+    assert apply(apply(b.named(w), WORSE, w), HandOver("d_three"), w).earned_name is False  # the same remedy, Ebba's recipe

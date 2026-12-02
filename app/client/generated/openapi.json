@@ -3999,6 +3999,14 @@
             "type": "array",
             "title": "Inputs"
           },
+          "author": {
+            "type": "string",
+            "enum": [
+              "ebba",
+              "you"
+            ],
+            "title": "Author"
+          },
           "forgotten": {
             "type": "boolean",
             "title": "Forgotten"
@@ -4013,6 +4021,7 @@
           "id",
           "makes",
           "inputs",
+          "author",
           "forgotten",
           "hours"
         ],

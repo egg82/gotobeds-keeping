@@ -108,6 +108,7 @@
   {"id": "echo_wat_teaches_calling", "cast": ["josiah"], "lines": ["echo_teaches_no"], "when": {"beat": "wat_teaches_calling", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_hob_moss", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_no"], "when": {"beat": "hob_moss", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_son_walks", "cast": ["lettice"], "lines": ["echo_lettice_breath", "echo_son_walks_no"], "when": {"beat": "lettice_son_walks", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_josiah_fog_cough", "cast": ["josiah"], "lines": ["echo_josiah_hoarse", "echo_fog_cough_no"], "when": {"beat": "josiah_fog_cough", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_forget", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_forget_no"], "when": {"beat": "lettice_forget", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_jory_knocks", "cast": [], "lines": ["echo_jory_knocks_no"], "when": {"beat": "jory_knocks", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_wat_kit_cough", "cast": ["bryony"], "lines": ["echo_bryony_head_round", "echo_kit_cough_no"], "when": {"beat": "wat_kit_cough", "is": ["declined"]}, "source": "draft"},

@@ -3,5 +3,6 @@
   {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "icon": "water", "label": "Whatever is bottled, for Josiah's cart to Coldhythe.", "source": "design"},
   {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "label": "For anyone who can't sleep.", "source": "draft"},
   {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"},
-  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, and go easy on the salt.", "source": "draft"}
+  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, and go easy on the salt.", "source": "draft"},
+  {"id": "fog_syrup", "name": "Fog syrup", "icon": "honey", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"}
 ]

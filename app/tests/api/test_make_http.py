@@ -47,7 +47,7 @@ def test_the_afternoon_offers_the_sleep_tea_with_its_hours_and_making_it_moves_t
     save.send("next")
     afternoon = save.send("end_slot").json()["state"]
     assert afternoon["recipes"] == [{
-        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "forgotten": False,
+        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "author": "ebba", "forgotten": False,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],
     }]
     made = save.send("make", {"recipe": "sleep_tea"}).json()
