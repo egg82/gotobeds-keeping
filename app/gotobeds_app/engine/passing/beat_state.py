@@ -52,8 +52,7 @@ def _at(state: State, world: World, c: When) -> str:
 
 def when_of(world: World, beat: str) -> When | None:
     """The `when` of the visit or scene `beat`, or None."""
-    entry = next((v for v in world.content.visits if v.id == beat), None) or next(
-        (s for s in world.content.scenes if s.id == beat), None)
+    entry = world.content.visit_by_id.get(beat) or world.content.scene_by_id.get(beat)
     return None if entry is None else entry.when
 
 

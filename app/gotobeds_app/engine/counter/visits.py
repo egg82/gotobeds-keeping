@@ -112,10 +112,18 @@ def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, .
     return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
 
 
+_last_at: list[tuple[State, World, tuple[int, str] | None]] = []
+
+
 def _at(state: State, world: World) -> tuple[int, str] | None:
-    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now."""
+    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now. Kept
+    for the state asked about last: a player asks the same state's counter many times over."""
+    if _last_at and _last_at[0][0] is state and _last_at[0][1] is world:
+        return _last_at[0][2]
     beats = slot_beats(state, world, state.day, state.slot)
-    return next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    _last_at[:] = [(state, world, at)]
+    return at
 
 
 def counter(state: State, world: World) -> str | None:
