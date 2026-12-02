@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test.mjs",
-    "test:render": "node render/phone-counter.mjs && node render/front-motion.mjs",
+    "test:render": "node render/phone-counter.mjs && node render/actions.mjs && node render/front-motion.mjs",
     "typecheck": "tsc --noEmit",
     "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
   },

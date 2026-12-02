@@ -5,6 +5,7 @@ import { el } from '../dom';
 import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
 import { lapseText, passText, passingText, type Option } from './waits';
+import { actionButton } from '../../actions/vocabulary';
 
 function list(doc: Document, heading: string, rows: string[]): HTMLElement {
   const box = el(doc, 'div', 'wait-list', el(doc, 'b', 'k', heading));
@@ -23,11 +24,10 @@ export function drawWaitDetail(
   if (passing.length > 0) box.append(list(doc, 'Passing', passing));
   const lapses = lapseText(preview, ledger, wall);
   box.append(lapses.length > 0 ? list(doc, 'Lapses', lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
-  const go = el(doc, 'button', 'obj go-wait', 'Wait');
-  go.type = 'button';
-  go.addEventListener('click', () => send('wait_for', { target: option.id }, go));
+  const go = actionButton(doc, 'wait_go', {}, 'obj go-wait', (b) => send('wait_for', { target: option.id }, b));
   const cancel = el(doc, 'button', 'obj', 'Back');
   cancel.type = 'button';
+  cancel.dataset['control'] = 'back';
   cancel.addEventListener('click', back);
   box.append(el(doc, 'div', 'wait-foot', cancel, go));
   return box;
@@ -35,10 +35,7 @@ export function drawWaitDetail(
 
 function row(doc: Document, option: Option, open: () => void): HTMLButtonElement {
   const preview = option.preview;
-  const button = el(doc, 'button', 'obj wait-row', el(doc, 'b', '', option.label), el(doc, 'span', 'when', dayText(preview.arrives)));
-  button.type = 'button';
-  button.addEventListener('click', open);
-  return button;
+  return actionButton(doc, 'wait_for', { name: option.label }, 'obj wait-row', open, el(doc, 'span', 'when', dayText(preview.arrives)));
 }
 
 export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[], wall: RingView[], send: Send): HTMLElement {

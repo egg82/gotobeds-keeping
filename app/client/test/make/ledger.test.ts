@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { noteOf } from '../../src/counter/talk/ledger';
+import { drawLedger, noteOf } from '../../src/counter/talk/ledger';
+import { asDoc, asFake, FakeDocument } from '../dom';
 import { play } from '../../src/counter/talk/play';
 import { personOf, talkFor } from '../../src/counter/talk/talk';
 import wilfAfterNext from '../counter/fixtures/wilf_after_next.json';
@@ -27,6 +28,16 @@ assert.deepEqual(ready, {
   visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', due: 'By Saturday 14 February',
   hand: { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } }, decline: null, asked: null, terms: [],
 });
+
+// While the owed villager is at the counter, the choices row hands the tea over and the note does not; with them away
+// (Ebba's label at the counter), the note keeps its hand-over.
+const actionsOn = (owedHere: string | null): string[] => {
+  const wall = asFake(drawLedger(asDoc(new FakeDocument()), (madeTea as CommandResult).state.ledger, () => {}, owedHere));
+  return wall.all().flatMap((e) => (e.dataset['action'] === undefined ? [] : [e.dataset['action']]));
+};
+assert.deepEqual(actionsOn(null), ['note_hand_over']);
+assert.deepEqual(actionsOn('bryony_gran_tired'), []);
+assert.deepEqual(actionsOn('someone_else'), ['note_hand_over']);
 
 // Handing over from the wall while Ebba's label (a scene with nobody in it) is at the counter: the hours stay, the note
 // comes down, the tea leaves stock, and Bryony's reply is read first in the talk slot with her face, found on the ledger

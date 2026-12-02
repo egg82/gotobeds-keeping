@@ -2,7 +2,7 @@
 // read, and swapped in place as the player goes on, so the rest of the room (the window's drifting fog, the candle)
 // carries on undisturbed.
 import { atEnd, cueOf, personOf, type Talk } from './talk';
-import { drawChoices, drawWork, goOnSpec, idleSpec, type Send } from './choices';
+import { drawChoices, drawWork, goOnSpec, idleSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import { drawPage } from './page';
@@ -27,7 +27,7 @@ export interface Reading {
 export interface Hands {
   advance(): void;
   send: Send;
-  /** Opens the visit's diagnosis; `control` is the slot that was tapped, so a table that will not come can shake it. */
+  /** Opens the visit's diagnosis; `control` is "Look into it", so a table that will not come can shake it. */
   openCase(control: HTMLElement): void;
   /** Closes the account-book page, and the visit begins. */
   closePage(): void;
@@ -52,24 +52,19 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
   const guide = makeGuide(counter, ready);
-  const offer = counter?.offeredWait == null ? null
-    : { label: `${waitLabel(counter.offeredWait.name)}: ${dayText(counter.offeredWait.preview.arrives)}`, open: hands.openWait };
-  const goOn = ready && guide === null ? goOnSpec(shown, offer !== null) : null;
+  const wait = counter?.offeredWait ?? null;
+  const offered = wait === null ? null : offer('wait_offer', { event: wait.name, day: dayText(wait.preview.arrives) }, hands.openWait);
+  const goOn = ready && guide === null ? goOnSpec(shown, offered !== null) : null;
   const finish = goOn === null ? null : (control: HTMLElement) => hands.send(goOn.command.kind, goOn.command.payload, control);
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
       : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish),
-    work: drawWork(doc, shown, ready, hands.openCase),
+    work: drawWork(doc, shown, ready),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut), hands.openCase),
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut), hands.openCase),
   };
-}
-
-/** "Wait for the carter": an event's name, its leading article lowered to sit mid-sentence. */
-export function waitLabel(name: string): string {
-  return `Wait for ${name.replace(/^The /, 'the ')}`;
 }
 
 /** Puts keyboard focus back on the control that carries the player on: the next-line button, else the guide's lit

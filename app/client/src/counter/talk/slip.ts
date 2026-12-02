@@ -3,6 +3,7 @@
 import type { LineView } from '../../api';
 import { el } from '../dom';
 import { atEnd, pointsOf, type Talk } from './talk';
+import { actionButton, region } from '../../actions/vocabulary';
 
 /** A span of the line: plain text, or, where the span points at diagnosis pieces, a marked link keyed on those fields. */
 function spanNode(doc: Document, span: LineView['spans'][number]): Node {
@@ -30,13 +31,10 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   slip.dataset['line'] = item.line.id;
   if (speaker.name !== null) slip.append(el(doc, 'b', 'who', speaker.name));
   slip.append(el(doc, 'p', 'line', ...item.line.spans.map((s) => spanNode(doc, s))));
-  const foot = el(doc, 'div', 'foot');
+  const foot = region(el(doc, 'div', 'foot'), 'foot');
   if (talk.items.length > 1) foot.append(pips(doc, talk.items.length, index));
   if (!atEnd(talk, index) || finish !== null) {
-    const go = el(doc, 'button', 'obj go', 'Go on');
-    go.type = 'button';
-    go.addEventListener('click', () => (atEnd(talk, index) && finish !== null ? finish(go) : onAdvance()));
-    foot.append(go);
+    foot.append(actionButton(doc, 'go_on', {}, 'obj go', (go) => (atEnd(talk, index) && finish !== null ? finish(go) : onAdvance())));
   }
   slip.append(foot);
   return slip;

@@ -3,7 +3,9 @@
 // each blank label named) beside the control that does it. The mock-up's "Burning Lettice's bundle".
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
-import { el, inert } from '../../counter/dom';
+import { el } from '../../counter/dom';
+import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf, priceOf, statusOf } from '../words';
 import { drawBundle } from './bundle';
@@ -45,17 +47,12 @@ function verdict(doc: Document, ui: Ui): HTMLElement {
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !leave.firstRuns && !ui.hand.locked;
-  const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
-  if (leaving) {
-    back.type = 'button';
-    back.addEventListener('click', () => leave.back());
-  }
-  back.dataset['key'] = 'back';
+  const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
-  const light = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Light the bundle');
+  const light = commitControl('light_bundle', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const price = el(doc, 'span', 'price', el(doc, 'span', '', work.price),
     el(doc, 'span', 'memories', priceOf(ui.hand.reading.burnt.length, work.blanks)));
-  return el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [again]), price, light);
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [again]), price, light));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
@@ -63,5 +60,5 @@ export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, 
   const head = el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
   const left = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawBundle(doc, ui));
   const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done()), verdict(doc, ui));
-  return el(doc, 'div', 'th fg hearth', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave));
+  return decision(el(doc, 'div', 'th fg hearth', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave)));
 }

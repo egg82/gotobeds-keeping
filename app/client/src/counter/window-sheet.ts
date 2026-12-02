@@ -8,6 +8,7 @@ import { hourOf } from './room/hour';
 import { skyOf } from './room/season';
 import { applyScale, scaleFor } from './scale';
 import { drawView } from './window';
+import { actionButton, sheetOf } from '../actions/vocabulary';
 
 /** The backdrop's size in its own pixels: the pane's view scale is the whole number that makes it cover the pane. */
 const BACKDROP = 128;
@@ -27,9 +28,7 @@ export class WindowSheet implements PageState {
     const doc = layer.ownerDocument;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const close = el(doc, 'button', 'obj close', 'Close');
-    close.type = 'button';
-    close.addEventListener('click', () => this.stack.pop());
+    const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Out of the window'), close);
     const sky = skyOf(this.counter.day);
     const view = drawView(doc, hourOf(this.counter.slot), sky, { chalk: null, figures: this.counter.figures, labelled: true });
@@ -38,7 +37,7 @@ export class WindowSheet implements PageState {
     pane.dataset['weather'] = sky.weather ?? '';
     pane.setAttribute('role', 'img');
     pane.setAttribute('aria-label', 'The causeway from the window, its posts numbered from the shop outward');
-    layer.append(el(doc, 'div', 'sheet window-sheet', head, pane));
+    layer.append(sheetOf(el(doc, 'div', 'sheet window-sheet', head, pane)));
     pane.style.setProperty('--vk', String(viewScale(pane.clientWidth, pane.clientHeight)));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);

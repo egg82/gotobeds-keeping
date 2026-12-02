@@ -5,6 +5,7 @@ import type { LedgerView, TermView } from '../../api';
 import { el } from '../dom';
 import { dayText } from '../facts';
 import type { Send } from './choices';
+import { actionButton, decision, region } from '../../actions/vocabulary';
 
 /** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
  * night), null before; `hand` is null unless it can be handed over now. */
@@ -44,31 +45,31 @@ export function noteOf(entry: LedgerView): Note {
   };
 }
 
-function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
-  const li = el(doc, 'li', 'note', el(doc, 'b', 'who', note.who));
+/** `owedHere`: the note whose villager is at the counter now, owed what it holds; the choices row hands it over, so the
+ * note does not. */
+function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTMLElement {
+  const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(el(doc, 'span', 'due', note.due));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
-  for (const term of note.terms) {
-    const button = el(doc, 'button', 'obj hand', term.label);
-    button.type = 'button';
-    button.addEventListener('click', () => send('terms', term.payload, button));
-    li.append(button);
+  const visit = note.visit;
+  for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label, visit }, 'obj hand', (b) => send('terms', term.payload, b)));
+  if (note.hand !== null && !owedHere) {
+    const hand = note.hand;
+    li.append(actionButton(doc, 'note_hand_over', { visit }, 'obj hand', (b) => send(hand.kind, hand.payload, b)));
   }
-  for (const [label, act, quiet] of [['Hand over', note.hand, false], ['Turn it down', note.decline, true]] as const) {
-    if (act === null) continue;
-    const button = el(doc, 'button', quiet ? 'obj hand quiet' : 'obj hand', label);
-    button.type = 'button';
-    button.addEventListener('click', () => send(act.kind, act.payload, button));
-    li.append(button);
+  if (note.decline !== null) {
+    const decline = note.decline;
+    li.append(actionButton(doc, 'note_turn_down', { visit }, 'obj hand quiet', (b) => send(decline.kind, decline.payload, b)));
   }
   return li;
 }
 
-export function drawLedger(doc: Document, entries: LedgerView[], send: Send): HTMLElement {
-  const wall = el(doc, 'ul', 'ledger');
+/** `owedAtCounter`: the commission whose villager is at the counter, owed it (the counter's `owing.visit`), or null. */
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null): HTMLElement {
+  const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send, entry.visit === owedAtCounter));
   return wall;
 }

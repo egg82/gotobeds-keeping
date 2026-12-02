@@ -12,6 +12,7 @@ export interface Turns {
 function navButton(doc: Document, label: string, to: At | null, turns: Turns, aria?: string): HTMLElement {
   const button = el(doc, 'button', 'obj pb', label);
   button.type = 'button';
+  button.dataset['control'] = 'turn';
   if (aria !== undefined) button.setAttribute('aria-label', aria);
   if (to === null) button.setAttribute('aria-disabled', 'true');
   else button.addEventListener('click', () => turns.go(to));
@@ -45,6 +46,7 @@ function index(doc: Document, section: Section, at: At, wide: boolean, turns: Tu
     }
     const jump = el(doc, 'button', 'g-jump', p.title);
     jump.type = 'button';
+    jump.dataset['control'] = 'turn';
     jump.addEventListener('click', () => turns.go({ section: at.section, page: i }));
     list.append(jump);
   });

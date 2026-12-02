@@ -11,6 +11,7 @@ import { el } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { arranged, inOrder, stroke, swap } from './order';
+import { actionButton, sheetOf } from '../../actions/vocabulary';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const kept = new Map<string, string[]>();
@@ -64,6 +65,7 @@ class ShelfRow {
     tag.append(pencil(this.doc, jar.mark, this.jars.length));
     const b = el(this.doc, 'button', 'jar', sprite(this.doc, 'icons', jar.icon, 'icon grade', 'calc(var(--su) * 2)'), tag);
     b.type = 'button';
+    b.dataset['control'] = 'jar';
     b.setAttribute('aria-pressed', String(this.lifted === i));
     b.setAttribute('aria-label', `${jar.label}, its pencil mark at ${jar.mark + 1} of ${this.jars.length}`);
     b.addEventListener('click', () => this.tap(i));
@@ -96,11 +98,9 @@ export class ShelvesSheet implements PageState {
     const doc = layer.ownerDocument;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const close = el(doc, 'button', 'obj close', 'Close');
-    close.type = 'button';
-    close.addEventListener('click', () => this.stack.pop());
+    const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const rows = this.counter.shelves.map((s) => new ShelfRow(doc, s, `${this.counter.saveId}:${s.id}`, this.found).node);
-    layer.append(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), ...rows));
+    layer.append(sheetOf(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), ...rows)));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();

@@ -152,8 +152,9 @@ jobs:
       - run: npm run build
       - run: test -s build/game.js && test -s build/game.css
 
-  # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, against the built bundle
-  # with its API and art stubbed, so it needs neither the server nor the bought art.
+  # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, and every screen's
+  # controls held to the action vocabulary, against the built bundle with its API and art stubbed, so it needs neither
+  # the server nor the bought art.
   render:
     needs: changes
     if: needs.changes.outputs.code == 'true'

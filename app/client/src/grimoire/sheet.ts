@@ -11,6 +11,7 @@ import type { PageState, StateStack } from '../shell/stack';
 import { drawSpread } from './draw';
 import { sectionsOf, turned, type At, type Section } from './model';
 import { traceOpened } from '../telemetry';
+import { actionButton, sheetOf } from '../actions/vocabulary';
 
 export class GrimoireSheet implements PageState {
   trace() { return { screen: 'grimoire' }; }
@@ -27,11 +28,9 @@ export class GrimoireSheet implements PageState {
     this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const close = el(doc, 'button', 'obj close', 'Close');
-    close.type = 'button';
-    close.addEventListener('click', () => this.stack.pop());
+    const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const body = el(doc, 'div', 'g-body');
-    const sheet = el(doc, 'div', 'sheet grimoire-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Grimoire'), close), body);
+    const sheet = sheetOf(el(doc, 'div', 'sheet grimoire-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Grimoire'), close), body));
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-label', 'Grimoire');
     layer.append(sheet);

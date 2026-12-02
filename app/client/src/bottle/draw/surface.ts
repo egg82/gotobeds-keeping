@@ -3,7 +3,9 @@
 // and the years) beside the control that does it. The mock-up's "A layered witch bottle".
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
-import { el, inert } from '../../counter/dom';
+import { el } from '../../counter/dom';
+import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { comesOf, goalOf, statusOf } from '../words';
 import { drawBottle, drawTray } from './bottle';
@@ -44,16 +46,11 @@ function readingBox(doc: Document, ui: Ui): HTMLElement {
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !leave.firstRuns && !ui.hand.locked;
-  const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
-  if (leaving) {
-    back.type = 'button';
-    back.addEventListener('click', () => leave.back());
-  }
-  back.dataset['key'] = 'back';
+  const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Take out the top layer');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
-  const seal = control(doc, ui, { kind: 'seal' }, 'seal', 'commit', 'Seal it');
-  return el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [undo, again]), el(doc, 'span', 'price', work.price), seal);
+  const seal = commitControl('seal', (label) => control(doc, ui, { kind: 'seal' }, 'seal', 'commit', label));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [undo, again]), el(doc, 'span', 'price', work.price), seal));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
@@ -61,5 +58,5 @@ export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, 
   const head = el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
   const left = el(doc, 'div', 'th-left bt-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawBottle(doc, ui), drawTray(doc, ui));
   const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done()), readingBox(doc, ui));
-  return el(doc, 'div', 'th bt planks', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave));
+  return decision(el(doc, 'div', 'th bt planks', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave)));
 }

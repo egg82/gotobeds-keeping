@@ -5,7 +5,7 @@ import { el } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
-import { waitLabel } from '../talk/visitor';
+import { sheetOf, waitLabel } from '../../actions/vocabulary';
 import { drawWaitDetail } from './wait-panel';
 
 export class WaitOfferSheet implements PageState {
@@ -22,7 +22,7 @@ export class WaitOfferSheet implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     if (offered === null) return;
     const option = { id: offered.id, label: waitLabel(offered.name), preview: offered.preview };
-    const sheet = el(doc, 'div', 'sheet end-sheet', drawWaitDetail(doc, option, this.counter.ledger, this.counter.wall, this.send, () => this.stack.pop()));
+    const sheet = sheetOf(el(doc, 'div', 'sheet end-sheet', drawWaitDetail(doc, option, this.counter.ledger, this.counter.wall, this.send, () => this.stack.pop())));
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);

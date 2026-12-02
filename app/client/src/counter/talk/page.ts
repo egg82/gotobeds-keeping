@@ -4,8 +4,7 @@
 import '../book.css';
 import type { PageView } from '../../api';
 import { el } from '../dom';
-
-const CLOSE = 'Close the book';
+import { actionButton, region } from '../../actions/vocabulary';
 
 export function drawPage(doc: Document, page: PageView, onClose: () => void): HTMLElement {
   const leaf = el(doc, 'div', 'slip book-leaf');
@@ -14,9 +13,6 @@ export function drawPage(doc: Document, page: PageView, onClose: () => void): HT
   leaf.append(el(doc, 'h3', 'leaf-name', page.villager.name), el(doc, 'p', 'trades', page.trades));
   leaf.append(...page.history.map((entry) => el(doc, 'p', 'entry', entry)));
   leaf.append(...page.ebba.map((label) => el(doc, 'p', 'jar-label ebba', label)));
-  const close = el(doc, 'button', 'obj go', CLOSE);
-  close.type = 'button';
-  close.addEventListener('click', onClose);
-  leaf.append(el(doc, 'div', 'foot', close));
+  leaf.append(region(el(doc, 'div', 'foot', actionButton(doc, 'close_book', {}, 'obj go', onClose)), 'foot'));
   return leaf;
 }

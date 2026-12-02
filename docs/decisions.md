@@ -1290,7 +1290,8 @@ way to read on: through the lines, and, at the last line of a scene that holds n
 "Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
 advance button shows. Every option says what it does: when a visitor is owed a remedy, the API's `owing` names it, and
 the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
-not made yet, "Say the sleep tea is not ready". The wall note's "Hand over" stays a second way in. On the guided
+not made yet, "Say the sleep tea is not ready". While the owed villager is at the counter the wall note hides its "Hand
+over", so the hand-over is in one place; the note offers it again when they are away. On the guided
 First's hand-over only the hand-over is offered (`leavable` false).
 A scene that offers a wait (`offered_wait`) is a decision too: the wait is the primary, dated from the offer's preview
 ("Wait for the carter: Tuesday 3 February"), with "Let Wilf go" quiet beside it. Letting him go costs nothing: the wait
@@ -1308,6 +1309,52 @@ with the coat she never confessed about.
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
+
+## One action, one word, one place
+
+The owner's rule for every button: decide what it ends up doing first. Does it make the visitor leave, carry the talk
+on, open a working, or something else, and what will the player see change? A control that keeps moving or changing
+its name is a defect, so the rule is held in code rather than in review.
+
+Every player action is defined once, in `app/client/src/actions/vocabulary.ts`: its id, its label, its outcome and its
+region. Screens refer to the id and never write button text of their own. There are eight outcomes: the next line, the
+visitor leaves, opens a working, opens a sheet (nothing spent), spends time, commits, declines, and goes. Goes leaves
+the current view without changing anything: a sheet's "Close", a working's way back, the doors, the menu. The label
+names the outcome as the player will see it ("Let Wilf go", "Look into it", "End morning"), and a goes label says where
+the player ends up ("Back to the counter", "Into the back room"). A sheet's "Close" and the end sheet's "Not yet" leave
+the player in the room the sheet lies over, which is already in view. An action that asks first has the outcome of what
+it asks about: "End morning" and an offered wait open the sheet that says what passes. The regions are the slip's foot,
+the choices row, the edge shelf (the bar), the work surface (the counter top, the back room's table), the wall, a
+sheet, and a working.
+
+- **The outcome decides the place.** The next line is in the slip's foot and nowhere else. Decisions sit in the
+  choices row, or inside the wall note, sheet or working they belong to. Spending time sits in the choices row or the
+  bar, and a sheet confirms it: staying up is the back room's choices row, its version of the front room's wait, and
+  "End night" stays in the bar. Panels open from the bar, or from their own object on the work surface: the counter
+  top's Shelves, Supplies and Mortar, always in the same place and never repeated in the bar.
+- **One word, one outcome.** Two actions may share a word only if they do the same thing ("Turn it down" at the counter
+  and on a wall note). The days-gone sheet closes with "Close", like every sheet, because "Go on" means the next line.
+- **Two controls in one decision never share an outcome**, or they are one control. A decision is the counter's talk
+  (the slip and the choices row), one wall note, one sheet, or one working. The bar and the work surface are standing
+  controls, not a decision. A content option (an ask's picks, a patron's terms, a wait's event, a recipe card) is one
+  action drawn once per option, labelled from the option's own fields. A diagnosis's case opens from "Look into it"
+  alone; the counter top shows no second way in.
+- **One action, one place, on one screen.** The same action on the same thing is never visible twice on a screen, in
+  any region: while the owed villager is at the counter, the hand-over is in the choices row alone.
+- **Not actions:** a working's own controls (placing, marking, undoing), the grimoire's tabs and page turns, moving jars
+  on the shelves, and the wait sheet's "Back" to its list. They carry `data-control` instead. The opening and the
+  screens outside the shop (title, saves, settings) keep their own text.
+
+The gate is `app/client/render/actions.mjs`. It draws every screen in `app/client/render/screens.mjs` from captured
+fixtures at phone and desktop width, and checks each control by its `data-action` id and region, never by its words:
+each sits in its own region with its vocabulary label, no two different actions in a decision share an outcome, no
+action on the same thing is visible twice on the screen (a wall note's action is the counter's own, so the two count as
+one), and at most one control advances the talk. The salt jar scene still offers a wait beside "Let Wilf go", and both end the visit
+(a wait offered in a visit also sends the visitor away). The gate marks exactly that screen as an expected failure
+until #349 takes the wait out of the visit.
+
+- **Rejected:** checking labels by matching words on screen. The gate reads the id the code put there; the words are
+  checked only against the vocabulary's own label for that id.
 
 ## Every visit ends with the visitor going
 

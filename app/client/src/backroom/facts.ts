@@ -218,7 +218,6 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetF
 
 /** Staying up the night, as the table offers it: the price is said before the player commits, in the owner's words. */
 export interface StayUpFacts {
-  title: string;
   price: string;
   later: string;
   workable: boolean;
@@ -226,7 +225,6 @@ export interface StayUpFacts {
 
 export function stayUpFacts(offer: StayUpView): StayUpFacts {
   return {
-    title: "Stay up: costs a night's sleep",
     price: `Buys ${offer.hours} more hours · You'll sleep through tomorrow morning`,
     later: laterText(offer.later.map((p) => p.name)),
     workable: offer.workable,
