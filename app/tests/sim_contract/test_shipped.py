@@ -1,13 +1,18 @@
+from dataclasses import replace
+
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import World, keepings_paid, when_of
+from gotobeds_app.engine import Reached, World, keepings_paid, new_game, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names
+from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.main import main, target_day
+from gotobeds_app.sim.policies import Measured, load_policies
+from gotobeds_app.sim.story.reach import Reach
 from tests.sim_contract.lib import library
 
 SEEDS = (1, 2, 3)
@@ -109,7 +114,27 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
     assert main(["--seeds", "1", "--days", "8"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.reach", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
     assert "repeat_rate=" in out and "plain_pool=" in out
+
+
+def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(
+        capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch):
+    """The runs themselves are the nightly job's; one hand-built run stands in to keep under the ceiling."""
+    def one_run(lib: Library, seeds: int) -> list[Measured]:
+        world = lib.world()
+        ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
+        reach = Reach()
+        reach.add(Run(1, "p", 2, ended, (), (), Readout(), 0))
+        policy = next(p for p in load_policies() if p.name == "aims_one")
+        return [Measured(policy, "nine_nights", reach, ())]
+
+    monkeypatch.setattr(sim_main, "measure", one_run)
+    assert main(["--reach", "--seeds", "1"]) == 0
+    out = capsys.readouterr().out
+    assert "policy=aims_one aim=nine_nights ending=nine_nights target=60 measured=100.0 runs=1" in out
+    assert "ending=honest_prices target=- measured=0.0" in out and "ending=into_the_marsh target=- measured=0.0" in out
+    assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
+    assert "event=sim.done seeds=1 floor=false reach=true violations=0" in out

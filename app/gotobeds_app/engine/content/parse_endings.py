@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from ..fields import Fault, at, choice, count, faults_as, listed, obj, text, texts, unique
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
 from .model_endings import ENDING_KINDS, FICTIONS, FIGURES, PATRONS_OF_KIND, EndingType, Endings, Stand
 from .model_when import When
@@ -24,7 +24,7 @@ def _figures(data: Any, where: str) -> tuple[Stand, ...]:
 
 def _ending(data: Any, where: str) -> EndingType:
     o = obj(data, where, ("id", "kind", "patrons", "figures", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
-                                                                          "reach"))
+                                                                          "reach", "exempt"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -42,11 +42,15 @@ def _ending(data: Any, where: str) -> EndingType:
     fiction = tuple(choice(f, at(where, "fiction"), FICTIONS) for f in named)
     if len(set(fiction)) != len(fiction):
         raise Fault(at(where, "fiction"), "bad_value")
+    exempt = flag(o["exempt"], at(where, "exempt")) if "exempt" in o else False
+    reach = _percent(o.get("reach"), at(where, "reach"))
+    if exempt and reach is not None:
+        raise Fault(at(where, "reach"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
                       fiction=fiction, scenes=scenes, figures=_figures(o["figures"], at(where, "figures")),
                       card=text(o["card"], at(where, "card")) if "card" in o else None,
                       when=_when(o["when"], at(where, "when"), kind) if "when" in o else None,
-                      reach=_percent(o.get("reach"), at(where, "reach")))
+                      reach=reach, exempt=exempt)
 
 
 def _percent(data: Any, where: str) -> int | None:
