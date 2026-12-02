@@ -1,5 +1,5 @@
 {
- "save_id": 16,
+ "save_id": 25,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -311,7 +311,7 @@
   "years_limit": 45,
   "takes_last_years": false,
   "years_after_next": 3,
-  "room_after_next": 6,
+  "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,

@@ -1,0 +1,2689 @@
+{
+ "saves": [
+  {
+   "seed": 1,
+   "commands": [
+    {
+     "position": 0,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_gran_tired",
+      "remedy": "tonic",
+      "condition": "gran_tired"
+     },
+     "committed_at": "2026-12-02T05:06:16.526882+00:00"
+    },
+    {
+     "position": 1,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:16.848988+00:00"
+    },
+    {
+     "position": 2,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:17.051209+00:00"
+    },
+    {
+     "position": 3,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:17.197288+00:00"
+    },
+    {
+     "position": 4,
+     "kind": "trade",
+     "payload": {
+      "visit": "wilf_eels"
+     },
+     "committed_at": "2026-12-02T05:06:17.432025+00:00"
+    },
+    {
+     "position": 5,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:17.629427+00:00"
+    },
+    {
+     "position": 6,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:17.960652+00:00"
+    },
+    {
+     "position": 7,
+     "kind": "trade",
+     "payload": {
+      "visit": "josiah_cart"
+     },
+     "committed_at": "2026-12-02T05:06:18.124354+00:00"
+    },
+    {
+     "position": 8,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:18.346367+00:00"
+    },
+    {
+     "position": 9,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:18.605870+00:00"
+    },
+    {
+     "position": 10,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:18.979374+00:00"
+    },
+    {
+     "position": 11,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:19.210416+00:00"
+    },
+    {
+     "position": 12,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:19.363611+00:00"
+    },
+    {
+     "position": 13,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_tom_cough",
+      "remedy": "cough_draught",
+      "condition": "tom_chesty"
+     },
+     "committed_at": "2026-12-02T05:06:19.683279+00:00"
+    },
+    {
+     "position": 14,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:19.954915+00:00"
+    },
+    {
+     "position": 15,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:20.097739+00:00"
+    },
+    {
+     "position": 16,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:20.471571+00:00"
+    },
+    {
+     "position": 17,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:20.871951+00:00"
+    },
+    {
+     "position": 18,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:21.211134+00:00"
+    },
+    {
+     "position": 19,
+     "kind": "serve",
+     "payload": {
+      "visit": "wat_kit_renewal",
+      "remedy": "renew",
+      "condition": "keeping_slack"
+     },
+     "committed_at": "2026-12-02T05:06:21.582482+00:00"
+    },
+    {
+     "position": 20,
+     "kind": "terms",
+     "payload": {
+      "term": "wat_chestnuts",
+      "visit": "wat_kit_renewal"
+     },
+     "committed_at": "2026-12-02T05:06:21.746718+00:00"
+    },
+    {
+     "position": 21,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:22.057601+00:00"
+    },
+    {
+     "position": 22,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:22.429299+00:00"
+    },
+    {
+     "position": 23,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:22.725553+00:00"
+    },
+    {
+     "position": 24,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:22.946536+00:00"
+    },
+    {
+     "position": 25,
+     "kind": "thread",
+     "payload": {
+      "visit": "wat_kit_renewal",
+      "charms": [
+       "bit",
+       "grass",
+       "tooth"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:23.037027+00:00"
+    },
+    {
+     "position": 26,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:06:23.245745+00:00"
+    },
+    {
+     "position": 27,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:06:23.515380+00:00"
+    },
+    {
+     "position": 28,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:23.890555+00:00"
+    },
+    {
+     "position": 29,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:24.284847+00:00"
+    },
+    {
+     "position": 30,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_dream",
+      "remedy": "strong_tea",
+      "condition": "poor_sleep"
+     },
+     "committed_at": "2026-12-02T05:06:24.507913+00:00"
+    },
+    {
+     "position": 31,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:24.865857+00:00"
+    },
+    {
+     "position": 32,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:25.012813+00:00"
+    },
+    {
+     "position": 33,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:25.351008+00:00"
+    },
+    {
+     "position": 34,
+     "kind": "choose",
+     "payload": {
+      "pick": "bryony_asked",
+      "visit": "bryony_keep_gran"
+     },
+     "committed_at": "2026-12-02T05:06:25.598788+00:00"
+    },
+    {
+     "position": 35,
+     "kind": "terms",
+     "payload": {
+      "term": "bryony_nothing",
+      "visit": "bryony_keep_gran"
+     },
+     "committed_at": "2026-12-02T05:06:25.659317+00:00"
+    },
+    {
+     "position": 36,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:25.966807+00:00"
+    },
+    {
+     "position": 37,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:26.162013+00:00"
+    },
+    {
+     "position": 38,
+     "kind": "thread",
+     "payload": {
+      "visit": "bryony_keep_gran",
+      "charms": [
+       "button",
+       "grass",
+       "feather",
+       "nail"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:26.506471+00:00"
+    },
+    {
+     "position": 39,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:26.795633+00:00"
+    },
+    {
+     "position": 40,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_coat_held",
+      "remedy": "tell_held",
+      "condition": "held"
+     },
+     "committed_at": "2026-12-02T05:06:26.851812+00:00"
+    },
+    {
+     "position": 41,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:27.080801+00:00"
+    },
+    {
+     "position": 42,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:27.441307+00:00"
+    },
+    {
+     "position": 43,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:27.583175+00:00"
+    },
+    {
+     "position": 44,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:06:27.754658+00:00"
+    },
+    {
+     "position": 45,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:06:28.116342+00:00"
+    },
+    {
+     "position": 46,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_son_walks",
+      "remedy": "bedtime_tea",
+      "condition": "sleepwalking"
+     },
+     "committed_at": "2026-12-02T05:06:28.240110+00:00"
+    },
+    {
+     "position": 47,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:06:28.495073+00:00"
+    },
+    {
+     "position": 48,
+     "kind": "hand_over",
+     "payload": {
+      "visit": "lettice_son_walks"
+     },
+     "committed_at": "2026-12-02T05:06:28.635394+00:00"
+    },
+    {
+     "position": 49,
+     "kind": "serve",
+     "payload": {
+      "visit": "josiah_fog_cough",
+      "remedy": "honey_water",
+      "condition": "road_dust"
+     },
+     "committed_at": "2026-12-02T05:06:29.031048+00:00"
+    },
+    {
+     "position": 50,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:29.369248+00:00"
+    },
+    {
+     "position": 51,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:29.583219+00:00"
+    },
+    {
+     "position": 52,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:29.667482+00:00"
+    },
+    {
+     "position": 53,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:29.835712+00:00"
+    },
+    {
+     "position": 54,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_sleep",
+      "remedy": "sleep_tea_maud",
+      "condition": "maud_restless"
+     },
+     "committed_at": "2026-12-02T05:06:30.070239+00:00"
+    },
+    {
+     "position": 55,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:30.453320+00:00"
+    },
+    {
+     "position": 56,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:06:30.547768+00:00"
+    },
+    {
+     "position": 57,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:30.796990+00:00"
+    },
+    {
+     "position": 58,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:31.101183+00:00"
+    },
+    {
+     "position": 59,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_friend_awake",
+      "remedy": "build_up_tonic",
+      "condition": "bryony_run_down"
+     },
+     "committed_at": "2026-12-02T05:06:31.349751+00:00"
+    },
+    {
+     "position": 60,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:31.691438+00:00"
+    },
+    {
+     "position": 61,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:31.936786+00:00"
+    },
+    {
+     "position": 62,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:32.330069+00:00"
+    },
+    {
+     "position": 63,
+     "kind": "serve",
+     "payload": {
+      "visit": "wat_sedge_rings",
+      "remedy": "ferry_lapse",
+      "condition": "ferry_wrong"
+     },
+     "committed_at": "2026-12-02T05:06:32.598621+00:00"
+    },
+    {
+     "position": 64,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:32.861238+00:00"
+    },
+    {
+     "position": 65,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:33.074279+00:00"
+    },
+    {
+     "position": 66,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:33.340236+00:00"
+    },
+    {
+     "position": 67,
+     "kind": "choose",
+     "payload": {
+      "pick": "lettice_forget_owed",
+      "visit": "lettice_forget"
+     },
+     "committed_at": "2026-12-02T05:06:33.531837+00:00"
+    },
+    {
+     "position": 68,
+     "kind": "terms",
+     "payload": {
+      "term": "lettice_carters",
+      "visit": "lettice_forget"
+     },
+     "committed_at": "2026-12-02T05:06:33.790617+00:00"
+    },
+    {
+     "position": 69,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:33.948867+00:00"
+    },
+    {
+     "position": 70,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:34.071431+00:00"
+    },
+    {
+     "position": 71,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:34.194954+00:00"
+    },
+    {
+     "position": 72,
+     "kind": "burn",
+     "payload": {
+      "cut": "door_son",
+      "wet": null,
+      "light": "door",
+      "visit": "lettice_forget"
+     },
+     "committed_at": "2026-12-02T05:06:34.467133+00:00"
+    },
+    {
+     "position": 73,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:34.753628+00:00"
+    },
+    {
+     "position": 74,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:34.977178+00:00"
+    },
+    {
+     "position": 75,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:35.065290+00:00"
+    },
+    {
+     "position": 76,
+     "kind": "renew",
+     "payload": {
+      "ring": "sedge_ferry",
+      "charms": [
+       "feather",
+       "grass",
+       "fish",
+       "nail"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:35.387228+00:00"
+    },
+    {
+     "position": 77,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:35.750990+00:00"
+    },
+    {
+     "position": 78,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:36.130754+00:00"
+    },
+    {
+     "position": 79,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:36.483635+00:00"
+    },
+    {
+     "position": 80,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:36.855225+00:00"
+    },
+    {
+     "position": 81,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:37.235446+00:00"
+    },
+    {
+     "position": 82,
+     "kind": "renew",
+     "payload": {
+      "ring": "sedge_alms",
+      "charms": [
+       "feather",
+       "lead",
+       "grass",
+       "locket",
+       "nail"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:37.480899+00:00"
+    },
+    {
+     "position": 83,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:37.674564+00:00"
+    },
+    {
+     "position": 84,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:37.978982+00:00"
+    },
+    {
+     "position": 85,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:38.132777+00:00"
+    },
+    {
+     "position": 86,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:38.474046+00:00"
+    },
+    {
+     "position": 87,
+     "kind": "renew",
+     "payload": {
+      "ring": "sedge_girl",
+      "charms": [
+       "feather",
+       "grass",
+       "ribbon",
+       "stone"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:38.828493+00:00"
+    },
+    {
+     "position": 88,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:39.199080+00:00"
+    },
+    {
+     "position": 89,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:39.462126+00:00"
+    },
+    {
+     "position": 90,
+     "kind": "serve",
+     "payload": {
+      "visit": "jory_knocks",
+      "remedy": "sleep_it_off",
+      "condition": "long_drunk"
+     },
+     "committed_at": "2026-12-02T05:06:39.852221+00:00"
+    },
+    {
+     "position": 91,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:40.112250+00:00"
+    },
+    {
+     "position": 92,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:40.328039+00:00"
+    },
+    {
+     "position": 93,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:06:40.616859+00:00"
+    },
+    {
+     "position": 94,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:06:41.022893+00:00"
+    },
+    {
+     "position": 95,
+     "kind": "hand_over",
+     "payload": {
+      "visit": "jory_knocks"
+     },
+     "committed_at": "2026-12-02T05:06:41.401351+00:00"
+    },
+    {
+     "position": 96,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:41.737485+00:00"
+    },
+    {
+     "position": 97,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:41.823440+00:00"
+    },
+    {
+     "position": 98,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:42.097087+00:00"
+    },
+    {
+     "position": 99,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:42.326236+00:00"
+    },
+    {
+     "position": 100,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:42.604719+00:00"
+    },
+    {
+     "position": 101,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:42.957875+00:00"
+    },
+    {
+     "position": 102,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:43.100364+00:00"
+    },
+    {
+     "position": 103,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:43.414139+00:00"
+    },
+    {
+     "position": 104,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:43.512768+00:00"
+    },
+    {
+     "position": 105,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:43.647987+00:00"
+    },
+    {
+     "position": 106,
+     "kind": "choose",
+     "payload": {
+      "pick": "nan_undone",
+      "visit": "nan_undo_gran"
+     },
+     "committed_at": "2026-12-02T05:06:43.983959+00:00"
+    },
+    {
+     "position": 107,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:44.159457+00:00"
+    },
+    {
+     "position": 108,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:44.502992+00:00"
+    },
+    {
+     "position": 109,
+     "kind": "unthread",
+     "payload": {
+      "visit": "nan_undo_gran",
+      "charms": [
+       "grass"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:44.596616+00:00"
+    },
+    {
+     "position": 110,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:44.705487+00:00"
+    },
+    {
+     "position": 111,
+     "kind": "serve",
+     "payload": {
+      "visit": "wat_kit_grow",
+      "remedy": "growing_tonic",
+      "condition": "kit_slow"
+     },
+     "committed_at": "2026-12-02T05:06:45.007735+00:00"
+    },
+    {
+     "position": 112,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:45.080725+00:00"
+    },
+    {
+     "position": 113,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:45.338648+00:00"
+    },
+    {
+     "position": 114,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:45.715339+00:00"
+    },
+    {
+     "position": 115,
+     "kind": "choose",
+     "payload": {
+      "pick": "bryony_asked_seventeen",
+      "visit": "bryony_asks_seventeen"
+     },
+     "committed_at": "2026-12-02T05:06:45.960265+00:00"
+    },
+    {
+     "position": 116,
+     "kind": "terms",
+     "payload": {
+      "term": "bryony_nothing",
+      "visit": "bryony_asks_seventeen"
+     },
+     "committed_at": "2026-12-02T05:06:46.256881+00:00"
+    },
+    {
+     "position": 117,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:46.323545+00:00"
+    },
+    {
+     "position": 118,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:46.602947+00:00"
+    },
+    {
+     "position": 119,
+     "kind": "thread",
+     "payload": {
+      "visit": "bryony_asks_seventeen",
+      "charms": [
+       "feather",
+       "lead",
+       "grass",
+       "ribbon",
+       "withy"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:46.872159+00:00"
+    },
+    {
+     "position": 120,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:47.131518+00:00"
+    },
+    {
+     "position": 121,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:47.325061+00:00"
+    },
+    {
+     "position": 122,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:47.510764+00:00"
+    },
+    {
+     "position": 123,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:47.911464+00:00"
+    },
+    {
+     "position": 124,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:47.982050+00:00"
+    },
+    {
+     "position": 125,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:48.047331+00:00"
+    },
+    {
+     "position": 126,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_yesterday",
+      "remedy": "sage_maud",
+      "condition": "maud_forgetful"
+     },
+     "committed_at": "2026-12-02T05:06:48.441290+00:00"
+    },
+    {
+     "position": 127,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:48.563479+00:00"
+    },
+    {
+     "position": 128,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:48.664596+00:00"
+    },
+    {
+     "position": 129,
+     "kind": "choose",
+     "payload": {
+      "pick": "wat_teaches",
+      "visit": "wat_teaches_calling"
+     },
+     "committed_at": "2026-12-02T05:06:48.795505+00:00"
+    },
+    {
+     "position": 130,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:49.134256+00:00"
+    },
+    {
+     "position": 131,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:49.519989+00:00"
+    },
+    {
+     "position": 132,
+     "kind": "call_back",
+     "payload": {
+      "visit": "wat_teaches_calling",
+      "layers": [
+       "water",
+       "honey"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:49.584505+00:00"
+    },
+    {
+     "position": 133,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:06:49.791171+00:00"
+    },
+    {
+     "position": 134,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:49.883688+00:00"
+    },
+    {
+     "position": 135,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:50.032685+00:00"
+    },
+    {
+     "position": 136,
+     "kind": "choose",
+     "payload": {
+      "pick": "hob_moss_owed",
+      "visit": "hob_moss"
+     },
+     "committed_at": "2026-12-02T05:06:50.167762+00:00"
+    },
+    {
+     "position": 137,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:50.451602+00:00"
+    },
+    {
+     "position": 138,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:50.631521+00:00"
+    },
+    {
+     "position": 139,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:50.752294+00:00"
+    },
+    {
+     "position": 140,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:50.985921+00:00"
+    },
+    {
+     "position": 141,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:06:51.057047+00:00"
+    },
+    {
+     "position": 142,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:51.150634+00:00"
+    },
+    {
+     "position": 143,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:51.555850+00:00"
+    },
+    {
+     "position": 144,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:51.683646+00:00"
+    },
+    {
+     "position": 145,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:06:51.866578+00:00"
+    },
+    {
+     "position": 146,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:52.179882+00:00"
+    },
+    {
+     "position": 147,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:52.531712+00:00"
+    },
+    {
+     "position": 148,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:52.911770+00:00"
+    },
+    {
+     "position": 149,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:06:53.028846+00:00"
+    },
+    {
+     "position": 150,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:53.322070+00:00"
+    },
+    {
+     "position": 151,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:53.718608+00:00"
+    },
+    {
+     "position": 152,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:53.795650+00:00"
+    },
+    {
+     "position": 153,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:06:54.089315+00:00"
+    },
+    {
+     "position": 154,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:54.444605+00:00"
+    },
+    {
+     "position": 155,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:54.623135+00:00"
+    },
+    {
+     "position": 156,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:54.769015+00:00"
+    },
+    {
+     "position": 157,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:06:55.035486+00:00"
+    },
+    {
+     "position": 158,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:55.248102+00:00"
+    },
+    {
+     "position": 159,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:55.365814+00:00"
+    },
+    {
+     "position": 160,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_years",
+      "remedy": "release_years",
+      "condition": "maud_years_held"
+     },
+     "committed_at": "2026-12-02T05:06:55.588220+00:00"
+    },
+    {
+     "position": 161,
+     "kind": "terms",
+     "payload": {
+      "term": "abner_nothing",
+      "visit": "abner_maud_years"
+     },
+     "committed_at": "2026-12-02T05:06:55.789652+00:00"
+    },
+    {
+     "position": 162,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:56.047245+00:00"
+    },
+    {
+     "position": 163,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:56.283156+00:00"
+    },
+    {
+     "position": 164,
+     "kind": "unthread",
+     "payload": {
+      "visit": "abner_maud_years",
+      "charms": [
+       "lead",
+       "taper",
+       "ring_gold",
+       "nail"
+      ]
+     },
+     "committed_at": "2026-12-02T05:06:56.450584+00:00"
+    },
+    {
+     "position": 165,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:56.633443+00:00"
+    },
+    {
+     "position": 166,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:56.984397+00:00"
+    },
+    {
+     "position": 167,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_dropsy",
+      "remedy": "angelica_maud",
+      "condition": "maud_dropsy"
+     },
+     "committed_at": "2026-12-02T05:06:57.130910+00:00"
+    },
+    {
+     "position": 168,
+     "kind": "make",
+     "payload": {
+      "recipe": "angelica_draught"
+     },
+     "committed_at": "2026-12-02T05:06:57.387001+00:00"
+    },
+    {
+     "position": 169,
+     "kind": "hand_over",
+     "payload": {
+      "visit": "abner_maud_dropsy"
+     },
+     "committed_at": "2026-12-02T05:06:57.449556+00:00"
+    },
+    {
+     "position": 170,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:57.767282+00:00"
+    },
+    {
+     "position": 171,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:57.943878+00:00"
+    },
+    {
+     "position": 172,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:58.017618+00:00"
+    },
+    {
+     "position": 173,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:58.174068+00:00"
+    },
+    {
+     "position": 174,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:58.316852+00:00"
+    },
+    {
+     "position": 175,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:58.709368+00:00"
+    },
+    {
+     "position": 176,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:06:58.890872+00:00"
+    },
+    {
+     "position": 177,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:59.049649+00:00"
+    },
+    {
+     "position": 178,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:06:59.233565+00:00"
+    },
+    {
+     "position": 179,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:06:59.623315+00:00"
+    },
+    {
+     "position": 180,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:06:59.902610+00:00"
+    },
+    {
+     "position": 181,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:00.177534+00:00"
+    },
+    {
+     "position": 182,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:00.486387+00:00"
+    },
+    {
+     "position": 183,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:00.680454+00:00"
+    },
+    {
+     "position": 184,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:00.883448+00:00"
+    },
+    {
+     "position": 185,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:07:01.169348+00:00"
+    },
+    {
+     "position": 186,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:01.227433+00:00"
+    },
+    {
+     "position": 187,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:01.352442+00:00"
+    },
+    {
+     "position": 188,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:01.526948+00:00"
+    },
+    {
+     "position": 189,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:07:01.668234+00:00"
+    },
+    {
+     "position": 190,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:01.948791+00:00"
+    },
+    {
+     "position": 191,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:02.139847+00:00"
+    },
+    {
+     "position": 192,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:02.503330+00:00"
+    },
+    {
+     "position": 193,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:02.759508+00:00"
+    },
+    {
+     "position": 194,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:02.962407+00:00"
+    },
+    {
+     "position": 195,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:03.160820+00:00"
+    },
+    {
+     "position": 196,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:03.464360+00:00"
+    },
+    {
+     "position": 197,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:03.668754+00:00"
+    },
+    {
+     "position": 198,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:07:03.958437+00:00"
+    },
+    {
+     "position": 199,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:04.032013+00:00"
+    },
+    {
+     "position": 200,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:04.245164+00:00"
+    },
+    {
+     "position": 201,
+     "kind": "renew",
+     "payload": {
+      "ring": "kit",
+      "charms": [
+       "bit",
+       "grass",
+       "tooth"
+      ]
+     },
+     "committed_at": "2026-12-02T05:07:04.392568+00:00"
+    },
+    {
+     "position": 202,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:07:04.506130+00:00"
+    },
+    {
+     "position": 203,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:04.748942+00:00"
+    },
+    {
+     "position": 204,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:04.976991+00:00"
+    },
+    {
+     "position": 205,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:05.231151+00:00"
+    },
+    {
+     "position": 206,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:05.553531+00:00"
+    },
+    {
+     "position": 207,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:05.928746+00:00"
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "commands": [
+    {
+     "position": 0,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:06.527897+00:00"
+    },
+    {
+     "position": 1,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:06.692013+00:00"
+    },
+    {
+     "position": 2,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:06.911225+00:00"
+    },
+    {
+     "position": 3,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_gran_tired",
+      "remedy": "tonic",
+      "condition": "gran_tired"
+     },
+     "committed_at": "2026-12-02T05:07:07.250306+00:00"
+    },
+    {
+     "position": 4,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:07.612095+00:00"
+    },
+    {
+     "position": 5,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:07.951234+00:00"
+    },
+    {
+     "position": 6,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:08.073233+00:00"
+    },
+    {
+     "position": 7,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:08.479080+00:00"
+    },
+    {
+     "position": 8,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:08.756676+00:00"
+    },
+    {
+     "position": 9,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:08.841196+00:00"
+    },
+    {
+     "position": 10,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:09.149949+00:00"
+    },
+    {
+     "position": 11,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:09.551200+00:00"
+    },
+    {
+     "position": 12,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:09.746933+00:00"
+    },
+    {
+     "position": 13,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:10.040251+00:00"
+    },
+    {
+     "position": 14,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:07:10.206441+00:00"
+    },
+    {
+     "position": 15,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_tom_cough",
+      "remedy": "cough_draught",
+      "condition": "tom_chesty"
+     },
+     "committed_at": "2026-12-02T05:07:10.336379+00:00"
+    },
+    {
+     "position": 16,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:10.644139+00:00"
+    },
+    {
+     "position": 17,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:07:10.699734+00:00"
+    },
+    {
+     "position": 18,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:07:11.042026+00:00"
+    },
+    {
+     "position": 19,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:11.281988+00:00"
+    },
+    {
+     "position": 20,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:11.370928+00:00"
+    },
+    {
+     "position": 21,
+     "kind": "wait",
+     "payload": {
+      "hours": 4
+     },
+     "committed_at": "2026-12-02T05:07:11.467533+00:00"
+    },
+    {
+     "position": 22,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:07:11.750208+00:00"
+    },
+    {
+     "position": 23,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:07:12.111325+00:00"
+    },
+    {
+     "position": 24,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:12.265038+00:00"
+    },
+    {
+     "position": 25,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:07:12.663972+00:00"
+    },
+    {
+     "position": 26,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:12.754878+00:00"
+    },
+    {
+     "position": 27,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:13.110012+00:00"
+    },
+    {
+     "position": 28,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:13.304592+00:00"
+    },
+    {
+     "position": 29,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:13.388583+00:00"
+    },
+    {
+     "position": 30,
+     "kind": "serve",
+     "payload": {
+      "visit": "wat_kit_renewal",
+      "remedy": "not_due",
+      "condition": "keeping_holds"
+     },
+     "committed_at": "2026-12-02T05:07:13.540846+00:00"
+    },
+    {
+     "position": 31,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:13.755004+00:00"
+    },
+    {
+     "position": 32,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:14.088329+00:00"
+    },
+    {
+     "position": 33,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:14.445926+00:00"
+    },
+    {
+     "position": 34,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:14.549101+00:00"
+    },
+    {
+     "position": 35,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:14.788119+00:00"
+    },
+    {
+     "position": 36,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:15.072836+00:00"
+    },
+    {
+     "position": 37,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:15.251113+00:00"
+    },
+    {
+     "position": 38,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:15.612548+00:00"
+    },
+    {
+     "position": 39,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_dream",
+      "remedy": "ask_door",
+      "condition": "guilt"
+     },
+     "committed_at": "2026-12-02T05:07:15.766567+00:00"
+    },
+    {
+     "position": 40,
+     "kind": "wait",
+     "payload": {
+      "hours": 3
+     },
+     "committed_at": "2026-12-02T05:07:15.828130+00:00"
+    },
+    {
+     "position": 41,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:15.897550+00:00"
+    },
+    {
+     "position": 42,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:16.191554+00:00"
+    },
+    {
+     "position": 43,
+     "kind": "decline",
+     "payload": {
+      "visit": "bryony_keep_gran"
+     },
+     "committed_at": "2026-12-02T05:07:16.443727+00:00"
+    },
+    {
+     "position": 44,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:16.831463+00:00"
+    },
+    {
+     "position": 45,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:17.216641+00:00"
+    },
+    {
+     "position": 46,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:17.592141+00:00"
+    },
+    {
+     "position": 47,
+     "kind": "wait",
+     "payload": {
+      "hours": 4
+     },
+     "committed_at": "2026-12-02T05:07:17.663278+00:00"
+    },
+    {
+     "position": 48,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_coat",
+      "remedy": "tell_held",
+      "condition": "held"
+     },
+     "committed_at": "2026-12-02T05:07:17.981610+00:00"
+    },
+    {
+     "position": 49,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:18.282609+00:00"
+    },
+    {
+     "position": 50,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:18.568441+00:00"
+    },
+    {
+     "position": 51,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:07:18.874666+00:00"
+    },
+    {
+     "position": 52,
+     "kind": "make",
+     "payload": {
+      "recipe": "fog_syrup"
+     },
+     "committed_at": "2026-12-02T05:07:19.247324+00:00"
+    },
+    {
+     "position": 53,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:19.529076+00:00"
+    },
+    {
+     "position": 54,
+     "kind": "serve",
+     "payload": {
+      "visit": "lettice_son_walks",
+      "remedy": "bedtime_tea",
+      "condition": "sleepwalking"
+     },
+     "committed_at": "2026-12-02T05:07:19.717497+00:00"
+    },
+    {
+     "position": 55,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:19.964288+00:00"
+    },
+    {
+     "position": 56,
+     "kind": "hand_over",
+     "payload": {
+      "visit": "lettice_son_walks"
+     },
+     "committed_at": "2026-12-02T05:07:20.094856+00:00"
+    },
+    {
+     "position": 57,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:20.358699+00:00"
+    },
+    {
+     "position": 58,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:20.419648+00:00"
+    },
+    {
+     "position": 59,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:07:20.530607+00:00"
+    },
+    {
+     "position": 60,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:20.705367+00:00"
+    },
+    {
+     "position": 61,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:21.039676+00:00"
+    },
+    {
+     "position": 62,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_sleep",
+      "remedy": "tonic_abner",
+      "condition": "abner_worn"
+     },
+     "committed_at": "2026-12-02T05:07:21.348743+00:00"
+    },
+    {
+     "position": 63,
+     "kind": "serve",
+     "payload": {
+      "visit": "josiah_fog_cough",
+      "remedy": "warming_syrup",
+      "condition": "fog_chest"
+     },
+     "committed_at": "2026-12-02T05:07:21.523696+00:00"
+    },
+    {
+     "position": 64,
+     "kind": "hand_over",
+     "payload": {
+      "visit": "josiah_fog_cough"
+     },
+     "committed_at": "2026-12-02T05:07:21.797226+00:00"
+    },
+    {
+     "position": 65,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:21.867099+00:00"
+    },
+    {
+     "position": 66,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:21.980133+00:00"
+    },
+    {
+     "position": 67,
+     "kind": "serve",
+     "payload": {
+      "visit": "bryony_friend_awake",
+      "remedy": "build_up_tonic",
+      "condition": "bryony_run_down"
+     },
+     "committed_at": "2026-12-02T05:07:22.380683+00:00"
+    },
+    {
+     "position": 68,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:22.538408+00:00"
+    },
+    {
+     "position": 69,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:22.732452+00:00"
+    },
+    {
+     "position": 70,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:22.981185+00:00"
+    },
+    {
+     "position": 71,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:23.140498+00:00"
+    },
+    {
+     "position": 72,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:23.365191+00:00"
+    },
+    {
+     "position": 73,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:23.506445+00:00"
+    },
+    {
+     "position": 74,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:23.579780+00:00"
+    },
+    {
+     "position": 75,
+     "kind": "decline",
+     "payload": {
+      "visit": "wat_sedge_rings"
+     },
+     "committed_at": "2026-12-02T05:07:23.699162+00:00"
+    },
+    {
+     "position": 76,
+     "kind": "wait_for",
+     "payload": {
+      "target": "nine_nights"
+     },
+     "committed_at": "2026-12-02T05:07:23.939465+00:00"
+    },
+    {
+     "position": 77,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:24.020842+00:00"
+    },
+    {
+     "position": 78,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:07:24.218526+00:00"
+    },
+    {
+     "position": 79,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:24.389848+00:00"
+    },
+    {
+     "position": 80,
+     "kind": "make",
+     "payload": {
+      "recipe": "fog_syrup"
+     },
+     "committed_at": "2026-12-02T05:07:24.591294+00:00"
+    },
+    {
+     "position": 81,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:07:24.682535+00:00"
+    },
+    {
+     "position": 82,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:25.056999+00:00"
+    },
+    {
+     "position": 83,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:25.279701+00:00"
+    },
+    {
+     "position": 84,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:25.630728+00:00"
+    },
+    {
+     "position": 85,
+     "kind": "wait",
+     "payload": {
+      "hours": 5
+     },
+     "committed_at": "2026-12-02T05:07:26.028990+00:00"
+    },
+    {
+     "position": 86,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:26.205993+00:00"
+    },
+    {
+     "position": 87,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:26.431232+00:00"
+    },
+    {
+     "position": 88,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:26.733419+00:00"
+    },
+    {
+     "position": 89,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:26.939791+00:00"
+    },
+    {
+     "position": 90,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:27.101950+00:00"
+    },
+    {
+     "position": 91,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:27.416407+00:00"
+    },
+    {
+     "position": 92,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:27.786472+00:00"
+    },
+    {
+     "position": 93,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:07:28.165490+00:00"
+    },
+    {
+     "position": 94,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:28.442079+00:00"
+    },
+    {
+     "position": 95,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:28.630946+00:00"
+    },
+    {
+     "position": 96,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.029492+00:00"
+    },
+    {
+     "position": 97,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.310145+00:00"
+    },
+    {
+     "position": 98,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.390312+00:00"
+    },
+    {
+     "position": 99,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.476322+00:00"
+    },
+    {
+     "position": 100,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:29.795031+00:00"
+    },
+    {
+     "position": 101,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.873103+00:00"
+    },
+    {
+     "position": 102,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:29.933854+00:00"
+    },
+    {
+     "position": 103,
+     "kind": "wait_for",
+     "payload": {
+      "target": "cobb"
+     },
+     "committed_at": "2026-12-02T05:07:30.129674+00:00"
+    },
+    {
+     "position": 104,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:30.368335+00:00"
+    },
+    {
+     "position": 105,
+     "kind": "wait",
+     "payload": {
+      "hours": 3
+     },
+     "committed_at": "2026-12-02T05:07:30.583216+00:00"
+    },
+    {
+     "position": 106,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:30.812737+00:00"
+    },
+    {
+     "position": 107,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:07:31.075155+00:00"
+    },
+    {
+     "position": 108,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:31.370806+00:00"
+    },
+    {
+     "position": 109,
+     "kind": "wait",
+     "payload": {
+      "hours": 3
+     },
+     "committed_at": "2026-12-02T05:07:31.575377+00:00"
+    },
+    {
+     "position": 110,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:31.761405+00:00"
+    },
+    {
+     "position": 111,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:32.164230+00:00"
+    },
+    {
+     "position": 112,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:32.313532+00:00"
+    },
+    {
+     "position": 113,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:07:32.644780+00:00"
+    },
+    {
+     "position": 114,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:32.852910+00:00"
+    },
+    {
+     "position": 115,
+     "kind": "serve",
+     "payload": {
+      "visit": "wat_kit_grow",
+      "remedy": "release_kit",
+      "condition": "kit_wants_asking"
+     },
+     "committed_at": "2026-12-02T05:07:33.036170+00:00"
+    },
+    {
+     "position": 116,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:33.115651+00:00"
+    },
+    {
+     "position": 117,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:33.475150+00:00"
+    },
+    {
+     "position": 118,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:33.802092+00:00"
+    },
+    {
+     "position": 119,
+     "kind": "source",
+     "payload": {
+      "sourcing": "herb_bed"
+     },
+     "committed_at": "2026-12-02T05:07:34.175915+00:00"
+    },
+    {
+     "position": 120,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:34.391368+00:00"
+    },
+    {
+     "position": 121,
+     "kind": "unthread",
+     "payload": {
+      "visit": "wat_kit_grow",
+      "charms": [
+       "lead",
+       "grass"
+      ]
+     },
+     "committed_at": "2026-12-02T05:07:34.685239+00:00"
+    },
+    {
+     "position": 122,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:34.783294+00:00"
+    },
+    {
+     "position": 123,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:07:34.979762+00:00"
+    },
+    {
+     "position": 124,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:35.108630+00:00"
+    },
+    {
+     "position": 125,
+     "kind": "wait_for",
+     "payload": {
+      "target": "carter"
+     },
+     "committed_at": "2026-12-02T05:07:35.179519+00:00"
+    },
+    {
+     "position": 126,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:35.567967+00:00"
+    },
+    {
+     "position": 127,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:35.700562+00:00"
+    },
+    {
+     "position": 128,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:35.808044+00:00"
+    },
+    {
+     "position": 129,
+     "kind": "wait",
+     "payload": {
+      "hours": 1
+     },
+     "committed_at": "2026-12-02T05:07:35.933388+00:00"
+    },
+    {
+     "position": 130,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:36.122622+00:00"
+    },
+    {
+     "position": 131,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:36.370858+00:00"
+    },
+    {
+     "position": 132,
+     "kind": "make",
+     "payload": {
+      "recipe": "fog_syrup"
+     },
+     "committed_at": "2026-12-02T05:07:36.480324+00:00"
+    },
+    {
+     "position": 133,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:36.882947+00:00"
+    },
+    {
+     "position": 134,
+     "kind": "make",
+     "payload": {
+      "recipe": "fog_syrup"
+     },
+     "committed_at": "2026-12-02T05:07:37.284225+00:00"
+    },
+    {
+     "position": 135,
+     "kind": "decline",
+     "payload": {
+      "visit": "abner_maud_yesterday"
+     },
+     "committed_at": "2026-12-02T05:07:37.393245+00:00"
+    },
+    {
+     "position": 136,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:37.591703+00:00"
+    },
+    {
+     "position": 137,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:37.886765+00:00"
+    },
+    {
+     "position": 138,
+     "kind": "decline",
+     "payload": {
+      "visit": "wat_teaches_calling"
+     },
+     "committed_at": "2026-12-02T05:07:38.252206+00:00"
+    },
+    {
+     "position": 139,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:38.483888+00:00"
+    },
+    {
+     "position": 140,
+     "kind": "wait",
+     "payload": {
+      "hours": 3
+     },
+     "committed_at": "2026-12-02T05:07:38.862310+00:00"
+    },
+    {
+     "position": 141,
+     "kind": "wait_for",
+     "payload": {
+      "target": "chalk"
+     },
+     "committed_at": "2026-12-02T05:07:39.032833+00:00"
+    },
+    {
+     "position": 142,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:39.264315+00:00"
+    },
+    {
+     "position": 143,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:39.496732+00:00"
+    },
+    {
+     "position": 144,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:39.788683+00:00"
+    },
+    {
+     "position": 145,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:39.917033+00:00"
+    },
+    {
+     "position": 146,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:40.188503+00:00"
+    },
+    {
+     "position": 147,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:40.321891+00:00"
+    },
+    {
+     "position": 148,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_years",
+      "remedy": "tonic_maud",
+      "condition": "maud_low"
+     },
+     "committed_at": "2026-12-02T05:07:40.497686+00:00"
+    },
+    {
+     "position": 149,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:40.891120+00:00"
+    },
+    {
+     "position": 150,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:41.263855+00:00"
+    },
+    {
+     "position": 151,
+     "kind": "make",
+     "payload": {
+      "recipe": "sleep_tea"
+     },
+     "committed_at": "2026-12-02T05:07:41.608076+00:00"
+    },
+    {
+     "position": 152,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:41.678244+00:00"
+    },
+    {
+     "position": 153,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:41.788352+00:00"
+    },
+    {
+     "position": 154,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:41.936565+00:00"
+    },
+    {
+     "position": 155,
+     "kind": "decline",
+     "payload": {
+      "visit": "abner_years_again"
+     },
+     "committed_at": "2026-12-02T05:07:42.269166+00:00"
+    },
+    {
+     "position": 156,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:42.622802+00:00"
+    },
+    {
+     "position": 157,
+     "kind": "wait",
+     "payload": {
+      "hours": 4
+     },
+     "committed_at": "2026-12-02T05:07:42.886505+00:00"
+    },
+    {
+     "position": 158,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:43.196326+00:00"
+    },
+    {
+     "position": 159,
+     "kind": "make",
+     "payload": {
+      "recipe": "fog_syrup"
+     },
+     "committed_at": "2026-12-02T05:07:43.535916+00:00"
+    },
+    {
+     "position": 160,
+     "kind": "wait",
+     "payload": {
+      "hours": 3
+     },
+     "committed_at": "2026-12-02T05:07:43.616535+00:00"
+    },
+    {
+     "position": 161,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:43.703759+00:00"
+    },
+    {
+     "position": 162,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:44.065246+00:00"
+    },
+    {
+     "position": 163,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:44.136269+00:00"
+    },
+    {
+     "position": 164,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:44.273118+00:00"
+    },
+    {
+     "position": 165,
+     "kind": "wait",
+     "payload": {
+      "hours": 2
+     },
+     "committed_at": "2026-12-02T05:07:44.344393+00:00"
+    },
+    {
+     "position": 166,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:44.406891+00:00"
+    },
+    {
+     "position": 167,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:44.760122+00:00"
+    },
+    {
+     "position": 168,
+     "kind": "serve",
+     "payload": {
+      "visit": "abner_maud_water",
+      "remedy": "let_go_maud",
+      "condition": "abner_ready"
+     },
+     "committed_at": "2026-12-02T05:07:44.935199+00:00"
+    },
+    {
+     "position": 169,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:45.053104+00:00"
+    },
+    {
+     "position": 170,
+     "kind": "next",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:45.162641+00:00"
+    },
+    {
+     "position": 171,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:45.449479+00:00"
+    },
+    {
+     "position": 172,
+     "kind": "end_slot",
+     "payload": {},
+     "committed_at": "2026-12-02T05:07:45.848929+00:00"
+    }
+   ]
+  }
+ ]
+}

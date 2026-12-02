@@ -26,8 +26,7 @@ function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).callings;
 assert.deepEqual(slip, {
   kind: 'call', visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: 'By Wednesday 4 February',
-  price: 'Takes 6 hours · costs 3 years · After this, 3 years spent. There is room for 6 more workings before the '
-    + 'one that takes your last years.', years: 'Sealing it costs 3 years.', held: {}, workable: true,
+  price: 'Takes 6 hours · costs 3 years · After this, 3 years spent.', years: 'Sealing it costs 3 years.', held: {}, workable: true,
 });
 assert.deepEqual(backRoomFrom(called.state).callings, [], 'called: the slip leaves the table');
 assert.equal(called.state.costs.years_spent, 3);

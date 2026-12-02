@@ -1,6 +1,6 @@
 {
- "save_id": 32,
- "commands": 207,
+ "save_id": 41,
+ "commands": 230,
  "day": 240,
  "month": 9,
  "day_of_month": 29,
@@ -186,7 +186,7 @@
   "years_limit": 45,
   "takes_last_years": false,
   "years_after_next": 3,
-  "room_after_next": 6,
+  "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
