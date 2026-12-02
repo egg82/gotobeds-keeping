@@ -1098,6 +1098,11 @@ export interface components {
             /** Ends Slot */
             ends_slot: boolean;
             ends: components["schemas"]["EndSlotPreviewView"] | null;
+            /**
+             * Place
+             * @enum {string}
+             */
+            place: "window" | "stove" | "door" | "shop";
         };
         /** IngredientPageView */
         IngredientPageView: {
@@ -1424,6 +1429,8 @@ export interface components {
             status: "finished" | "open" | "last_chance" | "closed";
             who: components["schemas"]["PersonView"] | null;
             by: components["schemas"]["DayView"] | null;
+            /** Slot */
+            slot: ("morning" | "afternoon" | "night") | null;
         };
         /**
          * RecipeView

@@ -13,17 +13,19 @@ Steer = tuple[int, str, int, tuple[Aim, ...]]
 """One steered run: (seed, name, target day, aims), played with `walks=False`."""
 
 _LIBRARY: list[Library] = []
+_CHECKED: list[bool] = [True]
 """The library the forked workers inherit: set before the pool starts, so nothing but the steers is sent to them."""
 
 
 def _play(steer: Steer) -> Run:
     seed, name, day, aims = steer
-    return play(_LIBRARY[0], seed, name, day, using=steered(aims, walks=False))
+    return play(_LIBRARY[0], seed, name, day, using=steered(aims, walks=False), checked=_CHECKED[0])
 
 
-def play_steered(library: Library, steers: list[Steer], jobs: int = 1) -> list[Run]:
-    """Each steer's run, in order; across `jobs` forked processes when more than one."""
+def play_steered(library: Library, steers: list[Steer], jobs: int = 1, checked: bool = True) -> list[Run]:
+    """Each steer's run, in order; across `jobs` forked processes when more than one. `checked` is `play`'s."""
     _LIBRARY[:] = [library]
+    _CHECKED[:] = [checked]
     if jobs <= 1 or len(steers) < 2:
         return [_play(s) for s in steers]
     with multiprocessing.get_context("fork").Pool(jobs) as pool:

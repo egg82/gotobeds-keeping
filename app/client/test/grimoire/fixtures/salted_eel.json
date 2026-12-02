@@ -531,7 +531,8 @@
    "reach": {
     "status": "open",
     "who": null,
-    "by": null
+    "by": null,
+    "slot": null
    }
   }
  ],

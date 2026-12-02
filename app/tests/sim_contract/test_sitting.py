@@ -51,9 +51,10 @@ LABEL, BACK = "sleep_tea_label", "bryony_back_for_tea"
 
 
 def _day_one(world: World) -> list[list[Violation]]:
-    """What recording each state of day one's guided route (the serve, the label, the make, Bryony's return) finds."""
+    """What recording each state of day one's guided route (the serve with the label straight after it, the make, the
+    label read, Bryony's return in the afternoon) finds."""
     state, showings, found = new_game(1, world), Showings(), list[list[Violation]]()
-    for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), EndSlot(), Make("sleep_tea"), Next()):
+    for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea"), Next(), EndSlot()):
         state = apply(state, command, world)
         found.append(showings.record(state, world))
     return found

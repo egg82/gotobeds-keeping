@@ -56,7 +56,8 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still offered.
+  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still
+  offered. A make that makes nothing (a kept input, such as Wilf's eel under salt) never holds a slot (#360).
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
@@ -126,6 +127,14 @@ It trades an hour for a vignette, so it is as honest as any commitment: when the
 the slot in the same command, and the offer says so before it is sent (`ends_slot`): the page reads "Sit out the
 morning" and opens the end-of-slot sheet with the end-slot preview taken after the hour is spent (`idle.ends`), so what
 ending lets go is shown by the one preview, not a second (design sessions on #112 and #214).
+
+The wait's label says what you do and where: "Watch the street for an hour", "Sit by the stove for an hour", "Stand in
+the doorway for an hour", "Mind the shop for an hour" (owner, on #343; this replaces a label that named no place). Every
+vignette has a `place` (`window`, `stove`, `door` or `shop`), and a vignette that fits none is dropped. The season bag is
+a fixed draw, so the offer carries the place of the vignette the wait will draw (`idle.place`), and the page's label
+keys on that field. "Sit out the morning" stays as worded. A wait never follows a conversation as the only thing
+offered: a visit ends on its exit, and the room's tools stay where the eye goes ("Every visit ends with the visitor
+going").
 
 - **Rejected:** a sit that leaves the slot at 0 hours for the player to end. A button that leaves you at 0 hours to tap
   again is friction with no decision in it.
@@ -231,7 +240,10 @@ something the player does while one beat is at the counter can make an earlier o
 morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352).
+came round again once it went (#352). When the same command also lets the beat at the counter go (handing over a
+remedy ends the scene of its villager waiting for it), the beats it brought come next. So a beat that a command brings
+is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
+when a later beat goes stays behind for the rest of the slot.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
@@ -269,8 +281,9 @@ A solver checks every case: it has few winning answers, no shortcut, and the ans
 player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
-before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) is day one's afternoon,
-placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
+before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
+Bryony's visit that morning, so the mortar is the next thing lit and no wait is offered while Ebba's label is at the
+counter (a wait is offered only with nobody there: "Waiting is a vignette"). It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
@@ -336,6 +349,16 @@ a working whose cases bunch at the ceiling is raised in review.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
+
+## Every visit and case is reached
+
+Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
+the ring, releasing, calling back or forgetting each reply owes) is taken on, in at least one steered run of the
+simulator's `--seeds 0` sweep, or the build fails (owner, 2026-12-01, #318: content added where no player can reach it is
+wasted). The list comes from the content, never a hand list, so a visit added with nothing that reaches it, or waiting
+on a fate entry nobody can write before its day, fails `sim-sweep` naming it; there is no separate too-soon gate. The
+steered runs are the branch, term-band and name runs, so a gated visit is reached through the branch run its `when`
+already gets.
 
 ## Per-patron trust, no global meter
 
@@ -437,11 +460,12 @@ the calendar, earliest deadline first, that would close it by going unserved, wi
 still keeps the way open. That day is read from the same function, with the visit served no earlier than that day, so
 it counts the later beat that needs the result, not only the visit's own due day: on Wat's fourth visit's morning, Kit's
 visit is due on day 250, but handing it over lifts Wat's trust in time only before his second offer of the calling comes
-that same morning, so the page says day 246 (#313). The date is a day, and the chance can end within it, as Wat's
-ends with that morning. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+that same morning, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
+morning, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
+#321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
-open once a day past its date begins with that visit unserved, a way that closes with time alone (no visit's standing,
-trust or asking changed) before that date, and a way that closes through a visit that was not on the calendar the
+open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
+trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
 moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
 the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
@@ -468,19 +492,25 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    ending day, since no working is done after it.
 2. **The shop**: the back room was never opened, so the save has no working.
 3. **Everyone else is all right**: no keeping, calling back or forgetting, and each patron's fate met (ruling on #270:
-   not every real problem, since each of thirteen visits was then a single point of failure). A fate is what the
-   ending's scene shows: Bryony sleeps and tells Tom no herself, Lettice has said what she did, Kit has been asked what he
-   wants, Maud is cross with Abner about the gate. It is read from results, as `fates` on the ending's row (a `when` on
-   one beat for each visit that can meet it, any one of which counts), so a later visit makes up a missed one, and a
-   releasing counts by its case's outcome. Every patron has at least two such visits, which a test on the shipped content
-   holds. That row is the one place a fate is defined, and every ending reads it the same way (ruling on #287): a scene
-   that says a patron's fate was met keys on it with a `when` on `fate` (`{"fate": "bryony", "is": ["met"]}`), never on
-   the visits, so a fate met by any of its visits reads as met everywhere and a new route is one line on the row; a test
-   refuses two scenes with the same lines that differ only in which of a fate's visits they read. Bryony's day-54 news
-   that she called the wedding off and her Spread thin wedding read her fate so. Kit's and Maud's clauses in
-   the other endings read something else, whether their keeping was released: telling Wat what Kit wants leaves Kit
-   kept, so those endings show him still nine; and the angelica draught comes only after Maud's grey hair was let out,
-   and the endings' clauses for that already show her cross with Abner about the gate. No other ending reads Lettice's fate.
+   not every real problem, since each of thirteen visits was then a single point of failure). **A fate is the patron
+   letting go, which is exactly their name written on Ebba's list** (design ruling on #270 and #287, 2026-12-01, which
+   replaced "the fate the scene shows"): any of that patron's letting-go entries meets it ("A name on Ebba's list is
+   written once, and the water mark moves"), so the ending, whose last scene writes the shopkeeper's line once all four
+   names are written, always ends with it. The bible defines the ending as "for once nobody in Mardle is holding on too
+   hard, you included". Each `fates` entry on the ending's row names a patron and, in `not_by`, any of their entries that
+   writes the name for every other reader without meeting this ending; the row copies no visit, since each entry's
+   `learned` is what can meet it. Wat's fate is Kit released and growing (`kit_grows`) only (amendment, 2026-12-01): the
+   bible's scene is "Kit has new boots and has been asked what he wants", and an ending warm for everyone else cannot
+   have Kit dead, so the easy end is his `not_by`. Being asked is not letting go: `wat_told`, `wat_kit_supper` and the
+   angelica draught are steps toward a fate and meet none. The absolute rules are unchanged. One reading answers it
+   (`engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
+   content checks all go through it, and a scene keys on a fate with a `when` on `fate` naming the entries it reads
+   (`{"fate": "abner", "is": ["list_abner_water"]}`), which holds once one of them is written; `"unmet"` holds while
+   none is. A test refuses two scenes with the same lines that differ only in which of a fate's entries they read.
+   Bryony's Spread thin wedding called off and Tom's forgetting read her fate by the two entries her day-54 news writes,
+   so they mean "she told Tom no herself" and never Gran's release. The day-54 news is two scenes, one per visit that
+   tells her (`bryony_called_it_off`, `bryony_called_it_off_late`), since each writes its own entry. Kit's and Maud's
+   clauses in the other endings read whether their keeping was released.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
@@ -639,7 +669,7 @@ sleep version opens on the shape seen from the counter at four in the morning, t
 almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
 every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
 #109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
-herself (her fate, met by either visit, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+herself (her fate read by the entries her day-54 news writes, so by either visit) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
 wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
 keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Kept at seventeen
 (`bryony_asks_seventeen` standing `bryony_kept`), she is a year older by the parish book with the face she had at the May
@@ -654,15 +684,14 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
 for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
-about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
-visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
-Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
-(`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
-Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
-holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
-on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
-told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
-that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate, or, walked to the water,
+Abner slept till it was light. Each clause reads the entry on Ebba's list that met the fate (a `when` on `fate`), so its
+lines hold whichever route came: Bryony's by her day-54 news after `bryony_tom_cough` (`bryony_told`) or the second
+chance eight days before the wedding, `bryony_tom_again` (`bryony_told_again`); Lettice's by the coat burning, at
+`lettice_coat` or, when she said what she did at `lettice_coat_held`, at her next beat (`lettice_coat_burns_late`, on
+day 31); Wat's by Kit released at `wat_kit_grow` or its make-up `wat_kit_again`; Maud's by `abner_maud_changing`
+(`maud_changing`) or `abner_maud_water` (`abner_let_go`), each with its own clause. Gran's release and letting the
+cottage go have no clause: each waits on a visit whose every reply is a keeping, which rules the ending out. Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
 church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
 the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
@@ -831,8 +860,10 @@ chance back, so none of these numbers rests on a decline.
   Abner's visits is let go.
 - **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
   for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
-  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem and is worth
-  what a real problem usually is, 2. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
+  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem, so **it is worth
+  what the visit it makes up for is worth** (ruling on #310): Bryony's two are worth 4, as her sleep tea and her told no
+  are, Wat's release of Kit again 3, the rest 2. It cannot be earned twice, since it comes only when the original was
+  missed. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
   visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
   Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
   after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
@@ -898,10 +929,10 @@ rulings on #94, 2026-12-01):
 - Abner: he walks Maud down to the water (`abner_maud_water`), or her keeping is released whole and she keeps changing
   (`abner_maud_changing`).
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
-  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, keyed on her fate, so after Bryony
-  2's real-problem result or the second chance on day 46). That last covers the hardest route, which has no keeping in it.
-- Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
-  or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
+  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off` after Bryony 2's real-problem
+  result, `bryony_called_it_off_late` after the second chance on day 46, each writing its own entry). That last covers the hardest route, which has no keeping in it.
+- Wat: Kit's keeping released whole at his third visit or its make-up on the fair's morning, once Kit is asked and
+  says yes (`wat_kit_grow`, `kit_grows`), or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).
 - The shopkeeper's line: only Everyone else is all right writes it, on the morning the causeway is empty, an entry about
   `{"list": "you"}` written in the save's own name once that morning's causeway scene is seen with all four names
@@ -1325,6 +1356,46 @@ until #349 takes the wait out of the visit.
 - **Rejected:** checking labels by matching words on screen. The gate reads the id the code put there; the words are
   checked only against the vocabulary's own label for that id.
 
+## Every visit ends with the visitor going
+
+A visit never ends with the visitor vanishing and the empty counter in their place (owner, on #343). Whichever way it
+ends while the visitor is in the shop, the last thing on screen is their last word, then their exit: one line showing
+them go, then the door's sound as they go, then the counter settles on "No one is at the counter", which is the resting
+state after an exit and never instead of one. The exit is content keyed on how the visit ended, the visit's `leaves`:
+`served` (a serve that concludes it, or a hand-over), `owed` (a counter remedy they will come back for), `promised` (night
+work), `left` (let go, by "Not now" or by ending the slot over them), `declined` or `traded`. An exit for an ending that
+leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
+day it is promised by. The server picks it from the save's result and ledger, never from
+words, and says it after the path's own lines whenever a command takes the visitor off the counter
+(`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it. A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
+the page never reads "she is back on the step" after she has gone. A visit whose villager stays on into a scene (Wilf,
+traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
+`leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
+
+A visit with no exit of its own for an ending says one of the shared exits for it (`content/data/counter/exits.json`), in the
+shop's voice. Its spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
+written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
+neighbouring visits differ and the same visit always says the same one: over a sim year no shared exit is said more
+than about six times. The content check holds the rule (`content/exits/checks.py`): every ending but a trade has a
+shared exit, a visit's own exits are for endings it can reach, every trade has an exit of its own or a scene after it
+that carries one, and every exit line has the door's cue.
+
+The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
+line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
+
+Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
+Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
+telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
+coming back for it once it is made. Then she goes. A reply's `promised` is a list for this.
+
+- **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
+  one: a visit is seen once, on one path, so its exit is never read twice.
+- **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
+  year; two or three per ending, picked by the visit, keep any one to a handful.
+- **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
+
 ## A releasing is paid in the morning it sleeps through
 
 A releasing (unthreading a keeping) takes the whole night, like a threading, and costs the next morning: the
@@ -1426,15 +1497,22 @@ second offer's once it has a result, so what waits on the first (Wat's way, whos
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
 teaching skips both, and Ivy's ring and Amos's bell with them (below): regulars lose nothing. A declined late offer is echoed by Josiah on day 276.
-The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
-steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
+The simulator's branch check steers the second offer from a first one left, and from one unmet by holding Wat's trust
+short of close on day 150 (`trust.short_aims`); either run takes the second offer, so its calling back is taken on too.
 
 Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
 `second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
 does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
 has a result `stands` reads Abner 3 as it, so Maud's later visits read the make-up; left or turned down, her years stand
 `left` or `declined` and she goes back to the water. Everyone else is all right does not ask for her years: Abner's
-fate there is met by her dropsy or her changing (#285). The simulator's branch runs steer a second chance `left` so a
+fate there is met by her changing or by the water (#310).
+
+Wat 3's release of Kit is offered again the same way (#310): `wat_kit_again`, an ask visit on the May fair's morning
+(day 89, the first played day after Wat 3 falls due), after Kit has run past in last year's boots. It comes while Wat 3
+stands lapsed or answered with the tonic or the nerves draught, never after a refusal, and re-offers asking Kit and
+releasing him whole, so Wat's fate in Everyone else is all right has a second visit. It is worth 3, what Wat 3's release
+is worth, as every make-up is worth its original. Left, Wat 3 stands `left` and Kit coughs by Michaelmas as before; turned down, Wat says so on day 120
+(`echo_wat_kit_again`); served, he answers what he paid that day. The simulator's branch runs steer a second chance `left` so a
 first missed stands missed.
 
 - **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
@@ -1556,9 +1634,9 @@ and no ending reads any of them. Herbs climb slowly toward the ceiling, one more
 Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
 design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. He comes after either route
 where Bryony tells him no herself, her answer to his cough on day 4 or to the second chance on day 46, and never after
-she married him. A `when` lists conditions that must all hold, so his waits on the one beat both routes reach: her
-day-54 scene saying she called the wedding off (`bryony_called_it_off`), which keys on her fate, and her fate is exactly
-those two results. Gran's release and letting the cottage go are not part of it, so they never bring him. Hob is the
+she married him. His `when` reads her fate by the two entries her day-54 news writes, one per route
+(`{"fate": "bryony", "is": ["list_bryony_tom", "list_bryony_tom_late"]}`), which holds once either is written. Gran's
+release and letting the cottage go meet her fate too, but write other entries, so they never bring him. Hob is the
 only holder of Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules,
 "It holds only while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released`
 records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read
@@ -1576,8 +1654,9 @@ load). The chestnut bottle never counts, since its horse chestnuts come only as 
 recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
 only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
 only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
-days). The simulator counts the same recipes (`recipes_offered`): its branch check plays a run to each outcome they pay
-for and names the others not checked, and the forgetting tests reach those from seeded states. The diligent player takes
+days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
+herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
+bottle before the burn (`sim/branches/memories.py`), so every outcome is steered. The diligent player takes
 a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
 
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
@@ -1817,6 +1896,24 @@ README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 
+## One start press, and motion that comes to rest
+
+A new game has one start press: "Open the shop" on the front page (the owner's direction, 2026-12-01, via the design
+session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
+rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
+player signs.
+The fog covers the title moment on the front page only. Behind the opening's book and lines it stands still, and nothing
+there changes from line to line.
+Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
+and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
+`app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
+layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
+and the name then shows clear at once.
+
+- **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
+  its drop shadow as a second button.
+- **Rejected:** fog that drifts forever. Even moved by `transform` alone, a full-width layer is composited every frame.
+
 ## Sound is presentation
 
 The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
@@ -1856,6 +1953,11 @@ it is true in every state it can fire in.
 
 - **Rejected:** runtime generation. It would bring prompts, rates, fallbacks and a cost budget into a game whose
   lines can all be known in advance.
+
+A line never states an hour, a day or a count that a data field owns (owner, on #343): the recipe label said "steeped
+for an hour" while the card said two, because a recipe's hours fall with each making. Where a line truly needs such a
+figure, its data carries a placeholder field filled from the same function the card uses (no line needs one yet). Lines are
+read for this by a writer, never checked by a pattern over words ("two pats of butter" is not a number to fill).
 
 ## Lines carry the scene in full sentences, and every name is introduced
 

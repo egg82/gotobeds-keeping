@@ -33,7 +33,7 @@ def content_data(played: Sequence[tuple[int, dict[str, list[str]]]], tea: int = 
     for visit in d["visits"]:
         if visit["kind"] == "diagnosis" and visit["case"] == "case_a" and "due_in_days" in visit:
             visit["on_outcome"] = {
-                "cured_a": {"meets": "real_problem", "line": "l_out", "hands_over": "tea", "promised": "l_promise"},
+                "cured_a": {"meets": "real_problem", "line": "l_out", "hands_over": "tea", "promised": ["l_promise"]},
                 "worse_a": {"meets": "neither", "line": "l_out", "hands_over": "brine"},
                 "slept_a": {"meets": "request", "line": "l_out"},
             }

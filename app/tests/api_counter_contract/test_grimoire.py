@@ -58,7 +58,7 @@ def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_b
     assert way["pieces"][0]["hand"] == "ebba" and way["pieces"][0]["text"]
     assert all(p["text"] is None and p["written"] is None for p in way["pieces"][1:])  # blanks: words never sent ahead
     assert way["pieces"][-1]["finishes"]
-    assert way["reach"] == {"status": "open", "who": None, "by": None}  # Tom's cough or Gran's keeping can make it up
+    assert way["reach"] == {"status": "open", "who": None, "by": None, "slot": None}  # Tom's cough or Gran's keeping can make it up
     sheet = book["blank_list"]  # Ebba's list lies among her notes, unpinned, every line blank, whose never said
     assert sheet["pinned"] is False and len(sheet["lines"]) == 5
     assert [(x["name"], x["written"], x["yours"]) for x in sheet["lines"]] == [(None, None, False)] * 4 + [(None, None, True)]

@@ -90,13 +90,13 @@ function offerButton(doc: Document, o: Offer, className: string): HTMLButtonElem
   return actionButton(doc, o.action, o.fill, o.lit === true ? `${className} target` : className, (b) => o.open(b));
 }
 
-/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`). The label names no
- * place, since the vignette may be at the window or the stove. When the hours are the slot's last, sitting them ends the
- * slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
+/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`), labelled with what you do
+ * and where, keyed on the place the API names: "Sit by the stove for an hour". When the hours are the slot's last, sitting
+ * them ends the slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
 export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void): Spec | Offer {
-  const { hours } = idle;
+  const { hours, place } = idle;
   if (idle.ends_slot) return offer('sit_out', { slot: slotLabel }, sitOut);
-  return spec('sit', { hours }, 'wait', { hours });
+  return spec('sit', { hours, place }, 'wait', { hours });
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty

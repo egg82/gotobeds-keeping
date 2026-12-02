@@ -1,7 +1,7 @@
 """The trust sources behind "Serving both patrons at their best" (docs/decisions.md): Bryony's two early real problems
 and Wat's Kit release and easy end are worth more than a real problem usually is, and each of Bryony's and Wat's early
 visits that can be missed has a later visit that comes only when it was missed, never after a decline, and whose real
-problem is worth what a real problem usually is. Each test starts
+problem is worth what the visit it makes up for is worth. Each test starts
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
@@ -49,11 +49,30 @@ def test_a_second_chance_comes_only_when_the_visit_it_makes_up_for_was_missed(
     ("wat_almswoman_chest", "wat", "fetch_nephew", "wat_fetches_nephew"),
     ("wat_kit_supper", "wat", "tell_kit_again", "wat_told_again"),
 ])
-def test_the_real_problem_of_a_second_chance_is_met_at_the_counter_and_earns_what_a_real_problem_does(
+def test_the_real_problem_of_a_second_chance_is_met_at_the_counter_and_earns_what_its_original_does(
         visit: str, villager: str, remedy: str, outcome: str) -> None:
-    results = ((next(m for v, _, m, _, _ in SECOND_CHANCES if v == visit), "none"),)
-    state = serve(morning(DAYS[visit], results=results), visit, remedy)
-    assert dict(state.results)[visit] == outcome and trust(state, villager) == 2
+    missed, served = next((m, s) for v, _, m, _, s in SECOND_CHANCES if v == visit)
+    state = serve(morning(DAYS[visit], results=((missed, "none"),)), visit, remedy)
+    assert dict(state.results)[visit] == outcome and trust(state, villager) == worth(missed, served)
+
+
+def worth(visit: str, outcome: str) -> int:
+    return VISITS[visit].on_outcome[outcome].trust or 2
+
+
+@pytest.mark.parametrize(("make_up", "met", "original", "released"), [
+    ("bryony_friend_awake", "bryony_told_sleep", "bryony_gran_tired", "bryony_sleep_tea"),
+    ("bryony_tom_again", "bryony_told_again", "bryony_tom_cough", "bryony_told"),
+    ("wat_almswoman_chest", "wat_fetches_nephew", "wat_sedge_rings", "alms_release"),
+    ("wat_kit_supper", "wat_told_again", "wat_kit_renewal", "wat_told"),
+    ("wat_kit_again", "wat_kit_again", "wat_kit_grow", "wat_release_kit"),
+    ("abner_years_again", "abner_years_again", "abner_maud_years", "abner_release_years"),
+    ("lettice_coat_held", "coat_held", "lettice_dream", "lettice_confessed"),
+])
+def test_a_make_up_is_worth_what_the_visit_it_makes_up_for_is_worth(
+        make_up: str, met: str, original: str, released: str) -> None:
+    assert VISITS[make_up].on_outcome[met].meets == VISITS[original].on_outcome[released].meets == "real_problem"
+    assert worth(make_up, met) == worth(original, released)
 
 
 def test_bryonys_told_no_is_worth_four() -> None:

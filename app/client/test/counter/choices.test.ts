@@ -98,10 +98,17 @@ assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1
 // Sitting in the front room: offered only with nobody at the counter, by the hours the API names, and what it says
 // comes back as the shop's own line, read like any reply. The slot's last hour says it sits the slot out.
 const idle = counterFrom((emptyCounter as CommandResult).state);
-assert.deepEqual(idle.idle, { hours: 1, ends_slot: false, ends: null });
+assert.deepEqual({ ...idle.idle, place: null }, { hours: 1, ends_slot: false, ends: null, place: null });
 const sitOut = (): void => {};
+const SAYS = { window: 'Watch the street for an hour', stove: 'Sit by the stove for an hour', door: 'Stand in the doorway for an hour',
+  shop: 'Mind the shop for an hour' } as const;
+const place = idle.idle!.place;
 assert.deepEqual(idleSpec(idle.idle!, idle.slot.label, sitOut),
-  { action: 'sit', fill: { hours: 1 }, label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
+  { action: 'sit', fill: { hours: 1, place }, label: SAYS[place], command: { kind: 'wait', payload: { hours: 1 } } },
+  'the label says what you do and where, from the place the API names');
+for (const p of ['window', 'stove', 'door', 'shop'] as const) {
+  assert.equal((idleSpec({ ...idle.idle!, place: p }, idle.slot.label, sitOut) as { label: string }).label, SAYS[p]);
+}
 const last = counterFrom((idleLastHour as CommandResult).state);
 assert.equal(last.slot.hoursLeft, 1);
 assert.equal(last.idle?.ends_slot, true);

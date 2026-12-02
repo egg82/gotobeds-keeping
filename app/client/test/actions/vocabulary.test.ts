@@ -60,6 +60,6 @@ assert.equal(overloaded({ ...table, passed_on: { label: () => 'Go on', outcome: 
 assert.equal(labelOf('let_go', { who: 'Wilf' }), 'Let Wilf go');
 assert.equal(labelOf('hand_over', { remedy: 'Sleep tea' }), 'Hand over the sleep tea');
 assert.equal(labelOf('wait_offer', { event: 'The carter', day: 'Tuesday 3 February' }), 'Wait for the carter: Tuesday 3 February');
-assert.equal(labelOf('sit', { hours: 1 }), 'Sit an hour');
-assert.equal(labelOf('sit', { hours: 3 }), 'Sit 3 hours');
+assert.equal(labelOf('sit', { hours: 1, place: 'stove' }), 'Sit by the stove for an hour');
+assert.equal(labelOf('sit', { hours: 3, place: 'window' }), 'Watch the street for 3 hours');
 assert.equal(labelOf('end_slot', { slot: 'Morning' }), 'End morning');

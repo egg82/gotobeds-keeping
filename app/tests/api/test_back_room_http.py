@@ -17,8 +17,7 @@ VISIT = "wat_kit_renewal"
 
 def at_wat(make_client: Maker) -> Save:
     save = Save(make_client)
-    while save.state()["counter"] is None or save.state()["counter"]["beat"] != VISIT:
-        assert save.send("end_slot").status_code == 200
+    seed(save, lambda s: None if engine.counter(s, WORLD) == VISIT else engine.EndSlot())
     return save
 
 

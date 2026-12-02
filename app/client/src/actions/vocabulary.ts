@@ -1,6 +1,7 @@
 // Every player action, once: what it is called, what it does (its outcome) and where it sits (its region). Screens
 // refer to an action by id and never write their own button text (docs/decisions.md, "One action, one word, one
 // place"); `render/actions.mjs` holds every drawn control to this table.
+import type { IdleView } from '../api';
 import { el, inert, type Child } from '../counter/dom';
 
 /** What the player sees happen. `goes` leaves the current view and changes nothing (a sheet's Close, a working's way back,
@@ -32,6 +33,13 @@ export function waitLabel(name: string): string {
   return `Wait for ${name.replace(/^The /, 'the ')}`;
 }
 
+/** What a wait does, by the place of the vignette it will draw (`idle.place`): an hour spent there. */
+const SIT_AT: Record<IdleView['place'], string> = {
+  window: 'Watch the street', stove: 'Sit by the stove', door: 'Stand in the doorway', shop: 'Mind the shop',
+};
+const sitLabel = (f: Fill): string =>
+  `${SIT_AT[f['place'] as IdleView['place']]} for ${f['hours'] === 1 ? 'an hour' : `${String(f['hours'])} hours`}`;
+
 const fixed = (text: string) => (): string => text;
 const named = (f: Fill): string => String(f['name']);
 const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
@@ -52,7 +60,7 @@ export const ACTIONS = {
   ask_term: { label: named, outcome: 'commits', region: 'choices', content: true },
   wait_offer: { label: (f) => `${waitLabel(String(f['event']))}: ${String(f['day'])}`,
     outcome: 'spends_time', also: 'visitor_leaves', region: 'choices' },
-  sit: { label: (f) => (f['hours'] === 1 ? 'Sit an hour' : `Sit ${String(f['hours'])} hours`), outcome: 'spends_time', region: 'choices' },
+  sit: { label: sitLabel, outcome: 'spends_time', region: 'choices' },
   sit_out: { label: (f) => `Sit out the ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'choices' },
 
   note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },

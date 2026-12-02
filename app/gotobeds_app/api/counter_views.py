@@ -9,6 +9,7 @@ from .day_views import DayView, day_view
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
+from .views.exits import exit_of
 from .views.terms import TermView, offered_terms, taken_term
 
 
@@ -221,11 +222,10 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:
-    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` line."""
+    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` lines."""
     if visit.kind == "ask":
         return next(p.lines for p in visit.picks if p.outcome == outcome)
-    promised = visit.on_outcome[outcome].promised
-    return () if promised is None else (promised,)
+    return visit.on_outcome[outcome].promised
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
@@ -253,10 +253,19 @@ def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
+    """What `_said` gives, then the line showing a visitor go when the command sees one out (`views/exits.py`), so a visit ends
+    on its exit and the door, never on the empty counter (docs/decisions.md, "Every visit ends with the visitor going")."""
+    said, meets = _said(before, after, command, world)
+    leaves = exit_of(before, after, command, world)
+    return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
+
+
+def _said(before: engine.State, after: engine.State, command: engine.Command,
+          world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
     the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `serve` that leaves
-    the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
+    the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a front-room `wait` says the vignette it drew (`engine.vignette`); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
@@ -285,5 +294,5 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
         reply = visit.on_outcome[concluded]
         return [line_view(world.content, reply.line, after)], reply.meets
     owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
-    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
-    return ([line_view(world.content, promised, after)] if promised is not None else []), None
+    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else ()
+    return [line_view(world.content, x, after) for x in promised], None

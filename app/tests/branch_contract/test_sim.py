@@ -9,7 +9,8 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, unaffordable, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.memories import memory_aims
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -98,7 +99,7 @@ def test_the_per_pr_sweep_keeps_one_branch_per_class_and_one_decline():
 
 @pytest.mark.parametrize(("beat", "state"), _per_pr())
 def test_every_shipped_branch_comes_with_nothing_broken(beat: str, state: str):
-    branches = check_branches(library(), frozenset({beat}), frozenset({state}))
+    branches = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
     assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())]
 
 
@@ -124,7 +125,7 @@ def _after_bryony() -> int:
 def test_each_ending_of_an_ask_can_be_steered_to(state: str):
     after = _after_bryony()
     scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
-    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}))
+    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}), checked=False)
     assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
 
 
@@ -142,7 +143,7 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
 def test_each_band_of_a_patron_can_be_steered_to(band: str):
     after = _after_bryony()
     scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", When(None, (band,), trust="bryony"))
-    [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}))
+    [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}), checked=False)
     assert (branch.state, branch.came, branch.failures) == (band, True, ())
 
 
@@ -173,16 +174,20 @@ def test_the_chain_of_aims_goes_up_every_beat_a_when_names_not_only_the_first():
     assert told["bryony_called_it_off"] == "seen" and told["bryony_tom_cough"] == "bryony_told", "a fate up the chain is steered"
 
 
-def test_a_steered_run_pays_a_forgettings_memories_only_in_recipes_offered_on_no_patrons_route():
+def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_first():
+    """A lost wish burns one herb more than the recipes offered on no patron's route pay for by then: the run takes Wat's
+    horse chestnuts, on his last visit before the ask, for the chestnut bottle."""
     lib = library()
     world = lib.world()
     def cond(beat: str, state: str) -> When:
         return next(c for s in world.content.scenes if s.id == beat and s.when for c in s.when.conditions if state in c.states)
-    found = {(b, s, d): unaffordable(lib, world, cond(b, s), s, d) for b, s, d in (
+    found = {s: memory_aims(lib, world, cond(b, s), s, d) for b, s, d in (
         ("wilf_forgot_kept", "wilf_eel_kept", 89), ("wilf_forgot_lost", "wilf_eel_lost", 89),
         ("tom_forgot_kept", "tom_summer_kept", 215), ("tom_forgot_lost", "tom_summer_lost", 215),
         ("hob_forgot_kept", "hob_pup_kept", 276), ("hob_forgot_lost", "hob_pup_lost", 276))}
-    assert [k[1] for k, v in found.items() if v] == ["wilf_eel_lost", "tom_summer_lost", "hob_pup_lost"]
+    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"),),
+                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"),),
+                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"),)}
 
 
 def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():

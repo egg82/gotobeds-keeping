@@ -7,6 +7,7 @@ from typing import Any
 
 from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Scene, Slot, State, Visit, World, calendar_from_data,
                                  endings_from_data, grimoire_from_data, villager_from_data)
+from gotobeds_app.engine.standing.known import write
 
 PATRONS = ("a", "b", "c", "d")
 DAY = 10
@@ -17,8 +18,7 @@ _BARE: list[dict[str, Any]] = [
     {"id": "shop", "kind": "shop", "patrons": [], "figures": [], "source": "draft"},
     {"id": "thin", "kind": "spread_thin", "patrons": [], "figures": [], "source": "draft"},
     {"id": "all_right", "kind": "everyone_else", "patrons": [], "figures": [], "source": "draft",
-     "fates": [{"patron": "a", "met": [{"beat": "a_ill", "is": ["cured", "let_out"]}]},
-               {"patron": "b", "met": [{"beat": "r_gran", "is": ["gran_free"]}]}]},
+     "fates": [{"patron": "a", "not_by": ["a_list_asked"]}, {"patron": "b"}]},
 ]
 ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [{**e, "card": "card"} for e in _BARE]}
 """Every ending carries the card `card`, which the world's content has as a scene; `BARE` is the same without it."""
@@ -31,7 +31,16 @@ def _entry(p: str, piece: str, finishes: bool = False) -> dict[str, object]:
     return {**out, "finishes": True} if finishes else out
 
 
-GRIMOIRE = {"tags": [], "entries": [e for p in PATRONS for e in (_entry(p, "start"), _entry(p, "end", True))]}
+def _name(id: str, patron: str, beat: str, result: str) -> dict[str, object]:
+    return {"id": id, "about": {"list": patron}, "hand": "mine", "kind": "fact", "text": patron,
+            "learned": {"beat": beat, "is": [result]}, "source": "draft"}
+
+
+NAMES = [_name("a_list_cured", "a", "a_ill", "cured"), _name("a_list_freed", "a", "a_ill", "let_out"),
+         _name("a_list_asked", "a", "a_ill", "asked"), _name("b_list", "b", "r_gran", "gran_free")]
+"""The names on Ebba's list: `a`'s by `a_ill` cured or released, or asked (which the fate leaves out), `b`'s by the
+regular's visit credited to `b`."""
+GRIMOIRE = {"tags": [], "entries": [*(e for p in PATRONS for e in (_entry(p, "start"), _entry(p, "end", True))), *NAMES]}
 
 
 def _reply(meets: str, releases: str | None = None, credits: str | None = None) -> Reply:
@@ -79,6 +88,11 @@ def on(day: int = DAY, trust: dict[str, int] | None = None, finished: dict[str, 
     """A state on `day`: `trust` per patron, each way in `finished` finished on that day, each in `started` with its
     first piece written, one working of each kind in `workings` (night 1), `slept` mornings slept through."""
     learned = (*((f"{p}_start", 1) for p in started), *((f"{p}_end", d) for p, d in (finished or {}).items()))
-    return State(seed=0, day=day, slot=Slot.MORNING, hours_left=4, turn=0, trust=tuple(sorted((trust or {}).items())),
-                 learned=learned, workings=tuple((1, k) for k in workings), slept=tuple(range(2, 2 + slept)),
-                 results=results)
+    return written(State(seed=0, day=day, slot=Slot.MORNING, hours_left=4, turn=0,
+                         trust=tuple(sorted((trust or {}).items())), learned=learned,
+                         workings=tuple((1, k) for k in workings), slept=tuple(range(2, 2 + slept)), results=results))
+
+
+def written(state: State) -> State:
+    """`state` with each entry its results make true written, as the engine writes them after a command."""
+    return write(state, world())

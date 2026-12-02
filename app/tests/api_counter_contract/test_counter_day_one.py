@@ -1,4 +1,4 @@
-"""Day one's counter: Bryony's guided diagnosis in the morning, Ebba's label in the afternoon, Wilf's trade and the
+"""Day one's counter: Bryony's guided diagnosis in the morning and Ebba's label straight after it, Wilf's trade and the
 empty salt jar at night."""
 from typing import Any
 
@@ -38,9 +38,10 @@ def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_c
 
 
 def night(make_client: Maker) -> Play:
-    """A save at day one's night: Bryony served a tonic (nothing owed), the afternoon let go."""
+    """A save at day one's night: Bryony served a tonic (nothing owed), the label and the afternoon let go."""
     play = start(make_client)
     play.send("serve", SERVE)
+    play.send("next")
     play.send("end_slot")
     play.send("end_slot")
     return play
@@ -75,24 +76,25 @@ def test_trading_with_wilf_brings_the_empty_salt_jar_and_offers_the_wait_for_the
     assert play.state().json() == traded
 
 
-def test_serving_bryony_empties_the_morning_counter(make_client: Maker):
+def test_once_bryony_goes_ebbas_label_is_at_the_counter_guiding_the_making_and_no_wait_is_offered(make_client: Maker):
     play = start(make_client)
-    assert play.send("serve", SERVE).json()["state"]["counter"] is None
+    state = play.send("serve", SERVE).json()["state"]
+    assert (state["slot"], state["counter"]["beat"], state["counter"]["kind"]) == ("morning", "sleep_tea_label", "scene")
+    assert (state["counter"]["who"], state["counter"]["guides_make"]) == ([], "sleep_tea")
+    assert [r["id"] for r in state["recipes"]] == ["sleep_tea"] and state["idle"] is None
 
 
 def test_the_counter_in_a_command_result_is_the_one_the_state_route_gives(make_client: Maker):
     play = start(make_client)
-    for kind, payload in [("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"})]:
+    for kind, payload in [("next", {}), ("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"})]:
         assert play.send(kind, payload).json()["state"] == play.state().json()
 
 
-def test_ending_the_morning_brings_the_afternoon_and_ebbas_label_which_guides_the_making(make_client: Maker):
+def test_ending_the_morning_over_her_and_the_label_brings_an_afternoon_with_no_one_back_for_tea(make_client: Maker):
     play = start(make_client)
     play.send("end_slot")
     state = play.state().json()
-    assert (state["slot"], state["counter"]["beat"], state["counter"]["kind"]) == ("afternoon", "sleep_tea_label", "scene")
-    assert (state["counter"]["who"], state["counter"]["guides_make"]) == ([], "sleep_tea")
-    assert [r["id"] for r in state["recipes"]] == ["sleep_tea"]
+    assert (state["day"], state["slot"], state["counter"]) == (1, "afternoon", None)
 
 
 def test_the_guided_route_shows_no_line_twice(make_client: Maker):
@@ -110,8 +112,8 @@ def test_the_guided_route_shows_no_line_twice(make_client: Maker):
         at = beat
 
     take([], play.state().json())
-    for kind, payload in [("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}), ("end_slot", {}),
-                          ("make", {"recipe": "sleep_tea"}), ("next", {}), ("hand_over", {"visit": CASE})]:
+    for kind, payload in [("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}),
+                          ("make", {"recipe": "sleep_tea"}), ("next", {}), ("end_slot", {}), ("hand_over", {"visit": CASE})]:
         sent = play.send(kind, payload).json()
         take(sent["said"], sent["state"])
     assert {"sleep_tea_label", "bryony_back_on_step", "bryony_takes_sleep_tea"} <= set(read)

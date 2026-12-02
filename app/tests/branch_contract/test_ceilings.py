@@ -1,7 +1,8 @@
 """Serving both patrons of a mix for the most trust reaches the mix, and a miss leaves it reachable (docs/decisions.md,
 "Serving both patrons at their best"): each mix has a best-play route on file, the floor plays it, and a mix whose two
 patrons served for the most trust fall outside the three-quarters rule is a failure of the floor. The misses (each visit
-of the pair let go in turn) are the nightly floor's; here each test plays one route."""
+of the pair let go in turn) are the nightly floor's; here each test plays one route, unchecked: the floor (the
+`sim-floor` job) plays every route and every let-go run with every invariant checked."""
 from dataclasses import replace
 
 import pytest
@@ -32,7 +33,7 @@ def test_every_mix_has_a_best_play_route_and_nothing_else_does():
 
 @pytest.mark.parametrize("mix", MIXES)
 def test_serving_both_patrons_for_the_most_trust_reaches_the_mix(mix: str):
-    assert check_best_play(shipped(), only=frozenset({mix})) == []
+    assert check_best_play(shipped(), only=frozenset({mix}), checked=False) == []
 
 
 @pytest.mark.parametrize("mix,top,second", [("the_broker", "abner", "wat"), ("led_home", "lettice", "bryony")])
@@ -40,7 +41,7 @@ def test_the_patrons_at_best_play_stand_inside_three_quarters(mix: str, top: str
     lib = shipped()
     route = best_play(lib.world(), load_routes(lib.world()), mix)
     assert route is not None
-    run = play(lib, 1, route.name, ENDING_DAY, using=route_player(route))
+    run = play(lib, 1, route.name, ENDING_DAY, using=route_player(route), checked=False)
     assert 4 * trust(run.state, second) >= 3 * trust(run.state, top) > 0
 
 
@@ -56,7 +57,7 @@ def _ending_moved_up(library: Library, weights: bool) -> Library:
 def test_the_check_goes_red_when_the_trust_is_put_back(weights: bool):
     """Without the weights on Bryony's real-problem replies her best play is 4 against Lettice's 8. Played to an ending
     day moved up to when both ways are finished, the weights kept reach Led home, so the strip alone turns it red."""
-    failures = check_best_play(_ending_moved_up(shipped(), weights), only=frozenset({"led_home"}))
+    failures = check_best_play(_ending_moved_up(shipped(), weights), only=frozenset({"led_home"}), checked=False)
     assert [f.violation.detail.split(" is not reached")[0] for f in failures] == ([] if weights else ["led_home"])
 
 
@@ -66,5 +67,6 @@ def test_letting_a_visit_go_still_reaches_the_mix_when_a_later_visit_makes_it_up
     route = best_play(w, load_routes(w), "led_home")
     assert route is not None
     kinds = {v.id: v.kind for v in w.content.visits}
-    run = play(lib, 1, "miss", ENDING_DAY, using=route_player(missing(route, "bryony_gran_tired", kinds["bryony_gran_tired"])))
-    assert run.failures == () and run.state.ending is not None and run.state.ending.id == "led_home"
+    run = play(lib, 1, "miss", ENDING_DAY, using=route_player(missing(route, "bryony_gran_tired", kinds["bryony_gran_tired"])),
+               checked=False)
+    assert run.state.ending is not None and run.state.ending.id == "led_home"

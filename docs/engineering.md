@@ -134,6 +134,13 @@ the shipped content once, through `gotobeds_app.services.shipped()`; a test call
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
 representative of each class and nightly for all ("Simulator").
 
+**Keep each test under about 0.5 s locally** (`pytest -n 6 --durations=40`): CI runs about four times slower against the
+4 s ceiling. A test that reads a played run's state (a route's end, a branch's reach, a walk to snapshot) plays it with
+`play(..., checked=False)`, since the invariants of those runs are the sweep's, the route floor's and the seeded runs'
+(`sim-sweep`, `sim-floor`, `test_shipped.py`); the seeded runs are checked a window of days to a test, and replayed in one
+more. Reach a late state over HTTP with `tests/api/seeded.py`, never by walking commands, and wait for a lock with
+`tests/pg.py`'s `wait_until_blocked`, never a guessed pause.
+
 Test depth follows risk:
 
 | Tier | Code | Tests |
@@ -156,9 +163,10 @@ Since that depends on tuning, the walk is also played under the same checks from
 (`app/tests/sim_contract/test_walk.py`).
 
 `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach]` runs it; `--seeds 0` runs only the cases, every steered branch and
-every name, the check to run before pushing content with a new `when`. `--jobs` plays the branch runs across that many
-processes, with the same output; `sim-sweep` passes the runner's cores, since played one by one they ran close to the
-job's 3-minute timeout. What runs where:
+every name, then checks that every visit in content comes, and every case it carries is taken on, in one of those steered
+runs (`app/gotobeds_app/sim/branches/reached.py`): the check to run before pushing content with a new `when` or a new
+visit. `--jobs` plays the branch runs across that many processes, with the same output; `sim-sweep` passes the runner's
+cores, since played one by one they ran close to the job's 3-minute timeout. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
@@ -170,6 +178,7 @@ job's 3-minute timeout. What runs where:
 | how often each player policy's runs reach each ending, against the `reach` of the row it aims at (`app/gotobeds_app/sim/policies/`) | the policies on file name real endings and play, and the readout prints each ending beside its target (`app/tests/sim_contract/test_policies.py`) | seeds 1 to 100 of every policy and variant (the careful player's `diagnosis_error` and let-go `miss` are data in `policies.json`), as its own job (`python -m gotobeds_app.sim --reach`), printed, never a failure |
 | the shop (`app/gotobeds_app/sim/branches/shop.py`): a player who never opens the back room reaches The shop on the ending day, every invariant held | the check going red on a planted forced working, over a short run (`app/tests/sim_contract/test_shop.py`); the full run is about a second, over a pull request's per-test budget | every seed, beside the seeded players (`simulate`) |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
+| every visit and case reached by a steered run (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one (`app/tests/branch_contract/test_reached.py`), and in `sim-sweep` over every steered run | by the full sweep |
 | the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); a beat waiting on an ending or its door is not steered, and is named not checked; the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
@@ -235,7 +244,9 @@ simulator's runs on the shipped content and stamps them from the seconds the run
 
 `python -m gotobeds_app.trace <save>` prints one save's playthrough as a timeline, one line per entry: its committed
 commands from the database `DATABASE_URL` names, and its page reports (`decisions.md`, "A playthrough is traced by
-ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. `--follow` keeps polling every few seconds and
+ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. A `dwell` report is sent when its line is
+replaced, so it is stamped with the moment the line left the screen, and `seconds` says how long it was there, not whether anyone was looking. Deleting
+a save deletes its commands, after which the reader answers "no such save"; the page reports stay in Loki. `--follow` keeps polling every few seconds and
 prints what arrives; a line Loki takes in late can print after a later one. Alloy ships the api pods' stdout with the
 labels `namespace="gotobeds"` and `container="api"`, which the reader selects on (`app/gotobeds_app/trace/loki.py`).
 Each site has its own Loki, so name both, comma-separated, to read a player whose requests went to both. With

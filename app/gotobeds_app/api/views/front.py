@@ -4,6 +4,7 @@
 from pydantic import BaseModel
 
 from ... import engine
+from ...engine.content.kinds.idle import Place
 from ..line_views import LineView, line_view
 from .end_slot import EndSlotPreviewView, preview_of
 
@@ -17,6 +18,9 @@ class IdleView(BaseModel):
     ends: EndSlotPreviewView | None
     """What ending the slot lets go and where it lands, the `end_slot` preview taken after the hour is spent; None unless
     `ends_slot`."""
+    place: Place
+    """Where the hour is spent: the place of the vignette this wait will draw (the draw is fixed by the save, so it is
+    known before the wait is sent), which the page's label names: "Sit by the stove an hour"."""
 
 
 class JarView(BaseModel):
@@ -43,11 +47,12 @@ class ShelfView(BaseModel):
 
 
 def idle_view(state: engine.State, world: engine.World) -> IdleView | None:
-    sit = engine.idles(state, world)
-    if sit is None:
+    sit, drawn = engine.idles(state, world), engine.vignette(state, world)
+    if sit is None or drawn is None:
         return None
     ends = engine.sit_end(state, world, sit.hours)
-    return IdleView(hours=sit.hours, ends_slot=sit.ends_slot, ends=None if ends is None else preview_of(ends, state, world))
+    return IdleView(hours=sit.hours, ends_slot=sit.ends_slot, ends=None if ends is None else preview_of(ends, state, world),
+                    place=drawn.place)
 
 
 def shelves_view(state: engine.State, content: engine.Content) -> list[ShelfView]:

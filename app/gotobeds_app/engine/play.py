@@ -7,6 +7,7 @@ from .counter import let_go, visits
 from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
+from .counter.hand_over import hand_over
 from .counter.idle import wait
 from .counter.decline import decline
 from .back_room.call import call_back
@@ -70,7 +71,7 @@ def apply(state: State, command: Command, world: World) -> State:
         case Trade():
             after = visits.trade(state, world, command)
         case HandOver():
-            after = visits.hand_over(state, world, command)
+            after = hand_over(state, world, command)
         case Make():
             after = make(state, world, command)
         case Thread():
