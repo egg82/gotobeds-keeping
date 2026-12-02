@@ -103,10 +103,22 @@ def _ordered_plans(case: unthread.Case, winning_only: bool) -> tuple[tuple[str, 
 type Working = Thread | Renew | Unthread | CallBack | Burn
 
 
+_threads_of: list[tuple[State, World, bool, tuple[Working, ...]]] = []
+
+
 def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
     """A `Thread` per ring of each night's work listed, then an `Unthread` per plan of each releasing listed, then a
     `CallBack` per bottle of each calling back listed, then a `Burn` per plan of each forgetting listed, then a `Renew`
-    per ring of each slack ring listed: the ones that hold, release, call or forget first, or only those."""
+    per ring of each slack ring listed: the ones that hold, release, call or forget first, or only those. Worked out
+    once for the state and `holding_only` asked about last, as `waits` is."""
+    if _threads_of and _threads_of[0][0] is state and _threads_of[0][1] is world and _threads_of[0][2] == holding_only:
+        return list(_threads_of[0][3])
+    out = _working(state, library, world, holding_only)
+    _threads_of[:] = [(state, world, holding_only, tuple(out))]
+    return out
+
+
+def _working(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
     out: list[Working] = []
     for work in night_work(state, world):
         out += [Thread(work.visit, c) for c in _tried(library, work.threading, holding_only)]
