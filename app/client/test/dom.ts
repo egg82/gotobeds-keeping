@@ -1,0 +1,99 @@
+// Just enough of the DOM to draw a working's page state and tap it: elements that nest, carry classes, data keys and
+// click listeners, a selector for the few shapes the states query, and a document that holds focus and key listeners.
+// Node has no DOM, and the drawing code only builds elements and wires clicks.
+type Listener = (e: { key?: string }) => void;
+type Kid = FakeElement | string;
+
+export class FakeDocument {
+  focused: FakeElement | null = null;
+  readonly listeners: Record<string, Listener[]> = {};
+  createElement(tag: string): FakeElement { return new FakeElement(tag, this); }
+  addEventListener(type: string, fn: Listener): void { (this.listeners[type] ??= []).push(fn); }
+  removeEventListener(type: string, fn: Listener): void {
+    this.listeners[type] = (this.listeners[type] ?? []).filter((l) => l !== fn);
+  }
+  press(key: string): void { for (const l of this.listeners['keydown'] ?? []) l({ key }); }
+}
+
+export class FakeElement {
+  className = '';
+  type = '';
+  open = false;
+  readonly dataset: Record<string, string> = {};
+  readonly attrs: Record<string, string> = {};
+  readonly style = { props: {} as Record<string, string>, setProperty(k: string, v: string) { this.props[k] = v; } };
+  readonly kids: Kid[] = [];
+  readonly clickers: Listener[] = [];
+  parent: FakeElement | null = null;
+  clientWidth = 1000;
+  clientHeight = 700;
+  offsetWidth = 0;
+  readonly classList = {
+    add: (c: string) => { if (!this.classes().includes(c)) this.className = `${this.className} ${c}`.trim(); },
+    remove: (c: string) => { this.className = this.classes().filter((x) => x !== c).join(' '); },
+    contains: (c: string) => this.classes().includes(c),
+  };
+
+  constructor(readonly tag: string, readonly ownerDocument: FakeDocument) {}
+
+  private classes(): string[] { return this.className.split(' ').filter((c) => c !== ''); }
+  setAttribute(k: string, v: string): void { this.attrs[k] = v; }
+  addEventListener(type: string, fn: Listener): void { if (type === 'click') this.clickers.push(fn); }
+  append(...kids: Kid[]): void {
+    for (const k of kids) {
+      if (typeof k !== 'string') k.parent = this;
+      this.kids.push(k);
+    }
+  }
+  replaceChildren(...kids: Kid[]): void { this.kids.length = 0; this.append(...kids); }
+  remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); }
+  focus(): void { this.ownerDocument.focused = this; }
+  click(): void { for (const c of this.clickers) c({}); }
+  get text(): string { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
+
+  private matches(sel: string): boolean {
+    const key = /^\[data-key="(.*)"\]$/.exec(sel);
+    if (key !== null) return this.dataset['key'] === key[1];
+    const [tag = '', ...classes] = sel.split('.');
+    return (tag === '' || tag === this.tag) && classes.every((c) => this.classes().includes(c));
+  }
+  all(): FakeElement[] {
+    return this.kids.flatMap((k) => (typeof k === 'string' ? [] : [k, ...k.all()]));
+  }
+  querySelector<T = HTMLElement>(sel: string): T | null {
+    return (this.all().find((e) => e.matches(sel)) ?? null) as T | null;
+  }
+}
+
+/** The element as the page's own type, for handing to code written against the real DOM. */
+export const asDom = (e: FakeElement): HTMLElement => e as unknown as HTMLElement;
+
+/** The fake as a test sees it: tap by selector. */
+export function tap(layer: FakeElement, sel: string): FakeElement {
+  const hit = layer.querySelector<FakeElement>(sel);
+  if (hit === null) throw new Error(`nothing matches ${sel}`);
+  hit.click();
+  return hit;
+}
+
+/** Lets a tapped control's awaited command settle. */
+export const settle = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
+
+type Reply = { status: number; body?: unknown };
+
+/** Stands in for the server on `fetch`: answers each command in turn and keeps what was posted. */
+export function serve(...replies: Reply[]): { posted: { url: string; body: unknown }[]; restore(): void } {
+  const posted: { url: string; body: unknown }[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    posted.push({ url, body: JSON.parse(String(init.body)) });
+    const reply = replies.shift() ?? { status: 500 };
+    return { ok: reply.status === 200, status: reply.status, json: async () => reply.body ?? {} };
+  }) as unknown as typeof fetch;
+  return { posted, restore: () => { globalThis.fetch = real; } };
+}
+
+/** A resize observer that never fires: the layer's size is whatever the fake says. */
+export function stubObserver(): void {
+  (globalThis as { ResizeObserver?: unknown }).ResizeObserver = class { observe(): void {} disconnect(): void {} };
+}
