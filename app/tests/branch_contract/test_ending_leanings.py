@@ -1,0 +1,64 @@
+"""The ending-scene search's further steering (`sim/scenes/alternatives.py`, `sim/scenes/leanings.py`): a scene's
+conditions steered by their other ways, a ring it waits on lapsed left unrenewed, a leaning toward the one colouring it
+waits on, and the player that plays a candidate staying up and refusing as it says."""
+
+from gotobeds_app.engine import Renew, When, payments
+from gotobeds_app.sim import play
+from gotobeds_app.sim.branches.shop import BACK_ROOM
+from gotobeds_app.sim.branches.terms import PREFIX
+from gotobeds_app.sim.scenes.alternatives import alternatives
+from gotobeds_app.sim.scenes.leanings import FREE, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
+    unrenewed
+from tests.sim_contract.lib import library
+
+
+def _ending(*states: str, ending: str = "nine_nights") -> When:
+    return When(None, states, ending=ending)
+
+
+def test_a_scene_on_one_colouring_leans_toward_it_and_one_on_several_does_not():
+    lib = library()
+    sleep, = leanings(lib, _ending("sleep"))
+    memories, = leanings(lib, _ending("memories"))
+    light, = leanings(lib, _ending("light"))
+    shop, = leanings(lib, _ending("some", ending="the_shop"))
+    assert (sleep.stays, sleep.refusals, sleep.lean) == (FREE, ((),), {})
+    assert (memories.stays, memories.refusals, memories.lean) == (TOPUP, (YEARS, (Renew,)), forgettings(lib))
+    assert (light.stays, light.refusals) == (None, ((Renew,),))
+    assert (shop.every_route, shop.refusals) == (True, (BACK_ROOM,))
+    assert leanings(lib, _ending("memories", "sleep", "years", "light")) == ()
+
+
+def test_the_memories_lean_works_every_forgetting_into_its_wish_kept():
+    lean = forgettings(library())
+    assert lean["lettice_forget"] == "brother_burnt" and lean["ivy_forget"] == "ivy_face_kept"
+    assert len(lean) == 5
+
+
+def test_a_ring_waited_on_lapsed_alone_is_left_unrenewed():
+    either = When(None, ("lapsed", "hung"), ring="sedge_alms")
+    assert unrenewed(either) == frozenset()
+    assert unrenewed(When(None, ("lapsed",), ring="sedge_ferry", also=(either,))) == frozenset({"sedge_ferry"})
+
+
+def test_a_kept_result_is_steered_by_each_reply_that_leaves_it():
+    """Gran kept: Bryony asking first (her sundew offer then never comes), then the shop asking in her place."""
+    lib = library()
+    found = alternatives(lib, [When("bryony_keep_gran", ("gran_kept",))], 408)
+    assert ("bryony_keep_gran", "you_asked") in [a[0] for a in found]
+
+
+def test_a_term_is_steered_on_each_visit_that_offers_it_latest_first():
+    lib = library()
+    found = alternatives(lib, [When(None, ("rarity",), terms="bryony")], 408)
+    gran = (("bryony_keep_gran", "you_asked"), ("bryony_keep_gran", PREFIX + "rarity"))
+    assert gran in found
+
+
+def test_a_candidate_stays_up_on_free_nights_and_never_works_what_it_refuses():
+    lib = library()
+    world = lib.world()
+    awake = play(lib, 1, "stays", 12, using=candidate_player(world, Candidate((), BACK_ROOM)), checked=False)
+    run = play(lib, 1, "stays", 12, using=candidate_player(world, Candidate((), BACK_ROOM, stays=FREE)), checked=False)
+    assert payments(awake.state)["sleep"] == 0 < payments(run.state)["sleep"]
+    assert run.state.workings == ()

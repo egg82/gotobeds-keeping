@@ -1,0 +1,113 @@
+"""What a candidate of the ending-scene search (`endings.py`) plays beside its aims, and the leanings toward a colouring
+(`engine/endings/colour.py`). A candidate's player is the steered player of its aims, which never walks into the marsh,
+ending the slot in place of a working it refuses or a renewal of a ring it leaves to lapse, and staying up as its
+`stays` says. Staying up is a night's sleep paid, never a working, so it moves only the colouring.
+
+The leanings, by the colouring a scene's `when` waits on:
+
+- sleep: stay up on every night whose morning brings nobody;
+- memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then never
+  renewing; and, once no visit is left before the ending day, stay up on a night whose morning brings nobody while
+  that leaves sleep under memories and the payments still few enough for the light version, so memories can lead;
+- light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
+- some or many customers in The shop: every route on file, with the back room never opened."""
+
+import random
+from dataclasses import dataclass
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import (
+    LIGHT_MOST, CallBack, Command, EndSlot, Renew, State, StayUp, Thread, When, World, payments, stay_up_offer,
+)
+
+from ..branches.placed import placed_days
+from ..branches.shop import BACK_ROOM
+from ..branches.steer import Aim, once_per_state, steered
+from ..players import Player
+
+YEARS = (Thread, Renew, CallBack)
+"""The workings paid in years."""
+FREE = "free"
+"""Stay up on every night whose morning brings nobody."""
+TOPUP = "topup"
+"""Stay up after the last visit before the ending day while sleep stays under memories and the payments light."""
+
+
+@dataclass(frozen=True)
+class Candidate:
+    aims: tuple[Aim, ...]
+    refuse: tuple[type, ...] = ()
+    """The workings its player never does."""
+    unrenewed: frozenset[str] = frozenset()
+    """The rings its player never renews, so they lapse."""
+    stays: str | None = None
+    """When its player stays up: `FREE`, `TOPUP` or never."""
+
+
+@dataclass(frozen=True)
+class Leaning:
+    lean: dict[str, str]
+    """The aims it serves the visits a route leaves unserved by (`endings._leaned`)."""
+    refusals: tuple[tuple[type, ...], ...]
+    stays: str | None = None
+    every_route: bool = False
+    """It plays every route on file, not only those to the scene's ending."""
+
+
+def forgettings(library: Library) -> dict[str, str]:
+    """Each visit with a reply owed a forgetting, with that forgetting case's first outcome."""
+    world = library.world()
+    return {v.id: next(iter(library.forgettings[r.forgets].outcomes.values()))
+            for v in world.content.visits for r in v.on_outcome.values() if r.forgets is not None}
+
+
+def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
+    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them."""
+    named = {s for c in when.conditions if c.ending is not None for s in c.states}
+    if named == {"sleep"}:
+        return (Leaning({}, ((),), FREE),)
+    if named == {"memories"}:
+        return (Leaning(forgettings(library), (YEARS, (Renew,)), TOPUP),)
+    if named == {"light"}:
+        return (Leaning({}, ((Renew,),)),)
+    if named and named <= {"some", "many"}:
+        return (Leaning({}, (BACK_ROOM,), every_route=True),)
+    return ()
+
+
+def unrenewed(when: When) -> frozenset[str]:
+    """The rings `when` waits on lapsed and nothing else."""
+    return frozenset(c.ring for c in when.conditions if c.ring is not None and set(c.states) == {"lapsed"})
+
+
+def _last_visit(world: World) -> int:
+    endings = world.content.endings
+    end = endings.day if endings is not None else 0
+    visits = {v.id for v in world.content.visits}
+    return max((d for b, d in placed_days(world).items() if b in visits and d < end), default=0)
+
+
+def _stays(state: State, world: World, stays: str | None, last: int) -> bool:
+    if stays is None:
+        return False
+    offer = stay_up_offer(state, world)
+    if offer is None or offer.refused is not None or offer.later:
+        return False
+    paid = payments(state)
+    return stays == FREE or (state.day > last and paid["sleep"] + 1 < paid["memories"]
+                             and sum(paid.values()) <= LIGHT_MOST)
+
+
+def candidate_player(world: World, candidate: Candidate) -> Player:
+    """The player of `candidate`."""
+    player = steered(candidate.aims, walks=False)
+    last = _last_visit(world)
+
+    def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        if _stays(state, world, candidate.stays, last):
+            return StayUp()
+        command = player(state, library, world, rng)
+        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed
+        return EndSlot() if refused else command
+
+    return once_per_state(chooser)
