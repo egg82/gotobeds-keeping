@@ -32,7 +32,7 @@ FIGURE_UNSTEERED = "branch_reachable_figure"
 along (`marsh/figure.py`) are reached only as far as the seeded players' workings bring her."""
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
-they are reached only as far as the seeded players bring them (`tests/content/test_regulars.py` reaches each)."""
+they are reached only as far as the seeded players bring them (`tests/content/regulars/test_regulars.py` reaches each)."""
 SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 """Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet: that needs trust short
 on the first offer's day and close by its own, which no steered run is (`tests/content/test_wat_later_visits.py` reaches it
