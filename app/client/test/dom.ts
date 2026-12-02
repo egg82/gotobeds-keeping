@@ -8,6 +8,7 @@ export class FakeDocument {
   focused: FakeElement | null = null;
   readonly listeners: Record<string, Listener[]> = {};
   createElement(tag: string): FakeElement { return new FakeElement(tag, this); }
+  createTextNode(text: string): string { return text; }
   addEventListener(type: string, fn: Listener): void { (this.listeners[type] ??= []).push(fn); }
   removeEventListener(type: string, fn: Listener): void {
     this.listeners[type] = (this.listeners[type] ?? []).filter((l) => l !== fn);

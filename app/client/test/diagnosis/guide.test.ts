@@ -9,6 +9,8 @@ import { scriptFor } from '../../src/diagnosis/guide';
 import { caseOf } from '../../src/diagnosis/visit';
 import { complete, EMPTY_PLAN, pencil, pickCondition, pickRemedy, readingOf, type Plan } from '../../src/diagnosis/reading';
 import bryonyState from '../counter/fixtures/bryony_state.json';
+import { drawSurface } from '../../src/diagnosis/draw/surface';
+import { FakeDocument, type FakeElement } from '../dom';
 import walkScene from '../counter/fixtures/walk_scene.json';
 import served from './fixtures/case_bryony.json';
 
@@ -61,7 +63,19 @@ assert.deepEqual(readingOf(table, plan.marks).surviving, [plan.condition], 'the 
 assert.ok(table.remedies.find((r) => r.id === plan.remedy)?.treats.includes(plan.condition!), 'the grimoire lists the remedy for it');
 assert.equal(currentStep(script, plan)?.act.kind, 'commit', 'only the commit is left');
 assert.deepEqual(allowedNow(uiFor(plan, false, true)), [], 'once committed nothing acts but the way back');
-assert.ok(script.walk.length > 0);
+
+// Committed, the surface ends on the one line and the one control that goes back: nothing else acts, and nothing restates the steps.
+const doc = new FakeDocument();
+const left: string[] = [];
+const ended = drawSurface(doc as unknown as Document, uiFor(plan, false, true), visit, script, true, { back: () => left.push('back'), done: () => left.push('done') }) as unknown as FakeElement;
+const buttons = ended.all().filter((e) => e.tag === 'button' && e.attrs['aria-disabled'] === undefined);
+assert.deepEqual(buttons.map((b) => b.text), ['Back to the counter'], 'one control, and it is the way back');
+buttons[0]!.click();
+assert.deepEqual(left, ['done']);
+const closing = ended.querySelector<FakeElement>('.dx-guide.done')!;
+assert.deepEqual(closing.all().map((e) => e.tag), ['p', 'button'], 'the line, then the control: no list, nothing between');
+assert.equal(closing.querySelector<FakeElement>('.now')!.text, script.done);
+assert.equal(ended.querySelector('.why'), null, 'no restatement of the steps');
 
 // Unguided: everything is allowed except a commit with nothing to commit.
 assert.equal(allows(uiFor(EMPTY_PLAN, false), { kind: 'commit' }), false);

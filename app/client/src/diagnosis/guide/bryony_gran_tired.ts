@@ -35,8 +35,5 @@ export const BRYONY_GRAN_TIRED: Script = {
       why: 'Your marks were only pencil, and could be rubbed out. Settling on it gives Bryony your answer.',
     },
   ],
-  walk: [
-    'Her yawn crossed out "Gran\'s worn out", and Gran\'s opinions crossed out "Gran\'s low".',
-    'She asked for Gran, but the condition left standing was her own: "Bryony\'s not sleeping".',
-  ],
+  done: 'That is the first answer you have settled, and Bryony has it.',
 };
