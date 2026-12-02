@@ -28,6 +28,7 @@ from ..state import State
 from ..world import World
 from ..endings.after import beats_on, frozen
 from .beat_state import holds, standing, when_of
+from .stood import second_of, stands
 
 Pos = tuple[int, int]
 """(day, slot index in `ORDER`)."""
@@ -106,8 +107,18 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
 
 def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
           path: tuple[str, ...]) -> bool:
-    now = standing(state, beat)
-    if now == "none" and not frozen(state) and any(o.visit == beat for o in stayed(state, world)):
+    """`beat` can come to stand in `states`: itself, or, while it stands unmet or left, the visit offering it again."""
+    if _settles(state, world, beat, states, before, gone, path):
+        return True
+    again = second_of(world, beat)
+    return (again is not None and again not in path and standing(state, beat) in ("unmet", "left")
+            and _settles(state, world, again, states, before, gone, path))
+
+
+def _settles(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
+             path: tuple[str, ...]) -> bool:
+    now = stands(state, world, beat)
+    if now == "none" and not frozen(state) and any(o.visit in (beat, second_of(world, beat)) for o in stayed(state, world)):
         now = "owed"
     if now not in _UNSETTLED or now in states:
         return now in states

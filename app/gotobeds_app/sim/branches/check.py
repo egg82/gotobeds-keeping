@@ -29,6 +29,10 @@ along (`marsh/figure.py`) are reached only as far as the seeded players' working
 RIDING_UNSTEERED = "branch_reachable_riding"
 """Named in `NOT_CHECKED` when content has riding scenes: no run is steered to the name or the back step they wait on, so
 they are reached only as far as the seeded players bring them (`tests/content/test_regulars.py` reaches each)."""
+SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
+"""Named in `NOT_CHECKED` when a second chance (`Visit.second_chance_of`) waits on its first offer unmet: that needs trust short
+on the first offer's day and close by its own, which no steered run is (`tests/content/test_wat_later_visits.py` reaches it
+from a seeded state). The state `left` is steered, and is what the route floor lets go."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
 skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
@@ -54,6 +58,11 @@ class Branch:
         return (Failure(self.run.seed, self.run.player, Violation(BRANCH_REACHABLE, detail), self.run.log),)
 
 
+def unsteered(world: World, beat: str, c: When, state: str) -> bool:
+    """Condition `c` of `beat` names its first offer `unmet`, a state of a second chance no run is steered to."""
+    return state == "unmet" and any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits)
+
+
 def gated(world: World) -> tuple[tuple[str, int, When], ...]:
     """Each beat with a `when` that a played day places, with that day, in day then slot order."""
     out: list[tuple[str, int, When]] = []
@@ -65,18 +74,20 @@ def gated(world: World) -> tuple[tuple[str, int, When], ...]:
 
 def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     """`beat` played into `state`, then up the chain of the `when`s on beats that it waits on, each into its first
-    state. A condition there on trust, asking or terms is steered into its first state too, as of the day the beat
+    state, ahead of the trust, asking and terms aims beside it (a visit takes the first aim naming it, and a trust aim
+    serves every visit of the patron). A condition there on trust, asking or terms is steered into its first state too, as of the day the beat
     waiting on it is placed (an unannounced visit waits on Bryony's trust and asking); the chain goes on through a
     condition on a beat."""
     out: list[Aim] = [(beat, state)]
     seen, at, up = {beat}, beat, when_of(world, beat)
     while up is not None:
+        c = next((c for c in up.conditions if c.beat is not None and c.beat not in seen), None)
+        if c is not None and c.beat is not None:
+            out.append((c.beat, c.states[0]))
         steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms]
         out += _together(world, steer, _placed_on(world, at)) if steer else ()
-        c = next((c for c in up.conditions if c.beat is not None and c.beat not in seen), None)
         if c is None or c.beat is None:
             break
-        out.append((c.beat, c.states[0]))
         seen.add(c.beat)
         at, up = c.beat, when_of(world, c.beat)
     return tuple(out)
@@ -126,6 +137,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
+                if unsteered(world, beat, c, state):
+                    NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run is short of trust on a first offer and close on its second chance"
+                    continue
                 aimed = [(o, state if j == i else o.states[0]) for j, o in enumerate(conds)]
                 run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                            using=steered(_together(world, aimed, day)))
