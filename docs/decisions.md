@@ -416,7 +416,8 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
 
 - **Bryony.** Close, she says "we" (day 7). Wary, she leaves her basket on the step and goes without coming in (days
   15 and 40). She cannot be wary before day 13, so her day-10 gossip comes whatever her trust.
-- **Wat.** Close, he warns of the Assessor the day before a visit that acts ("The Assessor reads the chalk"). Wary, his
+- **Wat.** Close, he warns of the Assessor the day before a visit that serves a notice or seals ("The Assessor reads
+  the chalk"). Wary, his
   price goes up: a term may carry `trust`, the bands of the paying patron it is offered in, and on Mother Sedge's rings
   a wary Wat offers one horse chestnut where an even one offers two. The term taken is recorded by id, so what it
   showed is what is paid, wherever trust goes before the work is done.
@@ -1109,15 +1110,16 @@ Cobb, the county's inspector of remedies, comes on Thursdays at ten and reads th
 "The law"). His stage is derived from the readings, never stored: each stuck reading takes him up one, to the top
 stage, and each moving reading takes him down one, never below none. A quiet week moves the mark, so it counts too, and
 a releasing turns a worked week into a moving one. That is how releases "move him back a stage" (design ruling on #92,
-2026-12-01). The stages are content: two, he weighs your rare stock against the ledger, a warning with no effect;
-three, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
-not extend; four, the back room is sealed for five nights from his visit's own, again each Thursday he reads four.
+2026-12-01). The stages are content: one, he weighs your rare stock against the ledger, a warning with no effect;
+two, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
+not extend; three, the back room is sealed for five nights from his visit's own, again each Thursday he reads three.
 While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
 list. The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
 
 Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
 stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
-book comes back and which nights are sealed. Wat warns the day before a visit that acts, once he trusts you. The
+book comes back and which nights are sealed. Wat warns the day before a visit that serves a notice or seals, once he
+trusts you: the stage he warns from is `warning_from` in `assessor.json`, since a weighing has no effect. The
 village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
 suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
@@ -1129,6 +1131,24 @@ plaque's line stays. A wide screen is unchanged. His visits earn no played day: 
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 
+**A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
+rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
+county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
+back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. Each visit that acted is
+told once: the morning tells every stage read since the played day before, each scene once, in the order they came.
+Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
+effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
+
+- **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+
+**The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
+two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player
+got past a weighing, and a law that never bites makes the forbidden work free. The numbers stay placeholders under
+#64; what a stage does, and the steps up and down, are unchanged.
+
+- **Rejected:** the ladder as it was (weighs at two, notice at three, seal at four), which no content could climb past
+  a warning.
+
 The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
 says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
 leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
@@ -1138,12 +1158,15 @@ policy `works_hard` takes the forbidden work and never writes a name on Ebba's l
 that owes a keeping, a calling back or a forgetting and writes no name, or else with one that owes no releasing. Its hours
 print beside the other policies'. The pull request's sweep plays it steered up Cobb's ladder (`app/gotobeds_app/sim/scenes/assessor.py`):
 an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
-bring Cobb to a stage on one of his visits. Each stage is aimed at his visits on played days, since only a played
-morning carries his scene, and Wat's warning at his visits whose day before is played, with the warning's own `when`
-steered too. Every stage scene and the warning must come in one of those runs. The warning comes (Cobb weighs on day
-60 and Wat warns on day 59). No stage scene does: before day 81 the forbidden work comes in windows too short to stick
-two readings in a row ahead of any of his played visits. All three are held in
-`app/gotobeds_app/sim/scenes/assessor_held.json` under #380, which asks how such a player should meet Cobb in play.
+bring Cobb to a stage on one of his visits. Each stage is aimed at each of his visits in turn, played past the morning
+that tells it, and Wat's warning at his visits whose day before is played, with the warning's own `when` steered too.
+Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
+the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
+notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
+meets the weighing on every one of 100 seeds and the notice on none. The seal needs three readings stuck running, and no content yet sticks three weeks running: the same limit as Amos's church
+clock ("A regular's sign points at one patron's work, and only once the shop has done it"). It is held in
+`app/gotobeds_app/sim/scenes/assessor_held.json` under #380 until content can, and no forbidden work is added to force
+it, since new content needs its own design.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
@@ -1170,6 +1193,7 @@ picks none of them.
   every save would see Hob's churn whatever the player did.
 - **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
   stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
+  Cobb's seal waits on the same limit ("The Assessor reads the chalk").
 
 ## Cobb counts the Saltcote children
 

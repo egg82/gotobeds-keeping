@@ -18,14 +18,14 @@ def main() -> None:
 
     world = load_content().world()
     start = engine.State(seed=1, day=1, slot=engine.Slot.MORNING, hours_left=4, turn=0)
-    four = replace(start, workings=tuple((d, "keeping") for d in (2, 8, 15, 22)))
+    three = replace(start, workings=tuple((d, "keeping") for d in (8, 15, 22)))
     states = {
         # Friday after the seal: sealed till Tuesday, the book away, next Thursday hanging on Saturday's chalk.
-        "sealed": replace(four, day=33),
+        "sealed": replace(three, day=33),
         # The Wednesday before: Wat trusts you, and tomorrow's visit is known.
-        "warned": replace(four, day=31, trust=(("wat", engine.BOND),)),
-        # Two weeks stuck, before the second Saturday: nothing yet, and what a stuck mark would bring.
-        "climbing": replace(start, day=12, workings=((2, "keeping"), (8, "keeping"))),
+        "warned": replace(three, day=31, trust=(("wat", engine.BOND),)),
+        # A week worked, before its Saturday: nothing yet, and what a stuck mark would bring.
+        "climbing": replace(start, day=12, workings=((8, "keeping"),)),
         # Cobb's April count day, which Wat's third visit makes a played day, with Gran not kept: the count on the plaque.
         "counted": replace(start, day=81, results=(("bryony_keep_gran", "left"), ("agnes_walks_home", "seen"))),
     }

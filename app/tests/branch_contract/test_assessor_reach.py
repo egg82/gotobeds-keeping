@@ -6,7 +6,7 @@ from functools import partial
 
 import pytest
 
-from gotobeds_app.content import Library
+from gotobeds_app.engine import calls
 from gotobeds_app.sim import play
 from gotobeds_app.sim.scenes import assessor
 from gotobeds_app.sim.scenes.assessor import WARNING, Target, climb, targets
@@ -15,9 +15,11 @@ from gotobeds_app.sim.scenes.workings import naming, working_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
-WEIGHS = Target("cobb_weighs", "weighs", 2, (25,))
-"""Cobb's first stage on his visit of day 25: two readings stuck by then needs workings in the nights of days 6 to 19,
+SEALS = Target("cobb_seals", "seal", 3, ((25, 26),))
+"""Cobb's top stage on his visit of day 25: three readings stuck by then needs workings in the nights of days 1 to 19,
 and the only forbidden work owed in them is Wat's renewal, due on day 13."""
+WEIGHS = Target("cobb_weighs", "weighs", 1, ((25, 26),))
+"""Cobb's first stage on his visit of day 25, which one reading stuck brings."""
 
 
 @pytest.fixture(autouse=True)
@@ -26,26 +28,17 @@ def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(assessor, "play", partial(play, checked=False))
 
 
-def _first_stage_at_one() -> Library:
-    """The shipped content with Cobb's first stage needing one stuck reading, not two."""
-    lib = library()
-    law = lib.content.assessor
-    assert law is not None
-    stages = (replace(law.stages[0], level=1), *law.stages[1:])
-    return replace(lib, content=replace(lib.content, assessor=replace(law, stages=stages)))
-
-
 def test_a_stage_the_schedule_cannot_bring_goes_red():
-    branch = climb(library(), WEIGHS)
+    branch = climb(library(), SEALS)
     assert not branch.came
     failures = judged((branch,), {}, "assessor")
     assert [(f.violation.invariant, f.violation.detail) for f in failures] == [
-        (BRANCH_REACHABLE, "cobb_weighs did not come with Cobb's ladder at weighs")]
-    assert judged((branch,), {"cobb_weighs": 1}, "assessor") == ()
+        (BRANCH_REACHABLE, "cobb_seals did not come with Cobb's ladder at seal")]
+    assert judged((branch,), {"cobb_seals": 1}, "assessor") == ()
 
 
 def test_a_stage_the_schedule_brings_comes_and_its_held_line_goes_stale():
-    branch = climb(_first_stage_at_one(), replace(WEIGHS, level=1))
+    branch = climb(library(), WEIGHS)
     assert branch.came and branch.run.player == "assessor:weighs:25"
     assert judged((branch,), {}, "assessor") == ()
     stale = judged((branch,), {"cobb_weighs": 1, "cobb_gone": 2}, "assessor")
@@ -53,16 +46,29 @@ def test_a_stage_the_schedule_brings_comes_and_its_held_line_goes_stale():
                                                    "cobb_gone is held under #2 and is not checked"]
 
 
+def test_the_notice_on_thursday_60_is_warned_of_on_59_and_told_on_the_next_played_morning():
+    world = library().world()
+    warning = replace(targets(world)[-1], visits=((67, 67),))
+    branch = climb(library(), warning)
+    acted = {c.day: c.stage.id for c in calls(branch.run.state, world) if c.stage is not None}
+    assert branch.came and acted.get(60) == "notice" and not any(s != "weighs" for d, s in acted.items() if d != 60)
+    seen = [b for b, _ in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice")]
+    assert seen == ["wat_warns_cobb", "cobb_notice"], "warned the day before, told on day 66 after a Thursday unplayed"
+
+
 def test_every_stage_and_the_warning_is_a_target_on_a_day_its_scene_can_ride():
     world = library().world()
     law = world.content.assessor
     assert law is not None
     found = targets(world)
-    played = {d.day for d in world.content.days.played}
+    played = sorted(d.day for d in world.content.days.played)
     assert [t.scene for t in found] == [*(s.scene for s in law.stages), law.warning]
-    assert all(t.visits and set(t.visits) <= played for t in found if t.stage != WARNING)
+    told = {v: next(d for d in played if d >= v) + 1 for v, _ in found[0].visits}
+    assert 60 in told and told[60] == 67, "Thursday 60 is told on the next played morning, day 66"
+    assert all(t.visits and dict(t.visits) == told for t in found if t.stage != WARNING)
     warning = found[-1]
-    assert warning.visits and all(v - 1 in played for v in warning.visits) and warning.ahead
+    assert warning.visits and all(v - 1 in played and day == v for v, day in warning.visits) and warning.ahead
+    assert warning.level == law.warning_from == 2, "Wat warns of the notice and the seal, not the weighing"
 
 
 def test_the_schedule_takes_forbidden_work_and_writes_no_name():

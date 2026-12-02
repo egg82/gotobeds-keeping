@@ -1,12 +1,12 @@
 {
- "level": 4,
+ "level": 3,
  "stage": "seal",
  "stages": [
   {
    "id": "weighs",
    "name": "weighs your rare stock against the ledger",
    "label": "weighs your stock",
-   "level": 2,
+   "level": 1,
    "book_away_days": 0,
    "seal_nights": 0
   },
@@ -14,7 +14,7 @@
    "id": "notice",
    "name": "serves a notice and takes Ebba's recipe book to the county",
    "label": "notice; book taken",
-   "level": 3,
+   "level": 2,
    "book_away_days": 14,
    "seal_nights": 0
   },
@@ -22,7 +22,7 @@
    "id": "seal",
    "name": "seals the back room",
    "label": "back room sealed",
-   "level": 4,
+   "level": 3,
    "book_away_days": 0,
    "seal_nights": 5
   }
@@ -52,23 +52,7 @@
   "stage": "seal",
   "lines": [
    {
-    "id": "cobb_in_at_ten",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Mr Cobb comes in as the church clock strikes ten, with his brass scales under one arm and his satchel of county forms under the other.",
-      "points_at": [],
-      "cue": null
-     }
-    ]
-   },
-   {
-    "id": "cobb_seals_door",
+    "id": "cobb_seal_wax",
     "speaker": {
      "kind": "shop",
      "id": null,
@@ -77,14 +61,14 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "He presses a wax seal across the back-room door and its frame, and pencils the date beside it.",
+      "text": "There's red wax across the back-room latch and its frame, pressed with the county's seal, and a card is tied to the latch, written in Mr Cobb's hand.",
       "points_at": [],
       "cue": null
      }
     ]
    },
    {
-    "id": "cobb_sealed_order",
+    "id": "cobb_seal_order",
     "speaker": {
      "kind": "villager",
      "id": "cobb",
@@ -93,7 +77,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Your back room is sealed by the county's order from tonight. Whatever you promised for those nights will go unmet, and I'm sorry for whoever was waiting on it.",
+      "text": "By the county's order, this room is sealed for five nights from the date beside the seal. Whatever was promised for those nights will go unmet, and I'm sorry for whoever was waiting on it.",
       "points_at": [],
       "cue": null
      }

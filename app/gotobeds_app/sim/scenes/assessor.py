@@ -1,7 +1,8 @@
 """Cobb's ladder is reachable (docs/decisions.md, "The Assessor reads the chalk"): each stage's scene comes in a run of
-the work-hard-write-nothing schedule (`workings.py`) paced to bring Cobb to that stage on one of his visits that falls on
-a played day, since only a played day's morning carries his scene; and Wat's warning comes in such a run, steered into
-its own `when` too, paced to bring the first stage to a visit whose day before is played, the morning it rides on. Each
+the work-hard-write-nothing schedule (`workings.py`) paced to bring Cobb to that stage on one of his visits, played to
+past the morning that tells it (the visit's own when it is played, else the next played day's); and Wat's warning comes
+in such a run, steered into its own `when` too, paced to bring the stage he warns of to a visit whose day before is
+played, the morning it rides on. Each
 target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
 checked. A scene no visit brings fails, unless `assessor_held.json` holds it (`held.py`)."""
 
@@ -31,14 +32,11 @@ class Target:
     """The stage whose scene it is, or `WARNING`."""
     level: int
     """The step of the ladder Cobb must stand on at the visit."""
-    visits: tuple[int, ...]
-    """Cobb's visits to pace toward, earliest first."""
+    visits: tuple[tuple[int, int], ...]
+    """Cobb's visits to pace toward, earliest first, each with the day a run toward it plays to: past the morning that
+    tells it, or past the day before for the warning."""
     ahead: tuple[Aim, ...] = ()
     """Aims taken ahead of the schedule's: the warning's own `when`."""
-
-    def day(self, visit: int) -> int:
-        """The day a run toward `visit` plays to: past the visit's morning, or past the day before for the warning."""
-        return visit if self.stage == WARNING else visit + 1
 
 
 @dataclass(frozen=True)
@@ -59,18 +57,20 @@ def cobb_visits(world: World) -> tuple[int, ...]:
 
 
 def targets(world: World) -> tuple[Target, ...]:
-    """A target per stage on Cobb's visits that fall on a played day, then Wat's warning at the first stage on his
-    visits whose day before is played."""
+    """A target per stage on each of Cobb's visits that a played morning tells, then Wat's warning at the stage he
+    warns of on his visits whose day before is played."""
     law = world.content.assessor
     if law is None:
         return ()
-    played = {d.day for d in world.content.days.played}
-    out = [Target(s.scene, s.id, s.level, tuple(v for v in cobb_visits(world) if v in played)) for s in law.stages]
+    played = sorted(d.day for d in world.content.days.played)
+    told = tuple((v, t + 1) for v in cobb_visits(world) if (t := next((d for d in played if d >= v), None)) is not None)
+    out = [Target(s.scene, s.id, s.level, told) for s in law.stages]
     if law.warning is not None:
         when = when_of(world, law.warning)
-        eves = tuple(v for v in cobb_visits(world) if v - 1 in played)
-        ahead = together(world, [(c, c.states[0]) for c in when.conditions], max(eves, default=1) - 1) if when else ()
-        out.append(Target(law.warning, WARNING, law.stages[0].level, eves, ahead))
+        eves = tuple((v, v) for v in cobb_visits(world) if v - 1 in played)
+        last = max((v for v, _ in eves), default=1) - 1
+        ahead = together(world, [(c, c.states[0]) for c in when.conditions], last) if when else ()
+        out.append(Target(law.warning, WARNING, law.warning_from, eves, ahead))
     return tuple(out)
 
 
@@ -83,11 +83,11 @@ def climb(library: Library, target: Target) -> Branch:
     again checked; otherwise the last visit's run, unchecked, and the scene not come."""
     world, run = library.world(), None
     aims = (*target.ahead, *((v, s) for v, s in working_aims(world).items() if v not in dict(target.ahead)))
-    for visit in target.visits:
+    for visit, day in target.visits:
         name = f"assessor:{target.stage}:{visit}"
-        run = play(library, SEED, name, target.day(visit), using=paced(aims, target.level, visit), checked=False)
+        run = play(library, SEED, name, day, using=paced(aims, target.level, visit), checked=False)
         if _came(run, target.scene):
-            checked = play(library, SEED, name, target.day(visit), using=paced(aims, target.level, visit))
+            checked = play(library, SEED, name, day, using=paced(aims, target.level, visit))
             return Branch(target.scene, target.stage, checked, _came(checked, target.scene), "Cobb's ladder at")
     if run is None:
         run = play(library, SEED, f"assessor:{target.stage}", 1, checked=False)

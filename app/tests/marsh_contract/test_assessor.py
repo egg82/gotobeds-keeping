@@ -24,7 +24,7 @@ STUCK_FOUR = (2, 8, 15, 22)
 def world(**content: object) -> World:
     data = calendar_data()
     data["events"].append({"id": "cobb", "name": "Cobb", "hour": 10, "when": {"weekdays": ["thursday"]}})
-    return World(calendar_from_data(data), replace(NO_CONTENT, assessor=LAW, **content))
+    return World(calendar_from_data(data), replace(NO_CONTENT, **{"assessor": LAW, **content}))
 
 
 def stages(state: State, w: World) -> dict[int, str | None]:
@@ -102,19 +102,42 @@ def _played(*days: int) -> Days:
     return Days(tuple(PlayedDay(d, {**empty, Slot.MORNING: ("pat_visit",)}, False, "draft") for d in days), ())
 
 
-def test_on_a_played_day_his_scene_rides_along_and_wat_warns_the_day_before() -> None:
-    scenes = tuple(Scene(i, (), (), "draft") for i in ("pat_visit", "weighs", "notice", "seal", "warn"))
-    w = world(scenes=scenes, days=_played(17, 18, 25))
-    state = on(17, STUCK_FOUR[:2])
+SCENES = tuple(Scene(i, (), (), "draft") for i in ("pat_visit", "weighs", "notice", "seal", "warn"))
 
-    def beats(day: int) -> list[str | None]:
-        s, out = replace(state, day=day, slot=Slot.MORNING, beat=0), list[str | None]()
-        while (at := counter(s, w)) is not None:
-            out.append(at)
-            s = replace(s, beat=s.beat + 1)
-        return out
-    assert beats(17) == ["pat_visit", "warn"] and beats(18) == ["pat_visit", "weighs"]
-    assert beats(25) == ["pat_visit"], "two weeks stuck then a moving one: he stands below the first stage"
+
+def _beats(w: World, state: State, day: int) -> list[str | None]:
+    s, out = replace(state, day=day, slot=Slot.MORNING, beat=0), list[str | None]()
+    while (at := counter(s, w)) is not None:
+        out.append(at)
+        s = replace(s, beat=s.beat + 1)
+    return out
+
+
+def test_on_a_played_day_his_scene_rides_along_and_wat_warns_the_day_before() -> None:
+    w, state = world(scenes=SCENES, days=_played(17, 18, 25)), on(17, STUCK_FOUR[:2])
+    assert _beats(w, state, 17) == ["pat_visit", "warn"] and _beats(w, state, 18) == ["pat_visit", "weighs"]
+    assert _beats(w, state, 25) == ["pat_visit"], "two weeks stuck then a moving one: he stands below the first stage"
+
+
+def test_a_visit_on_a_day_nobody_played_is_told_once_on_the_next_played_morning() -> None:
+    state = on(17, STUCK_FOUR[:3])
+    assert {d: s for d, s in stages(replace(state, day=27), world()).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
+    w = world(scenes=SCENES, days=_played(17, 24, 26))
+    assert _beats(w, state, 24) == ["pat_visit", "weighs", "warn"], "the news first, then tomorrow's warning"
+    assert _beats(w, state, 26) == ["pat_visit", "notice"], "Thursday 18's weighing is not told again"
+    gap = world(scenes=SCENES, days=_played(17, 26))
+    assert _beats(gap, state, 26) == ["pat_visit", "weighs", "notice"], "two visits unplayed: each stage told once"
+    again = on(27, (*STUCK_FOUR[:3], 22))
+    assert {d: s for d, s in stages(again, world()).items() if s} == {18: "weighs", 25: "notice", 32: "seal"}
+    late = world(scenes=SCENES, days=_played(17, 33))
+    assert _beats(late, again, 33) == ["pat_visit", "weighs", "notice", "seal"]
+
+
+def test_wat_warns_only_of_a_visit_at_his_stage_or_higher() -> None:
+    state = on(17, STUCK_FOUR[:3])
+    w = world(scenes=SCENES, days=_played(17, 24), assessor=replace(LAW, warning_from=3))
+    assert _beats(w, state, 17) == ["pat_visit"], "Thursday 18 only weighs"
+    assert _beats(w, state, 24) == ["pat_visit", "weighs", "warn"], "Thursday 25 serves the notice"
 
 
 def test_the_content_checks_name_what_the_assessor_points_at_that_is_not_there() -> None:
@@ -130,6 +153,13 @@ def test_the_content_checks_name_what_the_assessor_points_at_that_is_not_there()
 def _law(**stage: object) -> dict[str, object]:
     base = {"id": "weighs", "name": "weighs", "level": 1, "scene": "weighs", "source": "draft"}
     return {"visits_on": "cobb", "stages": [{**base, **stage}], "signs": [], "source": "draft"}
+
+
+def test_the_warning_is_from_the_named_stage_or_else_the_first() -> None:
+    assert assessor_from_data(_law(label="weighs", level=2)).warning_from == 2
+    assert assessor_from_data({**_law(label="weighs", level=2), "warning_from": "weighs"}).warning_from == 2
+    with pytest.raises(ContentFormatError, match="warning_from: unknown_id"):
+        assessor_from_data({**_law(label="weighs"), "warning_from": "notice"})
 
 
 @pytest.mark.parametrize("label", [None, ""])

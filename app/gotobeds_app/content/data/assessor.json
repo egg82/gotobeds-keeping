@@ -5,7 +5,7 @@
       "id": "weighs",
       "name": "weighs your rare stock against the ledger",
       "label": "weighs your stock",
-      "level": 2,
+      "level": 1,
       "scene": "cobb_weighs",
       "source": "bible"
     },
@@ -13,7 +13,7 @@
       "id": "notice",
       "name": "serves a notice and takes Ebba's recipe book to the county",
       "label": "notice; book taken",
-      "level": 3,
+      "level": 2,
       "scene": "cobb_notice",
       "book_away_days": 14,
       "source": "bible"
@@ -22,13 +22,14 @@
       "id": "seal",
       "name": "seals the back room",
       "label": "back room sealed",
-      "level": 4,
+      "level": 3,
       "scene": "cobb_seals",
       "seal_nights": 5,
       "source": "bible"
     }
   ],
   "warning": "wat_warns_cobb",
+  "warning_from": "notice",
   "signs": [
     {
       "id": "no_tea",
