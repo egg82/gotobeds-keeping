@@ -9,7 +9,7 @@ sign-up: your saves stay in the browser, and a short code moves them to another 
 
 ![The shop seen from the causeway, before the first visit](docs/screenshots/front-desktop.png)
 
-![Bryony at the counter on the first morning](docs/screenshots/counter-desktop.png)
+![Bryony at the counter on a clear morning, with Ebba out on the causeway](docs/screenshots/counter-desktop.png)
 
 <img src="docs/screenshots/counter-phone.png" alt="The same morning on a phone" width="260">
 
