@@ -244,7 +244,8 @@ from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
 from .counter.order import counter, slot_beats
-from .counter.customers import coming, is_customer
+from .counter.customers import SERVE_HOURS, coming, is_customer, serve_hours
+from .slots import spend
 from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed, settle_trade
 from .counter.aside import calls_back
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
@@ -283,5 +284,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "is_customer", "slot_beats", "closing", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "is_customer", "serve_hours", "SERVE_HOURS", "spend", "slot_beats", "closing", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

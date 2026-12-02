@@ -1814,7 +1814,7 @@
     {"text": "."}
   ]},
   {"id": "hob_hands_chapped_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
-    {"text": "My hands are sore from the milking. Have you anything for "},
+    {"text": "My hands are sore from the milking. Can you make me up something for "},
     {"text": "chilblains", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": "?"}
   ]},
@@ -1846,7 +1846,7 @@
   {"id": "hob_stomach_indigestion_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've taken "},
     {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
-    {"text": ". Have you any ginger?"}
+    {"text": ". Could you make me up some ginger?"}
   ]},
   {"id": "hob_stomach_indigestion_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It comes on after I've eaten", "points_at": [{"kind": "feature", "id": "after_food"}]},
@@ -1904,8 +1904,8 @@
   {"id": "ivy_stomach_chill_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll sit by the fire with the ginger tonight. Thank you."},
   {"id": "ivy_stomach_chill_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That should settle it."},
   {"id": "ivy_hands_chilblains_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
-    {"text": "My fingers are bad again with the cold. Have you "},
-    {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": "My fingers are bad again with the cold. Could you make me up "},
+    {"text": "a goose-fat rub", "points_at": [{"kind": "condition", "id": "chapped"}]},
     {"text": "?"}
   ]},
   {"id": "ivy_hands_chilblains_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
@@ -1919,7 +1919,7 @@
   {"id": "ivy_hands_chilblains_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll rub the ointment in by the fire tonight."},
   {"id": "ivy_hands_chilblains_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's what I wanted."},
   {"id": "ivy_cough_dry_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
-    {"text": "Have you any "},
+    {"text": "Could you make me up some "},
     {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
     {"text": "? I've a cough that won't shift."}
   ]},
@@ -1951,7 +1951,7 @@
   {"id": "amos_cough_chesty_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I'd like some "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
-    {"text": " for this cough, if you have it."}
+    {"text": " for this cough, if you'd make some up."}
   ]},
   {"id": "amos_cough_chesty_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
@@ -1979,8 +1979,8 @@
   {"id": "amos_stomach_indigestion_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Ginger? Very well. I'll warm it."},
   {"id": "amos_stomach_indigestion_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I can manage peppermint water after my meals."},
   {"id": "wilf_hands_festered_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
-    {"text": "I cut my hand on the reeds again. Have you got "},
-    {"text": "some goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": "I cut my hand on the reeds again. Can you make me up "},
+    {"text": "some goose-fat rub", "points_at": [{"kind": "condition", "id": "chapped"}]},
     {"text": "?"}
   ]},
   {"id": "wilf_hands_festered_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
@@ -2039,7 +2039,7 @@
   {"id": "nan_cough_chesty_asked", "speaker": "nan", "mood": "glad", "source": "draft", "text": "Good. That's what I asked for, and that's what I've got."},
   {"id": "nan_cough_chesty_real", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Ebba would have given me horehound too, I dare say."},
   {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
-    {"text": "I've a cough that keeps me up at night. Have you any "},
+    {"text": "I've a cough that keeps me up at night. Could you make me up some "},
     {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
     {"text": "?"}
   ]},
@@ -2054,7 +2054,7 @@
   {"id": "hob_cough_dry_real", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "So it's a tickle, not my chest. I'll give the coltsfoot a try tonight."},
   {"id": "hob_cough_dry_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the horehound I asked for. Thank you."},
   {"id": "hob_stomach_chill_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
-    {"text": "My stomach has been churning all week. Have you "},
+    {"text": "My stomach has been churning all week. Could you make me up "},
     {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
     {"text": "?"}
   ]},
@@ -2084,7 +2084,7 @@
   {"id": "ivy_hands_festered_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's the ointment I wanted."},
   {"id": "ivy_hands_festered_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Goose fat? It isn't chapped, but thank you."},
   {"id": "ivy_stomach_indigestion_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
-    {"text": "I think I've eaten something that had turned. Have you "},
+    {"text": "I think I've eaten something that had turned. Could you make me up some "},
     {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
     {"text": "?"}
   ]},

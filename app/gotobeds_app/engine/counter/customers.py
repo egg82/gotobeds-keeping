@@ -23,6 +23,10 @@ from ..world import World
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
 
+SERVE_HOURS = 1
+"""Hours serving an ordinary customer takes, flat: the remedy is made up on the spot (design ruling on #428). Story visits
+cost nothing to serve."""
+
 _kept = Kept[tuple[int, str, int | None], dict[tuple[int, Slot], tuple[str, ...]]]()
 
 
@@ -88,6 +92,11 @@ def coming(world: World, seed: int, day: int, slot: Slot, since: int | None = No
     if (seed, season, since) not in kept:
         kept[seed, season, since] = _season(world, pool, seed, season, since)
     return kept[seed, season, since].get((day, slot), ())
+
+
+def serve_hours(world: World, visit: str) -> int:
+    """The hours a `Serve` of `visit` spends: `SERVE_HOURS` for an ordinary customer, else 0."""
+    return SERVE_HOURS if is_customer(world, visit) else 0
 
 
 def is_customer(world: World, beat: str) -> bool:

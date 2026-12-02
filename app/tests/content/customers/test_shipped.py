@@ -1,13 +1,14 @@
-"""The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, two on day two,
+"""The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
 after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from a shared
-family; mornings rise to three once the keeping has first been done. Letting one go leaves no record at all; serving one
-records its outcome and nothing else: no ledger, no trust, no stock, and no promise kept for the shop's colouring."""
+family; mornings rise to three once the keeping has first been done. Letting one go is free and leaves no record at all;
+serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
+colouring."""
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (Make, Next, Serve, Slot, apply, counter, is_customer, new_game, promises_kept, replay,
-                                 slot_beats)
+from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Wait, apply, counter, is_customer, new_game,
+                                 promises_kept, replay, slot_beats)
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
 
@@ -48,12 +49,13 @@ def test_a_customer_served_is_no_promise_kept_for_the_shops_colouring() -> None:
 
 
 @pytest.mark.parametrize("seed", [1, 2, 3, 4])
-def test_day_one_brings_one_customer_after_bryony_and_the_label_and_day_two_two_after_the_cart(seed: int) -> None:
+def test_day_one_brings_one_customer_after_bryony_and_the_label_and_day_two_one_after_the_cart(seed: int) -> None:
     state = new_game(seed, WORLD)
     one = [b for b in slot_beats(state, WORLD, 1, Slot.MORNING) if is_customer(WORLD, b)]
     assert slot_beats(state, WORLD, 1, Slot.MORNING)[:3] == ("bryony_gran_tired", "sleep_tea_label", *one) and len(one) == 1
     two = slot_beats(replace(state, day=2), WORLD, 2, Slot.MORNING)
-    assert two[0] == "josiah_cart" and all(is_customer(WORLD, b) for b in two[1:3]) and not is_customer(WORLD, two[3])
+    assert two[0] == "josiah_cart" and is_customer(WORLD, two[1]) and not is_customer(WORLD, two[2]), \
+        "one on day 2, so the salt eels and the customer both fit the morning's hours"
     for command in DAY_ONE:
         state = apply(state, command, WORLD)
     assert counter(state, WORLD) == one[0], "the first unguided practice comes once the guided First is done"
@@ -72,6 +74,12 @@ def test_letting_a_customer_go_records_nothing_and_serving_one_records_only_its_
     reply = visit.on_outcome[served.results[-1][1]]
     assert served.results[:-1] == state.results and reply.meets == "real_problem"
     assert (served.ledger, served.stock, served.trust) == (state.ledger, state.stock, state.trust)
+    assert (gone.hours_left, served.hours_left) == (state.hours_left, state.hours_left - SERVE_HOURS) == (2, 1), \
+        "letting them go is free; serving takes the hour the remedy is made up in"
+    drained = apply(state, Wait(state.hours_left), WORLD)
+    with pytest.raises(Refused, match="not_enough_hours"):
+        apply(drained, Serve(visit.id, answer.condition, answer.remedy), WORLD)
+    assert counter(apply(drained, Next(), WORLD), WORLD) != visit.id, "with no hours left they can still be let go"
     log = [*DAY_ONE, Serve(visit.id, answer.condition, answer.remedy)]
     assert replay(1, log, WORLD) == served
 

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 86,
+  "save_id": 35,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -14,7 +14,145 @@
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
-  "counter": null,
+  "counter": {
+   "beat": "amos_cough_chesty",
+   "kind": "diagnosis",
+   "who": [
+    {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    }
+   ],
+   "lines": [
+    {
+     "id": "amos_cough_chesty_ask",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "I'd like some ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "coltsfoot",
+       "points_at": [
+        {
+         "kind": "condition",
+         "id": "dry_cough"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": " for this cough, if you'd make some up.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_cough_chesty_signs",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "It rattles in my chest",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "rattles"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": " when I climb the tower stair. ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "I've no fever",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "feverish"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ". I'd know if I had.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_cough_chesty_news",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "I swept the church on Saturday and found three hymn books nobody has opened since Michaelmas.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    }
+   ],
+   "case": "cough_chesty",
+   "guided": false,
+   "trade": null,
+   "picks": null,
+   "pages": [
+    {
+     "villager": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "trades": "He brings a pear every autumn, because Ebba liked them.",
+     "history": [
+      "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
+     ],
+     "ebba": [
+      "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+     ]
+    }
+   ],
+   "guides_make": null,
+   "terms": null,
+   "sealed_until": null,
+   "declinable": false,
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null,
+   "serve_hours": 1,
+   "serve_refused": null
+  },
   "ledger": [
    {
     "visit": "bryony_gran_tired",

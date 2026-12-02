@@ -210,10 +210,19 @@ played morning brings ordinary customers after its story beats, each with a smal
   a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
   the villager, the second that villager's problem (`engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
-  echoes, and none ever trades. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
+  echoes, and none ever trades.
+- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
+  serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
+  takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
+  the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
+  `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
+  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. Letting a
+  customer go is free. There is no saved-recipe discount: nothing ties a family to a recipe the player saves. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
-  two has two, after Josiah's cart; later mornings have two, and three once the keeping (the second working) is taught;
+  two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
+  saying why (the want's note only dropped its line); later mornings have two, and three once the keeping (the second
+  working) is taught;
   afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
   working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,
   never on a day number, since a player who turns Wat down learns the keeping later, or never (design ruling on #428).
@@ -227,9 +236,9 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **The readings** come from three families that share a feature table (the design doc's "pick a domain with shared
   features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red) and the
   stomach (does it come after eating, is there a fever). Each family's three conditions are met in readings whose truth
-  differs, so the same table asks a different answer of a different visitor, and the remedies are the shop's shelf
-  things (goose fat, horehound, coltsfoot, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, ginger,
-  peppermint water). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
+  differs, so the same table asks a different answer of a different visitor, and the remedies are shelf preparations
+  made up on the spot (a goose-fat rub, horehound syrup, coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey
+  ointment, barley water, warmed ginger, peppermint water): no line has a jar taken down. Each reading has two features, a size plan row and the solver's check, and is reached in a steered
   run like every case ("Every visit and case is reached").
 - **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
   and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season

@@ -1,5 +1,5 @@
 {
- "save_id": 87,
+ "save_id": 36,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -102,7 +102,9 @@
   "declinable": true,
   "deferrable": false,
   "blank_list": null,
-  "owing": null
+  "owing": null,
+  "serve_hours": 0,
+  "serve_refused": null
  },
  "ledger": [],
  "wants": [],

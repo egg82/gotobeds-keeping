@@ -2629,6 +2629,25 @@
                 "type": "null"
               }
             ]
+          },
+          "serve_hours": {
+            "type": "integer",
+            "title": "Serve Hours"
+          },
+          "serve_refused": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_enough_hours",
+                  "slot_closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serve Refused"
           }
         },
         "type": "object",
@@ -2648,7 +2667,9 @@
           "declinable",
           "deferrable",
           "blank_list",
-          "owing"
+          "owing",
+          "serve_hours",
+          "serve_refused"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
