@@ -46,4 +46,4 @@ def filled(state: engine.State) -> engine.State:
     """The state with the fields no walk reaches set by hand: shaped like the engine's own values, not reached by play."""
     return replace(state, coming=(engine.Coming(4, "a-forager", True), engine.Coming(9, "another")), clues=(("shelf", 2),),
                    kept_label="kept", forgot_ebba=True, earned_name=True, next_up=("a-scene", "a-visit"),
-                   introducing=True, introduced=(("an-intro", 2, engine.Slot.NIGHT),))
+                   introduced=(("an-intro", 2, engine.Slot.NIGHT, True),))

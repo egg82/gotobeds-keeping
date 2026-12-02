@@ -118,6 +118,7 @@ export class CounterState implements PageState {
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, line: string | null, then: () => void) => this.introduce(intro, line, then),
+      clearTalk: () => { this.replies = []; this.index = 0; if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
     };
   }
 

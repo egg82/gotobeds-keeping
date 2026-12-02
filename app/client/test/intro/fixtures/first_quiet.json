@@ -1,6 +1,6 @@
 {
- "save_id": 47,
- "commands": 6,
+ "save_id": 94,
+ "commands": 4,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -253,7 +253,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_teal",
+  "id": "idle_winter_candle",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -262,7 +262,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "A fowler walks by with a string of teal over his shoulder. He holds them up to your window as if you had asked.",
+    "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
     "points_at": [],
     "cue": null
    }
@@ -384,6 +384,11 @@
     "id": "back_room",
     "points_at": "to_back_room",
     "line": "There is work waiting in the back room tonight. Go through to do it."
+   },
+   {
+    "id": "grimoire",
+    "points_at": "open_grimoire",
+    "line": "The grimoire holds what you have learned so far, and Ebba's own notes. Reading it takes no time."
    },
    {
     "id": "calendar",

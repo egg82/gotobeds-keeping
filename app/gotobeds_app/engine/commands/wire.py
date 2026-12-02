@@ -36,7 +36,7 @@ def to_wire(command: Command) -> tuple[str, Payload]:
         case Renew(ring=ring):
             return "renew", {"ring": ring}
         case Name(name=name, gender=gender, introduce=introduce):
-            return "name", {"name": name, "gender": gender, "introduce": True} if introduce else {"name": name, "gender": gender}
+            return "name", {"name": name, "gender": gender} if introduce is None else {"name": name, "gender": gender, "introduce": introduce}
         case Choose(visit=visit, pick=pick):
             return "choose", {"visit": visit, "pick": pick}
         case Source(sourcing=sourcing):

@@ -42,13 +42,24 @@ def test_each_command_goes_to_the_wire_and_back(command: object, wire: tuple[str
     assert from_wire(*wire) == command
 
 
-def test_a_name_from_before_introductions_reads_the_switch_off_and_bad_payloads_are_refused():
-    assert from_wire("name", {"name": "Tester", "gender": "she"}) == Name("Tester", "she", False)
+def test_a_name_from_before_introductions_has_no_switch_of_its_own_and_bad_payloads_are_refused():
+    assert from_wire("name", {"name": "Tester", "gender": "she"}) == Name("Tester", "she", None)
     bad: list[tuple[str, dict[str, object]]] = [("name", {"name": "T", "gender": "she", "introduce": "yes"}),
                                                 ("introduce_shop", {"on": 1}), ("introduce", {"intro": 3})]
     for kind, payload in bad:
         with pytest.raises(Refused, match="bad_payload"):
             from_wire(kind, payload)
+
+
+def test_a_save_named_before_introductions_has_the_switch_on_nothing_greyed_and_its_mechanics_steps_pending():
+    world = library().world()
+    state = apply(new_game(1, world), Name("Tester", "she"), world)
+    assert (state.introducing, greyed(state, world)) == (True, ())
+    for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next()):
+        state = apply(state, command, world)
+    assert _step_id(state) == "slot_passes"
+    with pytest.raises(Refused, match="already_introduced"):
+        apply(state, Introduce("grimoire"), world)
 
 
 def test_with_the_switch_off_nothing_is_greyed_and_no_step_comes():
@@ -58,14 +69,22 @@ def test_with_the_switch_off_nothing_is_greyed_and_no_step_comes():
     assert slot_done(_morning_done(False), world)
 
 
-def test_with_it_on_the_bar_starts_greyed_and_the_first_quiet_moment_holds_the_slot_for_its_steps():
+def test_with_it_on_the_bar_starts_greyed_and_a_quiet_moment_holds_one_step_the_pass_first():
+    """The first quiet moment's step is the one for what the player must do now, the slot passing; once it has been on
+    screen the slot holds no other, though the wall's note and the grimoire are waiting."""
     world = library().world()
     assert [g.id for g in greyed(_named(True), world)] == BAR
     state = _morning_done(True)
-    assert _step_id(state) == "wall_notes" and not slot_done(state, world)
-    state = apply(apply(state, Introduce("wall_notes"), world), Introduce("grimoire"), world)
-    now = introduction_step(state, world)
-    assert now is not None and now.when == "slot_passes" and slot_done(state, world)
+    assert _step_id(state) == "slot_passes" and slot_done(state, world)
+    after = apply(state, Introduce("slot_passes"), world)
+    assert (_step_id(after), slot_done(after, world)) == (None, True)
+    assert _step_id(replace(after, introduced=())) == "slot_passes", "the slot is spent by the step shown, nothing else"
+
+
+def test_a_greyed_control_tapped_early_uses_up_no_quiet_moment():
+    world = library().world()
+    state = apply(_morning_done(True), Introduce("calendar"), world)
+    assert state.introduced[-1] == ("calendar", 1, state.slot, False) and _step_id(state) == "slot_passes"
 
 
 def test_a_step_never_comes_while_someone_is_at_the_counter():
@@ -78,7 +97,7 @@ def test_introducing_takes_no_time_and_is_refused_for_an_unknown_or_done_step():
     state = _morning_done(True)
     after = apply(state, Introduce("calendar"), world)
     assert (after.day, after.slot, after.hours_left, after.turn) == (state.day, state.slot, state.hours_left, state.turn + 1)
-    assert after.introduced == (("calendar", 1, state.slot),)
+    assert after.introduced == (("calendar", 1, state.slot, False),)
     for intro, reason in (("nowhere", "unknown_intro"), ("calendar", "already_introduced")):
         with pytest.raises(Refused, match=reason):
             apply(after, Introduce(intro), world)
@@ -88,7 +107,7 @@ def test_introducing_takes_no_time_and_is_refused_for_an_unknown_or_done_step():
 
 def test_off_mid_run_ungreys_everything_and_on_again_brings_back_only_the_steps_not_done():
     world = library().world()
-    state = apply(apply(_morning_done(True), Introduce("wall_notes"), world), Introduce("grimoire"), world)
+    state = apply(_morning_done(True), Introduce("grimoire"), world)
     off = apply(state, IntroduceShop(False), world)
     assert (greyed(off, world), introduction_step(off, world), slot_done(off, world)) == ((), None, True)
     on = apply(off, IntroduceShop(True), world)

@@ -32,17 +32,22 @@ def test_the_shipped_steps_come_before_what_needs_them_on_the_first_days():
     assert check_introductions(library(), 1, SHORT) == ()
 
 
+def _new(lib: Library) -> list[str]:
+    """The violations a planted list adds to the shipped one's, each as player and detail."""
+    shipped = {(f.player, f.violation.detail) for f in check_introductions(library(), 1, SHORT)}
+    return sorted(f"{f.player}: {f.violation.detail}" for f in check_introductions(lib, 1, SHORT)
+                  if (f.player, f.violation.detail) not in shipped and f.violation.invariant == INTRO_LATE)
+
+
 def test_a_step_placed_after_its_need_turns_it_red():
     """The want's step waiting for a night that is short of hours never comes, and the want is made all the same."""
-    found = check_introductions(_moved(library(), "make_want", "night_short"), 1, SHORT)
-    assert {f.violation.invariant for f in found} == {INTRO_LATE}
-    assert all(f.violation.detail.startswith("make_want needed on day 4 morning") for f in found)
+    assert _new(_moved(library(), "make_want", "night_short")) == [
+        f"introduced_{p}: make_want needed on day 4 morning before it was introduced" for p in ("diligent", "obliging")]
 
 
 def test_a_control_promised_on_days_one_and_two_that_comes_later_turns_it_red():
-    found = check_introductions(_moved(library(), "window", "night_work"), 1, SHORT)
-    assert [f.violation.detail for f in found if f.violation.invariant == INTRO_LATE] == [
-        "window needed on day 2 night before it was introduced"] * 2
+    assert _new(_moved(library(), "grimoire", "night_work")) == [
+        f"introduced_{p}: grimoire needed on day 2 night before it was introduced" for p in ("diligent", "obliging")]
 
 
 def test_a_state_whose_only_way_forward_is_greyed_turns_it_red(monkeypatch: pytest.MonkeyPatch):

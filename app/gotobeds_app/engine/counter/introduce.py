@@ -3,8 +3,9 @@ the page shows now, the bar's controls still greyed, and the two commands that m
 command or spends time: a step pending, or a control greyed, never makes a command refuse.
 
 With the save's switch on (`State.introducing`), the step now is the first in content order not yet done whose `when`
-holds, and only while nobody is at the counter, so a step never interrupts a visit or a guided First. Each `when` is a
-field of the state:
+holds, only while nobody is at the counter, so a step never interrupts a visit or a guided First, and only one to a
+slot: once a step has been on screen in a slot, the rest wait for a later one. Content order puts first what the player
+must do now (the slot passing, on a done slot). Each `when` is a field of the state:
 
 - `note_on_wall`: a commission or a want stands on the ledger.
 - `wait_offered`: the settled counter offers a wait (`supply/blocked.py`).
@@ -12,12 +13,12 @@ field of the state:
 - `want_at_night`: it is night, and a want's recipe is known and its inputs held, so it could be made by day.
 - `night_work`: it is night and the back room holds work: a working owed or a ring to renew.
 - `night_short`: it is night, staying up is accepted, and some owed working needs more hours than the night has left.
-- `quiet`: the slot holds nothing more (`passing/empty.py`, `is_empty`) and no `quiet` step was done in it, so the bar's
-  controls come one to a quiet moment.
+- `quiet`: the slot holds nothing more (`passing/empty.py`, `is_empty`).
 - `slot_passes`: the slot holds nothing more; the step points at the pass itself, so it alone does not hold the slot.
 
 `Introduce(intro)`: refused `unknown_intro` for an id the content lacks and `already_introduced` for one done; otherwise
-the step is recorded with today and the slot, whether it was pending, greyed or neither. `IntroduceShop(on)`: refused
+the step is recorded with today, the slot, and whether it was the step on screen (a greyed control tapped early uses up no
+slot). A save named before introductions counts every step with `greys` as done (`State.bar_introduced`). `IntroduceShop(on)`: refused
 `unchanged` when the switch already reads `on`. The record is kept while the switch is off."""
 
 from dataclasses import replace
@@ -44,13 +45,13 @@ from .wants import standing
 SHORT = "not_enough_hours"
 
 
-def done(state: State, intro: str) -> bool:
-    return any(i == intro for i, _, _ in state.introduced)
+def done(state: State, intro: Introduction) -> bool:
+    return (state.bar_introduced and intro.greys) or any(i == intro.id for i, _, _, _ in state.introduced)
 
 
-def _quiet_done(state: State, world: World) -> bool:
-    quiet = {s.id for s in world.content.introductions if s.when == "quiet"}
-    return any(i in quiet and (d, s) == (state.day, state.slot) for i, d, s in state.introduced)
+def _shown_here(state: State) -> bool:
+    """A step has been on screen in this slot already."""
+    return any(shown and (d, s) == (state.day, state.slot) for _, d, s, shown in state.introduced)
 
 
 def _work(state: State, world: World) -> list[str | None]:
@@ -84,9 +85,7 @@ def holds(state: State, world: World, when: str) -> bool:
         case "night_short":
             offer = stay_up_offer(state, world)
             return night and offer is not None and offer.refused is None and SHORT in _work(state, world)
-        case "quiet":
-            return is_empty(state, world) and not _quiet_done(state, world)
-        case "slot_passes":
+        case "quiet" | "slot_passes":
             return is_empty(state, world)
         case _:
             return False
@@ -95,9 +94,9 @@ def holds(state: State, world: World, when: str) -> bool:
 def step(state: State, world: World) -> Introduction | None:
     """The step the page shows now, or None: the switch is off, an ending is fixed, someone is at the counter, or no
     step not yet done has its moment now."""
-    if not state.introducing or frozen(state) or counter(state, world) is not None:
+    if not state.introducing or frozen(state) or counter(state, world) is not None or _shown_here(state):
         return None
-    return next((s for s in world.content.introductions if not done(state, s.id) and holds(state, world, s.when)), None)
+    return next((s for s in world.content.introductions if not done(state, s) and holds(state, world, s.when)), None)
 
 
 def holds_slot(state: State, world: World) -> bool:
@@ -110,15 +109,18 @@ def greyed(state: State, world: World) -> tuple[Introduction, ...]:
     """The steps for the bar's controls still greyed, in content order; none with the switch off."""
     if not state.introducing:
         return ()
-    return tuple(s for s in world.content.introductions if s.greys and not done(state, s.id))
+    return tuple(s for s in world.content.introductions if s.greys and not done(state, s))
 
 
 def introduce(state: State, world: World, command: Introduce) -> State:
-    if all(s.id != command.intro for s in world.content.introductions):
+    intro = next((s for s in world.content.introductions if s.id == command.intro), None)
+    if intro is None:
         raise Refused("unknown_intro")
-    if done(state, command.intro):
+    if done(state, intro):
         raise Refused("already_introduced")
-    return replace(state, introduced=(*state.introduced, (command.intro, state.day, state.slot)))
+    now = step(state, world)
+    shown = now is not None and now.id == intro.id
+    return replace(state, introduced=(*state.introduced, (intro.id, state.day, state.slot, shown)))
 
 
 def switch(state: State, command: IntroduceShop) -> State:

@@ -4,6 +4,8 @@
 // `introduce`, says its line and then does what it always does. The step's own control is lit the same way.
 import './intro.css';
 import type { IntroductionView, IntroductionsView } from '../api';
+import type { Counter } from '../counter/facts';
+import type { Item } from '../counter/talk/talk';
 import { el } from '../counter/dom';
 import { actionButton, labelOf, type ActionId, type Fill } from '../actions/vocabulary';
 
@@ -65,4 +67,10 @@ export function stepBox(doc: Document, step: IntroductionView, introduce: Introd
 export function stepOn(intros: IntroductionsView | null, targets: readonly string[]): IntroductionView | null {
   const step = intros?.step ?? null;
   return step !== null && targets.includes(step.points_at) ? step : null;
+}
+
+/** A quiet moment on screen: nobody at the counter, no account-book page open, and nothing on the slip but the slot's
+ * closing line (or nothing at all), so no beat's person is there. A step is drawn, and lights its control, only then. */
+export function quietNow(counter: Counter | null, item: Item | undefined, pageOpen: boolean): boolean {
+  return counter !== null && counter.visit === null && !pageOpen && (item === undefined || item.line.id === counter.closing?.id);
 }

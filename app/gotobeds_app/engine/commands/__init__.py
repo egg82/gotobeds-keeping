@@ -19,7 +19,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  by the page: the villager's return commits it (`counter/aside.py`); kept so logs that hold it replay.
     Name(name, gender, introduce)  ("name", {"name": str, "gender": str} or with "introduce": bool): the player's own
                  name and gender, the save's first command (`standing/you.py`), and whether the shop is introduced
-                 (`counter/introduce.py`); a log from before introductions has no "introduce", which reads false.
+                 (`counter/introduce.py`); a log from before introductions has no "introduce" (None): its switch reads on
+                 with the bar's controls already introduced.
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
     Renew(ring)  ("renew", {"ring": str}): renew a slack ring on the back-room wall at night, one tap with no threading
@@ -118,7 +119,7 @@ class Renew:
 class Name:
     name: str
     gender: str
-    introduce: bool = False
+    introduce: bool | None = None
 
 
 @dataclass(frozen=True)

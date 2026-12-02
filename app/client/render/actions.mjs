@@ -104,6 +104,9 @@ const PLANTS = {
   'End live while Go on passes the slot': ['resting, the slot done', () => {
     document.querySelector('[data-action="end_slot"]').removeAttribute('aria-disabled');
   }],
+  'a stood-down End without its name': ['resting, the slot done', () => {
+    document.querySelector('[data-stood-down]').removeAttribute('aria-label');
+  }],
   'a greyed control without its name': ['introduce: the bar greyed at the opening', () => {
     document.querySelector('[data-greyed]').removeAttribute('aria-label');
   }],

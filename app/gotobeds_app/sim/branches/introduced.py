@@ -102,7 +102,7 @@ def _blocked(state: State, world: World) -> str | None:
 
 
 def _late(before: State, after: State, command: Command, world: World) -> list[str]:
-    done = {i for i, _, _ in before.introduced}
+    done = {i for i, *_ in before.introduced}
     return [k for k, need in NEEDS.items() if need is not None and k not in done and need(before, after, command, world)]
 
 

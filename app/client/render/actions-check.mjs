@@ -21,6 +21,7 @@ export function collect() {
     greyed: b.dataset.greyed !== undefined,
     name: b.getAttribute('aria-label'),
     live: b.getAttribute('aria-disabled') !== 'true' && !b.disabled,
+    stoodDown: b.dataset.stoodDown !== undefined,
   }));
 }
 
@@ -52,6 +53,11 @@ export function violations(drawn, actions, labelOf) {
   for (const c of ids.filter((x) => x.greyed)) {
     if (c.action === 'menu') out.push('menu: greyed, and Menu is never greyed');
     if (c.name !== `${labelOf(c.action, c.fill)}, not yet introduced`) out.push(`${c.action}: greyed, its name says "${c.name}"`);
+  }
+  for (const c of ids.filter((x) => x.stoodDown)) {
+    if (c.name !== `${labelOf(c.action, c.fill)}: use Go on`) out.push(`${c.action}: stood down, its name says "${c.name}"`);
+    if (c.live) out.push(`${c.action}: stood down but live`);
+    if (!ids.some((x) => x.action === 'go_on_slot' && x.live)) out.push(`${c.action}: stood down with no Go on to point at`);
   }
   const passing = ids.filter((c) => c.live && actions[c.action].passes === true);
   if (passing.length > 1) out.push(`${passing.map((c) => c.action).join(' and ')} both end the slot`);

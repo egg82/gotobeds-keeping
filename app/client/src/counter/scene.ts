@@ -16,8 +16,8 @@ import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
-import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
-import { mark, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
+import { decision, iconButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
+import { mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -170,6 +170,18 @@ export function endButton(doc: Document, counter: Counter | null, endSlot: ((con
   return button;
 }
 
+/** End while a done slot's "Go on" passes the slot: greyed, its name saying to use "Go on", and a tap that only moves
+ * the focus there. It never ends the slot itself, so the two are never one button offered twice. */
+function stoodDown(doc: Document, counter: Counter): HTMLElement {
+  const fill = { slot: counter.slot.label };
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => b.closest('.counter')?.querySelector<HTMLElement>('[data-action="go_on_slot"]')?.focus(), fill);
+  button.classList.add('end', 'greyed');
+  button.dataset['stoodDown'] = '';
+  button.setAttribute('aria-disabled', 'true');
+  button.setAttribute('aria-label', `${labelOf('end_slot', fill)}: use Go on`);
+  return button;
+}
+
 /** The edge shelf's nav, marked as the bar region. */
 export function shelfBar(doc: Document): HTMLElement {
   const bar = region(el(doc, 'nav', 'shelf region front'), 'bar');
@@ -190,7 +202,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, guided || counter?.slotDone === true ? null : (b) => actions.endSlot(b), actions.introduce),
+    counter?.slotDone === true && !guided ? stoodDown(doc, counter) : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
     shelfButton(doc, 'icons', 'lantern', 'menu', live(() => actions.toTitle())),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
@@ -201,8 +213,9 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const parts = drawParts(doc, counter, reading, actions);
   const read = atEnd(reading.talk, reading.index);
   const guide = makeGuide(counter, read);
-  // An introduction's step lights its control only once its line is up, after the last line is read.
-  const lit = counter === null || (read && reading.page === null) ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
+  // An introduction's step lights its control only in a quiet moment, when its line is up (intro/intro.ts, `quietNow`).
+  const quiet = read && quietNow(counter, reading.talk.items[reading.index], reading.page !== null);
+  const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
   room.append(topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide), shelf(doc, lit, actions, guide !== null));
   return room;

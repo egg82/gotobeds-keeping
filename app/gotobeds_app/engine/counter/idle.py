@@ -57,8 +57,9 @@ def closing(state: State, world: World) -> Vignette | None:
 
 
 def close(state: State, world: World) -> State:
-    """`state` with its closing vignette's draws counted (`EndSlot` from a done slot), or unchanged when it has none."""
-    drawn = _draw(state, world) if closing(state, world) is not None else None
+    """`state` with its closing vignette's draws counted (`EndSlot` from a slot with nothing more in it), or unchanged
+    when it has none. An introduction step pending does not change it, so no logged `EndSlot` draws differently for one."""
+    drawn = _draw(state, world) if not frozen(state) and is_empty(state, world) else None
     return state if drawn is None else drawn.state
 
 
