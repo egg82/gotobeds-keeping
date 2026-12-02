@@ -86,6 +86,7 @@ class ShelfRow {
 }
 
 export class ShelvesSheet implements PageState {
+  trace() { return { screen: 'shelves' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

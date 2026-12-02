@@ -9,6 +9,7 @@ import { waitLabel } from '../talk/visitor';
 import { drawWaitDetail } from './wait-panel';
 
 export class WaitOfferSheet implements PageState {
+  trace() { return { screen: 'wait' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

@@ -14,12 +14,13 @@ NAME = PKG.name
 
 ALLOWED: dict[str, set[str]] = {
     "accounts": {"clock", "db", "logs", "saves"},
-    "api": {"accounts", "build_header", "clock", "db", "engine", "logs", "saves", "services"},
+    "api": {"accounts", "build_header", "clock", "db", "engine", "logs", "saves", "services", "trace"},
     "content": {"engine", "minigames"},
     "db": {"logs"},
     "saves": {"clock", "db", "logs"},
     "services": {"accounts", "content", "engine", "saves"},
     "sim": {"content", "engine", "logs", "minigames"},
+    "trace": {"db"},
     "web": {"build_header", "logs"},
 }
 PURE = {"engine", "minigames"}

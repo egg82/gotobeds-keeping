@@ -30,6 +30,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
 }
 
 export class SourceSheet implements PageState {
+  trace() { return { screen: 'source' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

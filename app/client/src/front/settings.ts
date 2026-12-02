@@ -9,6 +9,7 @@ import { CREDITS, SAMPLE, SETTINGS } from './text';
 const ROWS: readonly Setting[] = ['size', 'font', 'motion', 'sound', 'volume'];
 
 export class SettingsSheet extends FrontSheet {
+  trace() { return { screen: 'settings' }; }
   private credits = false;
   private prefs: Prefs = currentPrefs();
 
