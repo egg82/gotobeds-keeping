@@ -50,6 +50,8 @@ const ask = { ...asking, picks: [], sealed_until: until };
 assert.deepEqual(choiceSpecs(ask).map((s) => s.command.kind), ['next', 'decline'], 'an ask with every pick sealed out can still be let go or turned down');
 assert.equal(bookAwayText(sealed), "The county has Ebba's recipe book until Thursday 12 March. Only what you know by heart can be made.");
 assert.equal(bookAwayText(climbing), null);
+assert.equal(bookAwayText(sealed, true), 'The county has the recipe book until Thursday 12 March. Only what you know by heart can be made.',
+  'once the shopkeeper has forgotten Ebba the book is not named as hers');
 
 const counted = countedJson as AssessorView;
 assert.ok(assessorTexts(counted, 81).includes('Cobb counted the Saltcote children: forty, where it has always been forty-one'),

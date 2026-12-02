@@ -134,6 +134,12 @@ class State:
     `"nothing"` term when none was (`counter/terms.py`). Never removed; paid only if the work concludes."""
     ending: Reached | None = None
     """The ending, fixed by the first command that reached it (`endings/pick.py`, `fix`); None until then."""
+    forgot_ebba: bool = False
+    """The shopkeeper has forgotten Ebba, written by an ending's scene (`endings/after.py`, `scene_step`): from then on
+    the page names her as nobody they remember."""
+    kept_label: str | None = None
+    """The label the shopkeeper kept back when the blank labels were written in, by an ending's scene: `"blank"`, one
+    they can't place, or `"her_name"`, in their own hand and saying Ebba; None before."""
     tried: tuple[tuple[str, int], ...] = ()
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""

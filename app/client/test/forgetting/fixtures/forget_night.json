@@ -1,5 +1,5 @@
 {
- "save_id": 51,
+ "save_id": 42,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -163,7 +163,9 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Tea"
+  "next_memory": "Tea",
+  "forgot_ebba": false,
+  "kept_label": null
  },
  "chalk": null,
  "figure": null,

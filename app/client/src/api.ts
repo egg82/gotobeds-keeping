@@ -36,6 +36,7 @@ export type ChalkView = components['schemas']['ChalkView'];
 export type AssessorView = components['schemas']['AssessorView'];
 export type NightWorkView = components['schemas']['NightWorkView'];
 export type CostsView = components['schemas']['CostsView'];
+export type KeptLabelView = components['schemas']['KeptLabelView'];
 export type ThreadingView = components['schemas']['ThreadingView'];
 export type ReleaseWorkView = components['schemas']['ReleaseWorkView'];
 export type UnthreadingView = components['schemas']['UnthreadingView'];

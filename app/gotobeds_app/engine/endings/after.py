@@ -1,5 +1,6 @@
 """Play once an ending is fixed on `State.ending` (docs/decisions.md, "Once an ending is fixed, play is its own scenes"):
-that ending's own scenes, and the days passing to reach them. Nothing else changes the save: `apply` accepts only the
+that ending's own scenes, what they write (`scene_step`), and the days passing to reach them. Nothing else changes the
+save: `apply` accepts only the
 commands of `STILL` (`refusal`), every listing of work, making, sourcing or sitting offers nothing (`frozen`), and a dawn
 lapses no commission, gives no ring way and brings no sourcing (`passing/dawn.py`), so the ledger and the wall stand as
 they stood when the ending was fixed.
@@ -8,13 +9,21 @@ Which beats come (`beats_on`): on the walk's dawn (`standing/costs.py`, `walk_da
 the morning and nothing else comes that day, the shop being empty; on any day after the one the ending was fixed on,
 only the beats whose `when` is about that ending (`names_ending`: its `ending`, its `door`, or a `fiction` it
 carries); before then, every beat placed. An ending with no scenes (`has_scenes`) has nothing to play after its day, so
-its ending day's afternoon ends on its `card`, a plain scene saying so, that no `when` can hold back."""
+its ending day's afternoon ends on its `card`, a plain scene saying so, that no `when` can hold back.
+
+What a scene writes as it is seen (`scene_step`, by its `step`; the content checks give a step only to a scene keyed
+on an ending): `forget_ebba` blanks the label of every recipe as a memory spent, with no working recorded
+(`standing/costs.py`, `blank_all`), and sets `State.forgot_ebba`; `write_labels` writes every blank label back in,
+emptying `State.forgotten` (the mastery the blanking reset stays reset); `keep_blank_label` and `keep_named_label` set
+`State.kept_label`."""
+
+from dataclasses import replace
 
 from ..commands import Command, EndSlot, Next, WaitFor
-from ..content import Content, EndingType
+from ..content import Content, EndingType, Scene
 from ..day import Slot
 from ..passing.beat_state import when_of
-from ..standing.costs import walk_day
+from ..standing.costs import blank_all, walk_day
 from ..state import State
 from ..world import World
 from .pick import names_ending
@@ -32,6 +41,19 @@ def frozen(state: State) -> bool:
 def refusal(state: State, command: Command) -> str | None:
     """`ENDING_REACHED` for a command outside `STILL` once an ending is fixed; None otherwise."""
     return ENDING_REACHED if frozen(state) and not isinstance(command, STILL) else None
+
+
+KEPT = {"keep_blank_label": "blank", "keep_named_label": "her_name"}
+"""The `State.kept_label` each keeping step writes."""
+
+
+def scene_step(state: State, world: World, scene: Scene) -> State:
+    """`state` with what seeing `scene` writes beyond its result."""
+    if scene.step == "forget_ebba":
+        return replace(blank_all(state, tuple(r.id for r in world.content.recipes)), forgot_ebba=True)
+    if scene.step == "write_labels":
+        return replace(state, forgotten=())
+    return state if scene.step is None else replace(state, kept_label=KEPT[scene.step])
 
 
 def _fixed_on(state: State, world: World) -> int | None:

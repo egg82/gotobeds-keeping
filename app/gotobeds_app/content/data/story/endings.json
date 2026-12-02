@@ -4,7 +4,7 @@
     {"id": "nine_nights", "kind": "patron", "patrons": ["bryony"], "ebba": {"day": 417, "post": null}, "source": "bible"},
     {"id": "honest_prices", "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes"], "ebba": {"day": 284, "post": 0}, "source": "bible"},
     {"id": "something_new", "kind": "patron", "patrons": ["abner"], "ebba": {"day": 284, "post": null}, "source": "bible"},
-    {"id": "sent_home", "kind": "patron", "patrons": ["lettice"], "ebba": {"day": 337, "post": null}, "source": "bible"},
+    {"id": "sent_home", "kind": "patron", "patrons": ["lettice"], "ebba": {"day": 302, "post": null}, "source": "bible"},
     {"id": "the_broker", "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "card": "card_the_broker", "ebba": null, "source": "bible"},
     {"id": "led_home", "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "card": "card_led_home", "ebba": null, "source": "bible"},
     {"id": "boots_that_fit", "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "card": "card_boots_that_fit", "ebba": null, "source": "bible"},
