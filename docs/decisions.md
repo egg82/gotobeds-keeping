@@ -56,7 +56,8 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still offered.
+  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still
+  offered. A make that makes nothing (a kept input, such as Wilf's eel under salt) never holds a slot (#360).
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
@@ -348,6 +349,16 @@ a working whose cases bunch at the ceiling is raised in review.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
+
+## Every visit and case is reached
+
+Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
+the ring, releasing, calling back or forgetting each reply owes) is taken on, in at least one steered run of the
+simulator's `--seeds 0` sweep, or the build fails (owner, 2026-12-01, #318: content added where no player can reach it is
+wasted). The list comes from the content, never a hand list, so a visit added with nothing that reaches it, or waiting
+on a fate entry nobody can write before its day, fails `sim-sweep` naming it; there is no separate too-soon gate. The
+steered runs are the branch, term-band and name runs, so a gated visit is reached through the branch run its `when`
+already gets.
 
 ## Per-patron trust, no global meter
 
@@ -1431,8 +1442,8 @@ second offer's once it has a result, so what waits on the first (Wat's way, whos
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
 teaching skips both, and Ivy's ring and Amos's bell with them (below): regulars lose nothing. A declined late offer is echoed by Josiah on day 276.
-The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
-steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
+The simulator's branch check steers the second offer from a first one left, and from one unmet by holding Wat's trust
+short of close on day 150 (`trust.short_aims`); either run takes the second offer, so its calling back is taken on too.
 
 Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
 `second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
@@ -1581,8 +1592,9 @@ load). The chestnut bottle never counts, since its horse chestnuts come only as 
 recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
 only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
 only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
-days). The simulator counts the same recipes (`recipes_offered`): its branch check plays a run to each outcome they pay
-for and names the others not checked, and the forgetting tests reach those from seeded states. The diligent player takes
+days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
+herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
+bottle before the burn (`sim/branches/memories.py`), so every outcome is steered. The diligent player takes
 a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
 
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
