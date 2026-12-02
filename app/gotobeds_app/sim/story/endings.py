@@ -3,11 +3,18 @@ it stays the one reached, with its colouring and door, whatever is done after; a
 says of the save holds. The shop only when no working was ever done; Spread thin only when no way is finished;
 Everyone else is all right only when no keeping, calling back or forgetting was done; a patron's or a pair's ending
 only for a patron whose way is finished, and never with one of its own patrons at the door; a mix only with both
-patrons' trust above 0 and the ways its row requires finished, or unfinished, standing so."""
+patrons' trust above 0 and the ways its row requires finished, or unfinished, standing so; the marsh only from the walk's
+dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn) and the scenes it
+records seen (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
 
-from gotobeds_app.engine import Reached, State, World, ending, finishing_piece, trust
+from dataclasses import fields
 
-from ..violation import ENDING_RULE, Violation
+from gotobeds_app.engine import Reached, State, World, ending, finishing_piece, trust, walk_day
+
+from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
+
+TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results"})
+"""The fields a command may change once an ending is fixed; `results` only by scenes recorded seen."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
 
@@ -19,6 +26,9 @@ def _finished(state: State, world: World, patron: str) -> bool:
 
 def broken_rule(state: State, world: World, reached: Reached) -> str | None:
     kinds = {kind for _, kind in state.workings}
+    walked = walk_day(state)
+    if (reached.kind == "marsh") != (walked is not None and state.day >= walked):
+        return f"{reached.id} reached with the walk's dawn at {walked}, on day {state.day}"
     if (reached.kind == "shop") != (not kinds):
         return f"{reached.id} reached with {len(state.workings)} workings done"
     if reached.kind == "everyone_else" and kinds & set(HARMFUL):
@@ -45,7 +55,27 @@ def _broken_mix(state: State, world: World, reached: Reached) -> str | None:
     return None
 
 
+def fixed_day(state: State, world: World) -> int | None:
+    """The day the save's ending was fixed: the walk's dawn for the marsh, the ending day for any other; None before."""
+    endings = world.content.endings
+    if state.ending is None or endings is None:
+        return None
+    return walk_day(state) if state.ending.kind == "marsh" else endings.day
+
+
+def changed_after(state: State, after: State, world: World) -> list[str]:
+    """The fields `after` changed from `state` that a command may not change once an ending is fixed."""
+    scenes = {s.id for s in world.content.scenes}
+    moved = [f.name for f in fields(State) if f.name not in TIME and getattr(state, f.name) != getattr(after, f.name)]
+    new = after.results[len(state.results):]
+    if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
+        moved.append("results")
+    return moved
+
+
 def check_ending(state: State, after: State, world: World) -> list[Violation]:
+    if state.ending is not None and (moved := changed_after(state, after, world)):
+        return [Violation(ENDING_FROZEN, f"{state.ending.id} fixed, and a command changed {moved}")]
     now = ending(after, world)
     if now is None:
         return []

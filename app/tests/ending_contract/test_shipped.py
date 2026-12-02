@@ -50,13 +50,15 @@ def test_abner_s_last_offer_turned_down_is_echoed_on_the_ending_morning():
     assert _beats(state) == ["echo_abner_maud_water", "shop_last_morning", "shop_few", "shop_new_label"]
 
 
-def test_the_ending_stays_fixed_whatever_is_done_after_and_the_unfixed_version_is_caught():
+def test_the_ending_stays_fixed_and_a_save_changed_after_it_or_an_unfixed_ending_is_caught():
     w, state = _world(), _martinmas()
     worked = replace(state, day=state.day + 3, workings=((285, "keeping"),) * 6, slept=(286, 287, 288))
-    assert ending(worked, w) == state.ending, "a working after the ending day changes nothing shown"
-    assert check_ending(state, worked, w) == []
+    assert ending(worked, w) == state.ending, "nothing after the ending day changes the ending shown"
+    assert [v.detail for v in check_ending(state, worked, w)] == [
+        "the_shop fixed, and a command changed ['workings', 'slept']"]
+    assert check_ending(state, replace(state, day=state.day + 3, turn=state.turn + 1), w) == []
     unfrozen = replace(worked, ending=None)
-    assert [v.detail for v in check_ending(state, unfrozen, w)] == [
+    assert [v.detail for v in check_ending(replace(state, ending=None), unfrozen, w)] == [
         "the ending moved from the_shop:few to spread_thin:years after it was reached"]
 
 

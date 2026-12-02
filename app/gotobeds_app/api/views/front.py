@@ -51,6 +51,9 @@ def idle_view(state: engine.State, world: engine.World) -> IdleView | None:
 
 
 def shelves_view(state: engine.State, content: engine.Content) -> list[ShelfView]:
+    """Every shelf to put in order; none once an ending is fixed, when its clue could no longer be recorded."""
+    if engine.frozen(state):
+        return []
     return [ShelfView(id=s.id, name=s.name,
                       jars=[JarView(id=s.jars[k].id, label=s.jars[k].label, icon=s.jars[k].icon, mark=k) for k in s.start],
                       clue=[line_view(content, x, state) for x in s.clue], found=engine.clue_seen(state, s.id))

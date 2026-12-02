@@ -1,7 +1,7 @@
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import World, keepings_paid, walked_into_marsh, when_of
+from gotobeds_app.engine import World, keepings_paid, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -28,7 +28,7 @@ def per_pr_day(lib: Library) -> int:
 def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: str):
     run = play(library(), seed, player, per_pr_day(library()))
     assert run.failures == ()
-    assert run.state.day >= per_pr_day(library()) or walked_into_marsh(run.state), "only the walk ends a run early"
+    assert run.state.day >= per_pr_day(library())
     days = [d for d in library().content.days.played if d.day <= run.state.day]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch

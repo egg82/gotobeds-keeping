@@ -41,6 +41,7 @@ from ..slots import spend
 from ..state import Coming, State
 from ..stock import put, take
 from ..world import World
+from ..endings.after import frozen
 
 SOURCING_SLOT = Slot.AFTERNOON
 
@@ -115,6 +116,8 @@ def _refusal(state: State, world: World, sourcing: Sourcing) -> str | None:
 
 def offers(state: State, world: World) -> tuple[Offer, ...]:
     """Every sourcing whose supply comes now, in content order."""
+    if frozen(state):
+        return ()
     return tuple(Offer(s, price(state, s), _refusal(state, world, s))
                  for s in world.content.sourcing if _comes(state, world, s))
 

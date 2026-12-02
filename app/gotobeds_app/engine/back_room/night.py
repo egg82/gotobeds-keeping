@@ -27,6 +27,7 @@ from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..world import World
 from .wall import renew, ring_of, threading_of
+from ..endings.after import frozen
 
 NIGHT_WORK_HOURS = SLOT_HOURS[Slot.NIGHT]
 """A threading takes the whole night: one working a night."""
@@ -83,6 +84,8 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 
 def night_work(state: State, world: World) -> tuple[NightWork, ...]:
+    if frozen(state):
+        return ()
     return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS,
                            keeping_price(state), _refusal(state, world, o.visit))
                  for o in state.ledger if o.works is not None)

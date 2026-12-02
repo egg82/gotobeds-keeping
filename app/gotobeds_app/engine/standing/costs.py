@@ -3,8 +3,8 @@ each cost bites").
 
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
 `keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.
-At `YEARS_LIMIT` years spent the shopkeeper walks into the marsh, and `apply` refuses every later command with `walked_into_marsh`; the ending that
-follows is not built yet.
+The working that brings the years spent to `YEARS_LIMIT` is done that night, and the shopkeeper walks into the marsh at
+the next dawn (`walk_day`), the ending fixed then (`endings/pick.py`). Its preview says so first: `takes_last_years`.
 
 Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
 `mornings_slept` counts them, the measure an ending reads. A stay-up (`back_room/stay_up.py`) is paid the same way.
@@ -103,8 +103,23 @@ def forget(state: State, n: int = 1) -> State:
     return replace(state, workings=(*state.workings, (state.day, "forgetting"))) if spent else state
 
 
-def walked_into_marsh(state: State) -> bool:
-    return years_spent(state) >= YEARS_LIMIT
+def walk_day(state: State) -> int | None:
+    """The dawn the shopkeeper walks into the marsh: the day after the night of the working that brought the years spent
+    to `YEARS_LIMIT`; None before."""
+    years, k = 0, 0
+    for day, kind in state.workings:
+        if kind in PAID_IN_YEARS:
+            k += 1
+            years += k + PRICE_OVER_COUNT
+            if years >= YEARS_LIMIT:
+                return day + 1
+    return None
+
+
+def takes_last_years(state: State) -> bool:
+    """The next keeping, renewal or calling back brings the years spent to `YEARS_LIMIT`: at dawn the shopkeeper walks
+    into the marsh."""
+    return years_spent(state) < YEARS_LIMIT <= years_spent(state) + keeping_price(state)
 
 
 def pay_calling_back(state: State) -> State:

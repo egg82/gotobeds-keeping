@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from .day_views import DayView, day_view
+from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
 from .views.terms import TermView, offered_terms, taken_term
@@ -80,10 +81,14 @@ class CounterView(BaseModel):
     out every pick that owes it. None otherwise."""
     declinable: bool
     """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
+    blank_list: BlankListView | None
+    """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
+    (the marsh ending's last); None for any other beat."""
 
 
 class LedgerView(BaseModel):
-    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."""
+    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
+    is listed once an ending is fixed."""
 
     visit: str
     villager: PersonView
@@ -150,7 +155,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
-                           pages=pages_view(state, content, scene.cast))
+                           pages=pages_view(state, content, scene.cast),
+                           blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
     asking = engine.asking_terms(state, visit.id)
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
@@ -166,7 +172,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
                        declinable=_accepted(state, engine.Decline(visit.id), world),
-                       pages=pages_view(state, content, (visit.villager,)))
+                       pages=pages_view(state, content, (visit.villager,)), blank_list=None)
 
 
 def _night(reply: engine.Reply | None) -> bool:
@@ -207,7 +213,8 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
-    return [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
+    """The open commissions; none once an ending is fixed, when the ledger is frozen and nothing on it falls due."""
+    return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,

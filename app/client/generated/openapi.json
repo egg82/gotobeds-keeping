@@ -2243,9 +2243,9 @@
             "type": "integer",
             "title": "Years Limit"
           },
-          "walked_into_marsh": {
+          "takes_last_years": {
             "type": "boolean",
-            "title": "Walked Into Marsh"
+            "title": "Takes Last Years"
           },
           "mornings_slept": {
             "type": "integer",
@@ -2276,7 +2276,7 @@
           "years_spent",
           "next_keeping_years",
           "years_limit",
-          "walked_into_marsh",
+          "takes_last_years",
           "mornings_slept",
           "sleep_band",
           "memories_spent",
@@ -2452,6 +2452,16 @@
           "declinable": {
             "type": "boolean",
             "title": "Declinable"
+          },
+          "blank_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlankListView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2468,7 +2478,8 @@
           "guides_make",
           "terms",
           "sealed_until",
-          "declinable"
+          "declinable",
+          "blank_list"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -3486,7 +3497,7 @@
           "declinable"
         ],
         "title": "LedgerView",
-        "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`."
+        "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
       },
       "LineView": {
         "properties": {

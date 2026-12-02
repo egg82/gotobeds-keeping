@@ -29,6 +29,7 @@ from ..standing.costs import forget, memories_at_stake, too_few_memories
 from ..state import Open, State
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
+from ..endings.after import frozen
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,8 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 
 def forget_work(state: State, world: World) -> tuple[ForgetWork, ...]:
+    if frozen(state):
+        return ()
     out: list[ForgetWork] = []
     for o in state.ledger:
         if o.forgets is None:

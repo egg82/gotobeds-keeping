@@ -1,6 +1,7 @@
 """Which ending the save reaches (docs/systems.md, "Endings"; docs/decisions.md, "The patron who trusts you most picks
-the ending"; story bible, Story tab, "Endings"). Derived from the save, never stored, and None before the content's
-ending day. The rule, first that applies:
+the ending"; story bible, Story tab, "Endings"). Derived from the save, never stored. From the walk's dawn
+(`standing/costs.py`, `walk_day`) the ending is the marsh, whatever the day and whatever any patron's trust; otherwise
+it is None before the content's ending day, and from that day the rule picks it, first that applies:
 
 1. The shop: the back room was never opened (no working on `State.workings`).
 2. Everyone else is all right: every real problem fixed with remedies and releases alone (`fixed.py`).
@@ -11,8 +12,8 @@ ending day. The rule, first that applies:
    (`finished`, `unfinished`) stand as it requires, the mix plays; otherwise the top patron's ending plays, with the
    second at the door in the last scene.
 
-The ending is fixed on `State.ending` by the first command that reaches it (`fix`), so a working done after the ending
-day never changes an ending already shown.
+The ending is fixed on `State.ending` by the first command that reaches it (`fix`), and play after it is its own
+scenes only (`after.py`), so nothing done after it changes the ending shown.
 
 Content keys a scene on the ending through a `when` on `ending` (`ending_state`), naming colourings (`colour.py`), and
 on the patron at its door through a `when` on `door` (`door_state`), and on what is true in its world, whichever ending
@@ -21,6 +22,7 @@ it is, through a `when` on `fiction` (`fiction_state`)."""
 from dataclasses import replace
 
 from ..content import EndingType, Endings
+from ..standing.costs import walk_day
 from ..standing.pages import finishing_piece, progress
 from ..standing.patrons import trust
 from ..state import State
@@ -72,16 +74,26 @@ def _pick(state: State, world: World, endings: Endings) -> tuple[EndingType | No
     return _by_trust(state, world, endings)
 
 
+def walked(state: State, world: World) -> EndingType | None:
+    """The marsh ending, once the walk's dawn has come; None before, or with no marsh ending in content."""
+    endings, day = world.content.endings, walk_day(state)
+    return None if endings is None or day is None or state.day < day else endings.of_kind("marsh")
+
+
 def ending(state: State, world: World) -> Reached | None:
-    """The ending reached: fixed on `State.ending` once it is (`fix`); otherwise, from the content's ending day on, what
-    the rule picks now. None before that day, with no endings content, or when content lists no ending for what the rule
-    picks (never a guess)."""
+    """The ending reached: fixed on `State.ending` once it is (`fix`); otherwise the marsh from the walk's dawn, or from
+    the content's ending day on what the rule picks now. None before that day, with no endings content, or when content
+    lists no ending for what the rule picks (never a guess)."""
     if state.ending is not None:
         return state.ending
     endings = world.content.endings
-    if endings is None or state.day < endings.day:
+    marsh = walked(state, world)
+    if marsh is not None:
+        chosen, door = marsh, None
+    elif endings is None or state.day < endings.day:
         return None
-    chosen, door = _pick(state, world, endings)
+    else:
+        chosen, door = _pick(state, world, endings)
     if chosen is None:
         return None
     colouring = by_counter(state, world) if chosen.kind == "shop" else by_cost(state)

@@ -17,6 +17,7 @@ from ..slots import is_shut, spend
 from ..state import State
 from ..world import World
 from .visits import counter
+from ..endings.after import frozen
 
 FRONT_SLOTS = (Slot.MORNING, Slot.AFTERNOON)
 IDLE_HOURS = 1
@@ -79,6 +80,8 @@ class Sit:
 def idles(state: State, world: World) -> Sit | None:
     """The wait of `IDLE_HOURS` offered now: in a front-room slot that is open with that many hours left, nobody at the
     counter, and something for it to say; None otherwise."""
+    if frozen(state):
+        return None
     offered = (world.content.idle is not None and state.slot in FRONT_SLOTS and not is_shut(state, world, state.day, state.slot)
                and state.hours_left >= IDLE_HOURS and counter(state, world) is None)
     return Sit(IDLE_HOURS, state.hours_left == IDLE_HOURS) if offered else None

@@ -8,11 +8,17 @@ A night's end skips when all hold: a later played day exists and is not tomorrow
 (`back_room/call.py`, `staying`); and no ring on the wall would hang slack on
 a day the skip passes, since a slack ring is work open and one left past its last day gives way unseen. The skip passes every day from tomorrow
 through the day before that played day without play, and play lands on its morning. Otherwise there is no skip: with
-anything open, or with no later played day in content, the night ends on tomorrow as any night does."""
+anything open, or with no later played day in content, the night ends on tomorrow as any night does. Once an ending is
+fixed the ledger and the wall are frozen (`endings/after.py`), so neither stops a skip.
+
+A day that is a beat though nothing is placed on it stops a skip and a wait too (`stop_day`): Ebba's arrival at the
+back step (`marsh/figure.py`) and the walk's dawn (`standing/costs.py`)."""
 
 from dataclasses import dataclass
 
-from .state import Hung, Open
+from .marsh.figure import arrival_day
+from .standing.costs import walk_day
+from .state import Hung, Open, State
 from .world import World
 
 
@@ -41,3 +47,8 @@ def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall:
     if lands == night + 1:
         return None
     return ChapterSkip(tuple(range(night + 1, lands)), lands, None if arc is None else arc.skip_line)
+
+
+def stop_day(state: State) -> int | None:
+    """The first day after today that is a beat with nothing placed on it: Ebba's arrival or the walk's dawn; None."""
+    return min((d for d in (arrival_day(state), walk_day(state)) if d is not None and d > state.day), default=None)

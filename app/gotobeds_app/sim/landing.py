@@ -1,9 +1,10 @@
 """An empty slot is never offered (docs/decisions.md, "Every played day is worth playing"): wherever ending a slot or a
 wait lands, there is something in it, read from what the engine offers the page, unless content has run out or a
-morning has work open (a wait stays the player's choice). A sourcing counts while work is open, on a played day or
+morning has work open before an ending is fixed (a wait stays the player's choice). A sourcing counts while work is open, on a played day or
 when it comes with a calendar event; the herb bed alone never makes a day the story does not fill worth stopping at."""
 
-from gotobeds_app.engine import (Slot, State, World, call_work, counter, forget_work, makeable, night_work, release_work,
+from gotobeds_app.engine import (Slot, State, World, call_work, counter, forget_work, makeable, night_work,
+                                 release_work,
                                  renewals, sourceable)
 
 from .violation import EMPTY_SLOT, Violation
@@ -23,7 +24,7 @@ def _played(state: State, world: World) -> bool:
 
 def check_landing(state: State, world: World) -> list[Violation]:
     played = world.content.days.played
-    if not played or state.day > played[-1].day or (state.slot is Slot.MORNING and state.ledger):
+    if not played or state.day > played[-1].day or (state.slot is Slot.MORNING and state.ledger and state.ending is None):
         return []
     if _offers_something(state, world):
         return []

@@ -104,16 +104,16 @@ page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str})`, `(
 
 Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due,
 holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A ring left slack
-past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's
-`lets_go`) is released; `State.released` records both. `Renew(ring, charms)` renews a slack ring at night
-(`back_room/renewal.py`; `renewals(state, world)` lists them with price and refusal). A serve whose reply names
-`works` leaves the visit owed a threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing
-the ring's case as the world's `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its
-price and refusal). Each keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and
-`walked_into_marsh(state)` read the keepings on `State.workings`, and past `YEARS_LIMIT` every command is refused
-(`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes
-or a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band
-of `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
+past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's `lets_go`)
+is released; `State.released` records both. `Renew(ring, charms)` renews a slack ring at night (`back_room/renewal.py`;
+`renewals(state, world)` lists them with price and refusal). A serve whose reply names `works` leaves the visit owed a
+threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing the ring's case as the world's
+`Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its price and refusal). Each
+keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and `walk_day(state)`, the dawn
+after the working that reaches `YEARS_LIMIT` (the walk into the marsh, an ending), read `State.workings`
+(`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes or
+a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band of
+`BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
 "charms": [str, ...]})`, `("renew", {"ring": str, "charms": [str, ...]})`.
 
 # Releasing
@@ -213,8 +213,7 @@ from .chance import draw
 from .commands import (
     Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor, from_wire, to_wire)
-from .content import KINDS as CONTENT_KINDS
-from .content import OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
+from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, Vignette, Opening, Page, Report, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
 from .content import (
@@ -236,7 +235,7 @@ from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import SLACK_DAYS, holds_through, is_due
-from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, walked_into_marsh, years_spent
+from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, takes_last_years, walk_day, years_spent
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
@@ -250,6 +249,7 @@ from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_ca
                               sealed_until, stage_now)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
+from .endings.after import frozen
 from .endings.colour import COST_COLOURS, LIGHT_MOST, SHOP_COLOURS, colours_of, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post
 from .water import Water
@@ -278,7 +278,7 @@ __all__ = [
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
-    "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walked_into_marsh",
+    "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "frozen",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",
     "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",

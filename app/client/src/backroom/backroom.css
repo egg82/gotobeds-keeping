@@ -39,7 +39,6 @@
 .work-slip .price { font-size: .85em; color: #7a4d0b; }
 .back .said { flex: 1 1 18em; min-height: 0; max-width: 30em; }
 .back .said .line { font-size: 1em; }
-.back .marsh { position: static; translate: none; white-space: normal; }
 
 [data-layout="tall"] .back .band-top {
   grid-template-columns: minmax(0, 1fr) auto;

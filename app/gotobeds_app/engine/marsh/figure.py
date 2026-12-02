@@ -16,6 +16,7 @@ back step, so that post's report always rides). The scene's own `when` says whet
 while she is wary."""
 
 from ..day import Slot
+from ..endings.after import frozen
 from ..state import State
 from ..world import World
 
@@ -77,10 +78,11 @@ def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
 
 def passed(state: State, world: World, days: range) -> tuple[str, ...]:
     """The lines the previews list for what goes unseen as `days` pass: hers at the back step, when she stands there on
-    one of them (never on the day she arrives, which stops the days)."""
+    one of them (never on the day she arrives, which stops the days). None once an ending is fixed: then only its own
+    scenes come (`endings/after.py`)."""
     figure = world.content.figure
     arrival = arrival_day(state)
-    if figure is None or not any(post_on(state, d) == BACK_STEP and d != arrival for d in days):
+    if figure is None or frozen(state) or not any(post_on(state, d) == BACK_STEP and d != arrival for d in days):
         return ()
     return (figure.passing,)
 

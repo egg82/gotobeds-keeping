@@ -10,6 +10,10 @@ beat in disjoint states, or one waiting on the other going unserved) count once,
 
 A lapsed calling that stays (`back_room/call.py`) is still owed until its last day.
 
+Once an ending is fixed nothing moves (`endings/after.py`): trust, asking, the ending and its door stand as recorded, a
+commission on the ledger never settles, nothing stays callable, and of the beats still to come only those the freeze
+lets come (the ending's own scenes) count. The marsh's hold still reads as the days pass, so it stays open.
+
 `gone` names visits supposed to settle unserved: what `standing/ways.py` asks to find the last chance."""
 
 from collections.abc import Iterable
@@ -21,7 +25,8 @@ from ..day import ORDER, Slot
 from ..standing.patrons import BOND, TRUST_FOR, never_asked, trust
 from ..state import State
 from ..world import World
-from .beat_state import standing, when_of
+from ..endings.after import beats_on, frozen
+from .beat_state import holds, standing, when_of
 
 Pos = tuple[int, int]
 """(day, slot index in `ORDER`)."""
@@ -51,6 +56,8 @@ def to_come(state: State, world: World, beat: str) -> Pos | None:
     if ORDER[i] is Slot.MORNING and state.asleep(day, Slot.MORNING):
         i = ORDER.index(Slot.AFTERNOON)
     here = (state.day, ORDER.index(state.slot))
+    if frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
+        return None
     if (day, i) != here:
         return (day, i) if (day, i) > here else None
     beats = slot_beats(state, world, day, ORDER[i])
@@ -80,6 +87,8 @@ def possible(state: State, world: World, when: When | None, before: Pos = END,
 
 
 def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+    if frozen(state) and c.hold is None and c.beat is None:
+        return holds(state, world, c)
     if c.hold is not None or c.on_ending:
         return True
     if c.asked is not None:
@@ -93,7 +102,7 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
 def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
           path: tuple[str, ...]) -> bool:
     now = standing(state, beat)
-    if now == "none" and any(o.visit == beat for o in stayed(state, world)):
+    if now == "none" and not frozen(state) and any(o.visit == beat for o in stayed(state, world)):
         now = "owed"
     if now not in _UNSETTLED or now in states:
         return now in states
@@ -103,7 +112,7 @@ def _beat(state: State, world: World, beat: str, states: frozenset[str], before:
         return True
     reached = _records(world, beat)
     if now != "unmet":
-        return (state.day, ORDER.index(state.slot)) < before and (reached is ANY or bool(states & reached))
+        return not frozen(state) and (state.day, ORDER.index(state.slot)) < before and (reached is ANY or bool(states & reached))
     at = to_come(state, world, beat)
     if at is None or at >= before or not _comes(state, world, beat, at, gone, (*path, beat)):
         return False

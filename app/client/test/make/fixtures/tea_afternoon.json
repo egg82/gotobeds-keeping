@@ -1,5 +1,5 @@
 {
- "save_id": 106,
+ "save_id": 25,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -63,7 +63,8 @@
   "guides_make": "sleep_tea",
   "terms": null,
   "sealed_until": null,
-  "declinable": false
+  "declinable": false,
+  "blank_list": null
  },
  "ledger": [
   {
@@ -307,7 +308,7 @@
   "years_spent": 0,
   "next_keeping_years": 3,
   "years_limit": 45,
-  "walked_into_marsh": false,
+  "takes_last_years": false,
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,

@@ -3,7 +3,7 @@ only when `night_work` listed it as open, an `Unthread` only when `release_work`
 `call_work` did, a `Burn` only when `forget_work` did, and a `Renew` only when `renewals` did; a listed refusal is the
 one the engine gives, and an accepted working spends exactly the hours and years the listing showed. An accepted
 `Unthread` also sleeps through exactly the morning it showed, and an accepted `Burn` blanks the first of the labels it
-showed, in order."""
+showed, in order. Once an ending is fixed nothing is listed, and a working is refused as `ENDING_REACHED`."""
 
 from gotobeds_app.engine import (Burn, CallBack, Refused, Renew, State, Thread, Unthread, World, apply, call_work,
                                  forget_work, night_work,
@@ -12,8 +12,10 @@ from gotobeds_app.engine import (Burn, CallBack, Refused, Renew, State, Thread, 
 from .violation import NIGHT_WORK_SHOWN, Violation
 
 BEFORE_THE_RING = frozenset({"no_night_work", "no_renewal", "no_release", "no_calling", "no_forgetting", "not_night",
-                             "slot_closed", "not_enough_hours", "walked_into_marsh"})
+                             "slot_closed", "not_enough_hours"})
 """The refusals a working gives before reading the ring: a listing that shows the work open has promised none of them."""
+ENDING_REACHED = "ending_reached"
+"""The refusal of every working once an ending is fixed, when no listing shows any."""
 
 type Working = Thread | Renew | Unthread | CallBack | Burn
 
@@ -52,6 +54,8 @@ def attempt_thread(state: State, command: Working, world: World) -> tuple[State 
     try:
         after = apply(state, command, world)
     except Refused as refused:
+        if not listed and refused.reason == ENDING_REACHED and state.ending is not None:
+            return None, []
         if expected != refused.reason and (expected is not None or refused.reason in BEFORE_THE_RING):
             return None, [Violation(NIGHT_WORK_SHOWN, f"{key}: listed {expected}, refused as {refused.reason}")]
         return None, []
