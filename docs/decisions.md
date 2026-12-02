@@ -390,6 +390,21 @@ a working whose cases bunch at the ceiling is raised in review.
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
+## Every mechanic is pointed at once, the first time it is needed
+
+"Players need to be directed to things the first time or they'll miss entire mechanics" (the owner, 2026-12-02, after
+reading the tester's first session). Every mechanic's first use is pointed at once, in the world, at the moment it is
+first needed, and never again. Spelling a thing out is still fine where the player goes looking for it: a working's
+rules on demand, the grimoire.
+
+The workings keep their guided Firsts. Everything else is introduced the way the bar's controls are (#353 part D): a
+step at a quiet moment, with the guide's highlight and one line in the shop's voice, a skip for each introduction, and
+one Settings switch, "Introduce the shop", that turns them all off together. The list is data: each mechanic has an id,
+the moment it is introduced, keyed on a field (the first want on the wall, the first night with work to do), and its
+line. A want the shop can make now and the mortar are one introduction: it points at the mortar. A steered play of the
+first days checks that each introduction comes before the first moment its mechanic is needed; a mechanic needed
+before it has been introduced fails the check.
+
 ## Every visit and case is reached
 
 Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
