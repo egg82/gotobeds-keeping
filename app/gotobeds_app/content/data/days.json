@@ -45,6 +45,14 @@
     {"scene": "hob_milk_sours"},
     {"scene": "bryony_comes_by_front", "villager": "bryony"},
     {"scene": "hob_comes_by_front", "villager": "hob"},
-    {"scene": "amos_comes_by_front", "villager": "amos"}
+    {"scene": "amos_comes_by_front", "villager": "amos"},
+    {"scene": "ebba_post_6"},
+    {"scene": "ebba_post_5"},
+    {"scene": "ebba_post_4"},
+    {"scene": "ebba_post_3"},
+    {"scene": "ebba_post_2"},
+    {"scene": "ebba_post_1"},
+    {"scene": "ebba_post_0"},
+    {"scene": "ebba_gauge"}
   ]
 }

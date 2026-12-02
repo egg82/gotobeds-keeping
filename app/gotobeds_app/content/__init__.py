@@ -36,8 +36,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
-  Ebba's figure, after the Assessor: `bad_value` at `figure.reports[i].post` for a post at or past `engine.FAR_POST`,
-  where she starts. Each report's scene, `at_step` and `gauge` count as placed (`unknown_id` there for no scene); `unknown_id` at
+  Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
   `figure.passing` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar

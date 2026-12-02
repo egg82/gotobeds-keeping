@@ -8,7 +8,6 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.engine import When
-from gotobeds_app.engine.marsh.figure import reports
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -80,14 +79,15 @@ def test_the_shopkeeper_counts_the_lines_the_day_the_first_name_is_written_on_th
 
 
 def test_bryony_says_whose_holding_on_brings_ebba_only_right_after_a_report():
-    figure = LIB.content.figure
-    assert figure is not None and figure.gauge == "ebba_gauge"
     gauge, report = _scene("ebba_gauge"), _scene("ebba_post_6")
-    assert gauge.when == engine.When(None, ("even", "close"), trust="bryony", also=(engine.When("ebba_gauge", ("unmet",)),))
+    due = engine.When(None, tuple("0123456"), hold="report")
+    assert gauge.when == engine.When(None, ("even", "close"), trust="bryony",
+                                     also=(engine.When("ebba_gauge", ("unmet",)), due))
     assert report.when is not None and (report.when.trust, report.when.states) == ("bryony", ("even", "close"))
+    assert [r.scene for r in LIB.content.days.riding][-2:] == ["ebba_post_0", "ebba_gauge"], "the gauge rides after the reports"
     hardest = engine.new_game(1, WORLD)
     played = [d.day for d in LIB.content.days.played]
-    assert all(reports(replace(hardest, day=d), WORLD, d) == () for d in played), "Ebba never moves on the hardest route"
+    assert all(engine.hold_band(replace(hardest, day=d), WORLD, "report") == "none" for d in played), "Ebba never moves on the hardest route"
     moved = replace(hardest, workings=((1, "keeping"), (2, "keeping")))
-    told = [reports(replace(moved, day=d), WORLD, d) for d in played]
-    assert ("ebba_post_6", "ebba_gauge") in told and all(t in {(), ("ebba_post_6", "ebba_gauge")} for t in told)
+    told = {engine.hold_band(replace(moved, day=d), WORLD, "report") for d in played}
+    assert told == {"none", "6"}

@@ -3,7 +3,7 @@
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
-from ..engine import BANDS, FAR_POST, Calendar, Content, Paid, Term, Visit
+from ..engine import BANDS, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .riding.checks import check_riding
@@ -192,9 +192,7 @@ def _placement(content: Content) -> Iterator[Problem]:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
     if content.figure is not None:
-        placed += [(f"figure.reports[{i}].scene", r.scene) for i, r in enumerate(content.figure.reports)]
         placed.append(("figure.at_step", content.figure.at_step))
-        placed += [("figure.gauge", content.figure.gauge)] if content.figure.gauge is not None else []
     if content.endings is not None:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]
@@ -233,7 +231,6 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
 def _figure(content: Content) -> Iterator[Problem]:
     figure = content.figure
     if figure is not None:
-        yield from (Problem(f"figure.reports[{i}].post", "bad_value") for i, r in enumerate(figure.reports) if r.post >= FAR_POST)
         if figure.passing not in {x.id for x in content.lines}:
             yield Problem("figure.passing", "unknown_id")
 
