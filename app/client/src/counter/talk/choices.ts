@@ -37,6 +37,7 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
     const take = spec('take_trade', {}, 'trade', { visit: visit.beat });
+    if (visit.trade?.settles === true) return [];
     return visit.trade?.takeable === true ? [take, letGo] : [letGo];
   }
   const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', { visit: visit.beat }, 'decline', { visit: visit.beat }), quiet: true }] : [];
@@ -64,9 +65,11 @@ function owingSpecs(visit: CounterView): Spec[] {
   return [spec('not_ready', { remedy: owing.remedy.name }, 'next')];
 }
 
-/** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */
+/** Advancing a beat that holds no decision (a scene, or a trade that settles as the visitor goes): the slip's "Go on" at its
+ * last line sends `next`. Null for any beat with a decision. */
 export function goOnSpec(visit: CounterView | null): Spec | null {
-  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit).length === 0 ? spec('go_on', {}, 'next') : null;
+  const plain = visit !== null && (visit.kind === 'scene' || visit.trade?.settles === true);
+  return plain && choiceSpecs(visit).length === 0 ? spec('go_on', {}, 'next') : null;
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
@@ -157,7 +160,7 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   const wants = trade.wants.map((w) => itemBlock(doc, held(w.id), null, w.name));
   card.append(
     pair(doc, 'Offers', ...gives), pair(doc, 'Wants', ...wants),
-    el(doc, 'b', 'cost', takesText(trade.hours)),
+    ...(trade.settles ? [] : [el(doc, 'b', 'cost', takesText(trade.hours))]),
   );
   return card;
 }

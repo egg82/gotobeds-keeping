@@ -477,7 +477,7 @@ export interface components {
              * Effect
              * @enum {string}
              */
-            effect: "commission" | "leaves" | "unseen" | "asks_nothing";
+            effect: "commission" | "leaves" | "settles" | "unseen" | "asks_nothing";
             /** Who */
             who: components["schemas"]["PersonView"][];
             due: components["schemas"]["DayView"] | null;
@@ -2003,6 +2003,8 @@ export interface components {
             hours: number;
             /** Takeable */
             takeable: boolean;
+            /** Settles */
+            settles: boolean;
             /** Holdings */
             holdings: components["schemas"]["HoldingView"][];
         };

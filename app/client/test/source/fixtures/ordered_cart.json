@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 25,
-  "commands": 8,
+  "commands": 9,
   "day": 2,
   "month": 2,
   "day_of_month": 3,
@@ -123,7 +123,7 @@
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 2
+    "count": 3
    },
    {
     "id": "spirits",
@@ -131,68 +131,9 @@
     "name": "Spirits",
     "icon": "spirits",
     "count": 1
-   },
-   {
-    "id": "valerian",
-    "kind": "ingredient",
-    "name": "Valerian",
-    "icon": "valerian",
-    "count": 1
    }
   ],
   "recipes": [
-   {
-    "id": "sleep_tea",
-    "makes": {
-     "id": "sleep_tea",
-     "name": "Sleep tea"
-    },
-    "inputs": [
-     {
-      "ingredient": {
-       "id": "valerian",
-       "name": "Valerian",
-       "icon": "valerian"
-      },
-      "count": 1
-     }
-    ],
-    "author": "ebba",
-    "forgotten": false,
-    "hours": 2,
-    "owed_to": [
-     {
-      "visit": "bryony_gran_tired",
-      "villager": {
-       "id": "bryony",
-       "name": "Bryony Teale",
-       "portrait": "bryony"
-      },
-      "due": {
-       "day": 13,
-       "month": 2,
-       "day_of_month": 14,
-       "weekday": "saturday",
-       "feast": null,
-       "village_names": [
-        "Chalk"
-       ],
-       "moon": "waning_crescent",
-       "events": [
-        {
-         "id": "chalk",
-         "name": "The chalk",
-         "hour": null
-        }
-       ],
-       "closed": [],
-       "season": "winter",
-       "weather": "fog"
-      }
-     }
-    ],
-    "preselected": "bryony_gran_tired"
-   },
    {
     "id": "salt_eel",
     "makes": {
@@ -281,8 +222,8 @@
       "id": "valerian",
       "name": "Valerian",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 2,
+      "held_now": 0,
+      "held_after": 1,
       "used_in": [
        {
         "id": "sleep_tea",
@@ -375,8 +316,8 @@
       "id": "salt",
       "name": "Salt",
       "kind": "ingredient",
-      "held_now": 2,
-      "held_after": 2,
+      "held_now": 3,
+      "held_after": 3,
       "used_in": [
        {
         "id": "salted_eel",
@@ -474,7 +415,7 @@
    "mornings_slept": 0,
    "sleep_band": 0,
    "memories_spent": 0,
-   "next_memory": null,
+   "next_memory": "Sleep tea",
    "forgot_ebba": false,
    "kept_label": null
   },

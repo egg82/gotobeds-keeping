@@ -1,5 +1,5 @@
 {
- "save_id": 118,
+ "save_id": 83,
  "commands": 108,
  "day": 35,
  "month": 3,
@@ -83,17 +83,17 @@
  "wants": [],
  "stock": [
   {
-   "id": "bottled_stock",
-   "kind": "remedy",
-   "name": "Bottled remedies for Coldhythe",
-   "icon": "water",
-   "count": 1
-  },
-  {
    "id": "reed_salve",
    "kind": "remedy",
    "name": "Salve for reed cuts",
    "icon": "honey",
+   "count": 1
+  },
+  {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
    "count": 1
   },
   {

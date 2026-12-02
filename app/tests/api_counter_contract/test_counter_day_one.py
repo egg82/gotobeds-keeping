@@ -66,7 +66,7 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
     assert counter["lines"][0]["spans"] == [{"text": "I've got you some eels. The pail's out on the step.", "points_at": [], "cue": None}]
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
-                                "hours": engine.TRADE_HOURS, "takeable": True,
+                                "hours": engine.TRADE_HOURS, "takeable": True, "settles": False,
                                 "holdings": [
                                     {"id": "cold_eel", "name": "Eel", "kind": "ingredient", "held_now": 0, "held_after": 1, "used_in": [],
                                      "label": None, "owed": []},
