@@ -2182,8 +2182,8 @@ line the player needs.
   as a silhouette (the Elements core pack's children all have ribbon or pigtail tufts that read as ears), so Agnes
   walking up the causeway has no picture, and an adult never stands in for her.
 - **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
-  Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right above the candle's
-  column, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
+  Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
+  from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
   (`render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
   under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
   Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).

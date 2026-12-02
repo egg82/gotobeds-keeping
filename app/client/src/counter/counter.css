@@ -110,8 +110,8 @@
 .candle.candle_2 { background-image: var(--art-candle_2); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
 @keyframes flame { to { background-position: calc(-48px * var(--cu)) 0; } }
-/* The stove stands on the wall's foot at the right, behind the talk (it is first in the band), clear of every control. */
-.stove { position: absolute; right: 3%; bottom: 0; width: calc(16px * var(--cu)); height: calc(23px * var(--cu)); pointer-events: none;
+/* The stove stands on the wall's foot at the right, a stove's width in from the edge, behind the talk (it is first in the band), clear of every control. */
+.stove { position: absolute; right: calc(3% + 16px * var(--cu)); bottom: 0; width: calc(16px * var(--cu)); height: calc(23px * var(--cu)); pointer-events: none;
   background: var(--art-stove) 0 0 / calc(64px * var(--cu)) calc(32px * var(--cu)) no-repeat; image-rendering: pixelated;
   filter: grayscale(.5) brightness(.85); animation: coals .9s steps(4) infinite; }
 @keyframes coals { to { background-position-x: calc(-64px * var(--cu)); } }
