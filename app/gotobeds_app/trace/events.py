@@ -85,8 +85,8 @@ class LeaveEvent(_Event):
 
 class ErrorEvent(_Event):
     kind: Literal["error"]
-    message: str = Field(max_length=200)
-    """The error's message, cut short by the page; never its stack."""
+    name: Annotated[str, StringConstraints(pattern=r"^[A-Za-z_$][\w$]{0,39}$")]
+    """The error's class name (`TypeError`), or `rejected` for a rejection that is not an Error; never its message."""
     source: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_.:/\-]{0,120}$")]
     """The file and line of the top frame."""
 

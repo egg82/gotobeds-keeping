@@ -954,8 +954,8 @@ export interface components {
              * @enum {string}
              */
             kind: "error";
-            /** Message */
-            message: string;
+            /** Name */
+            name: string;
             /** Source */
             source: string;
         };

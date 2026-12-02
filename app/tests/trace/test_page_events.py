@@ -78,8 +78,9 @@ def test_an_unknown_kind_is_refused_and_not_logged(client: TestClient, lines: Li
 @pytest.mark.parametrize("planted", [
     {"kind": "dwell", "save": 2, "line": PLANTED, "seconds": 3},        # text where an id goes
     {"kind": "panel_open", "panel": "x" * 65},                          # an id past its cap
-    {"kind": "error", "message": "y" * 201, "source": "main.js:3"},     # a message past its cap
-    {"kind": "error", "message": "boom", "source": PLANTED},             # text where a source goes
+    {"kind": "error", "name": PLANTED, "source": "main.js:3"},          # text where a class name goes
+    {"kind": "error", "name": "T" * 41, "source": "main.js:3"},         # a class name past its cap
+    {"kind": "error", "name": "TypeError", "source": PLANTED},           # text where a source goes
     {"kind": "dwell", "save": 2, "line": "l1", "seconds": -1},          # a duration out of range
 ])
 def test_text_or_an_oversized_field_never_reaches_the_log(client: TestClient, lines: Lines, planted: dict[str, object]):
@@ -104,7 +105,13 @@ def test_an_oversized_body_without_a_length_is_refused(client: TestClient, lines
     assert lines() == []
 
 
-def test_an_error_keeps_its_cut_message(client: TestClient, lines: Lines):
-    assert post(client, {"kind": "error", "save": 3, "message": "x is undefined", "source": "main-ab12.js:40"}).status_code == 204
+def test_an_error_logs_its_class_name_and_source(client: TestClient, lines: Lines):
+    assert post(client, {"kind": "error", "save": 3, "name": "TypeError", "source": "main-ab12.js:40"}).status_code == 204
     [line] = lines()
-    assert 'message="x is undefined"' in line and "source=main-ab12.js:40" in line
+    assert "name=TypeError" in line and "source=main-ab12.js:40" in line
+
+
+def test_an_error_message_is_dropped_not_logged(client: TestClient, lines: Lines):
+    assert post(client, {"kind": "error", "name": "TypeError", "source": "main.js:3", "message": PLANTED}).status_code == 204
+    [line] = lines()
+    assert "message=" not in line and "Bryony" not in line

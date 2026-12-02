@@ -24,7 +24,7 @@ export const URL_PATH = '/api/page-events';
 const MAX_REPORTS = 3000; // per page load: a loop that reports cannot flood the logs
 const MAX_ERRORS = 20;
 const MAX_LEAVES = 20;
-const CUT = 200;
+const CLASS_NAME = /^[A-Za-z_$][\w$]{0,39}$/;
 const ID = /^[A-Za-z0-9_.:-]{1,64}$/;
 
 /** The trace of one page load. Ids that do not fit the contract's id shape are left out, never sent. */
@@ -106,11 +106,12 @@ export class Tracer {
     if (was !== null) this.report({ kind: 'dwell', line: was.id, seconds: seconds(at - was.at) });
   }
 
-  error(message: string, source: string): void {
+  /** `name` is the error's class name only: a message can quote what the player typed. */
+  error(name: string, source: string): void {
     if (this.errors >= MAX_ERRORS) return;
     this.errors += 1;
     const cut = source.replace(/[^A-Za-z0-9_.:/-]/g, '').slice(-120);
-    this.report({ kind: 'error', message: message.slice(0, CUT), source: cut });
+    this.report({ kind: 'error', name: CLASS_NAME.test(name) ? name : 'Error', source: cut });
   }
 
   /** A close fires visibilitychange (hidden) and then pagehide: one report per leave, re-armed when the page is shown. */
@@ -146,10 +147,10 @@ let tracer: Tracer | null = null;
 export function startTelemetry(win: Window, spots: () => readonly Spot[]): void {
   tracer = new Tracer(beaconOrFetch(win), spots, () => win.performance.now());
   const t = tracer;
-  win.addEventListener('error', (ev) => t.error(ev.message, ev.filename ? `${ev.filename.split('/').pop()}:${ev.lineno}` : ''));
+  win.addEventListener('error', (ev) => t.error(errorName(ev.error), ev.filename ? `${ev.filename.split('/').pop()}:${ev.lineno}` : ''));
   win.addEventListener('unhandledrejection', (ev) => {
     const reason: unknown = ev.reason;
-    t.error(reason instanceof Error ? reason.message : 'rejected', topFrame(reason));
+    t.error(reason instanceof Error ? reason.name : 'rejected', topFrame(reason));
   });
   win.addEventListener('pagehide', () => t.leave());
   win.document.addEventListener('visibilitychange', () => {
@@ -165,6 +166,10 @@ function beaconOrFetch(win: Window): Send {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'same-origin',
     }).catch(() => undefined);
   };
+}
+
+function errorName(e: unknown): string {
+  return e instanceof Error ? e.name : 'Error';
 }
 
 function topFrame(e: unknown): string {

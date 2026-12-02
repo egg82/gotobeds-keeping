@@ -120,7 +120,7 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
   assert.equal(sent.length, 3000);
 }
 
-// No report carries a field the contract does not name, and every value but an error's message fits an id, a number
+// No report carries a field the contract does not name, and every value fits an id, a number
 // or a save: text has nowhere to go.
 {
   type Spec = { components: { schemas: Record<string, { properties: Record<string, unknown> }> } };
@@ -145,7 +145,7 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
   t.lineShown('l1');
   clock.ms = 900;
   t.lineShown('l2');
-  t.error('x is undefined', 'https://site/assets/main-ab12.js?v=1:40');
+  t.error('TypeError', 'https://site/assets/main-ab12.js?v=1:40');
   t.leave();
   t.closed({ screen: 'diagnosis', case: 'gran_tired' });
   assert.equal(new Set(sent.map((r) => r['kind'])).size, 10, 'every kind was made');
@@ -154,9 +154,18 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
     assert.ok(allowed !== undefined, `a kind the contract names: ${String(report['kind'])}`);
     for (const [key, value] of Object.entries(report)) {
       assert.ok(allowed.has(key), `${String(report['kind'])} carries only contract fields, not ${key}`);
-      if (typeof value === 'string' && key !== 'message') assert.match(value, /^[A-Za-z0-9_.:/-]{0,64}$/, `${key} is an id`);
+      if (typeof value === 'string') assert.match(value, /^[A-Za-z0-9_.:/-]{0,64}$/, `${key} is an id`);
     }
   }
+}
+
+// An error reports its class name or a fixed word, never a message; a name that is not an identifier is not sent.
+{
+  const { t, sent } = tracer();
+  t.error('TypeError', 'main.js:1');
+  t.error('Bryony wept at the counter', 'main.js:2');
+  assert.deepEqual(sent.map((r) => r['name']), ['TypeError', 'Error']);
+  assert.ok(sent.every((r) => !('message' in r)));
 }
 
 // Started on a page whose sends fail: the error and leave handlers still never throw.
@@ -171,7 +180,7 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
   } as unknown as Window; // a stand-in window -- node has no DOM
   startTelemetry(win, () => [{ screen: 'counter' }]);
   assert.doesNotThrow(() => {
-    for (const fn of listeners['error'] ?? []) fn({ message: 'boom', filename: 'https://x/main.js', lineno: 3 });
+    for (const fn of listeners['error'] ?? []) fn({ error: new TypeError('boom'), message: 'boom', filename: 'https://x/main.js', lineno: 3 });
     for (const fn of listeners['unhandledrejection'] ?? []) fn({ reason: 'not an error' });
     for (const fn of listeners['visibilitychange'] ?? []) fn({});
     traceOpened({ screen: 'grimoire' });

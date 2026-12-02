@@ -1589,7 +1589,7 @@ between commands, and a reader lays those reports beside the save's commands (ow
 added or undone, by the key of its control; each refused tap, by the key of what shook; the rules opened; every
 screen, sheet and grimoire section opened; how long each line stayed on screen before the next replaced it; where the
 player was when the page was hidden or closed, one beacon per leave, armed again when the page comes back; and the
-page's own errors, the message cut to 200 characters with the file and line of the top frame. Each report carries the
+page's own errors, each by its class name (`TypeError`, or `rejected` for a rejection that is not an Error) and the file and line of the top frame, never its message, which can quote what the player typed. Each report carries the
 save and the seconds since that save's previous report in the same page load.
 
 Ids, counts and durations only: never a line's words or anything the player typed. The api (`POST /api/page-events`)
