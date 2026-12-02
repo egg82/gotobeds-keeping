@@ -113,6 +113,9 @@ class Readout:
     ending: str | None = None
     """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`endings/`); None
     when it never reached one."""
+    taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
+    """(visit, case) for each case a visit carries that the run took on: its diagnosis case once served, or the ring,
+    releasing, calling back or forgetting a reply owes once promised (`branches/reached.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -135,6 +138,8 @@ class Readout:
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
         self.minutes += MINUTES[beat_kind(command, before, after)]
         self.diagnoses += isinstance(command, Serve)
+        if isinstance(command, Serve | Choose):
+            self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
         self.hand_overs += isinstance(command, HandOver)
         self.threadings += isinstance(command, Thread)
@@ -155,3 +160,12 @@ class Readout:
         for day in self.beats.values():
             out.update(day)
         return out
+
+
+def _taken(after: State, world: World, command: Serve | Choose) -> set[tuple[str, str]]:
+    """The cases `command`, a serve or an ask's choice, took on: a served visit's diagnosis case, and whatever night work
+    the ledger now owes for the visit."""
+    case = next((v.case for v in world.content.visits if v.id == command.visit), None) if isinstance(command, Serve) else None
+    owed = {(o.visit, x) for o in after.ledger if o.visit == command.visit
+            for x in (o.works, o.releases, o.calls, o.forgets) if x is not None}
+    return owed | ({(command.visit, case)} if case is not None else set())

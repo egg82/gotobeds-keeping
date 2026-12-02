@@ -12,7 +12,7 @@ from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names, names
 from gotobeds_app.sim.branches.steer import once_per_state, steered
-from gotobeds_app.sim import Readout, Run
+from gotobeds_app.sim import Failure, Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
 from gotobeds_app.sim.story.reach import Reach
@@ -121,7 +121,8 @@ def test_what_cannot_be_checked_yet_is_named():
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
                                                            monkeypatch: pytest.MonkeyPatch):
     """One branch stands in for the full sweep, to keep under the ceiling (`branch_contract/test_sim.py` checks one per
-    class). The stand-in takes the library and the jobs alone, so a filter passed to `check_branches` here, which would drop branches
+    class), and the reach check over those few steered runs passes, since they reach little (`branch_contract/test_reached.py` checks
+    it). The stand-in takes the library and the jobs alone, so a filter passed to `check_branches` here, which would drop branches
     from the nightly simulator, goes red."""
     def one_branch(lib: Library, *, jobs: int) -> tuple[Branch, ...]:
         return check_branches(lib, frozenset({"bryony_slept"}), jobs=jobs)
@@ -136,10 +137,15 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
+    def all_reached(world: World, runs: list[Run]) -> tuple[Failure, ...]:
+        assert runs  # the one beat's branch runs and the one name's
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_reached", all_reached)
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
     assert "repeat_rate=" in out and "plain_pool=" in out

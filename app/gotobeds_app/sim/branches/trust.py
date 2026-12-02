@@ -4,7 +4,7 @@ beat's day. The beat must come (it can only come while the band holds), and ever
 
 from gotobeds_app.engine import Visit, World
 
-from .placed import LET_GO, placed_before
+from .placed import LET_GO, placed_before, placed_days
 from .steer import Aim
 
 def _best(visit: Visit) -> str:
@@ -23,3 +23,23 @@ def trust_aims(world: World, patron: str, band: str, day: int) -> tuple[Aim, ...
         return tuple((v.id, _best(v)) for v in visits)
     owing = next((v.id for v in visits if band == "wary" and any(r.owes_work for r in v.on_outcome.values())), None)
     return tuple((v.id, "owed" if v.id == owing else LET_GO[v.kind]) for v in visits)
+
+
+SHORT = ("even", "wary", "close")
+"""The band a run holds a patron's trust in to keep it out of the bands a `when` names: the first of these it does not."""
+
+
+def short_aims(world: World, first: str) -> tuple[Aim, ...] | None:
+    """Aims that keep visit `first` from coming on its day, so it stands unmet: each condition of its `when`, all on
+    trust, held in a band it does not name as of the day before; None when it has no `when` or one on anything else."""
+    visit = next((v for v in world.content.visits if v.id == first), None)
+    day = placed_days(world).get(first)
+    if visit is None or visit.when is None or day is None or any(c.trust is None for c in visit.when.conditions):
+        return None
+    out: list[Aim] = []
+    for c in visit.when.conditions:
+        band = next((b for b in SHORT if b not in c.states), None)
+        if band is None:
+            return None
+        out += trust_aims(world, c.trust or "", band, day - 1)
+    return tuple(out)
