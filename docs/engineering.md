@@ -197,8 +197,8 @@ command):
 | day 284 | 63 / 69 | 10 / 11 | 25 to 42 |
 | day 417 | 58 / 64 | 6 / 7 | 23 to 37 |
 
-The nodes replay 1.6 to 1.8 times (iss's Ryzen 9 9955HX workers), 3.9 to 4.9 times (iss's Xeon E5-2697 v4 workers)
-and 3.1 to 4.1 times (asgard's workers) slower than the desktop, so without snapshots a day-284 command took about 100
+The nodes replay 1.6 to 1.8 times (site-a's Ryzen 9 9955HX nodes), 3.9 to 4.9 times (the Xeon E5-2697 v4 nodes) and
+3.1 to 4.1 times (site-b's Ryzen 9 9955HX nodes) slower than the desktop, so without snapshots a day-284 command took about 100
 to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
