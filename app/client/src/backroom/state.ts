@@ -15,7 +15,7 @@ import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE } from '../counter/talk/play';
-import { EndSheet } from '../counter/time/end';
+import { endSlot } from '../counter/time/end';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
@@ -90,7 +90,7 @@ export class BackRoomState implements PageState {
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
       openJars: () => this.stack.push(new JarSheet(this.stack, () => { this.glint = false; this.draw(); })),
-      endSlot: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
+      endSlot: (control: HTMLElement) => { void endSlot(this.stack, counter, this.links.send, control); },
       toCounter: () => this.toCounter(),
     };
   }

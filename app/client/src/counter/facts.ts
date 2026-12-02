@@ -1,7 +1,7 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
-  AssessorView, ChalkView, CounterView, DayView, IdleView, LedgerView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
+  AssessorView, ChalkView, CounterView, DayView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
   YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
@@ -74,10 +74,12 @@ export interface Counter {
   you: YouView;
   /** The opening, while the save waits for the player to sign the ledger; null after. */
   opening: OpeningView | null;
-  /** The wait the scene at the counter offers, with its preview; null when none is offered or the rules refuse it now. */
+  /** The wait the settled counter offers, with its preview: work is open but blocked on an arrival; null otherwise. */
   offeredWait: OfferedWaitView | null;
-  /** The front-room wait offered with nobody at the counter, and whether it spends the slot's last hour; null when none is. */
-  idle: IdleView | null;
+  /** The slot holds nothing more: the slip closes on `closing` and its "Go on" ends the slot. */
+  slotDone: boolean;
+  /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
+  closing: LineView | null;
   /** The front room's arranging shelves, as each is found. */
   shelves: ShelfView[];
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
@@ -133,7 +135,8 @@ export function counterFrom(state: StateView): Counter {
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,
-    idle: state.idle,
+    slotDone: state.slot_done,
+    closing: state.closing,
     shelves: state.shelves,
     chalk: state.chalk,
     figures: state.figures,

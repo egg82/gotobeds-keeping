@@ -255,13 +255,9 @@
    "name_max": 24
   },
   "opening": null,
+  "slot_done": false,
+  "closing": null,
   "offered_wait": null,
-  "idle": {
-   "hours": 1,
-   "ends_slot": false,
-   "ends": null,
-   "place": "window"
-  },
   "shelves": [
    {
     "id": "front",

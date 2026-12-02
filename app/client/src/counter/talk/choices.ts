@@ -3,7 +3,7 @@
 // scene's visitor is owed or say it is not ready, or, once night work is promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
-import type { BlankListView, CounterView, HoldingView, IdleView, TermView } from '../../api';
+import type { BlankListView, CounterView, HoldingView, TermView } from '../../api';
 import { sheet } from '../../grimoire/draw';
 import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
@@ -30,9 +30,9 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
  * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
  * declinable offer adds turning it down last. */
-export function choiceSpecs(visit: CounterView, waiting = false): Spec[] {
+export function choiceSpecs(visit: CounterView): Spec[] {
   const letGo = spec('let_go', { who: 'them' }, 'next');
-  if (visit.kind === 'scene') return owingSpecs(visit, waiting);
+  if (visit.kind === 'scene') return owingSpecs(visit);
   if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
     const take = spec('take_trade', {}, 'trade', { visit: visit.beat });
@@ -48,13 +48,12 @@ export function choiceSpecs(visit: CounterView, waiting = false): Spec[] {
 }
 
 /** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
- * go without it (not offered on the guided First); or, when it is not made, saying so. A scene that offers a wait (the
- * wait is drawn first, `waiting`) lets them go beside it. A scene with nothing owed and no wait has no decision: it ends
- * on the slip's "Go on" (`goOnSpec`). */
-function owingSpecs(visit: CounterView, waiting: boolean): Spec[] {
+ * go without it (not offered on the guided First); or, when it is not made, saying so. A scene with nothing owed has no
+ * decision: it ends on the slip's "Go on" (`goOnSpec`). */
+function owingSpecs(visit: CounterView): Spec[] {
   const { owing } = visit;
   const first = visit.who[0]?.name.split(' ')[0] ?? 'them';
-  if (owing == null) return waiting ? [{ ...spec('let_go', { who: first }, 'next'), quiet: true }] : [];
+  if (owing == null) return [];
   const remedy = { remedy: owing.remedy.name };
   if (!owing.handable) return [spec('not_ready', remedy, 'next')];
   const hand: Spec = { ...spec('hand_over', { ...remedy, visit: owing.visit }, 'hand_over', { visit: owing.visit }), primary: true,
@@ -63,8 +62,8 @@ function owingSpecs(visit: CounterView, waiting: boolean): Spec[] {
 }
 
 /** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */
-export function goOnSpec(visit: CounterView | null, waiting = false): Spec | null {
-  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit, waiting).length === 0 ? spec('go_on', {}, 'next') : null;
+export function goOnSpec(visit: CounterView | null): Spec | null {
+  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit).length === 0 ? spec('go_on', {}, 'next') : null;
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
@@ -79,7 +78,7 @@ function drawChoice(doc: Document, s: Spec, send: Send): HTMLButtonElement {
   return actionButton(doc, s.action, s.fill, className, (b) => send(s.command.kind, s.command.payload, b));
 }
 
-/** A choice that opens a sheet or the case before anything is sent: a wait, sitting the slot out, looking into it. */
+/** A choice that opens a sheet or the case before anything is sent: a wait, looking into it. */
 export type Offer = { action: ActionId; fill: Fill; label: string; open: (control: HTMLElement) => void; lit?: true };
 
 export function offer(action: ActionId, fill: Fill, open: (control: HTMLElement) => void): Offer {
@@ -90,32 +89,23 @@ function offerButton(doc: Document, o: Offer, className: string): HTMLButtonElem
   return actionButton(doc, o.action, o.fill, o.lit === true ? `${className} target` : className, (b) => o.open(b));
 }
 
-/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`), labelled with what you do
- * and where, keyed on the place the API names: "Sit by the stove for an hour". When the hours are the slot's last, sitting
- * them ends the slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
-export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void): Spec | Offer {
-  const { hours, place } = idle;
-  if (idle.ends_slot) return offer('sit_out', { slot: slotLabel }, sitOut);
-  return spec('sit', { hours, place }, 'wait', { hours });
-}
-
-/** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
- * until the lines are read, then a diagnosis's opening its case first. With nobody at the counter, the only choice is `idle`, when the API offers it. */
+/** The choice buttons, and the shop's one plain line when something was refused. Empty until the lines are read, then a
+ * diagnosis's opening its case first. With nobody at the counter, the only choice is the wait the API offers (`wait`),
+ * quiet, since passing time is never the thing to do first. */
 export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
-  offer: Offer | null = null, idle: Spec | Offer | null = null, openCase: (control: HTMLElement) => void = () => undefined): HTMLElement {
+  wait: Offer | null = null, openCase: (control: HTMLElement) => void = () => undefined): HTMLElement {
   const box = region(el(doc, 'div', 'choices'), 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');
     box.append(line);
   }
-  if (ready && visit === null && idle !== null) box.append('open' in idle ? offerButton(doc, idle, 'obj choice') : drawChoice(doc, idle, send));
+  if (ready && visit === null && wait !== null) box.append(offerButton(doc, wait, 'obj choice quiet wait-offer'));
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
-  if (offer !== null) box.append(offerButton(doc, offer, 'obj choice wait-offer primary'));
   const look = lookOffer(visit, openCase);
   if (look !== null) box.append(offerButton(doc, look, 'obj choice primary'));
-  box.append(...choiceSpecs(visit, offer !== null).map((spec) => drawChoice(doc, spec, send)));
+  box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }
 

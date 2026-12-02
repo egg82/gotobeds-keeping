@@ -1,6 +1,6 @@
 // The confirmation before a slot ends: what it lets go and what lapses, as the API's preview says, then the one button
-// that does it. "Not yet" is first in reach and takes the focus, so a stray Enter keeps the slot. The front room's last-hour
-// sit ends the slot the same way, so it opens this sheet with the preview the state already carries (`idle.ends`).
+// that does it. "Not yet" is first in reach and takes the focus, so a stray Enter keeps the slot. It is asked only when
+// ending lets something go (the preview's `lets_go`); with nothing to lose the slot ends as asked.
 import { getEndSlotPreview, type EndSlotPreviewView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
@@ -18,8 +18,14 @@ function list(doc: Document, className: string, rows: string[], heading?: string
   return box;
 }
 
-/** The last-hour sit, as this sheet confirms it: the command it sends, and the preview of what it lets go. */
-export type Sit = { hours: number; preview: EndSlotPreviewView };
+/** Ends the slot from `control` (the bar's End, or "Go on" when the slot is done): at once when the preview says ending
+ * lets nothing go, else through the sheet, which shows that preview. If the api cannot say, the sheet asks. */
+export async function endSlot(stack: StateStack, counter: Counter, send: Send, control: HTMLElement,
+  fetcher: typeof fetch = fetch): Promise<void> {
+  const got = await getEndSlotPreview(counter.saveId, fetcher);
+  if (got.ok && !got.value.lets_go) send('end_slot', {}, control);
+  else stack.push(new EndSheet(stack, counter, send, got.ok ? got.value : null, fetcher));
+}
 
 export class EndSheet implements PageState {
   trace() { return { screen: 'end_slot' }; }
@@ -28,7 +34,7 @@ export class EndSheet implements PageState {
   private open = false;
 
   constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly send: Send,
-    private readonly fetcher: typeof fetch = fetch, private readonly sit: Sit | null = null) {}
+    private readonly preview: EndSlotPreviewView | null = null, private readonly fetcher: typeof fetch = fetch) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -37,11 +43,9 @@ export class EndSheet implements PageState {
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
-    const { sit } = this;
-    const end = actionButton(doc, sit === null ? 'end_slot_go' : 'sit_out_go', { slot }, 'obj end-go',
-      (b) => (sit === null ? this.send('end_slot', {}, b) : this.send('wait', { hours: sit.hours }, b)));
+    const end = actionButton(doc, 'end_slot_go', { slot }, 'obj end-go', (b) => this.send('end_slot', {}, b));
     const said = el(doc, 'div', 'let-go-said');
-    const title = sit === null ? `End the ${slot}?` : `Sit out the ${slot}?`;
+    const title = `End the ${slot}?`;
     layer.append(sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', title), said, el(doc, 'div', 'wait-foot', keep, end))));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
@@ -51,7 +55,7 @@ export class EndSheet implements PageState {
 
   /** The lines appear once the preview is known; if the api cannot say, the sheet says nothing and the button still works. */
   private async say(doc: Document, into: HTMLElement): Promise<void> {
-    const got = this.sit === null ? await getEndSlotPreview(this.counter.saveId, this.fetcher) : { ok: true as const, value: this.sit.preview };
+    const got = this.preview === null ? await getEndSlotPreview(this.counter.saveId, this.fetcher) : { ok: true as const, value: this.preview };
     if (!this.open || !got.ok) return;
     into.append(list(doc, 'let-go-ahead', letGoLines(got.value)));
     const passing = passingText(got.value.passing);

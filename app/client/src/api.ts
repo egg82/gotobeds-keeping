@@ -19,7 +19,6 @@ export type TermView = components['schemas']['TermView'];
 export type CommandResult = components['schemas']['CommandResult'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type OfferedWaitView = components['schemas']['OfferedWaitView'];
-export type IdleView = components['schemas']['IdleView'];
 export type ShelfView = components['schemas']['ShelfView'];
 export type JarView = components['schemas']['JarView'];
 export type DueView = components['schemas']['DueView'];

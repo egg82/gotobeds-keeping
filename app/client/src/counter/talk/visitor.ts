@@ -2,7 +2,7 @@
 // read, and swapped in place as the player goes on, so the rest of the room (the window's drifting fog, the candle)
 // carries on undisturbed.
 import { atEnd, cueOf, personOf, type Talk } from './talk';
-import { drawChoices, drawWork, goOnSpec, idleSpec, offer, type Send } from './choices';
+import { drawChoices, drawWork, goOnSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import { drawPage } from './page';
@@ -31,10 +31,10 @@ export interface Hands {
   openCase(control: HTMLElement): void;
   /** Closes the account-book page, and the visit begins. */
   closePage(): void;
-  /** Opens the wait the scene at the counter offers (the state's `offered_wait`). */
+  /** Opens the wait the settled counter offers (the state's `offered_wait`). */
   openWait(): void;
-  /** Opens the confirmation of the last-hour sit, which ends the slot (the state's `idle`). */
-  sitOut(): void;
+  /** Ends the slot: "Go on" at a done slot's closing line. */
+  endSlot(control: HTMLElement): void;
 }
 
 export interface Parts {
@@ -52,10 +52,11 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
   const guide = makeGuide(counter, ready);
-  const wait = counter?.offeredWait ?? null;
+  const wait = shown === null ? counter?.offeredWait ?? null : null;
   const offered = wait === null ? null : offer('wait_offer', { event: wait.name, day: dayText(wait.preview.arrives) }, hands.openWait);
-  const goOn = ready && guide === null ? goOnSpec(shown, offered !== null) : null;
-  const finish = goOn === null ? null : (control: HTMLElement) => hands.send(goOn.command.kind, goOn.command.payload, control);
+  const goOn = ready && guide === null ? goOnSpec(shown) : null;
+  const finish = goOn !== null ? (control: HTMLElement) => hands.send(goOn.command.kind, goOn.command.payload, control)
+    : counter !== null && shown === null && counter.slotDone ? hands.endSlot : null;
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
@@ -63,7 +64,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     work: drawWork(doc, shown, ready),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut), hands.openCase),
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase),
   };
 }
 

@@ -5,7 +5,7 @@ import { counterFrom } from '../../src/counter/facts';
 import { makeGuide } from '../../src/counter/make/guide';
 import { waitLabel } from '../../src/actions/vocabulary';
 import bryonyState from '../counter/fixtures/bryony_state.json';
-import saltJar from './fixtures/salt_jar_offers_wait.json';
+import afterWilf from '../counter/fixtures/after_wilf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaLabel from './fixtures/tea_label.json';
 
@@ -25,9 +25,9 @@ assert.equal(makeGuide(counterFrom(bryonyState as StateView), true), null, 'a be
 assert.equal(makeGuide({ ...afternoon, visit: { ...afternoon.visit!, guides_make: 'no_script' } }, true), null,
   'a recipe with no script is made unguided');
 
-// After Wilf's trade the salt jar offers the wait for the cart, with the API's preview of what passes.
-const jar = counterFrom((saltJar as CommandResult).state);
-assert.equal(jar.visit?.beat, 'salt_jar_empty');
+// Once Wilf has gone the settled counter offers the wait for the cart, with the API's preview of what passes.
+const jar = counterFrom((afterWilf as CommandResult).state);
+assert.equal(jar.visit, null);
 assert.deepEqual([jar.offeredWait?.id, jar.offeredWait?.preview.arrives.weekday], ['carter', 'tuesday']);
 assert.equal(waitLabel(jar.offeredWait!.name), 'Wait for the carter');
 assert.equal(waitLabel('Cobb'), 'Wait for Cobb');

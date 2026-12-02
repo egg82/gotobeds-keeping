@@ -1,6 +1,6 @@
 {
- "save_id": 51,
- "commands": 4,
+ "save_id": 44,
+ "commands": 3,
  "day": 1,
  "month": 2,
  "day_of_month": 2,
@@ -183,7 +183,8 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": null,
  "shelves": []
 }

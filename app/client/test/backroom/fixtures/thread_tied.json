@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 37,
+  "save_id": 30,
   "commands": 32,
   "day": 10,
   "month": 2,
@@ -345,8 +345,74 @@
    "name_max": 24
   },
   "opening": null,
-  "offered_wait": null,
-  "idle": null,
+  "slot_done": false,
+  "closing": null,
+  "offered_wait": {
+   "id": "carter",
+   "name": "The carter",
+   "preview": {
+    "target": "carter",
+    "days": [
+     {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     {
+      "day": 11,
+      "month": 2,
+      "day_of_month": 12,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     }
+    ],
+    "arrives": {
+     "day": 12,
+     "month": 2,
+     "day_of_month": 13,
+     "weekday": "friday",
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    },
+    "due": [],
+    "passing": []
+   }
+  },
   "shelves": [
    {
     "id": "front",

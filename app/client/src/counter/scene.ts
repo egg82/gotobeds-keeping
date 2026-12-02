@@ -30,7 +30,8 @@ export interface Actions extends Hands {
   openMortar(): void;
   /** Opens the sheet of supplies that come now. */
   openSupplies(): void;
-  endSlot(): void;
+  /** Ends the slot, asking first only when ending lets something go. */
+  endSlot(control: HTMLElement): void;
   toTitle(): void;
   /** Goes through to the back room; offered at night only. */
   openBackRoom(): void;
@@ -136,8 +137,9 @@ export function shelfButton(doc: Document, kind: Kind, art: string, id: ActionId
   return iconButton(doc, id, fill, 'obj', onTap, [sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)')]);
 }
 
-/** Ends the slot: always there once there is a counter, and it asks before it does; inert with `endSlot` null. */
-export function endButton(doc: Document, counter: Counter | null, endSlot: (() => void) | null): HTMLElement {
+/** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
+ * null. */
+export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null): HTMLElement {
   const button = shelfButton(doc, 'icons', 'taper', 'end_slot', counter === null ? null : endSlot, { slot: counter?.slot.label ?? 'slot' });
   button.classList.add('end');
   return button;
@@ -160,7 +162,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
     shelfButton(doc, 'props', 'window_frame', 'open_window', counter === null ? null : live(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, live(() => actions.endSlot())),
+    endButton(doc, counter, guided ? null : (b) => actions.endSlot(b)),
     shelfButton(doc, 'icons', 'lantern', 'menu', live(() => actions.toTitle())),
     shelfButton(doc, 'props', 'door', 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
