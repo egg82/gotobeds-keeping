@@ -29,7 +29,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   no reply works is only renewed from the wall, and plays no case), and
   `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
   shop's own threading dates it).
-  `check_tied_released(content, threadings, unthreadings)` (`tied_released.py`): `released_not_tied` at
+  `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
   `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
   holding rings.
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,

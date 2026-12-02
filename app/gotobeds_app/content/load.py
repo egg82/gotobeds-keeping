@@ -23,7 +23,7 @@ from .forgettings import HearthForgetting, check_affordable, check_forgettings, 
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .threadings import check_rings, check_threadings, threadings_from_data
-from .tied_released import check_tied_released
+from .rings.tied_released import check_tied_released
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers

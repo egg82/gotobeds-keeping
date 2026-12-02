@@ -1,10 +1,10 @@
-"""A ring released is the ring that was tied (`content/tied_released.py`), over the shipped library: Gran's keeping,
+"""A ring released is the ring that was tied (`content/rings/tied_released.py`), over the shipped library: Gran's keeping,
 threaded and later undone, passes as shipped; a cord with two charms swapped is reported; a ring the wall only renews
 is not compared."""
 from dataclasses import replace
 
 from gotobeds_app.content import Problem
-from gotobeds_app.content.tied_released import check_tied_released
+from gotobeds_app.content.rings.tied_released import check_tied_released
 from gotobeds_app.services import shipped
 
 

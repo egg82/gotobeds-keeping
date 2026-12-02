@@ -314,7 +314,7 @@ Bryony's visit that morning, so the mortar is the next thing lit while Ebba's la
 fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
 takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
 the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
-ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/tied_released.py`).
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/rings/tied_released.py`).
 
 - **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
   that was tied.

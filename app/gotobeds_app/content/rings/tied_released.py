@@ -10,10 +10,10 @@ each as charm ids round the cord in canonical order (`minigames.ring.canonical`)
 
 from collections.abc import Mapping
 
-from ..engine import Content
-from ..minigames import ring
-from .problem import Problem
-from .unthreadings import Unthreading
+from ...engine import Content
+from ...minigames import ring
+from ..problem import Problem
+from ..unthreadings import Unthreading
 
 RELEASED_NOT_TIED = "released_not_tied"
 
