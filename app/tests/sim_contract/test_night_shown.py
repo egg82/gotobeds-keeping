@@ -1,10 +1,13 @@
-"""The night's work check goes red when the listing and the engine disagree, and stays quiet when they agree."""
+"""The night's work check goes red when the listing and the engine disagree, and stays quiet when they agree; so does the
+check of the years a working's price says it leaves."""
+from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import NightWork, Serve, State, Thread, World, apply, new_game, night_work
-from gotobeds_app.sim.night import attempt_thread
+from gotobeds_app.engine import (NightWork, Serve, State, Thread, World, apply, new_game, night_work, room_after_next,
+                                 years_after_next)
+from gotobeds_app.sim.night import attempt_thread, check_years_after
 from tests.back_room_contract.build import world
 from tests.visits_contract.build import to_slot
 
@@ -59,3 +62,38 @@ def test_a_listing_that_shows_the_work_refused_when_it_is_open_goes_red(monkeypa
     plant(monkeypatch, refused="not_night")
     after, found = attempt_thread(night, Thread("v_pat", RING), w)
     assert after is not None and [v.invariant for v in found] == ["night_work_shown"]
+
+
+def paid(k: int) -> State:
+    return replace(new_game(1, world()), workings=((1, "keeping"), (1, "forgetting")) * k)
+
+
+def test_the_years_after_check_is_quiet_while_every_shown_figure_comes_true() -> None:
+    assert all(check_years_after(paid(k), paid(k + 1)) == [] for k in range(9))
+    assert check_years_after(paid(3), paid(3)) == []
+
+
+def _room(shift: int) -> Callable[[State], int | None]:
+    return lambda s: None if (r := room_after_next(s)) is None else max(r + shift, 0)
+
+
+def _years_after_plus_one(s: State) -> int:
+    return years_after_next(s) + 1
+
+
+@pytest.mark.parametrize(("name", "planted"), [
+    ("years_after_next", _years_after_plus_one), ("room_after_next", _room(1)), ("room_after_next", _room(-1)),
+])
+def test_a_price_that_says_the_wrong_years_after_or_room_goes_red(monkeypatch: pytest.MonkeyPatch, name: str,
+                                                                    planted: Callable[[State], int | None]) -> None:
+    monkeypatch.setattr(f"gotobeds_app.sim.night.{name}", planted)
+    found = [v for k in range(9) for v in check_years_after(paid(k), paid(k + 1))]
+    assert found and {v.invariant for v in found} == {"years_after_shown"}
+
+
+def test_a_working_that_leaves_other_years_than_shown_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
+    w = world()
+    night = to_slot(renewing(w), w, 1, "night")
+    monkeypatch.setattr("gotobeds_app.sim.night.years_after_next", _years_after_plus_one)
+    _, found = attempt_thread(night, Thread("v_pat", RING), w)
+    assert [v.invariant for v in found] == ["years_after_shown"]
