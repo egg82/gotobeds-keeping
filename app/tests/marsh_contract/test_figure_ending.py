@@ -3,6 +3,7 @@ where the ending's fiction puts her, or nowhere on the causeway; before that day
 she stays where the workings left her. The shopkeeper stands where the ending's figure for them says, from its day or,
 with no day, from the ending's being fixed. test_figure.py's world: clear mornings on days 9 and 19."""
 from dataclasses import replace
+from typing import Any
 
 from gotobeds_app.engine import FAR_POST, World, Endings, Reached, State, endings_from_data, post_on, seen_posts, shopkeeper_at, stands_at
 from tests.marsh_contract.test_figure import nights, on, world
@@ -41,7 +42,7 @@ def test_the_workings_count_is_untouched_by_the_ending() -> None:
     assert post_on(_in("walks_in", 19), 19) == FAR_POST - 2, "the riders and the readout keep to the workings"
 
 
-def _with_shopkeeper(*figures: dict) -> tuple[World, State]:
+def _with_shopkeeper(*figures: dict[str, Any]) -> tuple[World, State]:
     ends = endings_from_data({"day": 5, "source": "draft", "endings": [
         {"id": "x", "kind": "marsh", "patrons": [], "scenes": ["s"], "figures": list(figures), "source": "draft"}]})
     w = replace(WORLD, content=replace(WORLD.content, endings=ends))

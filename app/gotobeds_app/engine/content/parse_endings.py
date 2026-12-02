@@ -10,7 +10,7 @@ from .parse_visits import when_from_data
 
 
 def _figures(data: Any, where: str) -> tuple[Stand, ...]:
-    out = []
+    out: list[Stand] = []
     for i, f in enumerate(listed(data, where)):
         here = f"{where}[{i}]"
         o = obj(f, here, ("who", "day", "post"))
