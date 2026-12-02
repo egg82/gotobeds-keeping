@@ -64,7 +64,7 @@ def test_a_close_bryony_offers_by_whether_she_ever_asked(gran: str, offer: str, 
     done = run((*BEST, ("bryony_keep_gran", gran)))
     results = dict(done.state.results)
     assert done.failures == () and band(done.state, "bryony") == "close"
-    assert results.get(offer) == "seen" and not_offered not in results
+    assert offer in results and not_offered not in results
 
 
 def test_a_bryony_who_is_not_close_makes_no_offer() -> None:

@@ -291,10 +291,16 @@ The story bible's per-patron effects, as built (each a scene on a band unless it
 
 An offer also keys on whether the patron has ever asked for a keeping (story bible, "Never asked, never owed"): a `when`
 on `asked` (`{"asked": "bryony", "is": ["never"]}`), read from who asked for each keeping, and a `when` may list
-conditions that must all hold. Bryony's offer at the May fair is two scenes: Ebba's way to the sundew while she is close
-and never asked, keeping her at seventeen while she is close and has asked. Like a band, asking can still change, so
-only scenes wait on it. An offer whose work is not built yet is recorded as the scene seen, for the content that builds
-it to read.
+conditions that must all hold. Bryony's offer at the May fair comes one of two ways: Ebba's way to the sundew, a scene,
+while she is close and never asked, or, while she is close and has asked, her own asking to be kept at seventeen before
+her birthday ten days off. Like a band, asking can still change, so only scenes wait on it, with one exception: an ask
+visit marked `unannounced`, which the calendar never lists among the day's expected visitors, so it comes as a scene
+does and its `when` is checked as a scene's (design ruling on #91: the fair scene opens the commission; the calendar
+stays honest because it never claims her). Bryony's asking is such a visit: one pick, since she is the asker and a
+keeping works only on what the asker loves, so the shopkeeper cannot ask it for her; due in nine days, so the eve of her
+birthday is the last night it can be threaded; her terms as on her other jobs. Her ring hangs a year from the night it
+is threaded, like any ring the shopkeeper is first to tie. She answers it when she next brings the basket, on day 120:
+still seventeen, with what she paid; eighteen, when it was never done; or the echo, when it was turned down.
 
 An earned bond has a floor (design doc, "Consequences"; Stardew's rule). Letting a visit go unserved moves nothing,
 and a promise left to lapse is the shop's neglect, so the floor is on broken promises: once a patron's trust reaches
@@ -432,7 +438,8 @@ terms for Gran's keeping (a sundew, from this same route, or nothing), and the p
 Abner and Lettice. Its two played days come in every save, but their beats wait on the ending, so another ending passes
 them with nothing shown. Smallest calls (draft): two played days rather than one per morning, with the reports gathered
 on the ninth; the dusk in the afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only
-job Bryony can have paid terms on (asking for the cottage ties her, which closes her way).
+job Bryony can have paid terms on (asking for the cottage or for herself ties her, which closes her way). For the same
+reason no clause reads her keeping at seventeen: a Bryony who asked for it can never reach this ending.
 
 Honest prices is built, on two played days. At dusk on the ending day Wat brings a bottle and honey, the shopkeeper
 seals the calling at the waterline with something of Ebba's, and she comes up the causeway exactly as she went and stops
@@ -507,7 +514,9 @@ every result the shipped visits can leave. Bryony's wedding maps on whether the 
 #109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
 herself (`bryony_told`, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
 wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
-keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Wat's line on Mother Sedge's
+keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Kept at seventeen
+(`bryony_asks_seventeen` standing `bryony_kept`), she is a year older by the parish book with the face she had at the May
+fair, her ring still on its peg; every other result of that ask leaves her as the other clauses say. Wat's line on Mother Sedge's
 keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
 any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
 for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
