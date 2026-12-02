@@ -176,7 +176,18 @@ jobs:
           cache-dependency-path: app/client/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: npx playwright-core install --with-deps chromium-headless-shell
+      # The browser is cached per playwright-core version: a fresh download sometimes hangs (#329). The runner image
+      # already carries the browser's system libraries, so no apt step.
+      - id: pw
+        run: echo "version=$(node -p 'require("playwright-core/package.json").version')" >> "$GITHUB_OUTPUT"
+      - id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-headless-shell
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 1
+        run: npx playwright-core install chromium-headless-shell
       - run: npm run test:render:${{ matrix.part }}
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
