@@ -38,12 +38,20 @@ def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_c
 
 
 def night(make_client: Maker) -> Play:
-    """A save at day one's night: Bryony served a tonic (nothing owed), the label and the afternoon let go."""
+    """A save at day one's night: Bryony served a tonic (nothing owed) and the label read. The morning then ends, and the
+    afternoon passes on its own: nothing open is owed anything it could make."""
     play = start(make_client)
     play.send("serve", SERVE)
     play.send("next")
     play.send("end_slot")
-    play.send("end_slot")
+    return play
+
+
+def night_with_bryony_left(make_client: Maker) -> Play:
+    """A save at day one's night with Bryony's commission let go to the wall, so work is open."""
+    play = start(make_client)
+    for kind in ("next", "next", "end_slot", "end_slot"):
+        play.send(kind)
     return play
 
 
@@ -67,21 +75,44 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
     assert state["offered_wait"] is None
 
 
-def test_trading_with_wilf_brings_the_empty_salt_jar_and_offers_the_wait_for_the_cart(make_client: Maker):
-    play = night(make_client)
+def test_trading_with_wilf_brings_the_empty_salt_jar_and_the_wait_for_the_cart_comes_after_he_goes(make_client: Maker):
+    play = night_with_bryony_left(make_client)
     traded = play.send("trade", {"visit": "wilf_eels"}).json()["state"]
     assert (traded["counter"]["beat"], traded["counter"]["who"]) == ("salt_jar_empty", [WILF])
-    offered = traded["offered_wait"]
+    assert traded["offered_wait"] is None, "a visit never offers a wait"
+    gone = play.send("next").json()
+    assert [line["id"] for line in gone["said"]] == ["wilf_leaves_pail"]
+    settled = gone["state"]
+    assert settled["counter"] is None and settled["slot_done"] is False  # Bryony's case can still be looked into
+    offered = settled["offered_wait"]
     assert (offered["id"], offered["name"], offered["preview"]["arrives"]["day"]) == ("carter", "The carter", 2)
-    assert play.state().json() == traded
+    assert play.state().json() == settled
 
 
-def test_once_bryony_goes_ebbas_label_is_at_the_counter_guiding_the_making_and_no_wait_is_offered(make_client: Maker):
+def test_the_salt_jar_puts_a_want_on_the_wall_and_the_wait_comes_from_it_alone(make_client: Maker):
+    play = night(make_client)
+    traded = play.send("trade", {"visit": "wilf_eels"}).json()["state"]
+    assert traded["wants"] == [], "the want goes up as the scene is seen"
+    settled = play.send("next").json()["state"]
+    assert (settled["counter"], settled["ledger"]) == (None, [])
+    [want] = settled["wants"]
+    assert (want["scene"], want["recipe"], want["event"], want["event_name"]) == ("salt_jar_empty", "salt_eel", "carter", "The carter")
+    assert want["line"]["spans"][0]["text"] == "You need salt for the eels." and want["arrives"]["weekday"] == "tuesday"
+    assert settled["offered_wait"]["id"] == "carter", "nothing else is open: the want alone offers the wait"
+    assert (settled["slot_done"], settled["closing"]) == (True, None), "a want holds no slot; no vignette at night"
+    tuesday = play.send("end_slot").json()["state"]
+    assert (tuesday["day"], tuesday["wants"][0]["arrives"]["day"]) == (2, 2), "on the carter's day it comes today"
+    gone = play.send("decline", {"visit": "salt_jar_empty"}).json()["state"]
+    assert (gone["wants"], gone["offered_wait"]) == ([], None), "turned down from its note, and the wait goes with it"
+
+
+def test_once_bryony_goes_ebbas_label_is_at_the_counter_guiding_the_making_and_the_slot_is_not_done(make_client: Maker):
     play = start(make_client)
     state = play.send("serve", SERVE).json()["state"]
     assert (state["slot"], state["counter"]["beat"], state["counter"]["kind"]) == ("morning", "sleep_tea_label", "scene")
     assert (state["counter"]["who"], state["counter"]["guides_make"]) == ([], "sleep_tea")
-    assert [r["id"] for r in state["recipes"]] == ["sleep_tea"] and state["idle"] is None
+    assert [r["id"] for r in state["recipes"]] == ["sleep_tea"]
+    assert (state["slot_done"], state["closing"], state["offered_wait"]) == (False, None, None)
 
 
 def test_the_counter_in_a_command_result_is_the_one_the_state_route_gives(make_client: Maker):
@@ -118,3 +149,21 @@ def test_the_guided_route_shows_no_line_twice(make_client: Maker):
         take(sent["said"], sent["state"])
     assert {"sleep_tea_label", "bryony_back_on_step", "bryony_takes_sleep_tea"} <= set(read)
     assert len(read) == len(set(read))
+
+
+def test_the_guided_day_plays_to_evening_and_no_guided_step_is_passed_by_a_done_slot(make_client: Maker):
+    """#349's point 5 with the made tea held: every guided step keeps its slot, and only once the tea is made, with
+    Bryony still to come back for it in the afternoon, does the morning close on its vignette."""
+    play = start(make_client)
+    assert play.state().json()["slot_done"] is False, "the guided diagnosis"
+    label = play.send("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}).json()["state"]
+    assert (label["counter"]["guides_make"], label["slot_done"]) == ("sleep_tea", False), "the guided make"
+    made = play.send("make", {"recipe": "sleep_tea"}).json()["state"]
+    assert made["slot_done"] is False, "the label is still at the counter"
+    done = play.send("next").json()["state"]
+    assert (done["counter"], done["slot_done"], done["closing"] is not None) == (None, True, True), "her return hands it over"
+    back = play.send("end_slot").json()["state"]
+    assert (back["slot"], back["counter"]["beat"], back["counter"]["owing"]["leavable"]) == ("afternoon", "bryony_back_for_tea", False)
+    handed = play.send("hand_over", {"visit": CASE}).json()["state"]
+    evening = play.send("end_slot").json()["state"] if handed["counter"] is None else handed
+    assert evening["slot"] == "night" and evening["counter"]["beat"] == "wilf_eels"

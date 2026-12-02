@@ -1,4 +1,4 @@
-"""What ending a slot lets go, as the play routes show it (`GET end-slot-preview`, and the front room's last-hour sit): built
+"""What ending a slot lets go, as the play routes show it (`GET end-slot-preview`): built
 from the engine's `preview_end_slot`; the page draws it and knows no rule of its own."""
 
 from typing import Literal
@@ -50,6 +50,9 @@ class EndSlotPreviewView(BaseModel):
     them on its own line)."""
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
+    lets_go: bool
+    """Ending the slot lets something go: a beat `ahead`, a lapse or a ring giving way. The page asks first only then;
+    with nothing to lose it ends the slot as asked."""
 
 
 def _who(world: engine.World, beat: str) -> list[PersonView]:
@@ -73,15 +76,12 @@ def _giving(due: engine.Due, state: engine.State, world: engine.World) -> RingVi
 
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
-    return preview_of(engine.preview_end_slot(state, world), state, world)
-
-
-def preview_of(preview: engine.EndSlotPreview, state: engine.State, world: engine.World) -> EndSlotPreviewView:
-    """`preview` as the page reads it; `state` is the one it was previewed from, or the same but for the hours."""
+    preview = engine.preview_end_slot(state, world)
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
                               skipped=[day_view(d) for d in preview.skipped], skip_line=line,
-                              passing=passing_lines(world.content, preview.passing, state))
+                              passing=passing_lines(world.content, preview.passing, state),
+                              lets_go=bool(preview.ahead or preview.lapses))

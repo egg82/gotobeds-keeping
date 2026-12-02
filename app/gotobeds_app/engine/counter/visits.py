@@ -57,6 +57,7 @@ from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
+from .wants import put_up
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -85,7 +86,7 @@ def _seen(state: State, world: World, beat: str) -> State:
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
-    return after if scene is None else scene_step(after, world, scene)
+    return after if scene is None else scene_step(put_up(after, world, beat), world, scene)
 
 
 def go(state: State, world: World, beat: str) -> State:

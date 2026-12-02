@@ -1,5 +1,5 @@
 {
- "save_id": 214,
+ "save_id": 265,
  "commands": 13,
  "day": 4,
  "month": 2,
@@ -166,6 +166,7 @@
   "owing": null
  },
  "ledger": [],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",
@@ -459,8 +460,9 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": null,
  "shelves": [
   {
    "id": "front",

@@ -3,7 +3,7 @@
   {"id": "wilf_eel_dare", "cast": ["wilf"], "lines": ["wilf_dare_bottle", "wilf_dare", "wilf_dare_drops", "wilf_dare_lost"], "source": "bible"},
   {"id": "sleep_tea_label", "cast": [], "lines": ["sleep_tea_label", "sleep_tea_recipe"], "guides_make": "sleep_tea", "source": "design"},
   {"id": "bryony_back_for_tea", "cast": ["bryony"], "lines": ["bryony_back_on_step"], "when": {"beat": "bryony_gran_tired", "is": ["owed"]}, "source": "design"},
-  {"id": "salt_jar_empty", "cast": ["wilf"], "lines": ["salt_jar_empty"], "when": {"beat": "wilf_eels", "is": ["traded"]}, "offers_wait": "carter", "leaves": "wilf_leaves_pail", "source": "design"},
+  {"id": "salt_jar_empty", "cast": ["wilf"], "lines": ["salt_jar_empty"], "when": {"beat": "wilf_eels", "is": ["traded"]}, "wants": {"recipe": "salt_eel", "event": "carter", "line": "want_salt_for_eels"}, "leaves": "wilf_leaves_pail", "source": "design"},
   {"id": "bryony_slept", "cast": ["bryony"], "lines": ["bryony_slept"], "when": {"beat": "bryony_gran_tired", "is": ["bryony_sleep_tea"]}, "source": "design"},
   {"id": "gran_spurns_tonic", "cast": ["bryony"], "lines": ["gran_spurns_tonic"], "when": {"beat": "bryony_gran_tired", "is": ["gran_tonic"]}, "source": "design"},
   {"id": "gran_spills_cordial", "cast": ["bryony"], "lines": ["gran_spills_cordial"], "when": {"beat": "bryony_gran_tired", "is": ["gran_cordial"]}, "source": "design"},

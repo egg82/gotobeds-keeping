@@ -1,5 +1,5 @@
 {
- "save_id": 38,
+ "save_id": 266,
  "commands": 21,
  "day": 6,
  "month": 2,
@@ -48,6 +48,7 @@
    "declinable": true
   }
  ],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",
@@ -276,13 +277,9 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": {
-  "hours": 1,
-  "ends_slot": false,
-  "ends": null,
-  "place": "window"
- },
  "shelves": [
   {
    "id": "front",

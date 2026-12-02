@@ -1,15 +1,13 @@
-"""The vignettes' repeat readout (`sim/sitting.py`, `Readout.repeats`): a player who sits an hour in every front-room
-slot that offers it breaks no invariant, and the readout counts per season the waits sat and the ones that said a
-vignette already said that season; and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
+"""The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
+the ones that said a vignette already said that season; and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
 repeat, and stays quiet on the shipped day one."""
 from dataclasses import replace
 
-from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, Wait, World, apply, new_game
+from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, closing, new_game
 from gotobeds_app.sim import play
 from gotobeds_app.sim.main import plain_pools
 from gotobeds_app.sim.readout import Readout
 from gotobeds_app.sim.showings import Showings
-from gotobeds_app.sim.sitting import Sitter
 from gotobeds_app.sim.violation import Violation
 from tests.sim_contract.lib import day_one_world, library
 
@@ -17,12 +15,15 @@ EARLY = 20
 """A day into the thaw: the run reaches the first year's first two seasons without playing the whole year."""
 
 
-def test_the_sitter_sits_once_in_each_slot_that_offers_it_and_breaks_nothing():
-    run = play(library(), 1, "sitter", EARLY, using=Sitter())
-    assert run.failures == ()
-    sits = [c for c in run.log if isinstance(c, Wait)]
-    assert sits and set(run.readout.sat) == {"winter", "thaw"}
-    assert sum(len(v) for v in run.readout.sat.values()) == len(sits)
+def test_a_run_counts_each_slot_it_ends_on_a_vignette():
+    run = play(library(), 1, "obliging", EARLY)
+    world = library().world()
+    state, closed = new_game(1, world), 0
+    for command in run.log:
+        closed += isinstance(command, EndSlot) and closing(state, world) is not None
+        state = apply(state, command, world)
+    assert closed and set(run.readout.closed) == {"winter", "thaw"}
+    assert sum(len(v) for v in run.readout.closed.values()) == closed
     assert all(rep == 0 for _, rep in run.readout.repeats().values()), "the shipped bags come round slower than this"
 
 
@@ -32,10 +33,10 @@ def test_the_readout_counts_a_vignette_said_twice_in_one_season_as_a_repeat():
     assert idle is not None
     tiny = Idle(idle.off_one_in, (idle.pool(False, None)[0], idle.pool(True, None)[0]), "draft")
     one = replace(world, content=replace(world.content, idle=tiny))
-    state = State(seed=1, day=1, slot=Slot.AFTERNOON, hours_left=4, turn=0)
+    state = State(seed=1, day=1, slot=Slot.AFTERNOON, hours_left=4, turn=0)  # nothing in it: done
     readout = Readout()
     for _ in range(3):
-        readout.record(state, replace(state, hours_left=3), one, Wait(1))
+        readout.record(state, replace(state, slot=Slot.NIGHT), one, EndSlot())
     assert readout.repeats() == {"winter": (3, 2)}
 
 

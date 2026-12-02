@@ -8,7 +8,7 @@ from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
 from .counter.hand_over import hand_over
-from .counter.idle import wait
+from .counter.idle import close, wait
 from .counter.decline import decline
 from .back_room.call import call_back
 from .back_room.forgetting import burn
@@ -59,7 +59,7 @@ def apply(state: State, command: Command, world: World) -> State:
         case Wait(hours=hours):
             after = wait(state, world, hours)
         case EndSlot():
-            after = run_end_slot(state, world)[1]
+            after = run_end_slot(close(state, world), world)[1]
         case WaitFor(target=target):
             after = _wait_for(state, world, target)
         case Next():

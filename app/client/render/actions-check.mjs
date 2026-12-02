@@ -20,8 +20,6 @@ export function collect() {
   }));
 }
 
-const outcomesOf = (action) => [action.outcome, ...(action.also === undefined ? [] : [action.also])];
-
 /** The fill fields that say which thing an action acts on: two controls with the same action on the same thing are one. */
 const IDENTITY = ['visit', 'name', 'recipe', 'sourcing', 'threading'];
 
@@ -54,10 +52,9 @@ export function violations(drawn, actions, labelOf) {
   for (const d of new Set(ids.map((c) => c.decision).filter((d) => d >= 0))) {
     const seen = new Map();
     for (const id of new Set(ids.filter((c) => c.decision === d).map((c) => c.action))) {
-      for (const outcome of outcomesOf(actions[id])) {
-        if (seen.has(outcome)) out.push(`${seen.get(outcome)} and ${id} both: ${outcome}`);
-        else seen.set(outcome, id);
-      }
+      const { outcome } = actions[id];
+      if (seen.has(outcome)) out.push(`${seen.get(outcome)} and ${id} both: ${outcome}`);
+      else seen.set(outcome, id);
     }
     for (const c of ids.filter((x) => x.decision === d)) {
       const repeats = ids.filter((x) => x.decision === d && x.action === c.action).length;

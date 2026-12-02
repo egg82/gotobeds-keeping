@@ -91,11 +91,11 @@ def print_sizes(spreads: list[Spread]) -> None:
 
 
 def print_repeats(run: Run, pools: dict[str, int]) -> None:
-    """The vignettes' repeat readout: per season, the waits sat, how many said a vignette already said that season,
-    and the season's pool of ordinary vignettes. A readout, never a failure."""
-    for season, (sat, repeats) in run.readout.repeats().items():
-        logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, sat=sat, repeats=repeats,
-                  repeat_rate=round(repeats / sat, 2), plain_pool=pools.get(season, 0))
+    """The vignettes' repeat readout: per season, the slots closed on a vignette, how many said a vignette already said
+    that season, and the season's pool of ordinary vignettes. A readout, never a failure."""
+    for season, (closed, repeats) in run.readout.repeats().items():
+        logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, closed=closed, repeats=repeats,
+                  repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
 
 
 def _post(post: int | None) -> int | str:

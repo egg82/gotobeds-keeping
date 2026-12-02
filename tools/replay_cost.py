@@ -33,14 +33,13 @@ from gotobeds_app.saves.rules import rules_digest
 from gotobeds_app.saves.service import PgSaves
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.run import play
-from gotobeds_app.sim.sitting import Sitter
 
 DAYS = (30, 150, 284, 417)
 KINDS: dict[str, tuple[str, ...]] = {"next": ("next",), "make": ("make",),
                                      "working": ("thread", "unthread", "call_back", "burn", "renew")}
-RUNS = ((1, "diligent"), (2, "obliging"), (3, "random"), (40, "sitter"))
-"""Seeds 1 to 3 as the pull request's simulator runs them, and the longest log of seeds 1 to 40 by every player: the
-sitter sits an hour in every slot that offers it, which makes its logs the longest the simulator plays."""
+RUNS = ((1, "diligent"), (2, "obliging"), (3, "random"), (1, "random"))
+"""Seeds 1 to 3 as the pull request's simulator runs them, and the longest log of seeds 1 to 40 by every player to day
+284: the random player's at seed 1."""
 
 
 @dataclass(frozen=True)
@@ -89,7 +88,7 @@ def simulated(days: int) -> list[Log]:
     world = library.world()
     found: list[Log] = []
     for seed, player in RUNS:
-        run = play(library, seed, player, days, using=Sitter() if player == "sitter" else None)
+        run = play(library, seed, player, days)
         played: list[int] = []
         state = engine.new_game(seed, world)
         for command in run.log:

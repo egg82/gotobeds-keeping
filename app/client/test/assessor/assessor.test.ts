@@ -45,7 +45,7 @@ assert.deepEqual(assessorTexts(climbing, 12), [
 assert.deepEqual(assessorTexts({ ...climbing, next_visit: null }, 12), [], 'nothing to say while nothing is coming');
 
 const news = { ...sealed, last_visit: { ...sealed.last_visit!, news: true } };
-assert.equal(assessorTexts({ ...news, sealed: null }, 33)[1], 'Cobb came Thu 5 Mar: he seals the back room',
+assert.equal(assessorTexts({ ...news, sealed: null }, 33)[1], 'Thu 5 Mar: Cobb seals the back room',
   'a visit nobody saw lands on the plaque');
 
 const until = sealed.sealed!.until;

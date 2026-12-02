@@ -3,22 +3,14 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 244,
+  "day": 246,
   "month": 10,
-  "day_of_month": 3,
-  "weekday": "saturday",
+  "day_of_month": 5,
+  "weekday": "monday",
   "feast": null,
-  "village_names": [
-   "Chalk"
-  ],
-  "moon": "last_quarter",
-  "events": [
-   {
-    "id": "chalk",
-    "name": "The chalk",
-    "hour": null
-   }
-  ],
+  "village_names": [],
+  "moon": "waning_crescent",
+  "events": [],
   "closed": [],
   "season": "harvest",
   "weather": "rain"
@@ -89,7 +81,58 @@
    }
   }
  ],
- "skipped": [],
- "skip_line": null,
- "passing": []
+ "skipped": [
+  {
+   "day": 244,
+   "month": 10,
+   "day_of_month": 3,
+   "weekday": "saturday",
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "last_quarter",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "harvest",
+   "weather": "rain"
+  },
+  {
+   "day": 245,
+   "month": 10,
+   "day_of_month": 4,
+   "weekday": "sunday",
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": [],
+   "season": "harvest",
+   "weather": "rain"
+  }
+ ],
+ "skip_line": {
+  "id": "summer_quiet",
+  "speaker": {
+   "kind": "shop",
+   "id": null,
+   "name": null
+  },
+  "mood": "neutral",
+  "spans": [
+   {
+    "text": "The swallows leave the shop eaves one morning, all of them at once. The fog comes in earlier every evening after that.",
+    "points_at": [],
+    "cue": null
+   }
+  ]
+ },
+ "passing": [],
+ "lets_go": true
 }

@@ -15,7 +15,8 @@ from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
 from .views.assessor import AssessorView, assessor_view
-from .views.front import IdleView, ShelfView, idle_view, shelves_view
+from .views.front import ShelfView, shelves_view
+from .views.wants import WantView, wants_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
@@ -54,7 +55,7 @@ class WaitPreviewView(BaseModel):
 
 
 class OfferedWaitView(BaseModel):
-    """A wait the scene at the counter offers: the feast or event, by name, and what waiting for it would do."""
+    """The wait the settled counter offers: the event, by name, and what waiting for it would do."""
 
     id: str
     name: str
@@ -101,6 +102,8 @@ class StateView(BaseModel):
     """The beat at the counter, or None when the slot's beats are all behind."""
     ledger: list[LedgerView]
     """The open commissions, in the order they opened."""
+    wants: list[WantView]
+    """The wants on the ledger, in the order put up; never owed, so they hold no slot."""
     stock: list[StockView]
     """What the shop holds, sorted by id."""
     recipes: list[RecipeView]
@@ -137,12 +140,16 @@ class StateView(BaseModel):
     """A save with no name and no commands yet is waiting for its `name` command."""
     opening: OpeningView | None
     """Present exactly while the save waits for its `name` command; None once the player has signed."""
+    slot_done: bool
+    """The slot holds nothing more: nobody at the counter or still to come, and nothing to do that anything open is owed
+    (making ahead never holds a slot). The page shows `closing` as the slot's last line, and its next "Go on" sends
+    `end_slot`."""
+    closing: LineView | None
+    """The vignette a done front-room slot closes on, which its `end_slot` draws; None when the slot is not done, at
+    night, or with no vignettes in content."""
     offered_wait: OfferedWaitView | None
-    """The wait the scene at the counter offers (`wait_for` with this `id`), when the rules allow it now; None
-    otherwise."""
-    idle: IdleView | None
-    """The `wait` offered now, to sit in the front room with nobody at the counter (it says a vignette in
-    `CommandResult.said`); None when none is offered."""
+    """The wait the settled counter offers (`wait_for` with this `id`): work is open but blocked on an arrival
+    (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
 
@@ -155,7 +162,7 @@ class CommandResult(BaseModel):
     said: list[LineView]
     """What the command made someone say: a successful `serve`'s, `hand_over`'s, `thread`'s, `unthread`'s or `call_back`'s reply line, a
     `terms`'s answer from the patron, a `make`
-    stopped by a kept input's unchanged line in the shop's voice, a front-room `wait`'s vignette, or an `end_slot`'s skip line after an arc's end in the
+    stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
     meets: str | None
@@ -182,7 +189,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
                      slot=state.slot.value,
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
-                     counter=counter_view(state, world), ledger=ledger_view(state, world),
+                     counter=counter_view(state, world), ledger=ledger_view(state, world), wants=wants_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
@@ -193,22 +200,20 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
-                     offered_wait=offered_wait(state, world),
-                     idle=idle_view(state, world), shelves=shelves_view(state, world.content))
+                     slot_done=engine.slot_done(state, world), closing=closing_line(state, world),
+                     offered_wait=offered_wait(state, world), shelves=shelves_view(state, world.content))
+
+
+def closing_line(state: engine.State, world: engine.World) -> LineView | None:
+    vignette = engine.closing(state, world)
+    return None if vignette is None else line_view(world.content, vignette.line, state)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:
-    beat = engine.counter(state, world)
-    scene = next((s for s in world.content.scenes if s.id == beat), None)
-    if scene is None or scene.offers_wait is None:
+    wait = engine.blocked_wait(state, world)
+    if wait is None or wait.preview is None:
         return None
-    try:
-        preview = engine.preview_wait(state, world, scene.offers_wait)
-    except engine.Refused:
-        return None
-    marks = (*world.calendar.feasts, *world.calendar.events)
-    return OfferedWaitView(id=scene.offers_wait, name=next(m.name for m in marks if m.id == scene.offers_wait),
-                           preview=preview_view(preview, state, world))
+    return OfferedWaitView(id=wait.id, name=wait.name, preview=preview_view(wait.preview, state, world))
 
 
 def preview_view(preview: engine.WaitPreview, state: engine.State, world: engine.World) -> WaitPreviewView:

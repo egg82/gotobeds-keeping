@@ -78,8 +78,8 @@ def test_trade_costs_its_hours_and_shows_no_exit_while_wilf_stays_for_the_salt_j
 
 def test_the_other_commands_say_nothing_but_her_exit_when_the_slot_ends_over_her(make_client: Maker):
     play = start(make_client)
-    waited = play.send("wait", {"hours": 1}).json()  # a front-room wait says its vignette: tests/api/test_wait_http.py
-    assert [line["speaker"]["kind"] for line in waited["said"]] == ["shop"] and waited["meets"] is None
+    waited = play.send("wait", {"hours": 1}).json()
+    assert (waited["said"], waited["meets"]) == ([], None)
     assert waited["state"]["counter"]["beat"] == CASE
     body = play.send("end_slot", {}).json()
     assert ([s["id"] for s in body["said"]], body["meets"]) == ([GOES["left"]], None)
