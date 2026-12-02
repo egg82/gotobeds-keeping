@@ -6,6 +6,7 @@ import type { HoldingView, SourcingView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { sprite } from '../art';
 import { el } from '../dom';
+import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
@@ -24,7 +25,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
   box.append(pair(doc, 'Brings', ...brings));
   if (view.wants.length > 0) box.append(pair(doc, 'Takes one', ...view.wants.map((w) => itemBlock(doc, held(w.id), null, w.name))));
-  box.append(el(doc, 'b', 'cost', row.cost), go);
+  box.append(figureEl(doc, row.cost, 'cost'), go);
   return box;
 }
 

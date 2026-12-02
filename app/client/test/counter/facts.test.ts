@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
-import { counterFrom, hoursText } from '../../src/counter/facts';
+import { counterFrom, hoursFigure, takesFigure } from '../../src/counter/facts';
 
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
@@ -34,7 +34,8 @@ assert.equal(bare.day.feast, null);
 assert.equal(bare.day.moon, null, 'an absent moon is never guessed');
 assert.equal(counterFrom({ ...base, moon: 'gibbous-ish' }).day.moon, null, 'a moon id the page does not know is drawn as absent');
 
-assert.equal(hoursText(counter.slot), '4 hours left');
-assert.equal(hoursText({ ...counter.slot, hoursLeft: 1 }), '1 hour left');
-assert.equal(hoursText({ ...counter.slot, hoursLeft: 0 }), '0 hours left');
-assert.equal(hoursText({ ...counter.slot, closed: true, hoursLeft: 0 }), 'Closed');
+assert.deepEqual(hoursFigure(counter.slot), { label: 'Left', text: '4 h', say: '4 hours left' });
+assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 1 })?.say, '1 hour left');
+assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 0 })?.text, '0 h');
+assert.equal(hoursFigure({ ...counter.slot, closed: true, hoursLeft: 0 }), null, 'a closed slot has no hours to show');
+assert.deepEqual(takesFigure(1), { label: 'Takes', text: '1 h', say: 'Takes 1 hour' });

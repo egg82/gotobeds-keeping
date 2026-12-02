@@ -5,6 +5,7 @@ import type {
   WantView, YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
+import { figure, plural, type Figure } from './figure';
 
 /** The slot a save opens on, for a page drawn before there is a counter (the opening). */
 export const FIRST_SLOT_LABEL = 'Morning';
@@ -167,13 +168,12 @@ export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'mo
   return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}`.trim();
 }
 
-/** "Takes 1 hour": what a commitment costs, said on its card before the button that spends it. */
-export function takesText(hours: number): string {
-  return `Takes ${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+/** "Takes 2 h": what a commitment costs, shown on its card before the button that spends it. */
+export function takesFigure(hours: number): Figure {
+  return figure(`${hours} h`, `Takes ${plural(hours, 'hour')}`, 'Takes');
 }
 
-/** "4 hours left", or "Closed" for a slot the calendar closes (it has no hours). */
-export function hoursText(slot: SlotFacts): string {
-  if (slot.closed) return 'Closed';
-  return `${slot.hoursLeft} ${slot.hoursLeft === 1 ? 'hour' : 'hours'} left`;
+/** "Left 4 h": the hours the slot has, or null for a slot the calendar closes (it has none). */
+export function hoursFigure(slot: SlotFacts): Figure | null {
+  return slot.closed ? null : figure(`${slot.hoursLeft} h`, `${plural(slot.hoursLeft, 'hour')} left`, 'Left');
 }

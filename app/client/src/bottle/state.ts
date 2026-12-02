@@ -3,6 +3,7 @@
 // control before it is tapped.
 import './bottle.css';
 import type { BottleView } from '../api';
+import type { Figure, Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
@@ -20,10 +21,10 @@ export interface Job {
   title: string;
   who: string;
   due: string;
-  /** "Takes the night · costs 3 years", from the API's call work: exactly what it costs. */
-  price: string;
-  /** "Sealing it costs 3 years.": said again on the guide's seal step, so the price is named before it is paid. */
-  years: string;
+  /** "Takes 6 h · −3 years", from the API's call work: exactly what it costs. */
+  price: Part[];
+  /** "−3 years": shown again on the guide's seal step, so the price is named before it is paid. */
+  years: Figure;
   /** What the shop holds of each stock item a layer can use up (the sundew), by id. */
   held: Record<string, number>;
 }

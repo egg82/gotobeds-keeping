@@ -2,7 +2,8 @@
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CallWorkView, CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, callFacts, markText, ringFacts, yearsAfterText } from '../../src/backroom/facts';
+import { backRoomFrom, callFacts, markText, ringFacts, yearsAfterParts } from '../../src/backroom/facts';
+import { said, shown } from '../figures';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
 import tied from './fixtures/thread_tied.json';
@@ -15,13 +16,15 @@ const after = (tied as CommandResult).state;
 const room = backRoomFrom(before);
 assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner',
   renew: null }]);
-assert.deepEqual(room.work, [{
+assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said(w.price) })), [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
-  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
-    + 'After this, 3 years spent.', years: 3,
+  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
+  price: 'Takes 6 h · −3 years · The water mark sticks at the next chalk · Years spent 0 → 3',
+  said: 'Takes 6 hours. Costs 3 years. The water mark sticks at the next chalk. Years spent: 0, then 3', years: 3,
   workable: true,
 }]);
-assert.equal(room.years, '0 years spent');
+assert.equal(shown(room.years), 'Years spent 0');
+assert.equal(said(room.years), '0 years spent');
 
 // The water mark at the next chalk, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
 // still does; with no reading coming, nothing is said.
@@ -36,37 +39,37 @@ assert.ok(work !== undefined && work.years === before.costs.next_keeping_years &
 
 // The working that brings the years to the limit says so on its price, from the API's `takes_last_years`.
 const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true, room_after_next: null } });
-assert.equal(walks.work[0]?.price, 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
+assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · The water mark sticks at the next chalk · '
   + 'This working takes your last years. At dawn you walk into the marsh.');
 
 // Every other one says the years spent once it is paid, from the API's `years_after_next`, and how many more fit
 // before the one that takes the last years only when the API sets `room_after_next`; the one that takes them says
 // only that.
 const near = (years: number, left: number | null, last = false) =>
-  yearsAfterText({ ...before.costs, years_after_next: years, room_after_next: left, takes_last_years: last });
-assert.equal(near(42, 0), 'After this, 42 years spent. The next working takes your last years.');
-assert.equal(near(33, 1), 'After this, 33 years spent. There is room for one more working before the one that takes your last years.');
-assert.equal(near(25, 2), 'After this, 25 years spent. There is room for two more workings before the one that takes your last years.');
-assert.equal(near(18, null), 'After this, 18 years spent.');
-assert.equal(near(52, null, true), null);
+  yearsAfterParts({ ...before.costs, years_spent: 3, years_after_next: years, room_after_next: left, takes_last_years: last });
+assert.equal(shown(near(42, 0)), 'Years spent 3 → 42 · The next working takes your last years.');
+assert.equal(shown(near(33, 1)), 'Years spent 3 → 33 · Room before your last years 1');
+assert.equal(said(near(25, 2)), 'Years spent: 3, then 25. Room for two more workings before the one that takes your last years');
+assert.equal(shown(near(18, null)), 'Years spent 3 → 18');
+assert.deepEqual(near(52, null, true), []);
 
 // Tied: the work leaves the table, the years are paid, and the ring still hangs tight (renewed early, it changes nothing).
 const done = backRoomFrom(after);
 assert.deepEqual(done.work, []);
-assert.equal(done.years, '3 years spent');
+assert.equal(said(done.years), '3 years spent');
 assert.deepEqual(done.rings, room.rings);
-assert.equal(backRoomFrom({ ...after, costs: { ...after.costs, years_spent: 1 } }).years, '1 year spent');
+assert.equal(said(backRoomFrom({ ...after, costs: { ...after.costs, years_spent: 1 } }).years), '1 year spent');
 
 // From its due day a ring sags, says how long it holds, and its frame offers renewing at the API's price; a face is drawn
 // only for someone with a portrait.
 const slackState = slackNight as StateView;
 const [slack] = backRoomFrom(slackState).rings;
-assert.deepEqual(slack, {
+assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: shown(slack.renew.price) } }, {
   ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent.', workable: true,
+    price: 'Takes 6 h · −3 years · The water mark sticks at the next chalk · Years spent 0 → 3', workable: true,
   },
 });
 const [slackRing] = slackState.wall;
@@ -79,15 +82,16 @@ assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable
 const renewedState = (renewed as CommandResult).state;
 assert.deepEqual(backRoomFrom(renewedState).rings.filter((r) => r.ring === 'kit').map((r) => [r.slack, r.state, r.renew]),
   [[false, 'tight till Michaelmas', null]]);
-assert.equal(backRoomFrom(renewedState).years, '3 years spent');
+assert.equal(said(backRoomFrom(renewedState).years), '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.
 const notes = before.ledger.map(noteOf);
 assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['bryony_gran_tired', null], ['wat_kit_renewal', 'Keeping owed']]);
 
 // Staying up is offered at night with its price said before the player commits, and not at all off the night.
-assert.deepEqual(room.stayUp, { price: "Buys 6 more hours · You'll sleep through tomorrow morning",
-  later: room.stayUp?.later ?? '', workable: true });
+assert.deepEqual(room.stayUp && { ...room.stayUp, price: shown(room.stayUp.price) },
+  { price: "+6 h · You'll sleep through tomorrow morning", later: room.stayUp?.later ?? '', workable: true });
+assert.equal(said(room.stayUp!.price), "Buys 6 more hours. You'll sleep through tomorrow morning");
 assert.equal(backRoomFrom({ ...before, stay_up: null }).stayUp, null);
 assert.equal(backRoomFrom({ ...before, stay_up: { ...before.stay_up!, workable: false } }).stayUp?.workable, false);
 

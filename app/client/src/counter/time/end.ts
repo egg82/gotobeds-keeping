@@ -4,6 +4,7 @@
 import { getEndSlotPreview, type EndSlotPreviewView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
+import { partsEl, type Part } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
@@ -11,10 +12,10 @@ import { lapseLines, letGoLines } from './letgo';
 import { passingText } from './waits';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 
-function list(doc: Document, className: string, rows: string[], heading?: string): HTMLElement {
+function list(doc: Document, className: string, rows: Part[], heading?: string): HTMLElement {
   const box = el(doc, 'div', className);
   if (heading !== undefined) box.append(el(doc, 'b', 'k', heading));
-  box.append(el(doc, 'ul', 'let-go', ...rows.map((row) => el(doc, 'li', '', row))));
+  box.append(el(doc, 'ul', 'let-go', ...rows.map((row) => el(doc, 'li', '', ...partsEl(doc, [row])))));
   return box;
 }
 

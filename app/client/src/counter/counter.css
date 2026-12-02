@@ -201,3 +201,7 @@
 
 :root[data-motion="off"] :is(.view .fog, .candle, .glow, .stove) { animation: none; }
 .plaque:empty { visibility: hidden; }
+
+/* A figure: a quantity or a change in one, with at most one short label ahead of it (figure.ts). */
+.fig { white-space: nowrap; }
+.fig-v { font-weight: 600; }

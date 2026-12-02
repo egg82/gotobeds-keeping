@@ -5,6 +5,7 @@
 import '../threading/threading.css';
 import './unthreading.css';
 import type { UnthreadingView } from '../api';
+import type { Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
@@ -23,7 +24,7 @@ export interface Job {
   who: string;
   due: string;
   /** "Takes the night · You'll sleep through tomorrow morning", from the API's release work: exactly what it costs. */
-  price: string;
+  price: Part[];
   /** Who the slept-through morning would have brought, coming in the afternoon instead; empty when nobody. */
   later: string;
 }

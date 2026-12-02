@@ -1,15 +1,16 @@
 // What the supplies sheet says of each way of bringing stock in the API lists: its name, when it comes, what it
 // brings and takes, its hours, and the command. The numbers and refusals are the server's; the page only words them.
 import type { SourcingView } from '../../api';
-import { dayText, takesText } from '../facts';
+import { dayText, takesFigure } from '../facts';
+import type { Figure } from '../figure';
 
 export interface SourceRow {
   name: string;
   /** "With the carter today", or "In Bryony's basket on Thursday 5 February" for what a forager brings later; null for
    * the herb bed, which is always there. */
   when: string | null;
-  /** "Takes 2 hours". */
-  cost: string;
+  /** "Takes 2 h". */
+  cost: Figure;
   /** False when `source` would be refused now: the card stays, its button shakes. */
   takeable: boolean;
   command: { kind: 'source'; payload: { sourcing: string } };
@@ -37,7 +38,7 @@ export function sourceRowOf(view: SourcingView): SourceRow {
   return {
     name: view.name,
     when: whenText(view),
-    cost: takesText(view.hours),
+    cost: takesFigure(view.hours),
     takeable: view.takeable,
     command: { kind: 'source', payload: { sourcing: view.id } },
   };

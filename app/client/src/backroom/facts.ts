@@ -2,7 +2,8 @@
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
-import { dayText, takesText, untilNightText } from '../counter/facts';
+import { dayText, takesFigure, untilNightText } from '../counter/facts';
+import { change, figure, plural, type Figure, type Part } from '../counter/figure';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
 import type { Job as ForgetJob } from '../forgetting/state';
@@ -16,8 +17,8 @@ export interface RenewFacts {
   who: string;
   /** "Gives way after Saturday 3 October": the ring's last day, from the API. */
   due: string;
-  /** What renewing it costs, said on the control before it is tapped: the night's hours and the years. */
-  price: string;
+  /** What renewing it costs, shown on the control before it is tapped: the night's hours and the years. */
+  price: Part[];
   workable: boolean;
 }
 
@@ -39,10 +40,6 @@ function dayName(day: NonNullable<RingView['due']>): string {
   return day.feast?.name ?? dayText(day);
 }
 
-function plural(n: number, one: string, many = `${one}s`): string {
-  return `${n} ${n === 1 ? one : many}`;
-}
-
 /** What a night's work does to the water mark at the next chalk, from the API's `sticks_mark`, so the Assessor's
  * ladder is seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still
  * does. */
@@ -52,8 +49,13 @@ export function markText(sticks: boolean | null, releasing: boolean): string | n
   return sticks ? 'The water mark sticks at the next chalk' : 'The water mark still moves at the next chalk';
 }
 
-function priced(parts: (string | null)[]): string {
-  return parts.filter((p) => p !== null).join(' · ');
+function priced(parts: (Part | Part[] | null)[]): Part[] {
+  return parts.flat().filter((p): p is Part => p !== null);
+}
+
+/** What a working costs in years: "−3 years". */
+function costFigure(years: number): Figure {
+  return figure(`−${plural(years, 'year')}`, `Costs ${plural(years, 'year')}`);
 }
 
 /** Said on the price of a keeping, renewal or calling back when the API's `takes_last_years` says it brings the years
@@ -64,17 +66,18 @@ export function lastYearsText(costs: CostsView): string | null {
 
 const FEW = ['', 'one more working', 'two more workings'];
 
-/** Said on the price of every other keeping, renewal or calling back: the years spent once it is paid, from the API's
- * `years_after_next`, and, when the API sets `room_after_next` (only once few are left), how many more fit before the
- * one that takes the last years. */
-export function yearsAfterText(costs: CostsView): string | null {
-  if (costs.takes_last_years) return null;
-  const after = `After this, ${plural(costs.years_after_next, 'year')} spent.`;
+/** Shown on the price of every other keeping, renewal or calling back: the years spent now and once it is paid, from the
+ * API's `years_spent` and `years_after_next`, and, when the API sets `room_after_next` (only once few are left), how many
+ * more fit before the one that takes the last years. */
+export function yearsAfterParts(costs: CostsView): Part[] {
+  if (costs.takes_last_years) return [];
+  const spent = figure(change(costs.years_spent, costs.years_after_next),
+    `Years spent: ${costs.years_spent}, then ${costs.years_after_next}`, 'Years spent');
   const room = costs.room_after_next;
-  if (room === null) return after;
-  if (room === 0) return `${after} The next working takes your last years.`;
+  if (room === null) return [spent];
+  if (room === 0) return [spent, 'The next working takes your last years.'];
   const more = FEW[room] ?? `${room} more workings`;
-  return `${after} There is room for ${more} before the one that takes your last years.`;
+  return [spent, figure(String(room), `Room for ${more} before the one that takes your last years`, 'Room before your last years')];
 }
 
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
@@ -85,8 +88,8 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     title: ring.name,
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
-    price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false),
-      yearsAfterText(costs), lastYearsText(costs)]),
+    price: priced([takesFigure(renewal.hours), costFigure(renewal.years), markText(renewal.sticks_mark, false),
+      yearsAfterParts(costs), lastYearsText(costs)]),
     workable: renewal.workable,
   };
 }
@@ -117,7 +120,7 @@ export interface WorkFacts {
   who: string;
   due: string;
   /** What tying it off costs, said before the player commits: the night's hours and the years. */
-  price: string;
+  price: Part[];
   years: number;
   workable: boolean;
 }
@@ -130,8 +133,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
-      yearsAfterText(costs), lastYearsText(costs)]),
+    price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false),
+      yearsAfterParts(costs), lastYearsText(costs)]),
     years: work.years,
     workable: work.workable,
   };
@@ -175,9 +178,9 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     title: work.name,
     who: work.villager.name,
     due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? untilNightText(work.stays_until) : '',
-    price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
-      yearsAfterText(costs), lastYearsText(costs)]),
-    years: `Sealing it costs ${plural(work.years, 'year')}.`,
+    price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false),
+      yearsAfterParts(costs), lastYearsText(costs)]),
+    years: figure(`−${plural(work.years, 'year')}`, `Sealing it costs ${plural(work.years, 'year')}`, 'Sealing'),
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
     workable: work.workable,
   };
@@ -202,8 +205,8 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetF
     title: 'A forgetting',
     who,
     due: `By ${dayText(work.due)}`,
-    price: priced(['Takes the night', `costs at least ${plural(work.fewest, 'memory', 'memories')}`,
-      markText(work.sticks_mark, false)]),
+    price: priced(['Takes the night', figure(plural(work.fewest, 'memory', 'memories'),
+      `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), markText(work.sticks_mark, false)]),
     blanks: work.blanks,
     short: work.short_of_memories ? 'You have too few memories to give for it.' : '',
     workable: work.workable,
@@ -212,22 +215,22 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetF
 
 /** Staying up the night, as the table offers it: the price is said before the player commits, in the owner's words. */
 export interface StayUpFacts {
-  price: string;
+  price: Part[];
   later: string;
   workable: boolean;
 }
 
 export function stayUpFacts(offer: StayUpView): StayUpFacts {
   return {
-    price: `Buys ${offer.hours} more hours · You'll sleep through tomorrow morning`,
+    price: [figure(`+${offer.hours} h`, `Buys ${offer.hours} more hours`), "You'll sleep through tomorrow morning"],
     later: laterText(offer.later.map((p) => p.name)),
     workable: offer.workable,
   };
 }
 
-/** "3 years spent": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
-export function yearsText(costs: CostsView): string {
-  return `${plural(costs.years_spent, 'year')} spent`;
+/** "Years spent 3": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
+export function yearsFigure(costs: CostsView): Figure {
+  return figure(String(costs.years_spent), `${plural(costs.years_spent, 'year')} spent`, 'Years spent');
 }
 
 export interface BackRoom {
@@ -238,7 +241,7 @@ export interface BackRoom {
   forgettings: ForgetFacts[];
   /** Staying up the night; null outside the night. */
   stayUp: StayUpFacts | null;
-  years: string;
+  years: Figure;
 }
 
 export function backRoomFrom(state: StateView): BackRoom {
@@ -249,6 +252,6 @@ export function backRoomFrom(state: StateView): BackRoom {
     callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs)),
     forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
-    years: yearsText(state.costs),
+    years: yearsFigure(state.costs),
   };
 }

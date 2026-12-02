@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, EndSlotPreviewView, LineView, StateView, WaitPreviewView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
+import { said, shown } from '../figures';
 import { play } from '../../src/counter/talk/play';
 import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
 import { SHOP_LINES, shopLine } from '../../src/counter/time/passed';
@@ -33,24 +34,25 @@ const counterOf = (state: unknown) => counterFrom(state as StateView);
 // Ending a slot says what it lets go from the API's preview: each beat ahead by its effect (a commission with its due day),
 // the hours left unspent, and at night that the day turns and which commissions lapse.
 const morning = endMorning as EndSlotPreviewView;
-assert.deepEqual(letGoLines(morning), [
+assert.deepEqual(letGoLines(morning).map(shown), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
   'The scene goes unread.',
-  '4 hours go unspent.',
+  'Unspent 4 h',
 ]);
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
 const callingBack = { ...morning.ahead[1]!, who: morning.ahead[0]!.who, takes: [{ id: 'sleep_tea', name: 'Sleep tea' }] };
 assert.deepEqual(letGoLines({ ...morning, ahead: [callingBack] })[0], 'Bryony Teale collects the sleep tea and leaves.',
   'a villager calling back takes what was set aside for them as the slot ends');
-assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView), ['No one is at the counter.', '4 hours go unspent.'],
+assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView).map(shown), ['No one is at the counter.', 'Unspent 4 h'],
   "Ebba's label, a scene with nobody in it, went by in the morning");
 const night = endNight as EndSlotPreviewView;
-assert.deepEqual(letGoLines(night), ['No one is at the counter.', '6 hours go unspent.', 'The day ends and the next begins.']);
+assert.deepEqual(letGoLines(night).map(shown), ['No one is at the counter.', 'Unspent 6 h', 'The day ends and the next begins.']);
+assert.equal(said(letGoLines(night)[1]!), '6 hours go unspent', 'and says it in words');
 assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
 // A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
-assert.deepEqual(letGoLines(endWant as EndSlotPreviewView), ['No one is at the counter.', 'The eels go unsalted today.', '3 hours go unspent.']);
+assert.deepEqual(letGoLines(endWant as EndSlotPreviewView).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', 'Unspent 3 h']);
 assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
@@ -59,7 +61,8 @@ const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const
 const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
 assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
-assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
+assert.deepEqual(letGoLines(plainVisit).map(shown), ['Wilf Saberton leaves.', 'Unspent 1 h']);
+assert.equal(said(letGoLines(plainVisit)[1]!), '1 hour goes unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'no hours left, none said to go unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
 

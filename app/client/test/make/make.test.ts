@@ -21,7 +21,7 @@ assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is 
 // is for and chooses her, the only one owed.
 const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map(rowOf), [{
-  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: 'Takes 2 hours', author: 'ebba', forgotten: false,
+  makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
   owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony' }], preselected: 'bryony_gran_tired',
 }]);
@@ -34,7 +34,7 @@ const day2 = counterFrom(eelAfternoon as StateView);
 assert.deepEqual(day2.recipes.map((r) => rowOf(r).makes), ['Sleep tea', 'Salted eel']);
 assert.deepEqual(rowOf(day2.recipes[1]!).uses.map((u) => u.text), ['Eel', 'Salt']);
 const twice = { ...day2.recipes[1]!, inputs: [{ ...day2.recipes[1]!.inputs[0]!, count: 2 }], hours: 3 };
-assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', 'Takes 3 hours'], 'more than one says how many');
+assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', { label: 'Takes', text: '3 h', say: 'Takes 3 hours' }], 'more than one says how many');
 
 // The stock readout says what the API holds, every item, with its count and icon.
 assert.deepEqual(afternoon.stock.map(heldOf), [

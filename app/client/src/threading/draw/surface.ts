@@ -3,6 +3,7 @@
 // "Threading Kit's keeping", laid on the brewing table.
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
+import { priceEl } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
@@ -22,7 +23,7 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
   const tie = commitControl('tie_off', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
-  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), el(doc, 'span', 'price', work.price), tie));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, work.price), tie));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {

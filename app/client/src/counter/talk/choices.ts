@@ -9,8 +9,9 @@ import { sheet } from '../../grimoire/draw';
 import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { takesText } from '../facts';
-import { holdsText, labelText, owedTexts, usedText } from './holdings';
+import { takesFigure } from '../facts';
+import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
+import { figureEl } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -124,12 +125,12 @@ export function itemBlock(doc: Document, holding: HoldingView | undefined, icon:
   const block = el(doc, 'span', 'item');
   block.append(el(doc, 'span', 'what', ...(icon === null ? [] : [icon]), name));
   if (holding === undefined) return block;
-  block.append(el(doc, 'span', 'hold', holdsText(holding)));
+  block.append(figureEl(doc, holdsFigure(holding), 'hold'));
   const used = usedText(holding);
   if (used !== null) block.append(el(doc, 'span', 'used', used));
   const label = labelText(holding);
   if (label !== null) block.append(el(doc, 'span', 'used', label));
-  block.append(...owedTexts(holding).map((t) => el(doc, 'span', 'owed', t)));
+  block.append(...owedFigures(holding).map((o) => el(doc, 'span', 'owed', o.who, ' ', figureEl(doc, o.figure))));
   return block;
 }
 
@@ -160,7 +161,7 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   const wants = trade.wants.map((w) => itemBlock(doc, held(w.id), null, w.name));
   card.append(
     pair(doc, 'Offers', ...gives), pair(doc, 'Wants', ...wants),
-    ...(trade.settles ? [] : [el(doc, 'b', 'cost', takesText(trade.hours))]),
+    ...(trade.settles ? [] : [figureEl(doc, takesFigure(trade.hours), 'cost')]),
   );
   return card;
 }

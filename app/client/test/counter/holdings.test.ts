@@ -2,24 +2,25 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, HoldingView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { holdsText, labelText, owedTexts, usedText } from '../../src/counter/talk/holdings';
+import { holdsFigure, labelText, owedFigures, usedText } from '../../src/counter/talk/holdings';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
 const trade = counterFrom((wilfAfterNext as CommandResult).state).visit!.trade!;
 const [eel, salve] = trade.holdings;
 assert.deepEqual(trade.holdings.map((h) => h.id), ['cold_eel', 'reed_salve'], 'offers first, then wants');
 
-assert.equal(holdsText(eel!), 'Holds 0 now, 1 after');
-assert.equal(holdsText(salve!), 'Holds 1 now, 0 after');
+assert.deepEqual(holdsFigure(eel!), { label: 'Stock', text: '0 → 1', say: 'Stock: 0, then 1' });
+assert.deepEqual(holdsFigure(salve!), { label: 'Stock', text: '1 → 0', say: 'Stock: 1, then 0' });
 assert.equal(usedText(eel!), 'Not used in anything you know yet', 'no known remedy uses the eel on day one');
 assert.equal(usedText(salve!), null, 'a counter remedy has no use line');
 
 const known: HoldingView = { ...eel!, used_in: [{ id: 'salted_eel', name: 'Salted eel' }, { id: 'sleep_tea', name: 'Sleep tea' }] };
 assert.equal(usedText(known), 'Used in: Salted eel, Sleep tea');
-assert.equal(holdsText({ ...eel!, held_now: 2, held_after: 2 }), 'Holds 2, unchanged', 'a trade that cannot be taken changes nothing');
+assert.deepEqual(holdsFigure({ ...eel!, held_now: 2, held_after: 2 }), { label: 'Stock', text: '2', say: 'Stock: 2, unchanged' }, 'a trade that cannot be taken changes nothing');
 
 assert.equal(labelText(salve!), "Ebba's label: For reed cuts on the hands.");
 assert.equal(labelText(eel!), null, 'an ingredient has no label');
-assert.deepEqual(owedTexts(salve!), [], 'the captured trade owes nothing');
+assert.deepEqual(owedFigures(salve!), [], 'the captured trade owes nothing');
 const owing: HoldingView = { ...salve!, owed: [{ villager: { id: 'bryony', name: 'Bryony', portrait: null }, left_after: 0 }] };
-assert.equal(owedTexts(owing).join(), "Bryony's Salve for reed cuts is owed: 0 left after");
+assert.deepEqual(owedFigures(owing), [{ who: 'Bryony',
+  figure: { label: 'Owed', text: '1 → 0', say: 'Bryony is owed Salve for reed cuts. Stock: 1, then 0' } }]);
