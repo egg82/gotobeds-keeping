@@ -31,7 +31,7 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
  * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
  * declinable offer adds turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
-  const letGo = spec('let_go', { who: 'them' }, 'next');
+  const letGo = spec('let_go', { who: firstName(visit) }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit);
   if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
@@ -47,12 +47,17 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   return decline;
 }
 
+/** The visitor's first name, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
+function firstName(visit: CounterView): string {
+  return visit.who[0]?.name.split(' ')[0] ?? 'them';
+}
+
 /** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
  * go without it (not offered on the guided First); or, when it is not made, saying so. A scene with nothing owed has no
  * decision: it ends on the slip's "Go on" (`goOnSpec`). */
 function owingSpecs(visit: CounterView): Spec[] {
   const { owing } = visit;
-  const first = visit.who[0]?.name.split(' ')[0] ?? 'them';
+  const first = firstName(visit);
   if (owing == null) return [];
   const remedy = { remedy: owing.remedy.name };
   if (!owing.handable) return [spec('not_ready', remedy, 'next')];

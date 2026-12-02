@@ -43,7 +43,7 @@ const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);
 const trade = choiceSpecs(wilf.visit!);
 assert.equal(wilf.visit?.trade?.takeable, true);
-assert.deepEqual(labels(trade), ['Take the trade', 'Let them go']);
+assert.deepEqual(labels(trade), ['Take the trade', 'Let Wilf go'], 'letting a trade go names the visitor');
 assert.deepEqual(trade[0], { action: 'take_trade', fill: {}, label: 'Take the trade', command: { kind: 'trade', payload: { visit: 'wilf_eels' } } });
 assert.deepEqual(trade[1]?.command, { kind: 'next', payload: {} }, 'letting a trade go is next');
 assert.equal(wilf.visit?.trade?.hours, 1);
@@ -52,9 +52,9 @@ assert.equal(wilf.visit?.trade?.hours, 1);
 // not drawn at all, whatever the slot's hours say. The captured trade with its one field turned.
 const untakeable = { ...wilf.visit!, trade: { ...wilf.visit!.trade!, takeable: false } };
 assert.deepEqual(choiceSpecs(untakeable).map((s) => s.command), [{ kind: 'next', payload: {} }]);
-assert.deepEqual(labels(choiceSpecs(untakeable)), ['Let them go']);
+assert.deepEqual(labels(choiceSpecs(untakeable)), ['Let Wilf go']);
 const tight = counterFrom({ ...wilfState, hours_left: 0 });
-assert.deepEqual(labels(choiceSpecs(tight.visit!)), ['Take the trade', 'Let them go'], 'the page trusts takeable, not its own reading of the hours');
+assert.deepEqual(labels(choiceSpecs(tight.visit!)), ['Take the trade', 'Let Wilf go'], 'the page trusts takeable, not its own reading of the hours');
 
 const day2 = counterFrom((josiah as CommandResult).state);
 assert.equal(day2.visit?.who[0]?.id, 'josiah');
