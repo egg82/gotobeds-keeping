@@ -192,6 +192,7 @@ def _placement(content: Content) -> Iterator[Problem]:
     if content.figure is not None:
         placed += [(f"figure.reports[{i}].scene", r.scene) for i, r in enumerate(content.figure.reports)]
         placed.append(("figure.at_step", content.figure.at_step))
+        placed += [("figure.gauge", content.figure.gauge)] if content.figure.gauge is not None else []
     if content.endings is not None:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]
