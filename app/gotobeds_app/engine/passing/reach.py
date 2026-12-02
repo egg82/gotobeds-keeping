@@ -5,7 +5,8 @@ It is an upper bound, so a "no" is always true: a beat already settled stands wh
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
 engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
 (`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's) and fall by one per promise that can still break, never below the bond once
-reached; asking cannot be unsaid, nor a way's piece unwritten; a ring, the marsh's hold and the heavier of two costs may stand in any band. Visits only one of which can move trust (waiting on one
+reached; asking cannot be unsaid, nor a way's piece unwritten, nor a fate once met unmet, and one still unmet can come to
+be met while any visit that can meet it can still stand so; a ring, the marsh's hold and the heavier of two costs may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
 
 A lapsed calling that stays (`back_room/call.py`) is still owed until its last day.
@@ -27,6 +28,7 @@ from ..standing.patrons import BOND, TRUST_FOR, never_asked, trust
 from ..state import State
 from ..world import World
 from ..endings.after import beats_on, frozen
+from ..endings.fixed import fate_state, fates
 from .beat_state import holds, standing, when_of
 from .stood import missed, second_of, stands
 
@@ -99,10 +101,21 @@ def _cond(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
         return True
     if c.way is not None:
         return any(s != "unstarted" for s in c.states) or way_state(state, world, c.way) == "unstarted"
+    if c.fate is not None:
+        return _fate(state, world, c, before, gone, path)
     if c.trust is not None:
         low, high = _trust_range(state, world, c.trust, before, gone, path)
         return any(_overlaps(band, low, high) for band in c.states)
     return _beat(state, world, c.beat or "", frozenset(c.states), before, gone, path)
+
+
+def _fate(state: State, world: World, c: When, before: Pos, gone: frozenset[str], path: tuple[str, ...]) -> bool:
+    """A fate stays met once met; one unmet can still come to be met through any visit in its `met`."""
+    if fate_state(state, world, c.fate or "") in c.states:
+        return True
+    routes = next((f.met for f in fates(world) if f.patron == c.fate), ())
+    return "met" in c.states and any(_beat(state, world, w.beat or "", frozenset(w.states), before, gone, path)
+                                     for w in routes)
 
 
 def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],

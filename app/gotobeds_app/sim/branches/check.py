@@ -4,13 +4,16 @@ each state its `when` names, a steered run plays the beat it waits on into that 
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
 and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
-first states, and the gated beat must come while the hold stands in the band named."""
+first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
+steered met through the first visit that can meet it (`fates` on Everyone else is all right's row); unmet has no aims
+of its own."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
+from gotobeds_app.engine.endings.fixed import fate_state, fates
 from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run, play
@@ -151,7 +154,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                            using=steered((*_together(world, aimed, day), *left_alone(world, (o.beat for o, _ in aimed if o.beat))),
                                          walks=False))
-                if c.beat is not None or c.hold is not None:
+                if c.beat is not None or c.hold is not None or c.fate is not None:
                     at = _anchor(world, c, state)
                     out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
                 else:
@@ -159,14 +162,16 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
     return tuple(out)
 
 
-_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold"}
+_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold", "fate": "fate"}
 _WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
 
 
 def condition_kind(c: When) -> str:
-    """Which steering condition `c` takes: "terms", "trust", "asked", "hold" or "beat"."""
+    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate" or "beat"."""
     if c.terms is not None:
         return "terms"
+    if c.fate is not None:
+        return "fate"
     return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else "beat"
 
 
@@ -178,10 +183,13 @@ def _raw(world: World, c: When, state: str) -> str:
 
 
 def _anchor(world: World, c: When, state: str) -> Callable[[State], str]:
-    """Where condition `c`, on a beat or the marsh's hold, stands in a state."""
+    """Where condition `c`, on a beat, the marsh's hold or a patron's fate, stands in a state."""
     if c.hold is not None:
         reading = c.hold
         return lambda s: hold_band(s, world, reading)
+    if c.fate is not None:
+        patron = c.fate
+        return lambda s: fate_state(s, world, patron)
     anchor = c.beat or ""
     if _raw(world, c, state) != state:
         return lambda s: stands(s, world, anchor)
@@ -189,6 +197,8 @@ def _anchor(world: World, c: When, state: str) -> Callable[[State], str]:
 
 
 def _wanted(c: When) -> str:
+    if c.fate is not None:
+        return f"{c.fate}'s fate"
     return f"the marsh's {c.hold}" if c.hold is not None else "its when beat standing"
 
 
@@ -203,6 +213,9 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
         return asked_aims(world, c.asked, state, day)
     if c.terms is not None:
         return terms_aims(world, c.terms, state, day)
+    if c.fate is not None:
+        routes = next((f.met for f in fates(world) if f.patron == c.fate), ())
+        return aims(world, routes[0].beat or "", routes[0].states[0]) if routes and state == "met" else ()
     return aims(world, c.beat or "", state)
 
 

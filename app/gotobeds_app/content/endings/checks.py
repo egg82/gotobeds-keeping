@@ -9,7 +9,7 @@ at `endings.endings[i]` for a second ending of the same kind for the same patron
 Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].figures[j].day`
 for a figure's day before the ending day, and `bad_value` at `endings.endings[i].figures[j].post` for a post past
 `engine.FAR_POST`, which the window never draws; `unknown_id` at `endings.endings[i].when` for a mix's condition on a
-beat that is no visit or scene, and the checks on `fates` (`fates.py`); for a condition on `heavier`, `heavier_unended` at it when its `when` names no
+beat that is no visit or scene, and the checks on `fates` and on a `when` on `fate` (`fates.py`); for a condition on `heavier`, `heavier_unended` at it when its `when` names no
 ending (the costs still move until one is fixed), at `.heavier` `bad_value` for a list that is not exactly two,
 `unknown_id` for a cost not in `engine.COSTS` and `duplicate_id` for one named twice, and `unknown_state` at `.is[j]` for
 a cost not in the pair; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
@@ -26,7 +26,7 @@ from collections.abc import Iterator
 
 from ...engine import COSTS, FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
-from .fates import check_fates
+from .fates import check_fate_whens, check_fates
 
 
 def check_endings(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
@@ -41,6 +41,7 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
         if s.step is not None and (s.when is None or all(c.ending is None for c in s.when.conditions)):
             yield Problem(f"scenes[{i}].step", "step_unended")
     yield from _heavier(content)
+    yield from check_fate_whens(content)
     ids = {e.id for e in endings.endings}
     for event in calendar.events:
         if event.closes_in_ending is not None and event.closes_in_ending not in ids:
