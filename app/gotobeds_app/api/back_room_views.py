@@ -107,6 +107,13 @@ class TrustView(BaseModel):
     """Rises as promises to them are kept, more for the real problem said aloud; falls when promised work lapses."""
 
 
+class KeptLabelView(BaseModel):
+    """The label the shopkeeper kept back when the blank labels were written in (State.kept_label)."""
+
+    name: str | None
+    """The name on it, in the shopkeeper's own hand: the keeper's (Ebba's); None for a label they can't place."""
+
+
 class CostsView(BaseModel):
     """What the workings have cost the shopkeeper."""
 
@@ -127,6 +134,10 @@ class CostsView(BaseModel):
     next_memory: str | None
     """The remedy whose label the next forgetting blanks (the one made most often, ties to the latest); None when nothing
     has been made."""
+    forgot_ebba: bool
+    """The shopkeeper has forgotten Ebba (an ending's scene wrote it): from then on the page names nothing as hers."""
+    kept_label: KeptLabelView | None
+    """The label the shopkeeper kept back, beside the blank labels; None before an ending's scene keeps one."""
 
 
 def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
@@ -189,4 +200,11 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
                      years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
-                     next_memory=next_memory)
+                     next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world))
+
+
+def _kept(state: engine.State, world: engine.World) -> KeptLabelView | None:
+    if state.kept_label is None:
+        return None
+    keeper = next((v.name for v in world.content.villagers if v.role == "keeper"), None)
+    return KeptLabelView(name=keeper if state.kept_label == "her_name" else None)

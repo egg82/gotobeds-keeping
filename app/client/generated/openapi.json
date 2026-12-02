@@ -2269,6 +2269,20 @@
               }
             ],
             "title": "Next Memory"
+          },
+          "forgot_ebba": {
+            "type": "boolean",
+            "title": "Forgot Ebba"
+          },
+          "kept_label": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KeptLabelView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2280,7 +2294,9 @@
           "mornings_slept",
           "sleep_band",
           "memories_spent",
-          "next_memory"
+          "next_memory",
+          "forgot_ebba",
+          "kept_label"
         ],
         "title": "CostsView",
         "description": "What the workings have cost the shopkeeper."
@@ -3004,6 +3020,10 @@
                 "type": "null"
               }
             ]
+          },
+          "forgot_ebba": {
+            "type": "boolean",
+            "title": "Forgot Ebba"
           }
         },
         "type": "object",
@@ -3011,7 +3031,8 @@
           "ingredients",
           "customers",
           "ways",
-          "blank_list"
+          "blank_list",
+          "forgot_ebba"
         ],
         "title": "GrimoireView"
       },
@@ -3389,6 +3410,27 @@
         "title": "JoinResult"
       },
       "JsonValue": {},
+      "KeptLabelView": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "KeptLabelView",
+        "description": "The label the shopkeeper kept back when the blank labels were written in (State.kept_label)."
+      },
       "LedgerView": {
         "properties": {
           "visit": {

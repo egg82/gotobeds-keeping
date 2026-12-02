@@ -135,7 +135,7 @@ export function sectionsOf(view: GrimoireView): Section[] {
     lines: p.entries.map(lineOf), reach: null,
   }));
   const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers },
-    { id: 'notes', label: "Ebba's notes", pages: notesOf(view) }];
+    { id: 'notes', label: view.forgot_ebba ? 'Notes in another hand' : "Ebba's notes", pages: notesOf(view) }];
   return all.filter((s) => s.pages.length > 0);
 }
 

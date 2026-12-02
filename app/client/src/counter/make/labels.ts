@@ -1,4 +1,6 @@
 // Ebba's jars: a blank paper label for each memory spent, until the recipe is made again. Nothing is written on them.
+// Beside them, the label the shopkeeper kept back once an ending's scene keeps one: blank, or in their own hand.
+import type { KeptLabelView } from '../../api';
 import '../book.css';
 import { el } from '../dom';
 
@@ -9,10 +11,28 @@ export function blankLabel(doc: Document): HTMLElement {
   return label;
 }
 
-/** The row along the back of the counter, always in view; absent while no memory is spent. */
-export function blankRow(doc: Document, spent: number): HTMLElement[] {
-  if (spent < 1) return [];
-  const row = el(doc, 'div', 'blanks', ...Array.from({ length: spent }, () => blankLabel(doc)));
-  row.setAttribute('aria-label', "Ebba's jars");
+/** The label kept back: in the shopkeeper's upright hand with the name on it, or one they can't place. */
+export function keptLabel(doc: Document, kept: KeptLabelView): HTMLElement {
+  if (kept.name !== null) return el(doc, 'span', 'jar-label kept', kept.name);
+  const label = el(doc, 'span', 'jar-label ebba blank kept');
+  label.setAttribute('role', 'img');
+  label.setAttribute('aria-label', "A label you can't place");
+  return label;
+}
+
+export interface Blanks {
+  /** Memories spent: a blank label each. */
+  spent: number;
+  kept: KeptLabelView | null;
+  /** The shopkeeper has forgotten Ebba, so the row no longer names the jars as hers. */
+  forgotEbba: boolean;
+}
+
+/** The row along the back of the counter, always in view; absent while no memory is spent and no label is kept. */
+export function blankRow(doc: Document, b: Blanks): HTMLElement[] {
+  if (b.spent < 1 && b.kept === null) return [];
+  const kept = b.kept === null ? [] : [keptLabel(doc, b.kept)];
+  const row = el(doc, 'div', 'blanks', ...Array.from({ length: b.spent }, () => blankLabel(doc)), ...kept);
+  row.setAttribute('aria-label', b.forgotEbba ? 'The jars' : "Ebba's jars");
   return [row];
 }
