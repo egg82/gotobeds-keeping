@@ -207,7 +207,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
   const via = (art: [Kind, string], id: ActionId, act: Tap | null) => introducedButton(doc, counter, art, id, act, actions.introduce);
   bar.append(
     via(['icons', 'book'], 'open_grimoire', shown(() => actions.openGrimoire())),
-    via(['icons', 'calendar'], 'open_calendar', live(() => actions.openCalendar())),
+    via(['icons', 'calendar'], 'open_calendar', shown(() => actions.openCalendar())),
     shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
