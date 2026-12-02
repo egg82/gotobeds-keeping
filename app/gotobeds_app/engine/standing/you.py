@@ -1,6 +1,6 @@
 """The player's own name and how lines refer to them (docs/systems.md, "Commands"; the story bible's "You and Ebba").
 
-`Name(name, gender)` is the save's first command: the player is at turn 0 and has no name yet, or it is refused
+`Name(name, gender, introduce)` is the save's first command, setting the "Introduce the shop" switch too: the player is at turn 0 and has no name yet, or it is refused
 `not_at_start`. The name is 1 to `NAME_MAX` characters, letters of any script with the marks that go on them, and
 single spaces, apostrophes, hyphens and full stops between them: `bad_name` otherwise. `gender` is one of `GENDERS`,
 else `bad_gender`.
@@ -39,7 +39,7 @@ def name_player(state: State, command: Name) -> State:
         raise Refused("bad_name")
     if command.gender not in GENDERS:
         raise Refused("bad_gender")
-    return replace(state, name=command.name, gender=command.gender)
+    return replace(state, name=command.name, gender=command.gender, introducing=command.introduce)
 
 
 def earn_name(state: State, world: World, reply: Reply) -> State:

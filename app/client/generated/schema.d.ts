@@ -1138,6 +1138,23 @@ export interface components {
             /** Count */
             count: number;
         };
+        /** IntroductionView */
+        IntroductionView: {
+            /** Id */
+            id: string;
+            /** Points At */
+            points_at: string;
+            /** Line */
+            line: string;
+        };
+        /** IntroductionsView */
+        IntroductionsView: {
+            /** On */
+            on: boolean;
+            step: components["schemas"]["IntroductionView"] | null;
+            /** Greyed */
+            greyed: components["schemas"]["IntroductionView"][];
+        };
         /** JarView */
         JarView: {
             /** Id */
@@ -1808,6 +1825,7 @@ export interface components {
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
+            introductions: components["schemas"]["IntroductionsView"];
         };
         /**
          * StayUpView

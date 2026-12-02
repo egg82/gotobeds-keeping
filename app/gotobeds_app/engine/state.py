@@ -164,6 +164,12 @@ class State:
     let go by `Next`, or acted on, is not listed. `standing/met.py` reads it."""
     wants: tuple[str, ...] = ()
     """The scenes whose want stands on the ledger, in the order seen (`counter/wants.py`)."""
+    introducing: bool = False
+    """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`. False
+    for a log from before introductions, so such a save has nothing greyed and no steps."""
+    introduced: tuple[tuple[str, int, Slot], ...] = ()
+    """(introduction id, day, slot) for each step done or skipped, in order; kept while the switch is off, so turning it
+    back on brings back only the steps not done."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

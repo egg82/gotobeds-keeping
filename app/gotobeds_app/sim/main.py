@@ -8,10 +8,10 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 from gotobeds_app.content.ceilings import built, shipped, spread
 
-from .branches import check_branches, check_floor, check_names, check_reached, check_shop, check_term_bands
+from .branches import check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_named, print_not_checked,
+from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_introduced, print_named, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.pace import pace_failures, step_failures
@@ -33,7 +33,8 @@ def plain_pools(library: Library) -> dict[str, int]:
 
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette repeats,
-    and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
+    and with the player who never opens the back room (`branches/shop.py`), then the shop's introductions
+    (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
     scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
     target = days if days is not None else target_day(library)
@@ -50,6 +51,9 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         shut = check_shop(library, seed, target)
         print_shop(seed, shut)
         failures += shut
+    introduced = check_introductions(library)
+    print_introduced(introduced)
+    failures += introduced
     steered: list[Run] = []
     for branch in (*check_branches(library, jobs=jobs), *check_term_bands(library, world)):
         print_branch(branch)

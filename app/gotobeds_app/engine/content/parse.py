@@ -9,6 +9,7 @@ from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
 from .kinds.figure import figure_from_data
 from .kinds.idle import idle_from_data
+from .kinds.introductions import introductions_from_data
 from .kinds.shelves import shelves_from_data
 from .model_grimoire import EMPTY_GRIMOIRE
 from .parse_grimoire import grimoire_from_data
@@ -24,7 +25,7 @@ from .parse_visits import days_from_data, exits_from_data, scene_from_data, visi
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
-                  "endings", "achievements", "exits")
+                  "endings", "achievements", "exits", "introductions")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -53,6 +54,7 @@ def content_from_data(data: Any) -> Content:
     endings = endings_from_data(o["endings"], "endings") if "endings" in o else None
     achievements = achievements_from_data(o.get("achievements", []), "achievements")
     exits = exits_from_data(o["exits"]) if "exits" in o else None
+    introductions = introductions_from_data(o["introductions"], "introductions") if "introductions" in o else ()
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -69,4 +71,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits)
+                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits, introductions)

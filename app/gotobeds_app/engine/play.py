@@ -7,6 +7,7 @@ from .counter import let_go, visits
 from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
+from .counter.introduce import introduce, switch
 from .counter.aside import set_aside
 from .counter.hand_over import hand_over
 from .counter.idle import close, wait
@@ -17,7 +18,7 @@ from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
+from .commands import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -99,6 +100,10 @@ def apply(state: State, command: Command, world: World) -> State:
             after = burn(state, world, command)
         case FindClue():
             after = find_clue(state, world, command)
+        case Introduce():
+            after = introduce(state, world, command)
+        case IntroduceShop():
+            after = switch(state, command)
     return fix(write(replace(hold(state, after, world), turn=state.turn + 1), world), world)
 
 

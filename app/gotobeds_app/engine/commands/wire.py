@@ -4,7 +4,7 @@ way a stored command becomes one, so a log holds no engine types."""
 from collections.abc import Callable
 from typing import TypeGuard
 
-from . import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Payload,
+from . import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Payload,
                        Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
 from ..errors import Refused
 
@@ -35,8 +35,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "thread", {"visit": visit, "charms": list(charms)}
         case Renew(ring=ring):
             return "renew", {"ring": ring}
-        case Name(name=name, gender=gender):
-            return "name", {"name": name, "gender": gender}
+        case Name(name=name, gender=gender, introduce=introduce):
+            return "name", {"name": name, "gender": gender, "introduce": True} if introduce else {"name": name, "gender": gender}
         case Choose(visit=visit, pick=pick):
             return "choose", {"visit": visit, "pick": pick}
         case Source(sourcing=sourcing):
@@ -51,6 +51,10 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "terms", {"visit": visit, "term": term}
         case FindClue(shelf=shelf):
             return "find_clue", {"shelf": shelf}
+        case Introduce(intro=intro):
+            return "introduce", {"intro": intro}
+        case IntroduceShop(on=on):
+            return "introduce_shop", {"on": on}
         case Burn(visit=visit, light=light, wet=wet, cut=cut):
             return "burn", {"visit": visit, "light": light, "wet": wet, "cut": cut}
 
@@ -65,6 +69,13 @@ def _int(payload: Payload, key: str) -> int:
 def _str(payload: Payload, key: str) -> str:
     value = payload.get(key)
     if type(value) is not str:
+        raise Refused("bad_payload")
+    return value
+
+
+def _bool(payload: Payload, key: str) -> bool:
+    value = payload.get(key)
+    if type(value) is not bool:
         raise Refused("bad_payload")
     return value
 
@@ -109,6 +120,8 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "stay_up": (frozenset(), lambda p: StayUp()),
     "terms": (frozenset({"visit", "term"}), lambda p: Terms(_str(p, "visit"), _str(p, "term"))),
     "find_clue": (frozenset({"shelf"}), lambda p: FindClue(_str(p, "shelf"))),
+    "introduce": (frozenset({"intro"}), lambda p: Introduce(_str(p, "intro"))),
+    "introduce_shop": (frozenset({"on"}), lambda p: IntroduceShop(_bool(p, "on"))),
     "burn": (frozenset({"visit", "light", "wet", "cut"}),
              lambda p: Burn(_str(p, "visit"), _str(p, "light"), _maybe_str(p, "wet"), _maybe_str(p, "cut"))),
 }
@@ -122,6 +135,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         raise Refused("unknown_command")
     if kind == "make" and frozenset(payload) == frozenset({"recipe", "aside"}):
         return Make(_str(payload, "recipe"), _str(payload, "aside"))
+    if kind == "name" and frozenset(payload) == frozenset({"name", "gender", "introduce"}):
+        return Name(_str(payload, "name"), _str(payload, "gender"), _bool(payload, "introduce"))
     keys, build = _FIELDS[kind]
     if frozenset(payload) != keys:
         raise Refused("bad_payload")

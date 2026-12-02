@@ -17,8 +17,9 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  stock (`counter/aside.py`).
     HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy (`counter/visits.py`). Never sent
                  by the page: the villager's return commits it (`counter/aside.py`); kept so logs that hold it replay.
-    Name(name, gender)  ("name", {"name": str, "gender": str}): the player's own name and gender, the save's first
-                 command (`standing/you.py`).
+    Name(name, gender, introduce)  ("name", {"name": str, "gender": str} or with "introduce": bool): the player's own
+                 name and gender, the save's first command (`standing/you.py`), and whether the shop is introduced
+                 (`counter/introduce.py`); a log from before introductions has no "introduce", which reads false.
     Thread(visit, charms)  ("thread", {"visit": str, "charms": [str, ...]}): thread the ring a commission owes at night,
                  `charms[i]` at place i, and tie it off (`back_room/night.py`).
     Renew(ring)  ("renew", {"ring": str}): renew a slack ring on the back-room wall at night, one tap with no threading
@@ -40,6 +41,9 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  (`back_room/forgetting.py`).
     FindClue(shelf)  ("find_clue", {"shelf": str}): see the clue of the arranging shelf `shelf` once it is in order; it
                  takes no time (`counter/clue.py`).
+    Introduce(intro)  ("introduce", {"intro": str}): the introduction step `intro` is done or skipped; it takes no time
+                 (`counter/introduce.py`).
+    IntroduceShop(on)  ("introduce_shop", {"on": bool}): turn the "Introduce the shop" switch on or off; no time.
 Payload strings may be any string; `apply` refuses ids it does not know.
 """
 
@@ -114,6 +118,7 @@ class Renew:
 class Name:
     name: str
     gender: str
+    introduce: bool = False
 
 
 @dataclass(frozen=True)
@@ -163,6 +168,16 @@ class FindClue:
     shelf: str
 
 
+@dataclass(frozen=True)
+class Introduce:
+    intro: str
+
+
+@dataclass(frozen=True)
+class IntroduceShop:
+    on: bool
+
+
 type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms | CallBack | Burn | FindClue)
+                | Unthread | StayUp | Terms | CallBack | Burn | FindClue | Introduce | IntroduceShop)
 type Payload = dict[str, object]

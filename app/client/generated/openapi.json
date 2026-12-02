@@ -3586,6 +3586,61 @@
         ],
         "title": "InputView"
       },
+      "IntroductionView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "points_at": {
+            "type": "string",
+            "title": "Points At"
+          },
+          "line": {
+            "type": "string",
+            "title": "Line"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "points_at",
+          "line"
+        ],
+        "title": "IntroductionView"
+      },
+      "IntroductionsView": {
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "title": "On"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntroductionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "greyed": {
+            "items": {
+              "$ref": "#/components/schemas/IntroductionView"
+            },
+            "type": "array",
+            "title": "Greyed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "step",
+          "greyed"
+        ],
+        "title": "IntroductionsView"
+      },
       "JarView": {
         "properties": {
           "id": {
@@ -5641,6 +5696,9 @@
             },
             "type": "array",
             "title": "Shelves"
+          },
+          "introductions": {
+            "$ref": "#/components/schemas/IntroductionsView"
           }
         },
         "type": "object",
@@ -5681,7 +5739,8 @@
           "slot_done",
           "closing",
           "offered_wait",
-          "shelves"
+          "shelves",
+          "introductions"
         ],
         "title": "StateView"
       },
