@@ -25,6 +25,7 @@ from pathlib import Path
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece, standing
+from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..run import Failure, Run, play
 from ..violation import ROUTE_FLOOR, Violation
@@ -102,7 +103,7 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
     if row is None or row.kind in ("patron", "mix"):
         return bool(credited & patrons)
     if row.kind == "everyone_else":
-        return any(w.beat == visit.id for fate in row.fates for w in fate.met)
+        return any(w.beat == visit.id for fate in row.fates for w in fate_routes(world, fate.patron))
     return False
 
 

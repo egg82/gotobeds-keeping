@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from gotobeds_app.content import Library
 from gotobeds_app.content.forgettings import recipes_offered
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
-from gotobeds_app.engine.endings.fixed import fate_state, fates
+from gotobeds_app.engine.endings.fixed import fate_routes, fate_state
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames import forget
 
@@ -235,7 +235,7 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     if c.terms is not None:
         return terms_aims(world, c.terms, state, day)
     if c.fate is not None:
-        routes = next((f.met for f in fates(world) if f.patron == c.fate), ())
+        routes = fate_routes(world, c.fate)
         return aims(world, routes[0].beat or "", routes[0].states[0]) if routes and state == "met" else ()
     return aims(world, c.beat or "", state)
 

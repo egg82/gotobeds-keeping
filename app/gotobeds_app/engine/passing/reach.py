@@ -28,7 +28,7 @@ from ..standing.patrons import BOND, never_asked, trust, worth
 from ..state import State
 from ..world import World
 from ..endings.after import beats_on, frozen
-from ..endings.fixed import fate_state, fates
+from ..endings.fixed import fate_routes, fate_state
 from .beat_state import holds, standing, when_of
 from .stood import missed, second_of, stands
 
@@ -124,9 +124,8 @@ def _fate(state: State, world: World, c: When, before: Pos, gone: frozenset[str]
     """A fate stays met once met; one unmet can still come to be met through any visit in its `met`."""
     if fate_state(state, world, c.fate or "") in c.states:
         return True
-    routes = next((f.met for f in fates(world) if f.patron == c.fate), ())
     return "met" in c.states and any(_beat(state, world, w.beat or "", frozenset(w.states), before, gone, path)
-                                     for w in routes)
+                                     for w in fate_routes(world, c.fate or ""))
 
 
 def _beat(state: State, world: World, beat: str, states: frozenset[str], before: Pos, gone: frozenset[str],
