@@ -63,6 +63,6 @@ def test_the_api_names_the_same_backdrops_and_lights_as_the_content() -> None:
 def test_a_shipped_line_shows_its_picture_through_the_api() -> None:
     content = shipped().content
     view: LineView = line_view(content, "marsh_figure_post", STATE)
-    assert (view.backdrop, view.figures, view.light) == ("window", [3, 3], "dawn")
+    assert (view.backdrop, view.figures, view.light) == ("window", [3], "dawn")
     plain = line_view(content, "agnes_asks_mam", STATE)
     assert (plain.backdrop, plain.figures, plain.light) == (None, [], None)
