@@ -373,7 +373,11 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    both trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways the mix's
    row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
    Bryony's not, since in it the nine nights never happened (design ruling on #104). Otherwise the top patron's ending
-   plays with the second at the door.
+   plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
+   both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
+   player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/test_mix_schedules.py`). If a
+   content change leaves fewer, the content changes (a deadline, a night, the order of beats, a recovery visit), never
+   the rule (owner ruling on #104 and #111). Boots that fit has one such schedule, so every mix is shown reachable.
 
 **The ending is fixed once reached.** The dawn that reaches it (the ending day's, or the walk's) writes it on
 `State.ending` (`fix`, run at every dawn after what it finds past due, and after every command beside the grimoire's),
@@ -550,7 +554,38 @@ than a last week at the counter, and the clear ninth of March for the empty caus
 morning after the ending day. The window draws that morning's causeway empty, since this ending moves Ebba off it from
 day 401.
 
-Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
+The broker is built, on two played days. At dusk on the ending day Wat brings the bottle and you seal the calling at the
+waterline, as in Honest prices, and Ebba comes back to the back step still kept; Abner, with a lamp, quotes Ebba's page on
+Maud: a keeping can be let out a little at a time, like letting out a hem. Kit's fate and Maud's fate are told there, one
+clause each for every result their visits can leave (ruling on #106), read as Honest prices and Something new read them,
+and Abner's terms for Maud's whole release are answered beside `maud_changing` (#188). All winter you let the calling out
+a little each evening, and at dusk on Candlemas (day 366) she crosses the doorstep; the queue at the back door has Mr
+Cobb, the inspector, in it, because you are the only one in the fen who can keep and release both (story bible, Story
+tab, "The broker"). The bible says the heavier of years and sleep decides whether she stays; the draft reads years (the
+calling's price) as her staying and sleep (the releasing's) as her going, free, at four in the morning, since released
+means free and free includes not coming back. Memories, with no line in the bible, keep her and show their sign: she
+writes the blank labels back in. Light: she stays, and you turn Mr Cobb away. Ebba is at the doorstep (post 0) from the
+ending day (ruling on #230). Abner's line for #90 is not in it.
+
+Led home is built, on two played days. At closing on the ending day Lettice fills the two cups and you drink the second,
+as in Sent home, with her clause on her own forgetting; you forget Ebba but keep her recipes, because the bible's
+stranger "knows her recipes without knowing why", so the scene's step is `forget_her`: `State.forgot_ebba` set, no label
+blanked. At dusk on the first of the next year's nine nights (day 408) Bryony asks for the lamp in the window and won't
+say who it is for; she wears the scarf Nan finished if Nan was kept, or Nan's shawl if not (one clause for each result
+Gran's keeping can leave), and is back before the lamp burns down with a woman who was already on the causeway, let go
+because you stopped minding. Memories decide how much she has to explain and whether you believe her: memories, not by
+morning; years and sleep, by morning, with their signs; light, before she finishes. She stays to help. Ebba is off the
+causeway from day 408.
+
+Boots that fit is built, on day 408 alone, the dusk the nine nights would have started: nobody walks Ebba's way, because
+Wat's work filled every night. Kit's fate is one clause in every version: still kept, Bryony tied his ring herself when
+Wat let him go at his February renewal, which ties her and closes her way (in the light version she let it go again by
+late March and he has outgrown his boots, her way still closed); grown, Bryony walks him home in boots to grow into; at
+Saltcote, she sits on the bank of the shallows with Wat; after the easy end, she keeps the moss off his stone. Ebba
+stands no nearer than at Martinmas (`ebba` null), and the colouring closes it (years: grey before forty, Bryony buying
+the same tonic). No tied flag shows on Bryony's page, so her line says it.
+
+Not built yet: what follows the last scene.
 
 **An ending's fiction is a field, so a beat can belong to every ending that shares it.** What is true in an ending's
 world and more than one ending could share is listed on the ending's content as `fiction`, from a closed list in code
@@ -579,7 +614,8 @@ An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01)
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
 has, its ending day's afternoon ends on one plain card naming the ending reached and saying its scenes aren't written
 yet, a scene the ending lists as its `card` and that has no `when` to hold it back. A content check fails when an
-ending has no scenes and no card, and when one has scenes and still ships its card, so the card goes as the scenes land.
+ending has no scenes and no card, and when one has scenes and still ships its card, so the card goes as the scenes land;
+every shipped ending now has its scenes, and none ships a card.
 
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
