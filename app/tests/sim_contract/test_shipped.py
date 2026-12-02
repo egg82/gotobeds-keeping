@@ -61,11 +61,11 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
-def test_gran_is_kept_whoever_asked():
-    for player in ("diligent", "obliging"):
-        run = play(library(), 1, player, MAY_FAIR_ENDS)
-        assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
-        assert [ring for ring, _ in run.state.asked].count("gran") == 1
+@pytest.mark.parametrize("player", ["diligent", "obliging"])
+def test_gran_is_kept_whoever_asked(player: str):
+    run = play(library(), 1, player, MAY_FAIR_ENDS)
+    assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
+    assert [ring for ring, _ in run.state.asked].count("gran") == 1
 
 
 def test_a_seed_plays_the_same_every_time():

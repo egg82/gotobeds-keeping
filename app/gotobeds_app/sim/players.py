@@ -15,7 +15,7 @@ from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import (
     TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
     Thread, Terms, Trade, Unthread, Visit, terms_offered,
-    Wait, WaitFor, World, call_work, counter, forget_work, holds_through, makeable, night_work, offers, recipe_for,
+    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, night_work, offers, recipe_for,
     release_work, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import bottle, forget, ring
@@ -25,6 +25,16 @@ from gotobeds_app.minigames.diagnosis import winners
 from .deadlines import calling_needs
 
 Player = Callable[[State, Library, World, random.Random], Command]
+
+_waits_of: list[tuple[State, World, tuple[Waitable, ...]]] = []
+
+
+def waits(state: State, world: World) -> tuple[Waitable, ...]:
+    """`waitable(state, world)`, kept for the state asked about last: one step asks the same state eight times over
+    (the player's retries, then every command), and each listing previews every feast and event."""
+    if not _waits_of or _waits_of[0][0] is not state or _waits_of[0][1] is not world:
+        _waits_of[:] = [(state, world, waitable(state, world))]
+    return _waits_of[0][2]
 
 
 def _visit(world: World, beat: str | None) -> Visit | None:
@@ -120,7 +130,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield from (Make(r.id) for r in world.content.recipes)
     yield from (Source(s.id) for s in world.content.sourcing)
     yield Wait(1)
-    yield from (WaitFor(w.id) for w in waitable(state, world))
+    yield from (WaitFor(w.id) for w in waits(state, world))
     yield EndSlot()
 
 
@@ -167,7 +177,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "wait":
             return Wait(rng.randint(1, 5))
         case "wait_for":
-            return WaitFor(rng.choice(waitable(state, world)).id)
+            return WaitFor(rng.choice(waits(state, world)).id)
         case _:
             return EndSlot()
 
@@ -187,7 +197,7 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
     if handable is not None:
         return HandOver(handable.visit)
     lacking = {o.owes for o in owing if state.held(o.owes or "") == 0}
-    recipe = next((r for r in makeable(state, world) if r.makes in lacking), None)
+    recipe = next((r for r in makeable(state, world) if r.makes in lacking), None) if lacking else None
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
     return Make(recipe.id) if recipe is not None else _source_for(state, world, lacking, needed)
@@ -243,11 +253,11 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     if any(w.visit not in avoid for w in night) or renewals(state, world):
         return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
-    waits = [w for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
-    if not (waits and rng.random() < 0.25):
+    later = [w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
+    if not (later and rng.random() < 0.25):
         return EndSlot()
     lacking = any(o.owes is not None and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
-    return EndSlot() if lacking else WaitFor(rng.choice(waits).id)  # a wait would give up the afternoon that sources it
+    return EndSlot() if lacking else WaitFor(rng.choice(later).id)  # a wait would give up the afternoon that sources it
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
