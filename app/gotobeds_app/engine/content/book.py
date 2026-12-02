@@ -5,7 +5,10 @@ and scenes. Format, in `book.json` (an optional content kind, empty when absent)
 ```
 book:     {"opening"?: opening, "pages": [page, ...]}
 opening:  {"scene": scene id (its lines are the opening's, read after the player signs the ledger),
-           "ebba": [str, ...] (at least 1; Ebba's last entries, in her hand on the ledger's left page),
+           "went": "MM-DD" (the day Ebba walked out; no entry of hers may be dated after it, and the Everyone else
+                    ending's figure arrives on its anniversary: `content/book_checks.py`),
+           "ebba": [{"on": "MM-DD", "text": str}, ...] (at least 1; Ebba's last entries, in her hand on the ledger's
+                   left page, each shown as its date and then its text),
            "label": str (one of her jar labels, shown with the opening's last line), "source"}
 page:     {"villager": id, "trades": str (what they trade in kind), "history": [str, ...] (at least 1; the
            shopkeeper's entries), "ebba": [str, ...] (Ebba's labels for them, in her hand), "source"}
@@ -16,16 +19,32 @@ A second page for one villager is `duplicate_id` at `pages[i].villager`. Every s
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import Fault, at, faults_as, listed, obj, text, texts
+from ..fields import Fault, at, faults_as, listed, month_day, obj, text, texts
+from ..when import MonthDay
 from .error import ContentFormatError, source
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+          "December")
+
+
+@dataclass(frozen=True)
+class LedgerEntry:
+    """One of Ebba's entries on the ledger's left page: the day it is dated and what she wrote."""
+    on: MonthDay
+    text: str
+
+    @property
+    def line(self) -> str:
+        return f"{self.on[1]} {MONTHS[self.on[0] - 1]}. {self.text}"
 
 
 @dataclass(frozen=True)
 class Opening:
     """What the opening shows before the first morning: the scene whose lines it reads, Ebba's hand on the ledger's
-    left page, and the jar label shown with its last line."""
+    left page, the day she walked out, and the jar label shown with its last line."""
     scene: str
-    ebba: tuple[str, ...]
+    went: MonthDay
+    ebba: tuple[LedgerEntry, ...]
     label: str
     source: str
 
@@ -51,9 +70,16 @@ EMPTY_BOOK = Book()
 
 
 def _opening(data: Any, where: str) -> Opening:
-    o = obj(data, where, ("scene", "ebba", "label", "source"))
-    return Opening(text(o["scene"], at(where, "scene")), texts(o["ebba"], at(where, "ebba"), 1),
+    o = obj(data, where, ("scene", "went", "ebba", "label", "source"))
+    ew = at(where, "ebba")
+    entries = tuple(LedgerEntry(*_entry(e, f"{ew}[{i}]")) for i, e in enumerate(listed(o["ebba"], ew, 1)))
+    return Opening(text(o["scene"], at(where, "scene")), month_day(o["went"], at(where, "went")), entries,
                    text(o["label"], at(where, "label")), source(o, where))
+
+
+def _entry(data: Any, where: str) -> tuple[MonthDay, str]:
+    o = obj(data, where, ("on", "text"))
+    return month_day(o["on"], at(where, "on")), text(o["text"], at(where, "text"))
 
 
 def _page(data: Any, where: str) -> Page:

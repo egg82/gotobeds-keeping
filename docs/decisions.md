@@ -156,7 +156,8 @@ shop this was. Every other villager's page still shows on meeting.
 
 **Ebba walked out on 9 March** (fixed by Everyone else is all right's empty causeway, ruling on #110), before
 the game opens; content that dates her going cites this. Her clue's last Saturday is the one before it, and the last
-entries in her ledger fall before it too.
+entries in her ledger fall before it too. The date lives once, as `went` on the book's opening (`book.json`); the load
+check refuses a ledger entry dated after it and an Everyone else figure that doesn't move on its anniversary.
 
 - **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
   save's log for no reader.

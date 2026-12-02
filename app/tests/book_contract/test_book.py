@@ -1,10 +1,12 @@
 """The account book as content: its format, its checks against the villagers and scenes, and who a save has met."""
+from dataclasses import replace
+
 import pytest
 
 from gotobeds_app.services import shipped
 from gotobeds_app.content.book_checks import check_book
-from gotobeds_app.engine import ContentFormatError, Open, Slot, State, book_from_data, met
-from tests.content_contract.build import Data, content, data, listing
+from gotobeds_app.engine import ContentFormatError, Open, Slot, State, book_from_data, endings_from_data, met
+from tests.content_contract.build import Data, calendar, content, data, listing
 
 
 def page(villager: str, **extra: object) -> Data:
@@ -13,7 +15,8 @@ def page(villager: str, **extra: object) -> Data:
 
 
 def opening(scene: str = "first") -> Data:
-    return {"scene": scene, "ebba": ["Her last entry."], "label": "Ann. Two spoons.", "source": "design"}
+    return {"scene": scene, "went": "03-09", "ebba": [{"on": "03-05", "text": "Her last entry."}], "label": "Ann. Two spoons.",
+            "source": "design"}
 
 
 def with_book(d: Data, pages: list[Data], start: Data | None = None) -> Data:
@@ -29,6 +32,7 @@ def test_a_book_parses_with_its_opening_and_pages() -> None:
     assert book.opening is not None and (book.opening.scene, book.opening.label) == ("first", "Ann. Two spoons.")
     assert [(p.villager, p.ebba) for p in book.pages] == [("ann", ("Ann. Two spoons.",)), ("bo", ())]
     assert book_from_data({"pages": []}).opening is None
+    assert book.opening.went == (3, 9) and [e.line for e in book.opening.ebba] == ["5 March. Her last entry."]
 
 
 @pytest.mark.parametrize(("raw", "where", "reason"), [
@@ -36,6 +40,9 @@ def test_a_book_parses_with_its_opening_and_pages() -> None:
     ({"pages": [page("ann", history=[])]}, "pages[0].history", "bad_value"),
     ({"pages": [{**page("ann"), "ebba": "one"}]}, "pages[0].ebba", "bad_type"),
     ({"pages": [], "opening": {**opening(), "ebba": []}}, "opening.ebba", "bad_value"),
+    ({"pages": [], "opening": {**opening(), "ebba": ["5 March. Dated in its text."]}}, "opening.ebba[0]", "bad_type"),
+    ({"pages": [], "opening": {**opening(), "went": "03-32"}}, "opening.went", "bad_value"),
+    ({"pages": [], "opening": {**opening(), "ebba": [{"on": "2025-03-05", "text": "x"}]}}, "opening.ebba[0].on", "bad_value"),
     ({"pages": [], "opening": {k: v for k, v in opening().items() if k != "label"}}, "opening.label", "missing_field"),
     ({"pages": [], "cover": "red"}, "cover", "unknown_field"),
 ])
@@ -48,14 +55,41 @@ def test_a_malformed_book_names_its_first_fault(raw: Data, where: str, reason: s
 def test_content_without_a_book_reads_an_empty_one() -> None:
     c = content(data())
     assert c.book.opening is None and c.book.pages == ()
-    assert check_book(c) == ()
+    assert check_book(c, calendar()) == ()
 
 
 def test_every_villager_needs_a_page_once_the_book_has_any() -> None:
     c = content(with_book(data(), [page("ann")]))
-    assert [(p.where, p.reason) for p in check_book(c)] == [("villagers[1]", "missing_page")]
+    assert [(p.where, p.reason) for p in check_book(c, calendar())] == [("villagers[1]", "missing_page")]
     c = content(with_book(data(), [page("ann"), page("bo"), page("cy")]))
-    assert [(p.where, p.reason) for p in check_book(c)] == [("book.pages[2].villager", "unknown_id")]
+    assert [(p.where, p.reason) for p in check_book(c, calendar())] == [("book.pages[2].villager", "unknown_id")]
+
+
+def ledgered(*ons: str) -> Data:
+    start = {**opening(), "ebba": [{"on": on, "text": "Hers."} for on in ons]}
+    return with_book(data(), [page("ann"), page("bo")], start)
+
+
+@pytest.mark.parametrize(("ons", "late"), [
+    (["01-02", "03-08", "03-09"], []),
+    (["03-10"], [0]),
+    (["03-05", "12-31", "03-11"], [1, 2]),
+    (["01-01", "02-28"], []),
+])
+def test_no_ebba_entry_is_dated_after_the_day_she_walked_out(ons: list[str], late: list[int]) -> None:
+    found = check_book(content(ledgered(*ons)), calendar())
+    assert [(p.where, p.reason) for p in found] == [(f"book.opening.ebba[{i}].on", "after_went") for i in late]
+
+
+def test_the_everyone_else_figure_moves_on_the_anniversary_of_the_day_she_walked_out() -> None:
+    def ending(day: int) -> Data:
+        return {"day": 5, "source": "draft", "endings": [{"id": "all_right", "kind": "everyone_else", "patrons": [],
+                                                           "ebba": {"day": day, "post": None}, "card": "c", "source": "draft"}]}
+    c = content(ledgered("03-05"))
+    ninth = (calendar().first_day.replace(month=3, day=9) - calendar().first_day).days + 1
+    assert check_book(replace(c, endings=endings_from_data(ending(ninth))), calendar()) == ()
+    found = check_book(replace(c, endings=endings_from_data(ending(ninth + 2))), calendar())
+    assert [(p.where, p.reason) for p in found] == [("endings.endings[0].ebba.day", "not_went_day")]
 
 
 def test_the_opening_places_its_scene() -> None:
