@@ -15,6 +15,7 @@ SUPPLY_REF = {"herb_bed": None, "event": "event", "trade": "villager", "forage":
 SOURCING_KINDS = ("herb_bed", "event", "forage")
 """The supply kinds a sourcing may come from; trades come as visits."""
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
+BACKDROPS = ("counter", "window")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door")
 FILLS = ("visitor", "due")
@@ -127,7 +128,7 @@ def _span(data: Any, where: str) -> Span:
 
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -138,7 +139,8 @@ def line_from_data(data: Any, where: str = "") -> Line:
     else:
         raise Fault(at(where, "text"), "missing_field")
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
-                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where))
+                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where),
+                choice(o["backdrop"], at(where, "backdrop"), BACKDROPS) if "backdrop" in o else None)
 
 
 @faults_as(ContentFormatError)

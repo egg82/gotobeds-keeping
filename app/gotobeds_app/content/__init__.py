@@ -29,7 +29,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
   shop's own threading dates it).
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
-  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `after_went` at
+  then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,

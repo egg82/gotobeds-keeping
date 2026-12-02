@@ -1229,6 +1229,8 @@ export interface components {
             mood: string;
             /** Spans */
             spans: components["schemas"]["SpanView"][];
+            /** Backdrop */
+            backdrop: string | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -1339,6 +1341,10 @@ export interface components {
         OpeningView: {
             /** Ebba */
             ebba: string[];
+            /** News From */
+            news_from: number;
+            /** Unwritten */
+            unwritten: string[];
             /** Lines */
             lines: components["schemas"]["LineView"][];
             /** Label */
