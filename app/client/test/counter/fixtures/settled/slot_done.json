@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 95,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -221,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_off_window",
+   "id": "idle_eel_boys",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,7 +230,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A man stands at your window a long while, looking in at the jars. When you go to the door, the street is empty. The glass is misted on the outside, level with where his mouth was.",
+     "text": "Two boys go down to the landing with an eel each, held up by the tail, arguing over whose is longer.",
      "points_at": [],
      "cue": null
     }

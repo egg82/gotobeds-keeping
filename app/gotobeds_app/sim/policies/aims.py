@@ -23,6 +23,20 @@ def _unharmful(visit: Visit) -> str:
     return next(found, LET_GO[visit.kind])
 
 
+def _let_down(world: World, patron: str | None, aimed: dict[str, str]) -> dict[str, str]:
+    """`aimed`, except that each ask of `patron` is promised and left owed, and each diagnosis served with an outcome that
+    meets neither the real problem nor the request, so it earns no trust."""
+    for visit in world.content.visits:
+        if visit.villager != patron or visit.id not in aimed:
+            continue
+        flat = next((o for o, r in visit.on_outcome.items() if r.meets == "neither"), None)
+        if visit.kind == "ask":
+            aimed[visit.id] = "owed"
+        elif visit.kind == "diagnosis" and flat is not None:
+            aimed[visit.id] = flat
+    return aimed
+
+
 def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str, str]:
     """Each visit the policy aims at, with the outcome that serves it."""
     patrons = {v.id for v in world.content.villagers if v.role == "patron"}
@@ -30,7 +44,7 @@ def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str,
         row = next(e for e in (world.content.endings.endings if world.content.endings else ()) if e.id == aim)
         return {beat: state for p in row.patrons for beat, state in trust_aims(world, p, "close", end - 1)}
     if policy.serves == "workings":
-        return working_aims(world)
+        return _let_down(world, policy.lets_down, working_aims(world))
     if policy.serves == "real_problems":
         return {v.id: _unharmful(v) for v in world.content.visits
                 if any(r.meets == "real_problem" and (r.credits or v.villager) in patrons for r in v.on_outcome.values())}

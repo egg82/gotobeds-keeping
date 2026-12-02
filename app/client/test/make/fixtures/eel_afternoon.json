@@ -1,5 +1,5 @@
 {
- "save_id": 21,
+ "save_id": 109,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -66,7 +66,7 @@
    "scene": "salt_jar_empty",
    "recipe": "salt_eel",
    "line": {
-    "id": "want_salt_for_eels",
+    "id": "want_salt_come",
     "speaker": {
      "kind": "shop",
      "id": null,
@@ -75,7 +75,27 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You need salt for the eels.",
+      "text": "The salt has come.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   "come": true,
+   "under": {
+    "id": "want_salt_now",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You can salt the eels now.",
       "points_at": [],
       "cue": null
      }
@@ -86,27 +106,7 @@
    },
    "event": "carter",
    "event_name": "The carter",
-   "arrives": {
-    "day": 2,
-    "month": 2,
-    "day_of_month": 3,
-    "weekday": "tuesday",
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   }
+   "arrives": null
   }
  ],
  "stock": [

@@ -18,7 +18,11 @@ policy: {"name": text,
          waiting), "light"?: true (the endings' `light_reach` is held against its runs),
          "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims,
          "ebba"?: "back_step" or "partway" (where its runs leave Ebba's figure; `story/pace.py` fails the sweep when they
-                  do not)}
+                  do not),
+         "walks"?: false (it never takes the working that brings the years to the limit), "stocks"?: true (it makes each
+         recipe once, so a forgetting has memories), "lets_down"?: a patron (their asks promised and left to lapse, their
+         diagnoses served so as to earn no trust), "seeds"?: how many seeds the pace check plays it with, "scene"?: a
+         scene on the back step the pace check holds it to bringing, "about"?: how it plays, in words}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every
