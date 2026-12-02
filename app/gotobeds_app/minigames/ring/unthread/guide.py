@@ -7,9 +7,9 @@ The format, the optional `guide` of a case:
 {"steps": [{"act":    {"kind": "take", "charm": charm id} | {"kind": "commit"},
             "lights": [{"kind": "charm" | "subject", "id": str}, ...],
             "do": str, "why": str}, ...],
- "walk":  [str, ...]}
+ "done":  str}
 ```
-At least one step and one walk line. Whether the script is sound for its case (every take allowed by the rules, the
+At least one step and the closing line. Whether the script is sound for its case (every take allowed by the rules, the
 last step the only commit, and the commit releasing) is `check_guide`, run by the solver's `check_case`."""
 from typing import Any
 
@@ -46,15 +46,12 @@ def _step(data: Any, w: str, charms: list[str], subjects: list[str]) -> Step:
 
 def guide_from_data(data: Any, charms: list[str], subjects: list[str]) -> Guide:
     """The `Guide` that `data` describes (paths under `guide`), or `CaseFormatError`."""
-    r = obj(data, "guide", ("steps", "walk"))
+    r = obj(data, "guide", ("steps", "done"))
     steps = rows(r["steps"], "guide.steps")
-    walk = rows(r["walk"], "guide.walk")
     if not steps:
         raise CaseFormatError("guide.steps", "too_few")
-    if not walk:
-        raise CaseFormatError("guide.walk", "too_few")
     return Guide(tuple(_step(s, f"guide.steps[{i}]", charms, subjects) for i, s in enumerate(steps)),
-                 tuple(text(x, f"guide.walk[{i}]") for i, x in enumerate(walk)))
+                 text(r["done"], "guide.done"))
 
 
 def current_step(guide: Guide, plan: Plan) -> Step | None:

@@ -5,7 +5,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
-from ..day import Slot
 from .model_when import When
 
 
@@ -37,6 +36,10 @@ class Span:
     you: str | None = None
     """How this span refers to the player (`"address"`, `"subject"`, `"object"` or `"possessive"`), or None for plain
     text; `text` is what it says until the player has a name and gender to say instead (`standing/you.py`)."""
+    fills: str | None = None
+    """What fills this span where the line is said, one of `FILLS`: the visitor's first name (`"visitor"`) or the day
+    their commission falls due (`"due"`), from the same calendar function the ledger shows it by; `text` stands in
+    where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
@@ -68,8 +71,8 @@ class Reply:
     line: str
     hands_over: str | None = None
     """The counter remedy this diagnosis owes, handed over later from stock, or None when the serve concludes it."""
-    promised: str | None = None
-    """What the villager says when the work is promised (at the serve that makes it owed), or None."""
+    promised: tuple[str, ...] = ()
+    """What is said when the work is promised (at the serve that makes it owed), in order; empty for nothing."""
     works: str | None = None
     """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
     `hands_over`, `works`, `releases`, `calls` and `forgets` is set."""
@@ -167,6 +170,10 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
+    leaves: Mapping[str, str] = MappingProxyType({})
+    """The line showing the visitor go, by how the visit ended (a `LEAVE_KINDS` key), said after the last word of that
+    ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:
+    a scene of the same villager that follows carries it (`Scene.leaves`)."""
     second_chance_of: str | None = None
     """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
     has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
@@ -186,9 +193,8 @@ class Visit:
     def lines(self) -> tuple[str, ...]:
         """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
         and terms' lines in data order."""
-        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised, *(t.line for t in r.terms))
-                   if x is not None)
-        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies)
+        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
+        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
 @dataclass(frozen=True)
@@ -223,72 +229,6 @@ class Rumour:
     source: str
 
 
-SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label")
-"""What a scene may write on the save as it is seen (`endings/after.py`, `scene_step`)."""
-
-
-@dataclass(frozen=True)
-class Scene:
-    """A story moment away from the counter, or one no customer brings."""
-    id: str
-    cast: tuple[str, ...]
-    """The villager ids in the scene."""
-    lines: tuple[str, ...]
-    source: str
-    when: When | None = None
-    """The scene comes only while this holds; None: always."""
-    guides_make: str | None = None
-    """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
-    offers_wait: str | None = None
-    """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
-    lets_go: str | None = None
-    """A ring every holder in the cast lets go of as the scene is seen (story bible, "It holds only while someone can't
-    let go"), or None."""
-    shows_list: bool = False
-    """The page shows Ebba's list beside the scene's lines, as her notes show it (the marsh ending's last scene)."""
-    step: str | None = None
-    """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
-    has one."""
-
-
-@dataclass(frozen=True)
-class PlayedDay:
-    """`beats` maps every slot, each present, to its visit and scene ids in order (read-only). `ends_arc`: the day
-    closes an arc, so the skip after it ends on its `skip_line`."""
-    day: int
-    beats: Mapping[Slot, tuple[str, ...]]
-    """Visit and scene ids in each slot, in order; every slot is present."""
-    ends_arc: bool
-    """The day closes an arc: the days skipped after it end on its `skip_line` (docs/decisions.md, "Every played day is
-    worth playing")."""
-    source: str
-    skip_line: str | None = None
-    """The line id, in the shop's voice, that the days skipped after this day end on; checked content gives one exactly
-    when `ends_arc` is true."""
-
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
-
-
-@dataclass(frozen=True)
-class Unplaced:
-    """A beat the story places in a week but on no day yet."""
-    beat: str
-    week: int
-    source: str
-
-
-@dataclass(frozen=True)
-class Riding:
-    """A scene that rides along on played mornings (docs/decisions.md, "A regular's sign rides along when its condition
-    first holds"): its own `when` says when it comes. With `villager` set it rides only on a played day that has a visit
-    or scene of that villager's."""
-    scene: str
-    villager: str | None = None
-
-
-@dataclass(frozen=True)
-class Days:
-    played: tuple[PlayedDay, ...]
-    unplaced: tuple[Unplaced, ...]
-    riding: tuple[Riding, ...] = ()
+LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded")
+"""How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed a counter remedy they come
+back for, owed night work, let go, turned down, or traded with."""

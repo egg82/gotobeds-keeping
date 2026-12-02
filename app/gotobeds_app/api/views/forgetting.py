@@ -76,8 +76,8 @@ class ForgettingView(BaseModel):
     """A herb the asker would rather keep, which the forgetting may take or leave; None when there is none."""
     guide: list[BurnStepView]
     """The guided First, in order; empty when the case is not guided."""
-    walk: list[str]
-    """The guided First's closing walk-through, line by line; empty when not guided."""
+    done: str
+    """The line the guided First ends on; empty when not guided."""
 
 
 @router.get("/forgettings/{case_id}", response_model=ForgettingView, responses={404: {"model": ErrorBody}})
@@ -86,7 +86,7 @@ def get_forgetting(case_id: str, account: Account, svc: Svc) -> ForgettingView:
     if account is None or table is None:
         raise NotFound()
     return ForgettingView(
-        id=table.id, burn=list(table.burn), spare=list(table.spare), wish=table.wish, walk=list(table.walk),
+        id=table.id, burn=list(table.burn), spare=list(table.spare), wish=table.wish, done=table.done,
         height=table.height,
         herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, kind=h.kind, catches_from=h.catches_from,
                         passes_to=h.passes_to, rule=h.rule, x=h.x, y=h.y) for h in table.herbs],

@@ -54,7 +54,7 @@ export class BottleState extends WorkingState {
   }
 
   protected get walks(): boolean {
-    return this.work.table.walk.length > 0;
+    return this.work.table.done !== '';
   }
 
   private ui(): Ui {

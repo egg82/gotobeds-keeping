@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 12,
+  "save_id": 46,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -18,7 +18,57 @@
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
-  "counter": null,
+  "counter": {
+   "beat": "sleep_tea_label",
+   "kind": "scene",
+   "who": [],
+   "lines": [
+    {
+     "id": "sleep_tea_label",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Ebba wrote the label on the valerian jar, back when she kept this shop with you.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    {
+     "id": "sleep_tea_recipe",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "It says one root, steeped well, for anyone who can't sleep.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    }
+   ],
+   "case": null,
+   "guided": null,
+   "trade": null,
+   "picks": null,
+   "pages": [],
+   "guides_make": "sleep_tea",
+   "terms": null,
+   "sealed_until": null,
+   "declinable": false,
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null
+  },
   "ledger": [
    {
     "visit": "bryony_gran_tired",
@@ -85,7 +135,28 @@
     "count": 1
    }
   ],
-  "recipes": [],
+  "recipes": [
+   {
+    "id": "sleep_tea",
+    "makes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2
+   }
+  ],
   "sourcing": [],
   "wall": [],
   "night_work": [],
@@ -238,11 +309,7 @@
   },
   "opening": null,
   "offered_wait": null,
-  "idle": {
-   "hours": 1,
-   "ends_slot": false,
-   "ends": null
-  },
+  "idle": null,
   "shelves": [
    {
     "id": "front",
@@ -358,6 +425,64 @@
    "spans": [
     {
      "text": "Sleep tea? It was Gran I came about.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "you_tell_bryony_tea",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "You tell her plainly that the tea is for her, because she is the one who isn't sleeping. She yawned while she was asking after Gran, and Gran still has an opinion on everything.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "bryony_caught_out",
+   "speaker": {
+    "kind": "villager",
+    "id": "bryony",
+    "name": "Bryony Teale"
+   },
+   "mood": "sheepish",
+   "spans": [
+    {
+     "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it once it's made.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "bryony_goes_owed",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Bryony goes off into the fog to wait for the tea, ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "and the door shuts behind her",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ".",
      "points_at": [],
      "cue": null
     }

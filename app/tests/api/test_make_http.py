@@ -42,10 +42,10 @@ def test_day_one_opens_with_its_stock_and_nothing_to_make(make_client: Maker):
     assert state["recipes"] == []
 
 
-def test_the_afternoon_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the_stock(make_client: Maker):
+def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the_stock(make_client: Maker):
     save = Save(make_client)
-    save.send("next")
-    afternoon = save.send("end_slot").json()["state"]
+    afternoon = save.send("next").json()["state"]
+    assert afternoon["counter"]["beat"] == "sleep_tea_label"
     assert afternoon["recipes"] == [{
         "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "author": "ebba", "forgotten": False,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],

@@ -1,0 +1,143 @@
+"""The order beats come to the counter in (docs/systems.md, "Day and slots"; docs/decisions.md, "Every played day is
+worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
+
+The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
+played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
+back later, ahead of the afternoon's own. `State.beat` counts the current slot's beats behind the player and is 0 on entering
+any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
+that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
+the counter is empty. A slot the calendar
+closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
+
+A beat at the counter stays there until it goes (docs/decisions.md, "A beat at the counter stays until it goes"). When
+a command that lets nothing go makes a beat passed over earlier in the slot come while another is at the counter, the
+one at the counter stays, and the beats the command made come follow it, ahead of the slot's beats still to come:
+`State.next_up` holds them, in that order, and comes first. A beat goes behind the player with everything ahead of it in
+that order, so the ones passed over that still do not come stay behind; the ones the command that let it go brought
+(a hand-over that ends the scene waiting for it, `hand_over.py`, can do both) come next, through `next_up`."""
+
+from dataclasses import replace
+
+
+from ..day import Slot
+from ..endings.after import beats_on
+from ..marsh.assessor import riders
+from ..marsh.figure import at_dawn
+from ..passing.beat_state import comes
+from ..state import State
+from ..world import World
+from .riding import riding
+
+
+def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The beats content places in `slot` on `day`."""
+    for played in world.content.days.played:
+        if played.day == day:
+            return played.beats[slot]
+    return ()
+
+
+def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The placed beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the Assessor's
+    scenes and then the riding scenes, Ebba's reports among them, riding along after them (`marsh/assessor.py`,
+    `counter/riding.py`)."""
+    here = placed(world, day, slot)
+    if slot is not Slot.MORNING:
+        return here
+    dawn = at_dawn(state, world, day)
+    if not any(d.day == day for d in world.content.days.played):
+        return dawn + here
+    rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
+    return dawn + here + riders(state, world, day) + rides
+
+
+def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
+    afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats. Around an ending,
+    what of them comes is `endings/after.py`'s."""
+    if state.asleep(day, slot):
+        return ()
+    if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
+        return (beats_on(state, world, day, Slot.MORNING, _with_riders(state, world, day, Slot.MORNING))
+                + beats_on(state, world, day, slot, placed(world, day, slot)))
+    return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
+
+
+_last_showing: list[tuple[State, World, tuple[int, str] | None]] = []
+
+
+def showing(state: State, world: World) -> tuple[int, str] | None:
+    """The beat at the counter and where it stands: the first of `State.next_up` whose `when` holds now, at its index
+    counted back from the end of `next_up` (below 0), or else the first of the slot's beats not behind the player whose
+    `when` holds, at its index in the slot. Kept for the state asked about last: a player asks the same state's counter
+    many times over."""
+    if _last_showing and _last_showing[0][0] is state and _last_showing[0][1] is world:
+        return _last_showing[0][2]
+    queue = state.next_up
+    at = next(((k - len(queue), b) for k, b in enumerate(queue) if comes(state, world, b)), None)
+    if at is None:
+        beats = slot_beats(state, world, state.day, state.slot)
+        at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    _last_showing[:] = [(state, world, at)]
+    return at
+
+
+def counter(state: State, world: World) -> str | None:
+    """The id of the beat at the counter (a visit or scene id), or None when the slot's beats are all behind or none
+    still ahead comes now (a scene whose `when` does not hold is passed over, `passing/beat_state.py`)."""
+    at = showing(state, world)
+    return None if at is None else at[1]
+
+
+def gone(after: State, at: tuple[int, str]) -> State:
+    """`after` with the beat `showing` found at `at` behind the player, and everything ahead of it with it."""
+    if at[0] < 0:
+        return replace(after, next_up=after.next_up[len(after.next_up) + at[0] + 1:])
+    return replace(after, beat=at[0] + 1, next_up=())
+
+
+def behind(after: State, state: State, world: World) -> State:
+    """`after` with the beat at the counter in `state` behind the player; `after` itself when the counter was empty."""
+    at = showing(state, world)
+    return after if at is None else gone(after, at)
+
+
+def hold(before: State, after: State, world: World) -> State:
+    """`after`, the state a command reached from `before`, with the beat at the counter in `before` still there when the
+    command let nothing go and yet another beat, passed over ahead of it, came to the counter in its place; when the
+    command let it go, with the beats it brought from among those passed over ahead of it coming next."""
+    was = showing(before, world)
+    if was is None or (after.day, after.slot) != (before.day, before.slot):
+        return after
+    if (after.beat, after.next_up) != (before.beat, before.next_up):
+        return _brought_on(before, after, world, was)
+    now = showing(after, world)
+    if now is None or now == was or not comes(after, world, was[1]):
+        return after
+    queue = after.next_up
+    if was[0] < 0:
+        k = len(queue) + was[0]
+        return replace(after, next_up=(was[1], *(b for b in queue[:k] if comes(after, world, b)), *queue[k + 1:]))
+    beats = slot_beats(after, world, after.day, after.slot)
+    if was[0] >= len(beats) or beats[was[0]] != was[1]:
+        return after
+    passed = (*queue, *beats[after.beat:was[0]])
+    return replace(after, beat=was[0] + 1, next_up=(was[1], *(b for b in passed if comes(after, world, b))))
+
+
+def _passed_ahead(before: State, world: World, was: tuple[int, str]) -> tuple[str, ...]:
+    """The beats `showing` passed over in `before` to reach `was`: none of them came then."""
+    if was[0] < 0:
+        return before.next_up[:len(before.next_up) + was[0]]
+    return (*before.next_up, *slot_beats(before, world, before.day, before.slot)[before.beat:was[0]])
+
+
+def _brought_on(before: State, after: State, world: World, was: tuple[int, str]) -> State:
+    """`after`, in which a beat went, with the beats passed over ahead of `was` that come now and went behind the player
+    with it first in `next_up`."""
+    passed = _passed_ahead(before, world, was)
+    if not passed:
+        return after
+    ahead = (*after.next_up, *slot_beats(after, world, after.day, after.slot)[after.beat:])
+    lost = tuple(b for b in passed if b not in ahead and comes(after, world, b))
+    return replace(after, next_up=(*lost, *after.next_up)) if lost else after

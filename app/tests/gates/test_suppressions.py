@@ -26,6 +26,8 @@ def py_suppressions(text: str) -> list[tuple[str, bool]]:
     """(kind, explained) per suppression: comments by the tokenizer and `cast(` calls by the parser, so a string that
     mentions one is not counted."""
     out: list[tuple[str, bool]] = []
+    if not any(word in text for word in ("ignore", "noqa", "cast")):
+        return out  # none of the four can be spelled without one of these
     lines = text.splitlines()
     for tok in tokenize.generate_tokens(io.StringIO(text).readline):
         if tok.type == tokenize.COMMENT:

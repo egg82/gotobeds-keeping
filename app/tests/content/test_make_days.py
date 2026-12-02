@@ -1,5 +1,5 @@
 """The shipped days one and two through the engine: Bryony's sleep tea is promised at her diagnosis in day one's
-morning, made in the afternoon and handed over then; Wilf trades his eel that night; salting the kept eel on day two's
+morning, made straight after it under Ebba's label and handed over when she is back in the afternoon; Wilf trades his eel that night; salting the kept eel on day two's
 afternoon leaves it as it was."""
 import pytest
 
@@ -20,23 +20,23 @@ def refusal(state: engine.State, command: engine.Command) -> str:
     return raised.value.reason
 
 
-def test_the_morning_diagnosis_promises_the_tea_but_it_cannot_be_made_or_handed_over_yet() -> None:
+def test_the_morning_diagnosis_promises_the_tea_and_ebbas_label_comes_next_with_it_to_make() -> None:
     morning = play(SLEEP_TEA)
     assert morning.ledger == (engine.Open("bryony_gran_tired", 13, "sleep_tea", "bryony_sleep_tea"),)
     assert refusal(morning, engine.HandOver("bryony_gran_tired")) == "not_in_stock"
-    assert refusal(morning, engine.Make("sleep_tea")) == "unknown_recipe"
-    assert engine.makeable(morning, WORLD) == ()
+    assert engine.counter(morning, WORLD) == "sleep_tea_label"
+    assert [r.id for r in engine.makeable(morning, WORLD)] == ["sleep_tea"]
 
 
-def test_day_ones_afternoon_makes_the_tea_from_valerian_and_hands_it_to_bryony() -> None:
-    afternoon = play(SLEEP_TEA, engine.EndSlot())
-    assert engine.counter(afternoon, WORLD) == "sleep_tea_label"
-    assert [r.id for r in engine.makeable(afternoon, WORLD)] == ["sleep_tea"]
-    made = engine.apply(afternoon, engine.Make("sleep_tea"), WORLD)
+def test_day_one_makes_the_tea_from_valerian_and_hands_it_to_bryony_back_in_the_afternoon() -> None:
+    morning = play(SLEEP_TEA)
+    made = engine.apply(morning, engine.Make("sleep_tea"), WORLD)
     assert (made.held("valerian"), made.held("sleep_tea")) == (0, 1)
-    assert made.hours_left == afternoon.hours_left - 2
-    handed = engine.apply(made, engine.HandOver("bryony_gran_tired"), WORLD)
-    assert handed.results[-1] == ("bryony_gran_tired", "bryony_sleep_tea")
+    assert made.hours_left == morning.hours_left - 2
+    afternoon = engine.apply(engine.apply(made, engine.Next(), WORLD), engine.EndSlot(), WORLD)
+    assert engine.counter(afternoon, WORLD) == "bryony_back_for_tea"
+    handed = engine.apply(afternoon, engine.HandOver("bryony_gran_tired"), WORLD)
+    assert handed.results[-2:] == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_back_for_tea", "seen"))
     assert handed.held("sleep_tea") == 0 and handed.ledger == ()
 
 

@@ -48,12 +48,14 @@ function glow(doc: Document, x: number, y: number, s: number, size: number): HTM
 
 function fog(doc: Document, lane: Lane, id: 'fog1' | 'fog2', top: number, height: number, drift: number, opacity: number): HTMLElement {
   const { s } = lane;
-  const node = el(doc, 'div', `lane-fog ${id}`);
+  const roll = el(doc, 'span', 'lane-fog-roll');
+  roll.style.backgroundImage = `url(${artUrl('scenery', id)})`;
+  roll.style.backgroundSize = id === 'fog2' ? `${176 * s}px ${(109 * s) / 2}px` : `${176 * s}px ${72 * s}px`;
+  const node = el(doc, 'div', `lane-fog ${id}`, roll);
   node.style.top = `${top}px`;
   node.style.height = `${height * s}px`;
-  node.style.backgroundImage = `url(${artUrl('scenery', id)})`;
-  node.style.backgroundSize = id === 'fog2' ? `${176 * s}px ${(109 * s) / 2}px` : `${176 * s}px ${72 * s}px`;
-  node.style.setProperty('--drift', `${drift * 176 * s}px`);
+  node.style.setProperty('--reach', `${26 * s}px`);
+  node.style.setProperty('--drift', `${drift * 26 * s}px`);
   node.style.opacity = String(opacity);
   return node;
 }
@@ -96,6 +98,14 @@ export function nameBoard(doc: Document, lane: Lane): HTMLElement {
   const name = el(doc, 'h1', 'lane-name', NAME);
   centre(name, lane.cx - 7 * lane.s, lane.base - 51 * lane.s);
   return name;
+}
+
+const loaded = performance.now();
+
+/** The lane's motion plays once per page load and then rests: every lane animation starts at `--since`, so a redraw
+ *  part-way through carries each one on from where it was, and a redraw after they have finished draws them at rest. */
+export function setSince(root: HTMLElement): void {
+  root.style.setProperty('--since', `${Math.round(loaded - performance.now())}ms`);
 }
 
 /** Where the notice board and the lantern post stand: the plates for saves and the other device sit under them. */

@@ -84,7 +84,7 @@ def test_a_single_point_of_failure_not_held_fails(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(floor, "counting", coat_only)
     monkeypatch.setattr(floor, "reached", coat_served)
     monkeypatch.setattr(floor, "prerequisites", none)
-    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY)
+    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("lettice_coat", False)]
     assert [f.violation.detail for f in checked.failures] == ["led_home reached by no route with lettice_coat let go"]
 
@@ -103,7 +103,7 @@ def test_a_prerequisite_that_meets_no_target_is_let_go_too_and_fails_unheld(monk
 
     monkeypatch.setattr(floor, "counting", coat_only)
     monkeypatch.setattr(floor, "reached", coat_served)
-    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY)
+    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     assert [f.beat for f in checked.floors] == [None, "lettice_coat", "lettice_dream"]
     assert [f.violation.detail for f in checked.failures] == [
         "led_home reached by no route with lettice_coat let go", "led_home reached by no route with lettice_dream let go"]
@@ -114,7 +114,7 @@ def test_a_target_no_route_reaches_and_a_held_line_no_longer_checked_both_fail()
     route = next(r for r in load_routes(w) if r.to == "honest_prices")
     unreached = missing(route, "wat_teaches_calling", "ask")
     checked = check_floor(shipped(), (unreached,), {("way:wat", "wat_kit_grow"): 2}, frozenset({"way:wat"}),
-                          day=WAT_WAY_DAY)
+                          day=WAT_WAY_DAY, checked=False)
     assert sorted(f.violation.detail for f in checked.failures) == [
         "held way:wat without wat_kit_grow (#2) is no longer checked; remove it", "way:wat reached by no route"]
     assert checked.runs == 1
