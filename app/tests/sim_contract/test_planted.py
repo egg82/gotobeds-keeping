@@ -221,18 +221,18 @@ def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes
         "wat's way was shown closed and wat_teaches_again, which could finish it, came"]
 
 
-def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int]) -> None:
-    """Plants a last chance's date: the page's own reading, with `by(state)` for its date."""
+def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int], slot: Slot | None = None) -> None:
+    """Plants a last chance's end: the page's own reading, with `by(state)` for its date and `slot` for its slot."""
     shown = ways.reach
     def planted(state: State, world: World, patron: str, last_chance: bool = True) -> Reach | None:
         r = shown(state, world, patron, last_chance)
-        return replace(r, by=by(state)) if r is not None and r.by is not None else r
+        return replace(r, by=by(state), slot=slot) if r is not None and r.by is not None else r
 
     monkeypatch.setattr(ways, "_last", None)
     monkeypatch.setattr(ways, "reach", planted)
 
 
-def test_a_way_closing_with_time_alone_before_its_last_chances_date_goes_red(monkeypatch: pytest.MonkeyPatch):
+def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
     start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
@@ -240,10 +240,22 @@ def test_a_way_closing_with_time_alone_before_its_last_chances_date_goes_red(mon
     assert check_ways(owed, afternoon, world) == []
     _dated(monkeypatch, lambda _: 250)  # planted: Kit's visit's due day, as #313 found it
     assert [v.detail for v in check_ways(owed, afternoon, world)] == [
-        "wat's way closed on day 246 with time alone, before day 250, its last chance wat_kit_cough's last day"]
+        "wat's way closed on day 246 with time alone, not after day 250, its last chance wat_kit_cough's last slot"]
 
 
-def test_a_way_still_open_a_day_past_its_last_chances_date_goes_red(monkeypatch: pytest.MonkeyPatch):
+def test_a_way_closing_with_time_alone_within_its_last_chances_slot_goes_red(monkeypatch: pytest.MonkeyPatch):
+    world = library().world()
+    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
+    owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
+    afternoon = apply(owed, EndSlot(), world)
+    shown = reach(owed, world, "wat")
+    assert shown is not None and shown.slot is Slot.MORNING and check_ways(owed, afternoon, world) == []
+    _dated(monkeypatch, lambda state: state.day, Slot.AFTERNOON)  # planted: a chance that outlasts the morning
+    assert [v.detail for v in check_ways(owed, afternoon, world)] == [
+        "wat's way closed on day 246 with time alone, not after day 246's afternoon, its last chance wat_kit_cough's last slot"]
+
+
+def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
     s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
     while counter(s, world) != "bryony_tom_cough":
@@ -259,7 +271,12 @@ def test_a_way_still_open_a_day_past_its_last_chances_date_goes_red(monkeypatch:
     assert last.by is not None and last.by > s.day and check_ways(s, dawn, world) == []
     _dated(monkeypatch, lambda state: state.day)  # planted: a date that ends today
     assert [v.detail for v in check_ways(s, dawn, world)] == [
-        f"{patron}'s way stayed open past day {s.day}, its last chance {last.risk}'s last day, with that visit unserved"]
+        f"{patron}'s way stayed open past day {s.day}, its last chance {last.risk}'s last slot, with that visit unserved"]
+    noon = apply(dawn, EndSlot(), world)
+    assert check_ways(dawn, noon, world) == []
+    _dated(monkeypatch, lambda state: dawn.day, Slot.MORNING)  # planted: a chance that ends with the morning
+    assert [v.detail for v in check_ways(dawn, noon, world) if v.detail.startswith(patron)] == [
+        f"{patron}'s way stayed open past day {dawn.day}'s morning, its last chance {last.risk}'s last slot, with that visit unserved"]
 
 
 @pytest.mark.parametrize(("seed", "day"), [(146, 7), (180, 7), (8, 74), (1, 74)])

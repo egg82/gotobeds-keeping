@@ -171,6 +171,12 @@ def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due
     assert [o.visit for o in kept_back.ledger] == ["wat_kit_cough"] and not way_open(kept_back)
 
 
+def test_the_last_chance_ends_with_that_morning_not_the_day() -> None:
+    start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
+    shown = reach(start, WORLD, "wat")
+    assert shown is not None and (shown.by, shown.slot) == (246, Slot.MORNING)
+
+
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
     assert beats_at_counter(morning(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
 

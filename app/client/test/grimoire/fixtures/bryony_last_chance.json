@@ -689,7 +689,8 @@
      "closed": [],
      "season": "thaw",
      "weather": "fog"
-    }
+    },
+    "slot": null
    }
   },
   {
@@ -733,7 +734,8 @@
    "reach": {
     "status": "open",
     "who": null,
-    "by": null
+    "by": null,
+    "slot": null
    }
   },
   {
@@ -770,7 +772,8 @@
    "reach": {
     "status": "open",
     "who": null,
-    "by": null
+    "by": null,
+    "slot": null
    }
   }
  ],

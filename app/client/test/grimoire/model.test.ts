@@ -75,6 +75,11 @@ const bryonyWay = page(last.pages.find((p) => p.id === 'bryony'));
 assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'held', 'blank', 'blank', 'blank', 'blank']);
 assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');
 assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Monday 2 March' });
+// The captured last chance with the API's slot set, as for a chance that ends with that day's morning.
+const midDay = lastChance as GrimoireView;
+const endsMorning = { ...midDay, ways: midDay.ways.map((w) => (w.reach?.status === 'last_chance' ? { ...w, reach: { ...w.reach, slot: 'morning' as const } } : w)) };
+assert.deepEqual(page(notes(endsMorning)!.pages.find((p) => p.id === 'bryony')).reach,
+  { state: 'last', text: 'Last chance: Bryony, by the end of the morning on Monday 2 March' });
 assert.deepEqual(page(notes(tooLate)!.pages.find((p) => p.id === 'bryony')).reach, { state: 'closed', text: 'Too late to finish' });
 assert.deepEqual(page(notes(watTold)!.pages.find((p) => p.id === 'bryony')).reach, { state: 'open', text: 'Still open' });
 const watWays = notes(watTold)!.pages;
