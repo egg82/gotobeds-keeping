@@ -9,9 +9,9 @@ sign-up: your saves stay in the browser, and a short code moves them to another 
 
 ![The shop seen from the causeway, before the first visit](docs/screenshots/front-desktop.png)
 
-![Bryony at the counter on a clear morning, with Ebba out on the causeway](docs/screenshots/counter-desktop.png)
+![Bryony at the counter on the first morning, her case ready to open](docs/screenshots/counter-desktop.png)
 
-<img src="docs/screenshots/counter-phone.png" alt="The same morning on a phone" width="260">
+<img src="docs/screenshots/counter-phone.png" alt="The same visit on a phone" width="260">
 
 It's a one-person project, made mostly with Claude Code and published as it stands.
 

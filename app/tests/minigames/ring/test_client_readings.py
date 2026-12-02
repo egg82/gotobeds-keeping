@@ -23,7 +23,7 @@ def table_of(case: Case) -> dict[str, Any]:
     """The case as `GET /api/threadings/{id}` gives it, without the guide (the reading never reads it)."""
     t = ring_table_of(case)
     return {
-        "id": t.id, "places": t.places, "goal": t.goal, "guide": [], "walk": [],
+        "id": t.id, "places": t.places, "goal": t.goal, "guide": [], "done": "",
         "charms": [{"id": c.id, "name": c.name, "kind": c.kind, "names": c.names, "asks": c.asks, "rule": c.rule} for c in t.charms],
         "subjects": [{"id": i, "name": n} for i, n in t.subjects],
     }

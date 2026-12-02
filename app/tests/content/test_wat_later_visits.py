@@ -149,6 +149,17 @@ def test_the_way_stays_open_while_a_visit_earlier_that_morning_can_still_bring_h
     assert way_open(start) and way_open(owed)
 
 
+def test_handing_over_the_sleep_tea_during_ebbas_report_brings_his_offer_after_it_and_the_report_once() -> None:
+    reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (46, "keeping"), (125, "releasing"),
+                (176, "releasing"), (240, "keeping"))  # the seed 1 run's workings: her fifth post's report is due
+    start = morning(246, trust=(("bryony", 4),), results=(("wat_kit_grow", "wat_tonic"),), workings=reported,
+                    wall=(KIT,), stock=(("sleep_tea", 1),))
+    owed = serve(start, "wat_kit_cough", "easy_end_kit")
+    assert counter(owed, WORLD) == "ebba_post_5"
+    handed = apply(owed, HandOver("wat_kit_cough"), WORLD)
+    assert beats_at_counter(handed) == ["ebba_post_5", AGAIN, "ebba_gauge"]
+
+
 def test_the_last_chance_date_is_the_morning_his_second_offer_comes_not_kits_due_day() -> None:
     start = morning(246, trust=(("wat", 2),), results=(("wat_kit_grow", "none"),), stock=(("sleep_tea", 1),))
     shown = reach(start, WORLD, "wat")

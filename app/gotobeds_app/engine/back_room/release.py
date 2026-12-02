@@ -24,7 +24,8 @@ from dataclasses import dataclass, replace
 
 from ..commands import Unthread
 from ..counter import terms
-from ..counter.visits import placed, visit_of
+from ..counter.order import placed
+from ..counter.visits import visit_of
 from ..day import Slot
 from ..errors import Refused
 from ..standing.patrons import kept

@@ -1,0 +1,58 @@
+"""A visitor's exit (docs/decisions.md, "Every visit ends with the visitor going"): which line shows them go when a
+command sees them out of the shop, by how their visit ended, and what fills its spans."""
+
+from ... import engine
+from ...engine.content.book import MONTHS
+
+
+def ended(state: engine.State, visit: engine.Visit) -> str:
+    """How `visit` ended, as a `leaves` key: a counter remedy owed, night work owed, or left open on the ledger, else
+    by its last result."""
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    if opened is not None:
+        return "owed" if opened.owes is not None else "promised" if opened.promised else "left"
+    result = next((r for b, r in reversed(state.results) if b == visit.id), "left")
+    return "served" if result in visit.on_outcome else result
+
+
+def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None:
+    """The visit's own exit for ending `kind`, else one of the shared ones for it (the content's `exits`), picked by the
+    visit's place in the content so the same visit always says the same one."""
+    own = visit.leaves.get(kind)
+    shared = (world.content.exits or {}).get(kind, ())
+    if own is not None or not shared:
+        return own
+    return shared[next(i for i, v in enumerate(world.content.visits) if v.id == visit.id) % len(shared)]
+
+
+def _fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dict[str, str]:
+    """What an exit's spans are filled with: the visitor's first name and the day their commission falls due, as the
+    ledger names it ("Saturday 14 February")."""
+    name = next(v.name for v in world.content.villagers if v.id == visit.villager)
+    out = {"visitor": name.split(" ")[0]}
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    if opened is not None:
+        due = engine.day_facts(state, world, opened.due)
+        out["due"] = f"{due.weekday.capitalize()} {due.day_of_month} {MONTHS[due.month - 1]}"
+    return out
+
+
+def exit_of(before: engine.State, after: engine.State, command: engine.Command,
+          world: engine.World) -> tuple[str, dict[str, str]] | None:
+    """The line showing a visitor go and its fills, when `command` sees one out: the one handed a remedy (they came in
+    for it), else the beat at the counter once the command has taken it off (by how its visit ended, or its scene's)."""
+    if isinstance(command, engine.HandOver):
+        visit = next(v for v in world.content.visits if v.id == command.visit)
+        line = exit_line(world, visit, "served")
+        return None if line is None else (line, _fills(after, world, visit))
+    here = engine.counter(before, world)
+    moved = (after.day, after.slot) != (before.day, before.slot)
+    if here is None or (engine.counter(after, world) == here and not moved):
+        return None
+    scene = next((s for s in world.content.scenes if s.id == here), None)
+    if scene is not None:
+        return None if scene.leaves is None else (scene.leaves, {})
+    visit = next(v for v in world.content.visits if v.id == here)
+    kind = ended(after, visit)
+    line = visit.leaves.get(kind) if kind == "traded" else exit_line(world, visit, kind)
+    return None if line is None else (line, _fills(after, world, visit))

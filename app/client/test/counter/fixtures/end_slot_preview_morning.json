@@ -32,6 +32,13 @@
     "season": "winter",
     "weather": "fog"
    }
+  },
+  {
+   "beat": "sleep_tea_label",
+   "kind": "scene",
+   "effect": "unseen",
+   "who": [],
+   "due": null
   }
  ],
  "hours_unspent": 4,

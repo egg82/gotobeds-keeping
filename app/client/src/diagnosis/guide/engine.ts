@@ -31,8 +31,8 @@ export interface Step {
 
 export interface Script {
   steps: Step[];
-  /** What the closing walk-through says once the puzzle is committed. */
-  walk: string[];
+  /** The one line the surface ends on once the puzzle is committed: this one is done. */
+  done: string;
 }
 
 export function pieceKey(piece: Piece): string {

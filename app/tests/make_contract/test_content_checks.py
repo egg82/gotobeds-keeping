@@ -65,8 +65,8 @@ def test_hands_over_unknown_remedy_and_promised_unknown_line() -> None:
     assert ("visits[0].on_outcome.o_tea.hands_over", "unknown_id") in found(d)
     d = sound()
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), "nope")
-    assert ("visits[0].on_outcome.o_tea.promised", "unknown_id") in found(d)
+    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), ["nope"])
+    assert ("visits[0].on_outcome.o_tea.promised[0]", "unknown_id") in found(d)
 
 
 def test_hands_over_with_a_counter_remedy_and_a_due_day_is_sound() -> None:
@@ -90,12 +90,12 @@ def test_hands_over_without_due_in_days_is_owes_without_due() -> None:
 
 def test_promised_without_hands_over() -> None:
     d = sound()
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), "shop_says")
+    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), ["shop_says"])
     assert ("visits[0].on_outcome.o_tea.promised", "promised_without_hands_over") in found(d)
 
 
 def test_promised_with_hands_over_is_not_flagged() -> None:
     d = sound()
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), "shop_says")
+    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), ["shop_says"])
     assert all(reason != "promised_without_hands_over" for _, reason in found(d))

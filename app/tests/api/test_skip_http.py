@@ -19,7 +19,7 @@ def test_the_preview_shows_the_skip_and_the_end_slot_passes_those_days(make_clie
     monkeypatch.setattr("gotobeds_app.services.shipped", lambda: lib)
     client = make_client(1)
     save_id = client.post("/api/saves", headers=W).json()["save_id"]
-    log = play(lib, 1, "diligent", 7).log
+    log = play(lib, 4, "diligent", 7).log  # a run that never takes Wilf's eel: eel and salt held keep every slot open
     for n, command in enumerate(log):
         kind, payload = to_wire(command)
         sent = client.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": n, "kind": kind, "payload": payload})

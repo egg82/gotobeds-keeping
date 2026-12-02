@@ -1907,12 +1907,9 @@
             "type": "array",
             "title": "Guide"
           },
-          "walk": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Walk"
+          "done": {
+            "type": "string",
+            "title": "Done"
           }
         },
         "type": "object",
@@ -1924,7 +1921,7 @@
           "gentle",
           "layers",
           "guide",
-          "walk"
+          "done"
         ],
         "title": "BottleView",
         "description": "A calling back to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so\nthat exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command sends the item ids bottom\nfirst. It carries no answer: which bottles call, and what each would lead to, stay on the server."
@@ -2578,10 +2575,24 @@
             "type": "boolean",
             "title": "Declinable"
           },
+          "deferrable": {
+            "type": "boolean",
+            "title": "Deferrable"
+          },
           "blank_list": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/BlankListView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "owing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OwingView"
               },
               {
                 "type": "null"
@@ -2604,7 +2615,9 @@
           "terms",
           "sealed_until",
           "declinable",
-          "blank_list"
+          "deferrable",
+          "blank_list",
+          "owing"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -3184,12 +3197,9 @@
             "type": "array",
             "title": "Guide"
           },
-          "walk": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Walk"
+          "done": {
+            "type": "string",
+            "title": "Done"
           }
         },
         "type": "object",
@@ -3202,7 +3212,7 @@
           "spare",
           "wish",
           "guide",
-          "walk"
+          "done"
         ],
         "title": "ForgettingView",
         "description": "A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot\ncross it, so that every herb in `burn` burns and none in `spare` does. The `burn` command sends the plan. It carries\nno answer: which plans forget, and what each would lead to, stay on the server."
@@ -3445,13 +3455,24 @@
                 "type": "null"
               }
             ]
+          },
+          "place": {
+            "type": "string",
+            "enum": [
+              "window",
+              "stove",
+              "door",
+              "shop"
+            ],
+            "title": "Place"
           }
         },
         "type": "object",
         "required": [
           "hours",
           "ends_slot",
-          "ends"
+          "ends",
+          "place"
         ],
         "title": "IdleView",
         "description": "The `wait` offered to sit in the front room, with what it does to the slot before it is sent."
@@ -4251,6 +4272,34 @@
         ],
         "title": "OwedView",
         "description": "A commission on the ledger that handing a remedy over would leave short."
+      },
+      "OwingView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          },
+          "handable": {
+            "type": "boolean",
+            "title": "Handable"
+          },
+          "leavable": {
+            "type": "boolean",
+            "title": "Leavable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "remedy",
+          "handable",
+          "leavable"
+        ],
+        "title": "OwingView",
+        "description": "What the shop owes someone at the counter, and whether it may be handed over now."
       },
       "PageView": {
         "properties": {
@@ -5925,12 +5974,9 @@
             "type": "array",
             "title": "Guide"
           },
-          "walk": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Walk"
+          "done": {
+            "type": "string",
+            "title": "Done"
           }
         },
         "type": "object",
@@ -5941,7 +5987,7 @@
           "subjects",
           "goal",
           "guide",
-          "walk"
+          "done"
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and\nwhat each would lead to, stay on the server."
@@ -6104,12 +6150,9 @@
             "type": "array",
             "title": "Guide"
           },
-          "walk": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Walk"
+          "done": {
+            "type": "string",
+            "title": "Done"
           }
         },
         "type": "object",
@@ -6123,7 +6166,7 @@
           "settled",
           "hours",
           "guide",
-          "walk"
+          "done"
         ],
         "title": "UnthreadingView",
         "description": "A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.\nTake charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and\nevery other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.\nIt carries no answer: which plans release stays on the server."

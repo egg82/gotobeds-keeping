@@ -601,8 +601,8 @@ export interface components {
             layers: number;
             /** Guide */
             guide: components["schemas"]["BottleStepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** BringView */
         BringView: {
@@ -824,7 +824,10 @@ export interface components {
             sealed_until: components["schemas"]["DayView"] | null;
             /** Declinable */
             declinable: boolean;
+            /** Deferrable */
+            deferrable: boolean;
             blank_list: components["schemas"]["BlankListView"] | null;
+            owing: components["schemas"]["OwingView"] | null;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1012,8 +1015,8 @@ export interface components {
             wish: string | null;
             /** Guide */
             guide: components["schemas"]["BurnStepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** GrimoireView */
         GrimoireView: {
@@ -1095,6 +1098,11 @@ export interface components {
             /** Ends Slot */
             ends_slot: boolean;
             ends: components["schemas"]["EndSlotPreviewView"] | null;
+            /**
+             * Place
+             * @enum {string}
+             */
+            place: "window" | "stove" | "door" | "shop";
         };
         /** IngredientPageView */
         IngredientPageView: {
@@ -1346,6 +1354,19 @@ export interface components {
             villager: components["schemas"]["PersonView"];
             /** Left After */
             left_after: number;
+        };
+        /**
+         * OwingView
+         * @description What the shop owes someone at the counter, and whether it may be handed over now.
+         */
+        OwingView: {
+            /** Visit */
+            visit: string;
+            remedy: components["schemas"]["CounterRemedyView"];
+            /** Handable */
+            handable: boolean;
+            /** Leavable */
+            leavable: boolean;
         };
         /**
          * PageView
@@ -1904,8 +1925,8 @@ export interface components {
             goal: string;
             /** Guide */
             guide: components["schemas"]["StepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** TieView */
         TieView: {
@@ -1969,8 +1990,8 @@ export interface components {
             hours: number;
             /** Guide */
             guide: components["schemas"]["StepView"][];
-            /** Walk */
-            walk: string[];
+            /** Done */
+            done: string;
         };
         /** ValidationError */
         ValidationError: {

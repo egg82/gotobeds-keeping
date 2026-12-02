@@ -4,7 +4,7 @@ import type { CounterView } from '../../api';
 import { el, inert } from '../../counter/dom';
 import type { Script } from '../guide/engine';
 import { control, type Ui } from './control';
-import { drawStep, drawWalk } from './guidebox';
+import { drawDone, drawStep } from './guidebox';
 import { drawRemedies } from './remedies';
 import { drawRequest } from './request';
 import { drawRules } from './rules';
@@ -19,19 +19,20 @@ export interface Leave {
 
 function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean, leave: Leave): HTMLElement | null {
   if (script === null) return drawRules(doc);
-  return walking ? drawWalk(doc, script, () => leave.done()) : drawStep(doc, script, ui);
+  return walking ? drawDone(doc, script, () => leave.done()) : drawStep(doc, script, ui);
 }
 
 function foot(doc: Document, ui: Ui, walking: boolean, leave: Leave): HTMLElement {
   const commit = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Settle on it');
   const leaving = !ui.guided && !ui.locked;
+  if (walking) return el(doc, 'div', 'dx-foot');
   const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
   if (leaving) {
     back.type = 'button';
     back.addEventListener('click', () => leave.back());
   }
   back.dataset['key'] = 'back';
-  return el(doc, 'div', 'dx-foot', back, walking ? el(doc, 'span', 'spacer') : commit);
+  return el(doc, 'div', 'dx-foot', back, commit);
 }
 
 export function drawSurface(doc: Document, ui: Ui, visit: CounterView, script: Script | null, walking: boolean, leave: Leave): HTMLElement {

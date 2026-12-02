@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 22,
+  "save_id": 56,
   "commands": 4,
   "day": 2,
   "month": 2,
@@ -155,7 +155,9 @@
    "terms": null,
    "sealed_until": null,
    "declinable": false,
-   "blank_list": null
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null
   },
   "ledger": [
    {
@@ -498,6 +500,33 @@
   ]
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "wilf_goes_unsalved",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Wilf carries his pail of eels home without the salve. ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "The door bangs shut behind him",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
  "meets": null
 }

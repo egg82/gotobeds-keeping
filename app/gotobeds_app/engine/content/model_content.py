@@ -1,6 +1,7 @@
 """The whole content set as one frozen value: every kind `content_from_data` reads (`parse.py`), each entry a Type Object
 from `model.py` or its kind's own module."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cached_property
 
@@ -14,7 +15,8 @@ from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
-from .model import Days, Line, Ring, Rumour, Scene, Villager, Visit
+from .model import Line, Ring, Rumour, Villager, Visit
+from .model_days import Days, Scene
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,10 @@ class Content:
     endings: Endings | None = None
     """Which ending each patron, pair or kind has, and the day one is decided; None: no ending is reached."""
     achievements: tuple[Achievement, ...] = ()
+    exits: Mapping[str, tuple[str, ...]] | None = None
+    """The shared exit lines for each way a visit can end but a trade, one said where a visit has none of its own (the
+    visit's place in `visits` picks which, so neighbours differ); None: a content set without them (docs/decisions.md,
+    "Every visit ends with the visitor going")."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

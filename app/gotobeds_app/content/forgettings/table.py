@@ -46,7 +46,7 @@ class ForgetTable:
     spare: tuple[str, ...]
     wish: str | None
     steps: tuple[ForgetStep, ...]
-    walk: tuple[str, ...]
+    done: str
     height: float
     """The bundle's height in em."""
 
@@ -69,7 +69,7 @@ def forget_table_of(case: forget.Case) -> ForgetTable:
     return ForgetTable(case.id, tuple(ForgetHerb(h.id, h.short, h.memory, h.kind, h.catches_from, h.passes_to, h.rule, *h.at)
                                       for h in case.herbs),
                        tuple((t.id, *t.herbs) for t in case.ties), case.burn, case.spare, case.wish,
-                       () if guide is None else tuple(_step(s) for s in guide.steps), () if guide is None else guide.walk, case.height)
+                       () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, case.height)
 
 
 def forget_tables_of(cases: Mapping[str, forget.Case]) -> Mapping[str, ForgetTable]:

@@ -101,7 +101,7 @@ def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> U
     if table is None:
         raise NotFound()
     return UnthreadingView(
-        id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, walk=list(table.walk),
+        id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, done=table.done,
         gone=list(table.gone), inert=list(table.inert),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],

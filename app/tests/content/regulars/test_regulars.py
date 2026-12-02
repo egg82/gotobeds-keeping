@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.content import check_content
-from gotobeds_app.engine.counter.visits import slot_beats
+from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.services import shipped
 
 LIB = shipped()

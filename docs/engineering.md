@@ -134,6 +134,13 @@ the shipped content once, through `gotobeds_app.services.shipped()`; a test call
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
 representative of each class and nightly for all ("Simulator").
 
+**Keep each test under about 0.5 s locally** (`pytest -n 6 --durations=40`): CI runs about four times slower against the
+4 s ceiling. A test that reads a played run's state (a route's end, a branch's reach, a walk to snapshot) plays it with
+`play(..., checked=False)`, since the invariants of those runs are the sweep's, the route floor's and the seeded runs'
+(`sim-sweep`, `sim-floor`, `test_shipped.py`); the seeded runs are checked a window of days to a test, and replayed in one
+more. Reach a late state over HTTP with `tests/api/seeded.py`, never by walking commands, and wait for a lock with
+`tests/pg.py`'s `wait_until_blocked`, never a guessed pause.
+
 Test depth follows risk:
 
 | Tier | Code | Tests |
@@ -155,8 +162,10 @@ before the ending day (the obliging player at seed 3 does, on day 241) and plays
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
 (`app/tests/sim_contract/test_walk.py`).
 
-`python -m gotobeds_app.sim [--seeds N] [--days D] [--floor | --reach]` runs it; `--seeds 0` runs only the cases, every steered branch and
-every name, the check to run before pushing content with a new `when`. What runs where:
+`python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach]` runs it; `--seeds 0` runs only the cases, every steered branch and
+every name, the check to run before pushing content with a new `when`. `--jobs` plays the branch runs across that many
+processes, with the same output; `sim-sweep` passes the runner's cores, since played one by one they ran close to the
+job's 3-minute timeout. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
