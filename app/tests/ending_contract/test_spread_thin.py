@@ -2,11 +2,12 @@
 Day each patron whose way was started comes in once more, each fate told by its own result in every version; then on
 the first clear morning after it Ebba stands at the first post, and the colouring follows."""
 from collections.abc import Callable
+from itertools import product
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, hold_band
+from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
 from tests.ending_contract.shipped_walk import result_sets, results_of, shipped_world, walk
 
@@ -45,7 +46,7 @@ def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week
     days = [(d, s) for d, s, _ in _seen(_in())]
     assert sorted(set(days)) == [(d, Slot.MORNING) for d in (ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR)]
     assert _on(_in(), LADY_DAY) == ["spread_bryony", "spread_bryony_married", "spread_bryony_route"]
-    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_wat_settles"]
+    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_wrong", "spread_wat_settles"]
     assert _on(_in(), ABNER) == ["spread_abner", "spread_maud_same"]
     assert _on(_in(), LETTICE) == ["spread_lettice", "spread_lettice_remembers", "spread_boy_walks",
                                    "spread_lettice_walks"]
@@ -106,6 +107,36 @@ def _kit(r: dict[str, str]) -> str:
 
 def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_leave():
     _one_each(["spread_kit_grows", "spread_kit_saltcote", "spread_kit_easy", "spread_kit_kept"], result_sets("wat_kit_grow", "wat_kit_cough"), _kit)
+
+
+SEDGE = ("sedge_ferry", "sedge_alms", "sedge_girl")
+
+
+def _sedge(rings: dict[str, str]) -> str:
+    """Wat's line on Mother Sedge's keepings: renewed elsewhere once one lapsed, the wrong one (the almswoman's) among
+    them when hers lapsed; otherwise his trade goes to a woman in Coldhythe."""
+    if rings["sedge_alms"] == "lapsed":
+        return "spread_sedge_wrong"
+    if "lapsed" in rings.values():
+        return "spread_sedge_ferry" if rings["sedge_ferry"] == "lapsed" else "spread_sedge_girl"
+    return "spread_sedge_none"
+
+
+def _with_rings(state: State, rings: dict[str, str]) -> State:
+    """`state` with each of Mother Sedge's rings standing as `rings` says: on the wall, or ended so."""
+    wall = tuple(h for h in state.wall if h.ring not in SEDGE)
+    released = tuple(r for r in state.released if r[0] not in SEDGE)
+    wall += tuple(Hung(r, 440, ("wat",)) for r, how in rings.items() if how == "hung")
+    released += tuple((r, how) for r, how in rings.items() if how not in ("hung", "unhung"))
+    return replace(state, wall=wall, released=released)
+
+
+def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can_stand():
+    w, clauses = shipped_world(), ["spread_sedge_wrong", "spread_sedge_ferry", "spread_sedge_girl", "spread_sedge_none"]
+    combos = [dict[str, str](zip(SEDGE, c)) for c in product(RING_STATES, repeat=3)]
+    assert {_sedge(c) for c in combos} == set(clauses)
+    for rings in combos:
+        assert [c for c in clauses if comes(_with_rings(_in(), rings), w, c)] == [_sedge(rings)], rings
 
 
 def _maud(r: dict[str, str]) -> str:

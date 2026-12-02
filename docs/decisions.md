@@ -388,7 +388,10 @@ conditions, so each thing the endings must react to is already readable:
   they come whichever ending plays;
 - which patrons' ways were started, for Spread thin's last week, through a `when` on `way`
   (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
-  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it.
+  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
+- where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
+  (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
+  and `State.released`, `back_room/wall.py`). Scenes only, as for `way`.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
@@ -480,21 +483,23 @@ what that help came to, nobody scolds, and the last morning names the cause: you
 the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
 have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
 (`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
-runs from Lady Day, since the bible has Bryony bring the basket on her way to church at Lady Day, and the year-one
-Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
+runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
+at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
 (a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
 Day, because the calendar's fog leaves no clear morning between late October and March, and the colouring follows: the
 sleep version opens on the shape seen from the counter at four in the morning, the light one closes on next year's
 almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
-every result the shipped visits can leave: Bryony's wedding by her second visit (put off by Tom's cough, so she
-marries at this Lady Day; told no herself a year ago; or married a year), and whether she could still walk the route
-by whether she ever asked for a keeping; Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
+every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
+#109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
+herself (`bryony_told`, as day 54 says) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
+keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Wat's line on Mother Sedge's
+keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
+any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
+for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
 prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
 her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
-walking in her sleep. Smallest calls (draft): the week from Lady Day and its spacing, the married-a-year reading of
-every Bryony result but the cough and her own no, and Wat's Coldhythe line standing in for the bible's renewal of
-Mother Sedge's keepings, since which of her rings still stand differs by save. Ebba's causeway figure in this ending is
-#230's.
+walking in her sleep. Ebba's causeway figure in this ending is #230's.
 
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
