@@ -92,7 +92,7 @@ def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
     figure = world.content.figure
     if figure is None or post_on(state, day) != BACK_STEP:
         return ()
-    if day == arrival_day(state) or any(d.day == day for d in world.content.days.played):
+    if day == arrival_day(state) or day in world.content.played_by_day:
         return (figure.at_step,)
     return ()
 
