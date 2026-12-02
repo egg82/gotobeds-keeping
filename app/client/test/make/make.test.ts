@@ -37,6 +37,7 @@ assert.deepEqual(afternoon.stock.map(heldOf), [
   { id: 'reed_salve', name: 'Salve for reed cuts', icon: 'honey', count: '×1' },
   { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
 ]);
+assert.equal(rowOf({ ...afternoon.recipes[0]!, author: 'you' }).author, 'you', 'a recipe in the shopkeeper\'s own hand says so');
 assert.equal(heldOf({ ...afternoon.stock[0]!, icon: null }).icon, null, 'an item with no icon gets none');
 
 // On the counter top the stock sits in trays by its kind field, the kinds in the order the API first lists them.
