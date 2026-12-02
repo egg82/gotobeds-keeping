@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 233,
+  "save_id": 4,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -62,7 +62,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_yawns",
@@ -93,7 +94,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_asks_again",
@@ -124,7 +126,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     },
     {
      "id": "bryony_gran_sharp",
@@ -155,7 +158,8 @@
        "points_at": [],
        "cue": null
       }
-     ]
+     ],
+     "backdrop": null
     }
    ],
    "case": "bryony_gran_tired",
@@ -298,7 +302,7 @@
      "id": "weighs",
      "name": "weighs your rare stock against the ledger",
      "label": "weighs your stock",
-     "level": 2,
+     "level": 1,
      "book_away_days": 0,
      "seal_nights": 0
     },
@@ -306,7 +310,7 @@
      "id": "notice",
      "name": "serves a notice and takes Ebba's recipe book to the county",
      "label": "notice; book taken",
-     "level": 3,
+     "level": 2,
      "book_away_days": 14,
      "seal_nights": 0
     },
@@ -314,7 +318,7 @@
      "id": "seal",
      "name": "seals the back room",
      "label": "back room sealed",
-     "level": 4,
+     "level": 3,
      "book_away_days": 0,
      "seal_nights": 5
     }
@@ -462,7 +466,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false

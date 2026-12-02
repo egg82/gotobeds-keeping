@@ -164,6 +164,9 @@ class State:
     let go by `Next`, or acted on, is not listed. `standing/met.py` reads it."""
     wants: tuple[str, ...] = ()
     """The scenes whose want stands on the ledger, in the order seen (`counter/wants.py`)."""
+    wants_passed: tuple[str, ...] = ()
+    """The scenes whose want an `EndSlot` walked past while it held the slot, in order: it never holds a slot again
+    (`counter/wants.py`, `walk_past`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

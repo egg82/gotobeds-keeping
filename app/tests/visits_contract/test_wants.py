@@ -1,15 +1,20 @@
 """Wants on the ledger (`engine/counter/wants.py`): a scene's `wants` puts one up as it is seen; the counter's wait is
-offered from it; it holds no slot and never lapses; a make of its recipe or turning it down clears it."""
+offered from it; waiting on its goods it holds no slot and never lapses; once its recipe can be made it holds the slot
+until made, turned down, or the slot is ended with it open, which walks past it for good while its note stays; a make
+of its recipe or turning it down clears it."""
 from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.engine import (Decline, EndSlot, Make, Next, Slot, World, apply, blocked_wait, content_from_data, counter,
-                                 slot_done)
+                                 preview_end_slot, slot_done)
+from gotobeds_app.engine.counter.wants import arrived, standing
+from gotobeds_app.engine.passing.empty import holding, passes
 
 from tests.visits_contract import build as b
 from tests.visits_contract import stocked as s
 
-WANT = {"recipe": "pickle", "event": "thu", "line": "l_want"}
+LINES = {"line": "l_want", "come": "l_come", "now": "l_now", "later": "l_later", "let_go": "l_let_go"}
+WANT = {"recipe": "pickle", "event": "thu", **LINES}
 
 
 def world(want: dict[str, str] | None = WANT) -> World:
@@ -17,11 +22,16 @@ def world(want: dict[str, str] | None = WANT) -> World:
     on a morning that would pass on its own), and the kept eel is held."""
     data: dict[str, Any] = s.content_data(((1, b.day_of(["s_one"])), (4, b.day_of(["s_two"]))), salt=0)
     data["ingredients"][0]["from"] = [{"kind": "event", "event": "thu"}]
-    data["lines"].append({"id": "l_want", "speaker": "shop", "mood": "neutral", "text": "l_want", "source": "draft"})
+    data["lines"] += [{"id": x, "speaker": "shop", "mood": "neutral", "text": x, "source": "draft"} for x in LINES.values()]
     for scene in data["scenes"]:
         if scene["id"] == "s_one" and want is not None:
             scene["wants"] = want
     return World(b.calendar(), content_from_data(data), b.cases())
+
+
+def salted(w: World) -> Any:
+    """Day 2's morning with the want up, the salt in and the pickle known: its recipe can be made now."""
+    return replace(apply(b.start(w), Next(), w), day=2, stock=(("eel", 1), ("salt", 3), ("tea", 9)))
 
 
 def test_a_scene_puts_its_want_up_as_it_is_seen_and_the_wait_is_offered_from_it() -> None:
@@ -35,19 +45,46 @@ def test_a_scene_puts_its_want_up_as_it_is_seen_and_the_wait_is_offered_from_it(
     assert blocked_wait(apply(b.start(plain), Next(), plain), plain) is None, "the same stock with no want offers nothing"
 
 
-def test_a_want_holds_no_slot_and_never_lapses() -> None:
+def test_a_want_waiting_on_its_goods_holds_no_slot_and_never_lapses() -> None:
     w = world()
     seen = apply(b.start(w), Next(), w)
-    assert slot_done(seen, w)
+    assert slot_done(seen, w) and holding(seen, w) == () and not arrived(seen, w, standing(seen, w)[0][1])
     later = apply(seen, EndSlot(), w)
     assert later.day == 4 and later.wants == ("s_one",), "the days pass with nothing open, and the want stands"
+
+
+def test_a_want_whose_recipe_can_be_made_holds_the_slot_and_turning_it_down_frees_it() -> None:
+    w = world()
+    ready = salted(w)
+    assert arrived(ready, w, standing(ready, w)[0][1])
+    assert holding(ready, w) == ("s_one",) and not slot_done(ready, w)
+    assert slot_done(apply(ready, Decline("s_one"), w), w)
+    assert holding(replace(ready, day=1), w) == (), "the recipe not known yet: nothing to make, so nothing held"
+    assert holding(replace(ready, slot=Slot.NIGHT), w) == (), "night refuses Make, so nothing held"
+
+
+def test_ending_the_slot_with_it_open_walks_past_it_for_good_and_its_note_stays() -> None:
+    w = world()
+    ready = salted(w)
+    preview = preview_end_slot(ready, w)
+    assert preview.wants == ("s_one",)
+    assert not passes(replace(ready, slot=Slot.AFTERNOON), w), "the afternoon is held while the want is not walked past"
+    ended = apply(ready, EndSlot(), w)
+    assert ended.wants_passed == ("s_one",) and ended.wants == ("s_one",), "walked past, and still on the wall"
+    assert (ended.day, ended.slot) == (preview.arrives.day, preview.next_slot) == (4, Slot.MORNING), \
+        "day 2's afternoon and night pass on their own, and the skip lands on day 4"
+    assert holding(ended, w) == (), "a later day: it never holds again"
+    after = apply(ended, Next(), w)
+    assert slot_done(after, w) and preview_end_slot(after, w).wants == (), "nothing holds the morning, and no sheet lists it"
+    assert apply(after, Decline("s_one"), w).wants == (), "its note can still be turned down"
 
 
 def test_making_its_recipe_or_turning_it_down_clears_it() -> None:
     w = world()
     seen = apply(b.start(w), Next(), w)
-    salted = replace(seen, day=2, stock=(("eel", 1), ("salt", 3), ("tea", 9)))
-    assert apply(salted, Make("pickle"), w).wants == (), "made, though the kept eel makes nothing"
-    assert apply(replace(salted, slot=Slot.AFTERNOON), Make("brew"), w).wants == ("s_one",), "another recipe leaves it"
+    ready = salted(w)
+    assert apply(ready, Make("pickle"), w).wants == (), "made, though the kept eel makes nothing"
+    assert apply(replace(ready, slot=Slot.AFTERNOON), Make("brew"), w).wants == ("s_one",), "another recipe leaves it"
     assert apply(seen, Decline("s_one"), w).wants == ()
     assert b.refusal(seen, Decline("s_two"), w) == "not_here"
+
