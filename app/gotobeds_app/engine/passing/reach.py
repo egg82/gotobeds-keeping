@@ -23,7 +23,7 @@ from ..content import Visit, When
 from ..counter.visits import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
-from ..standing.patrons import BOND, TRUST_FOR, never_asked, trust
+from ..standing.patrons import BOND, never_asked, trust, worth
 from ..state import State
 from ..world import World
 from ..endings.after import beats_on, frozen
@@ -146,7 +146,7 @@ def _overlaps(band: str, low: int, high: int) -> bool:
 
 def _gain(visit: Visit, patron: str) -> int:
     """The most `visit` concluding can add to `patron`'s trust: a reply moves its `credits`, else the visit's villager."""
-    return max((TRUST_FOR[r.meets] for r in visit.on_outcome.values() if (r.credits or visit.villager) == patron), default=0)
+    return max((worth(r) for r in visit.on_outcome.values() if (r.credits or visit.villager) == patron), default=0)
 
 
 def _can_break(visit: Visit) -> bool:
