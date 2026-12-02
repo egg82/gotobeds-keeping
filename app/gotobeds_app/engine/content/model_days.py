@@ -24,8 +24,10 @@ class Want:
     """What the note says once they have come."""
     now: str
     """What the note says under `come` while the recipe can be made now."""
+    later: str
+    """What the note says under `come` while the recipe is known but the slot is one where `Make` is refused by slot."""
     let_go: str
-    """What the end-of-slot sheet says when ending the slot lets it go for the rest of the day."""
+    """What the end-of-slot sheet says when ending the slot with it open walks past it, so it holds no slot again."""
 
 
 @dataclass(frozen=True)

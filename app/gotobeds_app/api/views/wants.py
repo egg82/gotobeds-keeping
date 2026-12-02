@@ -5,6 +5,7 @@ goods have come."""
 from pydantic import BaseModel
 
 from ... import engine
+from ...engine.content.model_days import Want
 from ...engine.counter.wants import arrived, standing
 from ..day_views import DayView, day_view
 from ..line_views import LineView, line_view
@@ -12,8 +13,9 @@ from ..line_views import LineView, line_view
 
 class WantView(BaseModel):
     """Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it
-    holds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it
-    down; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`."""
+    holds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming
+    `scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the
+    arrival `arrives` while `come` is false."""
 
     scene: str
     """The scene that put it on the ledger: what `decline` names to turn it down."""
@@ -24,8 +26,9 @@ class WantView(BaseModel):
     come: bool
     """The shop holds enough of every input of `recipe` the event brings: the arrival is no longer to come, so `arrives`
     is None and the note names no arrival."""
-    now: LineView | None
-    """The line under `line` while `recipe` can be made now (`come` is then true); None otherwise."""
+    under: LineView | None
+    """The line under `line` once `come` is true: that `recipe` can be made now, or, while it is known and the slot is
+    one where `make` is refused by slot (the night), that it can be made in the morning. None otherwise."""
     event: str
     event_name: str
     arrives: DayView | None
@@ -39,14 +42,21 @@ def _arrives(state: engine.State, world: engine.World, event: str) -> DayView | 
     return None if day is None else day_view(engine.day_facts(state, world, day))
 
 
+def _under(state: engine.State, world: engine.World, want: Want, come: bool, now: bool, later: bool) -> LineView | None:
+    line = want.now if now else want.later if come and later else None
+    return None if line is None else line_view(world.content, line, state)
+
+
 def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
     ready = {r.id for r in engine.makeable(state, world)}
+    later = state.slot not in engine.COUNTER_SLOTS
+    known = {r.id for r in engine.known_recipes(state, world)}
     out: list[WantView] = []
     for scene, want in standing(state, world):
         come = arrived(state, world, want)
         out.append(WantView(scene=scene, recipe=want.recipe, come=come,
                             line=line_view(world.content, want.come if come else want.line, state),
-                            now=line_view(world.content, want.now, state) if want.recipe in ready else None,
+                            under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known),
                             event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),
                             arrives=None if come else _arrives(state, world, want.event)))
     return out

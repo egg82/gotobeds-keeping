@@ -1,7 +1,7 @@
 """An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
 is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
 accept whose remedy is owed (`owed_remedies`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
-no want on the wall whose recipe `Make` would accept that no `EndSlot` let go today (`holding`), no owed remedy held to
+no want on the wall whose recipe `Make` would accept that no `EndSlot` has walked past (`holding`), no owed remedy held to
 hand over whose villager has no return still to come (`returns`: a beat of theirs placed in a
 later slot, up to the commission's due day, whose `when` holds; there the return hands it over, so the wall note's hand-
 over is optional and holds nothing), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
@@ -24,7 +24,7 @@ from ..endings.after import frozen
 from ..make import accepts, stopped
 from ..state import Open, State
 from ..counter.order import counter, slot_beats
-from ..counter.wants import let_go_today, standing
+from ..counter.wants import standing, walked_past
 from .beat_state import comes
 from ..supply.schedule import CERTAIN_DAYS, placed_on
 from ..supply.source import stops
@@ -53,10 +53,10 @@ def owed_make(state: State, world: World) -> bool:
 
 def holding(state: State, world: World) -> tuple[str, ...]:
     """The scenes whose want holds the slot: its recipe is one `Make` would accept now (made ahead or not, kept input or
-    not: the want names it), and no `EndSlot` let it go today (`counter/wants.py`)."""
+    not: the want names it), and no `EndSlot` has walked past it (`counter/wants.py`)."""
     recipes = {r.id: r for r in world.content.recipes}
     return tuple(s for s, w in standing(state, world)
-                 if not let_go_today(state, s) and accepts(state, world, recipes[w.recipe]))
+                 if not walked_past(state, s) and accepts(state, world, recipes[w.recipe]))
 
 
 def wanted_now(state: State, world: World) -> frozenset[str]:

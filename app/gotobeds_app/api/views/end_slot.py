@@ -51,8 +51,9 @@ class EndSlotPreviewView(BaseModel):
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
     wants: list[LineView]
-    """For each want that holds the slot, the line in the shop's voice saying it is let go for the rest of today ("The
-    eels go unsalted today."), in the order the wants were seen."""
+    """For each want that holds the slot, the line in the shop's voice saying ending the slot lets it go ("The eels go
+    unsalted today."), in the order the wants were seen. Once walked past, a want holds no slot and is listed here no
+    more."""
     lets_go: bool
     """Ending the slot lets something go: a beat `ahead`, a want, a lapse or a ring giving way. The page asks first only then;
     with nothing to lose it ends the slot as asked."""

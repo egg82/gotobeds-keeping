@@ -95,10 +95,10 @@ assert.deepEqual(settled.wants.map((w) => [w.scene, w.line.spans.map((s) => s.te
   [['salt_jar_empty', 'You need salt for the eels.', 'The carter comes on Tuesday.']]);
 assert.deepEqual(jar.wants, [], 'it goes up once the scene is seen');
 assert.equal(wantUnder(settled.wants[0]!, settled.wants[0]!.arrives!.day), 'The carter comes today.', 'on the day it comes');
-// Once the salt is in, the note says so and never names the carter again; "now" only while the eels can be salted.
+// Once the salt is in, the note says so and never names the carter again; the line under it is the API's.
 const salted = counterFrom(eelAfternoon as StateView).wants[0]!;
 assert.deepEqual([salted.line.spans[0]!.text, wantUnder(salted, 2)], ['The salt has come.', 'You can salt the eels now.']);
-assert.equal(wantUnder({ ...salted, now: null }, 2), null, 'come but not makeable now: nothing under the line');
+assert.equal(wantUnder({ ...salted, under: null }, 2), null, 'come, with no line under it from the API: nothing drawn');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);

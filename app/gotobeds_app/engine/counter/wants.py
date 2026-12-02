@@ -1,8 +1,9 @@
 """Wants on the ledger (docs/decisions.md, "A slot with nothing more in it closes on a vignette"): something the shop
 wants that a calendar event will bring, put there by a scene's `wants` as it is seen (Wilf's eels and the empty salt
 jar). A want is shown, never owed: it never lapses and moves no trust. While its recipe can be made now it holds the slot
-(`passing/empty.py`, `holding`) until it is made, turned down, or an `EndSlot` lets it go for the rest of that day
-(`let_go`); a want still waiting on its goods holds nothing. It goes when a `Make` of its recipe is committed, or when the
+(`passing/empty.py`, `holding`) until it is made, turned down, or first walked past: an `EndSlot` with it open
+(`walk_past`), after which it stays on the wall and never holds a slot again. A want still waiting on its goods holds
+nothing. It goes when a `Make` of its recipe is committed, or when the
 player turns it down (`Decline` naming the scene). The counter's wait reads it (`supply/blocked.py`).
 
 `standing(state, world)`: the standing wants, as (scene id, `Want`), in the order seen. `arrived(state, world, want)`:
@@ -29,8 +30,8 @@ def arrived(state: State, world: World, want: Want) -> bool:
     return all(state.held(x) >= n for x, n in recipe.inputs if x in brings)
 
 
-def let_go_today(state: State, scene: str) -> bool:
-    return (scene, state.day) in state.wants_let_go
+def walked_past(state: State, scene: str) -> bool:
+    return scene in state.wants_passed
 
 
 def put_up(state: State, world: World, scene: str) -> State:
@@ -49,10 +50,8 @@ def turn_down(state: State, scene: str) -> State:
     return replace(state, wants=tuple(s for s in state.wants if s != scene))
 
 
-def let_go(state: State, scenes: tuple[str, ...]) -> State:
-    """`state` with `scenes`' wants let go for the rest of today, and any let go on an earlier day forgotten; unchanged
-    when `scenes` is empty."""
+def walk_past(state: State, scenes: tuple[str, ...]) -> State:
+    """`state` with `scenes`' wants walked past for good; unchanged when `scenes` is empty."""
     if not scenes:
         return state
-    kept =tuple(p for p in state.wants_let_go if p[1] == state.day)
-    return replace(state, wants_let_go=(*kept, *((s, state.day) for s in scenes if (s, state.day) not in kept)))
+    return replace(state, wants_passed=(*state.wants_passed, *(s for s in scenes if s not in state.wants_passed)))

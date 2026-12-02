@@ -6359,7 +6359,7 @@
             "type": "boolean",
             "title": "Come"
           },
-          "now": {
+          "under": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/LineView"
@@ -6394,13 +6394,13 @@
           "recipe",
           "line",
           "come",
-          "now",
+          "under",
           "event",
           "event_name",
           "arrives"
         ],
         "title": "WantView",
-        "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it\ndown; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`."
+        "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming\n`scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the\narrival `arrives` while `come` is false."
       },
       "WayPageView": {
         "properties": {

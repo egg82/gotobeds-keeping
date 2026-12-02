@@ -2049,8 +2049,9 @@ export interface components {
         /**
          * WantView
          * @description Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it
-         *     holds the slot only while `now` is set (until the slot is ended with it open). `decline` naming `scene` turns it
-         *     down; a `make` of `recipe` clears it. The note says `line`, then `now` when set, else the arrival `arrives`.
+         *     holds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming
+         *     `scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the
+         *     arrival `arrives` while `come` is false.
          */
         WantView: {
             /** Scene */
@@ -2060,7 +2061,7 @@ export interface components {
             line: components["schemas"]["LineView"];
             /** Come */
             come: boolean;
-            now: components["schemas"]["LineView"] | null;
+            under: components["schemas"]["LineView"] | null;
             /** Event */
             event: string;
             /** Event Name */

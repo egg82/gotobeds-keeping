@@ -1,8 +1,8 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
 // diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `handable` can be
 // handed over in one tap, and one it marks `declinable` turned down: neither costs hours, so nothing asks first. Below
-// them, each want the shop has: its own line, then the arrival it waits on or, once that has come, whether it can be made
-// now, as the API says; it can be turned down the same way.
+// them, each want the shop has: its own line, then the arrival it waits on or, once that has come, the API's line on when
+// it can be made; it can be turned down the same way.
 import type { LedgerView, TermView, WantView } from '../../api';
 import { el } from '../dom';
 import { dayFactsOf, dayText } from '../facts';
@@ -70,9 +70,9 @@ function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTM
 
 /** What a want's note says under its line, a whole sentence like the line above it: while its goods are still to come,
  * the arrival and the day it comes ("The carter comes on Tuesday.", or "today" on `today`, the day's number); once they
- * have come, the API's `now` line while it can be made, else nothing. */
+ * have come, the API's `under` line when it has one, else nothing. */
 export function wantUnder(want: WantView, today: number): string | null {
-  if (want.come) return want.now === null ? null : want.now.spans.map((s) => s.text).join('');
+  if (want.come) return want.under === null ? null : want.under.spans.map((s) => s.text).join('');
   if (want.arrives === null) return `${want.event_name} has no day set.`;
   return `${want.event_name} comes ${want.arrives.day === today ? 'today' : `on ${dayFactsOf(want.arrives).weekday}`}.`;
 }

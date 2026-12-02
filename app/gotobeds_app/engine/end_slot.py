@@ -1,5 +1,5 @@
 """Ending a slot, and what a wait could aim at. `run_end_slot` is the one place that says what `EndSlot` does: which
-beats go and how, which wants holding the slot it lets go for the rest of the day (`counter/wants.py`, `let_go`), what
+beats go and how, which wants holding the slot it walks past for good (`counter/wants.py`, `walk_past`), what
 is left unspent, what lapses on the way, whether a skip follows a night (`skip.py`), which empty
 slots then pass on their own (`passing/empty.py`) and where play lands; `preview_end_slot` is its preview and `apply`
 of an `EndSlot` commits its state, so the committed command is the previewed one. `waitable` lists every feast and event a `WaitFor` could name, each with its `preview_wait` or the
@@ -17,7 +17,7 @@ from .errors import Refused
 from .endings.after import frozen
 from .marsh.figure import passed
 from .passing.dawn import dawn
-from .counter.wants import let_go as let_wants_go
+from .counter.wants import walk_past
 from .passing.empty import holding, passes
 from .skip import ChapterSkip, chapter_skip, stop_day
 from .slots import day_facts, enter
@@ -67,8 +67,8 @@ class EndSlotPreview:
     passing: tuple[str, ...] = ()
     """The line ids for what rides along on played days and goes unseen as `skipped` passes (`marsh/figure.py`: `passed`)."""
     wants: tuple[str, ...] = ()
-    """The scenes whose want held the slot (`passing/empty.py`, `holding`): ending it lets them go for the rest of today,
-    so they hold no later slot today; each holds again on a later day while it stands and its recipe can be made."""
+    """The scenes whose want held the slot (`passing/empty.py`, `holding`): ending it walks past them, so they stay on the
+    wall but hold no slot again, on any day."""
 
 
 @dataclass(frozen=True)
@@ -130,7 +130,7 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     """What `EndSlot()` does from `state`: the preview, and the state it enters before its turn is counted. The command
     commits exactly this state, so what the preview shows is what happens."""
     wants = holding(state, world)
-    state = let_wants_go(state, wants)
+    state = walk_past(state, wants)
     ahead: list[Ahead] = []
     gone = state
     while (one := visits.let_go_one(gone, world)) is not None:

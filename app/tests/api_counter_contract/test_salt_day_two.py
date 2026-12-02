@@ -1,6 +1,6 @@
 """Day two's salt (#397): Josiah's cart brings it in the morning, and the eels can be salted then. The want holds the
-morning while its recipe can be made; its note follows the salt; ending the morning with it open lets it go for the rest
-of the day, and it holds again on the next played morning."""
+morning while its recipe can be made; its note follows the salt; ending the morning with it open walks past it for good,
+so it never holds a slot again, and its note stays on the wall."""
 from typing import Any
 
 from .play import Maker, Play
@@ -17,7 +17,7 @@ def morning_after_the_cart(make_client: Maker) -> Play:
 
 def note(state: Any) -> tuple[str, bool, str | None, Any]:
     [want] = state["wants"]
-    now: str | None = None if want["now"] is None else want["now"]["spans"][0]["text"]
+    now: str | None = None if want["under"] is None else want["under"]["spans"][0]["text"]
     return want["line"]["spans"][0]["text"], want["come"], now, want["arrives"]
 
 
@@ -50,7 +50,7 @@ def test_salting_the_eels_clears_it(make_client: Maker):
     assert (salted["wants"], salted["slot_done"]) == ([], True)
 
 
-def test_ending_the_morning_lets_it_go_for_the_day_and_it_holds_again_on_the_next_played_morning(make_client: Maker):
+def test_ending_the_morning_walks_past_it_and_it_never_holds_again_though_its_note_stays(make_client: Maker):
     play = morning_after_the_cart(make_client)
     preview = play.client.get(f"/api/saves/{play.save_id}/end-slot-preview").json()
     assert [line["spans"][0]["text"] for line in preview["wants"]] == ["The eels go unsalted today."]
@@ -58,8 +58,10 @@ def test_ending_the_morning_lets_it_go_for_the_day_and_it_holds_again_on_the_nex
         "the afternoon passes on its own"
     night_two = play.send("end_slot").json()["state"]
     assert (night_two["day"], night_two["slot"]) == (2, "night")
-    assert note(night_two) == ("The salt has come.", True, None, None), "night refuses Make, so no 'now'"
+    assert note(night_two) == ("The salt has come.", True, "You can salt them in the morning.", None), "night refuses Make"
     play.send("next")
     thursday = play.send("end_slot").json()["state"]
     assert (thursday["day"], thursday["slot"]) == (4, "morning")
-    assert note(thursday)[2] == "You can salt the eels now."
+    assert note(thursday)[2] == "You can salt the eels now.", "the note stays, and the eels can still be salted"
+    later = play.client.get(f"/api/saves/{play.save_id}/end-slot-preview").json()
+    assert later["wants"] == [], "walked past: no End sheet lists it again"

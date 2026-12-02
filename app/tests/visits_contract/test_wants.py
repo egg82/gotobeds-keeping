@@ -1,7 +1,7 @@
 """Wants on the ledger (`engine/counter/wants.py`): a scene's `wants` puts one up as it is seen; the counter's wait is
 offered from it; waiting on its goods it holds no slot and never lapses; once its recipe can be made it holds the slot
-until made, turned down, or the slot is ended with it open, which lets it go for the rest of that day only; a make of its
-recipe or turning it down clears it."""
+until made, turned down, or the slot is ended with it open, which walks past it for good while its note stays; a make
+of its recipe or turning it down clears it."""
 from dataclasses import replace
 from typing import Any
 
@@ -13,7 +13,7 @@ from gotobeds_app.engine.passing.empty import holding, passes
 from tests.visits_contract import build as b
 from tests.visits_contract import stocked as s
 
-LINES = {"line": "l_want", "come": "l_come", "now": "l_now", "let_go": "l_let_go"}
+LINES = {"line": "l_want", "come": "l_come", "now": "l_now", "later": "l_later", "let_go": "l_let_go"}
 WANT = {"recipe": "pickle", "event": "thu", **LINES}
 
 
@@ -63,17 +63,20 @@ def test_a_want_whose_recipe_can_be_made_holds_the_slot_and_turning_it_down_free
     assert holding(replace(ready, slot=Slot.NIGHT), w) == (), "night refuses Make, so nothing held"
 
 
-def test_ending_the_slot_lets_it_go_for_the_rest_of_the_day_and_it_holds_again_the_next_morning() -> None:
+def test_ending_the_slot_with_it_open_walks_past_it_for_good_and_its_note_stays() -> None:
     w = world()
     ready = salted(w)
     preview = preview_end_slot(ready, w)
     assert preview.wants == ("s_one",)
-    assert not passes(replace(ready, slot=Slot.AFTERNOON), w), "the afternoon is held while the want is not let go"
+    assert not passes(replace(ready, slot=Slot.AFTERNOON), w), "the afternoon is held while the want is not walked past"
     ended = apply(ready, EndSlot(), w)
-    assert ended.wants_let_go == (("s_one", 2),) and ended.wants == ("s_one",)
+    assert ended.wants_passed == ("s_one",) and ended.wants == ("s_one",), "walked past, and still on the wall"
     assert (ended.day, ended.slot) == (preview.arrives.day, preview.next_slot) == (4, Slot.MORNING), \
         "day 2's afternoon and night pass on their own, and the skip lands on day 4"
-    assert holding(ended, w) == ("s_one",), "a new day: it holds again"
+    assert holding(ended, w) == (), "a later day: it never holds again"
+    after = apply(ended, Next(), w)
+    assert slot_done(after, w) and preview_end_slot(after, w).wants == (), "nothing holds the morning, and no sheet lists it"
+    assert apply(after, Decline("s_one"), w).wants == (), "its note can still be turned down"
 
 
 def test_making_its_recipe_or_turning_it_down_clears_it() -> None:
