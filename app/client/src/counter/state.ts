@@ -118,7 +118,24 @@ export class CounterState implements PageState {
       closePage: () => this.closePage(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
+      introduce: (intro: string, line: string | null, then: () => void) => this.introduce(intro, line, then),
+      clearTalk: () => { this.replies = []; this.index = 0; if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
     };
+  }
+
+  /** An introduction's step done (`intro/intro.ts`): the room redraws, says `line` if given, and `then` runs either way. */
+  private introduce(intro: string, line: string | null, then: () => void): void {
+    const { counter, layer } = this;
+    if (counter === null || layer === undefined || this.sending) return;
+    this.sending = true;
+    void postCommand(counter.saveId, counter.commands, 'introduce', { intro }).then((outcome) => {
+      this.sending = false;
+      if (outcome.kind === 'played') {
+        [this.counter, this.message] = [counterFrom(outcome.result.state), line];
+        this.show(layer.ownerDocument, layer);
+      }
+      then();
+    });
   }
 
   private endSlot(control: HTMLElement): void {
@@ -231,11 +248,12 @@ export class CounterState implements PageState {
     return makeGuide(this.shown(), atEnd(reading.talk, reading.index));
   }
 
-  /** The next line. Reaching the last one may start a guided First, which lights the room, so that redraws it whole. */
+  /** The next line. Reaching the last one may start a guided First or show an introduction's step, which light the room,
+   * so those redraw it whole. */
   private advance(): void {
     this.index = Math.min(this.index + 1, this.talk().items.length - 1);
     const layer = this.layer;
-    if (this.guide() === null || layer === undefined) {
+    if ((this.guide() === null && this.counter?.introductions.step == null) || layer === undefined) {
       this.redrawVisitor();
       return;
     }

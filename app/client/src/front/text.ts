@@ -26,6 +26,7 @@ export const DEVICE = {
 
 export const SETTINGS = {
   heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion', sound: 'Sound', volume: 'Volume',
+  introduce: 'Introduce the shop',
   normal: 'Normal', large: 'Large', larger: 'Larger', pixel: 'Pixel', plain: 'Plain', on: 'On', off: 'Off',
   quiet: 'Quiet', medium: 'Medium', loud: 'Loud',
 } as const;

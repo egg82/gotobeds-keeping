@@ -16,7 +16,8 @@ import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
-import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
+import { decision, iconButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
+import { mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -79,13 +80,20 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
   return slot;
 }
 
+/** The notes on the wall, lit while the step about them is the one now. */
+function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
+  const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0);
+  if (stepAt(counter?.introductions ?? null, WALL) !== null) notes.classList.add('target');
+  return notes;
+}
+
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
     stove(doc),
     winSlot(doc, counter),
     plaque(doc, counter),
-    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0),
+    wallNotes(doc, counter, actions),
     parts.portrait,
     talk(doc, parts.slip, parts.choices),
   );
@@ -111,8 +119,14 @@ function stove(doc: Document): HTMLElement {
  * First lights it as the one control that acts. */
 function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)')];
-  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) return iconButton(doc, 'open_mortar', {}, 'obj tool', null, icon);
-  return iconButton(doc, 'open_mortar', {}, guide === null ? 'obj tool live' : 'obj tool live target', () => actions.openMortar(), icon);
+  const intros = counter?.introductions ?? null;
+  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) {
+    // Lit by a step while nothing can be made (making is for the daytime): the tap only marks the step done.
+    const tap = stepAt(intros, 'open_mortar') === null ? null : viaIntro(intros, 'open_mortar', () => undefined, actions.introduce);
+    return mark(iconButton(doc, 'open_mortar', {}, tap === null ? 'obj tool' : 'obj tool live', tap, icon), intros, 'open_mortar');
+  }
+  const tap = viaIntro(intros, 'open_mortar', () => actions.openMortar(), actions.introduce);
+  return mark(iconButton(doc, 'open_mortar', {}, guide === null ? 'obj tool live' : 'obj tool live target', tap, icon), intros, 'open_mortar');
 }
 
 /** The herb basket opens the supplies sheet while anything comes now (the afternoon's, or a forager at the counter);
@@ -127,7 +141,9 @@ function supplies(doc: Document, counter: Counter | null, actions: Actions, guid
 function shelves(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'jar_flask_gold', 'icon grade', 'var(--su)')];
   const live = counter !== null && guide === null && counter.shelves.length > 0;
-  return iconButton(doc, 'open_shelves', {}, live ? 'obj tool live' : 'obj tool', live ? () => actions.openShelves() : null, icon);
+  const intros = counter?.introductions ?? null;
+  const tap = viaIntro(intros, 'open_shelves', live ? () => actions.openShelves() : null, actions.introduce);
+  return mark(iconButton(doc, 'open_shelves', {}, live ? 'obj tool live' : 'obj tool', tap, icon), intros, 'open_shelves');
 }
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
@@ -146,11 +162,32 @@ export function shelfButton(doc: Document, kind: Kind, art: string, id: ActionId
   return iconButton(doc, id, fill, 'obj', onTap, [sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)')]);
 }
 
+/** A shelf control as the introductions leave it: greyed or lit, its tap introducing it first (intro/intro.ts). */
+export function introducedButton(doc: Document, counter: Counter | null, art: [Kind, string], id: ActionId, act: Tap | null,
+  introduce: Actions['introduce'], fill: Fill = {}): HTMLElement {
+  const intros = counter?.introductions ?? null;
+  return mark(shelfButton(doc, art[0], art[1], id, viaIntro(intros, id, act, introduce), fill), intros, id);
+}
+
 /** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
  * null. */
-export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null): HTMLElement {
-  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', counter === null ? null : endSlot, { slot: counter?.slot.label ?? FIRST_SLOT_LABEL });
+export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null,
+  introduce: Actions['introduce']): HTMLElement {
+  const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL };
+  const button = introducedButton(doc, counter, ['icons', 'taper'], 'end_slot', counter === null ? null : endSlot, introduce, slot);
   button.classList.add('end');
+  return button;
+}
+
+/** End while a done slot's "Go on" passes the slot: greyed, its name saying to use "Go on", and a tap that only moves
+ * the focus there. It never ends the slot itself, so the two are never one button offered twice. */
+function stoodDown(doc: Document, counter: Counter): HTMLElement {
+  const fill = { slot: counter.slot.label };
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => b.closest('.counter')?.querySelector<HTMLElement>('[data-action="go_on_slot"]')?.focus(), fill);
+  button.classList.add('end', 'greyed');
+  button.dataset['stoodDown'] = '';
+  button.setAttribute('aria-disabled', 'true');
+  button.setAttribute('aria-label', `${labelOf('end_slot', fill)}: use Go on`);
   return button;
 }
 
@@ -161,28 +198,35 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
-/** The edge shelf. While a guided First runs, every shelf control is inert: only the lit one acts. */
+/** The edge shelf. While a guided First runs, every shelf control is inert: only the lit one acts. While a done slot's
+ * "Go on" passes it, End stands down: the two would be one button. Menu is never greyed. */
 function shelf(doc: Document, counter: Counter | null, actions: Actions, guided: boolean): HTMLElement {
   const bar = shelfBar(doc);
   const live = (act: () => void) => (guided ? null : act);
+  const shown = (act: () => void) => (counter === null ? null : live(act));
+  const via = (art: [Kind, string], id: ActionId, act: Tap | null) => introducedButton(doc, counter, art, id, act, actions.introduce);
   bar.append(
-    shelfButton(doc, 'icons', 'book', 'open_grimoire', counter === null ? null : live(() => actions.openGrimoire())),
-    shelfButton(doc, 'icons', 'calendar', 'open_calendar', live(() => actions.openCalendar())),
+    via(['icons', 'book'], 'open_grimoire', shown(() => actions.openGrimoire())),
+    via(['icons', 'calendar'], 'open_calendar', live(() => actions.openCalendar())),
     shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
-    shelfButton(doc, 'props', 'window_frame', 'open_window', counter === null ? null : live(() => actions.openWindow())),
+    via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, guided ? null : (b) => actions.endSlot(b)),
+    counter?.slotDone === true && !guided ? stoodDown(doc, counter) : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
     shelfButton(doc, 'icons', 'lantern', 'menu', live(() => actions.toTitle())),
-    shelfButton(doc, 'props', 'door', 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
+    via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
   return bar;
 }
 
 export function drawCounter(doc: Document, counter: Counter | null, reading: Reading, actions: Actions): HTMLElement {
   const parts = drawParts(doc, counter, reading, actions);
-  const guide = makeGuide(counter, atEnd(reading.talk, reading.index));
+  const read = atEnd(reading.talk, reading.index);
+  const guide = makeGuide(counter, read);
+  // An introduction's step lights its control only in a quiet moment, when its line is up (intro/intro.ts, `quietNow`).
+  const quiet = read && quietNow(counter, reading.talk.items[reading.index], reading.page !== null);
+  const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
-  room.append(parts.scene, topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions, guide),
-    shelf(doc, counter, actions, guide !== null));
+  room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),
+    shelf(doc, lit, actions, guide !== null));
   return room;
 }

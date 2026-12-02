@@ -1,5 +1,5 @@
 {
- "save_id": 47,
+ "save_id": 60,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -253,5 +253,10 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
- "shelves": []
+ "shelves": [],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": []
+ }
 }

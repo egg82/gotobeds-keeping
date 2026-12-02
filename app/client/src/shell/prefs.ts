@@ -1,6 +1,8 @@
 // How this browser shows the game: text size, the pixel or plain font, motion and sound. Kept per browser, never per
 // account (a phone and a desk want different sizes), and only the choices the player made: motion the player never set
 // keeps following the device's reduced-motion setting. Sound starts on (the owner's direction for the shop's sound).
+// "Introduce the shop" is the save's own (the server reads it); this remembers the last choice, so a new save starts
+// with it, and a returning player's next run starts with it off.
 
 export const CHOICES = {
   size: ['normal', 'large', 'larger'],
@@ -8,6 +10,7 @@ export const CHOICES = {
   motion: ['on', 'off'],
   sound: ['on', 'off'],
   volume: ['quiet', 'medium', 'loud'],
+  introduce: ['on', 'off'],
 } as const;
 
 export type Setting = keyof typeof CHOICES;
@@ -40,7 +43,7 @@ export function parseChosen(raw: string | null): Chosen {
 export function resolve(chosen: Chosen, reducedMotion: boolean): Prefs {
   return {
     size: chosen.size ?? 'normal', font: chosen.font ?? 'pixel', motion: chosen.motion ?? (reducedMotion ? 'off' : 'on'),
-    sound: chosen.sound ?? 'on', volume: chosen.volume ?? 'medium',
+    sound: chosen.sound ?? 'on', volume: chosen.volume ?? 'medium', introduce: chosen.introduce ?? 'on',
   };
 }
 

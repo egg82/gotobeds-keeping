@@ -14,6 +14,7 @@ from ..content.kinds.idle import Vignette
 from ..day import Slot
 from ..endings.after import frozen
 from ..passing.empty import is_empty
+from .introduce import holds_slot
 from ..slots import spend
 from ..state import State
 from ..world import World
@@ -41,8 +42,9 @@ def _draw(state: State, world: World) -> Drawn | None:
 def slot_done(state: State, world: World) -> bool:
     """The slot holds nothing more: nobody at the counter or still to come to it, and nothing to do that anything open
     is owed (`passing/empty.py`, `is_empty`; making ahead never holds a slot). A guided First's steps are held by its beat
-    at the counter and the remedy it owes, so a slot with one pending is never done."""
-    return is_empty(state, world)
+    at the counter and the remedy it owes, so a slot with one pending is never done; nor is one with an introduction step
+    pending, but for the step about the slot passing (`introduce.py`, `holds_slot`)."""
+    return is_empty(state, world) and not holds_slot(state, world)
 
 
 def closing(state: State, world: World) -> Vignette | None:
@@ -55,8 +57,9 @@ def closing(state: State, world: World) -> Vignette | None:
 
 
 def close(state: State, world: World) -> State:
-    """`state` with its closing vignette's draws counted (`EndSlot` from a done slot), or unchanged when it has none."""
-    drawn = _draw(state, world) if closing(state, world) is not None else None
+    """`state` with its closing vignette's draws counted (`EndSlot` from a slot with nothing more in it), or unchanged
+    when it has none. An introduction step pending does not change it, so no logged `EndSlot` draws differently for one."""
+    drawn = _draw(state, world) if not frozen(state) and is_empty(state, world) else None
     return state if drawn is None else drawn.state
 
 

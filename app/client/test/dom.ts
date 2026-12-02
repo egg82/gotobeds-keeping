@@ -49,6 +49,7 @@ export class FakeElement {
     }
   }
   replaceChildren(...kids: Kid[]): void { this.kids.length = 0; this.append(...kids); }
+  prepend(...kids: Kid[]): void { const rest = this.kids.splice(0); this.append(...kids, ...rest); }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); }
   focus(): void { this.ownerDocument.focused = this; }
   click(): void { for (const c of this.clickers) c({}); }

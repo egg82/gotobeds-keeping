@@ -79,6 +79,14 @@ def print_shop(seed: int, failures: tuple[Failure, ...]) -> None:
         print_failure(failure)
 
 
+def print_introduced(failures: tuple[Failure, ...]) -> None:
+    """The introducing run (`branches/introduced.py`): a violation for each thing needed before its step, or a state
+    whose only ways forward are greyed."""
+    logs.info(LOG, "sim.introduced", violations=len(failures))
+    for failure in failures:
+        print_failure(failure)
+
+
 def print_reach(measured: Measured, world: World) -> None:
     """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure."""
     reach, policy = measured.reach, measured.policy

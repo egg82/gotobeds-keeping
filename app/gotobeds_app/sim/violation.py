@@ -33,6 +33,8 @@ LINE_TWICE = "line_twice"
 EBBA_PACE = "ebba_pace"
 NOT_COLLECTED = "not_collected"
 SQUEEZE_UNRULED = "squeeze_unruled"
+INTRO_LATE = "intro_late"
+INTRO_GREYED = "intro_greyed"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

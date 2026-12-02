@@ -5,8 +5,10 @@ import type { LineView } from '../api';
 import { el } from '../counter/dom';
 import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
-import { candle, endButton, plaque, shelfBar, shelfButton, winSlot } from '../counter/scene';
-import { actionButton, decision, region } from '../actions/vocabulary';
+import { candle, endButton, introducedButton, plaque, shelfBar, shelfButton, winSlot } from '../counter/scene';
+import { mark, stepBox, stepOn, viaIntro, type Introducer } from '../intro/intro';
+import { actionButton, decision, region, type ActionId } from '../actions/vocabulary';
+import type { Kind } from '../counter/art';
 import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
@@ -25,14 +27,19 @@ export interface RoomActions {
   openJars(): void;
   endSlot(control: HTMLElement): void;
   toCounter(): void;
+  /** Marks an introduction's step done, then carries on (intro/intro.ts). */
+  introduce: Introducer;
 }
+
+/** What an introduction's step can light in the back room. */
+const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'end_slot'];
 
 function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
   const years = el(doc, 'p', 'years', room.years);
   years.setAttribute('aria-label', `The workings so far: ${room.years}`);
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(winSlot(doc, counter), plaque(doc, counter), years,
-    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, room.stayUp, actions));
+    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, counter, room.stayUp, actions));
   return wall;
 }
 
@@ -50,11 +57,15 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
 
 /** The back room's choices row: staying up, which spends time (the front room's wait, at night). Its price is said on
  * it, and it asks once. */
-function choices(doc: Document, stay: StayUpFacts | null, actions: RoomActions): HTMLElement {
+function choices(doc: Document, counter: Counter, stay: StayUpFacts | null, actions: RoomActions): HTMLElement {
   const row = decision(region(el(doc, 'div', 'choices'), 'choices'));
+  const intros = counter.introductions;
+  const step = stepOn(intros, ON_BACK);
+  if (step !== null) row.append(stepBox(doc, step, actions.introduce));
   if (stay === null) return row;
   const parts = [el(doc, 'span', 'price', stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
-  row.append(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', stay.workable ? (b) => actions.stayUp(b) : null, ...parts));
+  const tap = viaIntro(intros, 'stay_up', stay.workable ? (b) => actions.stayUp(b) : null, actions.introduce);
+  row.append(mark(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', tap, ...parts), intros, 'stay_up'));
   return row;
 }
 
@@ -80,13 +91,14 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions, glint: boo
   const bar = shelfBar(doc);
   const back = shelfButton(doc, 'props', 'door', 'to_counter', () => actions.toCounter());
   back.classList.add('door-back');
+  const via = (art: [Kind, string], id: ActionId, act: () => void) => introducedButton(doc, counter, art, id, act, actions.introduce);
   bar.append(
-    shelfButton(doc, 'icons', 'book', 'open_grimoire', () => actions.openGrimoire()),
-    shelfButton(doc, 'icons', 'calendar', 'open_calendar', () => actions.openCalendar()),
-    shelfButton(doc, 'props', 'window_frame', 'open_window', () => actions.openWindow()),
+    via(['icons', 'book'], 'open_grimoire', () => actions.openGrimoire()),
+    via(['icons', 'calendar'], 'open_calendar', () => actions.openCalendar()),
+    via(['props', 'window_frame'], 'open_window', () => actions.openWindow()),
     jarButton(doc, actions, glint),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, (b) => actions.endSlot(b)),
+    endButton(doc, counter, (b) => actions.endSlot(b), actions.introduce),
     back,
   );
   return bar;

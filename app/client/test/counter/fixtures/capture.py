@@ -108,7 +108,8 @@ eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
 save('counter/fixtures/want/end_slot_preview', play(*eel[:-1]).get('end-slot-preview'))  # the salt in on Tuesday morning: ending lets the want go
-cart = (SLEEP_TEA, END, END, WILF, END, NEXT, END)  # Josiah let go on Tuesday morning: the bottles are still held
+# Josiah's Go on takes the bottles on Tuesday morning; the valerian still held makes a tea for the cart to take instead
+cart = (SLEEP_TEA, END, END, WILF, END, NEXT, FOR_SHELF, END)
 save('source/fixtures/cart_afternoon', play(*cart).get('state'))
 save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter_order'})).last)
 save('source/fixtures/tended_bed', play(*tea, ('source', {'sourcing': 'herb_bed'})).last)
@@ -247,3 +248,16 @@ assert s.do('serve', visit='lettice_dream', condition='guilt', remedy='ask_door'
 s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'lettice_coat')
 assert s.do('serve', visit='lettice_coat', condition='let_go', remedy='burn_with_her')[0] == 200
 save('grimoire/fixtures/lettice_named', s.get('grimoire'))  # the coat burns: her name first on Ebba's list, pinned
+
+
+# Introducing the shop: a save signed with the switch on (intro/fixtures/), at each early step.
+NAMED = ('name', {'name': 'Ysolde', 'gender': 'she', 'introduce': True})
+intro = lambda id: ('introduce', {'intro': id})
+s = play(NAMED)
+save('intro/fixtures/opening', s.get('state'))  # Bryony at the counter, the bar greyed
+save('intro/fixtures/calendar_tapped', s.do('introduce', intro='calendar')[1])  # the greyed calendar tapped early
+save('intro/fixtures/first_quiet', play(NAMED, SLEEP_TEA, FOR_HER, NEXT).get('state'))  # the first quiet moment: the wall's notes, lit
+to_night = (NAMED, SLEEP_TEA, FOR_HER, NEXT, intro('wall_notes'), intro('grimoire'), intro('slot_passes'), END, NEXT, intro('calendar'),
+            END, WILF, NEXT)
+save('intro/fixtures/waits', play(*to_night).get('state'))  # Wilf gone: the wait for the cart is offered, and pointed at
+save('intro/fixtures/josiah_traded', play(*to_night, END, ('trade', {'visit': 'josiah_cart'})).last)  # his exit line on the slip, a step waiting
