@@ -98,4 +98,4 @@ def test_once_the_last_years_are_paid_the_walk_day_shows_the_walk_and_nothing_af
     walking = schedule(replace(night, workings=((2, "keeping"),) * 8), w)  # the walk at day 3's dawn
     assert [(d.day, d.walk) for d in walking.certain] == [(2, False), (3, True), (4, False)]
     assert all(d.arrivals == () and d.expected == () for d in walking.certain[1:])
-    assert all(d.rumours == () and d.expected == () for d in walking.rumoured)
+    assert walking.rumoured and all(d.rumours == () and d.expected == () for d in walking.rumoured)

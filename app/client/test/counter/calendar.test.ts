@@ -70,3 +70,9 @@ assert.ok(walkWeek.slice(1).every((s) => s.goods.length === 0 && s.who.length ==
 const elements = (e: FakeElement): FakeElement[] => e.kids.filter((k): k is FakeElement => typeof k !== 'string');
 const walkDay = elements(elements(asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, walking)))[1]!)[1]!;
 assert.ok(walkDay.text.includes('You walk into the marsh.'), 'the walk is written on its day');
+const days = elements(elements(asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, walking)))[1]!);
+assert.ok(days.slice(2).every((d) => !d.text.includes('Nothing heard')), 'no rumoured square after the walk says Nothing heard');
+assert.ok(walkWeek.slice(2).every((s) => s.kind === 'certain'), 'the days after the walk are plain, not dashed rumour squares');
+const withEvent = { ...walking, certain: walking.certain.map((d) => ({ ...d, day: { ...d.day, events: [{ id: 'carter', name: 'The carter' }] } })) } as ScheduleView;
+assert.ok(weekOf(morning, options, withEvent).slice(1).every((s) => s.events.length === 0 && s.feast === null), 'no event or feast on the walk day or after it');
+assert.equal(weekOf(morning, options, withEvent)[0]?.events.length, 1, 'but today keeps its event');

@@ -246,7 +246,9 @@ rumour, and rumour is never presented as a promise. Ingredients are guaranteed f
 within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
 changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
 the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
-else comes; the days it takes are not held to what they showed before (design ruling on #394). The
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The page keeps that
+to the end: the walk's day and every day after carry no event, feast or deadline, and the days after are plain squares,
+never the dashed "Nothing heard", which would promise something might still be heard (design ruling on #402). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
