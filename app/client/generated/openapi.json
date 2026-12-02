@@ -1332,6 +1332,98 @@
           }
         }
       }
+    },
+    "/api/page-events": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Post Page Event",
+        "description": "Logs one report. An unknown kind or a field outside its limits is refused (422) and not logged; a field the\nschema does not name is dropped.",
+        "operationId": "post_page_event_api_page_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MinigameOpenEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MinigameCloseEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StepAddEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StepUndoEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RefusedEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RulesOpenEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PanelOpenEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DwellEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LeaveEvent"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ErrorEvent"
+                  }
+                ],
+                "title": "Event",
+                "discriminator": {
+                  "propertyName": "kind",
+                  "mapping": {
+                    "minigame_open": "#/components/schemas/MinigameOpenEvent",
+                    "minigame_close": "#/components/schemas/MinigameCloseEvent",
+                    "step_add": "#/components/schemas/StepAddEvent",
+                    "step_undo": "#/components/schemas/StepUndoEvent",
+                    "refused": "#/components/schemas/RefusedEvent",
+                    "rules_open": "#/components/schemas/RulesOpenEvent",
+                    "panel_open": "#/components/schemas/PanelOpenEvent",
+                    "dwell": "#/components/schemas/DwellEvent",
+                    "leave": "#/components/schemas/LeaveEvent",
+                    "error": "#/components/schemas/ErrorEvent"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2675,6 +2767,59 @@
         ],
         "title": "DueView"
       },
+      "DwellEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "dwell",
+            "title": "Kind"
+          },
+          "line": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Line"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "line",
+          "seconds"
+        ],
+        "title": "DwellEvent"
+      },
       "EndSlotPreviewView": {
         "properties": {
           "ahead": {
@@ -2849,6 +2994,58 @@
           "error"
         ],
         "title": "ErrorBody"
+      },
+      "ErrorEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "error",
+            "title": "Kind"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Message"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:/\\-]{0,120}$",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "message",
+          "source"
+        ],
+        "title": "ErrorEvent"
       },
       "FeatureView": {
         "properties": {
@@ -3463,6 +3660,76 @@
         "title": "KeptLabelView",
         "description": "The label the shopkeeper kept back when the blank labels were written in (State.kept_label)."
       },
+      "LeaveEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "leave",
+            "title": "Kind"
+          },
+          "screen": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Screen"
+          },
+          "minigame": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minigame"
+          },
+          "case": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "screen"
+        ],
+        "title": "LeaveEvent"
+      },
       "LedgerView": {
         "properties": {
           "visit": {
@@ -3682,6 +3949,117 @@
           "account"
         ],
         "title": "Me"
+      },
+      "MinigameCloseEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "minigame_close",
+            "title": "Kind"
+          },
+          "minigame": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Minigame"
+          },
+          "case": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Case"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "minigame",
+          "case",
+          "seconds"
+        ],
+        "title": "MinigameCloseEvent"
+      },
+      "MinigameOpenEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "minigame_open",
+            "title": "Kind"
+          },
+          "minigame": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Minigame"
+          },
+          "case": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Case"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "minigame",
+          "case"
+        ],
+        "title": "MinigameOpenEvent"
       },
       "NextVisitView": {
         "properties": {
@@ -3908,6 +4286,52 @@
         "title": "PageView",
         "description": "A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand."
       },
+      "PanelOpenEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "panel_open",
+            "title": "Kind"
+          },
+          "panel": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Panel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "panel"
+        ],
+        "title": "PanelOpenEvent"
+      },
       "PersonView": {
         "properties": {
           "id": {
@@ -4044,6 +4468,52 @@
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now."
+      },
+      "RefusedEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "refused",
+            "title": "Kind"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Target"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "target"
+        ],
+        "title": "RefusedEvent"
       },
       "ReleaseWorkView": {
         "properties": {
@@ -4234,6 +4704,52 @@
         ],
         "title": "RingView",
         "description": "A keeping in place, hanging on the back-room wall."
+      },
+      "RulesOpenEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "rules_open",
+            "title": "Kind"
+          },
+          "minigame": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Minigame"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "minigame"
+        ],
+        "title": "RulesOpenEvent"
       },
       "RumourDayView": {
         "properties": {
@@ -5049,6 +5565,98 @@
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."
+      },
+      "StepAddEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "step_add",
+            "title": "Kind"
+          },
+          "piece": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Piece"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "piece"
+        ],
+        "title": "StepAddEvent"
+      },
+      "StepUndoEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "step_undo",
+            "title": "Kind"
+          },
+          "piece": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Piece"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "piece"
+        ],
+        "title": "StepUndoEvent"
       },
       "StepView": {
         "properties": {

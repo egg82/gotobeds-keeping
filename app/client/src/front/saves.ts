@@ -16,6 +16,7 @@ export interface SavesHands {
 }
 
 export class SavesSheet extends FrontSheet {
+  trace() { return { screen: 'saves' }; }
   private list: SaveList;
   private line: string | null = null;
   private asking: number | null = null;

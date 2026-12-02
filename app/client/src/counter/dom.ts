@@ -1,4 +1,6 @@
 // Tiny element builder so the drawing modules read as structure.
+import { traceRefused } from '../telemetry';
+
 export type Child = Node | string;
 
 export function el<K extends keyof HTMLElementTagNameMap>(
@@ -19,6 +21,7 @@ export function refuse(button: HTMLElement): void {
   button.classList.remove('refused');
   void button.offsetWidth;
   button.classList.add('refused');
+  traceRefused(button);
 }
 
 /** A button the rules cannot honour now: it stays on screen, marked disabled, and answers a tap with a shake. */

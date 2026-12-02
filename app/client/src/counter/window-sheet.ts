@@ -17,6 +17,7 @@ export function viewScale(width: number, height: number): number {
 }
 
 export class WindowSheet implements PageState {
+  trace() { return { screen: 'window' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

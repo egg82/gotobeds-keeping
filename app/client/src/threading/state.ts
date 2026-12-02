@@ -8,6 +8,7 @@ import { uiOf, type Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { emptyRing, readingOf, type Ring } from './reading';
+import { traceStep } from '../telemetry';
 
 /** What tying off sends: a commission's owed threading, or renewing a slack ring on the wall. */
 export type Tie = { kind: 'thread'; visit: string } | { kind: 'renew'; ring: string };
@@ -36,6 +37,7 @@ export interface Work {
 export type { Done } from '../backroom/working';
 
 export class ThreadingState extends WorkingState {
+  trace() { return { screen: 'threading', case: this.work.table.id }; }
   private ring: Ring;
   private picked: string | null = null;
 
@@ -89,6 +91,7 @@ export class ThreadingState extends WorkingState {
         this.picked = null;
         break;
     }
+    traceStep(control, action.kind === 'lift' || action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
   }
 

@@ -10,6 +10,7 @@ import type { PageView } from '../../api';
 import type { Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
+import { traceLine } from '../../telemetry';
 
 const IDLE_LINE = 'No one is at the counter.';
 
@@ -44,6 +45,7 @@ export interface Parts {
 
 export function drawParts(doc: Document, counter: Counter | null, reading: Reading, hands: Hands): Parts {
   const item = reading.talk.items[reading.index];
+  traceLine(item?.line.id ?? null);
   const page = reading.page;
   const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;

@@ -10,8 +10,10 @@ import { applyScale, scaleFor } from '../counter/scale';
 import type { PageState, StateStack } from '../shell/stack';
 import { drawSpread } from './draw';
 import { sectionsOf, turned, type At, type Section } from './model';
+import { traceOpened } from '../telemetry';
 
 export class GrimoireSheet implements PageState {
+  trace() { return { screen: 'grimoire' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;
@@ -35,7 +37,12 @@ export class GrimoireSheet implements PageState {
     layer.append(sheet);
     const wide = (): boolean => layer.dataset['layout'] === 'wide';
     const draw = (): void => { sheet.lastElementChild?.replaceWith(drawSpread(doc, this.sections, this.at, wide(), { go })); };
-    const go = (at: At): void => { this.at = at; draw(); };
+    const go = (at: At): void => {
+      const section = this.sections[at.section];
+      if (at.section !== this.at.section && section !== undefined) traceOpened({ screen: `grimoire.${section.id}` });
+      this.at = at;
+      draw();
+    };
     this.onKey = (e) => {
       if (e.key === 'Escape') this.stack.pop();
       const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;

@@ -11,6 +11,7 @@ import { FrontSheet } from './sheet';
 import { DEVICE } from './text';
 
 export class DeviceSheet extends FrontSheet {
+  trace() { return { screen: 'device' }; }
   private face: CodeFace | null = null;
   private codeLine: string | null = null;
   private mine: SaveList | null = null;

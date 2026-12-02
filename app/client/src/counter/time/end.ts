@@ -21,6 +21,7 @@ function list(doc: Document, className: string, rows: string[], heading?: string
 export type Sit = { hours: number; preview: EndSlotPreviewView };
 
 export class EndSheet implements PageState {
+  trace() { return { screen: 'end_slot' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;

@@ -23,6 +23,7 @@ import { SettingsSheet } from './settings';
 import { setLaneType } from './sheet';
 
 export class TitleScreen implements PageState {
+  trace() { return { screen: 'front' }; }
   readonly covers = true;
   hearing(): Partial<Hearing> {
     return { place: 'outside', weather: null };
