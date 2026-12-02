@@ -1,0 +1,122 @@
+{
+ "seed": 1869616245573111711,
+ "build": "main-bc57918b",
+ "commands": [
+  {
+   "kind": "name",
+   "payload": {
+    "name": "Tester",
+    "gender": "she"
+   }
+  },
+  {
+   "kind": "serve",
+   "payload": {
+    "visit": "bryony_gran_tired",
+    "remedy": "sleep_tea",
+    "condition": "bryony_sleepless"
+   }
+  },
+  {
+   "kind": "make",
+   "payload": {
+    "recipe": "sleep_tea"
+   }
+  },
+  {
+   "kind": "next",
+   "payload": {}
+  },
+  {
+   "kind": "end_slot",
+   "payload": {}
+  },
+  {
+   "kind": "hand_over",
+   "payload": {
+    "visit": "bryony_gran_tired"
+   }
+  },
+  {
+   "kind": "end_slot",
+   "payload": {}
+  },
+  {
+   "kind": "trade",
+   "payload": {
+    "visit": "wilf_eels"
+   }
+  },
+  {
+   "kind": "next",
+   "payload": {}
+  },
+  {
+   "kind": "end_slot",
+   "payload": {}
+  },
+  {
+   "kind": "trade",
+   "payload": {
+    "visit": "josiah_cart"
+   }
+  },
+  {
+   "kind": "end_slot",
+   "payload": {}
+  },
+  {
+   "kind": "next",
+   "payload": {}
+  }
+ ],
+ "end": {
+  "day": 2,
+  "slot": "night",
+  "ledger": [],
+  "stock": [
+   [
+    "cold_eel",
+    1
+   ],
+   [
+    "salt",
+    1
+   ],
+   [
+    "sundew",
+    1
+   ]
+  ],
+  "results": [
+   [
+    "sleep_tea_label",
+    "seen"
+   ],
+   [
+    "bryony_gran_tired",
+    "bryony_sleep_tea"
+   ],
+   [
+    "bryony_back_for_tea",
+    "seen"
+   ],
+   [
+    "wilf_eels",
+    "traded"
+   ],
+   [
+    "salt_jar_empty",
+    "seen"
+   ],
+   [
+    "josiah_cart",
+    "traded"
+   ],
+   [
+    "wilf_eel_dare",
+    "seen"
+   ]
+  ]
+ }
+}
