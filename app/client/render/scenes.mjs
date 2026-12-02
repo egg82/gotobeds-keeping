@@ -1,6 +1,7 @@
 // A real-browser check of a scene line's picture at the counter: the pane fills the room behind the talk, which stays
 // on top and can be pressed; it draws what the line's fields name (the figures at their posts on the window, the step's
-// figures on its sill, the shop's front, a light over the counter, the lamp on the sill) and nothing for a line with no
+// figures on its sill, the shop's front, a light over the counter, the lamp on the sill), every figure whole inside it,
+// and nothing for a line with no
 // backdrop; and going on to a line with another picture redraws it. The page is the built bundle with its API stubbed in
 // the browser, from the captured day-7 walk with the first line's picture fields set per case, so it needs no server and
 // no bought art. Each rule is also run against the page with it broken, which the check must catch.
@@ -58,6 +59,10 @@ function drawn() {
     lane: (pane?.querySelectorAll('.lane .lane-art').length ?? 0) > 0,
     lamp: pane?.querySelector('.scene-lamp') !== null && pane !== null,
     goOnTop: go !== null && top !== null && go.contains(top),
+    inside: [...(pane?.querySelectorAll('.figure') ?? [])].every((f) => {
+      const b = f.getBoundingClientRect();
+      return b.left >= r.left - 1 && b.right <= r.right + 1;
+    }),
   };
 }
 
@@ -67,6 +72,7 @@ function broken(got, want, label) {
   if (want.pane === null) return out;
   if (!got.covers) out.push(`${label}: the picture does not fill the room`);
   if (!got.goOnTop) out.push(`${label}: the talk is under the picture`);
+  if (!got.inside) out.push(`${label}: a figure is cut off at the picture's edge`);
   if (got.figures !== want.figures) out.push(`${label}: ${got.figures} figures, wanted ${want.figures}`);
   if (got.step !== want.step) out.push(`${label}: ${got.step} figures on the step, wanted ${want.step}`);
   if (got.sill !== (want.pane === 'step')) out.push(`${label}: the step's sill is ${got.sill ? 'drawn' : 'missing'}`);
@@ -98,6 +104,7 @@ const PLANTS = {
   'picture hidden': '.counter-view { display: none !important; }',
   'talk under the picture': '.band-top > .talk { z-index: 1 !important; }',
   'step figures hidden': '.view .figure.at-step { display: none !important; }',
+  'near figure off the edge': '.counter > .scene-pane .view .figure:not(.at-step) { left: -40px !important; }',
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });

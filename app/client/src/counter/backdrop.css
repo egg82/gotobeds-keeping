@@ -9,8 +9,13 @@
   border: 0; border-image: none; }
 .counter > .scene-pane.none { display: none; }
 .counter:has(> .scene-pane:not(.none)) .band-top > .talk { z-index: 3; }
-/* The counter's own window keeps drifting under the picture, so the picture's fog holds still. */
+/* The counter's own window keeps drifting under the picture, so the picture's fog holds still. On a narrow screen the view
+   covers the width only (backdrop.ts, sceneScale), and its sky fades into the pane's dark above it. */
 .counter > .scene-pane .view .fog { animation: none; }
+.counter > .scene-pane .view .bd { mask-image: linear-gradient(to top, #000 calc(104px * var(--vk)), transparent calc(128px * var(--vk))); }
+/* A figure at the nearest post keeps her whole width inside the picture, nearer the road on the narrowest screens. */
+.counter > .scene-pane .view .figure:not(.at-step) {
+  left: max(calc(50% - (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px + var(--n) * 17 * var(--fs) * 1px), calc(9px * var(--fs))); }
 
 /* The counter's own picture is the room; its light is laid over it. */
 .scene-pane[data-backdrop="counter"][data-light="dawn"] { background: rgb(150 165 170 / .18); }

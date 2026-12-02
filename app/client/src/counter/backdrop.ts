@@ -11,7 +11,7 @@ import type { Counter } from './facts';
 import { hourOf, lightHour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawView } from './window';
-import { viewScale } from './window-sheet';
+import { BACKDROP, viewScale } from './window-sheet';
 import { laneFor } from '../front/geometry';
 import { drawLane } from '../front/lane';
 
@@ -40,11 +40,17 @@ export function drawBackdrop(doc: Document, counter: Counter, line: Picture | nu
   return pane;
 }
 
+/** The view's whole-number scale in a scene at the counter: the one that covers the pane's width, so the nearest post
+ * and any figure at it stay in view on a narrow screen, where covering the height would crop them off the sides. */
+export function sceneScale(width: number): number {
+  return Math.max(1, Math.ceil(width / BACKDROP));
+}
+
 /** What needs the pane's size, set once it is in the page: the view's whole-number scale, or the lane laid out to fill it. */
 export function fitBackdrop(pane: HTMLElement | null): void {
   if (pane === null) return;
   const w = pane.clientWidth, h = pane.clientHeight;
-  pane.style.setProperty('--vk', String(viewScale(w, h)));
+  pane.style.setProperty('--vk', String(pane.classList.contains('counter-view') ? sceneScale(w) : viewScale(w, h)));
   if (pane.dataset['backdrop'] !== 'front') return;
   const light = pane.dataset['light'] ?? '';
   const look = { lit: light !== 'dawn', heavyFog: light === 'dawn', doorFrame: 3 };

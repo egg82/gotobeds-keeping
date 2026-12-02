@@ -2174,7 +2174,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room. The page never draws
+  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room; on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a beat whose picture needs art
   the kit lacks has its best composition from what exists, or none, until a design ruling.
 - **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
