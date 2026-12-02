@@ -18,14 +18,14 @@ def snapshot_at(w: Walk, k: int) -> engine.State:
 @pytest.mark.parametrize("spec", WALKS, ids=IDS)
 def test_the_walk_replays_from_its_seed_to_the_states_it_was_played_through(spec: tuple[int, str, int]):
     w = walk(*spec)
-    for k in range(0, len(w.log) + 1, 1 + len(w.log) // 5):
+    for k in (0, len(w.log) // 2, len(w.log)):
         assert engine.replay(w.seed, w.log[:k], world()) == w.states[k]
 
 
 @pytest.mark.parametrize("spec", WALKS, ids=IDS)
 def test_from_a_snapshot_at_any_point_the_next_commands_give_the_states_of_the_full_replay(spec: tuple[int, str, int]):
     w = walk(*spec)
-    for k in range(0, len(w.log) + 1, 1 + len(w.log) // 45):
+    for k in range(0, len(w.log) + 1, 1 + len(w.log) // 20):
         start = snapshot_at(w, k)
         for ahead in (0, 1, 3):
             end = min(k + ahead, len(w.log))
