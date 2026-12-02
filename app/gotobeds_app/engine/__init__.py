@@ -259,7 +259,8 @@ from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
-from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe, owed
+from .counter.hand_over import owed
+from .counter.visits import TRADE_HOURS, counter, due_of, night_open, owe
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette

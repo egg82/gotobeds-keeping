@@ -57,7 +57,7 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from ..commands import HandOver, Serve, Trade
+from ..commands import Serve, Trade
 from ..day import Slot
 from ..errors import Refused
 from ..marsh.assessor import riders
@@ -264,23 +264,6 @@ def serve(state: State, world: World, command: Serve) -> State:
         after = concluded(after, world, visit, reply) if reply is not None else after
     stays = terms.asking(after, visit.id) is not None
     return replace(after, beat=behind(state, world)) if at_counter and not stays else after
-
-
-def owed(state: State, visit: str) -> Open | None:
-    """The commission for `visit` that owes a counter remedy, or None."""
-    return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
-
-
-def hand_over(state: State, world: World, command: HandOver) -> State:
-    entry = owed(state, command.visit)
-    if entry is None or entry.owes is None or entry.outcome is None:
-        raise Refused("not_owed")
-    after = take(state, ((entry.owes, 1),))
-    after = replace(_record(after, entry.visit, entry.outcome), ledger=tuple(o for o in state.ledger if o is not entry))
-    visit = visit_of(world, entry.visit)
-    if visit is None:
-        return after
-    return concluded(after, world, visit, visit.on_outcome[entry.outcome])
 
 
 def trade(state: State, world: World, command: Trade) -> State:
