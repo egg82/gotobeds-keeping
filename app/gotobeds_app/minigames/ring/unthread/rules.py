@@ -10,7 +10,10 @@ and no root does), else `lost`. Either is for good, whatever comes off after. Th
 - `spoiled` when any subject's fate goes otherwise (one to free is lost, or one to keep goes);
 - `open` otherwise.
 
-Places keep the numbers they had on the whole cord, so a reading names the same place however many charms are off.
+Only the charms in play (`Case.standing`) act. An inert charm stays on the cord and keeps its neighbours apart, as an
+empty place does in a threading, and a subject only inert charms name stays held, out of this releasing's reach. A charm
+gone earlier is off the cord. Places keep the numbers they had on the whole cord, so a reading names the same place
+however many charms are off.
 """
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -52,11 +55,17 @@ def start(case: Case) -> Plan:
     return Plan(())
 
 
-def _cord(case: Case, left: tuple[int, ...], charm: Callable[[str], Charm]
+HELD = SubjectReading("held", False, False)
+
+
+def _cord(case: Case, left: tuple[int, ...], charm: Callable[[str], Charm], live: frozenset[str], read: tuple[str, ...]
           ) -> tuple[tuple[int, ...], tuple[Act, ...], Mapping[str, SubjectReading]]:
-    """The reading of the places `left`, closed up, with places numbered as on the whole cord."""
-    quiet, acts, subjects = read_cord(charm, (s.id for s in case.subjects), tuple(case.charms[i].id for i in left))
-    return (tuple(left[i] for i in quiet), tuple(Act(left[a.by], left[a.on], a.subject, a.kind) for a in acts), subjects)
+    """The reading of the places `left`, closed up, with places numbered as on the whole cord: an inert charm reads as
+    an empty place, and the subjects not in `read` as held."""
+    ring = tuple(case.charms[i].id if case.charms[i].id in live else None for i in left)
+    quiet, acts, subjects = read_cord(charm, read, ring)
+    return (tuple(left[i] for i in quiet), tuple(Act(left[a.by], left[a.on], a.subject, a.kind) for a in acts),
+            {s.id: subjects.get(s.id, HELD) for s in case.subjects})
 
 
 def _settle(fates: dict[str, Fate], subjects: Mapping[str, SubjectReading]) -> None:
@@ -74,25 +83,33 @@ def _status(case: Case, fates: Mapping[str, Fate]) -> Status:
 def reading(case: Case, plan: Plan) -> Reading:
     """The reading of `plan` (module docstring): the case's `settled` subjects start freed, and every other fate is
     settled at the start and after each charm comes off, in the order taken."""
-    left = tuple(range(len(case.charms)))
+    left = tuple(i for i, c in enumerate(case.charms) if case.standing(c.id) != "gone")
     by_id = {c.id: c for c in case.charms}.__getitem__  # read_cord looks charms up thousands of times in a solve
+    live = frozenset(case.live)
+    named = [(case.charms[i].id in live, case.charms[i].names) for i in left if case.charms[i].names is not None]
+    out = {s for on, s in named if not on} - {s for on, s in named if on}
+    read = tuple(s.id for s in case.subjects if s.id not in out)
     fates: dict[str, Fate] = {s: "freed" for s in case.settled}
-    quiet, acts, subjects = _cord(case, left, by_id)
+    quiet, acts, subjects = _cord(case, left, by_id, live, read)
     _settle(fates, subjects)
     for charm in plan.taken:
         left = tuple(i for i in left if case.charms[i].id != charm)
-        quiet, acts, subjects = _cord(case, left, by_id)
+        quiet, acts, subjects = _cord(case, left, by_id, live, read)
         _settle(fates, subjects)
     return Reading(left, quiet, acts, subjects, fates, _status(case, fates))
 
 
 def take(case: Case, plan: Plan, charm: str) -> Plan:
-    """`plan` with `charm` pencilled off too. Refused: `unknown_charm`, `charm_gone` (already off), `settled` (the
-    reading is no longer open: released or spoiled), `out_of_hours` (`case.hours` charms are already off)."""
+    """`plan` with `charm` pencilled off too. Refused: `unknown_charm`, `charm_gone` (already off, tonight or by an
+    earlier releasing), `charm_inert` (not in play: another visit's), `settled` (the reading is no longer open: released
+    or spoiled), `out_of_hours` (`case.hours` charms are already off)."""
     if charm not in {c.id for c in case.charms}:
         raise Refused("unknown_charm")
-    if charm in plan.taken:
+    standing = case.standing(charm)
+    if charm in plan.taken or standing == "gone":
         raise Refused("charm_gone")
+    if standing == "inert":
+        raise Refused("charm_inert")
     if reading(case, plan).status != "open":
         raise Refused("settled")
     if len(plan.taken) >= case.hours:

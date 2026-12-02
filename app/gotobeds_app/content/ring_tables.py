@@ -70,7 +70,11 @@ def ring_tables_of(threadings: Mapping[str, ring.Case]) -> Mapping[str, RingTabl
 class UnthreadTable:
     id: str
     charms: tuple[RingCharm, ...]
-    """Round the cord in order, clockwise from the top: the keeping as it hangs."""
+    """Round the cord in order, clockwise from the top: the whole cord, gone charms included."""
+    gone: tuple[str, ...]
+    """The charms off the cord as it hangs: taken off by an earlier releasing, or their subject freed by one."""
+    inert: tuple[str, ...]
+    """The charms another visit's: on the cord, drawn dimmed, they can't come off and do nothing."""
     subjects: tuple[tuple[str, str], ...]
     frees: tuple[str, ...]
     """The subjects to free; every other subject must stay held."""
@@ -92,7 +96,9 @@ def _take_step(step: unthread.Step) -> RingStep:
 
 def unthread_table_of(case: unthread.Case) -> UnthreadTable:
     guide = case.guide
+    by = case.standings
     return UnthreadTable(case.id, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
+                         tuple(c for c, s in by.items() if s == "gone"), tuple(c for c, s in by.items() if s == "inert"),
                          tuple((s.id, s.name) for s in case.subjects), case.frees, case.settled, case.hours,
                          () if guide is None else tuple(_take_step(s) for s in guide.steps), () if guide is None else guide.walk)
 
