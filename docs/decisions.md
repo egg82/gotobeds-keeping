@@ -375,9 +375,13 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    day and whatever any patron's trust ("no patron's trust stops the work taking you"). It can only come before the
    ending day, since no working is done after it.
 2. **The shop**: the back room was never opened, so the save has no working.
-3. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
-   problem concluded meeting it. A regular's visit whose real-problem reply credits a patron counts as that patron's
-   (Gran's releasing is Bryony's), and a releasing counts by its case's outcome. A visit that never came asks nothing.
+3. **Everyone else is all right**: no keeping, calling back or forgetting, and each patron's fate met (ruling on #270:
+   not every real problem, since each of thirteen visits was then a single point of failure). A fate is what the
+   ending's scene shows: Bryony sleeps and tells Tom no herself, Lettice has said what she did, Kit has been asked what he
+   wants, Maud is cross with Abner about the gate. It is read from results, as `fates` on the ending's row (a `when` on
+   one beat for each visit that can meet it, any one of which counts), so a later visit makes up a missed one, and a
+   releasing counts by its case's outcome. Every patron has at least two such visits, which a test on the shipped content
+   holds.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
@@ -550,14 +554,18 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
-for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps (`bryony_tom_cough`
-standing `bryony_told`); Lettice has told the bar about the door (`lettice_dream` standing `lettice_confessed`); Kit has
-outgrown his coat and Wat asked him what he wants for Christmas (`wat_kit_grow` standing `kit_grows`); Maud made Abner
-rehang the gate (`abner_maud_changing` standing `maud_changing`). Then Cobb's April count of forty, Agnes growing in the
+for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
+visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
+Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
+(`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
+Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
+holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
+on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
+told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
+that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
-church door moving and Hob's milk turning. The rule leaves each of those results exactly one value, so each clause names
-it alone, and its test derives that value from the shipped visits: a result added later that also meets the real
-problem fails it. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
+church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
 the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
 name on the last line of Ebba's list, shown beside the scene. In the sleep version it is four in the morning at the
 counter and they can't tell whether what they feel is relief; in the light version they slept, and stand in the open
@@ -640,7 +648,7 @@ Where any visit counts, passing the floor means at least two routes that differ 
   failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
   to reach.
 - What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
-  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; nothing for The shop,
+  a patron's ending or a mix; every visit that can meet a patron's fate for Everyone else is all right; nothing for The shop,
   which is reached by leaving work undone.
 - **An ending nobody aims for is marked `exempt` on its row** (Spread thin and Into the marsh; design ruling on #271,
   2026-12-01). It is the price of what the player did, and a failure ending owes no second route, so the floor counts no
@@ -652,6 +660,11 @@ Where any visit counts, passing the floor means at least two routes that differ 
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
   follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
   content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
+- **Standing owner approval (2026-12-01): "Visits that come up if you missed the first time are okay, and help fill
+  in gaps."** A make-up visit that only comes when an earlier visit was missed needs no further owner approval, even if it
+  adds a visit the bible doesn't list, provided it re-offers the same real problem in the patron's voice, invents no new
+  secret or canon fact, and never comes back after an explicit decline. Bryony's second chance at Tom
+  (`bryony_tom_again`) is one.
 
 **Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
 of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
@@ -735,7 +748,7 @@ rulings on #94, 2026-12-01):
   (`abner_maud_changing`).
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
   shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
-  result). That last covers the hardest route, which has no keeping in it.
+  result, or `bryony_called_it_off_late`, after the second chance on day 46). That last covers the hardest route, which has no keeping in it.
 - Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
   or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).

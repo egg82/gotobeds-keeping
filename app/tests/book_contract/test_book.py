@@ -84,7 +84,8 @@ def test_no_ebba_entry_is_dated_after_the_day_she_walked_out(ons: list[str], lat
 def test_the_everyone_else_figure_moves_on_the_anniversary_of_the_day_she_walked_out() -> None:
     def ending(day: int) -> Data:
         return {"day": 5, "source": "draft", "endings": [{"id": "all_right", "kind": "everyone_else", "patrons": [],
-                                                           "figures": [{"who": "ebba", "day": day, "post": None}], "card": "c", "source": "draft"}]}
+                                                           "figures": [{"who": "ebba", "day": day, "post": None}], "card": "c", "fates": [],
+                                                           "source": "draft"}]}
     c = content(ledgered("03-05"))
     ninth = (calendar().first_day.replace(month=3, day=9) - calendar().first_day).days + 1
     assert check_book(replace(c, endings=endings_from_data(ending(ninth))), calendar()) == ()

@@ -16,7 +16,9 @@ _BARE: list[dict[str, Any]] = [
     {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "finished": ["c"], "unfinished": ["a"], "figures": [], "source": "draft"},
     {"id": "shop", "kind": "shop", "patrons": [], "figures": [], "source": "draft"},
     {"id": "thin", "kind": "spread_thin", "patrons": [], "figures": [], "source": "draft"},
-    {"id": "all_right", "kind": "everyone_else", "patrons": [], "figures": [], "source": "draft"},
+    {"id": "all_right", "kind": "everyone_else", "patrons": [], "figures": [], "source": "draft",
+     "fates": [{"patron": "a", "met": [{"beat": "a_ill", "is": ["cured", "let_out"]}]},
+               {"patron": "b", "met": [{"beat": "r_gran", "is": ["gran_free"]}]}]},
 ]
 ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [{**e, "card": "card"} for e in _BARE]}
 """Every ending carries the card `card`, which the world's content has as a scene; `BARE` is the same without it."""

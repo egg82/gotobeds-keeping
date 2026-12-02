@@ -4,7 +4,7 @@ the ending"; story bible, Story tab, "Endings"). Derived from the save, never st
 it is None before the content's ending day, and from that day the rule picks it, first that applies:
 
 1. The shop: the back room was never opened (no working on `State.workings`).
-2. Everyone else is all right: every real problem fixed with remedies and releases alone (`fixed.py`).
+2. Everyone else is all right: every patron's fate met with remedies and releases alone (`fixed.py`).
 3. Spread thin: no patron's way is finished.
 4. Otherwise the top patron is the most trusted of those whose way is finished (ties: the way finished first, then
    content order), and the second the most trusted of the other patrons (ties: content order). When the second's trust

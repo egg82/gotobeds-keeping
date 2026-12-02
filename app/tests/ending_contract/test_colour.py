@@ -44,16 +44,17 @@ def test_the_shop_has_more_customers_the_more_promises_were_kept():
     assert [shop(n) for n in (0, 4, 5, 9, 10, 30)] == ["few", "few", "some", "some", "many", "many"]
 
 
-def test_a_real_problem_met_by_a_releasing_counts_and_one_left_does_not():
+def test_a_fate_met_by_a_releasing_counts_and_one_left_does_not():
     base = on(workings=("releasing",), trust={"a": 4}, finished={"a": 1})
     def picked(*results: tuple[str, str]) -> str:
         reached = ending(replace(base, results=results), W)
         assert reached is not None
         return reached.id
-    assert picked(("a_ill", "let_out")) == "all_right", "the releasing's case outcome maps to its reply"
-    assert picked(("a_ill", "none")) == "a_own"
-    assert picked(("r_gran", "gran_free")) == "all_right", "a regular's visit credited to a patron counts"
-    assert picked(("r_gran", "none")) == "a_own"
-    assert picked(("r_cold", "none")) == "all_right", "a regular's own problem is not a patron's"
-    pinned = ending(replace(base, ledger=(Open("a_ill", 12),)), W)
+    gran = ("r_gran", "gran_free")
+    assert picked(("a_ill", "let_out"), gran) == "all_right", "the releasing's case outcome is the result a fate reads"
+    assert picked(("a_ill", "none"), gran) == "a_own"
+    assert picked(("a_ill", "cured"), gran) == "all_right", "a regular's visit credited to a patron counts"
+    assert picked(("a_ill", "cured"), ("r_gran", "none")) == "a_own"
+    assert picked(("a_ill", "cured"), gran, ("r_cold", "none")) == "all_right", "a regular's own problem is no patron's fate"
+    pinned = ending(replace(base, results=(gran,), ledger=(Open("a_ill", 12),)), W)
     assert pinned is not None and pinned.id == "a_own", "still pinned: not met"
