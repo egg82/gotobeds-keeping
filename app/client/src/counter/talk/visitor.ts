@@ -26,7 +26,7 @@ export interface Reading {
 export interface Hands {
   advance(): void;
   send: Send;
-  /** Opens the visit's diagnosis; `control` is the slot that was tapped, so a table that will not come can shake it. */
+  /** Opens the visit's diagnosis; `control` is "Look into it", so a table that will not come can shake it. */
   openCase(control: HTMLElement): void;
   /** Closes the account-book page, and the visit begins. */
   closePage(): void;
@@ -58,7 +58,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
       : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish),
-    work: drawWork(doc, shown, ready, hands.openCase),
+    work: drawWork(doc, shown, ready),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
         : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut), hands.openCase),

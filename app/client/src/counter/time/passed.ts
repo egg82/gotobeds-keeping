@@ -6,6 +6,7 @@ import { el } from '../dom';
 import { dayText } from '../facts';
 import { skyOf, skyText } from '../room/season';
 import { applyScale, scaleFor } from '../scale';
+import { actionButton, sheetOf } from '../../actions/vocabulary';
 
 /** The shop's line when the days have passed: one for a single day, one for more. Picked by how many days passed. */
 export const SHOP_LINES = {
@@ -48,10 +49,8 @@ export class PassedSheet implements PageState {
     pages.setAttribute('aria-label', 'Days gone by');
     const line = el(doc, 'p', 'shop-line passing', shopLine(this.passed, this.passing));
     line.style.setProperty('--i', String(this.passed.length));
-    const on = el(doc, 'button', 'obj', 'Go on');
-    on.type = 'button';
-    on.addEventListener('click', () => this.stack.pop());
-    layer.append(el(doc, 'div', 'sheet passed-sheet', pages, line, el(doc, 'div', 'wait-foot', on)));
+    const on = actionButton(doc, 'close', {}, 'obj', () => this.stack.pop());
+    layer.append(sheetOf(el(doc, 'div', 'sheet passed-sheet', pages, line, el(doc, 'div', 'wait-foot', on))));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     on.focus();
