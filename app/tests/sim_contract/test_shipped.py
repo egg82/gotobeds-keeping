@@ -129,7 +129,7 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
         world = lib.world()
         ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
         reach = Reach()
-        reach.add(Run(1, "p", 2, ended, (), (), Readout(), 0))
+        reach.add(Run(1, "p", 2, ended, (), (), Readout(minutes=750.0), 0))
         policy = next(p for p in load_policies() if p.name == "aims_one")
         return [Measured(policy, "nine_nights", reach, ())]
 
@@ -140,4 +140,5 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "ending=honest_prices target=- measured=0.0" in out and "ending=into_the_marsh target=- measured=0.0" in out
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
+    assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 band=10-14 runs=1" in out
     assert "event=sim.done seeds=1 floor=false reach=true violations=0" in out

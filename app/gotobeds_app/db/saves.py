@@ -33,6 +33,15 @@ class CommandRecord:
 
 
 @dataclass(frozen=True)
+class TimedCommand:
+    position: int
+    kind: str
+    payload: Json
+    committed_at: datetime | None
+    """None for a row written before the column: its time is unknown, never guessed."""
+
+
+@dataclass(frozen=True)
 class SnapshotRecord:
     position: int
     state: Json
@@ -113,7 +122,7 @@ def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], no
     made under other rules, in the same statement as the count."""
     total = held.commands + len(commands)
     conn.execute(insert(save_commands), [{"save_id": held.id, "position": held.commands + i, "kind": c.kind,
-                                          "payload": c.payload} for i, c in enumerate(commands)])
+                                          "payload": c.payload, "committed_at": now} for i, c in enumerate(commands)])
     counted = update(saves).where(saves.c.id == held.id).values(commands=total, updated_at=now, release=release)
     if snapshot is not None:
         new = upsert(save_snapshots).values(save_id=held.id, position=total, rules=snapshot[0], state=snapshot[1])
@@ -123,6 +132,31 @@ def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], no
             where=or_(save_snapshots.c.position < new.excluded.position, save_snapshots.c.rules != new.excluded.rules))
         counted = counted.add_cte(new.cte("snapshot"))
     return _record(conn.execute(counted.returning(*saves.c)).one())
+
+
+def last_committed(conn: Connection, save_id: int, commands: int) -> datetime | None:
+    """When the save's last command was committed: None when it has none or it predates the column."""
+    if commands < 1:
+        return None
+    return conn.execute(select(save_commands.c.committed_at).where(save_commands.c.save_id == save_id,
+                                                                    save_commands.c.position == commands - 1)).scalar_one_or_none()
+
+
+def timed_log(conn: Connection, save_id: int) -> tuple[SaveRecord, list[TimedCommand]] | None:
+    """One save of any account and its whole log with each command's commit time, for measuring play; None when there is
+    no such save."""
+    head = conn.execute(select(*saves.c).where(saves.c.id == save_id)).one_or_none()
+    if head is None:
+        return None
+    found = conn.execute(select(save_commands).where(save_commands.c.save_id == save_id).order_by(save_commands.c.position))
+    return _record(head), [TimedCommand(r.position, r.kind, dict(r.payload), r.committed_at) for r in found]
+
+
+def timed_ids(conn: Connection) -> list[int]:
+    """Every save with at least one command whose commit time is known, in id order."""
+    found = conn.execute(select(save_commands.c.save_id).where(save_commands.c.committed_at.is_not(None))
+                         .group_by(save_commands.c.save_id).order_by(save_commands.c.save_id))
+    return [int(i) for i in found.scalars()]
 
 
 def delete_save(conn: Connection, account_id: int, save_id: int) -> bool:

@@ -79,7 +79,9 @@ piece and the fog and light from them, and the turning pages name the season.
 
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
-failure.
+failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
+or trimming. It prices every command by its kind, and each price is set from real play, from the time each command
+was committed, never guessed once play has measured it (owner, on #308).
 
 - **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
 

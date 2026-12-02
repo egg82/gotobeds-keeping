@@ -173,6 +173,15 @@ every name, the check to run before pushing content with a new `when`. What runs
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
 
+Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
+`app/gotobeds_app/sim/readout.py`), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
+measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
+a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. The prices are meant
+to come from real play ("Play time", below); until then each keeps what the readout charged before it priced by
+command, and a kind it never charged is 0. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
+beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`: a readout, never a
+failure.
+
 ## Replay cost
 
 Every request rebuilds the save's state by replay, from the snapshot its last command left (`decisions.md`, "The game
@@ -207,6 +216,18 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
+## Play time
+
+How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
+(`committed_at`), and `tools/play_minutes.py` turns one or more saves into minutes per command, by the kinds the
+simulator's readout prices (it replays each log through the readout's `beat_kind`). The gap before a command is
+charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away from the game and
+is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
+beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
+it, so the simulator's prices ("Simulator") can be set from the owner's and testers' play. From `app/`:
+`PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test reads saves the
+running API stored (`app/tests/tools/fixtures/capture_minutes.py` captures it).
+
 ## Rules from day one
 
 - **Postgres 18 from the first table**, C collation. SQL lives only in `db/`, through SQLAlchemy Core into typed
@@ -223,7 +244,9 @@ overstates the database's share, so these are upper bounds.
 - **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
-  writer enforces.
+  writer enforces. Each committed command writes `save.command`: the save, its position, its kind and the seconds since
+  the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
+  the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
 
 ## Shared machines
 

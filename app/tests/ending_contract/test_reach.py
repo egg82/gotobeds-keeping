@@ -76,3 +76,11 @@ def test_only_the_row_aimed_at_carries_its_target_and_the_light_version_its_own_
     lit = world({**_first(reach=15), "light_reach": 10})
     assert {e: t for e, t, _ in reach.rows(lit, first, True)}["light"] == 10
     assert {e: t for e, t, _ in reach.rows(lit, first, False)}["light"] is None
+
+
+def test_the_hours_readout_is_the_least_mean_and_most_of_the_runs_estimated_minutes():
+    assert Reach().hours() is None
+    reach = Reach()
+    for minutes in (540.0, 600.0, 900.0):
+        reach.add(replace(_run(None), readout=Readout(minutes=minutes)))
+    assert reach.hours() == (9.0, 11.3, 15.0)

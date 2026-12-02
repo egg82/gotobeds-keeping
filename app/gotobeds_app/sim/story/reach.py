@@ -18,9 +18,12 @@ class Reach:
     runs: int = 0
     endings: Counter[str] = field(default_factory=Counter[str])
     light: int = 0
+    minutes: list[float] = field(default_factory=list[float])
+    """Each run's estimated minutes (`readout.py`), for the hours readout."""
 
     def add(self, run: Run) -> None:
         self.runs += 1
+        self.minutes.append(run.readout.minutes)
         reached = run.state.ending
         if reached is not None:
             self.endings[reached.id] += 1
@@ -34,6 +37,13 @@ class Reach:
             return []
         out = [(e.id, e.reach if e.id == aim else None, self._share(self.endings[e.id])) for e in endings.endings]
         return [*out, (LIGHT, endings.light_reach if light else None, self._share(self.light))]
+
+    def hours(self) -> tuple[float, float, float] | None:
+        """(least, mean, most) estimated hours a run, or None with no runs."""
+        if not self.minutes:
+            return None
+        return (round(min(self.minutes) / 60, 1), round(sum(self.minutes) / len(self.minutes) / 60, 1),
+                round(max(self.minutes) / 60, 1))
 
     def _share(self, n: int) -> float:
         return round(100 * n / self.runs, 1)
