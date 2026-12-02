@@ -6,7 +6,7 @@ import '../counter/counter.css';
 import { postCommand, type CaseView, type CounterView, type Outcome } from '../api';
 import { refuse } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
-import type { PageState, StateStack } from '../shell/stack';
+import type { Hearing, PageState, StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Script } from './guide/engine';
@@ -28,6 +28,9 @@ export interface Work {
 
 export class DiagnosisState implements PageState {
   readonly covers = true;
+  hearing(): Partial<Hearing> {
+    return { place: 'shop' };
+  }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;

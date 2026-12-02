@@ -25,8 +25,9 @@ export const DEVICE = {
 } as const;
 
 export const SETTINGS = {
-  heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion',
+  heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion', sound: 'Sound', volume: 'Volume',
   normal: 'Normal', large: 'Large', larger: 'Larger', pixel: 'Pixel', plain: 'Plain', on: 'On', off: 'Off',
+  quiet: 'Quiet', medium: 'Medium', loud: 'Loud',
 } as const;
 
 /** The live sample in settings: a real line from the counter, so a size is judged on what is read in play. */
@@ -36,6 +37,9 @@ export const CREDITS: readonly (readonly [string, string])[] = [
   ['Art', 'Time Fantasy, by finalbossblues'],
   ['Lettering', 'Pixelify Keeping, after Pixelify Sans by Stefie Justprince'],
   ['Plain letters', 'Atkinson Hyperlegible, by the Braille Institute'],
+  ['Music', 'Cozy Medieval Folk, by Cheryl McC'],
+  ['Music outside', 'Town & Village, by Joel Steudler'],
+  ['Sounds', 'Sonniss GDC bundles, and freesound.org (CC0)'],
 ];
 
 export const number = (n: number): string => `No. ${n}`;

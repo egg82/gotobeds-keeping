@@ -1,0 +1,56 @@
+// Wires the mixer to the page: the stack's hearing (the place and the day's weather), the Settings prefs, the first
+// gesture (browsers keep audio locked until one) and the tab being hidden. Sound is presentation only: nothing here
+// reads or sends game state, and nothing waits on it.
+import { currentPrefs, PREFS_EVENT, type Prefs } from '../shell/prefs';
+import type { Hearing, StateStack } from '../shell/stack';
+import { fetchBytes, Mixer, type FetchBytes } from './engine';
+import { crossing, levels, THRESHOLD, VOLUME_DB } from './mix';
+
+export interface SoundPorts {
+  context(): AudioContext;
+  fetcher: FetchBytes;
+  prefs(): Prefs;
+}
+
+const BROWSER: SoundPorts = { context: () => new AudioContext(), fetcher: fetchBytes, prefs: currentPrefs };
+
+export function startSound(doc: Document, stack: StateStack, ports: SoundPorts = BROWSER): void {
+  let ctx: AudioContext | null = null;
+  let mixer: Mixer | null = null;
+  let hearing: Hearing = stack.hearing();
+  let prefs = ports.prefs();
+
+  const apply = (): void => {
+    if (ctx === null || mixer === null) return;
+    if (prefs.sound === 'off' || doc.hidden) {
+      void ctx.suspend();
+      return;
+    }
+    void ctx.resume();
+    mixer.volume(VOLUME_DB[prefs.volume]);
+    mixer.set(levels(hearing));
+  };
+
+  // Called inside a gesture's handler, the only place a browser lets an AudioContext start.
+  const unlock = (): void => {
+    if (mixer !== null || prefs.sound === 'off') return;
+    ctx = ports.context();
+    mixer = new Mixer(ctx, ports.fetcher);
+    apply();
+  };
+
+  doc.addEventListener('pointerdown', unlock, { capture: true });
+  doc.addEventListener('keydown', unlock, { capture: true });
+  doc.addEventListener(PREFS_EVENT, () => {
+    prefs = ports.prefs();
+    unlock(); // turning sound on in Settings is itself a gesture
+    apply();
+  });
+  doc.addEventListener('visibilitychange', apply);
+  stack.onHearing((next) => {
+    const shot = crossing(hearing.place, next.place);
+    hearing = next;
+    apply();
+    if (shot !== null && mixer !== null && prefs.sound === 'on') void mixer.play(shot, THRESHOLD.db);
+  });
+}

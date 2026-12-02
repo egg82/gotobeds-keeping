@@ -1,0 +1,142 @@
+// The page's sound through Web Audio: one master gain (the Settings volume) and a gain per loop over buffers fetched
+// from the assets volume the first time each is wanted. Buffers, not media elements, because the music's full and
+// thinned mixes must stay sample-locked to fade across, and a buffer loops without a gap. Each loop plays the region
+// the cut set's manifest names (tools/assets/audio.py says why the files are padded). Without the volume a fetch
+// fails and that loop stays silent, as a missing sprite leaves an empty box.
+import { FADE_S, gainOf, LOOPS, type Loop, type OneShot } from './mix';
+
+export type FetchBytes = (url: string) => Promise<ArrayBuffer | null>;
+
+const MANIFEST = '/assets/manifest.json';
+
+/** The cut set's file for a sound id ("music/shop"). */
+export function soundUrl(id: string): string {
+  return `/assets/${id}.mp3`;
+}
+
+/** Where in a loop of `duration` to start at `now`, so every loop of one length plays in step from the mixer's start. */
+export function offsetFor(now: number, epoch: number, duration: number): number {
+  return duration > 0 ? (now - epoch) % duration : 0;
+}
+
+/** Where each file's loop lies, in seconds; a file the manifest gives no loop loops whole. */
+export type LoopPoints = Map<string, { start: number; length: number }>;
+
+/** The loop points from the cut set's manifest (`files[].loop`); empty when it cannot be read. */
+export function loopPoints(manifest: unknown): LoopPoints {
+  const out: LoopPoints = new Map();
+  const files = (manifest as { files?: unknown } | null)?.files;
+  if (!Array.isArray(files)) return out;
+  for (const f of files as { path?: unknown; loop?: { start_s?: unknown; length_s?: unknown } }[]) {
+    const start = f.loop?.start_s, length = f.loop?.length_s;
+    if (typeof f.path === 'string' && typeof start === 'number' && typeof length === 'number' && length > 0) out.set(f.path, { start, length });
+  }
+  return out;
+}
+
+export async function fetchBytes(url: string): Promise<ArrayBuffer | null> {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null; // offline or no volume: silent
+  }
+}
+
+function ramp(param: AudioParam, value: number, now: number, seconds: number, from?: number): void {
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(from ?? param.value, now);
+  param.linearRampToValueAtTime(value, now + seconds);
+}
+
+export class Mixer {
+  private readonly master: GainNode;
+  private readonly epoch: number;
+  private readonly gains = new Map<Loop, GainNode>();
+  private readonly targets = new Map<Loop, number>();
+  private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
+  private readonly started = new Set<Loop>();
+  private readonly points: Promise<LoopPoints>;
+
+  constructor(private readonly ctx: AudioContext, private readonly fetcher: FetchBytes = fetchBytes) {
+    this.master = ctx.createGain();
+    this.master.connect(ctx.destination);
+    this.epoch = ctx.currentTime;
+    this.points = fetcher(MANIFEST).then((bytes) => {
+      try {
+        return loopPoints(bytes === null ? null : JSON.parse(new TextDecoder().decode(bytes)));
+      } catch {
+        return loopPoints(null);
+      }
+    });
+    for (const loop of LOOPS) {
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(this.master);
+      this.gains.set(loop, gain);
+    }
+  }
+
+  volume(db: number): void {
+    ramp(this.master.gain, gainOf(db), this.ctx.currentTime, 0.2);
+  }
+
+  /** Fades every loop to its level (null is silent); a loop heard for the first time is fetched and started. */
+  set(levels: Record<Loop, number | null>): void {
+    const now = this.ctx.currentTime;
+    for (const loop of LOOPS) {
+      const value = gainOf(levels[loop]);
+      this.targets.set(loop, value);
+      ramp(this.gains.get(loop)!.gain, value, now, FADE_S);
+      if (value > 0 && !this.started.has(loop)) {
+        this.started.add(loop);
+        void this.start(loop);
+      }
+    }
+  }
+
+  /** Plays a sound once over whatever is playing. */
+  async play(sound: OneShot, db: number): Promise<void> {
+    const buffer = await this.load(sound);
+    if (buffer === null) return;
+    const gain = this.ctx.createGain();
+    gain.gain.value = gainOf(db);
+    gain.connect(this.master);
+    const source = this.ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(gain);
+    source.start();
+  }
+
+  private async start(loop: Loop): Promise<void> {
+    const [buffer, points] = await Promise.all([this.load(loop), this.points]);
+    if (buffer === null) return;
+    const region = points.get(`${loop}.mp3`) ?? { start: 0, length: buffer.duration };
+    const gain = this.gains.get(loop)!;
+    const now = this.ctx.currentTime;
+    ramp(gain.gain, this.targets.get(loop) ?? 0, now, FADE_S, 0); // it arrived late: fade in from silence, never jump
+    const source = this.ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = region.start;
+    source.loopEnd = region.start + region.length;
+    source.connect(gain);
+    source.start(now, region.start + offsetFor(now, this.epoch, region.length));
+  }
+
+  private load(id: string): Promise<AudioBuffer | null> {
+    let found = this.buffers.get(id);
+    if (found === undefined) {
+      found = this.fetcher(soundUrl(id)).then(async (bytes) => {
+        if (bytes === null) return null;
+        try {
+          return await this.ctx.decodeAudioData(bytes);
+        } catch {
+          return null; // not audio (an error page): silent
+        }
+      });
+      this.buffers.set(id, found);
+    }
+    return found;
+  }
+}

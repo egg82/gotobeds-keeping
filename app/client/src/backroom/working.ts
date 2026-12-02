@@ -8,7 +8,7 @@ import '../counter/talk/talk.css';
 import { postCommand, type Outcome } from '../api';
 import { refuse } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
-import type { PageState, StateStack } from '../shell/stack';
+import type { Hearing, PageState, StateStack } from '../shell/stack';
 
 /** The server's answer to the commit (played or stale), or null when the player left without committing. */
 export type Done = (outcome: Outcome | null) => void;
@@ -24,6 +24,9 @@ export interface Leave {
 
 export abstract class WorkingState implements PageState {
   readonly covers = true;
+  hearing(): Partial<Hearing> {
+    return { place: 'back' };
+  }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
