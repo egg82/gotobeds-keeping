@@ -24,7 +24,7 @@ from gotobeds_app.sim.main import target_day
 from gotobeds_app.sim.run import play
 from replay_cost import Api
 
-RUNS = ((1, "obliging"), (5, "random"))
+RUNS = ((1, "obliging"), (12, "random"))
 """The obliging run plays every night working, a trade and waits; the random one also closes a terms asking."""
 OUT = Path(__file__).with_name("minutes_gaps.json")
 

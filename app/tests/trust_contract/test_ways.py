@@ -94,7 +94,7 @@ def test_letting_her_ask_for_gran_closes_it_however_close_she_is() -> None:
 
 def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
     lib = library()
-    run = play(lib, 3, "diligent", target_day(lib))
+    run = play(lib, 1, "diligent", target_day(lib))
     w = lib.world()
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
