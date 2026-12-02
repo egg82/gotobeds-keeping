@@ -11,7 +11,7 @@ from gotobeds_app.sim.landing import check_landing
 from gotobeds_app.sim.night import attempt_thread
 from gotobeds_app.sim.previews import check_end_slot, check_wait
 from tests.back_room_contract.build import RING_DUE_DAY
-from tests.rings_contract.build import RING, hung_and_clear, night_of, world
+from tests.rings_contract.build import hung_and_clear, night_of, world
 
 LAST = RING_DUE_DAY + SLACK_DAYS - 1
 
