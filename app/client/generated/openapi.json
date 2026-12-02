@@ -2247,6 +2247,21 @@
             "type": "boolean",
             "title": "Takes Last Years"
           },
+          "years_after_next": {
+            "type": "integer",
+            "title": "Years After Next"
+          },
+          "room_after_next": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room After Next"
+          },
           "mornings_slept": {
             "type": "integer",
             "title": "Mornings Slept"
@@ -2291,6 +2306,8 @@
           "next_keeping_years",
           "years_limit",
           "takes_last_years",
+          "years_after_next",
+          "room_after_next",
           "mornings_slept",
           "sleep_band",
           "memories_spent",

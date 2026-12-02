@@ -68,7 +68,7 @@
       {
        "id": "spirits",
        "name": "Spirits",
-       "icon": null
+       "icon": "spirits"
       }
      ],
      "wanted_by": []
@@ -112,7 +112,7 @@
       {
        "id": "sundew",
        "name": "Sundew",
-       "icon": null
+       "icon": "sundew"
       }
      ],
      "wanted_by": []

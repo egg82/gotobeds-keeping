@@ -734,6 +734,10 @@ export interface components {
             years_limit: number;
             /** Takes Last Years */
             takes_last_years: boolean;
+            /** Years After Next */
+            years_after_next: number;
+            /** Room After Next */
+            room_after_next: number | null;
             /** Mornings Slept */
             mornings_slept: number;
             /** Sleep Band */
