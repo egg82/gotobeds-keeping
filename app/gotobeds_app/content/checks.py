@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import BANDS, FAR_POST, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
+from .riding.checks import check_riding
 from .when_checks import conditions
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
@@ -184,6 +185,7 @@ def _placement(content: Content) -> Iterator[Problem]:
     for i, d in enumerate(content.days.played):
         placed += [(f"days.played[{i}].{slot.value}[{j}]", b) for slot, ids in d.beats.items() for j, b in enumerate(ids)]
     placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
+    placed += [(f"days.riding[{i}].scene", r.scene) for i, r in enumerate(content.days.riding)]
     if content.book.opening is not None:
         placed.append(("book.opening.scene", content.book.opening.scene))
     if content.assessor is not None:
@@ -292,7 +294,7 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, shelves, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
-            *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))
+            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))

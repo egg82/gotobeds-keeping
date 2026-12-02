@@ -2,7 +2,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import World, keepings_paid, when_of
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
@@ -83,10 +83,10 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 
 def test_what_cannot_be_checked_yet_is_named():
-    """The Assessor's ride-along scenes, the reports of Ebba's post and the beats waiting on an ending go unchecked, named
+    """The Assessor's ride-along scenes, the reports of Ebba's post, the regulars' riding signs and the beats waiting on an ending go unchecked, named
     once a branch check that meets them runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the forager's price as paid
     (`sim/deadlines.py`), named on import."""
-    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, ENDING_UNSTEERED, CALLING_WANTS}
+    assert set(NOT_CHECKED) <= {ASSESSOR_UNSTEERED, FIGURE_UNSTEERED, ENDING_UNSTEERED, RIDING_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 

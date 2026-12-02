@@ -14,7 +14,8 @@ The spread is the keepings in place: the rings on the wall (`State.wall`), hung 
 grows with each ring hung and shrinks when one ends, released, lapsed or let go.
 
 Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS`, `STUCK_BANDS`, and `NAMES_BANDS` for
-how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it)."""
+how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it), and
+`POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on."""
 
 from dataclasses import dataclass
 
@@ -31,7 +32,10 @@ STUCK_BANDS = ("moving", "one", "two", "three", "four")
 """Weeks stuck as a band: `"moving"` when the latest reading moved, then one per week, `"four"` for four or more."""
 NAMES_BANDS = ("none", "one", "two", "three", "four")
 """Names written on Ebba's list, one band per count; a patron's name is written once, so four is every patron's."""
-HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "names": NAMES_BANDS}
+POST_BANDS = ("far", "near", "step")
+"""Where Ebba stands by the workings: at the far post she starts at, partway up the causeway, or at the back step."""
+HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "names": NAMES_BANDS,
+              "post": POST_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
 
@@ -136,4 +140,8 @@ def hold_band(state: State, world: World, reading: str) -> str:
     """The band `reading` (a key of `HOLD_BANDS`) stands in."""
     if reading == "names":
         return NAMES_BANDS[min(len(list_names(state, world)), len(NAMES_BANDS) - 1)]
+    if reading == "post":
+        from .figure import BACK_STEP, FAR_POST, post_on  # figure reads the ending, which reads `when`s, which read this
+        at = post_on(state, state.day)
+        return POST_BANDS[0] if at == FAR_POST else POST_BANDS[2] if at == BACK_STEP else POST_BANDS[1]
     return spread_band(state) if reading == "spread" else stuck_band(state, world)

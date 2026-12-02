@@ -5,7 +5,7 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import SCENE_STEPS, Days, Pick, PlayedDay, Reply, Scene, Term, Unplaced, Visit, When
+from .model import SCENE_STEPS, Days, Pick, PlayedDay, Reply, Riding, Scene, Term, Unplaced, Visit, When
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -208,9 +208,14 @@ def _unplaced(data: Any, where: str) -> Unplaced:
     return Unplaced(text(o["beat"], at(where, "beat")), count(o["week"], at(where, "week")), source(o, where))
 
 
+def _riding(data: Any, where: str) -> Riding:
+    o = obj(data, where, ("scene",), ("villager",))
+    return Riding(text(o["scene"], at(where, "scene")), text(o["villager"], at(where, "villager")) if "villager" in o else None)
+
+
 @faults_as(ContentFormatError)
 def days_from_data(data: Any, where: str = "") -> Days:
-    o = obj(data, where, ("played", "unplaced"))
+    o = obj(data, where, ("played", "unplaced"), ("riding",))
     pw, uw = at(where, "played"), at(where, "unplaced")
     played: tuple[PlayedDay, ...] = ()
     for i, d in enumerate(listed(o["played"], pw)):
@@ -218,4 +223,5 @@ def days_from_data(data: Any, where: str = "") -> Days:
     for i in range(1, len(played)):
         if played[i].day <= played[i - 1].day:
             raise Fault(f"{pw}[{i}].day", "bad_value")
-    return Days(played, tuple(_unplaced(u, f"{uw}[{i}]") for i, u in enumerate(listed(o["unplaced"], uw))))
+    riding = tuple(_riding(r, f"{at(where, 'riding')}[{i}]") for i, r in enumerate(listed(o.get("riding", []), at(where, "riding"))))
+    return Days(played, tuple(_unplaced(u, f"{uw}[{i}]") for i, u in enumerate(listed(o["unplaced"], uw))), riding)
