@@ -994,8 +994,10 @@ regular's visit; "their first visit after" is the first such day on which the `w
   stay sweet never hears it sour.
 - **The back door** is `hold` `post`, a reading of where Ebba stands by the workings (`far`, `near`, `step`;
   `marsh/hold.py`, `POST_BANDS`). Bryony, Hob and Amos each come in by the front on their first visit after she is at
-  the step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`); Bryony's waits on her report that
-  she will not cross the yard (`ebba_post_0`), so a wary Bryony, who gives no gossip, says nothing. Nan, who is the
+  the step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`); Bryony
+  avoids the back door exactly once, in her report that she will not cross the yard (`ebba_post_0`) or, when she is
+  wary and so gives no gossip, in her line: the line needs her wary and the report unmet, and the report needs the
+  line unmet, so no save hears both and a save that reaches a day of hers at the step hears one. Nan, who is the
   fourth regular who could, is left out: three are enough to read as a village keeping off the back step.
 - **Nothing moves to the front step.** The page draws no basket or pail at any step; Bryony's basket and Wilf's pail
   exist only in the shop's lines, so the signs are lines only.

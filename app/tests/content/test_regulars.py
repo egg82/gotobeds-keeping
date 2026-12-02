@@ -80,17 +80,26 @@ def test_a_later_name_does_not_bring_the_milk_again() -> None:
 
 
 def test_each_regular_comes_by_the_front_on_their_first_visit_once_ebba_is_at_the_step() -> None:
-    posted = (("ebba_post_0", "seen"),)
-    for day, scene, results in ((120, "bryony_comes_by_front", posted), (215, "hob_comes_by_front", ()),
-                                (215, "amos_comes_by_front", ())):
-        assert _after(day, scene, workings=AT_STEP, results=results) == scene, scene
-        assert _after(day, scene, workings=AT_STEP[1:], results=results) != scene, f"{scene}: one post short"
-        again = (*results, (scene, "seen"))
-        assert _after(day, scene, workings=AT_STEP, results=again) != scene, f"{scene}: once"
+    wary = (("bryony", -1),)
+    for day, scene, extra in ((120, "bryony_comes_by_front", {"trust": wary}), (215, "hob_comes_by_front", {}),
+                              (215, "amos_comes_by_front", {})):
+        assert _after(day, scene, workings=AT_STEP, **extra) == scene, scene
+        assert _after(day, scene, workings=AT_STEP[1:], **extra) != scene, f"{scene}: one post short"
+        again = ((scene, "seen"),)
+        assert _after(day, scene, workings=AT_STEP, results=again, **extra) != scene, f"{scene}: once"
 
 
-def test_bryony_says_it_only_after_her_report_that_she_will_not_cross_the_yard() -> None:
-    assert _after(120, "bryony_comes_by_front", workings=AT_STEP) != "bryony_comes_by_front"
+def test_bryony_avoids_the_back_door_once_either_in_her_report_or_in_her_line() -> None:
+    wary, even = (("bryony", -1),), (("bryony", 0),)
+    front, report = "bryony_comes_by_front", "ebba_post_0"
+    assert _after(120, front, workings=AT_STEP, trust=wary) == front, "a wary Bryony says it"
+    assert _after(120, report, workings=AT_STEP, trust=wary) != report, "and gives no report"
+    assert _after(120, front, workings=AT_STEP, trust=even) != front, "a Bryony who reports does not say it"
+    assert _after(120, report, workings=AT_STEP, trust=even) == report
+    told = ((front, "seen"),)
+    assert _after(120, report, workings=AT_STEP, trust=even, results=told) != report, "the report gives way to the line"
+    reported = ((report, "seen"),)
+    assert _after(120, front, workings=AT_STEP, trust=wary, results=reported) != front, "the line gives way to the report"
 
 
 def test_a_regular_rides_only_on_a_day_that_has_a_visit_of_theirs() -> None:
