@@ -4,6 +4,8 @@ last chance while there is one, and never calls a way closed that a player can s
 from dataclasses import replace
 from typing import Any
 
+import pytest
+
 from gotobeds_app.engine import (
     Choose, EndSlot, Next, Reach, Serve, State, World, apply, counter, new_game, on_calendar, pieces, progress, reach, way_patrons,
 )
@@ -149,3 +151,13 @@ def test_a_visit_that_only_moves_trust_can_be_the_last_chance() -> None:
     start = new_game(1, w)
     assert reach(with_trust(start, 1), w, "pat") == Reach(finished=False, open=True)
     assert reach(with_trust(start, -1), w, "pat") == Reach(finished=False, open=True, risk="v_pat", by=3)
+
+
+@pytest.mark.xfail(strict=True, reason="#391: the way reading ignores the walk the last years set")
+def test_once_the_last_years_are_paid_every_way_reads_closed_before_the_walk() -> None:
+    w = _world()
+    start = new_game(1, w)
+    room = replace(start, workings=((1, "keeping"),) * 7)  # 42 years: the walk is not set
+    walking = replace(start, workings=((1, "keeping"),) * 8)  # 52 years: the walk is tomorrow's dawn
+    assert all(r is not None and r.open for r in (reach(room, w, p) for p in way_patrons(w)))
+    assert [reach(walking, w, p) for p in way_patrons(w)] == [Reach(finished=False, open=False)] * 4
