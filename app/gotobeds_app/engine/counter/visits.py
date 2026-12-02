@@ -28,7 +28,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock, removes the
   commission from the ledger, records its `outcome` as the result and moves the patron's trust by that outcome's
-  `meets`. Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
+  `meets`. A scene at the counter whose `cast` holds the visit's villager (back for it) goes as by `Next()`
+  (`hand_over.py`). Refused `not_owed` (no commission for `visit` owes a remedy), then `not_in_stock` (the shop holds none).
 - `Trade(visit)`: takes the trade the trade visit at the counter offers. Costs `TRADE_HOURS` of the slot, refused as a
   `Wait` of that many hours would be (`slot_closed`, `not_enough_hours`); then refused `not_in_stock` when the shop
   holds none of the remedies in `wants`. It takes one of the first remedy in `wants` order the shop holds, puts one of
@@ -49,7 +50,7 @@ record content keys consequences on later; nothing here reads a beat's text.
 
 from dataclasses import replace
 
-from ..commands import HandOver, Serve, Trade
+from ..commands import Serve, Trade
 from ..day import Slot
 from ..errors import Refused
 from ..slots import is_shut, spend
@@ -197,18 +198,6 @@ def serve(state: State, world: World, command: Serve) -> State:
 def owed(state: State, visit: str) -> Open | None:
     """The commission for `visit` that owes a counter remedy, or None."""
     return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
-
-
-def hand_over(state: State, world: World, command: HandOver) -> State:
-    entry = owed(state, command.visit)
-    if entry is None or entry.owes is None or entry.outcome is None:
-        raise Refused("not_owed")
-    after = take(state, ((entry.owes, 1),))
-    after = replace(_record(after, entry.visit, entry.outcome), ledger=tuple(o for o in state.ledger if o is not entry))
-    visit = visit_of(world, entry.visit)
-    if visit is None:
-        return after
-    return concluded(after, world, visit, visit.on_outcome[entry.outcome])
 
 
 def trade(state: State, world: World, command: Trade) -> State:

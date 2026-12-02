@@ -90,13 +90,19 @@ function offerButton(doc: Document, offer: Offer, className: string): HTMLButton
   return b;
 }
 
-/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`). The label names no
- * place, since the vignette may be at the window or the stove. When the hours are the slot's last, sitting them ends the
- * slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
+/** What a wait does, by the place of the vignette it will draw (`idle.place`): an hour spent there. */
+const SIT_AT: Record<IdleView['place'], string> = {
+  window: 'Watch the street', stove: 'Sit by the stove', door: 'Stand in the doorway', shop: 'Mind the shop',
+};
+
+/** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`), labelled with what you do
+ * and where, keyed on the place the API names: "Sit by the stove an hour". When the hours are the slot's last, sitting
+ * them ends the slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
 export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void): Spec | Offer {
   const { hours } = idle;
   if (idle.ends_slot) return { label: `Sit out the ${slotLabel.toLowerCase()}`, open: sitOut };
-  return { label: hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
+  const at = SIT_AT[idle.place];
+  return { label: hours === 1 ? `${at} for an hour` : `${at} for ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty

@@ -77,7 +77,7 @@ def test_serving_from_the_ledger_closes_it_and_leaves_the_counter_alone(make_cli
     play.send("next")
     served = play.send("serve", SERVE).json()
     assert served["state"]["ledger"] == []
-    assert served["state"]["counter"] is None
+    assert served["state"]["counter"]["beat"] == "sleep_tea_label"
     assert play.state().json()["ledger"] == []
 
 
@@ -96,4 +96,4 @@ def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make
     state = result["state"]
     assert (state["day"], state["weekday"], state["counter"]["beat"]) == (2, "tuesday", "josiah_cart")
     assert [entry["visit"] for entry in state["ledger"]] == [CASE]
-    assert (result["said"], result["meets"]) == ([], None)
+    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left"], None)

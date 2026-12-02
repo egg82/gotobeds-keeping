@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 30,
+  "save_id": 74,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -429,7 +429,8 @@
   "idle": {
    "hours": 1,
    "ends_slot": false,
-   "ends": null
+   "ends": null,
+   "place": "shop"
   },
   "shelves": [
    {
@@ -546,6 +547,47 @@
    "spans": [
     {
      "text": "Horse chestnuts. I keep a sack in the stable for a horse that's short of breath. You can have two of them.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  },
+  {
+   "id": "exit_promised",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Wat",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": " leaves the work with you and goes out, and ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "the door swings shut",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ". It is promised by ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "Saturday 14 February",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": ".",
      "points_at": [],
      "cue": null
     }

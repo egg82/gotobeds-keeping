@@ -30,12 +30,12 @@ def test_a_content_set_without_rings_has_none() -> None:
 
 
 def test_a_ring_parses_with_its_due_date_and_the_visit_that_hangs_it() -> None:
-    c = content(with_ring(works="rg", asker="ann", promised="ann_tonic"))
+    c = content(with_ring(works="rg", asker="ann", promised=["ann_tonic"]))
     [r] = c.rings
     assert (r.id, r.villager, r.threading, r.due) == ("rg", "ann", "ring_a", (9, 29))
     visit = next(v for v in c.visits if v.id == "ann_visit")
     assert visit.hangs == ("rg",) and visit.on_outcome["o_tonic"].works == "rg"
-    assert listing(with_ring(works="rg", asker="ann", promised="ann_tonic")) == []
+    assert listing(with_ring(works="rg", asker="ann", promised=["ann_tonic"])) == []
 
 
 @pytest.mark.parametrize(("path", "value", "where", "reason"), [
@@ -71,7 +71,7 @@ def test_every_reference_to_or_from_a_ring_must_resolve() -> None:
 
 
 def test_a_reply_that_works_a_ring_needs_a_due_day_and_may_promise() -> None:
-    d = with_ring(works="rg", asker="ann", promised="ann_tonic")
+    d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
     del entry(d, "visits", "ann_visit")["due_in_days"]
     assert [(w, r) for w, r, _ in listing(d)] == [("visits[0].on_outcome.o_tonic.works", "owes_without_due")]
 
@@ -111,7 +111,7 @@ def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, 
 
 
 def test_a_reply_cannot_work_a_calling_back_ring() -> None:
-    d = with_ring(works="rg", asker="ann", promised="ann_tonic")
+    d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
     d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading")} | {"calling_back": True}
     found = check_rings(content(d), threadings_from_data(d["threadings"]))
     assert [(p.where, p.reason) for p in found] == [("visits[0].on_outcome.o_tonic.works", "works_calling_back")]
@@ -119,7 +119,7 @@ def test_a_reply_cannot_work_a_calling_back_ring() -> None:
 
 def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
-    d = with_ring(works="rg", asker="ann", promised="ann_tonic")
+    d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
     directory = write(d, tmp_path / "with")
     (directory / "rings.json").write_text(json.dumps(d["rings"]))
     assert [r.id for r in load_content(directory, calendar()).content.rings] == ["rg"]

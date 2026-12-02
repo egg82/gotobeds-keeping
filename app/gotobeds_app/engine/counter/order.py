@@ -13,7 +13,8 @@ A beat at the counter stays there until it goes (docs/decisions.md, "A beat at t
 a command that lets nothing go makes a beat passed over earlier in the slot come while another is at the counter, the
 one at the counter stays, and the beats the command made come follow it, ahead of the slot's beats still to come:
 `State.next_up` holds them, in that order, and comes first. A beat goes behind the player with everything ahead of it in
-that order, so the ones passed over that still do not come stay behind."""
+that order, so the ones passed over that still do not come stay behind; the ones the command that let it go brought
+(a hand-over that ends the scene waiting for it, `hand_over.py`, can do both) come next, through `next_up`."""
 
 from dataclasses import replace
 
@@ -103,10 +104,15 @@ def behind(after: State, state: State, world: World) -> State:
 
 def hold(before: State, after: State, world: World) -> State:
     """`after`, the state a command reached from `before`, with the beat at the counter in `before` still there when the
-    command let nothing go and yet another beat, passed over ahead of it, came to the counter in its place."""
-    was, now = showing(before, world), showing(after, world)
-    moved = (after.day, after.slot, after.beat, after.next_up) != (before.day, before.slot, before.beat, before.next_up)
-    if was is None or now is None or now == was or moved or not comes(after, world, was[1]):
+    command let nothing go and yet another beat, passed over ahead of it, came to the counter in its place; when the
+    command let it go, with the beats it brought from among those passed over ahead of it coming next."""
+    was = showing(before, world)
+    if was is None or (after.day, after.slot) != (before.day, before.slot):
+        return after
+    if (after.beat, after.next_up) != (before.beat, before.next_up):
+        return _brought_on(before, after, world, was)
+    now = showing(after, world)
+    if now is None or now == was or not comes(after, world, was[1]):
         return after
     queue = after.next_up
     if was[0] < 0:
@@ -117,3 +123,21 @@ def hold(before: State, after: State, world: World) -> State:
         return after
     passed = (*queue, *beats[after.beat:was[0]])
     return replace(after, beat=was[0] + 1, next_up=(was[1], *(b for b in passed if comes(after, world, b))))
+
+
+def _passed_ahead(before: State, world: World, was: tuple[int, str]) -> tuple[str, ...]:
+    """The beats `showing` passed over in `before` to reach `was`: none of them came then."""
+    if was[0] < 0:
+        return before.next_up[:len(before.next_up) + was[0]]
+    return (*before.next_up, *slot_beats(before, world, before.day, before.slot)[before.beat:was[0]])
+
+
+def _brought_on(before: State, after: State, world: World, was: tuple[int, str]) -> State:
+    """`after`, in which a beat went, with the beats passed over ahead of `was` that come now and went behind the player
+    with it first in `next_up`."""
+    passed = _passed_ahead(before, world, was)
+    if not passed:
+        return after
+    ahead = (*after.next_up, *slot_beats(after, world, after.day, after.slot)[after.beat:])
+    lost = tuple(b for b in passed if b not in ahead and comes(after, world, b))
+    return replace(after, next_up=(*lost, *after.next_up)) if lost else after

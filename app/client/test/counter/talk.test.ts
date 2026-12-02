@@ -10,7 +10,7 @@ import walkScene from './fixtures/walk_scene.json';
 import handedOver from '../make/fixtures/handed_over.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 import madeTea from '../make/fixtures/made_tea.json';
-import teaAfternoon from '../make/fixtures/tea_afternoon.json';
+import teaLabel from '../make/fixtures/tea_label.json';
 
 const bryony = counterFrom(bryonyState as StateView);
 const talk = talkFor(bryony.visit, []);
@@ -72,7 +72,7 @@ assert.equal(talkFor(null, []).items.length, 0, 'an empty counter has nothing to
 
 // A make at the mortar leaves Ebba's label at the counter: the same showing, so the slip keeps its place and her lines
 // are not read again. Another beat, another slot, or something newly said starts the slip afresh.
-const label = counterFrom(teaAfternoon as StateView);
+const label = counterFrom(teaLabel as StateView);
 const labelMade = counterFrom((madeTea as CommandResult).state);
 assert.equal(label.visit?.beat, labelMade.visit?.beat, 'the make leaves the label at the counter');
 assert.deepEqual(label.visit?.lines.map((l) => l.id), labelMade.visit?.lines.map((l) => l.id), 'and the API serves its lines again');
