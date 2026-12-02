@@ -81,7 +81,6 @@ def test_the_assessor_knocks_at_the_back_door_because_the_ending_serves_three_pa
     assert carriers == {"honest_prices"}
 
 
-@pytest.mark.xfail(strict=True, reason="#217's freeze after a fixed ending (PR #233) ends the Assessor's visits")
 def test_nothing_of_the_assessor_comes_after_the_ending_day():
     w, state = shipped_world(), _in()
     worked = replace(state, workings=tuple((d, "keeping") for d in range(1, 417)))
