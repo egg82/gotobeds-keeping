@@ -1,6 +1,7 @@
 // What the counter shows on the way in: the browser's newest save, none yet, or a shop that cannot be reached.
 import { createSave, getState, listSaves, type SaveInfo } from '../api';
 import { counterFrom, type Counter } from './facts';
+import { traceSave } from '../telemetry';
 
 export type Loaded = { kind: 'counter'; counter: Counter } | { kind: 'no-save' } | { kind: 'closed' };
 
@@ -14,6 +15,7 @@ export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
 }
 
 async function counterOf(saveId: number, fetcher: typeof fetch): Promise<Loaded> {
+  traceSave(saveId);
   const state = await getState(saveId, fetcher);
   return state.ok ? { kind: 'counter', counter: counterFrom(state.value) } : { kind: 'closed' };
 }

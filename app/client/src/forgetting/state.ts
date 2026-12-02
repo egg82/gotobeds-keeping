@@ -9,6 +9,7 @@ import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { after, currentStep, type Action, type Hand } from './guide';
 import { readingOf, type Plan } from './reading';
+import { traceStep } from '../telemetry';
 
 export type { Done } from '../backroom/working';
 
@@ -34,6 +35,7 @@ export interface Work {
 }
 
 export class ForgettingState extends WorkingState {
+  trace() { return { screen: 'forgetting', case: this.work.table.id }; }
   private plan: Plan = { light: null, wet: null, cut: null };
 
   constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
@@ -73,6 +75,7 @@ export class ForgettingState extends WorkingState {
       return;
     }
     this.plan = after(this.plan, action);
+    traceStep(control, action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
   }
 }

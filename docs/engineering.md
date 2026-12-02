@@ -229,6 +229,18 @@ it, so the simulator's prices ("Simulator") can be set from the owner's and test
 simulator's runs on the shipped content and stamps them from the seconds the running API measured between commands
 (`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale.
 
+## Tracing a playthrough
+
+`python -m gotobeds_app.trace <save>` prints one save's playthrough as a timeline, one line per entry: its committed
+commands from the database `DATABASE_URL` names, and its page reports (`decisions.md`, "A playthrough is traced by
+ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. `--follow` keeps polling every few seconds and
+prints what arrives; a line Loki takes in late can print after a later one. Alloy ships the api pods' stdout with the
+labels `namespace="gotobeds"` and `container="api"`, which the reader selects on (`app/gotobeds_app/trace/loki.py`).
+Each site has its own Loki, so name both, comma-separated, to read a player whose requests went to both. With
+`kubectl -n loki port-forward svc/loki 3100` in another terminal: `GOTOBEDS_LOKI_URL=http://127.0.0.1:3100`. Its test
+reads a session a live harness played, with Loki's answer to the reader's query
+(`app/tests/trace/fixtures/capture.py` captures it).
+
 ## Rules from day one
 
 - **Postgres 18 from the first table**, C collation. SQL lives only in `db/`, through SQLAlchemy Core into typed
@@ -248,6 +260,7 @@ simulator's runs on the shipped content and stamps them from the seconds the run
   writer enforces. Each committed command writes `save.command`: the save, its position, its kind and the seconds since
   the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
   the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
+  The page's playthrough reports are `page.event` lines the api writes, never stored ("Tracing a playthrough").
 
 ## Shared machines
 

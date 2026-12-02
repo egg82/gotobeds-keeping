@@ -1,7 +1,9 @@
 // The page shell's pushdown state stack (docs/systems.md, "Page shell"): the counter, the back room, a minigame's work
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
 // what lay beneath comes back as it was. A state that `covers` takes the surface alone and hides the layers beneath.
-// The stack also says what the page should sound like: the place the topmost states stand in and the day's weather.
+// The stack also says what the page should sound like: the place the topmost states stand in and the day's weather,
+// and tells the trace each state it shows and removes (telemetry.ts).
+import { traceClosed, traceOpened, type Spot } from '../telemetry';
 
 /** Where the player stands, for the sound (`sound/mix.ts`): the causeway outside the door, the shop, the back room. */
 export type Place = 'outside' | 'shop' | 'back';
@@ -21,6 +23,8 @@ export interface PageState {
   exit(): void;
   /** Where this state stands and the weather it knows; a field left out is taken from the states beneath. */
   hearing?(): Partial<Hearing>;
+  /** What this state is, for the playthrough trace: a screen or sheet, or a minigame and its case. */
+  trace?(): Spot;
 }
 
 interface Entry {
@@ -48,6 +52,8 @@ export class StateStack {
     this.root.append(layer);
     this.entries.push({ state, layer });
     state.enter(layer);
+    const spot = state.trace?.();
+    if (spot !== undefined) traceOpened(spot);
     this.showTopmost();
     this.retune();
   }
@@ -57,6 +63,8 @@ export class StateStack {
     if (entry === undefined) return undefined;
     entry.state.exit();
     entry.layer.remove();
+    const spot = entry.state.trace?.();
+    if (spot !== undefined) traceClosed(spot);
     this.showTopmost();
     this.retune();
     return entry.state;
@@ -66,6 +74,11 @@ export class StateStack {
   replace(state: PageState): void {
     while (this.entries.length > 0) this.pop();
     this.push(state);
+  }
+
+  /** Every state's trace spot, bottom first: where the player is, for the leave report. */
+  spots(): Spot[] {
+    return this.entries.flatMap((e) => (e.state.trace === undefined ? [] : [e.state.trace()]));
   }
 
   /** What the page should sound like now: each field from the topmost state that gives it. */
