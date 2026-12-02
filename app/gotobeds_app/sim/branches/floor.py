@@ -161,8 +161,8 @@ def held(path: Path = HELD_FILE) -> dict[tuple[str, str], int]:
 class _Runs:
     """Each route's run, and each route's run with one visit let go, played once and kept."""
 
-    def __init__(self, library: Library, day: int | None) -> None:
-        self.library, self.world = library, library.world()
+    def __init__(self, library: Library, day: int | None, checked: bool = True) -> None:
+        self.library, self.world, self.checked = library, library.world(), checked
         self.kinds = {v.id: v.kind for v in self.world.content.visits}
         self.day = day if day is not None else (self.world.content.endings.day if self.world.content.endings else 0) + 1
         self.kept: dict[tuple[str, str | None], Run] = {}
@@ -171,7 +171,8 @@ class _Runs:
         key = (f"{route.to}:{route.name}", beat)
         if key not in self.kept:
             played = route if beat is None else missing(route, beat, self.kinds[beat])
-            self.kept[key] = play(self.library, 1, f"route:{key[0]}:{beat or '-'}", self.day, using=route_player(played))
+            self.kept[key] = play(self.library, 1, f"route:{key[0]}:{beat or '-'}", self.day, using=route_player(played),
+                                   checked=self.checked)
         return self.kept[key]
 
 
@@ -197,11 +198,11 @@ def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
 
 
 def check_best_play(library: Library, routes: tuple[Route, ...] | None = None,
-                    only: frozenset[str] | None = None) -> list[Failure]:
+                    only: frozenset[str] | None = None, checked: bool = True) -> list[Failure]:
     """The mixes (of `only`, when given) their best-play route does not reach, one run per mix; `check_floor` makes this
-    check among its others."""
+    check among its others. `checked=False` plays the runs with no invariant checked (`play`)."""
     world = library.world()
-    return _unreached_best(_Runs(library, None), world, load_routes(world) if routes is None else routes, only)
+    return _unreached_best(_Runs(library, None, checked), world, load_routes(world) if routes is None else routes, only)
 
 
 def _unreached_best(runs: _Runs, world: World, routes: tuple[Route, ...], only: frozenset[str] | None) -> list[Failure]:
