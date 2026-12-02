@@ -6,7 +6,8 @@
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
 Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].ebba.day`
 for a move of Ebba's figure before the ending day, and `bad_value` at `endings.endings[i].ebba.post` for a post past
-`engine.FAR_POST`, which the window never draws.
+`engine.FAR_POST`, which the window never draws; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
+`when` names no ending, since only an ending's own scenes write the save once it is fixed.
 
 `ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`, on `door` or on `fiction`: `unknown_id` at
 `<where>.ending` (or `.door`) for no such ending, or at `<where>.fiction` for a fiction no ending carries; `unknown_state`
@@ -29,6 +30,9 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
     endings = content.endings
     if endings is None:
         return
+    for i, s in enumerate(content.scenes):
+        if s.step is not None and (s.when is None or all(c.ending is None for c in s.when.conditions)):
+            yield Problem(f"scenes[{i}].step", "step_unended")
     ids = {e.id for e in endings.endings}
     for event in calendar.events:
         if event.closes_in_ending is not None and event.closes_in_ending not in ids:

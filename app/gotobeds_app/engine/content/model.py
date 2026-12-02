@@ -213,6 +213,10 @@ class Rumour:
     source: str
 
 
+SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label")
+"""What a scene may write on the save as it is seen (`endings/after.py`, `scene_step`)."""
+
+
 @dataclass(frozen=True)
 class Scene:
     """A story moment away from the counter, or one no customer brings."""
@@ -232,6 +236,9 @@ class Scene:
     let go"), or None."""
     shows_list: bool = False
     """The page shows Ebba's list beside the scene's lines, as her notes show it (the marsh ending's last scene)."""
+    step: str | None = None
+    """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
+    has one."""
 
 
 @dataclass(frozen=True)
