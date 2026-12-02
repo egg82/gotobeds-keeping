@@ -282,9 +282,10 @@ grow most; threading and the forgetting grow slowly; unthreading stays flat and 
 what the story allows, and under the ceilings above.
 
 Only the owner raises a
-ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 charms and are held over the
-ceiling in the same file until #298 makes only the visit's own subject's charms live; a held line may only shrink, and
-comes off when its case is at or under the ceiling.
+ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 live charms and are held over
+the ceiling in the same file: her cord marks no charm as one visit's yet, because the split needs a tenth place
+("A releasing is paid in the morning it sleeps through", below). A held line may only shrink, and comes off when its case is at or
+under the ceiling.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
@@ -306,7 +307,8 @@ checks refuse one unless nothing can move that patron's trust by then. One funct
 move it before the visit's day, and every source feeds it, each counted at its due day: a visit concluding with a reply
 that moves that patron (their own, or one whose reply credits them), and a promise of theirs left owed, lapsing. Terms
 move no trust ("Patrons pay on terms"), so they are not a source. The visit may wait on the band only when that last day
-is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. Wat's offer on
+is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. A reply that
+concludes earns `worth`: 2 for a real problem, 1 for what was asked, or the `trust` the reply sets itself. Wat's offer on
 day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
 calling back, a commission owing its guided First, and otherwise Josiah, in a scene, says Wat is teaching someone in
 Coldhythe.
@@ -374,8 +376,16 @@ show as blank lines whose words the page never receives. Progress is the pieces 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
 simulator checks. It reads the finishing piece's `when` against where the calendar places the beats still to come, the
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
-counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true, and the
-simulator fails a way shown closed that opens again. While a way is open, its page names the last chance: the visit on
+counting once the visits only one of which can move trust. It is an upper bound, so "too late" is always true. The
+order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
+visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
+one earlier in it: on Wat's fourth visit's morning, handing over Kit's sleep tea can bring his trust to close before
+his second offer of the calling comes. The same function decides whether a
+visit that could finish the way can still come, so a second chance such as Wat's keeps the way open exactly as long as
+it can still arrive (design ruling on #307, 2026-12-01: fix the reading, keep the re-offer). The simulator fails a way
+shown closed that opens again, and a way shown closed when a visit that could finish it comes to the counter: the
+finishing piece's beat or the visit offering it again, with the rest of the piece's `when` already holding. Every
+simulated run checks both, the steered branch runs included. While a way is open, its page names the last chance: the visit on
 the calendar, earliest deadline first, that would close it by going unserved, with the last day it can be served; until
 the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, and a way
@@ -742,6 +752,50 @@ target disagree, the content moves, never the floor.
   break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes
   in name only.
+
+**A mix's floor is its best play** (design ruling on #260, 2026-12-01). A player who serves both patrons of a mix for the
+most trust reaches it, and still does with any one of their visits let go. Each mix has a route on file whose `best` names
+both its patrons (`best_play`, `floor.py`); the floor plays it, and plays it again with each visit of the pair that it
+served let go, and only that route can save the visit, since another route that happens to qualify is not the player who
+aims for both. A visit the route serves by a keeping (Bryony asking for Gran's) picks the schedule, so letting it go is
+another route, not a miss. The mix is Boots that fit too, whose top patron is Wat, the one finished way, so Bryony may
+stand above him.
+
+What it took, in each patron's best play and with the worst single visit let go:
+
+| Patron | Best play | One visit let go |
+|---|---|---|
+| Wat | 7 to 8 | 5 to 8 |
+| Bryony | 4 to 8 | 2 to 6 |
+
+Abner (10, and 8 with one visit let go, since his years have their own second chance) and Lettice (8, 6) are unchanged
+here; their numbers are what the pair's rule is measured against. Misses are lapses: a visit turned down brings no second
+chance back, so none of these numbers rests on a decline.
+
+- **A real problem can be worth more than two.** A reply may set `trust` (3 or more, only beside `real_problem`;
+  `worth`, `standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
+  Bryony's sleep tea and her told no are worth 4 each, so her two visits reach Lettice's 8, and Wat's release of Kit and
+  the easy end are worth 3, so his four reach 8, under Abner's 10 and within three-quarters of Abner's 8 when one of
+  Abner's visits is let go.
+- **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
+  for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
+  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem and is worth
+  what a real problem usually is, 2. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
+  visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
+  Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
+  after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
+  ends with Wat saying he will ask Kit properly (`wat_told_again`), a step in the story toward Wat 3's release, as
+  `wat_told` is. It does not meet Wat's fate in Everyone else is all right (amended ruling on #260: a fate is the patron
+  letting go). Bryony's day-4 visit has `bryony_tom_again` (#285), and Wat's third visit `wat_kit_cough`, which now
+  pays what the release does. Each is a real problem told plainly, so it adds no keeping and, since it is not on the
+  path of anyone who met the visit it replaces, it is not one more single point of failure in Everyone else is all
+  right.
+- **Rejected:** more visits that always come. Each would be another real problem Everyone else is all right needs met.
+- **Rejected:** a second chance that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
+  expected visitors change under the player who was shown them, and the supply check fails.
+- **Rejected:** a term that moves trust. A missed visit takes its term with it, so it raises the ceiling and not the
+  floor, and terms stay out of trust ("Patrons pay on terms").
+
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
   patron back, the reverse of the design (ruling on #111, for #258).
 
@@ -1176,6 +1230,24 @@ earlier ones did, and its hours are never authored: they are the fewest charms a
 it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
 cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
 leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable.
+
+Only the visit's own charms are in play. The ring stays one object, drawn whole on every visit (owner, 2026-12-01, on
+Maud's). A charm on a cord may name the subject whose visit it belongs to (`of` in `unthreadings.json`); one without
+belongs to the whole ring. In a releasing,
+a charm is live when it belongs to the whole ring or to a subject the releasing frees. Another visit's charm is inert:
+drawn dimmed, it can't be taken off, it does nothing, and it keeps its neighbours apart as an empty place does in a
+threading. A subject only inert charms name stays held, out of this night's reach. Once a subject is freed, its charms
+are gone from the cord on every later visit, drawn as empty sockets. The solver plays only live charms, so no case can
+depend on an inert one, and the ceiling counts live charms. A missed visit's subject is freed by the next releasing,
+as before, so that releasing's live charms are every unfreed subject's it frees.
+
+Maud's cord marks no charm yet, because her four visits don't fit on nine places this way. Each releasing takes off at
+least one charm of its own, and at her last visit only Maud's own charms are left. A ring of three always has the free
+beside the name, so that visit needs four (name, hold, free, root): four names, three earlier removals and three more
+make ten. A searched ten-place cord passes every check from every start, with three live charms on each visit served
+in turn and four on the last. Two numbers remain the owner's: the releasing's `MAX_PLACES` of 9, which a tenth place
+needs, and the ceiling's count for a releasing after two missed visits, which frees three subjects at once and so
+can't have fewer than six live charms (three names, two holds, a free).
 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every

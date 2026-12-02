@@ -7,7 +7,7 @@ no played day after that day leaves its decline to the endings) (the reasons and
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, TRUST_FOR, RING_STATES, WAY_STATES, Calendar, Content, Visit, When
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Calendar, Content, Visit, When, worth
 from ..minigames import forget, ring
 from .problem import Problem
 from .endings.checks import ending_when
@@ -103,7 +103,7 @@ def last_trust_move(content: Content, patron: str, day: int, beat: str | None = 
         if v.id == beat or days.get(v.id, day + 1) > day:
             continue
         replies = v.on_outcome.values()
-        concludes = any((r.credits or v.villager) == patron and TRUST_FOR[r.meets] for r in replies)
+        concludes = any((r.credits or v.villager) == patron and worth(r) for r in replies)
         lapses = v.villager == patron and any(r.owes_work for r in replies)
         if concludes or lapses:
             due = last_open(content, v.id, days[v.id])

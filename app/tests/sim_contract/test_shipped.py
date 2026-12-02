@@ -9,6 +9,7 @@ from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names
+from gotobeds_app.sim.branches.steer import once_per_state, steered
 from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
@@ -34,7 +35,7 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
     run = play(library(), seed, player, per_pr_day(library()))
     assert run.failures == ()
     assert run.state.day >= per_pr_day(library())
-    walked = walk_day(run.state)  # after the walk into the marsh nothing comes again
+    walked = walk_day(run.state)  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
@@ -44,7 +45,7 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()))
     assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
+    assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
@@ -52,14 +53,14 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
     """The diligent player tells Wat what the chart showed; the obliging one renews Kit's keeping and threads it."""
     told, renewed = (play(library(), 1, player, MAY_FAIR_ENDS) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 3  # Gran's, then the ferryman's and the girl's renewed
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, then all three of Mother Sedge's renewed
     assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 6  # Kit's, Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
-    """The diligent player releases the almswoman, the one the chart shows kept for the wrong reason, and renews the
-    other two inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
-    run = play(library(), 1, "diligent", 47)
+    """A player who releases the almswoman, the one the chart shows kept for the wrong reason, renews the other two
+    inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
+    run = play(library(), 1, "steered", 47, using=once_per_state(steered((("wat_sedge_rings", "alms_release"),))))
     assert run.failures == () and 47 <= run.state.day <= 80  # the skip after the crunch lands on Gran's visit
     assert dict(run.state.results)["wat_sedge_rings"] == "almswoman_freed"
     assert ("sedge_alms", "released") in run.state.released

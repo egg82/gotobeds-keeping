@@ -41,6 +41,8 @@ class Route:
     name: str
     aims: tuple[Aim, ...]
     harmless: bool = False
+    best: tuple[str, ...] = ()
+    """The patrons whose visits it serves for the most trust."""
 
 
 def _patron_visits(world: World, patrons: list[str], every: bool) -> tuple[Aim, ...]:
@@ -74,14 +76,15 @@ def bad_aims(world: World, route: Route) -> list[str]:
 
 def load_routes(world: World, path: Path = ROUTES_FILE) -> tuple[Route, ...]:
     data = json.loads(path.read_text())
-    return tuple(Route(str(r["to"]), str(r["name"]), _aims(world, r), bool(r.get("harmless", False)))
+    return tuple(Route(str(r["to"]), str(r["name"]), _aims(world, r), bool(r.get("harmless", False)),
+                       tuple(str(p) for p in r.get("best", ())))
                  for r in data["routes"])
 
 
 def missing(route: Route, beat: str, kind: str) -> Route:
     """`route` with `beat` let go, whatever it aimed it at."""
     aims = ((beat, LET_GO[kind]), *(a for a in route.aims if a[0] != beat))
-    return Route(route.to, route.name, aims, route.harmless)
+    return Route(route.to, route.name, aims, route.harmless, route.best)
 
 
 def route_player(route: Route) -> Player:

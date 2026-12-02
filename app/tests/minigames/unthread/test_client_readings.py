@@ -1,7 +1,8 @@
 """The page mirrors the releasing `reading` in TypeScript (client/src/unthreading/reading.ts). Its test reads
 client/test/unthreading/fixtures/readings.json, generated here from the Python rules over every plan of up to three
-charms (allowed by the rules or not) of the mock-up's First, practice ring and Maud's keeping, and of that keeping let
-out by an earlier releasing (a subject settled, a charm gone). This test fails when that
+charms (allowed by the rules or not) of the mock-up's First, practice ring and Maud's keeping, of that keeping let
+out by an earlier releasing (a subject settled, a charm gone), and of a ring released a visit at a time on each of its
+two visits (another visit's charms inert, then a freed subject's charms gone). This test fails when that
 file is not what the rules give; regenerate it with `python -m tests.minigames.unthread.test_client_readings` from
 app/."""
 import itertools
@@ -10,8 +11,8 @@ from pathlib import Path
 from typing import Any
 
 from gotobeds_app.content.ring_tables import unthread_table_of
-from gotobeds_app.minigames.ring.unthread import Case, Plan, reading
-from tests.minigames.unthread.sample import first, let_out, maud, practice
+from gotobeds_app.minigames.ring.unthread import Case, Plan, case_from_data, reading
+from tests.minigames.unthread.sample import first, let_out, maud, practice, second_visit, two_visits_data
 
 APP = Path(__file__).resolve().parents[3]
 FIXTURE = APP / "client" / "test" / "unthreading" / "fixtures" / "readings.json"
@@ -23,6 +24,7 @@ def table_of(case: Case) -> dict[str, Any]:
     t = unthread_table_of(case)
     return {
         "id": t.id, "frees": list(t.frees), "settled": list(t.settled), "hours": t.hours, "guide": [], "walk": [],
+        "gone": list(t.gone), "inert": list(t.inert),
         "charms": [{"id": c.id, "name": c.name, "kind": c.kind, "names": c.names, "asks": c.asks, "rule": c.rule} for c in t.charms],
         "subjects": [{"id": i, "name": n} for i, n in t.subjects],
     }
@@ -44,7 +46,8 @@ def readings_of(case: Case) -> list[dict[str, Any]]:
 
 
 def generated() -> list[dict[str, Any]]:
-    return [{"table": table_of(c), "readings": readings_of(c)} for c in (first(), practice(), maud(), let_out())]
+    cases = (first(), practice(), maud(), let_out(), case_from_data(two_visits_data()), second_visit())
+    return [{"table": table_of(c), "readings": readings_of(c)} for c in cases]
 
 
 def test_the_page_fixture_is_what_the_rules_give() -> None:

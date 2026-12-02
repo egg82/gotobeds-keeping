@@ -280,8 +280,9 @@ export interface paths {
         };
         /**
          * Get Unthreading
-         * @description A releasing case opened on its keeping as the save's wall holds it: without the charms earlier releasings took
-         *     off, with the subjects they freed settled, and with the hours a releasing from there needs.
+         * @description A releasing case opened on its keeping as the save's wall holds it: the whole cord with the charms earlier
+         *     releasings took off or freed marked gone, the other visits' charms marked inert, the subjects they freed settled,
+         *     and the hours a releasing from there needs.
          */
         get: operations["get_unthreading_api_saves__save_id__unthreadings__case_id__get"];
         put?: never;
@@ -1763,16 +1764,20 @@ export interface components {
         };
         /**
          * UnthreadingView
-         * @description A keeping to release from, as it hangs in the save now: `charms` round the cord in order, clockwise from the top,
-         *     without those earlier releasings took off. Take charms off one at a time (the cord closes up behind each) until every
-         *     subject in `frees` is freed and every other is still held, at most `hours` of them. The `unthread` command sends the
-         *     charm ids in the order taken. It carries no answer: which plans release stays on the server.
+         * @description A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.
+         *     Take charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and
+         *     every other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.
+         *     It carries no answer: which plans release stays on the server.
          */
         UnthreadingView: {
             /** Id */
             id: string;
             /** Charms */
             charms: components["schemas"]["CharmView"][];
+            /** Gone */
+            gone: string[];
+            /** Inert */
+            inert: string[];
             /** Subjects */
             subjects: components["schemas"]["SubjectView"][];
             /** Frees */

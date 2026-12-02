@@ -2,8 +2,8 @@
 meter"). Only a villager whose `role` is `"patron"` keeps trust; anyone else's visits move nothing.
 
 Trust moves when a patron's visit ends, by what the work met (`Reply.meets`): concluding it, by a serve that needs no
-further work, a hand-over or a threading, keeps the promise and adds `TRUST_FOR[meets]`, so fixing the real problem,
-said aloud in the reply, earns more than doing what was asked. A promise broken (an owed commission lapsing on its due
+further work, a hand-over or a threading, keeps the promise and adds `worth(reply)`, `TRUST_FOR[meets]` unless the reply
+sets its own `trust`, so fixing the real problem, said aloud in the reply, earns more than doing what was asked. A promise broken (an owed commission lapsing on its due
 day) adds `BROKEN_PROMISE`. A visit let go unserved was never promised, so its lapse moves nothing: neglect changes
 what a patron says, never their trust. The numbers are tuning placeholders, not yet playtested.
 
@@ -29,6 +29,11 @@ BOND = 3
 """Trust at or above it is an earned bond: the `"close"` band, and the floor a broken promise cannot take it under."""
 BANDS = ("wary", "even", "close")
 """Every band, lowest first: `"wary"` below 0, `"even"` from 0 to under `BOND`, `"close"` from `BOND`."""
+
+
+def worth(reply: Reply) -> int:
+    """What `reply` concluding earns its patron: its own `trust` when it sets one, else what it `meets` is worth."""
+    return reply.trust if reply.trust is not None else TRUST_FOR[reply.meets]
 
 
 def trust(state: State, villager: str) -> int:
@@ -57,7 +62,7 @@ def _move(state: State, world: World, villager: str, by: int) -> State:
 def kept(state: State, world: World, visit: Visit, reply: Reply) -> State:
     """`state` after `visit` concluded with `reply`'s work: the trust of `reply.credits`, else of the visit's villager,
     moves by what it met."""
-    return _move(state, world, reply.credits or visit.villager, TRUST_FOR[reply.meets])
+    return _move(state, world, reply.credits or visit.villager, worth(reply))
 
 
 def record_asker(state: State, ring: str, asker: str) -> State:

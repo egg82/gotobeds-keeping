@@ -36,14 +36,6 @@ class Reach:
     """The last day `risk` can still be served."""
 
 
-def can_finish(state: State, world: World, patron: str) -> bool | None:
-    """The way is finished or can still be; None when its page has no finishing piece."""
-    end = _finish(world, patron)
-    if end is None or not isinstance(end.learned, When):
-        return None
-    return any(x == end.id for x, _ in state.learned) or possible(state, world, end.learned)
-
-
 def on_calendar(state: State, world: World, visit: str) -> bool:
     """`visit` is on the calendar now: pinned on the ledger, or still to come on a day the calendar shows (today and
     the `WEEK_DAYS` from it) while its `when` holds, as the calendar expects visitors."""
@@ -64,8 +56,9 @@ def _pending(state: State, world: World) -> list[tuple[int, str]]:
     return sorted(out)
 
 
-def reach(state: State, world: World, patron: str) -> Reach | None:
-    """Whether `patron`'s way is finished, can still be, and its last chance; None with no finishing piece."""
+def reach(state: State, world: World, patron: str, last_chance: bool = True) -> Reach | None:
+    """Whether `patron`'s way is finished, can still be, and its last chance (left None when not `last_chance`, which a
+    reader asking only open or closed skips); None with no finishing piece."""
     end = _finish(world, patron)
     if end is None or not isinstance(end.learned, When):
         return None
@@ -73,7 +66,7 @@ def reach(state: State, world: World, patron: str) -> Reach | None:
         return Reach(finished=True, open=True)
     if not possible(state, world, end.learned):
         return Reach(finished=False, open=False)
-    for by, visit in _pending(state, world):
+    for by, visit in _pending(state, world) if last_chance else ():
         if not possible(state, world, end.learned, gone=frozenset({visit})):
             return Reach(finished=False, open=True, risk=visit, by=by)
     return Reach(finished=False, open=True)
