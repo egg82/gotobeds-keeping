@@ -58,7 +58,7 @@ record content keys consequences on later; nothing here reads a beat's text.
 from dataclasses import replace
 
 from ..commands import HandOver, Serve, Trade
-from ..day import ORDER, Slot
+from ..day import Slot
 from ..errors import Refused
 from ..marsh.assessor import riders
 from ..marsh.figure import at_dawn, reports
@@ -172,22 +172,6 @@ def next_beat(state: State, world: World) -> State:
     if gone is None:
         raise Refused("nothing_here")
     return gone[1]
-
-
-def let_go_slot(state: State, world: World) -> State:
-    """Every beat still to come in the current slot goes as by `Next()`, one at a time."""
-    while (gone := let_go_one(state, world)) is not None:
-        state = gone[1]
-    return terms.close(state, world)
-
-
-def let_go_day(state: State, world: World) -> State:
-    """Every beat still to come today, this slot and the later ones, goes as by `Next()`, one at a time."""
-    state = let_go_slot(state, world)
-    for slot in ORDER[ORDER.index(state.slot) + 1:]:
-        for beat in slot_beats(state, world, state.day, slot):
-            state = go(state, world, beat) if comes(state, world, beat) else state
-    return state
 
 
 def lapsing(state: State, day: int) -> tuple[Open, ...]:
