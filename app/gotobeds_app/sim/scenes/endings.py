@@ -107,9 +107,10 @@ def candidates(library: Library, beat: str, day: int, when: When) -> Iterator[Ca
         for ahead in ((), conds) if conds else ((),):
             for prefix in _prefixes(world, when, day):
                 aims = _routed(route, (*prefix, *ahead))
-                yield from (Candidate(aims, refuse) for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
+                yield from (Candidate(aims, refuse, late=route.late)
+                            for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
                 if not route.harmless:
-                    yield from (Candidate(_leaned(aims, lean)) for lean in leans)
+                    yield from (Candidate(_leaned(aims, lean), late=route.late) for lean in leans)
     yield from _further(library, when, day, routes, conds, alternatives(library, steer, day))
 
 
@@ -130,7 +131,8 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                     aims = _leaned(_routed(route, (*prefix, *ahead)), leaning.lean) if leaning.lean else \
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
-                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays)
+                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
+                                        route.late)
 
 
 def _came(run: Run, beat: str) -> bool:

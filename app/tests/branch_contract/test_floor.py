@@ -133,3 +133,15 @@ def test_fixed_by_date_parses_on_a_diagnosis_or_ask_visit(visit: str):
 def test_fixed_by_date_is_refused_on_a_trade():
     with pytest.raises(ContentFormatError):
         visit_from_data({**_raw("bryony_reed_cuts"), "fixed_by_date": True})
+
+
+def test_a_route_that_renews_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
+    from gotobeds_app.sim.branches.routes import route_player
+    from gotobeds_app.sim.run import play
+    lib = shipped()
+    late = next(r for r in load_routes(lib.world()) if r.late)
+    on_time = replace(late, late=False)
+    renewals = [[d for d, kind in play(lib, 1, "late", 50, using=route_player(r), checked=False).state.workings
+                 if kind == "keeping" and d > 40] for r in (on_time, late)]
+    assert renewals == [[42, 44, 46], [45, 47, 49]]
+    assert missing(late, "wat_kit_renewal", "diagnosis").late

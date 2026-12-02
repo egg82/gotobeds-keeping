@@ -243,7 +243,10 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
 rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
-within its window; a diagnosis the player starts later from the wall has the shorter window they chose. The
+within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
+changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
+the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
+else comes; the days it takes are not held to what they showed before (design ruling on #394). The
 simulator checks this as an invariant
 (`docs/engineering.md`, "Simulator").
 
@@ -387,6 +390,21 @@ a working whose cases bunch at the ceiling is raised in review.
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
+## Every mechanic is pointed at once, the first time it is needed
+
+"Players need to be directed to things the first time or they'll miss entire mechanics" (the owner, 2026-12-02, after
+reading the tester's first session). Every mechanic's first use is pointed at once, in the world, at the moment it is
+first needed, and never again. Spelling a thing out is still fine where the player goes looking for it: a working's
+rules on demand, the grimoire.
+
+The workings keep their guided Firsts. Everything else is introduced the way the bar's controls are (#353 part D): a
+step at a quiet moment, with the guide's highlight and one line in the shop's voice, a skip for each introduction, and
+one Settings switch, "Introduce the shop", that turns them all off together. The list is data: each mechanic has an id,
+the moment it is introduced, keyed on a field (the first want on the wall, the first night with work to do), and its
+line. A want the shop can make now and the mortar are one introduction: it points at the mortar. A steered play of the
+first days checks that each introduction comes before the first moment its mechanic is needed; a mechanic needed
+before it has been introduced fails the check.
+
 ## Every visit and case is reached
 
 Every visit in `visits.json` comes, and every case it carries (its diagnosis case, and
@@ -503,9 +521,11 @@ morning, so the reading also gives the last slot of that day that keeps the way 
 #321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
 open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
-trust or asking changed) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
+trust or asking changed, and no working done) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
 moment before, so "Still open" never turns into "Too late to finish" with no warning between. That warning is what "while there is still time to choose" means: the player sees
-the point of no return before passing it. The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
+the point of no return before passing it. The working that pays the last years is such a point: the walk at the next dawn is certain
+from then, so the days after it read as the marsh's that night, and every way the walk ends reads "Too late to finish" on
+the working itself, whose price already said so, never at the dawn with nothing done (#391). The foot reads "Last chance: Bryony, by Monday 2 March", "Still open", "Too
 late to finish" or "Finished", the date written as the calendar writes it. A way whose finishing piece is not in content yet says nothing
 about reach, never a guess.
 
@@ -698,7 +718,10 @@ honest result of spreading yourself thin, never a punishment, so every patron wh
 what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
 the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
 have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
-(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+(`hold` `spread` above `none`), and, when the mark stuck two weeks or more running at any point in the year (`hold`
+`longest_stuck`), the sexton chalked the same mark for weeks earlier in the year. It reads the longest run, in the past
+tense, because by the ending day the work has wound down and the mark as it stands can't be stuck (design ruling on
+#388); the line names no season, since the run the simulator finds falls in mid-March, in the calendar's thaw. The week
 runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
 at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
 (a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
@@ -943,12 +966,13 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds
+(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
+so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
-CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
-the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
-reading counts. The list may only shrink: a held scene that comes fails too.
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1121,7 +1145,7 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
 spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
-for four or more. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+for four or more: `stuck` for the run up to the latest reading, `longest_stuck` for the longest run of the year so far. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
 the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
 placeholders under #64.
 
