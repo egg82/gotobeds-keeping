@@ -16,7 +16,8 @@ import askedSchedule from './fixtures/asked_bryony_schedule.json';
 import bryonyAtCounter from './fixtures/bryony_at_counter.json';
 import sundewArrived from './fixtures/sundew_arrived.json';
 
-// Tuesday afternoon with the bottles still held: the herb bed and Josiah's cart, both takeable.
+// Tuesday afternoon, the bottles gone to Josiah as he went and a sleep tea made from the valerian still held: the herb bed and
+// Josiah's cart, both takeable.
 const tuesday = counterFrom(cartAfternoon as StateView);
 assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
@@ -30,7 +31,7 @@ const shown = tuesday.sourcing[1]!;
 assert.equal(ordered.hours_left, tuesday.slot.hoursLeft - shown.hours);
 const held = (id: string): number => ordered.stock.find((s) => s.id === id)?.count ?? 0;
 for (const h of shown.holdings) assert.equal(held(h.id), h.held_after, h.id);
-assert.equal(held('bottled_stock'), 0, 'the first wanted remedy held is the one taken');
+assert.equal(held('sleep_tea'), 0, 'the first wanted remedy held is the one taken');
 
 // After trading the bottles to Josiah at the counter, the cart is listed but refused: nothing left to pay with.
 const traded = counterFrom(eelAfternoon as StateView);

@@ -199,13 +199,6 @@
     "count": 1
    },
    {
-    "id": "bottled_stock",
-    "kind": "remedy",
-    "name": "Bottled remedies for Coldhythe",
-    "icon": "water",
-    "count": 1
-   },
-   {
     "id": "comfrey",
     "kind": "ingredient",
     "name": "Comfrey",
@@ -224,6 +217,13 @@
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
+    "count": 1
+   },
+   {
+    "id": "salt",
+    "kind": "ingredient",
+    "name": "Salt",
+    "icon": "salt",
     "count": 1
    },
    {

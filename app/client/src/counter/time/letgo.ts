@@ -12,6 +12,7 @@ function aheadLine(beat: AheadView): string {
   if (beat.takes.length > 0) return `${names(beat)} collects the ${beat.takes.map((r) => r.name.toLowerCase()).join(' and the ')} and leaves.`;
   if (beat.effect === 'commission' && beat.due !== null) return `${names(beat)} leaves. The case goes to the wall as a commission, due ${dayText(beat.due)}.`;
   if (beat.effect === 'asks_nothing') return `${names(beat)} leaves, and you have asked nothing for the work.`;
+  if (beat.effect === 'settles') return `${names(beat)} leaves, and the trade settles as they go.`;
   if (beat.effect === 'unseen') return beat.who.length === 0 ? 'The scene goes unread.' : `The scene with ${names(beat)} goes unread.`;
   return beat.kind === 'trade' ? `${names(beat)} leaves without trading.` : `${names(beat)} leaves.`;
 }

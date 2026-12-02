@@ -67,6 +67,12 @@ def test_each_exit_check_goes_red_on_a_planted_fault() -> None:
     assert ("exits.left[0]", "unknown_id") in found(put(with_rule(), ("exits", "left"), ["nope"]))
 
 
+def test_a_settling_trade_can_only_end_traded_so_it_needs_and_may_have_no_left_exit() -> None:
+    assert found(put(put(with_rule(), ("visits", 1, "settles"), True), ("visits", 1, "leaves"), {"traded": "bo_out"})) == []
+    assert found(put(with_rule(), ("visits", 1, "settles"), True)) == [("visits[1].leaves.left", "unreachable_exit")]
+    assert found(put(with_rule(), ("visits", 1, "leaves"), {"traded": "bo_out"})) == [("visits[1].leaves.left", "missing_own_exit")]
+
+
 def test_a_named_villager_missing_an_exit_of_their_own_is_red_and_anyone_else_takes_a_shared_one() -> None:
     d = with_rule()
     del d["visits"][0]["leaves"]["declined"]
