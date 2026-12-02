@@ -117,7 +117,25 @@ export class CounterState implements PageState {
       closePage: () => this.closePage(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
+      introduce: (intro: string, line: string | null, then: () => void) => this.introduce(intro, line, then),
     };
+  }
+
+  /** An introduction's step done (`intro/intro.ts`): the room redraws ungreyed, says `line` if given, then `then` runs
+   * whether or not the server answered, so an introduction never blocks its control. */
+  private introduce(intro: string, line: string | null, then: () => void): void {
+    const { counter, layer } = this;
+    if (counter === null || layer === undefined || this.sending) return;
+    this.sending = true;
+    void postCommand(counter.saveId, counter.commands, 'introduce', { intro }).then((outcome) => {
+      this.sending = false;
+      if (outcome.kind === 'played') {
+        this.counter = counterFrom(outcome.result.state);
+        this.message = line;
+        this.show(layer.ownerDocument, layer);
+      }
+      then();
+    });
   }
 
   private endSlot(control: HTMLElement): void {

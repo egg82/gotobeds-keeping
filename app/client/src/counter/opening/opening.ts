@@ -12,6 +12,7 @@ import { el, refuse } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { play } from '../talk/play';
+import { currentPrefs } from '../../shell/prefs';
 import { drawBackdrop, fitBackdrop } from './backdrop';
 import { drawBook, type News } from './book';
 import { drawPage } from './page';
@@ -100,7 +101,7 @@ export class OpeningState implements PageState {
   private sign(name: string, gender: string, control: HTMLElement): void {
     if (this.sending) return;
     this.sending = true;
-    void play(this.counter, 'name', { name, gender }).then((step) => {
+    void play(this.counter, 'name', { name, gender, introduce: currentPrefs().introduce === 'on' }).then((step) => {
       this.sending = false;
       if (step.kind !== 'moved') return refuse(control);
       this.counter = step.counter;

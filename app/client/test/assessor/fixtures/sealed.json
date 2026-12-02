@@ -65,7 +65,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    },
    {
     "id": "cobb_seal_order",
@@ -81,7 +82,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   ],
   "news": false
@@ -197,7 +199,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   },
   {
@@ -217,7 +220,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   }
  ],

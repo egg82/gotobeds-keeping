@@ -109,7 +109,8 @@ export class TitleScreen implements PageState {
       door: () => this.goIn(this.menu?.kind === 'continue' ? this.menu.newest.save_id : null),
       saves: () => this.openSaves(),
       device: () => this.openDevice(null),
-      settings: () => this.openSheet(new SettingsSheet(this.stack, () => this.closed('settings'))),
+      settings: () => this.openSheet(new SettingsSheet(this.stack, () => this.closed('settings'),
+        this.menu?.kind === 'continue' ? this.menu.newest.save_id : null)),
       retry: () => void this.retry(),
     };
     root.append(settingsPlate(doc, hands));

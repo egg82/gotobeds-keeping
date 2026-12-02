@@ -93,7 +93,25 @@ export class BackRoomState implements PageState {
       openJars: () => this.stack.push(new JarSheet(this.stack, () => { this.glint = false; this.draw(); })),
       endSlot: (control: HTMLElement) => { void endSlot(this.stack, counter, this.links.send, control); },
       toCounter: () => this.toCounter(),
+      introduce: (intro, line, then) => void this.introduce(view, intro, line, then),
     };
+  }
+
+  /** An introduction's step done (`intro/intro.ts`): the room redraws from the answer, then `then` runs either way. A
+   * greyed control's line is read on the table, as a working's is. */
+  private async introduce(view: StateView, intro: string, line: string | null, then: () => void): Promise<void> {
+    if (this.sending) return;
+    this.sending = true;
+    const outcome = await postCommand(view.save_id, view.commands, 'introduce', { intro });
+    this.sending = false;
+    if (outcome.kind === 'played') {
+      this.view = outcome.result.state;
+      const said: LineView = { id: intro, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text: line ?? '', points_at: [], cue: null }] };
+      this.lines = line === null ? [] : [said];
+      this.links.sync(outcome.result.state);
+      this.draw();
+    }
+    then();
   }
 
   private draw(): void {

@@ -65,7 +65,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    },
    {
     "id": "cobb_notice_text",
@@ -81,7 +82,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   ],
   "news": false
@@ -193,7 +195,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   },
   {
    "id": "wat_cobb_tomorrow",
@@ -209,7 +212,8 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   }
  ],
  "signs": [
@@ -230,7 +234,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   },
   {
@@ -250,7 +255,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null
    }
   }
  ],

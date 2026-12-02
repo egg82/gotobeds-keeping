@@ -1,20 +1,33 @@
 // Settings, from the corner plate: text size, font, motion and sound, each applied the moment it is pressed and shown on a
-// counter line at the top. Kept by this browser (shell/prefs.ts). Credits is a page inside the sheet.
+// counter line at the top. Kept by this browser (shell/prefs.ts). Credits is a page inside the sheet. "Introduce the shop"
+// belongs to the save the door opens: the row shows that save's switch and turns it with `introduce_shop`, and the browser
+// keeps the choice for the next new save.
+import { getState, postCommand } from '../api';
 import { el } from '../counter/dom';
 import { CHOICES, choose, currentPrefs, type Prefs, type Setting } from '../shell/prefs';
 import type { StateStack } from '../shell/stack';
 import { FrontSheet, pb } from './sheet';
 import { CREDITS, SAMPLE, SETTINGS } from './text';
 
-const ROWS: readonly Setting[] = ['size', 'font', 'motion', 'sound', 'volume'];
+const ROWS: readonly Setting[] = ['size', 'font', 'motion', 'sound', 'volume', 'introduce'];
 
 export class SettingsSheet extends FrontSheet {
   trace() { return { screen: 'settings' }; }
   private credits = false;
   private prefs: Prefs = currentPrefs();
 
-  constructor(stack: StateStack, closed: () => void) {
+  /** `save`: the save the door opens, whose switch the "Introduce the shop" row shows and turns; null with none. */
+  constructor(stack: StateStack, closed: () => void, private readonly save: number | null = null) {
     super(stack, closed);
+    if (save !== null) void this.readSave(save);
+  }
+
+  /** The save's own switch, once its state comes back; the browser's choice until then, or if it cannot be read. */
+  private async readSave(save: number): Promise<void> {
+    const state = await getState(save);
+    if (!state.ok) return;
+    this.prefs = { ...this.prefs, introduce: state.value.introductions.on ? 'on' : 'off' };
+    this.redraw();
   }
 
   protected title(): string {
@@ -53,8 +66,15 @@ export class SettingsSheet extends FrontSheet {
   }
 
   private pick(setting: Setting, value: string): void {
+    const was = this.prefs.introduce;
     this.prefs = choose(document.documentElement, setting, value as Prefs[typeof setting]);
     this.redraw(`.set-${setting}-${value}`);
+    if (setting === 'introduce' && value !== was && this.save !== null) void this.turn(this.save, value === 'on');
+  }
+
+  private async turn(save: number, on: boolean): Promise<void> {
+    const state = await getState(save);
+    if (state.ok && state.value.introductions.on !== on) await postCommand(save, state.value.commands, 'introduce_shop', { on });
   }
 
   private openCredits(): void {

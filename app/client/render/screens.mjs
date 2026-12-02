@@ -69,6 +69,12 @@ export const SCREENS = [
     steps: [tap('to_back_room'), tap('open_work'), walk] },
   { name: 'forgetting, walked through', state: 'forgetting/fixtures/forget_night', result: 'forgetting/fixtures/forgotten',
     steps: [tap('to_back_room'), tap('open_work'), walk] },
+  { name: 'introduce: the bar greyed at the opening', state: 'intro/fixtures/opening', steps: [] },
+  { name: 'introduce: her note, the first step', state: 'intro/fixtures/wall_notes', steps: [] },
+  { name: 'introduce: the slot passing, lit', state: 'intro/fixtures/slot_passes', steps: [read] },
+  { name: 'introduce: the wait for the cart, lit', state: 'intro/fixtures/waits', steps: [] },
+  { name: 'introduce: a greyed calendar tapped early', state: 'intro/fixtures/opening', result: 'intro/fixtures/calendar_tapped',
+    steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
   { name: 'unthreading, walked through', state: 'unthreading/fixtures/release_night', result: 'unthreading/fixtures/released',
     steps: [tap('to_back_room'), tap('open_work'), walk] },
 ];

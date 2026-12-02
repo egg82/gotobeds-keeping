@@ -101,6 +101,13 @@ const PLANTS = {
     const aside = document.querySelector('[data-action="set_aside"]');
     aside.after(aside.cloneNode(true));
   }],
+  'End live while Go on passes the slot': ['resting, the slot done', () => {
+    document.querySelector('[data-action="end_slot"]').removeAttribute('aria-disabled');
+  }],
+  'a greyed control without its name': ['introduce: the bar greyed at the opening', () => {
+    document.querySelector('[data-greyed]').removeAttribute('aria-label');
+  }],
+  'Menu greyed': ['introduce: the bar greyed at the opening', () => { document.querySelector('[data-action="menu"]').dataset.greyed = 'menu'; }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));
