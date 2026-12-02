@@ -375,7 +375,7 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    Bryony's not, since in it the nine nights never happened (design ruling on #104). Otherwise the top patron's ending
    plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
    both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
-   player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/test_mix_schedules.py`). If a
+   player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
    content change leaves fewer, the content changes (a deadline, a night, the order of beats, a recovery visit), never
    the rule (owner ruling on #104 and #111). Boots that fit has one such schedule, so every mix is shown reachable.
 
