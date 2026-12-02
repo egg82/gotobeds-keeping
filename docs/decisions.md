@@ -579,14 +579,14 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
 for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
-about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by any of two or more
 visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
 Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
 (`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
 Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
 holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
 on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
-told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
+told what Kit wants and says he will ask him (`wat_told`), or its second chance `wat_kit_supper` (`wat_told_again`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
 that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
 church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
@@ -743,31 +743,35 @@ What it took, in each patron's best play and with the worst single visit let go:
 | Patron | Best play | One visit let go |
 |---|---|---|
 | Wat | 7 to 8 | 5 to 8 |
-| Bryony | 4 to 8 | 2 to 4 (6 for her day-1 visit) |
+| Bryony | 4 to 8 | 2 to 6 |
 
-Abner (10, 6) and Lettice (8, 6) are unchanged; their numbers are what the pair's rule is measured against.
+Abner (10, and 8 with one visit let go, since his years have their own second chance) and Lettice (8, 6) are unchanged
+here; their numbers are what the pair's rule is measured against. Misses are lapses: a visit turned down brings no second
+chance back, so none of these numbers rests on a decline.
 
 - **A real problem can be worth more than two.** A reply may set `trust` (3 or more, only beside `real_problem`;
   `worth`, `standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
   Bryony's sleep tea and her told no are worth 4 each, so her two visits reach Lettice's 8, and Wat's release of Kit and
-  the easy end are worth 3, so his four reach 8. His 8 is a ceiling, not a start: with Abner's `abner_maud_years` let go
-  Abner stands at 6, and 8 is the most Wat may have against that. Anything more he is given must be a second chance,
-  never more points.
+  the easy end are worth 3, so his four reach 8, under Abner's 10 and within three-quarters of Abner's 8 when one of
+  Abner's visits is let go.
 - **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
-  for her coat, and worth what the missed one was: Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, when
-  her day-1 visit was not met), Wat's almswoman (`wat_almswoman_chest`, day 59, when he went unanswered about
-  Mother Sedge's rings) and Kit's supper (`wat_kit_supper`, day 66, when he went unanswered about Kit's ring). Wat's
-  third visit already had one in `wat_kit_cough`, which now pays what the release does. Each is a real problem told
-  plainly, so it adds no keeping and, since it is not on the path of anyone who met the visit it replaces, it is not one
-  more single point of failure in Everyone else is all right.
+  for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
+  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem and is worth
+  what a real problem usually is, 2. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
+  visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
+  Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
+  after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
+  ends with Wat saying he will ask Kit properly (`wat_told_again`), so it is a third way to meet Wat's fate in Everyone
+  else is all right. Bryony's day-4 visit has `bryony_tom_again` (#285), and Wat's third visit `wat_kit_cough`, which
+  now pays what the release does. Each is a real problem told plainly, so it adds no keeping and, since it is not on the
+  path of anyone who met the visit it replaces, it is not one more single point of failure in Everyone else is all
+  right.
 - **Rejected:** more visits that always come. Each would be another real problem Everyone else is all right needs met.
 - **Rejected:** a second chance that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
   expected visitors change under the player who was shown them, and the supply check fails.
 - **Rejected:** a term that moves trust. A missed visit takes its term with it, so it raises the ceiling and not the
   floor, and terms stay out of trust ("Patrons pay on terms").
 
-Left: Bryony's day-4 visit, let go, leaves her at 4, short of Lettice in Led home (held under #267) until it has a second
-chance too.
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
   patron back, the reverse of the design (ruling on #111, for #258).
 

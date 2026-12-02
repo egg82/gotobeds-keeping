@@ -1,6 +1,7 @@
 """The trust sources behind "Serving both patrons at their best" (docs/decisions.md): Bryony's two early real problems
 and Wat's Kit release and easy end are worth more than a real problem usually is, and each of Bryony's and Wat's early
-visits that can be missed has a later visit that comes only when it was, worth what the missed one was. Each test starts
+visits that can be missed has a later visit that comes only when it was missed, never after a decline, and whose real
+problem is worth what a real problem usually is. Each test starts
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 
@@ -14,11 +15,10 @@ WORLD = LIB.world()
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}
 
-MISSED = ("none", "declined")
 SECOND_CHANCES = [
-    ("bryony_friend_awake", 37, "bryony_gran_tired", (*MISSED, "gran_tonic", "gran_cordial"), "bryony_sleep_tea"),
-    ("wat_almswoman_chest", 59, "wat_sedge_rings", MISSED, "alms_release"),
-    ("wat_kit_supper", 66, "wat_kit_renewal", MISSED, "wat_told"),
+    ("bryony_friend_awake", 37, "bryony_gran_tired", ("none", "gran_tonic", "gran_cordial"), "bryony_sleep_tea"),
+    ("wat_almswoman_chest", 59, "wat_sedge_rings", ("none",), "alms_release"),
+    ("wat_kit_supper", 66, "wat_kit_renewal", ("none",), "wat_told"),
 ]
 
 
@@ -40,13 +40,14 @@ def test_a_second_chance_comes_only_when_the_visit_it_makes_up_for_was_missed(
     for result in states:
         assert holds(morning(day, results=((missed, result),)), WORLD, when)
     assert not holds(morning(day, results=((missed, served),)), WORLD, when)
+    assert not holds(morning(day, results=((missed, "declined"),)), WORLD, when), "a decline brings it back"
     assert not holds(morning(day), WORLD, when) or "none" in states
 
 
 @pytest.mark.parametrize(("visit", "villager", "remedy", "outcome"), [
     ("bryony_friend_awake", "bryony", "say_her_sleep", "bryony_told_sleep"),
     ("wat_almswoman_chest", "wat", "fetch_nephew", "wat_fetches_nephew"),
-    ("wat_kit_supper", "wat", "sit_with_kit", "wat_sits_with_kit"),
+    ("wat_kit_supper", "wat", "tell_kit_again", "wat_told_again"),
 ])
 def test_the_real_problem_of_a_second_chance_is_met_at_the_counter_and_earns_what_a_real_problem_does(
         visit: str, villager: str, remedy: str, outcome: str) -> None:
