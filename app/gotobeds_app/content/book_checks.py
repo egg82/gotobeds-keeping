@@ -1,5 +1,6 @@
 """The account book's load-time checks: `unknown_id` at `book.pages[i].villager` for a page naming no villager, then,
-when the book has any page, `missing_page` at `villagers[i]` for each villager without one; with an opening, `after_went`
+when the book has any page, `missing_page` at `villagers[i]` for each villager without one; with an opening, `missing_backdrop`
+at `book.opening.lines[i]` for a line of its scene that names no backdrop, `unknown_id` at `book.opening.news` for a line not in its scene, `after_went`
 at `book.opening.ebba[i].on` for an entry of Ebba's dated after the day she walked out (`book.opening.went`, compared
 within a calendar year, through the calendar), and `not_went_day` at `endings.endings[i].figures[j].day` for a day that is not
 that date's anniversary on the Everyone else ending, where she crosses the causeway on the day she went (the reasons and
@@ -27,6 +28,12 @@ def _book(content: Content, calendar: Calendar) -> Iterator[Problem]:
     opening = content.book.opening
     if opening is None:
         return
+    scene = next((s for s in content.scenes if s.id == opening.scene), None)
+    lines = {ln.id: ln for ln in content.lines}
+    yield from (Problem(f"book.opening.lines[{i}]", "missing_backdrop")
+                for i, lid in enumerate(scene.lines if scene is not None else ()) if lines[lid].backdrop is None)
+    if scene is not None and opening.news not in scene.lines:
+        yield Problem("book.opening.news", "unknown_id")
     yield from (Problem(f"book.opening.ebba[{i}].on", "after_went")
                 for i, e in enumerate(opening.ebba) if _placed(calendar, e.on) > _placed(calendar, opening.went))
     for i, ending in enumerate(content.endings.endings if content.endings is not None else ()):

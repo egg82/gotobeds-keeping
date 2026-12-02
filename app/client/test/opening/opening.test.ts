@@ -12,7 +12,10 @@ assert.equal(needsName(fresh), true, 'a save with no commands and no name asks f
 assert.deepEqual(fresh.you.genders, ['she', 'he', 'they']);
 assert.equal(fresh.you.name_max, 24);
 assert.ok(fresh.opening !== null, 'a fresh save carries the opening');
-assert.equal(fresh.opening.lines.length, 4);
+assert.equal(fresh.opening.lines.length, 5);
+assert.deepEqual(fresh.opening.lines.map((l) => l.backdrop), ['counter', 'counter', 'window', 'counter', 'counter'], 'each line names its picture');
+assert.deepEqual(fresh.opening.unwritten, ['9 March.', '10 March.', '11 March.']);
+assert.equal(fresh.opening.lines[fresh.opening.news_from]?.id, 'opening_labels', 'the news shows from the labels line');
 assert.ok(fresh.opening.lines.every((l) => l.speaker.kind === 'shop'), 'the opening is in the shop voice');
 assert.ok(fresh.opening.ebba.length > 0 && fresh.opening.label !== null);
 assert.equal(fresh.opening.skippable, false, "the browser's first save cannot skip it");

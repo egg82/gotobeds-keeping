@@ -42,7 +42,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
-  next 400 days), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
+  next 400 days), then `past_the_walk` (the last years are paid and it begins on the walk's day or after), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
   on its own: `wait.py`). Nothing but the day, slot, hours and turn changes, except
   what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes

@@ -3912,6 +3912,17 @@
             },
             "type": "array",
             "title": "Spans"
+          },
+          "backdrop": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdrop"
           }
         },
         "type": "object",
@@ -4254,6 +4265,17 @@
             "type": "array",
             "title": "Ebba"
           },
+          "news_from": {
+            "type": "integer",
+            "title": "News From"
+          },
+          "unwritten": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unwritten"
+          },
           "lines": {
             "items": {
               "$ref": "#/components/schemas/LineView"
@@ -4280,6 +4302,8 @@
         "type": "object",
         "required": [
           "ebba",
+          "news_from",
+          "unwritten",
           "lines",
           "label",
           "skippable"
@@ -5935,7 +5959,7 @@
           "walk"
         ],
         "title": "SupplyDayView",
-        "description": "A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."
+        "description": "A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):\neverything on it comes true. The walk's day and the days after it carry no event or feast."
       },
       "TagView": {
         "properties": {

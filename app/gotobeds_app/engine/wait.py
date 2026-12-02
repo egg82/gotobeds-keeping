@@ -14,6 +14,7 @@ from .passing.dawn import dawn
 from .passing.empty import passes
 from .skip import stop_day
 from .slots import day_facts, enter
+from .standing.costs import walk_day
 from .state import State
 from .counter import let_go, visits
 from .counter.aside import calls_back
@@ -57,7 +58,8 @@ def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
 
 def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
-    Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days;
+    Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days; Refused("past_the_walk") when
+    the last years are paid and it begins on the walk's day or after, which nothing but the walk reaches;
     Refused("played_day_between") when a played day, or a beat with nothing placed (`skip.py`, `stop_day`: Ebba's
     arrival at the back step, the walk's dawn; or a villager calling back for a remedy set aside, `counter/aside.py`),
     lies before the arrival; Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
@@ -68,6 +70,9 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     arrival = calendar.next_start(state.day, target)
     if arrival is None:
         raise Refused("no_such_day")
+    walk = walk_day(state)
+    if walk is not None and arrival >= walk:
+        raise Refused("past_the_walk")
     stop = stop_day(state)
     if visits.played_between(world, state.day, arrival) or (stop is not None and stop < arrival):
         raise Refused("played_day_between")

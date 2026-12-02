@@ -103,6 +103,16 @@ function loading(counter: Counter, options: Option[]): Square[] {
   return marked([today, ...later.map((d) => blank(d, 'named', false))], counter.ledger).slice(0, SHOWN);
 }
 
+/** Deadlines are composed here from the ledger, not served with the days: none is drawn on the walk's day or after it,
+ * nor a square past the week for one. */
+function pastTheWalk(squares: Square[]): Square[] {
+  const at = squares.findIndex((s) => s.walk);
+  if (at < 0) return squares;
+  const kept = squares.filter((s, i) => i <= at || s.kind !== 'named');
+  for (const s of kept.slice(at)) s.pins = [];
+  return kept;
+}
+
 /** The squares to draw: the API's week, then any deadline past it; before the week loads, the days already named. */
 export function weekOf(counter: Counter, options: Option[], schedule: ScheduleView | null = null): Square[] {
   if (schedule === null) return loading(counter, options);
@@ -110,7 +120,7 @@ export function weekOf(counter: Counter, options: Option[], schedule: ScheduleVi
   const last = week[week.length - 1]?.number ?? counter.day.number;
   const later = new Map(counter.ledger.filter((e) => e.due.day > last).map((e) => [e.due.day, e.due]));
   const after = [...later.values()].sort((a, b) => a.day - b.day).map((d) => blank(d, 'named', false));
-  return marked([...week, ...after], counter.ledger);
+  return pastTheWalk(marked([...week, ...after], counter.ledger));
 }
 
 const FACE_SCALE = 'max(1, round(down, calc(var(--iu) / 2), 1))';
