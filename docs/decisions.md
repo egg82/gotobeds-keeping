@@ -215,6 +215,15 @@ simulator checks this as an invariant
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
 refused action pulses visually and never explains itself in text.
 
+## A line plays once per showing
+
+A scene or visit shows its lines once each time it comes to the counter, and the page keeps its place in them while the
+same beat stays there: a make at the mortar, a page closed or any command that says nothing new redraws the counter
+without reading the lines again (owner, on #346, after the sleep tea label played twice on day one). No line id is shown
+twice in one day unless its scene carries `repeatable`, a field in the content. The simulator fails any steered run
+that does, checking the lines each beat brings as it comes to the counter. Lines that ride in on later days are across
+days, and unaffected.
+
 ## Choices are open sets
 
 The answer to a story puzzle lives in the ordinary verbs: what is brewed, which job is taken or dropped, who is told
