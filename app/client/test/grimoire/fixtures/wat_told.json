@@ -491,7 +491,7 @@
       "lines": [
        "Found: Kit's asking to grow",
        "Told him what Kit wants.",
-       "He'll wait for Michaelmas. He didn't hear the rest.",
+       "He'll wait for Michaelmas. He didn't hear that Kit wants it stopped.",
        "Not what was asked. What was wrong."
       ]
      }
@@ -533,7 +533,7 @@
     {
      "id": "bryony_way_never",
      "hand": "ebba",
-     "text": "Bryony. Never asked it for so much as a fine day, that matters.",
+     "text": "Bryony. She has never asked the marsh for so much as a fine day, and that matters.",
      "written": null,
      "finishes": false
     },
@@ -610,7 +610,7 @@
     {
      "id": "wat_way_order",
      "hand": "mine",
-     "text": "Wat knew Mother Sedge's order without stopping to think: the tooth, then the bit, then the grass. He has stood by and watched this work done more than once.",
+     "text": "Wat knew Mother Sedge's order without stopping to think: the milk tooth, then the bridle bit, then the fen grass. He has stood by and watched this work done more than once.",
      "written": {
       "day": 10,
       "month": 2,
