@@ -8,7 +8,7 @@ import pytest
 
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.content import check_grimoire
-from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, World, apply, counter, list_names, yours_written
+from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, World, apply, counter, list_names, yours_written
 from gotobeds_app.engine.endings.fixed import met_by
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.story.endings import changed_after
@@ -124,8 +124,9 @@ def test_only_a_scene_of_this_ending_may_write_the_shopkeeper_s_line():
     lib = shipped()
     entries = lib.content.grimoire.entries
     i = next(i for i, e in enumerate(entries) if e.id == "list_yours")
-    assert entries[i].learned is not None
-    moved = replace(entries[i], learned=replace(entries[i].learned, beat="bryony_called_it_off"))  # type: ignore[arg-type]
+    learned = entries[i].learned
+    assert isinstance(learned, When)
+    moved = replace(entries[i], learned=replace(learned, beat="bryony_called_it_off"))
     planted = replace(lib.content, grimoire=replace(lib.content.grimoire, entries=(*entries[:i], moved, *entries[i + 1:])))
     problems = {(p.where, p.reason) for p in check_grimoire(planted, {}, {})}
     assert (f"grimoire.entries[{i}].learned", "not_hardest") in problems
