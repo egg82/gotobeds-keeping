@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 191,
+  "save_id": 241,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -99,6 +99,7 @@
     "declinable": true
    }
   ],
+  "wants": [],
   "stock": [
    {
     "id": "bottled_stock",
@@ -305,56 +306,9 @@
    "name_max": 24
   },
   "opening": null,
-  "offered_wait": {
-   "id": "carter",
-   "name": "The carter",
-   "preview": {
-    "target": "carter",
-    "days": [
-     {
-      "day": 1,
-      "month": 2,
-      "day_of_month": 2,
-      "weekday": "monday",
-      "feast": {
-       "id": "candlemas",
-       "name": "Candlemas",
-       "hour": null
-      },
-      "village_names": [],
-      "moon": "waning_gibbous",
-      "events": [],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     }
-    ],
-    "arrives": {
-     "day": 2,
-     "month": 2,
-     "day_of_month": 3,
-     "weekday": "tuesday",
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    },
-    "due": [],
-    "passing": []
-   }
-  },
-  "idle": null,
+  "slot_done": false,
+  "closing": null,
+  "offered_wait": null,
   "shelves": [
    {
     "id": "front",

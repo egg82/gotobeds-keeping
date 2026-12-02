@@ -43,7 +43,7 @@ def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a
     scenes = {s.id: s for s in LIB.content.scenes}
     assert scenes["sleep_tea_label"].guides_make == "sleep_tea"
     assert scenes["bryony_back_for_tea"].when == engine.When("bryony_gran_tired", ("owed",))
-    assert (scenes["salt_jar_empty"].when, scenes["salt_jar_empty"].offers_wait) == (engine.When("wilf_eels", ("traded",)), "carter")
+    assert scenes["salt_jar_empty"].when == engine.When("wilf_eels", ("traded",))  # the wait for the cart comes after he goes
 
 
 def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to_or_the_tea_still_owed() -> None:
@@ -150,7 +150,6 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("placed twice", plant(["days", "played", 0, "afternoon"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
     ("when beat", plant(["scenes", 3, "when", "beat"], "nobody"), ("scenes[3].when.beat", "unknown_id")),
     ("guides make", plant(["scenes", 2, "guides_make"], "nothing"), ("scenes[2].guides_make", "unknown_id")),
-    ("offers wait", plant(["scenes", 4, "offers_wait"], "nobody"), ("scenes[4].offers_wait", "unknown_id")),
     ("unplaced", plant(["days", "played", 1, "night"], []), ("scenes[1]", "unplaced")),
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
     ("vignette line", plant(["idle", "vignettes", 0, "line"], "nothing"), ("idle.vignettes[0].line", "unknown_id")),

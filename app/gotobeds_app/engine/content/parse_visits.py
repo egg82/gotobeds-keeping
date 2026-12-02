@@ -8,7 +8,7 @@ from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
 from .model import LEAVE_KINDS, Pick, Reply, Term, Visit, When
-from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced
+from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -192,17 +192,22 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait", "lets_go", "shows_list", "step",
-                                                                     "leaves", "repeatable"))
+    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
+                                                                     "leaves", "repeatable", "wants"))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
                  source(o, where), _when(o, where),
                  text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
-                 text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None,
                  text(o["lets_go"], at(where, "lets_go")) if "lets_go" in o else None,
                  flag(o["shows_list"], at(where, "shows_list")) if "shows_list" in o else False,
                  choice(o["step"], at(where, "step"), SCENE_STEPS) if "step" in o else None,
                  text(o["leaves"], at(where, "leaves")) if "leaves" in o else None,
-                 flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False)
+                 flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
+                 wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None)
+
+
+def _want(data: Any, where: str) -> Want:
+    o = obj(data, where, ("recipe", "event", "line"), ())
+    return Want(text(o["recipe"], at(where, "recipe")), text(o["event"], at(where, "event")), text(o["line"], at(where, "line")))
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

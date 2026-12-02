@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 58,
-  "commands": 5,
+  "save_id": 14,
+  "commands": 6,
   "day": 2,
   "month": 2,
   "day_of_month": 3,
@@ -197,6 +197,51 @@
     "terms": [],
     "taken": null,
     "declinable": true
+   }
+  ],
+  "wants": [
+   {
+    "scene": "salt_jar_empty",
+    "recipe": "salt_eel",
+    "line": {
+     "id": "want_salt_for_eels",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You need salt for the eels.",
+       "points_at": [],
+       "cue": null
+      }
+     ]
+    },
+    "event": "carter",
+    "event_name": "The carter",
+    "arrives": {
+     "day": 2,
+     "month": 2,
+     "day_of_month": 3,
+     "weekday": "tuesday",
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "winter",
+     "weather": "fog"
+    }
    }
   ],
   "stock": [
@@ -395,8 +440,9 @@
    "name_max": 24
   },
   "opening": null,
+  "slot_done": false,
+  "closing": null,
   "offered_wait": null,
-  "idle": null,
   "shelves": [
    {
     "id": "front",
@@ -518,33 +564,6 @@
    "weather": "fog"
   }
  ],
- "said": [
-  {
-   "id": "wilf_leaves_pail",
-   "speaker": {
-    "kind": "shop",
-    "id": null,
-    "name": null
-   },
-   "mood": "neutral",
-   "spans": [
-    {
-     "text": "Wilf picks up his pail and goes off into the fog. ",
-     "points_at": [],
-     "cue": null
-    },
-    {
-     "text": "The door bangs shut behind him",
-     "points_at": [],
-     "cue": "door"
-    },
-    {
-     "text": ".",
-     "points_at": [],
-     "cue": null
-    }
-   ]
-  }
- ],
+ "said": [],
  "meets": null
 }

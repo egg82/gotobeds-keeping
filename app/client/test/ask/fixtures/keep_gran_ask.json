@@ -1,5 +1,5 @@
 {
- "save_id": 209,
+ "save_id": 260,
  "commands": 60,
  "day": 22,
  "month": 2,
@@ -96,6 +96,7 @@
   "owing": null
  },
  "ledger": [],
+ "wants": [],
  "stock": [
   {
    "id": "bottled_stock",
@@ -425,8 +426,9 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": null,
  "shelves": [
   {
    "id": "front",

@@ -11,7 +11,7 @@ function aheadLine(beat: AheadView): string {
   if (beat.effect === 'commission' && beat.due !== null) return `${names(beat)} leaves. The case goes to the wall as a commission, due ${dayText(beat.due)}.`;
   if (beat.effect === 'asks_nothing') return `${names(beat)} leaves, and you have asked nothing for the work.`;
   if (beat.effect === 'unseen') return beat.who.length === 0 ? 'The scene goes unread.' : `The scene with ${names(beat)} goes unread.`;
-  return beat.kind === 'trade' ? `${names(beat)} leaves, and the trade goes with them.` : `${names(beat)} leaves.`;
+  return beat.kind === 'trade' ? `${names(beat)} leaves without trading.` : `${names(beat)} leaves.`;
 }
 
 export function letGoLines(preview: EndSlotPreviewView): string[] {

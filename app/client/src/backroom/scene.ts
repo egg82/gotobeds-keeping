@@ -21,7 +21,7 @@ export interface RoomActions {
   openGrimoire(): void;
   /** The account's jar shelf, across all its saves. */
   openJars(): void;
-  endSlot(): void;
+  endSlot(control: HTMLElement): void;
   toCounter(): void;
 }
 
@@ -84,7 +84,7 @@ function shelf(doc: Document, counter: Counter, actions: RoomActions, glint: boo
     shelfButton(doc, 'props', 'window_frame', 'open_window', () => actions.openWindow()),
     jarButton(doc, actions, glint),
     el(doc, 'span', 'spacer'),
-    endButton(doc, counter, () => actions.endSlot()),
+    endButton(doc, counter, (b) => actions.endSlot(b)),
     back,
   );
   return bar;

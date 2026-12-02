@@ -1,5 +1,5 @@
 {
- "save_id": 24,
+ "save_id": 23,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -57,6 +57,51 @@
    "terms": [],
    "taken": null,
    "declinable": false
+  }
+ ],
+ "wants": [
+  {
+   "scene": "salt_jar_empty",
+   "recipe": "salt_eel",
+   "line": {
+    "id": "want_salt_for_eels",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You need salt for the eels.",
+      "points_at": [],
+      "cue": null
+     }
+    ]
+   },
+   "event": "carter",
+   "event_name": "The carter",
+   "arrives": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   }
   }
  ],
  "stock": [
@@ -454,13 +499,9 @@
   "name_max": 24
  },
  "opening": null,
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
- "idle": {
-  "hours": 1,
-  "ends_slot": false,
-  "ends": null,
-  "place": "door"
- },
  "shelves": [
   {
    "id": "front",

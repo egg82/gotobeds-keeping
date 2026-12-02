@@ -14,7 +14,6 @@ from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_named, print_not_checked, print_reach,
                      print_reached, print_repeats, print_run, print_shop, print_sizes)
 from .run import Failure, Run, play
-from .sitting import Sitter
 from .content.weather import check_weather
 from .policies import measure
 
@@ -25,14 +24,14 @@ def target_day(library: Library) -> int:
 
 
 def plain_pools(library: Library) -> dict[str, int]:
-    """Per calendar season, how many ordinary vignettes a wait can say."""
+    """Per calendar season, how many ordinary vignettes a slot can close on."""
     idle = library.content.idle
     return {} if idle is None else {s.id: len(idle.pool(False, s.id)) for s in library.calendar.seasons}
 
 
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
-    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
-    every slot that offers it (`sitting.py`), and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
+    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette repeats,
+    and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes; last, every visit and case reached by one of those steered runs (`branches/reached.py`)."""
     target = days if days is not None else target_day(library)
     world = library.world()
@@ -43,11 +42,8 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         for player in PLAYERS:
             run = play(library, seed, player, target)
             print_run(run, world)
+            print_repeats(run, plain_pools(library))
             failures += run.failures
-        sitter = play(library, seed, "sitter", target, using=Sitter())
-        print_run(sitter, world)
-        print_repeats(sitter, plain_pools(library))
-        failures += sitter.failures
         shut = check_shop(library, seed, target)
         print_shop(seed, shut)
         failures += shut

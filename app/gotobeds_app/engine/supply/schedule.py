@@ -28,7 +28,7 @@ rolled.
 
 from dataclasses import dataclass
 
-from ..content import Recipe
+from ..content import Recipe, Visit
 from ..passing.beat_state import holds
 from ..state import Open, State
 from ..world import World
@@ -117,6 +117,12 @@ def offered(world: World, ingredient: str, day: int) -> bool:
     if item is not None and any(s.kind == "herb_bed" for s in item.supplies):
         return True
     return any(ingredient in a.ingredients for a in arrivals_on(world, day))
+
+
+def placed_on(state: State, world: World, day: int) -> tuple[Visit, ...]:
+    """The visits placed on `day` whose `when` holds in `state`, in slot then beat order."""
+    visits = {v.id: v for v in world.content.visits}
+    return tuple(visits[b] for b in _placed(world, day) if b in visits and holds(state, world, visits[b].when))
 
 
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:

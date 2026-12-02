@@ -13,6 +13,15 @@ SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_la
 
 
 @dataclass(frozen=True)
+class Want:
+    """Something the shop wants that a calendar event will bring: the recipe it is wanted for, the event, and the line in
+    the shop's voice its wall note says. It stands from the scene seen until the recipe is made or it is turned down."""
+    recipe: str
+    event: str
+    line: str
+
+
+@dataclass(frozen=True)
 class Scene:
     """A story moment away from the counter, or one no customer brings."""
     id: str
@@ -24,8 +33,6 @@ class Scene:
     """The scene comes only while this holds; None: always."""
     guides_make: str | None = None
     """A recipe id: while the scene is at the counter and the recipe can be made, the page guides making it (its First)."""
-    offers_wait: str | None = None
-    """A calendar event or feast id: the scene offers waiting for it, when the rules allow that wait now."""
     lets_go: str | None = None
     """A ring every holder in the cast lets go of as the scene is seen (story bible, "It holds only while someone can't
     let go"), or None."""
@@ -39,6 +46,8 @@ class Scene:
     cast, or one whose villager stays on into the next beat)."""
     repeatable: bool = False
     """The scene may come to the counter more than once in a day; any other plays its lines once a day."""
+    wants: Want | None = None
+    """What seeing the scene puts on the ledger as a want (`counter/wants.py`); None for nothing."""
 
 
 @dataclass(frozen=True)

@@ -22,8 +22,9 @@ import waitLapse from './fixtures/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
 import waitableThirtyFive from './fixtures/waitable_day_thirty_five.json';
 import keptEel from '../make/fixtures/made_kept_eel.json';
-import idleLastHour from './fixtures/idle/last_hour.json';
-import sitOutResult from './fixtures/idle/sit_out_result.json';
+import slotDone from './fixtures/settled/slot_done.json';
+import { endSlot as endTheSlot } from '../../src/counter/time/end';
+import type { PageState, StateStack } from '../../src/shell/stack';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const counterOf = (state: unknown) => counterFrom(state as StateView);
@@ -52,7 +53,7 @@ const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: '
 assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
 assert.deepEqual(letGoLines(plainVisit), ['Wilf Saberton leaves.', '1 hour goes unspent.']);
-assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade goes with them.'], 'no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'no hours left, none said to go unspent');
 
 // The calendar offers only the waits the rules allow now (decisions.md, "Every option works as worded"), and nothing is
 // asked of the api per target.
@@ -126,10 +127,18 @@ const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null
 assert.deepEqual(passingText([step] as LineView[]), ['Ebba is at the back step.']);
 assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'nothing passes unseen on a wait with no figure');
 
-// The last-hour sit ends the slot, so it shows what ending the slot lets go, from the preview the state carries: the same
-// lines as the end sheet's, but the hour is spent by sitting, so none goes unspent. The sit it sends lands where that says.
-const sit = counterOf((idleLastHour as CommandResult).state).idle!;
-assert.deepEqual(letGoLines(sit.ends!), ['No one is at the counter.']);
-const sat = (sitOutResult as CommandResult).state;
-assert.deepEqual([sat.slot, sat.day], [sit.ends!.next_slot, sit.ends!.arrives.day], 'the sit lands where its preview said');
-assert.equal(sat.hours_left > 0, true, 'the next slot has its hours');
+// Ending a slot asks first only when it lets something go: with nothing to lose it is sent as asked, and the sheet comes
+// up, holding the preview it was asked on, only when the preview says something goes.
+async function ending(preview: unknown): Promise<{ sent: string[]; pushed: PageState[] }> {
+  const sent: string[] = [];
+  const pushed: PageState[] = [];
+  const stack = { push: (s: PageState) => { pushed.push(s); } } as unknown as StateStack; // records pushes -- node has no DOM to lay a sheet in
+  await endTheSlot(stack, counterOf((slotDone as CommandResult).state), (kind) => { sent.push(kind); }, {} as HTMLElement,
+    async () => json(preview));
+  return { sent, pushed };
+}
+assert.equal((endAfternoon as EndSlotPreviewView).lets_go, false);
+assert.deepEqual(await ending(endAfternoon), { sent: ['end_slot'], pushed: [] });
+assert.equal(morning.lets_go, true);
+const lettingGo = await ending(morning);
+assert.deepEqual([lettingGo.sent, lettingGo.pushed.length], [[], 1]);

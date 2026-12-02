@@ -159,6 +159,8 @@ class State:
     passed: tuple[str, ...] = ()
     """The beats that went, by the slot or the day ending, before they reached the counter, in order; a beat the player
     let go by `Next`, or acted on, is not listed. `standing/met.py` reads it."""
+    wants: tuple[str, ...] = ()
+    """The scenes whose want stands on the ledger, in the order seen (`counter/wants.py`)."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

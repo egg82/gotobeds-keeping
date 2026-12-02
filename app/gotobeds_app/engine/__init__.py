@@ -33,12 +33,11 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   reason code; a refused command leaves nothing changed (states are immutable values).
 - Slots: morning, afternoon, night, then the next day's morning. Entering a slot gives it its full hours, except a slot
   the calendar closes on that day, which has 0.
-- `Wait(hours)` spends `hours` of the current slot. Refusal codes, checked in this order: `bad_hours` (hours < 1),
-  `slot_closed` (the calendar closes the current slot), `not_enough_hours` (more than `hours_left`). In the front room it draws
-  `vignette(state, world)` and, on the slot's last hour, ends the slot as `EndSlot()` does (`sit_end` previews it, `counter/idle.py`).
+- `Wait(hours)` spends `hours` of the slot and nothing else; refused, in order: `bad_hours` (< 1), `slot_closed`, `not_enough_hours`.
 - `EndSlot()` moves to the next slot and is never refused, closed slot or not: a closed slot offers nothing and is
   passed by it. Ending a night with nothing open may also skip to the next played day's morning (`skip.py`), and with
-  content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`).
+  content every empty slot after the one entered passes on its own, up to the last played day (`passing/empty.py`); from a
+  done slot it counts the draws of its closing vignette (`counter/idle.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
@@ -70,7 +69,7 @@ listed date or after the last it is None (unknown), never extrapolated. With no 
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
-- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `idles(state, world)`: the `Sit` of `IDLE_HOURS` offered, or None.
+- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `blocked_wait(state, world)`: the counter's `Waitable` (`supply/blocked.py`).
 
 # Content
 
@@ -263,7 +262,8 @@ from .counter.order import counter
 from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
-from .counter.idle import IDLE_HOURS, Sit, idles, sit_end, vignette
+from .counter.idle import closing, slot_done
+from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .slots import day_facts, enter, is_shut
 from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
@@ -296,5 +296,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
+    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "closing", "slot_done", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

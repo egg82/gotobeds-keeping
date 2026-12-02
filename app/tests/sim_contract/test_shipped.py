@@ -62,20 +62,20 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
     assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
+    assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
     told = play(library(), 3, "diligent", MAY_FAIR_ENDS)
     assert told.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 5  # Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
 
 
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
     renewed = play(library(), 1, "obliging", MAY_FAIR_ENDS)
     assert renewed.failures == ()
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 6  # Kit's, Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's, and all three of Mother Sedge's renewed
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
@@ -147,8 +147,8 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.done"):
         assert f"event={event}" in out
-    assert out.count("event=sim.run") == 4 and "minutes=" in out  # each player, then the one who sits (sim/sitting.py)
-    assert "repeat_rate=" in out and "plain_pool=" in out
+    assert out.count("event=sim.run") == 3 and "minutes=" in out  # each player
+    assert "closed=" in out and "repeat_rate=" in out and "plain_pool=" in out
 
 
 def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(

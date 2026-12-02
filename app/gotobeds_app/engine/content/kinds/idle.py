@@ -1,12 +1,12 @@
-"""What a wait in the front room says, as content (docs/decisions.md, "Waiting is a vignette, and the odd one is off"):
-the vignettes Chance draws from, and how rare the off customer is. Format, in `front/idle.json` (an optional content
-kind; without it a wait says nothing):
+"""What a done front-room slot closes on, as content (docs/decisions.md, "A slot with nothing more in it closes on a
+vignette, and the odd one is off"): the vignettes Chance draws from, and how rare the off customer is. Format, in
+`front/idle.json` (an optional content kind; without it a slot closes on nothing):
 
 ```
-idle:      {"off_one_in": int >= 2 (one wait in every this many, in each run of that many, is an off one),
+idle:      {"off_one_in": int >= 2 (one closing in every this many, in each run of that many, is an off one),
             "vignettes": [vignette, ...] (at least 1), "source"}
-vignette:  {"id", "line": line id (what the wait says), "place": one of `PLACES` (where in the shop the hour is spent,
-            which the wait's label names), "off"?: bool (default false: an ordinary one),
+vignette:  {"id", "line": line id (what the slot closes on), "place": one of `PLACES` (where in the shop it
+            happens), "off"?: bool (default false: an ordinary one),
             "season"?: calendar season id (default: any season), "source"}
 ```
 

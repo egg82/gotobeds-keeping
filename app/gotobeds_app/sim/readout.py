@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next,
                                  Renew, Serve, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
-                                 ending, level_now, post_on, promises_kept, sealed_nights, vignette)
+                                 closing, ending, level_now, post_on, promises_kept, sealed_nights)
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
@@ -105,8 +105,8 @@ class Readout:
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
     """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`)."""
-    sat: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
-    """Per season, the vignettes front-room waits said, in the order said."""
+    closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    """Per season, the vignettes done front-room slots closed on, in the order said."""
     martinmas_post: int | None = None
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
@@ -145,15 +145,15 @@ class Readout:
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
         self.forgettings += isinstance(command, Burn)
-        said = vignette(before, world) if isinstance(command, Wait) else None
+        said = closing(before, world) if isinstance(command, EndSlot) else None
         if said is not None:
-            self.sat.setdefault(world.calendar.facts(before.day).season or "-", []).append(said.id)
+            self.closed.setdefault(world.calendar.facts(before.day).season or "-", []).append(said.id)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
 
     def repeats(self) -> dict[str, tuple[int, int]]:
-        """Per season, (waits sat, waits that said a vignette already said that season)."""
-        return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.sat.items())}
+        """Per season, (slots closed on a vignette, closings that said a vignette already said that season)."""
+        return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.closed.items())}
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()

@@ -17,11 +17,12 @@ export interface Talk {
 
 /** `replies` (the lines a command answered with) come first, then the beat's own lines. A visit asking its terms lists
  * the lines that promised its work, which the reply to that promise has just said, so after a reply they are not read
- * twice. */
-export function talkFor(visit: CounterView | null, replies: Item[]): Talk {
+ * twice. With nobody at the counter, a done slot's `closing` vignette is the last line. */
+export function talkFor(visit: CounterView | null, replies: Item[], closing: LineView | null = null): Talk {
   const asking = visit?.terms != null && replies.length > 0;
   const own = (asking ? [] : visit?.lines ?? []).map((line): Item => ({ line, people: visit?.who ?? [] }));
-  return { items: [...replies, ...own] };
+  const last: Item[] = visit === null && closing !== null ? [{ line: closing, people: [] }] : [];
+  return { items: [...replies, ...own, ...last] };
 }
 
 /** True when `after` is the showing `before` already drew: the same beat, in the same slot of the same day, and the

@@ -12,7 +12,7 @@ import { ShelvesSheet } from './shelves/sheet';
 import { GrimoireSheet } from '../grimoire/sheet';
 import { MakeSheet } from './make/sheet';
 import { SourceSheet } from './source/sheet';
-import { EndSheet } from './time/end';
+import { endSlot } from './time/end';
 import { WaitOfferSheet } from './time/offer';
 import { makeGuide } from './make/guide';
 import { PassedSheet } from './time/passed';
@@ -24,7 +24,7 @@ import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
-import { atEnd, sameShowing, talkFor, type Item } from './talk/talk';
+import { atEnd, sameShowing, talkFor, type Item, type Talk } from './talk/talk';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
 
@@ -74,7 +74,12 @@ export class CounterState implements PageState {
   }
 
   private reading(): Reading {
-    return { talk: talkFor(this.shown()?.visit ?? null, this.replies), index: this.index, message: this.message, page: this.page() };
+    return { talk: this.talk(), index: this.index, message: this.message, page: this.page() };
+  }
+
+  private talk(): Talk {
+    const shown = this.shown();
+    return talkFor(shown?.visit ?? null, this.replies, shown?.closing ?? null);
   }
 
   /** The account-book page open beside the visitor: after any reply to the last command is read, until it is closed. */
@@ -105,9 +110,8 @@ export class CounterState implements PageState {
         if (this.counter !== null) this.stack.push(new SourceSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c)));
       },
       openWait: () => { if (this.counter !== null) this.stack.push(new WaitOfferSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
-      sitOut: () => this.sitOut(),
       toTitle: () => this.stack.replace(this.home()),
-      endSlot: () => { if (this.counter !== null) this.stack.push(new EndSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
+      endSlot: (control: HTMLElement) => this.endSlot(control),
       openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
       advance: () => this.advance(),
       closePage: () => this.closePage(),
@@ -116,12 +120,8 @@ export class CounterState implements PageState {
     };
   }
 
-  /** The last-hour sit ends the slot, so it is confirmed on the end-of-slot sheet with the preview the state carries. */
-  private sitOut(): void {
-    const { counter } = this;
-    const ends = counter?.idle?.ends;
-    if (counter === null || counter.idle === null || ends == null) return;
-    this.stack.push(new EndSheet(this.stack, counter, (k, p, c) => this.send(k, p, c), fetch, { hours: counter.idle.hours, preview: ends }));
+  private endSlot(control: HTMLElement): void {
+    if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control);
   }
 
   /** A shelf's clue was shown: tell the server, which writes the grimoire entry. The room is not redrawn, so the shelves
@@ -231,7 +231,7 @@ export class CounterState implements PageState {
 
   /** The next line. Reaching the last one may start a guided First, which lights the room, so that redraws it whole. */
   private advance(): void {
-    this.index = Math.min(this.index + 1, talkFor(this.shown()?.visit ?? null, this.replies).items.length - 1);
+    this.index = Math.min(this.index + 1, this.talk().items.length - 1);
     const layer = this.layer;
     if (this.guide() === null || layer === undefined) {
       this.redrawVisitor();
