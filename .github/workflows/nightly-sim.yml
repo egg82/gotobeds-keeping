@@ -64,3 +64,42 @@ jobs:
         env:
           SEEDS: ${{ inputs.reach_seeds || '100' }}
         run: python -m gotobeds_app.sim --reach --seeds "$SEEDS"
+  report:
+    # A red nightly is a defect like any other, and nobody watches the Actions tab: it opens an issue labelled
+    # nightly-red, or comments on the one already open, with the run and its violation lines.
+    needs: [simulate, floor, reach]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          gh label create nightly-red --color B60205 --description "The nightly simulator failed" --force
+          gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.id) \(.name) \(.conclusion)"' > failed.txt
+          {
+            echo "The nightly simulator failed on ${GITHUB_SHA::8}: $RUN_URL"
+            while read -r id name conclusion; do
+              echo
+              echo "**$name**: $conclusion"
+              echo '```'
+              # curl, not gh api: gh refuses a log that carries colour codes.
+              curl -sSfL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GH_REPO/actions/jobs/$id/logs" -o job.log \
+                || echo "(could not fetch the job's log)"
+              sed 's/\x1b\[[0-9;]*m//g' job.log | grep -E 'sim\.(violation|done)' | cut -c1-400 | head -n 40 > lines.txt
+              if [ -s lines.txt ]; then cat lines.txt; else echo "(no sim.violation or sim.done lines; read the job's log)"; fi
+              echo '```'
+            done < failed.txt
+          } > body.md
+          open=$(gh issue list --label nightly-red --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "The nightly simulator is red" --label nightly-red --body-file body.md
+          fi
