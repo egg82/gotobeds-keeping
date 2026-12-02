@@ -76,8 +76,11 @@ def test_every_command_gets_the_kind_the_readout_prices_and_each_next_is_a_scene
     kinds = Counter(k for seed, log in SAVES for k in pm.beat_kinds(seed, log, WORLD))
     assert pm.UNREPLAYED not in kinds
     assert kinds["scene"] + kinds["let_go"] + kinds["closes_terms"] == wire["next"]
-    assert kinds["closes_terms"] == sum(_terms_closed(seed, log) for seed, log in SAVES)  # whether a run reaches one is content's
-    assert set(readout.MINUTES) - set(kinds) - {"closes_terms"} == {"stay_up", "find_clue", "name"}  # the simulator never sends these
+    closed = sum(_terms_closed(seed, log) for seed, log in SAVES)
+    assert closed > 0, "no run reaches a terms asking: pick a seed or player in RUNS (fixtures/capture_minutes.py and minutes_gaps.json) that does"
+    assert kinds["closes_terms"] == closed
+    missing = set(readout.MINUTES) - set(kinds)
+    assert missing == {"stay_up", "find_clue", "name"}, f"kinds {sorted(missing ^ {'stay_up', 'find_clue', 'name'})} missing or unexpected: change RUNS"  # the simulator never sends the three
     assert [kinds[k] for k in ("keeping", "releasing", "calling_back", "forgetting")] == [
         wire[k] for k in ("thread", "unthread", "call_back", "burn")]
 
