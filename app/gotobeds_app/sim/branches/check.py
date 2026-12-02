@@ -18,9 +18,10 @@ from gotobeds_app.engine.endings.fixed import fate_state, fates
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames import forget
 
-from ..run import Failure, Run, play
+from ..run import Failure, Run
 from ..violation import BRANCH_REACHABLE, NOT_CHECKED, Violation
-from .steer import Aim, steered
+from .pool import Steer, play_steered
+from .steer import Aim
 from .asked import asked_aims
 from .trust import trust_aims
 from .terms import terms_aims
@@ -145,11 +146,12 @@ def stood(world: World, run: Run, beat: str, at: Callable[[State], str]) -> tupl
 
 
 def check_branches(library: Library, only: frozenset[str] | None = None,
-                   states: frozenset[str] | None = None) -> tuple[Branch, ...]:
+                   states: frozenset[str] | None = None, jobs: int = 1) -> tuple[Branch, ...]:
     """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats, `states`
-    to those states."""
+    to those states. The runs are played across `jobs` processes (`pool.py`)."""
     world = library.world()
-    out: list[Branch] = []
+    steers: list[Steer] = []
+    judges: list[Callable[[Run], Branch]] = []
     if world.content.assessor is not None:
         NOT_CHECKED[ASSESSOR_UNSTEERED] = "no steered run climbs the Assessor's ladder; his scenes ride along unchecked"
     if world.content.days.riding:
@@ -172,15 +174,19 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                     NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run is short of trust on a first offer and close on its second chance"
                     continue
                 aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
-                run = play(library, SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                           using=steered((*_together(world, aimed, day), *left_alone(world, (o.beat for o, _ in aimed if o.beat))),
-                                         walks=False))
-                if c.beat is not None or c.hold is not None or c.fate is not None:
-                    at = _anchor(world, c, state)
-                    out.append(Branch(beat, state, run, state in stood(world, run, beat, at), _wanted(c)))
-                else:
-                    out.append(Branch(beat, state, run, _came(run.state, beat), _WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms)))
-    return tuple(out)
+                aims = (*_together(world, aimed, day), *left_alone(world, (o.beat for o, _ in aimed if o.beat)))
+                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, aims))
+                judges.append(_judge(world, beat, c, state))
+    return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs), strict=True))
+
+
+def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Branch]:
+    """The branch a run steered to `c` in `state` makes: whether `beat` came with `c` standing so."""
+    def judge(run: Run) -> Branch:
+        if c.beat is not None or c.hold is not None or c.fate is not None:
+            return Branch(beat, state, run, state in stood(world, run, beat, _anchor(world, c, state)), _wanted(c))
+        return Branch(beat, state, run, _came(run.state, beat), _WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms))
+    return judge
 
 
 _KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold", "fate": "fate"}
