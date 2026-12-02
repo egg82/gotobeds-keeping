@@ -81,3 +81,16 @@ def steered(aims: tuple[Aim, ...]) -> Player:
         return EndSlot() if isinstance(command, WaitFor) else command  # a wait lets an aimed beat go unplayed
 
     return player
+
+
+def once_per_state(player: Player) -> Player:
+    """`player`, asked once per state: the run asks again for each retry, and the steered player's answer for a state
+    never changes, so the same command comes back for the cost of one ask."""
+    last: list[tuple[State, Command]] = []
+
+    def asked(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        if not last or last[0][0] is not state:
+            last[:] = [(state, player(state, library, world, rng))]
+        return last[0][1]
+
+    return asked
