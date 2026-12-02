@@ -44,8 +44,9 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()))
-    assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
+    assert walk_day(run.state) == 216  # it calls back every regular's thing it is asked for, and Amos's bell takes its last years
+    assert run.readout.diagnoses == 14 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's four
+    assert run.readout.releasings == 5  # Gran at Nan's asking, Kit, and Maud's nights, yesterday and years; her whole release is after the walk
     assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
