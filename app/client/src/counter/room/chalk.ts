@@ -19,13 +19,14 @@ export function chalkLabel(chalk: ChalkView): string {
 }
 
 /** The day strip's line on a narrow screen, where the door is too small to read: the newest reading, and how long it
- * has stuck while it has. "Water mark 4′11″ · stuck 2 weeks"; never "stuck 0 weeks". */
-export function waterText(chalk: ChalkView): string | null {
+ * has stuck while it has, and the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark 4′11″ ·
+ * stuck 2 weeks · Thu: notice"; never "stuck 0 weeks". */
+export function waterText(chalk: ChalkView, nextVisit: string | null = null): string | null {
   const newest = chalk.readings[chalk.readings.length - 1];
   if (newest === undefined) return null;
   const weeks = chalk.weeks_stuck;
   const stuck = weeks === 0 ? '' : ` · stuck ${weeks} ${weeks === 1 ? 'week' : 'weeks'}`;
-  return `Water mark ${feetText(newest.inches)}${stuck}`;
+  return `Water mark ${feetText(newest.inches)}${stuck}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
 }
 
 export function drawDoor(doc: Document, chalk: ChalkView): HTMLElement {

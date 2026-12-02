@@ -57,6 +57,15 @@ function nextText(a: AssessorView): string | null {
   return stuck === null || next.if_stuck === next.if_moving ? null : `Cobb, ${on}: ${stuck} if Saturday's mark sticks`;
 }
 
+/** His next visit as the day strip's chalk line says it, "Thu: notice", once every reading before it is chalked and the
+ * stage is known; null before, or when he does nothing. The plaque's own line gives way to it on a phone. */
+export function nextChalkText(a: AssessorView | null): string | null {
+  const next = a?.next_visit;
+  if (a == null || next == null || !next.known) return null;
+  const label = a.stages.find((s) => s.id === next.stage)?.label;
+  return label === undefined ? null : `${shortDayText(next.on).slice(0, 3)}: ${label}`;
+}
+
 /** The plaque's lines about the Assessor, most pressing first and no more than fit; empty while there is nothing to say. */
 export function assessorTexts(a: AssessorView, today: number): string[] {
   return assessorLines(a, today).map((l) => l.text);
@@ -66,13 +75,14 @@ export function assessorTexts(a: AssessorView, today: number): string[] {
 export type LawLine = { text: string; next: boolean };
 
 /** The lines a phone's day strip shows: no more than `PHONE` of them, never dropping his next visit (design ruling on
- * #92), since a seal or the book away also shows in its own place. */
-export function phoneShown(lines: LawLine[]): boolean[] {
+ * #92), since a seal or the book away also shows in its own place. A next visit folded into the chalk line still counts
+ * against the room but is not drawn again (`folded`). */
+export function phoneShown(lines: LawLine[], folded = false): boolean[] {
   const shown = lines.map(() => true);
   for (let i = lines.length - 1, extra = lines.length - PHONE; i >= 0 && extra > 0; i--) {
     if (!lines[i]!.next) { shown[i] = false; extra--; }
   }
-  return shown;
+  return shown.map((s, i) => s && !(folded && lines[i]!.next));
 }
 
 /** `assessorTexts` with each line marked. */
