@@ -58,5 +58,24 @@
     "spare": ["trap"],
     "wish": "eel",
     "outcomes": {"wish_kept": "wilf_eel_kept", "wish_lost": "wilf_eel_lost"}
+  },
+  {
+    "id": "ivy_husband",
+    "herbs": [
+      {"id": "months", "short": "Months", "kind": "reed", "at": {"x": 16, "y": 4}, "memory": "the months he was kept", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "night", "short": "The night", "kind": "myrtle", "at": {"x": 50, "y": 4}, "memory": "his last night", "catches_from": "months", "passes_to": "wed", "rule": "Bog myrtle. It burns one way: it catches only from the months, and passes fire only to the wedding."},
+      {"id": "wed", "short": "Wedding", "kind": "reed", "at": {"x": 50, "y": 16}, "memory": "their wedding day", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "face", "short": "His face", "kind": "myrtle", "at": {"x": 16, "y": 16}, "memory": "his face", "catches_from": "months", "passes_to": "wed", "rule": "Bog myrtle. It burns one way: it catches only from the months, and passes fire only to the wedding."}
+    ],
+    "ties": [
+      {"id": "months_night", "herbs": ["months", "night"]},
+      {"id": "night_wed", "herbs": ["night", "wed"]},
+      {"id": "wed_face", "herbs": ["wed", "face"]},
+      {"id": "months_face", "herbs": ["months", "face"]}
+    ],
+    "burn": ["months", "night"],
+    "spare": ["wed"],
+    "wish": "face",
+    "outcomes": {"wish_kept": "ivy_face_kept", "wish_lost": "ivy_face_lost"}
   }
 ]

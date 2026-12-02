@@ -77,3 +77,37 @@ def test_the_listing_names_two_memories_as_the_fewest_for_wilf() -> None:
     owed = apply(at(80, made=MADE, results=(*BURNT, *WILF)), Choose("wilf_forget", "wilf_forget_owed"), WORLD)
     [work] = forget_work(to_night(owed), WORLD)
     assert (work.forgetting, work.fewest, work.refused) == ("wilf_agnes", 2, None)
+
+
+IVY = (("ivy_cant_picture", "seen"),)
+
+
+def test_ivy_comes_on_day_125_once_lettice_was_forgotten_and_her_sign_was_seen() -> None:
+    assert (DAYS["ivy_forget"], DAYS["echo_ivy_forget"], VISITS["ivy_forget"].due_in_days) == (125, 150, 10)
+    assert beats_at_counter(at(125, results=(*BURNT, *IVY))) == ["ivy_forget"]
+    assert beats_at_counter(at(125, results=IVY)) == []
+    assert beats_at_counter(at(125, results=BURNT)) == []
+
+
+def test_ivys_bundle_has_five_winners_and_two_keep_his_face() -> None:
+    case = LIB.forgettings["ivy_husband"]
+    assert forget.check_case(case).ok and len(case.herbs) == 4
+    assert len(winners("ivy_husband")) == 5
+    assert sorted(kept("ivy_husband")) == [("months", "face", "night_wed"), ("months", "wed", "months_face")]
+
+
+def test_keeping_his_face_costs_two_memories_and_losing_it_three() -> None:
+    saved = burn("ivy_forget", "ivy_forget_owed", 125, ("months", "wed", "months_face"), results=(*BURNT, *IVY))
+    assert dict(saved.results)["ivy_forget"] == "ivy_face_kept" and len(saved.forgotten) == 2
+    lost = burn("ivy_forget", "ivy_forget_owed", 125, ("months", "wed", None), results=(*BURNT, *IVY))
+    assert dict(lost.results)["ivy_forget"] == "ivy_face_lost" and len(lost.forgotten) == 3
+    assert "ivy_forgot" in dict(saved.learned)
+
+
+def test_the_face_she_kept_or_lost_is_answered_on_day_150_and_turning_her_down_is_echoed() -> None:
+    for result, shown in (("ivy_face_kept", "ivy_forgot_kept"), ("ivy_face_lost", "ivy_forgot_lost")):
+        assert [b for b in beats_at_counter(morning(150, results=(("ivy_forget", result),))) if b.startswith("ivy_forgot")] == [shown]
+    declined = apply(at(125, results=(*BURNT, *IVY)), Decline("ivy_forget"), WORLD)
+    assert dict(declined.results)["ivy_forget"] == "declined"
+    assert "echo_ivy_forget" in beats_at_counter(morning(150, results=declined.results))
+    assert "echo_ivy_forget" not in beats_at_counter(morning(150, results=(("ivy_forget", "ivy_face_kept"),)))
