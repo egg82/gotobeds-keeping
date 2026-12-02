@@ -6,12 +6,17 @@ Ebba's way to the sundew while she is close and never asked, or asks to be kept 
 her own keeping, due before her birthday ten days off, which she asks herself (rulings on #91 and #96), paid on her
 terms, its ring hung a year from the night it is threaded, and answered when she next comes in, on day 120.
 Each run plays the shipped content with the steered simulator player, every invariant checked on the way."""
+import random
+from dataclasses import replace
 from functools import cache
 
 import pytest
 
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import NIGHT_WORK_HOURS, TRUST_FOR, apply, band, expected_on, never_asked, new_game, night_work, trust
+from gotobeds_app.engine import (
+    NIGHT_WORK_HOURS, TRUST_FOR, EndSlot, Next, Slot, State, apply, band, counter, expected_on, never_asked, new_game,
+    night_work, trust,
+)
 from gotobeds_app.minigames.ring.unthread import check_case
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
@@ -126,13 +131,21 @@ def test_kept_she_answers_her_terms_on_day_120(aim: str, said: str) -> None:
     assert [b for b in LATER if b in results] == [said]
 
 
+@cache
+def opened() -> State:
+    """The state the moment Bryony's keeping goes on the ledger, its terms taken (nothing): the steered player's
+    commands applied in process, without the simulator's checks, which the kept run makes."""
+    world, chooser = LIB.world(), steered((*CLOSE_AND_ASKED, ("bryony_asks_seventeen", "terms:nothing")))
+    state, rng = new_game(1, world), random.Random(0)
+    while state.day <= DAYS["bryony_asks_seventeen"]:
+        state = apply(state, chooser(state, LIB, world, rng), world)
+        if any(o.visit == VISIT.id and not o.asking for o in state.ledger):
+            return state
+    raise AssertionError("the keeping never went on the ledger")
+
+
 def test_once_taken_it_is_an_ordinary_offer_due_day_98_with_its_night_shown() -> None:
-    done, world = seventeen("terms:nothing"), LIB.world()
-    state = new_game(done.seed, world)
-    for command in done.log:
-        state = apply(state, command, world)
-        if any(o.visit == VISIT.id for o in state.ledger):
-            break
+    state, world = opened(), LIB.world()
     [work] = [w for w in night_work(state, world) if w.visit == VISIT.id]
     assert VISIT.is_offer and (work.due, work.hours, work.ring) == (98, NIGHT_WORK_HOURS, "bryony")
 
@@ -147,8 +160,7 @@ def test_her_ring_hangs_a_year_from_the_night_it_is_threaded() -> None:
     assert (ring.due or 0) > max(d.day for d in LIB.content.days.played)  # no played day shows it slacken: no line for it
 
 
-@pytest.mark.parametrize(("aim", "said"), [("declined", "echo_bryony_asks_seventeen"), ("left", "bryony_eighteen_anyway"),
-                                           ("none", "bryony_seventeen_broken")])
+@pytest.mark.parametrize(("aim", "said"), [("declined", "echo_bryony_asks_seventeen"), ("left", "bryony_eighteen_anyway")])
 def test_not_kept_she_says_so_on_day_120(aim: str, said: str) -> None:
     done = seventeen(aim)
     results = dict(done.state.results)
@@ -157,8 +169,24 @@ def test_not_kept_she_says_so_on_day_120(aim: str, said: str) -> None:
     assert [b for b in LATER if b in results] == [said]
 
 
-def test_a_broken_promise_costs_her_trust_where_letting_her_go_does_not() -> None:
-    assert trust(seventeen("none").state, "bryony") < trust(seventeen("left").state, "bryony")
+def broken() -> State:
+    """From the keeping just promised, seeded straight on to the night of its due day, day 98, and left undone: the
+    lapse at the next dawn, then on to day 120 with every beat there let go."""
+    world = LIB.world()
+    state = apply(replace(opened(), day=98, slot=Slot.NIGHT, beat=0), EndSlot(), world)
+    while state.day < 120:
+        state = apply(state, EndSlot(), world)
+    while counter(state, world) is not None:
+        state = apply(state, Next(), world)
+    return state
+
+
+def test_a_broken_promise_hurts_her_on_day_120_and_costs_her_trust() -> None:
+    state = broken()
+    results = dict(state.results)
+    assert results["bryony_asks_seventeen"] == "none" and all(h.ring != "bryony" for h in state.wall)
+    assert [b for b in LATER if b in results] == ["bryony_seventeen_broken"]
+    assert trust(state, "bryony") < trust(opened(), "bryony")  # letting her go unanswered moves nothing
 
 
 def test_spread_thin_reads_her_keeping() -> None:
