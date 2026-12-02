@@ -61,8 +61,10 @@ def _window(ending: str, day: int) -> int | None:
 
 @pytest.mark.parametrize(("ending", "day", "post"), [
     ("the_shop", 401, FAR_POST), ("nine_nights", 401, FAR_POST), ("everyone_else", 401, None),
-    ("honest_prices", 401, None), ("something_new", 401, None), ("sent_home", 401, None)])
+    ("honest_prices", 401, None), ("something_new", 401, None), ("sent_home", 401, None), ("the_broker", 401, None),
+    ("led_home", 429, None), ("boots_that_fit", 401, FAR_POST)])
 def test_the_shipped_window_draws_what_each_ending_says(ending: str, day: int, post: int | None) -> None:
     """The shop: "on clear mornings Ebba is still out at the far post"; Nine nights: still out until the ninth morning;
-    Everyone else is all right: the causeway empty from 9 March; the rest: at the back step, or indoors."""
+    Everyone else is all right: the causeway empty from 9 March; Boots that fit: no nearer than the gauge left her; the
+    rest: at the back step, or indoors."""
     assert _window(ending, day) == post

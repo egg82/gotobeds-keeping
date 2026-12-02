@@ -1,7 +1,10 @@
 """The broker in the shipped content: at dusk on the ending day Wat brings the bottle, Ebba comes back to the back step
 still kept, and Abner offers to hold the lamp while the keeping is let out; Kit's fate, Maud's fate and Abner's terms for
-her whole release are read there. At dusk on Candlemas she crosses the doorstep, the queue at the back door has Mr Cobb in
-it, and the colouring decides whether she stays."""
+her whole release are read there. At dusk on Candlemas she crosses the doorstep and the queue at the back door has Mr Cobb
+in it. Years against sleep decides whether she stays, in every version but the light one, where she stays and Mr Cobb is
+turned away; memories, when heaviest, only adds its sign (design ruling on #258)."""
+from dataclasses import replace
+
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
@@ -14,8 +17,10 @@ COLOURINGS = ["memories", "sleep", "years", "light"]
 
 
 def _in(colouring: str = "light", results: tuple[tuple[str, str], ...] = (),
-        terms: tuple[tuple[str, str], ...] = ()) -> State:
-    return fixed("the_broker", "mix", colouring, None, results, terms)
+        terms: tuple[tuple[str, str], ...] = (), years: int = 0, slept: int = 0) -> State:
+    """The walked save with The broker fixed, coloured so, with `years` keepings and `slept` mornings paid."""
+    state = fixed("the_broker", "mix", colouring, None, results, terms)
+    return replace(state, workings=tuple((d, "keeping") for d in range(1, years + 1)), slept=tuple(range(2, 2 + slept)))
 
 
 def _ours(state: State, day: int) -> list[str]:
@@ -33,10 +38,18 @@ def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passe
     assert preview.skipped[0].day == ENDING_DAY + 1 and preview.arrives.day == CANDLEMAS
 
 
-@pytest.mark.parametrize(("colouring", "scene"), [("memories", "broker_memories"), ("sleep", "broker_sleep"),
-                                                  ("years", "broker_years"), ("light", "broker_light")])
-def test_she_crosses_on_candlemas_and_the_colouring_comes_after_the_queue(colouring: str, scene: str):
-    assert _ours(_in(colouring), CANDLEMAS) == ["broker_candlemas", "broker_queue", scene]
+@pytest.mark.parametrize(("colouring", "years", "slept", "after"), [
+    ("years", 6, 2, ["broker_stays"]),
+    ("sleep", 2, 6, ["broker_goes"]),
+    ("memories", 3, 2, ["broker_stays", "broker_memories_written"]),
+    ("memories", 2, 3, ["broker_goes", "broker_memories_blank"]),
+    ("memories", 2, 2, ["broker_stays", "broker_memories_written"]),
+    ("light", 1, 3, ["broker_light"]),
+])
+def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_its_sign(
+        colouring: str, years: int, slept: int, after: list[str]):
+    seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
+    assert seen == ["broker_candlemas", "broker_queue", *after]
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():

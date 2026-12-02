@@ -1,11 +1,13 @@
-"""Boots that fit in the shipped content: at dusk on the first of the next year's nine nights nobody walks Ebba's way,
-because Wat's work filled every night; Kit's fate is told in every version, and where he is still kept Bryony has tied
-his ring herself, which closes her way (in the light version she has let it go again, and her way stays closed). Ebba
-stands no nearer, and the colouring closes the scene."""
+"""Boots that fit in the shipped content: it plays only while Kit is still kept when Wat's arc ends (its row's `when`),
+and otherwise Wat's own ending plays with Bryony at the door (design ruling on #258). At dusk on the first of the next
+year's nine nights nobody walks Ebba's way, because Wat's work filled every night; Bryony has tied Kit's ring herself,
+which closes her way (in the light version she has let it go again, and her way stays closed). Ebba stands no nearer,
+and the colouring closes the scene."""
+from dataclasses import replace
+
 import pytest
 
-from gotobeds_app.engine import Slot, State
-from gotobeds_app.engine.passing.beat_state import comes
+from gotobeds_app.engine import Slot, State, ending
 from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, walk
 
 FIRST_NIGHT = 408
@@ -20,22 +22,23 @@ def _ours(state: State) -> list[tuple[int, Slot, str]]:
     return [(d, s, b) for d, s, b in seen(state, FIRST_NIGHT)[0] if b.startswith("boots_")]
 
 
-@pytest.mark.parametrize(("colouring", "kit", "scene"), [("memories", "boots_kit_kept", "boots_memories"),
-                                                         ("sleep", "boots_kit_kept", "boots_sleep"),
-                                                         ("years", "boots_kit_kept", "boots_years"),
-                                                         ("light", "boots_kit_let_go", "boots_light")])
-def test_the_first_night_passes_with_no_lamp_and_kit_s_fate_before_the_colouring(colouring: str, kit: str, scene: str):
-    assert _ours(_in(colouring)) == [(FIRST_NIGHT, Slot.AFTERNOON, b) for b in ("boots_dusk", kit, "boots_ebba", scene)]
+@pytest.mark.parametrize(("colouring", "after"), [("memories", ["boots_kit_kept", "boots_ebba", "boots_memories"]),
+                                                  ("sleep", ["boots_kit_kept", "boots_ebba", "boots_sleep"]),
+                                                  ("years", ["boots_kit_kept", "boots_ebba", "boots_years"]),
+                                                  ("light", ["boots_kit_let_go", "boots_ebba"])])
+def test_the_first_night_passes_with_no_lamp_and_bryony_has_kit_s_keeping(colouring: str, after: list[str]):
+    assert _ours(_in(colouring)) == [(FIRST_NIGHT, Slot.AFTERNOON, b) for b in ("boots_dusk", *after)]
 
 
-def test_exactly_one_kit_fate_shows_for_every_result_his_visits_can_leave():
+def test_the_mix_plays_only_while_kit_is_still_kept_and_otherwise_wat_s_ending_has_bryony_at_the_door():
     w = shipped_world()
-    fates = {"boots_kit_grows": "grows", "boots_kit_saltcote": "saltcote", "boots_kit_easy_end": "easy_end",
-             "boots_kit_kept": "kept", "boots_kit_let_go": "kept"}
-    for colouring in ("memories", "sleep", "years", "light"):
-        for results in result_sets("wat_kit_grow", "wat_kit_cough"):
-            state = _in(colouring, results=tuple(results.items()))
-            assert [fates[f] for f in fates if comes(state, w, f)] == [kit_fate(results)], (colouring, results)
+    base = replace(walk(), trust=(("bryony", 5), ("wat", 6)), learned=(*walk().learned, ("wat_way_taught", 150)),
+                   workings=((100, "calling_back"),), ending=None)
+    for results in result_sets("wat_kit_grow", "wat_kit_cough"):
+        reached = ending(replace(base, results=(*base.results, *results.items())), w)
+        assert reached is not None
+        wanted = ("boots_that_fit", None) if kit_fate(results) == "kept" else ("honest_prices", "bryony")
+        assert (reached.id, reached.door) == wanted, results
 
 
 def test_another_ending_shows_none_of_it():

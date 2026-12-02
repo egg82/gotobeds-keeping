@@ -372,8 +372,10 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    content order), and the second the most trusted of the others (ties to content order). The pair's mix plays when
    both trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways the mix's
    row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
-   Bryony's not, since in it the nine nights never happened (design ruling on #104). Otherwise the top patron's ending
-   plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
+   Bryony's not, since in it the nine nights never happened (design ruling on #104), and Kit still kept when Wat's arc
+   ends, since in it Bryony takes over his keeping (ruling on #258). That last is the row's `when`, a list of conditions
+   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine).
+   Otherwise the top patron's ending plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
    both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
    player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
    content change leaves fewer, the content changes (a deadline, a night, the order of beats, a recovery visit), never
@@ -561,29 +563,38 @@ clause each for every result their visits can leave (ruling on #106), read as Ho
 and Abner's terms for Maud's whole release are answered beside `maud_changing` (#188). All winter you let the calling out
 a little each evening, and at dusk on Candlemas (day 366) she crosses the doorstep; the queue at the back door has Mr
 Cobb, the inspector, in it, because you are the only one in the fen who can keep and release both (story bible, Story
-tab, "The broker"). The bible says the heavier of years and sleep decides whether she stays; the draft reads years (the
-calling's price) as her staying and sleep (the releasing's) as her going, free, at four in the morning, since released
-means free and free includes not coming back. Memories, with no line in the bible, keep her and show their sign: she
-writes the blank labels back in. Light: she stays, and you turn Mr Cobb away. Ebba is at the doorstep (post 0) from the
-ending day (ruling on #230). Abner's line for #90 is not in it.
+tab, "The broker"). Years against sleep always decides whether she stays, as the bible says (ruling on #258): years
+heavier (the calling's price, ties included, as colouring ties go), she stays; sleep heavier (the releasing's), she goes
+free at four in the morning, out of the front door toward the Coldhythe road. A scene reads that through a `when` on
+`heavier` (`{"heavier": "years_sleep", "is": ["years"]}`), naming a pair of costs from a closed list in code
+(`endings/colour.py`, `PAIRS`) and which of the two was paid more often; the costs move until the ending is fixed, so the
+content checks refuse one in a `when` that names no ending (`heavier_unended`). Memories never decides: when it is the
+heaviest cost it only adds its sign, the blank labels, which she writes back in if she stays and which stay blank if she
+goes. Light: she stays, and you turn Mr Cobb away. She has crossed the doorstep in every version, so Ebba is off the
+causeway from the ending day (ruling on #258). Abner's line for #90 is not in it.
 
 Led home is built, on two played days. At closing on the ending day Lettice fills the two cups and you drink the second,
-as in Sent home, with her clause on her own forgetting; you forget Ebba but keep her recipes, because the bible's
-stranger "knows her recipes without knowing why", so the scene's step is `forget_her`: `State.forgot_ebba` set, no label
-blanked. At dusk on the first of the next year's nine nights (day 408) Bryony asks for the lamp in the window and won't
+as in Sent home, with her clause on her own forgetting, and the forgetting is Sent home's too (owner ruling on #111: one
+drink, one effect): the scene's step is `forget_ebba`, so every label blanks and `State.forgot_ebba` is set. She still
+"knows her recipes without knowing why", since the grimoire keeps every fact. At dusk on the first of the next year's nine nights (day 408) Bryony asks for the lamp in the window and won't
 say who it is for; she wears the scarf Nan finished if Nan was kept, or Nan's shawl if not (one clause for each result
 Gran's keeping can leave), and is back before the lamp burns down with a woman who was already on the causeway, let go
-because you stopped minding. Memories decide how much she has to explain and whether you believe her: memories, not by
-morning; years and sleep, by morning, with their signs; light, before she finishes. She stays to help. Ebba is off the
-causeway from day 408.
+because you stopped minding. Memories are always heavy here, as in Sent home: she writes the blank labels back in while
+Bryony tells you who she is (`write_labels`, in every version). In the light version you believe her before Bryony
+finishes; in the others you still aren't sure by the last label, and years and sleep add their signs. She stays to help.
+Ebba is off the causeway from day 408.
 
 Boots that fit is built, on day 408 alone, the dusk the nine nights would have started: nobody walks Ebba's way, because
-Wat's work filled every night. Kit's fate is one clause in every version: still kept, Bryony tied his ring herself when
-Wat let him go at his February renewal, which ties her and closes her way (in the light version she let it go again by
-late March and he has outgrown his boots, her way still closed); grown, Bryony walks him home in boots to grow into; at
-Saltcote, she sits on the bank of the shallows with Wat; after the easy end, she keeps the moss off his stone. Ebba
-stands no nearer than at Martinmas (`ebba` null), and the colouring closes it (years: grey before forty, Bryony buying
-the same tonic). No tied flag shows on Bryony's page, so her line says it.
+Wat's work filled every night. The row keeps Kit still kept, so his fate is that one clause: Bryony tied his ring herself
+when Wat let him go at his February renewal, which ties her and closes her way, and in the light version she let it go
+again by late March and he has outgrown his boots, her way still closed (the bible's light line). Ebba stands no nearer
+than at Martinmas (`ebba` null), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
+No tied flag shows on Bryony's page, so her line says it.
+
+Every mix reads both its patrons' terms where nothing earlier in the run has (ruling on #258). A job's terms are answered
+at the patron's next visit, so only a patron's last job, with no visit of theirs after it, is left to the endings; today
+that is Abner's day-276 releasing alone, which The broker reads. A test fails when a mix leaves such a job's terms
+unread (`app/tests/ending_contract/mixes/test_mix_terms.py`).
 
 Not built yet: what follows the last scene.
 

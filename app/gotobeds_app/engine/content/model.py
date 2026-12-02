@@ -217,7 +217,7 @@ class Rumour:
     source: str
 
 
-SCENE_STEPS = ("forget_ebba", "forget_her", "write_labels", "keep_blank_label", "keep_named_label")
+SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label")
 """What a scene may write on the save as it is seen (`endings/after.py`, `scene_step`)."""
 
 

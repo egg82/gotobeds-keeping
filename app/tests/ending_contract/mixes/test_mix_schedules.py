@@ -48,8 +48,8 @@ SCHEDULES: dict[str, tuple[str, tuple[Aim, ...]]] = {
         *WAT_TEACHES, ("wat_kit_grow", "wat_tonic"), ("wat_kit_cough", "wat_linctus"),
         ("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"),
         ("bryony_keep_gran", "bryony_asked"), *LET_LETTICE_GO, *LET_ABNER_GO)),
-    "boots, Kit let grow, Bryony asks for the cottage and seventeen": ("boots_that_fit", (
-        *WAT_TEACHES, ("wat_kit_grow", "wat_release_kit"), ("bryony_gran_tired", "bryony_sleep_tea"),
+    "boots, Bryony asks for the cottage and seventeen": ("boots_that_fit", (
+        *WAT_TEACHES, ("wat_kit_grow", "wat_settled"), ("wat_kit_cough", "none"), ("bryony_gran_tired", "bryony_sleep_tea"),
         ("bryony_tom_cough", "bryony_told"), ("bryony_keep_gran", "left"), ("bryony_keep_cottage", "bryony_asked_cottage"),
         ("bryony_asks_seventeen", "bryony_asked_seventeen"), *LET_LETTICE_GO, *LET_ABNER_GO)),
 }

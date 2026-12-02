@@ -1,6 +1,8 @@
 """Led home in the shipped content: at closing on the ending day Lettice fills the two cups and the shopkeeper drinks the
-second, forgetting Ebba but none of her recipes; at dusk on the first of the next year's nine nights Bryony goes out
-toward the lamp and comes back with a woman already let go, who is believed, or not, as the colouring says, and stays."""
+second, forgetting Ebba as in Sent home, every label going blank; at dusk on the first of the next year's nine nights
+Bryony goes out toward the lamp and comes back with a woman already let go, who writes the labels back in while Bryony
+tells you who she is, and stays. Memories are always heavy here; only the light version believes her before Bryony
+finishes (owner ruling on #111)."""
 import pytest
 
 from gotobeds_app.engine import Slot, State
@@ -26,18 +28,19 @@ def test_the_cups_come_at_closing_on_the_ending_day_and_the_next_scene_is_the_fi
     assert ours[3] == (FIRST_NIGHT, Slot.AFTERNOON, "led_dusk")
 
 
-def test_drinking_forgets_ebba_and_leaves_every_label_as_it_was():
-    before = _in()
-    after = seen(before, ENDING_DAY)[1]
-    assert not before.forgot_ebba and after.forgot_ebba
-    assert after.forgotten == before.forgotten
+def test_drinking_forgets_ebba_and_blanks_every_label_and_she_writes_them_back_in():
+    w, before = shipped_world(), _in()
+    drunk = seen(before, ENDING_DAY)[1]
+    assert not before.forgot_ebba and drunk.forgot_ebba
+    assert set(drunk.forgotten) == {r.id for r in w.content.recipes}
+    assert seen(drunk, FIRST_NIGHT)[1].forgotten == ()
 
 
-@pytest.mark.parametrize(("colouring", "scene"), [("memories", "led_memories"), ("sleep", "led_sleep"),
-                                                  ("years", "led_years"), ("light", "led_light")])
-def test_bryony_brings_her_in_on_the_first_night_and_the_colouring_says_whether_you_believe_her(colouring: str, scene: str):
+@pytest.mark.parametrize(("colouring", "after"), [("memories", ["led_doubt"]), ("sleep", ["led_doubt", "led_sleep"]),
+                                                  ("years", ["led_doubt", "led_years"]), ("light", ["led_light"])])
+def test_bryony_brings_her_in_on_the_first_night_and_she_writes_the_labels_back_in(colouring: str, after: list[str]):
     night = [b for d, _, b in _ours(_in(colouring)) if d == FIRST_NIGHT]
-    assert night == ["led_dusk", "led_nan_shawl", "led_back", scene, "led_stays"]
+    assert night == ["led_dusk", "led_nan_shawl", "led_back", "led_labels", *after, "led_stays"]
 
 
 def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_can_leave():
