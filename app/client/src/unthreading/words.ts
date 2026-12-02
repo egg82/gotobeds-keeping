@@ -15,10 +15,13 @@ function capital(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-/** What the charm at place `i` does now on the closed-up cord, or "off 2" for the second one pencilled off. */
+/** What the charm at place `i` does now on the closed-up cord, "off 2" for the second one pencilled off, "gone" for one
+ * an earlier releasing took off or freed, and "not tonight" for another visit's. */
 export function captionOf(table: UnthreadingView, plan: Plan, reading: Reading, i: number): string {
   const charm = table.charms[i];
   if (charm === undefined) return '';
+  if (table.gone.includes(charm.id)) return 'gone';
+  if (table.inert.includes(charm.id)) return 'not tonight';
   const off = plan.indexOf(charm.id);
   if (off >= 0) return `off ${off + 1}`;
   if (reading.quiet.includes(i)) return 'quiet';

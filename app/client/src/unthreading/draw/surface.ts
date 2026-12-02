@@ -32,7 +32,8 @@ function guideBox(doc: Document, ui: Ui, walking: boolean, done: () => void): HT
     box.setAttribute('role', 'status');
     return box;
   }
-  const rules = ui.table.charms.map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
+  const rules = ui.table.charms.filter((c) => ui.hand.live.includes(c.id))
+    .map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
   return el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules));
 }
 

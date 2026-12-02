@@ -64,6 +64,7 @@ visit:      {"id", "villager", "kind", "source", ...}
                                                          "forgets"?: forgetting case id,
                                                          "asker"?: villager id | "shop",
                                                          "lets_go"?: ring id, "credits"?: patron id,
+                                                         "trust"?: int >= 3 (beside "real_problem" only),
                                                          "pays"?: {ingredient id: int >= 1, ...} (at least 1),
                                                          "terms"?: [term, ...] (at least 2)}}
                                     (at least 1 entry; hands_over: the serve leaves it owed, handed over later
@@ -76,7 +77,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     (at the hand-over, beside hands_over, or as a forgetting burns, beside forgets; never beside other night
                                     work);
                                     credits: the patron whose trust the work moves when it concludes, in place of
-                                    the visit's villager;
+                                    the visit's villager; trust: what the reply earns that patron, in place of the 2
+                                    a real problem is worth (`standing/patrons.py`, `worth`);
                                     pays: put in stock when the visit concludes with that outcome; terms: what may be
                                     asked in return for the night work it promises, ids distinct and exactly one of
                                     kind "nothing", else `bad_value` at `terms`),

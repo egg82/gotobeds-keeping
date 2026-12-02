@@ -1,6 +1,7 @@
 """Releasing cases for the tests, ported from the minigame mock-up's rings. `first_data()` is its guided First (one hour,
 the lead silencing the feather); `practice_data()` its two-hour practice ring; `maud()` its nine-charm Maud's keeping,
-built directly, and `let_out()` that keeping as an earlier releasing left it."""
+built directly, and `let_out()` that keeping as an earlier releasing left it; `two_visits_data()` a ring whose charms
+belong to one visit each, and `second_visit()` its second releasing."""
 import copy
 from dataclasses import replace
 from typing import Any
@@ -77,6 +78,25 @@ def maud() -> Case:
                               _c("mother", "hold"), _c("stone", "name", "flood"))}
     return Case("maud", tuple(pool[i] for i in MAUD_CORD), (Subject("wed", "wed"), Subject("drown", "drown"),
                 Subject("flood", "flood")), ("wed",), 3, "wed_freed", None)
+
+
+def two_visits_data(**extra: Any) -> dict[str, Any]:
+    """A ring released a visit at a time: two subjects, each with a name, a hold and a free of its own (`of`), laid
+    free-hold-name so the hold must come off, and a brass hold of the whole ring. This releasing frees `a`, so `b`'s
+    charms are inert."""
+    return {
+        "id": "two",
+        "charms": [charm("a_name", "name", names="a", of="a"), charm("a_hold", "hold", of="a"), charm("a_free", "free", of="a"),
+                   charm("b_name", "name", names="b", of="b"), charm("b_hold", "hold", of="b"), charm("b_free", "free", of="b"),
+                   charm("brass", "hold")],
+        "subjects": [{"id": "a", "name": "a"}, {"id": "b", "name": "b"}],
+        "frees": ["a"], "hours": 1, "outcome": "o", **extra,
+    }
+
+
+def second_visit() -> Case:
+    """`two_visits` on its second visit: `a` freed before (its charms gone with it), `b` to free now."""
+    return replace(case_from_data(two_visits_data(id="two_second", frees=["a", "b"], settled=["a"], hours=2)), hours=1)
 
 
 def let_out() -> Case:

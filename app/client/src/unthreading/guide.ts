@@ -18,6 +18,8 @@ export interface Hand {
   reading: Reading;
   /** The most charms that can come off. */
   hours: number;
+  /** The charms in play: neither gone nor another visit's. */
+  live: readonly string[];
   /** The guided step now current, or null (unguided, or the walk-through). */
   step: Step | null;
   guided: boolean;
@@ -41,7 +43,7 @@ export function allows(hand: Hand, action: Action): boolean {
   if (hand.locked) return false;
   const { plan } = hand;
   const sound = action.kind === 'take'
-    ? !plan.includes(action.charm) && hand.reading.status === 'open' && plan.length < hand.hours
+    ? hand.live.includes(action.charm) && !plan.includes(action.charm) && hand.reading.status === 'open' && plan.length < hand.hours
     : plan.length > 0;
   return sound && (hand.guided ? stepAllows(hand.step, action) : true);
 }

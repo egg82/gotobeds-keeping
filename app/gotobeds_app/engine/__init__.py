@@ -236,7 +236,7 @@ from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import RING_STATES, SLACK_DAYS, holds_through, is_due, ring_state
 from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, takes_last_years, walk_day, years_spent
-from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust
+from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust, worth
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import met
 from .standing.known import tags_known
@@ -277,7 +277,7 @@ __all__ = [
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "Make", "Recipe", "makeable", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
-    "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR",
+    "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "frozen", "has_scenes", "scene_step",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay",

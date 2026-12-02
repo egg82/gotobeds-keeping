@@ -300,5 +300,8 @@
   {"id": "echo_tom_forget", "cast": ["tom"], "lines": ["echo_tom_comes", "echo_tom_no"], "when": {"beat": "tom_forget", "is": ["declined"]}, "source": "draft"},
   {"id": "hob_forgot_kept", "cast": ["hob"], "lines": ["hob_after_comes", "hob_after_pup_kept"], "when": {"beat": "hob_forget", "is": ["hob_pup_kept"]}, "source": "draft"},
   {"id": "hob_forgot_lost", "cast": ["hob"], "lines": ["hob_after_comes", "hob_after_pup_lost"], "when": {"beat": "hob_forget", "is": ["hob_pup_lost"]}, "source": "draft"},
-  {"id": "echo_hob_forget", "cast": ["hob"], "lines": ["echo_hob_forget_comes", "echo_hob_forget_no"], "when": {"beat": "hob_forget", "is": ["declined"]}, "source": "draft"}
+  {"id": "echo_hob_forget", "cast": ["hob"], "lines": ["echo_hob_forget_comes", "echo_hob_forget_no"], "when": {"beat": "hob_forget", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_bryony_friend_awake", "cast": ["bryony"], "lines": ["echo_bryony_at_door", "echo_bryony_friend_no"], "when": {"beat": "bryony_friend_awake", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_wat_kit_supper", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_supper_no"], "when": {"beat": "wat_kit_supper", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_wat_almswoman_chest", "cast": ["wat"], "lines": ["echo_wat_early", "echo_wat_alms_no"], "when": {"beat": "wat_almswoman_chest", "is": ["declined"]}, "source": "draft"}
 ]

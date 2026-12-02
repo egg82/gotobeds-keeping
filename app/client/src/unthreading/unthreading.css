@@ -9,6 +9,10 @@
 .un .socket .nth { position: absolute; right: calc(var(--iu) * -3px); top: calc(var(--iu) * -3px); min-width: 1.2em; padding: 0 .2em;
   background: var(--g1); color: var(--g7); border: calc(var(--iu) * 1px) solid var(--g5); font-size: .7em; line-height: 1.2; text-align: center; }
 
+/* Another visit's charm, dimmed like the guided First's idle pieces; a charm gone earlier, an empty socket. */
+.un .spot.other .socket { opacity: .4; }
+.un .spot.other .cap, .un .spot.gone .cap { color: var(--g6); }
+
 .un .th-ring.many .cap { white-space: normal; width: max-content; max-width: 8em; font-size: .68em; }
 /* A tall screen has no room for a larger ring at a whole scale, so a crowded one drops each charm's name from its caption:
    the icon, the lit charm and the rules list still name it. */

@@ -16,7 +16,7 @@ for (const { table, readings } of cases) {
     checked++;
   }
 }
-assert.equal(checked, 86 + 86 + 586 + 401, 'every plan of the four rings was compared');
+assert.equal(checked, 86 + 86 + 586 + 401 + 260 + 260, 'every plan of the six rings was compared');
 
 // The control: a mirror that numbered places on the closed-up cord, not the whole one, would not match.
 assert.ok(cases.some(({ readings }) => readings.some((r) => r.plan.length > 0 && r.quiet.some((q) => q >= r.left.length))),
@@ -30,3 +30,13 @@ assert.ok(letOut !== undefined, 'the fixture has a keeping let out by an earlier
 assert.equal(readingOf(letOut.table, []).fates['wed'], 'freed', 'a settled subject starts freed');
 assert.equal(readingOf({ ...letOut.table, settled: [] }, []).fates['wed'], undefined,
   'the control: without settled the same cord holds it');
+
+// A ring released a visit at a time: another visit's charms keep their neighbours apart and do nothing, and a subject
+// an earlier releasing freed takes its charms off the cord.
+const two = cases.find(({ table }) => table.inert.length > 0);
+assert.ok(two !== undefined, 'the fixture has a releasing with inert charms');
+assert.equal(readingOf(two.table, []).status, 'open', "b's free is inert, so a is not freed at the start");
+assert.equal(readingOf({ ...two.table, inert: [] }, []).fates['b'], 'freed', 'the control: live, the same cord frees b at once');
+const second = cases.find(({ table }) => table.gone.length > 0 && table.settled.length > 0);
+assert.ok(second !== undefined, 'the fixture has a freed subject whose charms are gone');
+assert.ok(!readingOf(second.table, []).left.some((i) => second.table.gone.includes(second.table.charms[i]?.id ?? '')));

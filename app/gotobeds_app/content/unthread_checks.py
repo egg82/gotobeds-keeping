@@ -78,9 +78,8 @@ def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> It
 
 
 def live_charms(case: unthread.Case, start: Start) -> int:
-    """The charms of `case` that count as in play from `start`: today every charm still on the cord, since none is
-    inert (#298 dims the other subjects' unsettled charms, and this is the one place that changes)."""
-    return len(case.charms) - len(start[0])
+    """The charms of `case` in play from `start` (`Case.standing`): neither gone nor another visit's."""
+    return len(hanging(case, *start).live)
 
 
 def worst_in_play(content: Content, unthreadings: Mapping[str, Unthreading]) -> dict[str, int]:
