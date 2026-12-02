@@ -56,7 +56,9 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
-  nothing to make, hand over, serve or thread), up to the last played day; a morning with work open is still offered.
+  nothing owed to make, hand over, serve or thread), up to the last played day; a morning with work open is still
+  offered. A make nothing owes never holds a slot: only owed work, beats and sourcing for owed work do (#360, where a
+  kept eel beside salt kept every empty slot open, since salting it makes nothing).
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
