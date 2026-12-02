@@ -377,7 +377,7 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
    player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
    content change leaves fewer, the content changes (a deadline, a night, the order of beats, a recovery visit), never
-   the rule (owner ruling on #104 and #111). Boots that fit has one such schedule, so every mix is shown reachable.
+   the rule (owner ruling on #104 and #111). The rule covers every ending, so Boots that fit has two such schedules too.
 
 **The ending is fixed once reached.** The dawn that reaches it (the ending day's, or the walk's) writes it on
 `State.ending` (`fix`, run at every dawn after what it finds past due, and after every command beside the grimoire's),

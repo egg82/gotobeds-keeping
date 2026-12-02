@@ -2,8 +2,8 @@
 so a player must be able to finish both in one run and still keep both patrons' trust inside the mix's rule. For each,
 two distinct schedules, played by the steered simulator player from a new game with every invariant checked, finish both
 ways and reach the mix. A content change that leaves either mix with fewer than two such schedules fails here; the
-answer is content, never a looser rule (owner ruling on #104 and #111). Boots that fit, which needs Bryony's way left
-unfinished, gets one schedule, so each mix is shown reachable."""
+answer is content, never a looser rule (owner ruling on #104 and #111). The rule covers every ending, so Boots that fit,
+which needs Bryony's way left unfinished, has two as well."""
 import random
 
 import pytest
@@ -48,6 +48,10 @@ SCHEDULES: dict[str, tuple[str, tuple[Aim, ...]]] = {
         *WAT_TEACHES, ("wat_kit_grow", "wat_tonic"), ("wat_kit_cough", "wat_linctus"),
         ("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"),
         ("bryony_keep_gran", "bryony_asked"), *LET_LETTICE_GO, *LET_ABNER_GO)),
+    "boots, Kit let grow, Bryony asks for the cottage and seventeen": ("boots_that_fit", (
+        *WAT_TEACHES, ("wat_kit_grow", "wat_release_kit"), ("bryony_gran_tired", "bryony_sleep_tea"),
+        ("bryony_tom_cough", "bryony_told"), ("bryony_keep_gran", "left"), ("bryony_keep_cottage", "bryony_asked_cottage"),
+        ("bryony_asks_seventeen", "bryony_asked_seventeen"), *LET_LETTICE_GO, *LET_ABNER_GO)),
 }
 
 
@@ -87,4 +91,4 @@ def test_each_mix_has_two_distinct_schedules():
     by_mix: dict[str, set[frozenset[Aim]]] = {}
     for mix, aims in SCHEDULES.values():
         by_mix.setdefault(mix, set()).add(frozenset(aims))
-    assert len(by_mix["the_broker"]) >= 2 and len(by_mix["led_home"]) >= 2
+    assert {m: len(s) >= 2 for m, s in by_mix.items()} == {"the_broker": True, "led_home": True, "boots_that_fit": True}
