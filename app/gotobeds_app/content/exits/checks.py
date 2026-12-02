@@ -33,6 +33,8 @@ def reachable(v: Visit) -> set[str]:
     out = {"left"}
     if v.kind == "trade":
         out.add("traded")
+    if v.settles:
+        out.discard("left")
     if v.is_offer:
         out.add("declined")
     if any(r.hands_over is not None for r in replies):

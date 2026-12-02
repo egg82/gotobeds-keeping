@@ -191,6 +191,9 @@ class Visit:
     fixed_by_date: bool = False
     """The fiction fixes the visit to its day, so no later visit can make up for missing it: the simulator's route floor
     never counts it as a beat whose miss closes an ending or a way (`sim/branches/floor.py`)."""
+    settles: bool = False
+    """A standing arrangement: the trade is made as the visit goes (`Next()`), with no decision, at no hours. Trade
+    visits only."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

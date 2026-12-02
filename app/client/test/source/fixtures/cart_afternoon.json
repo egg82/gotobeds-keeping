@@ -1,6 +1,6 @@
 {
- "save_id": 73,
- "commands": 7,
+ "save_id": 122,
+ "commands": 8,
  "day": 2,
  "month": 2,
  "day_of_month": 3,
@@ -54,7 +54,7 @@
    "calls": null,
    "forgets": null,
    "set_aside": false,
-   "asidable": false,
+   "asidable": true,
    "calls_back": null,
    "terms": [],
    "taken": null,
@@ -66,7 +66,7 @@
    "scene": "salt_jar_empty",
    "recipe": "salt_eel",
    "line": {
-    "id": "want_salt_for_eels",
+    "id": "want_salt_come",
     "speaker": {
      "kind": "shop",
      "id": null,
@@ -75,7 +75,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You need salt for the eels.",
+      "text": "The salt has come.",
       "points_at": [],
       "cue": null
      }
@@ -84,42 +84,33 @@
     "figures": [],
     "light": null
    },
-   "come": false,
-   "under": null,
+   "come": true,
+   "under": {
+    "id": "want_salt_now",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You can salt the eels now.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
    "decline": "Leave them unsalted",
    "event": "carter",
    "event_name": "The carter",
-   "arrives": {
-    "day": 2,
-    "month": 2,
-    "day_of_month": 3,
-    "weekday": "tuesday",
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   }
+   "arrives": null
   }
  ],
  "stock": [
-  {
-   "id": "bottled_stock",
-   "kind": "remedy",
-   "name": "Bottled remedies for Coldhythe",
-   "icon": "water",
-   "count": 1
-  },
   {
    "id": "cold_eel",
    "kind": "ingredient",
@@ -128,26 +119,41 @@
    "count": 1
   },
   {
-   "id": "valerian",
+   "id": "salt",
    "kind": "ingredient",
-   "name": "Valerian",
-   "icon": "valerian",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1
+  },
+  {
+   "id": "sleep_tea",
+   "kind": "remedy",
+   "name": "Sleep tea",
+   "icon": "kettle",
    "count": 1
   }
  ],
  "recipes": [
   {
-   "id": "sleep_tea",
+   "id": "salt_eel",
    "makes": {
-    "id": "sleep_tea",
-    "name": "Sleep tea"
+    "id": "salted_eel",
+    "name": "Salted eel"
    },
    "inputs": [
     {
      "ingredient": {
-      "id": "valerian",
-      "name": "Valerian",
-      "icon": "valerian"
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
      },
      "count": 1
     }
@@ -155,38 +161,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
-   "owed_to": [
-    {
-     "visit": "bryony_gran_tired",
-     "villager": {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
-     },
-     "due": {
-      "day": 13,
-      "month": 2,
-      "day_of_month": 14,
-      "weekday": "saturday",
-      "feast": null,
-      "village_names": [
-       "Chalk"
-      ],
-      "moon": "waning_crescent",
-      "events": [
-       {
-        "id": "chalk",
-        "name": "The chalk",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     }
-    }
-   ],
-   "preselected": "bryony_gran_tired"
+   "owed_to": [],
+   "preselected": null
   }
  ],
  "sourcing": [
@@ -246,8 +222,8 @@
      "id": "valerian",
      "name": "Valerian",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 0,
+     "held_after": 1,
      "used_in": [
       {
        "id": "sleep_tea",
@@ -340,8 +316,8 @@
      "id": "salt",
      "name": "Salt",
      "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 2,
+     "held_now": 1,
+     "held_after": 3,
      "used_in": [
       {
        "id": "salted_eel",
@@ -370,7 +346,7 @@
      "id": "bottled_stock",
      "name": "Bottled remedies for Coldhythe",
      "kind": "remedy",
-     "held_now": 1,
+     "held_now": 0,
      "held_after": 0,
      "used_in": [],
      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
@@ -380,11 +356,20 @@
      "id": "sleep_tea",
      "name": "Sleep tea",
      "kind": "remedy",
-     "held_now": 0,
+     "held_now": 1,
      "held_after": 0,
      "used_in": [],
      "label": "For anyone who can't sleep.",
-     "owed": []
+     "owed": [
+      {
+       "villager": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "left_after": 0
+      }
+     ]
     }
    ]
   }
@@ -439,7 +424,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": null,
+  "next_memory": "Sleep tea",
   "forgot_ebba": false,
   "kept_label": null
  },

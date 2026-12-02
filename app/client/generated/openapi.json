@@ -1511,6 +1511,7 @@
             "enum": [
               "commission",
               "leaves",
+              "settles",
               "unseen",
               "asks_nothing"
             ],
@@ -6224,6 +6225,10 @@
             "type": "boolean",
             "title": "Takeable"
           },
+          "settles": {
+            "type": "boolean",
+            "title": "Settles"
+          },
           "holdings": {
             "items": {
               "$ref": "#/components/schemas/HoldingView"
@@ -6238,6 +6243,7 @@
           "wants",
           "hours",
           "takeable",
+          "settles",
           "holdings"
         ],
         "title": "TradeView",

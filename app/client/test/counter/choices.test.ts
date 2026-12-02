@@ -60,7 +60,11 @@ assert.deepEqual(labels(choiceSpecs(tight.visit!)), ['Take the trade', 'Let Wilf
 
 const day2 = counterFrom((josiah as CommandResult).state);
 assert.equal(day2.visit?.who[0]?.id, 'josiah');
-assert.deepEqual(choiceSpecs(day2.visit!)[0]?.command.payload, { visit: 'josiah_cart' });
+// Josiah's cart settles as he goes: no take, no letting go, only the slip's Go on, which sends next.
+assert.equal(day2.visit?.trade?.settles, true);
+assert.deepEqual(choiceSpecs(day2.visit!), []);
+assert.deepEqual(goOnSpec(day2.visit)?.command, { kind: 'next', payload: {} });
+assert.equal(goOnSpec(wilf.visit!), null, 'a trade the player weighs keeps its choices');
 
 const scene = counterFrom(walkScene as StateView);
 assert.deepEqual(labels(choiceSpecs(scene.visit!)), [], 'a scene with no decision offers none: it ends on the slip\'s Go on');

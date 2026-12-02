@@ -96,7 +96,9 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),
-                      "wants": [remedy id, ...] (at least 1), "when"?: as a diagnosis's
+                      "wants": [remedy id, ...] (at least 1), "when"?: as a diagnosis's, "settles"?: bool (default
+                      false; the trade is made as the visit goes, with no decision and no hours: the first of
+                      `wants` the shop holds is taken, `offers` come in either way)
   kind "ask":       + "opening": [line id, ...] (at least 1; said before the picks, the asking not yet finished),
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                1; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 63,
+  "save_id": 112,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -120,8 +120,9 @@
       "name": "Bottled remedies for Coldhythe"
      }
     ],
-    "hours": 1,
-    "takeable": true,
+    "hours": 0,
+    "takeable": false,
+    "settles": true,
     "holdings": [
      {
       "id": "salt",

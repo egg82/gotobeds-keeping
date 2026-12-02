@@ -93,7 +93,7 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
                   ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves")),
 }
 
@@ -167,7 +167,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns"))
+                                      "returns", "settles"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -189,6 +189,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         fixed_by_date=flag(o["fixed_by_date"], at(where, "fixed_by_date")) if "fixed_by_date" in o else False,
         leaves=_leaves(o["leaves"], at(where, "leaves")) if "leaves" in o else MappingProxyType({}),
         returns=text(o["returns"], at(where, "returns")) if "returns" in o else None,
+        settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
     )
 
 
