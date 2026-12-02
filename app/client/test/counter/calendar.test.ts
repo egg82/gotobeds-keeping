@@ -3,7 +3,8 @@
 // who is expected, and a deadline past the week after a gap. Nothing the API does not name.
 import assert from 'node:assert/strict';
 import type { ScheduleView, StateView } from '../../src/api';
-import { weekOf } from '../../src/counter/calendar';
+import { drawCalendar, weekOf } from '../../src/counter/calendar';
+import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
 import { counterFrom } from '../../src/counter/facts';
 import { loadOptions } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
@@ -56,3 +57,16 @@ assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named',
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
 assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane', 'Abner Thew']);
 assert.equal(thirtyFive.length, 7);
+
+// Once the last years are paid, the walk's day says so and the days after it bring nothing. The captured day-one week
+// with its second day marked as the API marks the walk's day and the days after emptied as the API empties them.
+const walking: ScheduleView = {
+  certain: one.certain.map((d, i) => (i === 0 ? d : { ...d, arrivals: [], expected: [], walk: i === 1 })),
+  rumoured: one.rumoured.map((d) => ({ ...d, rumours: [], expected: [] })),
+};
+const walkWeek = weekOf(morning, options, walking);
+assert.deepEqual(walkWeek.map((s) => s.walk), [false, true, false, false, false, false, false]);
+assert.ok(walkWeek.slice(1).every((s) => s.goods.length === 0 && s.who.length === 0 && s.said.length === 0));
+const elements = (e: FakeElement): FakeElement[] => e.kids.filter((k): k is FakeElement => typeof k !== 'string');
+const walkDay = elements(elements(asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, walking)))[1]!)[1]!;
+assert.ok(walkDay.text.includes('You walk into the marsh.'), 'the walk is written on its day');
