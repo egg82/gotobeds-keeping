@@ -16,15 +16,7 @@ from ..standing.pages import way_state
 from ..standing.patrons import asking, band
 from ..state import State
 from ..world import World
-
-
-def standing(state: State, beat: str) -> str:
-    """`"owed"` or `"open"` while `beat` is on the ledger (owed work, or undiagnosed); else the last result it recorded;
-    else `"unmet"`."""
-    entry = next((o for o in state.ledger if o.visit == beat), None)
-    if entry is not None:
-        return "owed" if entry.promised else "open"
-    return next((r for b, r in reversed(state.results) if b == beat), "unmet")
+from .stood import standing
 
 
 def holds(state: State, world: World, when: When | None) -> bool:
