@@ -7,13 +7,11 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Days, Due, EndSlot, EndSlotPreview, HandOver, Make, Next, Open, Reach, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor,
-    Waitable, When, World,
+    Command, Due, EndSlot, EndSlotPreview, HandOver, Make, Next, Open, Reach, Recipe, Serve, Slot, Source, State, Trade, Wait, WaitFor, Waitable,
+    World,
     apply, counter, makeable, new_game, preview_end_slot, preview_wait, reach, replay, waitable, way_patrons,
 )
-from gotobeds_app.sim import Failure, Run, Violation, check_cases, play
-from gotobeds_app.sim.branches.reached import CONTENT_REACHED, check_reached
-from gotobeds_app.sim.branches.steer import steered
+from gotobeds_app.sim import Failure, Violation, check_cases, play
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
 from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
@@ -270,33 +268,3 @@ def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, 
     already shown certain."""
     run = play(library(), seed, "random", day)
     assert Source("bryony_sundew") in run.log and run.failures == ()
-
-
-def _planted() -> Library:
-    """The shipped content with two visits planted: one on day 4 that comes only after Bryony took the tonic on day 1,
-    and one placed on no played day at all."""
-    lib, content = library(), library().content
-    like = next(v for v in content.visits if v.id == "bryony_friend_awake")
-    gated = replace(like, id="planted_after_tonic", when=When("bryony_gran_tired", ("gran_tonic",)))
-    unplaced = replace(like, id="planted_unplaced", when=None)
-    days = tuple(replace(d, beats={**d.beats, Slot.MORNING: (*d.beats[Slot.MORNING], gated.id)}) if d.day == 4 else d
-                 for d in content.days.played)
-    return replace(lib, content=replace(content, visits=(*content.visits, gated, unplaced),
-                                        days=Days(days, content.days.unplaced)))
-
-
-def test_a_visit_or_case_no_steered_run_reaches_goes_red():
-    lib = _planted()
-    world = lib.world()
-    tonic, cordial = (play(lib, 1, f"to:{s}", 5, using=steered((("bryony_gran_tired", s),))) for s in ("gran_tonic", "gran_cordial"))
-    assert tonic.failures == cordial.failures == ()
-
-    def planted(runs: tuple[Run, ...]) -> list[str]:
-        return [f.violation.detail for f in check_reached(world, runs) if "planted" in f.violation.detail
-                and f.violation.invariant == CONTENT_REACHED]
-
-    assert planted((cordial,)) == ["planted_after_tonic came in no steered run", "planted_unplaced came in no steered run"]
-    assert planted((cordial, tonic)) == ["planted_unplaced came in no steered run"]
-    assert ("planted_after_tonic", "bryony_friend_awake") in tonic.readout.taken  # served, so its case is taken on
-    unserved = replace(tonic, readout=replace(tonic.readout, taken=set()))
-    assert planted((cordial, unserved))[0] == "bryony_friend_awake on planted_after_tonic was taken on in no steered run"

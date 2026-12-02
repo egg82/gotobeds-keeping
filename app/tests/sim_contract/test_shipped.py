@@ -100,7 +100,7 @@ def test_what_cannot_be_checked_yet_is_named():
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
                                                            monkeypatch: pytest.MonkeyPatch):
     """One branch stands in for the full sweep, to keep under the ceiling (`branch_contract/test_sim.py` checks one per
-    class), and the reach check over those few steered runs passes, since they reach little (`test_planted.py` checks
+    class), and the reach check over those few steered runs passes, since they reach little (`branch_contract/test_reached.py` checks
     it). The stand-in takes the library and the jobs alone, so a filter passed to `check_branches` here, which would drop branches
     from the nightly simulator, goes red."""
     def one_branch(lib: Library, *, jobs: int) -> tuple[Branch, ...]:
