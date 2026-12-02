@@ -65,7 +65,7 @@
             "why": "The cord closed up, so the feather sits beside the taper now. Unthreading does it for real, and you sleep through tomorrow morning."
           }
         ],
-        "done": "Maud's nights are her own again."
+        "done": "Maud's nights are her own again. That was your first unthreading."
       }
     },
     {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},
