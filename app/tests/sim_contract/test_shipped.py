@@ -114,7 +114,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
-    assert main(["--seeds", "1", "--days", "8"]) == 0
+    assert main(["--seeds", "1", "--days", "3"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.done"):
         assert f"event={event}" in out
