@@ -1,5 +1,6 @@
 // A real-browser check of the counter's phone layout: the portrait's whole face sits inside its frame, and the window
-// is big enough to read a causeway post and a figure on, and two figures at one post are two shapes in the window. The page is the built bundle with its API and art stubbed in
+// is big enough to read a causeway post and a figure on, two figures at one post are two shapes in the window, and the
+// stove stands inside the room, a stove's width in from the edge, clear of every control, the window, the portrait and the talk. The page is the built bundle with its API and art stubbed in
 // the browser, so it needs no server and no bought art. Usage: npm run build && node render/phone-counter.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
@@ -107,6 +108,32 @@ async function twoFigures(browser, size, plant) {
   return out;
 }
 
+/** The reasons the stove overlaps something the player reads or presses, or leaves the room. */
+async function stoveClear(browser, size, plant) {
+  const page = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
+  await stub(page);
+  await page.goto('http://gb.test/');
+  await page.click('[data-plate="door"]');
+  await page.waitForSelector('.portrait .face img');
+  await page.getByText('Close the book').click();
+  await page.waitForTimeout(300);
+  if (plant) await page.addStyleTag({ content: plant });
+  const got = await page.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect();
+    const s = box(document.querySelector('.stove'));
+    const room = box(document.querySelector('.counter'));
+    const hit = (a) => { const b = box(a); return a.offsetParent !== null && a.getClientRects().length > 0 && s.left < b.right && b.left < s.right && s.top < b.bottom && b.top < s.bottom; };
+    const over = [...document.querySelectorAll('.counter button, .portrait, .win, .plaque, .slip, .candle-slot, .stock .item')].filter(hit).map((e) => e.className.split(' ')[0] || e.tagName);
+    return { over, inside: s.left >= room.left && s.right <= room.right && s.top >= room.top && s.bottom <= room.bottom, size: [s.width, s.height], gap: room.right - s.right, shown: getComputedStyle(document.querySelector('.stove')).display !== 'none' };
+  });
+  await page.close();
+  const out = got.over.map((c) => `the stove overlaps ${c}`);
+  if (!got.inside) out.push('the stove leaves the room');
+  if (got.size[0] === 0 || !got.shown) out.push('the stove is not drawn');
+  if (got.gap < got.size[0]) out.push('the stove sits against the room\'s edge, under its own width in');
+  return out;
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 for (const size of WIDTHS) {
@@ -127,6 +154,17 @@ for (const size of [...WIDTHS, DESKTOP]) {
   const caught = await twoFigures(browser, size, '.view .figure + .figure { display: none; }');
   console.log(`${size[0]} wide, plant "second figure not drawn": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (real.length > 0 || caught.length === 0) failed = true;
+}
+for (const size of [...WIDTHS, DESKTOP]) {
+  const real = await stoveClear(browser, size);
+  console.log(`${size[0]} wide, stove clear of the controls: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  const caught = await stoveClear(browser, size, '.stove { right: auto !important; left: 0 !important; bottom: auto !important; top: 0 !important; }');
+  const flush = await stoveClear(browser, size, '.stove { right: 0 !important; }');
+  console.log(`${size[0]} wide, plant "stove flush with the edge": ${flush.length > 0 ? 'caught' : 'MISSED'}`);
+  const hidden = await stoveClear(browser, size, '.stove { display: none !important; }');
+  console.log(`${size[0]} wide, plant "stove not drawn": ${hidden.length > 0 ? 'caught' : 'MISSED'}`);
+  console.log(`${size[0]} wide, plant "stove over the portrait and window": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+  if (real.length > 0 || caught.length === 0 || flush.length === 0 || hidden.length === 0) failed = true;
 }
 await browser.close();
 process.exit(failed ? 1 : 0);

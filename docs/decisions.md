@@ -2200,7 +2200,15 @@ line the player needs.
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
-  needs art the kit lacks has none until that art is picked from the packs.
+  needs art the kit lacks has none until that art is picked from the packs. No owned pack has a child that reads as one
+  as a silhouette (the Elements core pack's children all have ribbon or pigtail tufts that read as ears), so Agnes
+  walking up the causeway has no picture, and an adult never stands in for her.
+- **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
+  Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
+  from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
+  (`render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
+  under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
+  Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
 - **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
   third post on day 7, Ebba first at the back step, the empty causeway (Everyone else is all right), Ebba at the step
   at dusk with tea over the sill (Honest prices), the lamp in the window and the two on the step on the ninth morning

@@ -82,6 +82,7 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(
+    stove(doc),
     winSlot(doc, counter),
     plaque(doc, counter),
     drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0),
@@ -96,6 +97,14 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
   flame.setAttribute('role', 'img');
   flame.setAttribute('aria-label', 'Candle');
   return el(doc, 'div', 'candle-slot', el(doc, 'span', 'glow'), flame);
+}
+
+/** The iron stove against the back wall, its coals glowing: the one the shop's lines light, open and burn things in. */
+function stove(doc: Document): HTMLElement {
+  const coals = el(doc, 'span', 'stove');
+  coals.setAttribute('role', 'img');
+  coals.setAttribute('aria-label', 'Stove');
+  return coals;
 }
 
 /** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
