@@ -33,6 +33,7 @@ export const SCREENS = [
   { name: 'ask decision', state: 'ask/fixtures/keep_gran_ask', steps: [read] },
   { name: 'terms decision', state: 'terms/fixtures/wat_terms_asked', steps: [read] },
   { name: 'owed remedy, made', state: 'counter/fixtures/owing/made', steps: [read] },
+  { name: 'the tea made, Bryony away: the note hands it over', state: 'make/fixtures/made_tea', steps: [read] },
   { name: 'owed remedy, not made', state: 'counter/fixtures/owing/unmade', steps: [read] },
   { name: 'scene end', state: 'counter/fixtures/walk_scene', steps: [read] },
   // The known violation: a wait offered inside a visit, beside letting the visitor go. #349 takes the wait out of the

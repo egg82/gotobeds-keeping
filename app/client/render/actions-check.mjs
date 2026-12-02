@@ -1,7 +1,8 @@
 // The action vocabulary's rule over one drawn screen (docs/decisions.md, "One action, one word, one place"), by
 // `data-action` id and `data-region`, never by matching words: every control is an action or a marked surface control;
 // each action sits in its own region with its vocabulary label; within one decision no two different actions share an
-// outcome; and at most one control advances the talk. `collect` runs in the page; `violations` runs in node.
+// outcome; no action is visible twice on one screen; and at most one control advances the talk. `collect` runs in the
+// page; `violations` runs in node.
 
 /** What the page drew on its top layer (a sheet or working over the room, else the room): every visible button, with
  * its action or surface-control mark, region, decision and text. */
@@ -21,6 +22,15 @@ export function collect() {
 
 const outcomesOf = (action) => [action.outcome, ...(action.also === undefined ? [] : [action.also])];
 
+/** The fill fields that say which thing an action acts on: two controls with the same action on the same thing are one. */
+const IDENTITY = ['visit', 'name', 'recipe', 'sourcing', 'threading'];
+
+/** Which action on which thing a control is: its id, or the id it is the same as, with the thing it acts on. */
+function whichOf(c, def) {
+  const thing = IDENTITY.filter((k) => c.fill[k] !== undefined).map((k) => `${k}=${c.fill[k]}`).join(',');
+  return `${def.same ?? c.action}${thing === '' ? '' : ` (${thing})`}`;
+}
+
 /** The reasons `drawn` breaks the rule, empty when it keeps it. `actions` is the vocabulary's table. */
 export function violations(drawn, actions, labelOf) {
   const out = [];
@@ -39,6 +49,8 @@ export function violations(drawn, actions, labelOf) {
   const ids = drawn.filter((c) => c.action !== null && actions[c.action] !== undefined);
   const advances = ids.filter((c) => actions[c.action].outcome === 'next_line');
   if (advances.length > 1) out.push(`${advances.length} controls advance the talk`);
+  const which = ids.map((c) => whichOf(c, actions[c.action]));
+  for (const w of new Set(which.filter((w, i) => which.indexOf(w) !== i))) out.push(`${w} is visible twice on one screen`);
   for (const d of new Set(ids.map((c) => c.decision).filter((d) => d >= 0))) {
     const seen = new Map();
     for (const id of new Set(ids.filter((c) => c.decision === d).map((c) => c.action))) {

@@ -50,7 +50,7 @@ async function read(page) {
 /** Taps a guided First's lit control until its walk-through ends on the way back. */
 async function walk(page) {
   for (let i = 0; i < 60; i++) {
-    if (await page.locator('[data-action="back_after_working"]').count() > 0) return;
+    if (await page.locator('.done [data-action="back_to_room"]').count() > 0) return;
     await page.locator('.target:not([aria-disabled]):visible').first().click({ timeout: 5000 });
     await settle(page);
   }
@@ -91,6 +91,16 @@ const PLANTS = {
     document.querySelector('.choices').append(extra);
   }],
   'a button written outside the vocabulary': ['diagnosis decision', () => document.querySelector('.choices').append(Object.assign(document.createElement('button'), { textContent: 'Maybe later' }))],
+  'the wall note\'s hand-over beside the counter\'s': ['owed remedy, made', () => {
+    const note = document.querySelector('[data-region="wall"] .note');
+    const hand = Object.assign(document.createElement('button'), { textContent: 'Hand over' });
+    Object.assign(hand.dataset, { action: 'note_hand_over', fill: JSON.stringify({ visit: note.dataset.visit }) });
+    note.append(hand);
+  }],
+  'a bar control drawn twice': ['resting, with a commission on the wall', () => {
+    const calendar = document.querySelector('[data-action="open_calendar"]');
+    calendar.after(calendar.cloneNode(true));
+  }],
 };
 
 /** One screen's line and whether it keeps the rule (an xfail screen keeps it by failing exactly as expected). */
