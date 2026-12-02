@@ -179,8 +179,8 @@
 /* Phone: the mock-up's head-crop stack: customer, the day's label and the window across the top, the talk slot under. */
 [data-layout="tall"] .band-top {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  grid-template-areas: "portrait plaque win" "talk talk talk";
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "portrait plaque win" "talk talk talk" "notes notes notes";
   gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); align-items: start; align-content: start;
 }
 [data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); justify-self: start; }

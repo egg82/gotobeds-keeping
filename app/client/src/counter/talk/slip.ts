@@ -21,7 +21,8 @@ function pips(doc: Document, total: number, index: number): HTMLElement {
 }
 
 /** `idle` is what an empty slip says (null: nothing, before there is a counter to speak of). */
-export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: () => void, idle: string | null): HTMLElement {
+export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: () => void, idle: string | null,
+  finish: ((control: HTMLElement) => void) | null = null): HTMLElement {
   const item = talk.items[index];
   if (item === undefined) return el(doc, 'div', 'slip empty narration', ...(idle === null ? [] : [el(doc, 'p', 'line', idle)]));
   const speaker = item.line.speaker;
@@ -31,10 +32,10 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   slip.append(el(doc, 'p', 'line', ...item.line.spans.map((s) => spanNode(doc, s))));
   const foot = el(doc, 'div', 'foot');
   if (talk.items.length > 1) foot.append(pips(doc, talk.items.length, index));
-  if (!atEnd(talk, index)) {
+  if (!atEnd(talk, index) || finish !== null) {
     const go = el(doc, 'button', 'obj go', 'Go on');
     go.type = 'button';
-    go.addEventListener('click', onAdvance);
+    go.addEventListener('click', () => (atEnd(talk, index) && finish !== null ? finish(go) : onAdvance()));
     foot.append(go);
   }
   slip.append(foot);
