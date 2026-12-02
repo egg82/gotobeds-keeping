@@ -4635,10 +4635,6 @@
       },
       "RenewalView": {
         "properties": {
-          "threading": {
-            "type": "string",
-            "title": "Threading"
-          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -4665,7 +4661,6 @@
         },
         "type": "object",
         "required": [
-          "threading",
           "hours",
           "years",
           "workable",
@@ -5838,13 +5833,18 @@
             },
             "type": "array",
             "title": "Expected"
+          },
+          "walk": {
+            "type": "boolean",
+            "title": "Walk"
           }
         },
         "type": "object",
         "required": [
           "day",
           "arrivals",
-          "expected"
+          "expected",
+          "walk"
         ],
         "title": "SupplyDayView",
         "description": "A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true."

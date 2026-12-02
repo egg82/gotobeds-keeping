@@ -63,7 +63,7 @@ def test_the_visits_fall_on_the_year_plans_days() -> None:
 def test_releasing_kit_ends_his_keeping_writes_wats_name_and_he_goes_to_the_fair_growing() -> None:
     asked = serve(morning(81, wall=(KIT,)), "wat_kit_grow", "release_kit")
     state = to_night(apply(asked, Terms("wat_kit_grow", "wat_nothing"), WORLD))
-    state = apply(state, Unthread("wat_kit_grow", ("lead", "grass")), WORLD)
+    state = apply(state, Unthread("wat_kit_grow", ("grass",)), WORLD)
     assert all(h.ring != "kit" for h in state.wall) and ("kit", "released") in state.released
     assert dict(state.results)["wat_kit_grow"] == "kit_grows" and "list_wat_grows" in dict(state.learned)
     fair = morning(89, results=state.results)

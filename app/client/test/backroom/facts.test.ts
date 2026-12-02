@@ -16,7 +16,7 @@ const room = backRoomFrom(before);
 assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner',
   renew: null }]);
 assert.deepEqual(room.work, [{
-  visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', guided: true,
+  visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
     + 'After this, 3 years spent.', years: 3,
   workable: true,
@@ -64,17 +64,15 @@ const [slack] = backRoomFrom(slackState).rings;
 assert.deepEqual(slack, {
   ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
-    tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
+    ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent.', workable: true, guided: true,
+    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent.', workable: true,
   },
 });
 const [slackRing] = slackState.wall;
 assert.ok(slackRing !== undefined && slackRing.renewal !== null);
 assert.equal(slackRing.renewal.years, slackState.costs.next_keeping_years, 'the price is the next keeping, from the API');
 assert.equal(ringFacts({ ...slackRing, asked_by: { ...slackRing.asked_by, portrait: 'kit' } }, slackState.costs).face, 'kit');
-const paid = ringFacts(slackRing, { ...slackState.costs, years_spent: 3 });
-assert.equal(paid.renew?.guided, false, 'once a keeping is paid, a renewal plays without the guided First');
 assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable: false } }, slackState.costs).renew?.workable, false);
 
 // Renewed: the ring hangs tight again a year on, the years are paid, and nothing is offered to renew.

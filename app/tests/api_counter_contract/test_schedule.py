@@ -15,7 +15,8 @@ def test_day_one_shows_three_certain_days_then_four_rumoured(make_client: Maker)
     assert [d["day"]["day"] for d in plan["certain"]] == [1, 2, 3]
     assert [d["day"]["day"] for d in plan["rumoured"]] == [4, 5, 6, 7]
     assert all(set(d) == {"day", "rumours", "expected"} for d in plan["rumoured"])  # nothing there reads as an arrival
-    assert all(set(d) == {"day", "arrivals", "expected"} for d in plan["certain"])
+    assert all(set(d) == {"day", "arrivals", "expected", "walk"} for d in plan["certain"])
+    assert [d["walk"] for d in plan["certain"]] == [False] * 3  # no years paid: no walk
 
 
 def test_arrivals_and_visitors_are_the_shipped_placements(make_client: Maker):

@@ -1,6 +1,6 @@
 // The back room as a page state pushed over the counter at night: it takes the screen alone, drawn from the API's
-// state, and sends the night's workings of its own (`thread` and `renew` from the threading surface laid over it,
-// `unthread`, `call_back` and `burn` from theirs). Anything that ends the
+// state, and sends the night's workings of its own (`renew` from the wall, `thread` from the threading surface laid over
+// it, `unthread`, `call_back` and `burn` from theirs). Anything that ends the
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
 import './backroom.css';
 import '../counter/counter.css';
@@ -21,7 +21,7 @@ import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
 import { openBottle } from '../bottle/open';
 import { openForgetting } from '../forgetting/open';
-import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
+import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
 
 export interface Links {
@@ -85,7 +85,8 @@ export class BackRoomState implements PageState {
     const counter = counterFrom(view);
     return {
       openWork: (work, control) => this.openWork(view, work, control),
-      stayUp: (control) => void this.stayUp(view, control),
+      renew: (renew, control) => void this.send(view, control, 'renew', { ring: renew.ring }),
+      stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
@@ -110,7 +111,7 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  private openWork(view: StateView, work: WorkFacts | RenewFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void {
+  private openWork(view: StateView, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void {
     if (this.sending) return;
     this.sending = true;
     const at = { saveId: view.save_id, commands: view.commands };
@@ -126,11 +127,12 @@ export class BackRoomState implements PageState {
       });
   }
 
-  /** Stays up: the command is sent here, and the room redraws from the state it returns. */
-  private async stayUp(view: StateView, control: HTMLElement): Promise<void> {
+  /** Staying up and renewing a ring are one tap each: the command is sent here, and the room redraws from the state it
+   * returns. */
+  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew', payload: Record<string, string>): Promise<void> {
     if (this.sending) return;
     this.sending = true;
-    const outcome = await postCommand(view.save_id, view.commands, 'stay_up', {});
+    const outcome = await postCommand(view.save_id, view.commands, kind, payload);
     this.sending = false;
     if (outcome.kind === 'refused' || outcome.kind === 'down') refuse(control);
     else this.settle(outcome);

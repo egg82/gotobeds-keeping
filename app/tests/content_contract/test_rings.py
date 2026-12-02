@@ -94,9 +94,10 @@ def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
 @pytest.mark.parametrize(("extra", "drop", "problems"), [
     ({"calling_back": True}, (), [("rings[0].due", "calling_back_dated"), ("rings[0].threading", "calling_back_threaded")]),
     ({}, ("due",), [("rings[0].due", "missing_due")]),
-    ({}, ("threading",), [("rings[0].threading", "missing_threading")]),
+    ({}, ("threading",), []),
     ({"unhung": True}, (), [("rings[0].due", "dated_unhung")]),
     ({"unhung": True}, ("due",), []),
+    ({"unhung": True}, ("due", "threading"), [("rings[0].threading", "missing_threading")]),
 ])
 def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, Any], drop: tuple[str, ...],
                                                                 problems: list[tuple[str, str]]) -> None:
@@ -108,6 +109,14 @@ def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, 
     d["rings"][0] = {k: v for k, v in ring(**extra).items() if k not in drop}
     found = check_rings(content(d), threadings_from_data(d["threadings"]))
     assert [(p.where, p.reason) for p in found] == problems
+
+
+def test_a_ring_a_reply_works_needs_a_threading_and_one_only_renewed_from_the_wall_does_not() -> None:
+    """A hung ring is renewed from the wall in one tap and plays no case; a ring a commission owes is threaded."""
+    d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
+    d["rings"][0] = {k: v for k, v in ring().items() if k != "threading"}
+    found = check_rings(content(d), threadings_from_data(d["threadings"]))
+    assert [(p.where, p.reason) for p in found] == [("rings[0].threading", "missing_threading")]
 
 
 def test_a_reply_cannot_work_a_calling_back_ring() -> None:

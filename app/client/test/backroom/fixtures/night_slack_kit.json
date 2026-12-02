@@ -1,5 +1,5 @@
 {
- "save_id": 263,
+ "save_id": 18,
  "commands": 207,
  "day": 240,
  "month": 9,
@@ -104,7 +104,6 @@
     "weather": "rain"
    },
    "renewal": {
-    "threading": "kit_keeping",
     "hours": 6,
     "years": 3,
     "workable": true,
