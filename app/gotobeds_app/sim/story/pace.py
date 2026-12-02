@@ -1,7 +1,7 @@
 """Ebba's pace keeps its target (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"): the policies
 that mark `ebba` in `policies.json` are played to the ending's day, and the one that says yes to every patron leaves her
 at the back step, with her line there played (`Figure.at_step`), while one patron's way leaves her partway up the
-causeway, post 6 to post 2. A content change that moves either fails here, and `WORKINGS_TO_POST` is retuned. Her post is
+causeway, post 6 to post 1, never the back step. A content change that moves either fails here, and `WORKINGS_TO_POST` is retuned. Her post is
 read off the workings, which an ending fixing does not move.
 
 The scenes that wait on the back step (`step_scenes`) must come in some run that reaches it, over the seeds the yes
@@ -24,9 +24,9 @@ from ..violation import EBBA_PACE, Violation
 HELD_FILE = Path(__file__).with_name("pace_held.json")
 SEED = 1
 BACK_STEP_SEEDS = 6
-"""Seeds 1 to this the policy that ends at the back step is played with: the front-door sign of Hob's comes only on some."""
-PARTWAY = range(BACK_STEP + 2, FAR_POST)
-"""Post 2 to post 6: nearer than the far post, short of the last stretch."""
+"""Seeds 1 to this each marked policy is played with: Hob's front-door sign comes only on some of the yes policy's."""
+PARTWAY = range(BACK_STEP + 1, FAR_POST)
+"""Post 1 to post 6: nearer than the far post, short of the back step."""
 
 
 def counted(run: Run) -> int:
@@ -50,8 +50,7 @@ def step_scenes(world: World) -> tuple[str, ...]:
 def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, until: int | None = None,
                   seeds: int = BACK_STEP_SEEDS) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
     """The runs of every policy that names where it leaves her (`policies`, default all on file), played to `until`
-    (default the day after the ending's), the one that ends at the back step with seeds 1 to `seeds` and the rest with
-    seed 1; a failure for each that leaves her elsewhere, for each back-step run where her line there never played,
+    (default the day after the ending's), each with seeds 1 to `seeds`; a failure for each that leaves her elsewhere, for each back-step run where her line there never played,
     and for each place no policy names."""
     world, runs, failures = library.world(), list[Run](), list[Failure]()
     marked = [p for p in (load_policies() if policies is None else policies) if p.ebba is not None]
@@ -61,7 +60,7 @@ def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, 
     line = None if world.content.figure is None else world.content.figure.at_step
     for policy in marked:
         for aim in variants(world, policy):
-            for seed in range(SEED, (seeds if policy.ebba == "back_step" else SEED) + 1):
+            for seed in range(SEED, seeds + 1):
                 run = _play(library, world, policy, aim, until, seed)
                 post = post_on(run.state, run.state.day)
                 runs.append(run)

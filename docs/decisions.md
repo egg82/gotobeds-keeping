@@ -1229,7 +1229,7 @@ the night of day 185, the dawn before the walk into the marsh), and posts 6 to 1
 step the same night the years run out means its scenes never play, so she arrives on day 163 (151 on some seeds), with
 played days before the walk. The simulator holds the target: the policies that name where they leave her (`ebba` in
 `policies.json`) are played in every sweep, and the yes policy must end at the back step with her line there
-(`ebba_at_step`) played, while one patron's way ends at post 6 to post 2, else the sweep fails and the thresholds are
+(`ebba_at_step`) played, while one patron's way (every variant, seeds 1 to 6) ends at post 6 to post 1, never the back step, else the sweep fails and the thresholds are
 retuned; the scenes that wait on the step must come in some yes run (seeds 1 to 6) or be held under an issue
 (`sim/story/pace_held.json`; Bryony's and Amos's front-door signs, #405). It also reads out each run's post at Martinmas,
 never as a failure. Her post is derived

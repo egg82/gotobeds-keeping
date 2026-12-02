@@ -178,6 +178,13 @@ def test_a_back_step_whose_line_never_plays_turns_the_pace_check_red(monkeypatch
     assert bad.violation.invariant == EBBA_PACE and "never played" in bad.violation.detail
 
 
+def test_a_one_patron_way_that_reaches_the_back_step_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (1,) * len(WORKINGS_TO_POST))
+    _, found = pace_failures(shipped(), (AIMS_ONE,), 60, seeds=1)
+    assert [f.player for f in found if f.violation.invariant == EBBA_PACE and "partway" in f.violation.detail] == [
+        f"aims_one:{aim}" for aim in variants(WORLD, AIMS_ONE)]
+
+
 def test_a_policy_that_should_stay_partway_turns_the_pace_check_red_when_it_reaches_the_back_step():
     _, found = pace_failures(shipped(), (replace(YES, ebba="partway"),), PACE_DAY, seeds=1)
     assert [f.violation.invariant for f in found if f.player == YES.name] == [EBBA_PACE]

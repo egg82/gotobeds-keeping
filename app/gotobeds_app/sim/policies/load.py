@@ -39,7 +39,7 @@ class Policy:
     player: str | None = None
     """A seeded player of `players.PLAYERS` that plays it unsteered."""
     ebba: str | None = None
-    """Where its runs leave Ebba's figure, held by `story/pace.py`: `"back_step"` or `"partway"` (post 6 to 2)."""
+    """Where its runs leave Ebba's figure, held by `story/pace.py`: `"back_step"` or `"partway"` (post 6 to 1)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
