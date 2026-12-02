@@ -54,12 +54,14 @@ def _advance(state: State, library: Library, world: World, player: Player, rng: 
 
 
 def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS,
-         using: Player | None = None, checked: bool = True) -> Run:
+         using: Player | None = None, checked: bool | range = True) -> Run:
     """`player` plays from a new game with `seed` until `target_day` is reached or a check fails. Deterministic: the same
     arguments give the same run. Reaching the target within `max_steps` is itself the progress invariant. `using`, when
-    given, chooses the commands in place of `PLAYERS[player]`, and `player` only names the run. `checked=False` plays the
-    same run (the choices never depend on the checks) with no invariant checked and the log not replayed, for a caller
-    that wants where the run ends and leaves the invariants to the sweep and the route floor, which play it checked."""
+    given, chooses the commands in place of `PLAYERS[player]`, and `player` only names the run. `checked` says which steps
+    have their invariants checked: all of them and the log replayed at the end (True), none (False), or those taken
+    on the days of a range, with no replay (`check_replay` of the run's log is the caller's). The same run is played
+    whichever they are, since the choices never depend on the checks, so a caller can leave the checks to the sweep
+    and the route floor, which play it checked, or split them across tests."""
     chooser = using if using is not None else PLAYERS[player]
     world = library.world()
     rng = random.Random(f"{seed}:{player}")
@@ -72,18 +74,20 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     for _ in range(max_steps):
         if state.day >= target_day or found:
             break
-        command, after, found, spent = _advance(state, library, world, chooser, rng, checked)
+        on = checked is True or (checked is not False and state.day in checked)
+        command, after, found, spent = _advance(state, library, world, chooser, rng, on)
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
-            found = [*found, *showings.record(after, world)] if checked else found
+            seen = showings.record(after, world)
+            found = [*found, *seen] if on else found
             state = after
             readout.reach(state, world)
     if not found and state.day < target_day:
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
-    if not found and checked:
+    if not found and checked is True:
         found = check_replay(seed, log, world, state)
     failures = tuple(Failure(seed, player, v, tuple(log)) for v in found)
     return Run(seed, player, target_day, state, tuple(log), failures, readout, refused)
