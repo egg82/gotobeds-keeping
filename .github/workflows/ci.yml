@@ -154,12 +154,16 @@ jobs:
 
   # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, and every screen's
   # controls held to the action vocabulary, against the built bundle with its API and art stubbed, so it needs neither
-  # the server nor the bought art.
+  # the server nor the bought art. Two legs side by side, since the browser's setup alone takes a minute.
   render:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [layout, actions]
     defaults:
       run:
         working-directory: app/client
@@ -173,7 +177,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npx playwright-core install --with-deps chromium-headless-shell
-      - run: npm run test:render
+      - run: npm run test:render:${{ matrix.part }}
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
   # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget;
