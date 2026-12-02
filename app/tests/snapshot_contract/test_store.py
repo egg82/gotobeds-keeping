@@ -4,7 +4,7 @@ import random
 from pathlib import Path
 
 import pytest
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import create_engine, func, select, update
 
 from gotobeds_app.db.tables import save_snapshots
 from gotobeds_app.saves.interface import Snapshot, Stale, Unavailable
@@ -112,6 +112,23 @@ def test_a_build_with_other_rules_never_reads_a_snapshot_the_first_made_even_aft
     back = pg.make_saves(1).load(account, save)
     assert back.snapshot is None or back.snapshot == Snapshot(12, wire(W, 12))
     check_served(back, W)
+
+
+def test_a_snapshot_that_somehow_stands_past_the_logs_end_is_not_served(pg: World):
+    """Not reachable through `append`, whose snapshot is always at the log's length it makes; the docstring still promises
+    "at most the log's length", so a row that says otherwise is not served."""
+    account, save = fresh(pg)
+    grow(pg.saves, account, save, W, 0, 12)
+    assert pg.url is not None
+    database = create_engine(pg.url.replace("postgresql://", "postgresql+psycopg://"))
+    try:
+        with database.begin() as conn:
+            conn.execute(update(save_snapshots).values(position=13))
+    finally:
+        database.dispose()
+    stored = pg.saves.load(account, save)
+    assert stored.info.commands == 12
+    assert stored.snapshot is None
 
 
 def test_deleting_a_save_takes_its_snapshot_and_only_its_snapshot(pg: World):
