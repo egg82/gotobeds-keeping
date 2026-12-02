@@ -1,4 +1,4 @@
-"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--floor | --reach]`."""
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach]`."""
 
 import argparse
 import logging
@@ -30,7 +30,7 @@ def plain_pools(library: Library) -> dict[str, int]:
     return {} if idle is None else {s.id: len(idle.pool(False, s.id)) for s in library.calendar.seasons}
 
 
-def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
+def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
     every slot that offers it (`sitting.py`), and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes."""
@@ -51,7 +51,7 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
         shut = check_shop(library, seed, target)
         print_shop(seed, shut)
         failures += shut
-    for branch in (*check_branches(library), *check_term_bands(library, world)):
+    for branch in (*check_branches(library, jobs=jobs), *check_term_bands(library, world)):
         print_branch(branch)
         failures += branch.failures
     for named in check_names(library):
@@ -90,10 +90,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--floor", action="store_true", help="run only the route floor (the nightly runs it on its own)")
     parser.add_argument("--reach", action="store_true",
                         help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="processes the branch runs are played across (the pull request's sim-sweep passes its runner's cores)")
     args = parser.parse_args(argv)
     logs.setup()
     library = load_content()
-    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else simulate(library, args.seeds, args.days)
+    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor else args.seeds,
               floor=args.floor, reach=args.reach, violations=len(failures))
     return 1 if failures else 0
