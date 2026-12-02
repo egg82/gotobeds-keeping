@@ -8,7 +8,9 @@ they stood when the ending was fixed.
 Which beats come (`beats_on`): on the walk's dawn (`standing/costs.py`, `walk_day`) the marsh ending's `scenes` come in
 the morning and nothing else comes that day, the shop being empty; on any day after the one the ending was fixed on,
 only the beats whose `when` is about that ending (`names_ending`: its `ending`, its `door`, or a `fiction` it
-carries); before then, every beat placed. An ending with no scenes (`has_scenes`) has nothing to play after its day, so
+carries); before then, every beat placed. Once the last years are paid the walk is certain, so the days after its dawn
+read as the marsh's from that night on, before the dawn fixes it: what looks ahead (the calendar, `passing/reach.py`)
+never counts a beat that cannot come. An ending with no scenes (`has_scenes`) has nothing to play after its day, so
 its ending day's afternoon ends on its `card`, a plain scene saying so, that no `when` can hold back.
 
 What a scene writes as it is seen (`scene_step`, by its `step`; the content checks give a step only to a scene keyed
@@ -90,9 +92,13 @@ def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str,
     """What of `beats`, those placed in `slot` on `day` with their riders, comes there."""
     endings = world.content.endings
     marsh = None if endings is None else endings.of_kind("marsh")
-    if marsh is not None and day == walk_day(state) and (state.ending is None or state.ending.kind == "marsh"):
+    walk = walk_day(state)
+    if marsh is not None and day == walk and (state.ending is None or state.ending.kind == "marsh"):
         return marsh.scenes if slot is Slot.MORNING else ()
-    fixed = _fixed_on(state, world)
-    if state.ending is None or fixed is None or day <= fixed:
+    if state.ending is None and marsh is not None and walk is not None:
+        fixed, fixing = walk, marsh.id
+    else:
+        fixed, fixing = _fixed_on(state, world), None if state.ending is None else state.ending.id
+    if fixing is None or fixed is None or day <= fixed:
         return beats + _card(state, world, day, slot)
-    return tuple(b for b in beats if _names(world, b, state.ending.id))
+    return tuple(b for b in beats if _names(world, b, fixing))
