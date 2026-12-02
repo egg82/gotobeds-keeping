@@ -153,7 +153,7 @@
      "id": "weighs",
      "name": "weighs your rare stock against the ledger",
      "label": "weighs your stock",
-     "level": 2,
+     "level": 1,
      "book_away_days": 0,
      "seal_nights": 0
     },
@@ -161,7 +161,7 @@
      "id": "notice",
      "name": "serves a notice and takes Ebba's recipe book to the county",
      "label": "notice; book taken",
-     "level": 3,
+     "level": 2,
      "book_away_days": 14,
      "seal_nights": 0
     },
@@ -169,7 +169,7 @@
      "id": "seal",
      "name": "seals the back room",
      "label": "back room sealed",
-     "level": 4,
+     "level": 3,
      "book_away_days": 0,
      "seal_nights": 5
     }
@@ -221,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_off_household",
+   "id": "idle_winter_horse",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,11 +230,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A woman wants sleep for her whole household and counts them off for you: her man, her sister, her boy, and the boy by the door. She has the one boy.",
+     "text": "A horse stands tied in the road with a blanket over its back, steaming, while its owner talks in a doorway.",
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null
   },
   "offered_wait": null,
   "shelves": [
@@ -332,7 +333,8 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null
      }
     ],
     "found": false

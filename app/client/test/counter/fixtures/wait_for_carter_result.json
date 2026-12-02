@@ -121,7 +121,12 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 1,
-      "used_in": [],
+      "used_in": [
+       {
+        "id": "salted_eel",
+        "name": "Salted eel"
+       }
+      ],
       "label": null,
       "owed": []
      },
@@ -226,6 +231,8 @@
      ],
      "backdrop": null
     },
+    "come": false,
+    "under": null,
     "event": "carter",
     "event_name": "The carter",
     "arrives": {
