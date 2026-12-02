@@ -1321,7 +1321,8 @@ region. Screens refer to the id and never write button text of their own. There 
 visitor leaves, opens a working, opens a sheet (nothing spent), spends time, commits, declines, and goes. Goes leaves
 the current view without changing anything: a sheet's "Close", a working's way back, the doors, the menu. The label
 names the outcome as the player will see it ("Let Wilf go", "Look into it", "End morning"), and a goes label says where
-the player ends up ("Back to the counter", "Into the back room"). A sheet's "Close" and the end sheet's "Not yet" leave
+the player ends up: a working's way out says "Back to the counter", and a door in the bar names the room alone ("Back
+room", "Counter"), since there the destination is the whole outcome and a longer label wraps on a phone. A sheet's "Close" and the end sheet's "Not yet" leave
 the player in the room the sheet lies over, which is already in view. An action that asks first has the outcome of what
 it asks about: "End morning" and an offered wait open the sheet that says what passes. The regions are the slip's foot,
 the choices row, the edge shelf (the bar), the work surface (the counter top, the back room's table), the wall, a
