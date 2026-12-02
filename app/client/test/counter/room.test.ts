@@ -65,8 +65,8 @@ assert.equal(hourOf({ ...night, sleepBand: 3 }).candle, 'candle_3', 'the candle 
 
 // The still figure: the server names her post on day 7's clear morning and none on a foggy one; the window sheet's view
 // scale is the whole number that lets the 128 px backdrop cover its pane.
-assert.equal(counterFrom(walkScene as StateView).figure, 7, 'the first clear morning shows her at the far post');
-assert.equal(counterFrom(bryonyState as StateView).figure, null, 'fog hides her');
+assert.deepEqual(counterFrom(walkScene as StateView).figures, [7], 'the first clear morning shows her at the far post');
+assert.deepEqual(counterFrom(bryonyState as StateView).figures, [], 'fog hides her');
 assert.ok(ds.some((d) => d.post === 7), 'the far post is one of the drawn depths');
 assert.equal(viewScale(600, 375), 5);
 assert.equal(viewScale(256, 300), 3, 'the taller side decides');

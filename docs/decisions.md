@@ -545,7 +545,7 @@ any lapsed, he has found someone else to renew them, "the wrong one included" wh
 for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
 prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, and her boy by
 her son's visit (asleep on the tea, home from the reeds since she followed him, or still walking), then Lettice herself
-walking in her sleep. Ebba's figure moves to the first post on day 429 (`ebba` on the ending).
+walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
@@ -599,7 +599,7 @@ Boots that fit is built, on day 408 alone, the dusk the nine nights would have s
 Wat's work filled every night. The row keeps Kit still kept, so his fate is that one clause: Bryony tied his ring herself
 when Wat let him go at his February renewal, which ties her and closes her way, and in the light version she let it go
 again by late March and he has outgrown his boots, her way still closed (the bible's light line). Ebba stands no nearer
-than at Martinmas (`ebba` null), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
+than at Martinmas (no `figures` entry of hers), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
 No tied flag shows on Bryony's page, so her line says it.
 
 Every mix reads both its patrons' terms where nothing earlier in the run has (ruling on #258). A job's terms are answered
@@ -909,8 +909,9 @@ only on days that are played anyway and never stops a skip or a wait; their prev
 post.
 
 **Once an ending is fixed, her figure follows its fiction** (design ruling on #106, 2026-12-01). Every ending's content
-states where she goes (`ebba`, required, so a new ending cannot leave it out): from a day on, a post (0 is the back
-step) or off the causeway altogether, or null for staying where the gauge left her. The window and the simulator's
+states who stands on the causeway (`figures`, required, so a new ending cannot leave it out), each entry a person (Ebba
+or the shopkeeper), a day to stand there from (none: from the day the ending is fixed) and a post (0 is the back step) or
+off the causeway altogether; with no entry of hers she stays where the gauge left her. The window and the simulator's
 report read it (`stands_at`); nothing keys on an ending's id. The riders keep to the workings' post, since they stop
 once the ending is fixed and on its day its scenes have not yet moved her. The content check refuses a move before the
 ending day or past the furthest post. What each ending states, from its scenes:
@@ -924,8 +925,13 @@ ending day or past the furthest post. What each ending states, from its scenes:
 | Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
 | Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |
 | The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
-| Into the marsh | none | where the gauge left her | the figure "past the third post" is read as the shopkeeper, not her (draft) |
+| Into the marsh | the walk | where the gauge left her; the shopkeeper at the third post | the figure "past the third post" is the shopkeeper, drawn as the same still shape beside hers (design ruling on #242) |
 | The three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
+
+The shopkeeper has no art of their own: the window draws its one standing figure for them too, so the view carries a list of
+posts (`CounterView.figures`, hers first) and two identical shapes stand at two posts when both are out there. Drawing keys
+on the row's `figures`, never on the scene's words; the row puts the shopkeeper in her place by also moving her off the
+causeway.
 
 A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
 the difference between dawn and dusk on day 284.

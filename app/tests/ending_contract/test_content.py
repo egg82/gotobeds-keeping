@@ -32,7 +32,7 @@ def placed_on(*days: int) -> Days:
                                                ("shop", ["a"])])
 def test_a_kind_with_the_wrong_patrons_is_refused(kind: str, patrons: list[str]):
     with pytest.raises(ContentFormatError) as raised:
-        endings_from_data(_with({"id": "x", "kind": kind, "patrons": patrons, "ebba": None, "source": "draft"}), "endings")
+        endings_from_data(_with({"id": "x", "kind": kind, "patrons": patrons, "figures": [], "source": "draft"}), "endings")
     assert (raised.value.where, raised.value.reason) == ("endings.endings[9].patrons", "bad_value")
 
 
@@ -41,7 +41,7 @@ def test_a_kind_with_the_wrong_patrons_is_refused(kind: str, patrons: list[str])
     ("shop", [], "unfinished", ["a"])])
 def test_a_way_a_mix_requires_names_one_of_its_patrons(kind: str, patrons: list[str], field: str, named: list[str]):
     with pytest.raises(ContentFormatError) as raised:
-        endings_from_data(_with({"id": "x", "kind": kind, "patrons": patrons, field: named, "ebba": None, "source": "draft"}), "endings")
+        endings_from_data(_with({"id": "x", "kind": kind, "patrons": patrons, field: named, "figures": [], "source": "draft"}), "endings")
     assert (raised.value.where, raised.value.reason) == (f"endings.endings[9].{field}", "bad_value")
 
 
@@ -51,10 +51,10 @@ def test_endings_name_patrons_once_each_on_a_played_day():
     assert [(p.where, p.reason) for p in check_endings(good, _keyed("vigil_end"))] == [
         ("calendar.events.vigil.closes_in_ending", "unknown_id")]
     bad = replace(good, days=placed_on(DAY + 1), endings=endings_from_data(_with(
-        {"id": "x", "kind": "patron", "patrons": ["r"], "card": "card", "ebba": None, "source": "draft"},
-        {"id": "y", "kind": "mix", "patrons": ["b", "a"], "card": "card", "ebba": None, "source": "draft"},
-        {"id": "z", "kind": "shop", "patrons": [], "card": "card", "ebba": None, "source": "draft"},
-        {"id": "w", "kind": "patron", "patrons": ["q"], "card": "card", "ebba": None, "source": "draft"})))
+        {"id": "x", "kind": "patron", "patrons": ["r"], "card": "card", "figures": [], "source": "draft"},
+        {"id": "y", "kind": "mix", "patrons": ["b", "a"], "card": "card", "figures": [], "source": "draft"},
+        {"id": "z", "kind": "shop", "patrons": [], "card": "card", "figures": [], "source": "draft"},
+        {"id": "w", "kind": "patron", "patrons": ["q"], "card": "card", "figures": [], "source": "draft"})))
     assert [(p.where, p.reason) for p in check_endings(bad, CALENDAR)] == [
         ("endings.day", "not_played_day"), ("endings.endings[9].patrons[0]", "not_patron"),
         ("endings.endings[10]", "duplicate_ending"), ("endings.endings[11]", "duplicate_ending"),

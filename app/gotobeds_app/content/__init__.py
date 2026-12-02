@@ -31,7 +31,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
-  `not_went_day` at `endings.endings[i].ebba.day` for an Everyone else ending whose figure does not move on that date.
+  `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
   at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also

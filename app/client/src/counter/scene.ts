@@ -70,7 +70,7 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
  * a narrow one). */
 export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
   const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null),
-    { chalk: counter?.chalk ?? null, figure: counter?.figure ?? null }));
+    { chalk: counter?.chalk ?? null, figures: counter?.figures ?? [] }));
   const signs = drawSigns(doc, counter?.assessor ?? null);
   if (signs !== null) slot.append(signs);
   return slot;

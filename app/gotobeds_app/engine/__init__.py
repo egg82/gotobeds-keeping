@@ -200,7 +200,7 @@ whether one more working (1) or releasing (-1) tonight leaves the next reading s
 the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
 ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
-the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixed ending's `ebba` moves her (None off the causeway), and `seen_post(state, world)` the post the window shows her at now (`marsh/figure.py`).
+the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixed ending's figure of hers moves her (None off the causeway), `shopkeeper_at(state, world, day)` where its figure of the shopkeeper stands, and `seen_posts(state, world)` the posts the window shows a figure at now (`marsh/figure.py`).
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
@@ -251,7 +251,7 @@ from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
 from .endings.after import frozen, has_scenes, scene_step
 from .endings.colour import COST_COLOURS, LIGHT_MOST, PAIRS, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
-from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_post, stands_at
+from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_PER_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
 from .passing.beat_state import holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
@@ -294,7 +294,7 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until",
     "Upcoming", "last_call", "next_call", "stage_now",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "LIGHT_MOST", "PAIRS", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
-    "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_post", "stands_at",
+    "Figure", "Report", "BACK_STEP", "FAR_POST", "WORKINGS_PER_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "make", "holds", "due_of", "CallBack", "CallWork", "Called", "Calling", "call_work",
     "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "IDLE_HOURS", "Idle", "Sit", "Vignette", "idles", "sit_end", "vignette", "Decline", "DECLINED", "is_offer",
 ]
