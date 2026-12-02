@@ -475,11 +475,20 @@ How it is built (#353 part D):
   (`engine/counter/introduce.py`) and the state view carries both; the page only draws them.
 - **When a step comes.** In a quiet moment: nobody at the counter and no beat on screen, so a step never interrupts a
   visit or a guided First, and never shows under a visitor's last line (the slip's "Go on" clears a reply first; the
-  page decides this, since the server cannot see the slip). One step to a quiet moment, mechanics' steps included:
-  once a step has been on screen in a slot the rest wait for a later one, and a greyed control tapped early uses up no
-  moment. The first step in the list whose moment is now comes, and the list puts first what the player must do now,
-  the slot passing on a done slot, then the mechanics' steps, then the bar's controls. A want the shop can make points
-  at the mortar; at night it points at the mortar to say making is for the daytime (design rulings on #413).
+  page decides this, since the server cannot see the slip). Need beats spacing: a step whose thing is needed now (its
+  `when` is one of `AT_NEED`: a note on the wall, a wait offered, a want the shop can make, night work, a short night,
+  the slot passing) shows even in a moment another step has used. A step given ahead of need (the bar's controls, the
+  shelves, the mortar's night line) comes one to a quiet moment, only where no step has been on screen in that slot; a
+  greyed control tapped early uses up no moment. The first step in the list whose moment is now comes: the needed ones
+  first, the wall's notes before the slot passing (whose Go on would pass the slot before the note was read), then the
+  ones ahead of need. The grimoire, calendar, window and End have no fixed day: each comes at a free quiet moment or
+  its first tap (design rulings on #413).
+- **Used counts as introduced**, in every save, whatever the switch: as a command applies, each step whose target it
+  used is recorded as done, never shown. The slot passing by an `end_slot` from a slot with nothing more in it; End by
+  any other `end_slot`; the mortar (both its steps) by a `make` of a want's recipe; the back room by a working, a
+  renewal or `stay_up`; staying up by `stay_up`; the offered wait by a `wait_for` of it; the calendar by any other
+  `wait_for`; the wall's notes by `set_aside`, `hand_over` or a `decline` of a note on the wall; the shelves by
+  `find_clue`. The grimoire and the window are only read, so nothing uses them.
 - **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
   mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
   The cords have no step and are never greyed, since they do nothing yet; nor is the back room's jar shelf, which no
@@ -498,7 +507,7 @@ How it is built (#353 part D):
 - **The check** is `app/gotobeds_app/sim/branches/introduced.py`, in `--seeds 0`: two players with the switch on (one
   deciding the rest as the diligent player does, one as the obliging) play the first days, each doing every step as
   it comes. It fails when a command needs something whose step is not done yet (a want made, a back-room working, End
-  from a slot that is not done, and the grimoire, calendar, window and End by day 3's dawn), and when a state's only
+  from a slot that is not done, a wait chosen from the calendar), and when a state's only
   ways forward are greyed controls no step lights. The needs come from the commands, never from the step's own moment.
 - **Rejected:** a separate tour engine beside the guided Firsts. The guided First's shape (one lit control, one line,
   the rest left alone) carries an introduction as it is; what it lacked was a record on the save, which is what the
