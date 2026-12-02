@@ -68,6 +68,8 @@
      "let_go_every_visit": true, "harmless": true},
     {"to": "spread_thin", "name": "Every patron let go",
      "let_go": ["bryony", "wat", "lettice", "abner"]},
+    {"to": "spread_thin", "name": "Every patron let go, each ring renewed on the last night it holds",
+     "let_go": ["bryony", "wat", "lettice", "abner"], "renews_late": true},
     {"to": "something_new", "name": "Abner served, his yesterday given sage and Maud's ring left on the wall",
      "aims": [["abner_maud_yesterday", "abner_sage"], ["abner_maud_years", "abner_release_years"],
               ["abner_maud_changing", "abner_leave_ring"]],

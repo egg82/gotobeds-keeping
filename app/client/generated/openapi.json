@@ -3844,6 +3844,17 @@
             },
             "type": "array",
             "title": "Spans"
+          },
+          "backdrop": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdrop"
           }
         },
         "type": "object",
@@ -4186,6 +4197,17 @@
             "type": "array",
             "title": "Ebba"
           },
+          "news_from": {
+            "type": "integer",
+            "title": "News From"
+          },
+          "unwritten": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unwritten"
+          },
           "lines": {
             "items": {
               "$ref": "#/components/schemas/LineView"
@@ -4212,6 +4234,8 @@
         "type": "object",
         "required": [
           "ebba",
+          "news_from",
+          "unwritten",
           "lines",
           "label",
           "skippable"

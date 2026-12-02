@@ -29,7 +29,7 @@ class When:
     trust: str | None = None
     """The patron whose trust band `states` names, or None."""
     hold: str | None = None
-    """`"spread"`, `"stuck"` or `"names"`: the reading of the marsh's hold whose band `states` names, or None."""
+    """A key of `HOLD_BANDS`: the reading of the marsh's hold whose band `states` names, or None."""
     asked: str | None = None
     """The villager whose asking `states` names, or None."""
     terms: str | None = None

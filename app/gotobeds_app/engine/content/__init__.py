@@ -50,7 +50,8 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
             arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
-             "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
+             "source", "backdrop"?: "counter" | "window" (the picture the opening's page draws behind the line),
+             and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's
              sound ("door") at this span; you: the
@@ -102,7 +103,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
                       (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
-                      "spread" | "stuck" | "names", "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
+                      a key of `HOLD_BANDS`, "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
                       promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while

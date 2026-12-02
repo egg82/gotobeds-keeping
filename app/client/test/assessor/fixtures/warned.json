@@ -1,12 +1,12 @@
 {
- "level": 4,
+ "level": 3,
  "stage": "seal",
  "stages": [
   {
    "id": "weighs",
    "name": "weighs your rare stock against the ledger",
    "label": "weighs your stock",
-   "level": 2,
+   "level": 1,
    "book_away_days": 0,
    "seal_nights": 0
   },
@@ -14,7 +14,7 @@
    "id": "notice",
    "name": "serves a notice and takes Ebba's recipe book to the county",
    "label": "notice; book taken",
-   "level": 3,
+   "level": 2,
    "book_away_days": 14,
    "seal_nights": 0
   },
@@ -22,7 +22,7 @@
    "id": "seal",
    "name": "seals the back room",
    "label": "back room sealed",
-   "level": 4,
+   "level": 3,
    "book_away_days": 0,
    "seal_nights": 5
   }
@@ -52,39 +52,7 @@
   "stage": "notice",
   "lines": [
    {
-    "id": "cobb_in_at_ten",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Mr Cobb comes in as the church clock strikes ten, with his brass scales under one arm and his satchel of county forms under the other.",
-      "points_at": [],
-      "cue": null
-     }
-    ]
-   },
-   {
-    "id": "cobb_takes_notice",
-    "speaker": {
-     "kind": "villager",
-     "id": "cobb",
-     "name": "Pellam Cobb"
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "The water mark on the church door has stopped moving. The water is being held, and the law says I'm to take notice of it.",
-      "points_at": [],
-      "cue": null
-     }
-    ]
-   },
-   {
-    "id": "cobb_pins_notice",
+    "id": "cobb_notice_door",
     "speaker": {
      "kind": "shop",
      "id": null,
@@ -93,14 +61,14 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "He reads the county's notice out to you in full, signs it, and pins a copy inside the shop door.",
+      "text": "The county's notice is pinned inside the shop door, signed by Mr Cobb, and the shelf where Ebba's recipe book stood is empty.",
       "points_at": [],
       "cue": null
      }
     ]
    },
    {
-    "id": "cobb_book_county",
+    "id": "cobb_notice_text",
     "speaker": {
      "kind": "villager",
      "id": "cobb",
@@ -109,7 +77,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Ebba Gotobed's recipe book stays with the county for a fortnight from the first notice. Until it comes back, make what you know by heart and nothing else.",
+      "text": "The water mark on the church door has stopped moving, so the water is being held, and the law says I must take notice of it. Ebba Gotobed's recipe book has gone to the county with me. Until it comes back, make only what you know by heart.",
       "points_at": [],
       "cue": null
      }
