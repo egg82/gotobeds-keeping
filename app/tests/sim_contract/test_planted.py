@@ -251,7 +251,8 @@ def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone(
     s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)
     s = replace(s, results=(*s.results, ("bryony_friend_awake", "bryony_drops_again")), ledger=(Open("bryony_keep_gran", 29),))
     renewed = replace(s, workings=((s.day, "keeping"),) * 8)  # a renewal moves only the wall and the years
-    assert reach(s, world, "bryony").risk == "bryony_keep_gran" and not reach(renewed, world, "bryony").open
+    assert reach(s, world, "bryony") == Reach(finished=False, open=True, risk="bryony_keep_gran", by=29)
+    assert reach(renewed, world, "bryony") == Reach(finished=False, open=False)
     assert check_ways(s, renewed, world) == []
 
 
