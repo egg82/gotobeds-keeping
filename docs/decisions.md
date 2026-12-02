@@ -310,10 +310,18 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is three charms on a cord of two places (the size
-plan's 3, #317): on three places every ring of three charms is the same ring turned, so it would hold however it was
-filled and teach nothing; on two, the milk tooth beside the bit holds Kit and the feather beside either does not. The witch
-bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is four charms on four places (milk tooth, bridle bit,
+fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
+takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
+the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/tied_released.py`).
+
+- **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
+  that was tied.
+- **Rejected:** a releasing that threads a charm on first, and a later visit adding the feather. Each is a new rule to
+  save a smaller tutorial.
+
+The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:

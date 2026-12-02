@@ -23,6 +23,7 @@ from .forgettings import HearthForgetting, check_affordable, check_forgettings, 
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .threadings import check_rings, check_threadings, threadings_from_data
+from .tied_released import check_tied_released
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers
@@ -103,7 +104,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     forgettings_file = data_dir / "workings" / "forgettings.json"
     forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_unthreadings(content, unthreadings) + check_book(content, cal)
+                + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
+                + check_book(content, cal)
                 + check_callings(content, callings) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)

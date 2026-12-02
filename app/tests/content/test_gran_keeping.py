@@ -21,7 +21,7 @@ def at_counter(world: World, renew_kit: bool = False) -> State:
         if renew_kit and counter(state, world) == "wat_kit_renewal":
             state = apply(apply(state, Serve("wat_kit_renewal", "keeping_slack", "renew"), world), Terms("wat_kit_renewal", "wat_nothing"), world)
         elif renew_kit and state.slot.value == "night" and night_work(state, world):
-            state = apply(state, Thread("wat_kit_renewal", ("tooth", "bit")), world)
+            state = apply(state, Thread("wat_kit_renewal", ("tooth", "bit", "feather", "grass")), world)
         else:
             state = apply(state, EndSlot(), world)
     return state

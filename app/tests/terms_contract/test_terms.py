@@ -15,7 +15,7 @@ from gotobeds_app.engine import (
 LIB = shipped()
 WAT = "wat_kit_renewal"
 RENEW = Serve(WAT, "keeping_slack", "renew")
-KIT_RING = ("tooth", "bit")
+KIT_RING = ("tooth", "bit", "feather", "grass")
 
 
 @cache

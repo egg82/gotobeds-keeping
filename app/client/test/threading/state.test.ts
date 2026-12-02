@@ -57,7 +57,8 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 // The guided First, step by step; the tie is held for the walk-through, then handed to the room on the way back.
 {
   const { doc, layer, stack, done, server } = open(thread, { status: 200, body: { state: 'after' } });
-  for (const [pick, place, next] of [['charm-tooth', 'place-0', 'charm-bit'], ['charm-bit', 'place-1', 'commit']] as const) {
+  for (const [pick, place, next] of [['charm-tooth', 'place-0', 'charm-bit'], ['charm-bit', 'place-1', 'charm-grass'],
+    ['charm-grass', 'place-3', 'charm-feather'], ['charm-feather', 'place-2', 'commit']] as const) {
     assert.equal(focusedKey(doc), pick);
     tap(layer, `[data-key="${pick}"]`);
     assert.equal(focusedKey(doc), place);
@@ -69,7 +70,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   await settle();
   assert.deepEqual(server.posted, [{ url: '/api/saves/7/commands', body: { after: 3, kind: 'thread',
-    payload: { visit: 'v_kit', charms: ['tooth', 'bit'] } } }], 'one command, however often it was tapped');
+    payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'feather', 'grass'] } } }], 'one command, however often it was tapped');
   assert.equal(stack.depth, 1, 'the page stays up for the walk-through');
   assert.deepEqual(done, []);
   assert.deepEqual(closingOf(layer), { line: table.done, shape: ['p', 'button'], live: ['Back to the back room'] }, 'one line, one way back');
@@ -109,7 +110,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   await settle();
   assert.match(cls(layer, 'commit'), /refused/);
   assert.deepEqual(server.posted, [], 'a ring with an empty place sends nothing');
-  for (const [charm, at] of [['tooth', 0], ['bit', 1]] as const) {
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['feather', 2], ['grass', 3]] as const) {
     tap(layer, `[data-key="charm-${charm}"]`);
     tap(layer, `[data-key="place-${at}"]`);
   }
@@ -130,7 +131,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 // An unreachable shop is the same shake as a refusal, and the next tie sends the same `thread`.
 {
   const { layer, done, server } = openOn(unguided, thread, { status: 500 }, { status: 200, body: { state: 'after' } });
-  for (const [charm, at] of [['tooth', 0], ['bit', 1]] as const) {
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['feather', 2], ['grass', 3]] as const) {
     tap(layer, `[data-key="charm-${charm}"]`);
     tap(layer, `[data-key="place-${at}"]`);
   }
@@ -141,8 +142,8 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   await settle();
   assert.deepEqual(server.posted.map((p) => p.body), [
-    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit'] } },
-    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit'] } },
+    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'feather', 'grass'] } },
+    { after: 3, kind: 'thread', payload: { visit: 'v_kit', charms: ['tooth', 'bit', 'feather', 'grass'] } },
   ]);
   assert.equal(done.length, 1);
   server.restore();

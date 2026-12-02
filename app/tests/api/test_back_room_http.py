@@ -47,9 +47,9 @@ def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_say
     while save.state()["slot"] != "night":
         save.send("end_slot")
     assert save.state()["night_work"][0]["workable"] is True
-    slack = save.send("thread", {"visit": VISIT, "charms": ["tooth", "feather"]})
+    slack = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "grass", "feather"]})
     assert (slack.status_code, slack.json()) == (422, {"error": "slack"})
-    tied = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit"]}).json()
+    tied = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "feather", "grass"]}).json()
     assert [line["id"] for line in tied["said"]] == ["kit_ring_tied"] and tied["meets"] == "request"
     after = tied["state"]
     assert (after["costs"]["years_spent"], after["costs"]["next_keeping_years"], after["night_work"]) == (3, 4, [])
@@ -60,8 +60,8 @@ def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_say
 def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client: Maker) -> None:
     client = Save(make_client).client
     body = client.get("/api/threadings/kit_keeping").json()
-    assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (2, "kit", ["tooth", "bit", "feather"])
-    assert [s["act"] for s in body["guide"]] == ["place", "place", "commit"] and body["done"]
+    assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (4, "kit", ["tooth", "bit", "grass", "feather"])
+    assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "place", "commit"] and body["done"]
     assert "kit_kept" not in str(body) and "holds" not in body
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
