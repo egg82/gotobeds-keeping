@@ -75,7 +75,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
 function drawScene(doc: Document, counter: Counter | null, line: LineView | null): HTMLElement {
   const pane = counter === null ? null : drawBackdrop(doc, counter, line, 'counter-view');
   const scene = pane ?? el(doc, 'div', 'scene-pane none');
-  scene.dataset['key'] = pane === null ? '' : JSON.stringify([line?.backdrop, line?.figures, line?.figure_kind, line?.light]);
+  scene.dataset['key'] = pane === null ? '' : JSON.stringify([line?.backdrop, line?.figures, line?.light]);
   return scene;
 }
 

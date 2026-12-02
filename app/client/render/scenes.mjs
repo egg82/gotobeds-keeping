@@ -18,7 +18,6 @@ const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', update
 const CASES = [
   { name: 'window', picture: {}, want: { pane: 'window', figures: 1, step: 0, lane: false, lamp: false } },
   { name: 'step', picture: { backdrop: 'step', figures: [0, 0], light: 'dusk' }, want: { pane: 'step', figures: 2, step: 2, lane: false, lamp: false } },
-  { name: 'child on the step', picture: { backdrop: 'step', figures: [0], figure_kind: 'child', light: null }, want: { pane: 'step', figures: 1, step: 1, children: 1, lane: false, lamp: false } },
   { name: 'front', picture: { backdrop: 'front', figures: [], light: 'dawn' }, want: { pane: 'front', figures: 0, step: 0, lane: true, lamp: false } },
   { name: 'counter light', picture: { backdrop: 'counter', figures: [], light: 'four_am' }, want: { pane: 'counter', figures: 0, step: 0, lane: false, lamp: false } },
   { name: 'lamp', picture: { backdrop: 'window', figures: [], light: 'lamp' }, want: { pane: 'window', figures: 0, step: 0, lane: false, lamp: true } },
@@ -27,7 +26,7 @@ const CASES = [
 
 function stateFor(picture) {
   const state = structuredClone(walk);
-  Object.assign(state.counter.lines[0], { figure_kind: null, ...picture });
+  Object.assign(state.counter.lines[0], picture);
   return state;
 }
 
@@ -55,7 +54,6 @@ function drawn() {
     pane: shown ? pane.dataset.backdrop : null,
     covers: shown && Math.abs(r.width - band.width) < 2 && Math.abs(r.height - band.height) < 2,
     figures: pane?.querySelectorAll('.figure').length ?? 0,
-    children: [...(pane?.querySelectorAll('.figure') ?? [])].filter((f) => /width:\s*calc\(14px/.test(f.getAttribute('style'))).length,
     step: [...(pane?.querySelectorAll('.figure.at-step') ?? [])].filter((e) => e.getBoundingClientRect().height > 0).length,
     sill: pane?.querySelector('.step-sill') !== null && pane !== null,
     lane: (pane?.querySelectorAll('.lane .lane-art').length ?? 0) > 0,
@@ -76,7 +74,6 @@ function broken(got, want, label) {
   if (!got.goOnTop) out.push(`${label}: the talk is under the picture`);
   if (!got.inside) out.push(`${label}: a figure is cut off at the picture's edge`);
   if (got.figures !== want.figures) out.push(`${label}: ${got.figures} figures, wanted ${want.figures}`);
-  if (got.children !== (want.children ?? 0)) out.push(`${label}: ${got.children} child figures, wanted ${want.children ?? 0}`);
   if (got.step !== want.step) out.push(`${label}: ${got.step} figures on the step, wanted ${want.step}`);
   if (got.sill !== (want.pane === 'step')) out.push(`${label}: the step's sill is ${got.sill ? 'drawn' : 'missing'}`);
   if (got.lane !== want.lane) out.push(`${label}: the shop's front is ${got.lane ? 'drawn' : 'missing'}`);

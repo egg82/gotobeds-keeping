@@ -52,9 +52,8 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
-             step, to 7 on the step, none on the counter or the front), "figure_kind"?: "child" (what the figures are, a grown
-             figure by default; only with figures), "light"?: "dawn" | "four_am" | "dusk" | "lamp" (figures and light only with a
-             backdrop),
+             step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
+             (figures and light only with a backdrop),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's

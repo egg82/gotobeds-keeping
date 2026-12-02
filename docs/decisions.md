@@ -2169,26 +2169,20 @@ line the player needs.
 - **Each line names its picture.** Any scene's line may carry its picture as explicit fields, never keyed on its words
   (#336): a `backdrop` (the counter; the causeway through the window; the shop's front, as the front page draws it,
   with its door open; or the causeway from the back door, with the step across the foreground), the posts its still
-  `figures` stand at (0 is the back step, which only the step's picture shows), their `figure_kind` (a grown figure
-  unless it says `child`, which is drawn at a child's height on the same ground line, and is one kind for the whole
-  line), and a `light` (dawn, four in the morning, dusk, or a lamp-lit night, which also stands a lamp on the window's
-  sill). The parser refuses a figure or light without a backdrop, a kind without a figure, an unknown value, and a
-  figure at a post its backdrop can't show. Every line of the opening
+  `figures` stand at (0 is the back step, which only the step's picture shows), and a `light` (dawn, four in the
+  morning, dusk, or a lamp-lit night, which also stands a lamp on the window's sill). The parser refuses a figure or
+  light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
   behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room; on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
-  needs art the kit lacks has none until that art is picked from the packs. An adult never stands in for a child: the
-  child is the pigtailed girl from the Elements core pack's children's sheet, cut with the same silhouette as the grown
-  figure, and Agnes at the step is the one line that uses her. The Hometown iron stove (its glowing coals) is cut too, but
-  no backdrop shows the shop's inside, where a stove would stand (the counter's picture is the room, which has none), so
-  Jory's coat on the coals stays unpictured until a backdrop does.
+  needs art the kit lacks has none until that art is picked from the packs.
 - **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
   third post on day 7, Ebba first at the back step, the empty causeway (Everyone else is all right), Ebba at the step
   at dusk with tea over the sill (Honest prices), the lamp in the window and the two on the step on the ninth morning
-  (Nine nights), Agnes, nine years old, at the back step on the day after her mam's funeral, Ebba walking in at the back door (Something new), the shop's front in fog with its door open (Sent
+  (Nine nights), Ebba walking in at the back door (Something new), the shop's front in fog with its door open (Sent
   home), Ebba at the far post (The shop), at the first post (Spread thin), the figure at the third post (the marsh
   walk), and the mixes at the back step and the front door. A line that only described what its picture now shows was
   cut (the clear causeway, before "Nobody is standing at any of the posts").

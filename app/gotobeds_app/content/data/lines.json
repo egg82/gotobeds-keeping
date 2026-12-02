@@ -382,7 +382,7 @@
   {"id": "nan_not_coming_in", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Pass it out to me here. I don't want to come in, and I couldn't tell you why."},
   {"id": "nan_sits_first", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nan Teale comes in for her linctus and sits down on the stool by the counter before she asks for it."},
   {"id": "nan_stairs_steeper", "speaker": "nan", "mood": "cross", "source": "draft", "text": "Don't look at me like that. I'm eighty-four, and the stairs at home have got steeper since Candlemas."},
-  {"id": "agnes_up_causeway", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "figures": [0], "figure_kind": "child", "text": "A girl of about nine comes up the causeway out of the fog, wet to the knees, and stops at your step."},
+  {"id": "agnes_up_causeway", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A girl of about nine comes up the causeway out of the fog, wet to the knees, and stops at your step."},
   {"id": "agnes_asks_mam", "speaker": "agnes", "mood": "sheepish", "source": "draft", "text": "Is my mam home? She'll say I'm late."},
   {"id": "agnes_mam_buried", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Her mam was Nan Teale, and the village buried her yesterday."},
   {"id": "bryony_scarf_at_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is at the back door with half a scarf of grey wool, still on Gran's needles."},

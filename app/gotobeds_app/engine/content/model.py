@@ -60,8 +60,6 @@ class Line:
     backdrop shows (`SHOWN_POSTS`)."""
     light: str | None = None
     """The light the picture is drawn in, one of `LIGHTS`; None draws it in the slot's own hour."""
-    figure_kind: str | None = None
-    """What the figures are, one of `FIGURE_KINDS` (every figure in a line is the same kind); None is the grown figure."""
 
     @property
     def text(self) -> str:
