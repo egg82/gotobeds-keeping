@@ -224,6 +224,20 @@ twice in one day unless its scene carries `repeatable`, a field in the content. 
 that does, checking the lines each beat brings as it comes to the counter. Lines that ride in on later days are across
 days, and unaffected.
 
+## A beat at the counter stays until it goes
+
+A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
+something the player does while one beat is at the counter can make an earlier one come: on Wat's fourth visit's
+morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
+The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
+slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
+came round again once it went (#352).
+
+- **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
+  displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
+- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose
+  Wat's second offer that morning, which the reach rulings (#307, #313) keep open until it comes.
+
 ## Choices are open sets
 
 The answer to a story puzzle lives in the ordinary verbs: what is brewed, which job is taken or dropped, who is told
