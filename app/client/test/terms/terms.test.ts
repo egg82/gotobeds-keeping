@@ -37,7 +37,7 @@ const wat = asked.state.ledger.find((e) => e.visit === 'wat_kit_renewal')!;
 assert.deepEqual(noteOf(wat).terms, [], 'the wall does not offer what the counter offers');
 
 assert.equal(taken.said[0]?.id, 'wat_pays_chestnuts', 'he answers what was asked');
-assert.ok(taken.said.length === 2 && taken.said[1]!.id.startsWith('exit_promised'), 'then he goes, the work left with you');
+assert.ok(taken.said.length === 2 && taken.said[1]!.id === 'wat_kit_renewal_goes_promised', 'then he goes in his own manner, the work left with you');
 assert.equal(taken.state.counter, null, 'and goes');
 assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal')!).asked,
   'Owes you 2 Horse chestnuts');
