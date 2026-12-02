@@ -1,4 +1,5 @@
 from dataclasses import replace
+from functools import partial
 
 import pytest
 
@@ -9,7 +10,7 @@ from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.branches import Branch, Named, check_names
+from gotobeds_app.sim.branches import Branch, Named, check_names, names
 from gotobeds_app.sim.branches.steer import once_per_state, steered
 from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.main import main, target_day
@@ -127,6 +128,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
     def one_name(lib: Library) -> tuple[Named, ...]:
+        monkeypatch.setattr(names, "play", partial(play, checked=False))  # the printing is under test, not the run's checks
         return check_names(lib, frozenset({"list_lettice_late"}))
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
