@@ -219,13 +219,23 @@ def wat_told():
 
 
 save('grimoire/fixtures/wat_told', wat_told().get('grimoire'))
-GRAN_CORDIAL = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_low', 'remedy': 'cordial'})
-s = ended_until(play(GRAN_CORDIAL), lambda st: (st['counter'] or {}).get('beat') == 'bryony_tom_cough')
-assert s.do('serve', visit='bryony_tom_cough', condition='tom_chesty', remedy='cough_draught')[0] == 200
-s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'bryony_keep_gran')
-save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # neither real problem met: it hangs on keeping Gran
-assert s.do('next')[0] == 200
-save('grimoire/fixtures/bryony_too_late', s.get('grimoire'))  # Gran's keeping let go: her trust can't reach the bond
+
+
+def bryony_reach(s):
+    """Bryony's way as the grimoire shows it; None until she has been met."""
+    return next((w['reach'] for w in s.get('grimoire')['ways'] if w['patron']['id'] == 'bryony'), None)
+
+
+def let_go_until(s, status):
+    """Every visit let go, her day-one visit and its make-up among them, until Bryony's way reads `status`."""
+    while (bryony_reach(s) or {}).get('status') != status:
+        assert s.do('next' if s.get('state')['counter'] else 'end_slot')[0] == 200
+    return s
+
+
+s = let_go_until(play(), 'last_chance')
+save('grimoire/fixtures/bryony_last_chance', s.get('grimoire'))  # Gran's tiredness and its day-37 make-up both missed: Tom's second visit is left
+save('grimoire/fixtures/bryony_too_late', let_go_until(s, 'closed').get('grimoire'))  # that last chance let go
 s = ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == 'lettice_dream')
 assert s.do('serve', visit='lettice_dream', condition='guilt', remedy='ask_door')[0] == 200
 s = ended_until(s, lambda st: (st['counter'] or {}).get('beat') == 'lettice_coat')
