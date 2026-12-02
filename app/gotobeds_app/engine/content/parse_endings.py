@@ -18,7 +18,8 @@ def _move(data: Any, where: str) -> EbbaMove | None:
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when"))
+    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
+                                                                         "reach"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -39,7 +40,12 @@ def _ending(data: Any, where: str) -> EndingType:
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
                       fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")),
                       card=text(o["card"], at(where, "card")) if "card" in o else None,
-                      when=_when(o["when"], at(where, "when"), kind) if "when" in o else None)
+                      when=_when(o["when"], at(where, "when"), kind) if "when" in o else None,
+                      reach=_percent(o.get("reach"), at(where, "reach")))
+
+
+def _percent(data: Any, where: str) -> int | None:
+    return None if data is None else count(data, where, 0, 100)
 
 
 def _when(data: Any, where: str, kind: str) -> When:
@@ -51,8 +57,9 @@ def _when(data: Any, where: str, kind: str) -> When:
 
 @faults_as(ContentFormatError)
 def endings_from_data(data: Any, where: str = "") -> Endings:
-    o = obj(data, where, ("day", "endings", "source"))
+    o = obj(data, where, ("day", "endings", "source"), ("light_reach",))
     ew = at(where, "endings")
     endings = tuple(_ending(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["endings"], ew)))
     unique([e.id for e in endings], ew)
-    return Endings(count(o["day"], at(where, "day")), endings, source(o, where))
+    return Endings(count(o["day"], at(where, "day")), endings, source(o, where),
+                   _percent(o.get("light_reach"), at(where, "light_reach")))

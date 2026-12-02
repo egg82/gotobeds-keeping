@@ -1,0 +1,172 @@
+"""The route floor (docs/decisions.md, "Every way and ending has two routes"): every ending, and every patron's way
+(its finishing piece written by the ending day), is reached by a route on file (`routes.py`), and no single visit that
+counts toward it is a single point of failure: for each visit a reaching route served that counts toward it, some route
+with that visit let go still reaches it, every invariant held. Which visits count depends on what reaches the target:
+
+- a patron's way, a patron's ending or a mix: the visits of its patrons, or credited to one of them;
+- Everyone else is all right: every patron's visit with a real problem (`engine/endings/fixed.py`);
+- the marsh: the visits that can owe a keeping or a calling back, the workings paid in years;
+- The shop and Spread thin: none, since they are reached by leaving work undone.
+
+A visit whose `fixed_by_date` is set never counts. The search is the routes on file, each with the one visit let go: a
+visit found to be a single point of failure stops being one when a route is added that reaches the target without it.
+The failures known today are held in `floor_held.json`, each with its follow-up issue, a list that may only shrink: a
+held failure that no longer fails is a failure too, until its line is removed."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece, standing
+
+from ..run import Failure, Run, play
+from ..violation import ROUTE_FLOOR, Violation
+from .placed import LET_GO, placed_days
+from .routes import Route, bad_aims, load_routes, missing, route_player
+
+HELD_FILE = Path(__file__).with_name("floor_held.json")
+WAY = "way:"
+"""A target naming a patron's way, `"way:wat"`; any other target is an ending id."""
+UNSERVED = ("none", "left", "declined", "unmet", "open", "owed")
+
+
+@dataclass(frozen=True)
+class Floor:
+    target: str
+    beat: str | None
+    """The visit let go, or None for the target reached at all."""
+    saved_by: str | None
+    """The route that still reached the target, or None."""
+    held: int | None = None
+    """The follow-up issue when this single point of failure is held in `floor_held.json`."""
+
+    @property
+    def failures(self) -> tuple[Failure, ...]:
+        if self.saved_by is not None:
+            stale = f"{self.target} without {self.beat} is held under #{self.held} and is reached by {self.saved_by}"
+            return (_failure(stale),) if self.held is not None else ()
+        if self.held is not None:
+            return ()
+        detail = f"{self.target} reached by no route" if self.beat is None else \
+            f"{self.target} reached by no route with {self.beat} let go"
+        return (_failure(detail),)
+
+
+@dataclass(frozen=True)
+class Checked:
+    floors: tuple[Floor, ...]
+    broken: tuple[Failure, ...]
+    """Each invariant a route's run broke, a let-go run's included, and each route aiming at what content lacks, or a
+    held line no longer checked."""
+    runs: int
+
+    @property
+    def failures(self) -> tuple[Failure, ...]:
+        return self.broken + tuple(x for f in self.floors for x in f.failures)
+
+
+def _failure(detail: str) -> Failure:
+    return Failure(0, "floor", Violation(ROUTE_FLOOR, detail), ())
+
+
+def targets(world: World) -> tuple[str, ...]:
+    endings = world.content.endings
+    rows = tuple(e.id for e in endings.endings) if endings is not None else ()
+    ways = tuple(WAY + v.id for v in world.content.villagers if v.role == "patron" and finishing_piece(world, v.id))
+    return rows + ways
+
+
+def reached(world: World, state: State, target: str) -> bool:
+    if target.startswith(WAY):
+        piece = finishing_piece(world, target.removeprefix(WAY))
+        return piece is not None and any(x == piece.id for x, _ in state.learned)
+    return state.ending is not None and state.ending.id == target
+
+
+def counts_toward(world: World, target: str, visit: Visit) -> bool:
+    """`visit`, served, counts toward `target` (the module's list); never for a `fixed_by_date` visit."""
+    if visit.fixed_by_date or visit.kind not in LET_GO:
+        return False
+    row = _row(world, target)
+    patrons = {target.removeprefix(WAY)} if row is None else set(row.patrons)
+    credited = {visit.villager, *(r.credits for r in visit.on_outcome.values() if r.credits)}
+    if row is None or row.kind in ("patron", "mix"):
+        return bool(credited & patrons)
+    every = {v.id for v in world.content.villagers if v.role == "patron"}
+    if row.kind == "everyone_else":
+        return any(r.meets == "real_problem" and (r.credits or visit.villager) in every for r in visit.on_outcome.values())
+    return row.kind == "marsh" and any(r.works is not None or r.calls is not None for r in visit.on_outcome.values())
+
+
+def _row(world: World, target: str) -> EndingType | None:
+    endings = world.content.endings
+    return None if endings is None else next((e for e in endings.endings if e.id == target), None)
+
+
+def counting(world: World, state: State, target: str) -> tuple[str, ...]:
+    """The visits placed before the ending day that `state` stands served in and that count toward `target`."""
+    days = placed_days(world)
+    end = world.content.endings.day if world.content.endings is not None else 0
+    return tuple(v.id for v in sorted(world.content.visits, key=lambda v: days.get(v.id, end))
+                 if days.get(v.id, end) < end and counts_toward(world, target, v) and standing(state, v.id) not in UNSERVED)
+
+
+def held(path: Path = HELD_FILE) -> dict[tuple[str, str], int]:
+    """The held single points of failure, (target, visit) to the follow-up issue."""
+    return {(str(h["target"]), str(h["beat"])): int(h["issue"]) for h in json.loads(path.read_text())["held"]}
+
+
+class _Runs:
+    """Each route's run, and each route's run with one visit let go, played once and kept."""
+
+    def __init__(self, library: Library, day: int | None) -> None:
+        self.library, self.world = library, library.world()
+        self.kinds = {v.id: v.kind for v in self.world.content.visits}
+        self.day = day if day is not None else (self.world.content.endings.day if self.world.content.endings else 0) + 1
+        self.kept: dict[tuple[str, str | None], Run] = {}
+
+    def run(self, route: Route, beat: str | None) -> Run:
+        key = (f"{route.to}:{route.name}", beat)
+        if key not in self.kept:
+            played = route if beat is None else missing(route, beat, self.kinds[beat])
+            self.kept[key] = play(self.library, 1, f"route:{key[0]}:{beat or '-'}", self.day, using=route_player(played))
+        return self.kept[key]
+
+
+def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
+                holding: dict[tuple[str, str], int] | None = None, only: frozenset[str] | None = None,
+                day: int | None = None) -> Checked:
+    """One `Floor` per target reached at all, then one per visit counting toward it; `only` limits it to those targets,
+    and `day`, when given, ends every run on that day in place of the morning after the ending day."""
+    world = library.world()
+    routes = load_routes(world) if routes is None else routes
+    holding = held() if holding is None else holding
+    broken = [_failure(f"route {r.name} aims {bad}") for r in routes if (bad := bad_aims(world, r))]
+    runs = _Runs(library, day)
+    floors: list[Floor] = []
+    for target in (t for t in targets(world) if only is None or t in only):
+        floors += _target(runs, world, target, routes, holding)
+    seen = {(f.target, f.beat) for f in floors}
+    broken += [_failure(f"held {t} without {b} (#{i}) is no longer checked; remove it")
+               for (t, b), i in holding.items() if (only is None or t in only) and (t, b) not in seen]
+    broken += [f for run in runs.kept.values() for f in run.failures]
+    return Checked(tuple(floors), tuple(broken), len(runs.kept))
+
+
+def _target(runs: _Runs, world: World, target: str, routes: tuple[Route, ...],
+            holding: dict[tuple[str, str], int]) -> list[Floor]:
+    tried = routes if target.startswith(WAY) else tuple(r for r in routes if r.to == target)
+    base = [(r, runs.run(r, None)) for r in tried]
+    good = [r for r, run in base if not run.failures and reached(world, run.state, target)]
+    out = [Floor(target, None, good[0].name if good else None)]
+    beats = dict.fromkeys(b for r in good for b in counting(world, runs.run(r, None).state, target))
+    for beat in beats:
+        saved = next((r.name for r in good if _reaches(runs, world, r, beat, target)), None)
+        out.append(Floor(target, beat, saved, holding.get((target, beat))))
+    return out
+
+
+def _reaches(runs: _Runs, world: World, route: Route, beat: str, target: str) -> bool:
+    run = runs.run(route, beat)
+    return not run.failures and reached(world, run.state, target)

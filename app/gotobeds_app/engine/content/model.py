@@ -167,6 +167,9 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
+    fixed_by_date: bool = False
+    """The fiction fixes the visit to its day, so no later visit can make up for missing it: the simulator's route floor
+    never counts it as a beat whose miss closes an ending or a way (`sim/branches/floor.py`)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
