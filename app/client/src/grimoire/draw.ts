@@ -67,7 +67,7 @@ function line(doc: Document, l: Line): HTMLElement {
 
 /** Ebba's list: her heading, then numbered lines, each name in the shopkeeper's upright hand with the day under it. A
  * blank line is ruled and never says whose it will be; the last is the shopkeeper's own. */
-function sheet(doc: Document, list: ListLeaf): HTMLElement {
+export function sheet(doc: Document, list: ListLeaf): HTMLElement {
   const lines = list.lines.map((l, i) => {
     const item = el(doc, 'li', l.text === null ? 'is-blank' : 'is-held', el(doc, 'span', 'n', `${i + 1}.`));
     if (l.text === null) item.setAttribute('aria-label', l.yours ? `${i + 1}, your own line, not written` : `${i + 1}, not written`);

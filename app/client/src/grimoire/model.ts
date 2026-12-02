@@ -108,7 +108,7 @@ function wayOf(p: WayPageView): PageLeaf {
   };
 }
 
-function listOf(view: BlankListView): ListLeaf {
+export function listOf(view: BlankListView): ListLeaf {
   const lines = view.lines.map((l) => ({ text: l.name, note: l.written === null ? null : SHORT_DAY(l.written.weekday), yours: l.yours }));
   return { kind: 'list', section: 'notes', id: 'blank_list', title: LIST_TITLE, pinned: view.pinned, lines };
 }
