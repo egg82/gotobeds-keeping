@@ -7,7 +7,9 @@ steered run per gated beat and state (or trust band) its `when` names (`check.py
 from .check import Branch, check_branches, gated
 from .floor import Checked, Floor, check_floor
 from .names import Named, check_names
+from .shop import check_shop
 from .term_bands import check_term_bands
 
-__all__ = ["Branch", "Checked", "Floor", "Named", "check_branches", "check_floor", "check_names", "check_term_bands",
+__all__ = ["Branch", "Checked", "Floor", "Named", "check_branches", "check_floor", "check_names", "check_shop",
+           "check_term_bands",
            "gated"]
