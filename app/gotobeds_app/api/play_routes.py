@@ -13,7 +13,7 @@ from .. import engine
 from ..saves.interface import Command, NotFound, Stale
 from .errors import ErrorBody
 from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
-from .counter_views import said_lines
+from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
