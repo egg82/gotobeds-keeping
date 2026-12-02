@@ -110,7 +110,9 @@ class Saves(Protocol):
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands.
         NotFound; Stale; Unavailable("newer_build"). The save then records this build's release. `snapshot`, the state
-        the grown log gives in the engine's stored form, is written with them as the save's snapshot."""
+        the grown log gives in the engine's stored form, is written with them as the save's snapshot. Each command is
+        stamped with the clock's time and logged as `save.command` (its position, kind and the seconds since the save's
+        previous command, left out when that one's time is unknown), never with its payload."""
         ...
 
     def delete(self, account_id: int, save_id: int) -> None:

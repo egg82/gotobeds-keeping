@@ -53,6 +53,8 @@ SEEN = ("hob_sweet_churn", "seen")
 AT_STEP = tuple((d, "keeping") for d in range(100, 114))
 """Fourteen keepings, the last on the night of day 113: Ebba stands at the back step from day 114."""
 NAME = (("list_lettice", 60),)
+BASKET = (("bryony_asks_seventeen", "left"),)
+"""Bryony let go at her day-89 ask, so she brings the basket on day 120 (`bryony_eighteen_anyway`)."""
 
 
 def _after(day: int, scene: str, **changes: object) -> str | None:
@@ -81,31 +83,33 @@ def test_a_later_name_does_not_bring_the_milk_again() -> None:
 
 def test_each_regular_comes_by_the_front_on_their_first_visit_once_ebba_is_at_the_step() -> None:
     wary = (("bryony", -1),)
-    for day, scene, extra in ((120, "bryony_comes_by_front", {"trust": wary}), (215, "hob_comes_by_front", {}),
-                              (215, "amos_comes_by_front", {})):
-        assert _after(day, scene, workings=AT_STEP, **extra) == scene, scene
-        assert _after(day, scene, workings=AT_STEP[1:], **extra) != scene, f"{scene}: one post short"
-        again = ((scene, "seen"),)
+    for day, scene, extra, had in ((120, "bryony_comes_by_front", {"trust": wary}, BASKET), (215, "hob_comes_by_front", {}, ()),
+                                   (215, "amos_comes_by_front", {}, ())):
+        assert _after(day, scene, workings=AT_STEP, results=had, **extra) == scene, scene
+        assert _after(day, scene, workings=AT_STEP[1:], results=had, **extra) != scene, f"{scene}: one post short"
+        again = (*had, (scene, "seen"))
         assert _after(day, scene, workings=AT_STEP, results=again, **extra) != scene, f"{scene}: once"
 
 
 def test_bryony_avoids_the_back_door_once_either_in_her_report_or_in_her_line() -> None:
     wary, even = (("bryony", -1),), (("bryony", 0),)
     front, report = "bryony_comes_by_front", "ebba_post_0"
-    assert _after(120, front, workings=AT_STEP, trust=wary) == front, "a wary Bryony says it"
-    assert _after(120, report, workings=AT_STEP, trust=wary) != report, "and gives no report"
-    assert _after(120, front, workings=AT_STEP, trust=even) != front, "a Bryony who reports does not say it"
-    assert _after(120, report, workings=AT_STEP, trust=even) == report
-    told = ((front, "seen"),)
+    assert _after(120, front, workings=AT_STEP, trust=wary, results=BASKET) == front, "a wary Bryony says it"
+    assert _after(120, report, workings=AT_STEP, trust=wary, results=BASKET) != report, "and gives no report"
+    assert _after(120, front, workings=AT_STEP, trust=even, results=BASKET) != front, "a Bryony who reports does not say it"
+    assert _after(120, report, workings=AT_STEP, trust=even, results=BASKET) == report
+    told = (*BASKET, (front, "seen"))
     assert _after(120, report, workings=AT_STEP, trust=even, results=told) != report, "the report gives way to the line"
-    reported = ((report, "seen"),)
+    reported = (*BASKET, (report, "seen"))
     assert _after(120, front, workings=AT_STEP, trust=wary, results=reported) != front, "the line gives way to the report"
 
 
-def test_a_regular_rides_only_on_a_day_that_has_a_visit_of_theirs() -> None:
+def test_a_regular_rides_only_on_a_day_where_a_visit_of_theirs_comes() -> None:
     for day in (125, 185):
         state = replace(engine.new_game(1, WORLD), day=day, workings=AT_STEP)
         assert {"hob_comes_by_front", "amos_comes_by_front"}.isdisjoint(slot_beats(state, WORLD, day, engine.Slot.MORNING)), day
+    declined = replace(engine.new_game(1, WORLD), day=246, workings=AT_STEP, results=(("amos_bell", "declined"),))
+    assert "amos_comes_by_front" in slot_beats(declined, WORLD, 246, engine.Slot.MORNING), "his echo is his visit"
     assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {
         "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos"}
 

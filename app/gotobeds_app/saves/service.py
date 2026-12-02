@@ -92,9 +92,14 @@ class PgSaves:
                 raise Unavailable("newer_build")
             if held.commands != after:
                 raise Stale(held.commands)
+            previous, now = rows.last_committed(conn, save_id, held.commands), self._clock()
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
-                                 self._clock(), self._release, None if snapshot is None else (self._rules, snapshot))
+                                 now, self._release, None if snapshot is None else (self._rules, snapshot))
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
+        for i, c in enumerate(commands):
+            since = (now - previous).total_seconds() if previous is not None else None
+            logs.info(log, "save.command", save=save_id, position=held.commands + i, kind=c.kind, seconds_since=since)
+            previous = now
         return _info(record)
 
     def delete(self, account_id: int, save_id: int) -> None:

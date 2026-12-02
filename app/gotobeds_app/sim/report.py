@@ -8,6 +8,7 @@ from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
 from .policies import Measured
+from .readout import RUN_HOURS
 from .run import Failure, Run
 from .violation import NOT_CHECKED
 
@@ -63,6 +64,10 @@ def print_reach(measured: Measured, world: World) -> None:
     for ending, target, share in reach.rows(world, measured.aim, policy.light):
         logs.info(LOG, "sim.reach", policy=policy.name, aim=measured.aim or "-", ending=ending,
                   target="-" if target is None else target, measured=share, runs=reach.runs)
+    hours = reach.hours()
+    if hours is not None:
+        logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],
+                  most=hours[2], band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
     for failure in measured.failures:
         print_failure(failure)
 

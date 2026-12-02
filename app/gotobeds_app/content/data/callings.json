@@ -29,8 +29,7 @@
       "rule": "The call laid over it reaches the taken in the fen, out past the third post."},
      {"id": "ditch", "name": "Water from the drove ditch", "kind": "call", "calls": ["moss"],
       "rule": "Calls up what the drove ditch took. Whatever it calls comes angry."},
-     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
-     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."}
    ],
    "subjects": [{"id": "moss", "name": "Moss, Hob's dog", "living": false, "fen": true}],
    "goal": {"comes": ["moss"], "gentle": true},
@@ -42,5 +41,66 @@
      ],
      "walk": ["The sundew at the bottom let the call reach past the third post, where Moss was standing.",
               "Without the sundew under it, the ditch water would have called into the fen and nothing would have answered."]
-   }}
+   }},
+  {"ring": "wedding_ring", "source": "draft", "id": "ivy_ring", "layers": 3, "outcome": "ring_called",
+   "items": [
+     {"id": "water", "name": "Landing-stage water", "kind": "call", "calls": ["ring", "others"],
+      "rule": "Calls up everything the water at the landing stage took, not only the ring. Whatever it calls comes angry."},
+     {"id": "braid", "name": "A braid of Ivy's hair", "kind": "narrow", "calls": ["ring"],
+      "rule": "Ties the call beneath it to Ivy, so it reaches only what she loves: her ring."},
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
+     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+   ],
+   "subjects": [{"id": "ring", "name": "Ivy's wedding ring", "living": false, "fen": false},
+                {"id": "others", "name": "everything else the landing stage took", "living": false, "fen": false}],
+   "goal": {"comes": ["ring"], "gentle": true},
+   "guide": {
+     "steps": [
+       {"act": {"kind": "add", "item": "water"}, "lights": [{"kind": "item", "id": "water"}, {"kind": "subject", "id": "ring"}, {"kind": "subject", "id": "others"}],
+        "do": "Put in the landing-stage water first.",
+        "why": "The call always goes at the bottom. This water calls up everything the landing stage has taken, not only the ring."},
+       {"act": {"kind": "add", "item": "braid"}, "lights": [{"kind": "item", "id": "braid"}, {"kind": "subject", "id": "ring"}],
+        "do": "Put the braid of Ivy's hair in over the water.",
+        "why": "A calling back works only on what the asker loves. The braid narrows the call beneath it to Ivy's ring, so nothing else comes up with it."}
+     ],
+     "walk": ["The braid over the water narrowed the call to Ivy's ring, and the honey made it come gentle.",
+              "Without the braid, everything the landing stage ever took would have come up with the ring."]
+   }},
+  {"ring": "church_bell", "source": "draft", "id": "amos_bell", "layers": 3, "outcome": "bell_called",
+   "items": [
+     {"id": "mere", "name": "Water from the mere below the tower", "kind": "call", "calls": ["bell", "eels"],
+      "rule": "Calls up everything lying in the mud below the church tower. Whatever it calls comes angry."},
+     {"id": "mirror", "name": "A piece of mirror", "kind": "turn_back", "rule": "Turns back anything living in the call beneath it."},
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
+     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+   ],
+   "subjects": [{"id": "bell", "name": "the church bell", "living": false, "fen": false},
+                {"id": "eels", "name": "the eels in the mud below the tower", "living": true, "fen": false}],
+   "goal": {"comes": ["bell"], "gentle": true},
+   "guide": {
+     "steps": [
+       {"act": {"kind": "add", "item": "mere"}, "lights": [{"kind": "item", "id": "mere"}, {"kind": "subject", "id": "bell"}, {"kind": "subject", "id": "eels"}],
+        "do": "Put in the water from the mere first.",
+        "why": "The call always goes at the bottom. This water calls up everything in the mud below the tower, the eels as well as the bell."},
+       {"act": {"kind": "add", "item": "mirror"}, "lights": [{"kind": "item", "id": "mirror"}, {"kind": "subject", "id": "eels"}],
+        "do": "Put the piece of mirror in over the water.",
+        "why": "A mirror turns back anything living in the call beneath it. The eels are alive, so they stay in the mud and the bell comes up alone."}
+     ],
+     "walk": ["The mirror over the mere water turned the eels back, and the honey made the bell come gentle.",
+              "Without the mirror, every eel in the mud below the tower would have come up with the bell."]
+   }},
+  {"ring": "shawl", "source": "draft", "id": "josiah_shawl", "layers": 4, "outcome": "shawl_called",
+   "items": [
+     {"id": "sundew", "name": "Sundew", "kind": "reach", "ingredient": "sundew",
+      "rule": "The call laid over it reaches the taken in the fen, out past the third post."},
+     {"id": "fen", "name": "Water from the fen edge", "kind": "call", "calls": ["shawl", "others"],
+      "rule": "Calls up everything the wind has blown out into the fen, not only the shawl. Whatever it calls comes angry."},
+     {"id": "thread", "name": "A thread from the shawl", "kind": "narrow", "calls": ["shawl"],
+      "rule": "Narrows the call beneath it to the shawl the thread came from."},
+     {"id": "honey", "name": "Honey", "kind": "gentle", "rule": "Makes the call beneath it come gentle."},
+     {"id": "salt", "name": "Salt", "kind": "block", "rule": "Blocks the layer directly beneath it."}
+   ],
+   "subjects": [{"id": "shawl", "name": "Josiah's wife's shawl", "living": false, "fen": true},
+                {"id": "others", "name": "everything else the wind blew into the fen", "living": false, "fen": true}],
+   "goal": {"comes": ["shawl"], "gentle": true}}
 ]

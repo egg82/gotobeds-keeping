@@ -35,9 +35,9 @@ Imports the engine, the content loader and the minigame solvers through their pu
 
 from .branches import Branch, check_branches
 from .content.cases import check_cases
-from .readout import MINUTES_DIAGNOSIS, MINUTES_LEFT, MINUTES_SCENE, MINUTES_TRADE, Readout
+from .readout import MINUTES, Readout, beat_kind
 from .run import Failure, Run, play
 from .violation import NOT_CHECKED, Violation
 
-__all__ = ["Branch", "check_branches", "MINUTES_DIAGNOSIS", "MINUTES_LEFT", "MINUTES_SCENE", "MINUTES_TRADE", "NOT_CHECKED", "Failure", "Readout", "Run",
+__all__ = ["Branch", "check_branches", "MINUTES", "beat_kind", "NOT_CHECKED", "Failure", "Readout", "Run",
            "Violation", "check_cases", "play"]
