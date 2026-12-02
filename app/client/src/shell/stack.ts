@@ -1,6 +1,16 @@
 // The page shell's pushdown state stack (docs/systems.md, "Page shell"): the counter, the back room, a minigame's work
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
 // what lay beneath comes back as it was. A state that `covers` takes the surface alone and hides the layers beneath.
+// The stack also says what the page should sound like: the place the topmost states stand in and the day's weather.
+
+/** Where the player stands, for the sound (`sound/mix.ts`): the causeway outside the door, the shop, the back room. */
+export type Place = 'outside' | 'shop' | 'back';
+
+export interface Hearing {
+  place: Place | null;
+  /** The calendar's weather id for the day; null for an ordinary day or none known. */
+  weather: string | null;
+}
 
 export interface PageState {
   /** Hide the layers beneath while this state is on top (a minigame's work surface); a sheet leaves them showing. */
@@ -9,6 +19,8 @@ export interface PageState {
   enter(layer: HTMLElement): void;
   /** Called once as the state's layer is removed. */
   exit(): void;
+  /** Where this state stands and the weather it knows; a field left out is taken from the states beneath. */
+  hearing?(): Partial<Hearing>;
 }
 
 interface Entry {
@@ -18,6 +30,7 @@ interface Entry {
 
 export class StateStack {
   private readonly entries: Entry[] = [];
+  private listener: ((hearing: Hearing) => void) | null = null;
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -36,6 +49,7 @@ export class StateStack {
     this.entries.push({ state, layer });
     state.enter(layer);
     this.showTopmost();
+    this.retune();
   }
 
   pop(): PageState | undefined {
@@ -44,6 +58,7 @@ export class StateStack {
     entry.state.exit();
     entry.layer.remove();
     this.showTopmost();
+    this.retune();
     return entry.state;
   }
 
@@ -51,6 +66,29 @@ export class StateStack {
   replace(state: PageState): void {
     while (this.entries.length > 0) this.pop();
     this.push(state);
+  }
+
+  /** What the page should sound like now: each field from the topmost state that gives it. */
+  hearing(): Hearing {
+    let place: Place | null | undefined;
+    let weather: string | null | undefined;
+    for (let i = this.entries.length - 1; i >= 0 && (place === undefined || weather === undefined); i--) {
+      const heard = this.entries[i]!.state.hearing?.() ?? {};
+      if (place === undefined && heard.place !== undefined) place = heard.place;
+      if (weather === undefined && heard.weather !== undefined) weather = heard.weather;
+    }
+    return { place: place ?? null, weather: weather ?? null };
+  }
+
+  /** The one listener told every hearing from now on, starting with the current one. */
+  onHearing(listener: (hearing: Hearing) => void): void {
+    this.listener = listener;
+    listener(this.hearing());
+  }
+
+  /** Tells the listener again: a state's hearing changed without a push or pop (the counter moved to another day). */
+  retune(): void {
+    this.listener?.(this.hearing());
   }
 
   private showTopmost(): void {

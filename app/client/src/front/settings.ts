@@ -1,4 +1,4 @@
-// Settings, from the corner plate: text size, font and motion, each applied the moment it is pressed and shown on a
+// Settings, from the corner plate: text size, font, motion and sound, each applied the moment it is pressed and shown on a
 // counter line at the top. Kept by this browser (shell/prefs.ts). Credits is a page inside the sheet.
 import { el } from '../counter/dom';
 import { CHOICES, choose, currentPrefs, type Prefs, type Setting } from '../shell/prefs';
@@ -6,7 +6,7 @@ import type { StateStack } from '../shell/stack';
 import { FrontSheet, pb } from './sheet';
 import { CREDITS, SAMPLE, SETTINGS } from './text';
 
-const ROWS: readonly Setting[] = ['size', 'font', 'motion'];
+const ROWS: readonly Setting[] = ['size', 'font', 'motion', 'sound', 'volume'];
 
 export class SettingsSheet extends FrontSheet {
   private credits = false;
@@ -43,7 +43,7 @@ export class SettingsSheet extends FrontSheet {
     const set = el(doc, 'fieldset', 'lane-set', el(doc, 'legend', '', SETTINGS[setting]));
     const choices = el(doc, 'div', 'choices');
     for (const value of CHOICES[setting]) {
-      const b = pb(doc, SETTINGS[value], () => this.pick(setting, value), false, `set-${value}`);
+      const b = pb(doc, SETTINGS[value], () => this.pick(setting, value), false, `set-${setting}-${value}`);
       b.setAttribute('aria-pressed', String(this.prefs[setting] === value));
       choices.append(b);
     }
@@ -53,7 +53,7 @@ export class SettingsSheet extends FrontSheet {
 
   private pick(setting: Setting, value: string): void {
     this.prefs = choose(document.documentElement, setting, value as Prefs[typeof setting]);
-    this.redraw(`.set-${value}`);
+    this.redraw(`.set-${setting}-${value}`);
   }
 
   private openCredits(): void {

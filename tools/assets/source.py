@@ -31,6 +31,19 @@ class Source:
                 self._cache[sheet] = im.convert("RGBA")
         return self._cache[sheet].copy()
 
+    def file(self, item_id: str, rel: str) -> Path:
+        """A source file's path (a sound's stem), recorded for the digest like a sheet."""
+        path = self.root / rel
+        if not path.is_file():
+            raise MissingSource(item_id, rel)
+        if rel not in self.used:
+            h = hashlib.sha256()
+            with path.open("rb") as f:
+                for block in iter(lambda: f.read(1 << 20), b""):
+                    h.update(block)
+            self.used[rel] = h.hexdigest()
+        return path
+
     def digest(self) -> str:
         """One hash over the sheets read (path and content hash, sorted): changes when any source sheet does."""
         h = hashlib.sha256()

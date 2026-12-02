@@ -1243,6 +1243,37 @@ README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
 
+## Sound is presentation
+
+The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
+The page plays music by place: a quiet, sparse loop outside the door on the title, an adaptive folk track in the shop
+with every layer, and the same track thinned to its slowest layer in the back room. Outside the window it plays rain
+only on a day the calendar says rains, and wind on any other (design ruling on #113). Stepping from the shop into the
+back room fades the full mix to the thinned one in step, quiets the weather, brings a clock up and lets in one gust at
+the door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
+of it plays under the shop's own music. The place is a field each page state gives (`hearing()`), and the weather is
+the calendar's id on the day, never a roll or the wall clock. Nothing is timed and no server state changes: the fades
+are presentation, and the only thing kept is the player's Sound and Volume choice, per browser with the other prefs.
+Sound is on by default and begins with the player's first tap or key, since browsers hold audio until then; there is
+no autoplay and no prompt to enable it (design ruling on #113).
+
+A phone holds no more than 48 MB of decoded sound at once (a decoded second is 4 bytes a channel at 48 kHz), in any
+place and while crossing between two: the page decodes only the current place's sounds and drops the rest once they
+have faded out, the shop's music is one whole phrase of 60 s or less, chosen where the bars after it sound most like
+its first bars, and every bed and the gust are mono. The causeway's loop stays whole, in mono, because its bars do not
+fall on an even grid to cut on. `app/client/test/sound/budget.test.ts` sums it from sizes captured from the real cut
+set.
+
+What plays where, and how loud, is data in `app/client/src/sound/mix.ts`; which file each role is, its window and the
+loudness it is levelled to are data in `tools/assets/specs/sound.py`, so a re-pick is a data change. Every pick was
+made by measurement and description and waits on the owner's ears: the listening room (the `audio-curation` skill)
+puts three levelled candidates per job beside the shipped one. Audio is cut set content like the art, served from the
+assets volume and never in git or the image.
+
+- **Rejected:** fading stems at runtime. Each track's stems are mixed by the cutter into two loops of one length (full
+  and thinned), so the page decodes two buffers per track, not four, and they stay sample-locked to fade across.
+- **Rejected:** `<audio>` elements. Two of them drift apart and loop with a gap; Web Audio buffers do neither.
+
 ## Lines are written before they ship, never at runtime
 
 Every line in the game is written at authoring time, by an LLM with the `writing-craft` pass, and lands in content

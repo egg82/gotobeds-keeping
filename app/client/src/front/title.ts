@@ -9,7 +9,7 @@ import { chooseSave } from '../counter/load';
 import { applyScale, scaleFor } from '../counter/scale';
 import { CounterState } from '../counter/state';
 import { PREFS_EVENT } from '../shell/prefs';
-import type { PageState, StateStack } from '../shell/stack';
+import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { begin, hasAccount, saves, type Result } from './calls';
 import { DeviceSheet } from './device';
 import { door, type Entry } from './door';
@@ -24,6 +24,9 @@ import { setLaneType } from './sheet';
 
 export class TitleScreen implements PageState {
   readonly covers = true;
+  hearing(): Partial<Hearing> {
+    return { place: 'outside', weather: null };
+  }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private menu: Menu | null = null;
