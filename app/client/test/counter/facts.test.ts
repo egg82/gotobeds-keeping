@@ -34,8 +34,8 @@ assert.equal(bare.day.feast, null);
 assert.equal(bare.day.moon, null, 'an absent moon is never guessed');
 assert.equal(counterFrom({ ...base, moon: 'gibbous-ish' }).day.moon, null, 'a moon id the page does not know is drawn as absent');
 
-assert.deepEqual(hoursFigure(counter.slot), { label: 'Left', text: '4 h', say: '4 hours left' });
+assert.deepEqual(hoursFigure(counter.slot), { label: null, text: '4 h left', say: '4 hours left' });
 assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 1 })?.say, '1 hour left');
-assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 0 })?.text, '0 h');
+assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 0 })?.text, '0 h left');
 assert.equal(hoursFigure({ ...counter.slot, closed: true, hoursLeft: 0 }), null, 'a closed slot has no hours to show');
 assert.deepEqual(takesFigure(1), { label: 'Takes', text: '1 h', say: 'Takes 1 hour' });

@@ -173,7 +173,7 @@ export function takesFigure(hours: number): Figure {
   return figure(`${hours} h`, `Takes ${plural(hours, 'hour')}`, 'Takes');
 }
 
-/** "Left 4 h": the hours the slot has, or null for a slot the calendar closes (it has none). */
+/** "4 h left": the hours the slot has, or null for a slot the calendar closes (it has none). */
 export function hoursFigure(slot: SlotFacts): Figure | null {
-  return slot.closed ? null : figure(`${slot.hoursLeft} h`, `${plural(slot.hoursLeft, 'hour')} left`, 'Left');
+  return slot.closed ? null : figure(`${slot.hoursLeft} h left`, `${plural(slot.hoursLeft, 'hour')} left`);
 }

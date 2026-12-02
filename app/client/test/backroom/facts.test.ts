@@ -23,7 +23,7 @@ assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said
   said: 'Takes 6 hours. Costs 3 years. The water mark sticks at the next chalk. Years spent: 0, then 3', years: 3,
   workable: true,
 }]);
-assert.equal(shown(room.years), 'Years spent 0');
+assert.equal(shown(room.years), '0 years spent');
 assert.equal(said(room.years), '0 years spent');
 
 // The water mark at the next chalk, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
@@ -48,7 +48,8 @@ assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · The water 
 const near = (years: number, left: number | null, last = false) =>
   yearsAfterParts({ ...before.costs, years_spent: 3, years_after_next: years, room_after_next: left, takes_last_years: last });
 assert.equal(shown(near(42, 0)), 'Years spent 3 → 42 · The next working takes your last years.');
-assert.equal(shown(near(33, 1)), 'Years spent 3 → 33 · Room before your last years 1');
+assert.equal(shown(near(33, 1)), 'Years spent 3 → 33 · 1 working to spare');
+assert.equal(shown(near(25, 2)), 'Years spent 3 → 25 · 2 workings to spare');
 assert.equal(said(near(25, 2)), 'Years spent: 3, then 25. Room for two more workings before the one that takes your last years');
 assert.equal(shown(near(18, null)), 'Years spent 3 → 18');
 assert.deepEqual(near(52, null, true), []);

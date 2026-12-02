@@ -77,7 +77,7 @@ export function yearsAfterParts(costs: CostsView): Part[] {
   if (room === null) return [spent];
   if (room === 0) return [spent, 'The next working takes your last years.'];
   const more = FEW[room] ?? `${room} more workings`;
-  return [spent, figure(String(room), `Room for ${more} before the one that takes your last years`, 'Room before your last years')];
+  return [spent, figure(plural(room, 'working') + ' to spare', `Room for ${more} before the one that takes your last years`)];
 }
 
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
@@ -228,9 +228,9 @@ export function stayUpFacts(offer: StayUpView): StayUpFacts {
   };
 }
 
-/** "Years spent 3": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
+/** "3 years spent": the toll on the shopkeeper, shown plainly until the portrait can carry it. */
 export function yearsFigure(costs: CostsView): Figure {
-  return figure(String(costs.years_spent), `${plural(costs.years_spent, 'year')} spent`, 'Years spent');
+  return figure(`${plural(costs.years_spent, 'year')} spent`, `${plural(costs.years_spent, 'year')} spent`);
 }
 
 export interface BackRoom {

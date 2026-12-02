@@ -23,7 +23,7 @@ export function letGoLines(preview: EndSlotPreviewView): Part[] {
   if (lines.length === 0) lines.push('No one is at the counter.');
   lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
-  if (hours > 0) lines.push(figure(`${hours} h`, `${plural(hours, 'hour')} ${hours === 1 ? 'goes' : 'go'} unspent`, 'Unspent'));
+  if (hours > 0) lines.push(figure(`${hours} h unspent`, `${plural(hours, 'hour')} ${hours === 1 ? 'goes' : 'go'} unspent`));
   if (preview.next_slot === 'morning') lines.push('The day ends and the next begins.');
   return lines;
 }
