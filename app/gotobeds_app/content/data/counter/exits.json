@@ -1,6 +1,6 @@
 {
   "served": ["exit_served", "exit_served_nods", "exit_served_street"],
-  "owed": ["exit_owed", "exit_owed_back"],
+  "owed": ["exit_owed"],
   "promised": ["exit_promised", "exit_promised_until", "exit_promised_hands"],
   "left": ["exit_left", "exit_left_waiting"],
   "declined": ["exit_declined", "exit_declined_takes"]
