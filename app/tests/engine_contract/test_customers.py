@@ -1,0 +1,97 @@
+"""Who of the front room's ordinary customers comes (`engine/counter/customers.py`): as many as the played day writes, after
+its placed beats, drawn by the seed through two shuffle bags a season, nobody twice in a slot, nobody the day's own beats
+bring, and no villager's problem again before their bag for the season has come round. The calendar runs from 1 January
+with a cold half and a warm half."""
+from collections import Counter
+from typing import Any
+
+import pytest
+
+from gotobeds_app.engine import Slot, State, World, calendar_from_data, coming, content_from_data, slot_beats
+from gotobeds_app.engine.chance import draw, nth
+
+SEASONS: list[dict[str, Any]] = [{"id": "cold", "when": {"each_year": [{"from": "01-01", "to": "06-30"}]}},
+                                 {"id": "warm", "when": {"each_year": [{"from": "07-01", "to": "12-31"}]}}]
+PROBLEMS = {"ann": ("a1", "a2", "a3"), "bo": ("b1", "b2"), "cy": ("c1",), "di": ("d1", "d2")}
+COLD_ONLY = "a3"
+DAYS = (1, 2, 3, 4, 5, 6, 200, 201)
+
+
+def _visit(villager: str, ident: str) -> dict[str, Any]:
+    return {"id": ident, "villager": villager, "kind": "diagnosis", "source": "draft", "case": "case",
+            "request": ["l"], "on_outcome": {"o": {"meets": "real_problem", "line": "l"}}}
+
+
+def _day(day: int) -> dict[str, Any]:
+    out: dict[str, Any] = {"day": day, "morning": ["story"] if day == 2 else [], "afternoon": [], "night": [], "source": "draft"}
+    out["customers"] = {"morning": 1} if day == 1 else {"morning": 3, "afternoon": 1}
+    return out
+
+
+def world() -> World:
+    calendar = calendar_from_data({"first_day": "2026-01-01", "feasts": [], "events": [], "seasons": SEASONS,
+                                   "moon": {"source": "none", "phases": []}})
+    pool = [{"visit": v, "source": "draft", **({"seasons": ["cold"]} if v == COLD_ONLY else {})} for vs in PROBLEMS.values() for v in vs]
+    content = content_from_data({
+        "villagers": [{"id": v, "name": v, "role": "regular", "source": "draft"} for v in PROBLEMS],
+        "ingredients": [], "remedies": [], "recipes": [],
+        "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Words."}],
+        "visits": [_visit(v, x) for v, xs in PROBLEMS.items() for x in xs],
+        "scenes": [{"id": "story", "cast": ["bo"], "lines": ["l"], "source": "draft"}],
+        "days": {"played": [_day(d) for d in DAYS], "unplaced": []},
+        "customers": {"pool": pool, "source": "draft"},
+    })
+    return World(calendar, content)
+
+
+W = world()
+WHO = {x: v for v, xs in PROBLEMS.items() for x in xs}
+
+
+def test_the_written_count_comes_after_the_placed_beats_and_none_at_night() -> None:
+    at = State(seed=5, day=2, slot=Slot.MORNING, hours_left=4, turn=0)
+    beats = slot_beats(at, W, 2, Slot.MORNING)
+    assert beats[0] == "story" and len(beats) == 4 and all(b in WHO for b in beats[1:])
+    assert len(coming(W, 5, 1, Slot.MORNING)) == 1 and len(coming(W, 5, 3, Slot.AFTERNOON)) == 1
+    assert coming(W, 5, 3, Slot.NIGHT) == () and coming(W, 5, 7, Slot.MORNING) == (), "nobody at night or on a day not played"
+
+
+def test_the_seed_decides_who_comes_and_the_same_seed_always_brings_the_same() -> None:
+    def run(seed: int) -> tuple[tuple[str, ...], ...]:
+        return tuple(coming(W, seed, d, s) for d in DAYS for s in (Slot.MORNING, Slot.AFTERNOON))
+    assert all(run(s) == run(s) for s in range(5))
+    assert run(3) == tuple(coming(world(), 3, d, s) for d in DAYS for s in (Slot.MORNING, Slot.AFTERNOON)), "worked out afresh"
+    assert len({run(s) for s in range(20)}) > 10
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_nobody_comes_twice_in_a_slot_nor_on_a_day_their_own_beat_is_placed(seed: int) -> None:
+    for d in DAYS:
+        for slot in (Slot.MORNING, Slot.AFTERNOON):
+            who = [WHO[v] for v in coming(W, seed, d, slot)]
+            assert len(who) == len(set(who)) == _day(d)["customers"].get(slot.value, 0)
+            assert d != 2 or "bo" not in who, "Bo is in day 2's story beat"
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_a_villagers_problem_never_comes_again_before_their_bag_for_the_season_has_come_round(seed: int) -> None:
+    cold = [v for d in DAYS if d < 182 for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
+    warm = [v for d in DAYS if d >= 182 for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
+    assert COLD_ONLY not in warm, "a cold-only problem keeps to the cold days"
+    for came, season in ((cold, "cold"), (warm, "warm")):
+        for villager, problems in PROBLEMS.items():
+            bag = len([p for p in problems if season == "cold" or p != COLD_ONLY])
+            theirs = [v for v in came if WHO[v] == villager]
+            assert all(len(set(theirs[i:i + bag])) == len(theirs[i:i + bag]) for i in range(0, len(theirs), bag))
+    assert Counter(WHO[v] for v in cold).keys() == set(PROBLEMS), "every villager the cold pool holds comes"
+
+
+def test_nth_is_the_draw_a_kept_count_would_make() -> None:
+    items = ("x", "y", "z", "w")
+    state, drawn = State(seed=9, day=1, slot=Slot.MORNING, hours_left=4, turn=0), list[str]()
+    for _ in range(10):
+        item, state = draw(state, "s", items)
+        drawn.append(item)
+    assert drawn == [nth(9, "s", n, items) for n in range(10)]
+    with pytest.raises(ValueError):
+        nth(9, "s", 0, ())

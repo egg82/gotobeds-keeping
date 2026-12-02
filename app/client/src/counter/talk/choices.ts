@@ -30,8 +30,9 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
 
 /** The choices for the beat at the counter, by its kind, apart from a diagnosis's first, opening its case (`lookSpec`). A
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
- * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
- * declinable offer adds turning it down last. */
+ * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later, and any
+ * other but the guided First letting the visitor go (an ordinary customer, whom nothing keeps); a declinable offer adds
+ * turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const letGo = spec('let_go', { who: firstName(visit) }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit);
@@ -46,7 +47,11 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     return [...(picks.length > 0 ? picks : [letGo]), ...decline];
   }
-  if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }] : []), ...decline];
+  if (visit.kind === 'diagnosis') {
+    const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]
+      : visit.guided === true ? [] : [{ ...letGo, quiet: true as const }];
+    return [...later, ...decline];
+  }
   return decline;
 }
 

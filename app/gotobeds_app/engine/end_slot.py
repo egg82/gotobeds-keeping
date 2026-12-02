@@ -36,7 +36,7 @@ class Ahead:
     """The beat's kind: a visit's own, or `"scene"`."""
     effect: Literal["commission", "leaves", "settles", "unseen", "asks_nothing"]
     """`"commission"` (a diagnosis visit with a deadline: it goes onto the ledger, `due` set), `"leaves"` (a visit with
-    nothing to open: the villager goes, result `"left"`), `"settles"` (a trade visit that `settles`: its trade is made as
+    nothing to open: the villager goes, result `"left"`, or nothing recorded for an ordinary customer), `"settles"` (a trade visit that `settles`: its trade is made as
     they go, result `"traded"`, or `"left"` when the shop holds none of what it wants), `"unseen"` (a scene goes unseen, result `"seen"`) or
     `"asks_nothing"` (a visit still asking its terms goes, its work owed and its terms closed on nothing:
     `counter/terms.py`)."""

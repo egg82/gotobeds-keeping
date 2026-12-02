@@ -10,14 +10,18 @@ The leanings, by the colouring a scene's `when` waits on:
   renewing; and, once no visit is left before the ending day, stay up on a night whose morning brings nobody while
   that leaves sleep under memories and the payments still few enough for the light version, so memories can lead;
 - light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
-- some or many customers in The shop: every route on file, with the back room never opened."""
+- some or many customers in The shop: every route on file, with the back room never opened, serving the ordinary
+  customers and then letting them all go;
+- few customers in The shop: every route on file, letting every ordinary customer go (each served one is a promise
+  kept at the counter)."""
 
 import random
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    LIGHT_MOST, CallBack, Command, EndSlot, Renew, State, StayUp, Thread, When, World, payments, stay_up_offer,
+    LIGHT_MOST, CallBack, Command, EndSlot, Next, Renew, Serve, State, StayUp, Thread, When, World, is_customer, payments,
+    stay_up_offer,
 )
 
 from ..branches.placed import placed_days
@@ -45,6 +49,8 @@ class Candidate:
     """When its player stays up: `FREE`, `TOPUP` or never."""
     late: bool = False
     """Its player renews each ring only on the last night it holds, as its route says."""
+    serves_customers: bool = True
+    """Its player serves the ordinary customers as its route's player would; False lets each one go."""
 
 
 @dataclass(frozen=True)
@@ -55,6 +61,8 @@ class Leaning:
     stays: str | None = None
     every_route: bool = False
     """It plays every route on file, not only those to the scene's ending."""
+    serves_customers: bool = True
+    """False: its player lets every ordinary customer go, so only the story's visits are promises kept."""
 
 
 def forgettings(library: Library) -> dict[str, str]:
@@ -74,7 +82,9 @@ def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
     if named == {"light"}:
         return (Leaning({}, ((Renew,),)),)
     if named and named <= {"some", "many"}:
-        return (Leaning({}, (BACK_ROOM,), every_route=True),)
+        return (Leaning({}, (BACK_ROOM,), every_route=True), Leaning({}, (BACK_ROOM,), every_route=True, serves_customers=False))
+    if named == {"few"}:
+        return (Leaning({}, ((),), every_route=True, serves_customers=False),)
     return ()
 
 
@@ -110,6 +120,8 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         if _stays(state, world, candidate.stays, last):
             return StayUp()
         command = player(state, library, world, rng)
+        if not candidate.serves_customers and isinstance(command, Serve) and is_customer(world, command.visit):
+            return Next()
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed \
             or candidate.late and early(state, command)
         return EndSlot() if refused else command

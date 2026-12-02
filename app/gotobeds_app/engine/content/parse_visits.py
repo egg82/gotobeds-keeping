@@ -235,12 +235,20 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
-    o = obj(data, where, (*(s.value for s in ORDER), "source"), ("day", "after", "ends_arc", "skip_line"))
+    o = obj(data, where, (*(s.value for s in ORDER), "source"), ("day", "after", "ends_arc", "skip_line", "customers"))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
-    return PlayedDay(day, beats, ends_arc, source(o, where), skip_line)
+    return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")))
+
+
+def _customers(data: Any, where: str) -> dict[Slot, int]:
+    """A played day's `customers`: how many come in each front-room slot named, each at least 1."""
+    if data is None:
+        return {}
+    o = obj(data, where, (), (Slot.MORNING.value, Slot.AFTERNOON.value))
+    return {Slot(k): count(v, at(where, k), 1) for k, v in o.items()}
 
 
 def _unplaced(data: Any, where: str) -> Unplaced:

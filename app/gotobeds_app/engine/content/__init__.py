@@ -5,8 +5,8 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 "lines": [...], "visits": [...], "scenes": [...], "days": {...}}` (exactly those keys, `CONTENT_KINDS`, plus optionally
 `"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
 absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`), and `"assessor": {...}` and
-`"saltcote": {...}`, `"figure": {...}`, `"idle": {...}` and `"endings": {...}`, each None when absent (formats in
-`assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py` and `model_endings.py`), `"shelves": {...}` and `"introductions": {...}`, empty when absent (formats in `shelves.py` and `introductions.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
+`"saltcote": {...}`, `"figure": {...}`, `"idle": {...}`, `"customers": {...}` and `"endings": {...}`, each None when absent
+(formats in `assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py`, `customers.py` and `model_endings.py`), `"shelves": {...}` and `"introductions": {...}`, empty when absent (formats in `shelves.py` and `introductions.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
 how a visit ended, None when absent (`parse_visits.py`). Each entry kind also has its own
 parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
@@ -137,7 +137,9 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
   played day: {"day": int >= 1 | "after": {"beat": beat id, "days": int >= 1} (exactly one of the two),
                "morning": [beat id, ...], "afternoon": [...], "night": [...], "ends_arc"?: bool
                (default false; true marks a day that closes an arc, whose skip ends on its line),
-               "skip_line"?: line id (the shop's line the days skipped after this day end on), "source"}
+               "skip_line"?: line id (the shop's line the days skipped after this day end on),
+               "customers"?: {"morning"?: int >= 1, "afternoon"?: int >= 1} (how many ordinary customers come in
+               that slot, drawn from the `customers` pool), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
@@ -168,6 +170,7 @@ from .model_endings import ENDING_KINDS, EndingType, Endings, Stand
 from .parse_endings import endings_from_data
 from .kinds.figure import Figure, figure_from_data
 from .kinds.idle import Idle, Vignette, idle_from_data
+from .kinds.customers import Customer, Customers, customers_from_data
 from .kinds.introductions import AT_NEED, WHEN as INTRODUCED_WHEN, Introduction
 from .kinds.achievements import EARNED_BY, Achievement, achievements_from_data
 from .parse_saltcote import saltcote_from_data
@@ -180,7 +183,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Paid", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",

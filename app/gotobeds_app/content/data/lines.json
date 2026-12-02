@@ -1762,5 +1762,400 @@
   {"id": "wat_back_for_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes back in for the sleep tea, and he doesn't sit down."},
   {"id": "lettice_back_for_boy_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice is back for her boy's sleep tea. Her shawl is still damp from the causeway."},
   {"id": "josiah_back_for_syrup", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah puts his head round the door for the fog syrup. The cart is waiting outside."},
-  {"id": "lettice_back_for_jory_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice comes in for the stranger's sleep tea. She keeps glancing back at the door."}
+  {"id": "lettice_back_for_jory_tea", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice comes in for the stranger's sleep tea. She keeps glancing back at the door."},
+  {"id": "hob_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Hob tucks it inside his coat and "},
+    {"text": "goes back out into the street", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "hob_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I'll manage without, then,\" Hob says, and he "},
+    {"text": "goes out to see to the cows", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Ivy puts it in her basket and "},
+    {"text": "goes quietly out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "ivy_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Never mind, then,\" Ivy says. She "},
+    {"text": "goes out with nothing", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "amos_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Amos nods his thanks and "},
+    {"text": "goes back across the street to the church", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "amos_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"I've done without worse,\" Amos says, and he "},
+    {"text": "goes back across to the church", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wilf_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wilf grins and "},
+    {"text": "is off out of the door", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "wilf_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"All right,\" Wilf says, and he "},
+    {"text": "goes off down the step", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "nan_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Nan looks it over, says nothing, and "},
+    {"text": "goes out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "nan_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "\"Ebba would have had something,\" Nan says, and she "},
+    {"text": "goes out", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "hob_hands_chapped_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My hands are sore from the milking. Have you anything for "},
+    {"text": "chilblains", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": "?"}
+  ]},
+  {"id": "hob_hands_chapped_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The skin's split across the knuckles", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ", mind, but "},
+    {"text": "it isn't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
+  ]},
+  {"id": "hob_hands_chapped_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Josiah the carter says the road upriver is all ruts again. He'll have the cart in a ditch one of these days."},
+  {"id": "hob_hands_chapped_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing in there to draw out, but I'll try it."},
+  {"id": "hob_hands_chapped_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's what I asked for, so I can't grumble."},
+  {"id": "hob_hands_chapped_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Goose fat, is it? My mother swore by goose fat. I'll rub it in tonight."},
+  {"id": "hob_cough_chesty_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've "},
+    {"text": "a cold going to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
+    {"text": ". Ebba used to give me elderberry syrup for it."}
+  ]},
+  {"id": "hob_cough_chesty_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " of a morning, but "},
+    {"text": "there's no fever with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ". I've been out with the cows the same as ever."}
+  ]},
+  {"id": "hob_cough_chesty_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Wat Fenner, the horse-dealer next door, has been at me again to buy a pony off him. I've told him I've cows enough to feed."},
+  {"id": "hob_cough_chesty_asked", "speaker": "hob", "mood": "glad", "source": "draft", "text": "That's the elderberry syrup, the same as Ebba gave me. Thank you."},
+  {"id": "hob_cough_chesty_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It isn't a tickle, it's a rattle, but I'll take it."},
+  {"id": "hob_cough_chesty_real", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "So I need to cough it up, not keep it warm. Well, the sooner it's up, the better."},
+  {"id": "hob_stomach_indigestion_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've taken "},
+    {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": ". Have you any ginger?"}
+  ]},
+  {"id": "hob_stomach_indigestion_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It comes on after I've eaten", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ", every time. "},
+    {"text": "I'm not feverish", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ", though. I'd be in my bed if I were."}
+  ]},
+  {"id": "hob_stomach_indigestion_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The fog sat on the paddock until after noon yesterday. I milked half the herd by lamplight."},
+  {"id": "hob_stomach_indigestion_other", "speaker": "hob", "mood": "cross", "source": "draft", "text": "Barley water and nothing else? I've cows to milk. I can't live on barley water."},
+  {"id": "hob_stomach_indigestion_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Ginger it is. That ought to warm it through."},
+  {"id": "hob_stomach_indigestion_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "I can take peppermint water after my dinner. That's easy enough."},
+  {"id": "hob_hands_festered_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I caught my hand on a nail in the dairy door. I only want "},
+    {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": " on it."}
+  ]},
+  {"id": "hob_hands_festered_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": " where the nail went in, and "},
+    {"text": "it's gone hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": " all round it."}
+  ]},
+  {"id": "hob_hands_festered_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck."},
+  {"id": "hob_hands_festered_real", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "A poultice, then. I'll keep it on, I promise."},
+  {"id": "hob_hands_festered_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Comfrey? Well, if you say so."},
+  {"id": "hob_hands_festered_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Goose fat's what I asked for. I'll put it on."},
+  {"id": "ivy_cough_feverish_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I've had a cough all week. I thought "},
+    {"text": "some coltsfoot would ease the tickle", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": "."}
+  ]},
+  {"id": "ivy_cough_feverish_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " when I lie down, and "},
+    {"text": "I've had a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " since Sunday, hot and cold by turns."}
+  ]},
+  {"id": "ivy_cough_feverish_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They were singing at the inn until after midnight last night. I hope the landlady charged them for it."},
+  {"id": "ivy_cough_feverish_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll take the elderberry syrup and stay indoors, as I'm told."},
+  {"id": "ivy_cough_feverish_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Coltsfoot is what I came for."},
+  {"id": "ivy_cough_feverish_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Horehound? All right. I'll try it."},
+  {"id": "ivy_stomach_chill_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My stomach has been bad. I thought "},
+    {"text": "a drop of peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": " might settle it."}
+  ]},
+  {"id": "ivy_stomach_chill_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It isn't anything I've eaten", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". It's the same whether I eat or not. And "},
+    {"text": "I've a bit of a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " with it."}
+  ]},
+  {"id": "ivy_stomach_chill_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Josiah the carter brought a bolt of blue cloth up on his cart. Half the street came out to look at it."},
+  {"id": "ivy_stomach_chill_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Only barley water? I'll manage on it, I suppose."},
+  {"id": "ivy_stomach_chill_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll sit by the fire with the ginger tonight. Thank you."},
+  {"id": "ivy_stomach_chill_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That should settle it."},
+  {"id": "ivy_hands_chilblains_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My fingers are bad again with the cold. Have you "},
+    {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": "?"}
+  ]},
+  {"id": "ivy_hands_chilblains_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They're hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": " and they itch something terrible, but "},
+    {"text": "the skin hasn't split", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "."}
+  ]},
+  {"id": "ivy_hands_chilblains_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The duck-shooters were out on the mere before it was light. I heard the guns from my bed."},
+  {"id": "ivy_hands_chilblains_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing to draw, but thank you."},
+  {"id": "ivy_hands_chilblains_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll rub the ointment in by the fire tonight."},
+  {"id": "ivy_hands_chilblains_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's what I wanted."},
+  {"id": "ivy_cough_dry_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Have you any "},
+    {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
+    {"text": "? I've a cough that won't shift."}
+  ]},
+  {"id": "ivy_cough_dry_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's dry, though. There's no rattle to it", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " at all. And "},
+    {"text": "I've been feverish", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " at night."}
+  ]},
+  {"id": "ivy_cough_dry_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The peat is so wet this year it won't light. I've been burning reed in the grate all week."},
+  {"id": "ivy_cough_dry_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? It isn't a cold, but I'll take it."},
+  {"id": "ivy_cough_dry_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Yes, it is more of a tickle than anything. Thank you."},
+  {"id": "ivy_cough_dry_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll try the horehound."},
+  {"id": "amos_hands_chilblains_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "The cold in that church has got into my fingers. I'd like "},
+    {"text": "a poultice", "points_at": [{"kind": "condition", "id": "festered"}]},
+    {"text": " on them, if you'd be so good."}
+  ]},
+  {"id": "amos_hands_chilblains_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They burn and they've gone red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": ", but "},
+    {"text": "the skin's whole", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ". I looked."}
+  ]},
+  {"id": "amos_hands_chilblains_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've been asked to dig a new drain along the churchyard wall, at my age."},
+  {"id": "amos_hands_chilblains_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "That's the poultice I asked for. Thank you."},
+  {"id": "amos_hands_chilblains_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I'm to rub it in by the fire, then. I've a fire, at least."},
+  {"id": "amos_hands_chilblains_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Goose fat? They aren't chapped, but I'll not argue with you."},
+  {"id": "amos_cough_chesty_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'd like some "},
+    {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " for this cough, if you have it."}
+  ]},
+  {"id": "amos_cough_chesty_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " when I climb the tower stair. "},
+    {"text": "I've no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ". I'd know if I had."}
+  ]},
+  {"id": "amos_cough_chesty_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I swept the church on Saturday and found three hymn books nobody has opened since Michaelmas."},
+  {"id": "amos_cough_chesty_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? I haven't a cold, but I'll take it home."},
+  {"id": "amos_cough_chesty_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the coltsfoot I asked for."},
+  {"id": "amos_cough_chesty_real", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "So I'm to cough it up. Very well, I'll take it."},
+  {"id": "amos_stomach_indigestion_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think "},
+    {"text": "something I ate has disagreed with me", "points_at": [{"kind": "condition", "id": "bad_food"}]},
+    {"text": ". I'd like some barley water."}
+  ]},
+  {"id": "amos_stomach_indigestion_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It comes on after every meal", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": " I take. "},
+    {"text": "There's no fever with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
+  ]},
+  {"id": "amos_stomach_indigestion_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The rooks have been at the churchyard yews again. I'll be all week clearing up after them."},
+  {"id": "amos_stomach_indigestion_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you kindly. I'll take the barley water home."},
+  {"id": "amos_stomach_indigestion_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Ginger? Very well. I'll warm it."},
+  {"id": "amos_stomach_indigestion_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I can manage peppermint water after my meals."},
+  {"id": "wilf_hands_festered_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I cut my hand on the reeds again. Have you got "},
+    {"text": "some goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": "?"}
+  ]},
+  {"id": "wilf_hands_festered_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's split right open", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": " across my palm, and "},
+    {"text": "it's gone all hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": " round the cut."}
+  ]},
+  {"id": "wilf_hands_festered_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Josiah the carter let me ride on his cart as far as the bridge. He says next time I can hold the reins."},
+  {"id": "wilf_hands_festered_real", "speaker": "wilf", "mood": "sheepish", "source": "draft", "text": "A poultice? All right. I'll keep it on, honest."},
+  {"id": "wilf_hands_festered_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Comfrey? I haven't got chilblains, but all right."},
+  {"id": "wilf_hands_festered_asked", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Thanks. That's the goose fat I wanted."},
+  {"id": "wilf_stomach_bad_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I've taken "},
+    {"text": "a chill on my stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": ". She said to ask you for ginger."}
+  ]},
+  {"id": "wilf_stomach_bad_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It started after I ate", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": " the end of a pie somebody left on the landing stage. "},
+    {"text": "Now I've got a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " as well."}
+  ]},
+  {"id": "wilf_stomach_bad_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "There's a dead pike as long as my arm washed up by the landing stage. Everybody's been down to look at it."},
+  {"id": "wilf_stomach_bad_real", "speaker": "wilf", "mood": "sheepish", "source": "draft", "text": "Only barley water, all day? All right, I'll try."},
+  {"id": "wilf_stomach_bad_asked", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's what Mum told me to get. She'll be pleased."},
+  {"id": "wilf_stomach_bad_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Peppermint water? All right, if you say so."},
+  {"id": "wilf_cough_dry_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I've got "},
+    {"text": "a cold on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
+    {"text": " and I'm to have elderberry syrup."}
+  ]},
+  {"id": "wilf_cough_dry_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's a dry cough. It doesn't rattle", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " or anything. "},
+    {"text": "I've got a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ", though. I'm hot all over."}
+  ]},
+  {"id": "wilf_cough_dry_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Josiah the carter says a man upriver has a pig that can count. I'm going to ask him to bring it on the cart."},
+  {"id": "wilf_cough_dry_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Mum will be pleased. That's what she said I needed."},
+  {"id": "wilf_cough_dry_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Coltsfoot? All right. I'll tell Mum it's for the tickle."},
+  {"id": "wilf_cough_dry_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Horehound? There's nothing to bring up, but all right."},
+  {"id": "nan_cough_chesty_ask", "speaker": "nan", "mood": "cross", "source": "draft", "spans": [
+    {"text": "I'll have "},
+    {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " for my chest, the way Ebba used to give it me."}
+  ]},
+  {"id": "nan_cough_chesty_signs", "speaker": "nan", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": ". I can hear it myself. And "},
+    {"text": "there's no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ", before you ask. I'm not in my bed, am I?"}
+  ]},
+  {"id": "nan_cough_chesty_news", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Our Bryony has been out on the marsh since before it was light. I don't hold with it."},
+  {"id": "nan_cough_chesty_other", "speaker": "nan", "mood": "cross", "source": "draft", "text": "Elderberry syrup? I haven't got a cold, but I'll say nothing."},
+  {"id": "nan_cough_chesty_asked", "speaker": "nan", "mood": "glad", "source": "draft", "text": "Good. That's what I asked for, and that's what I've got."},
+  {"id": "nan_cough_chesty_real", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Ebba would have given me horehound too, I dare say."},
+  {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I've a cough that keeps me up at night. Have you any "},
+    {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
+    {"text": "?"}
+  ]},
+  {"id": "hob_cough_dry_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's a dry cough. Nothing comes up, and it doesn't rattle", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": ". And "},
+    {"text": "I've been running a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " since yesterday."}
+  ]},
+  {"id": "hob_cough_dry_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Josiah the carter says salt has gone up again in the town upriver. He blames the weather, the same as always."},
+  {"id": "hob_cough_dry_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? It doesn't rattle, but I'll take it."},
+  {"id": "hob_cough_dry_real", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "So it's a tickle, not my chest. I'll give the coltsfoot a try tonight."},
+  {"id": "hob_cough_dry_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the horehound I asked for. Thank you."},
+  {"id": "hob_stomach_chill_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My stomach has been churning all week. Have you "},
+    {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": "?"}
+  ]},
+  {"id": "hob_stomach_chill_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's the same whether I've eaten or not", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". And "},
+    {"text": "I've had a bit of a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " with it, mind."}
+  ]},
+  {"id": "hob_stomach_chill_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The drove has flooded at the low end again. I had to bring the cows round by the church."},
+  {"id": "hob_stomach_chill_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Barley water? I'll try it, but I'll not enjoy it."},
+  {"id": "hob_stomach_chill_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "I'll warm the ginger by the fire tonight. Thank you."},
+  {"id": "hob_stomach_chill_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Peppermint water's what I asked for. Thank you."},
+  {"id": "ivy_hands_festered_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I cut my thumb on the bread knife. I thought "},
+    {"text": "some comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": " would heal it."}
+  ]},
+  {"id": "ivy_hands_festered_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The cut has split open again", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ", and "},
+    {"text": "it's gone hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": " all round it."}
+  ]},
+  {"id": "ivy_hands_festered_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Amos Rook, the sexton, asked me to help with the church flowers on Sunday. I said I would, if my hand is better."},
+  {"id": "ivy_hands_festered_real", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I'll keep a poultice on it, then, and change it morning and night."},
+  {"id": "ivy_hands_festered_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's the ointment I wanted."},
+  {"id": "ivy_hands_festered_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Goose fat? It isn't chapped, but thank you."},
+  {"id": "ivy_stomach_indigestion_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've eaten something that had turned. Have you "},
+    {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
+    {"text": "?"}
+  ]},
+  {"id": "ivy_stomach_indigestion_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It comes on every time I eat", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ", but "},
+    {"text": "there's no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ". I'm cold, if anything."}
+  ]},
+  {"id": "ivy_stomach_indigestion_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They've put new benches in at the inn. The old ones gave everybody splinters."},
+  {"id": "ivy_stomach_indigestion_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll have the barley water today."},
+  {"id": "ivy_stomach_indigestion_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Ginger? I'll warm it, then."},
+  {"id": "ivy_stomach_indigestion_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll take peppermint water after my meals, then. Thank you."},
+  {"id": "amos_cough_feverish_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'd like some "},
+    {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
+    {"text": " for this cough. It's worse at night."}
+  ]},
+  {"id": "amos_cough_feverish_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": " like a loose slate, and "},
+    {"text": "I've had a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " these last two nights."}
+  ]},
+  {"id": "amos_cough_feverish_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've told the churchwardens the tower stair needs mending. They say there's no money for it."},
+  {"id": "amos_cough_feverish_real", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I'll take the elderberry syrup and stay indoors. The church will have to sweep itself."},
+  {"id": "amos_cough_feverish_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It's more than a tickle, but very well."},
+  {"id": "amos_cough_feverish_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the horehound I asked for."},
+  {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "The spade has split my hands. I thought "},
+    {"text": "comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": " would do."}
+  ]},
+  {"id": "amos_hands_chapped_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The skin's split across both palms", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ", but "},
+    {"text": "it isn't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": ". It's only sore."}
+  ]},
+  {"id": "amos_hands_chapped_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Someone has been cutting reed along the churchyard ditch without asking. I'll find out who."},
+  {"id": "amos_hands_chapped_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing to draw out, but very well."},
+  {"id": "amos_hands_chapped_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the ointment I asked for."},
+  {"id": "amos_hands_chapped_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I'll rub the goose fat in at night. My father did the same."},
+  {"id": "wilf_cough_chesty_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I'm to have "},
+    {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " for my cough."}
+  ]},
+  {"id": "wilf_cough_chesty_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It rattles when I breathe in", "points_at": [{"kind": "feature", "id": "rattles"}]},
+    {"text": ", like a frog in a bucket. "},
+    {"text": "I haven't got a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ", though."}
+  ]},
+  {"id": "wilf_cough_chesty_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "The carter's horse ate a whole hat off the landing stage. Nobody knows whose hat it was."},
+  {"id": "wilf_cough_chesty_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? I haven't got a cold, but all right."},
+  {"id": "wilf_cough_chesty_asked", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's what Mum said. Thanks."},
+  {"id": "wilf_cough_chesty_real", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Horehound? All right. I'll cough it up, then."},
+  {"id": "wilf_stomach_indigestion_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My belly hurts. Mum says I've "},
+    {"text": "got a chill in it", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": " and I'm to ask for ginger."}
+  ]},
+  {"id": "wilf_stomach_indigestion_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It only hurts after I eat", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". "},
+    {"text": "I'm not hot", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " or anything."}
+  ]},
+  {"id": "wilf_stomach_indigestion_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Amos the sexton chased me out of the churchyard for climbing the yew. I only went up a little way."},
+  {"id": "wilf_stomach_indigestion_other", "speaker": "wilf", "mood": "cross", "source": "draft", "text": "Barley water all day? I'd rather have the bellyache."},
+  {"id": "wilf_stomach_indigestion_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's the ginger Mum wanted. Thanks."},
+  {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."}
 ]

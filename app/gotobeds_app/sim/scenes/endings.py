@@ -132,7 +132,7 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
                         yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
-                                        route.late)
+                                        route.late, leaning.serves_customers)
 
 
 def _came(run: Run, beat: str) -> bool:

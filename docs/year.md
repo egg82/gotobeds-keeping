@@ -28,6 +28,10 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `figures`), and on the marsh walk's dawn the window draws the shopkeeper's own figure and Ebba's side by side at the third post, she having come to her nearest holder.
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer).
+- **Ordinary customers have no rows.** Each played morning before the ending day writes how many come after its beats
+  (`customers` in `days.json`): one on day 1, two on days 2 to 10, three from day 15, fewer on a day whose own beats
+  bring most of the regulars they are drawn from. Who comes is the seed's (`decisions.md`, "The front room's ordinary
+  customers").
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
   which plays at the next year's nine nights (the table's last section); once an ending is fixed nothing falls due
   (`decisions.md`, "Once an ending is fixed, play is its own scenes"), so the loader's check of deadlines leaves that

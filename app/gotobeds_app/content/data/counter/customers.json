@@ -1,0 +1,28 @@
+{
+  "source": "design",
+  "pool": [
+    {"visit": "hob_hands_chapped", "seasons": ["winter", "thaw"], "source": "draft"},
+    {"visit": "hob_cough_chesty", "source": "draft"},
+    {"visit": "hob_stomach_indigestion", "source": "draft"},
+    {"visit": "hob_hands_festered", "source": "draft"},
+    {"visit": "ivy_cough_feverish", "source": "draft"},
+    {"visit": "ivy_stomach_chill", "source": "draft"},
+    {"visit": "ivy_hands_chilblains", "seasons": ["winter", "thaw"], "source": "draft"},
+    {"visit": "ivy_cough_dry", "source": "draft"},
+    {"visit": "amos_hands_chilblains", "seasons": ["winter", "thaw"], "source": "draft"},
+    {"visit": "amos_cough_chesty", "source": "draft"},
+    {"visit": "amos_stomach_indigestion", "source": "draft"},
+    {"visit": "wilf_hands_festered", "source": "draft"},
+    {"visit": "wilf_stomach_bad", "source": "draft"},
+    {"visit": "wilf_cough_dry", "source": "draft"},
+    {"visit": "nan_cough_chesty", "seasons": ["winter"], "source": "draft"},
+    {"visit": "hob_cough_dry", "source": "draft"},
+    {"visit": "hob_stomach_chill", "source": "draft"},
+    {"visit": "ivy_hands_festered", "source": "draft"},
+    {"visit": "ivy_stomach_indigestion", "source": "draft"},
+    {"visit": "amos_cough_feverish", "source": "draft"},
+    {"visit": "amos_hands_chapped", "source": "draft"},
+    {"visit": "wilf_cough_chesty", "source": "draft"},
+    {"visit": "wilf_stomach_indigestion", "source": "draft"}
+  ]
+}

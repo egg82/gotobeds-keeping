@@ -5,7 +5,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
-  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade or ask
+  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
+  customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
@@ -63,6 +64,7 @@ from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
 from .wants import put_up
+from .customers import is_customer
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -134,7 +136,7 @@ def _go(state: State, world: World, beat: str) -> State:
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
-    return _record(state, beat, "left")
+    return state if is_customer(world, beat) else _record(state, beat, "left")
 
 
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:

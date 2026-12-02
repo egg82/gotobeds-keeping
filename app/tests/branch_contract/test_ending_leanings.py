@@ -21,11 +21,14 @@ def test_a_scene_on_one_colouring_leans_toward_it_and_one_on_several_does_not():
     sleep, = leanings(lib, _ending("sleep"))
     memories, = leanings(lib, _ending("memories"))
     light, = leanings(lib, _ending("light"))
-    shop, = leanings(lib, _ending("some", ending="the_shop"))
+    shop, shop_alone = leanings(lib, _ending("some", ending="the_shop"))
+    few, = leanings(lib, _ending("few", ending="the_shop"))
     assert (sleep.stays, sleep.refusals, sleep.lean) == (FREE, ((),), {})
     assert (memories.stays, memories.refusals, memories.lean) == (TOPUP, (YEARS, (Renew,)), forgettings(lib))
     assert (light.stays, light.refusals) == (None, ((Renew,),))
-    assert (shop.every_route, shop.refusals) == (True, (BACK_ROOM,))
+    assert (shop.every_route, shop.refusals, shop.serves_customers) == (True, (BACK_ROOM,), True)
+    assert (shop_alone.every_route, shop_alone.refusals, shop_alone.serves_customers) == (True, (BACK_ROOM,), False)
+    assert (few.every_route, few.refusals, few.serves_customers) == (True, ((),), False), "few lets every customer go"
     assert leanings(lib, _ending("memories", "sleep", "years", "light")) == ()
 
 

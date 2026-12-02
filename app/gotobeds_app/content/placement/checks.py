@@ -1,5 +1,5 @@
-"""Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure or an ending
-(the reasons: `content/__init__.py`), and a played day's skip line goes with `ends_arc`."""
+"""Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending or the
+ordinary customers' pool (the reasons: `content/__init__.py`), and a played day's skip line goes with `ends_arc`."""
 
 from collections import Counter
 from collections.abc import Iterator
@@ -20,6 +20,7 @@ def check_placement(content: Content) -> Iterator[Problem]:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
     placed += [("figure.at_step", content.figure.at_step)] if content.figure is not None else []
+    placed += [(f"customers.pool[{i}].visit", c.visit) for i, c in enumerate(content.customers.pool)] if content.customers else []
     if content.endings is not None:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]

@@ -1,0 +1,82 @@
+"""The front room's ordinary customers as content (`engine/content/kinds/customers.py`, `content/customers/checks.py`): the
+pool parses, each pool visit is a plain diagnosis placed by the pool alone, and every played day's count can be met."""
+from typing import Any
+
+import pytest
+
+from gotobeds_app.engine import ContentFormatError, Slot
+from tests.content_contract.build import Data, content, data, line, listing, put
+
+
+def pooled() -> Data:
+    """`data()` with Bo's cough in the pool and one customer on day 2's morning, a day none of Bo's beats is on."""
+    d = data()
+    d["lines"] += [line("bo_ask", "bo", "This cough."), line("bo_ta", "bo", "Ta.")]
+    d["visits"].append({"id": "bo_cough", "villager": "bo", "kind": "diagnosis", "source": "draft", "case": "case_a",
+                        "request": ["bo_ask"], "on_outcome": {o: {"meets": m, "line": "bo_ta"} for o, m in
+                                                             (("o_tea", "real_problem"), ("o_tonic", "request"), ("o_cordial", "neither"))}})
+    d["customers"] = {"pool": [{"visit": "bo_cough", "source": "draft"}], "source": "design"}
+    d["days"]["played"].append({"day": 2, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"})
+    return d
+
+
+def test_a_plain_pool_visit_placed_by_the_pool_alone_is_sound_and_parses_to_its_counts() -> None:
+    d = pooled()
+    assert listing(d) == []
+    c = content(d)
+    assert c.customers is not None and c.customers.visits == {"bo_cough"} and c.customers.of(None)[0].seasons is None
+    assert dict(c.days.played[1].customers) == {Slot.MORNING: 1} and dict(c.days.played[0].customers) == {}
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("due_in_days", 3), ("guided", True), ("hangs", ["ring"]), ("when", {"beat": "dusk", "is": ["seen"]})])
+def test_a_pool_visit_that_could_go_on_the_ledger_or_wait_on_the_story_is_not_plain(field: str, value: Any) -> None:
+    d = pooled()
+    d["visits"][-1][field] = value
+    assert ("customers.pool[0].visit", "not_plain", ()) in listing(d)
+
+
+def test_a_pool_visit_whose_reply_pays_is_not_plain() -> None:
+    d = pooled()
+    d["visits"][-1]["on_outcome"]["o_tea"]["pays"] = {"mint": 1}
+    assert listing(d) == [("customers.pool[0].visit", "not_plain", ())]
+
+
+def test_a_pool_visit_also_placed_on_a_day_is_placed_twice_and_one_that_is_no_visit_is_unknown() -> None:
+    d = pooled()
+    d["days"]["played"][0]["night"] = ["bo_cough"]
+    assert listing(d) == [("visits[2]", "placed_twice", ())]
+    d = pooled()
+    d["customers"]["pool"][0]["visit"] = "nobody"
+    assert ("customers.pool[0].visit", "unknown_id", ()) in listing(d)
+
+
+def test_a_season_the_calendar_lacks_is_unknown_and_leaves_the_day_with_no_customers() -> None:
+    d = pooled()
+    d["customers"]["pool"][0]["seasons"] = ["midsummer"]
+    assert listing(d) == [("customers.pool[0].seasons[0]", "unknown_id", ()), ("days.played[1].customers", "no_customers", ())]
+
+
+def test_a_count_with_no_pool_is_no_customers_and_one_past_the_free_villagers_is_too_many() -> None:
+    d = pooled()
+    del d["customers"]
+    assert listing(d) == [("visits[2]", "unplaced", ()), ("days.played[1].customers", "no_customers", ())]
+    d = pooled()
+    d["days"]["played"][1]["customers"] = {"morning": 2}
+    assert listing(d) == [("days.played[1].customers.morning", "too_many_customers", ())]
+    d = pooled()
+    d["days"]["played"][0]["customers"] = {"morning": 1}  # Bo is on day 1 already, with his trade
+    assert listing(d) == [("days.played[0].customers.morning", "too_many_customers", ())]
+
+
+@pytest.mark.parametrize(("path", "value", "where", "reason"), [
+    (("customers", "pool"), [{"visit": "bo_cough", "source": "draft"}] * 2, "customers.pool[1].visit", "duplicate_id"),
+    (("customers", "pool"), [], "customers.pool", "bad_value"),
+    (("days", "played", 1, "customers"), {"night": 1}, "days.played[1].customers.night", "unknown_field"),
+    (("days", "played", 1, "customers"), {"morning": 0}, "days.played[1].customers.morning", "bad_value"),
+])
+def test_a_malformed_pool_or_count_is_refused_at_its_path(path: tuple[str | int, ...], value: Any, where: str, reason: str) -> None:
+    d = put(pooled(), path, value)
+    with pytest.raises(ContentFormatError) as raised:
+        content(d)
+    assert (raised.value.where, raised.value.reason) == (where, reason)

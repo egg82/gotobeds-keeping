@@ -100,7 +100,8 @@ class CounterView(BaseModel):
     a guided First's diagnosis visit, where only the guided action is offered (the engine would still accept it)."""
     deferrable: bool
     """A diagnosis visit may be let go for later (`next`), its commission staying on the wall: True for a diagnosis visit
-    that is not a guided First, False for the guided one, where only the guided action is offered, and for any other beat."""
+    with a due day that is not a guided First; False for the guided one, where only the guided action is offered, for an
+    ordinary customer, whom nothing keeps (letting them go is a plain `next`), and for any other beat."""
     blank_list: BlankListView | None
     """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
     (the marsh ending's last); None for any other beat."""
@@ -218,7 +219,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
-                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided,
+                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
                        pages=pages_view(state, content, (visit.villager,)), blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
 

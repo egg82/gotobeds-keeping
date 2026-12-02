@@ -199,6 +199,56 @@ line read that often leans on no tic: no twist ending on every line, no appended
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
 
+## The front room's ordinary customers
+
+The design doc's morning is "a handful of villagers with small problems, diagnosed quickly, plus gossip", and the
+customer who is slightly off only stands out against a run of ordinary ones (design session ruling on #344). So each
+played morning brings ordinary customers after its story beats, each with a small reading and a line of village news.
+
+- **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
+  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `counter/customers.json`, each entry
+  a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
+  the villager, the second that villager's problem (`engine/counter/customers.py`). Since chance picks who, every
+  customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
+  echoes, and none ever trades. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
+  offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
+- **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
+  two has two, after Josiah's cart; later mornings have two, and three once the keeping (the second working) is taught;
+  afternoons have none. A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a
+  day: the check refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
+  hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
+  hour band.
+- **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
+  April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
+  their own manner, so each has one served and one let-go exit shared by all their ordinary visits.
+- **The readings** come from three families that share a feature table (the design doc's "pick a domain with shared
+  features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red) and the
+  stomach (does it come after eating, is there a fever). Each family's three conditions are met in readings whose truth
+  differs, so the same table asks a different answer of a different visitor, and the remedies are the shop's shelf
+  things (goose fat, horehound, coltsfoot, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, ginger,
+  peppermint water). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
+  run like every case ("Every visit and case is reached").
+- **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
+  and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
+  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes, and the pool grows from that
+  readout.
+- **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
+  result a later beat or the replay contract reads; one served records its outcome like any diagnosis, so it counts
+  toward the promises kept at the counter that colour the shop's last morning, and its villager's page records the
+  case once.
+- **Nothing is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
+  draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot,
+  and no command records a draw.
+
+- **Rejected:** a new villager role for the customers, so that they use the shared exits. The ruling names the named
+  regulars first, and a role belongs to the villager, so Hob cannot be a regular in his own visits and a customer in
+  these; a named villager goes in their own manner anyway. Unnamed village types would need portraits the catalogue
+  has not been picked for, and names the design session has not ruled on.
+- **Rejected:** drawing the customers as a slot is entered and keeping them on the state. The count is already fixed by
+  the calendar, so storing it would add state that says nothing new.
+- **Rejected:** a pool bag of villager-and-problem pairs. Two pairs of one villager could come in one morning; drawing
+  the villager first keeps them apart.
+
 ## A shelf is put in order in page state; its clue is the server's
 
 The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label

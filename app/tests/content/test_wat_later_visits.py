@@ -19,8 +19,10 @@ from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.engine.standing.ways import reach
 from gotobeds_app.minigames.ring import unthread
 
+from tests.content.customers.story_world import story_world
+
 LIB = shipped()
-WORLD = LIB.world()
+WORLD = story_world(LIB)
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}
 

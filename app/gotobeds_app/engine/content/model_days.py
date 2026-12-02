@@ -78,9 +78,13 @@ class PlayedDay:
     skip_line: str | None = None
     """The line id, in the shop's voice, that the days skipped after this day end on; checked content gives one exactly
     when `ends_arc` is true."""
+    customers: Mapping[Slot, int] = MappingProxyType({})
+    """How many of the front room's ordinary customers come in each front-room slot, after the slot's placed beats (a
+    slot not listed has none); who they are is Chance's (`counter/customers.py`)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
+        object.__setattr__(self, "customers", MappingProxyType(dict(self.customers)))
 
 
 @dataclass(frozen=True)

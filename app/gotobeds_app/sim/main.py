@@ -11,7 +11,7 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_branch, print_failure, print_floor, print_held, print_introduced, print_named, print_not_checked,
+from .report import (LOG, print_branch, print_customers, print_failure, print_floor, print_held, print_introduced, print_named, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.pace import pace_failures, step_failures
@@ -31,8 +31,14 @@ def plain_pools(library: Library) -> dict[str, int]:
     return {} if idle is None else {s.id: len(idle.pool(False, s.id)) for s in library.calendar.seasons}
 
 
+def customer_pools(library: Library) -> dict[str, int]:
+    """Per calendar season, how many villager-and-problem pairs the ordinary customers are drawn from."""
+    pool = library.content.customers
+    return {} if pool is None else {s.id: len(pool.of(s.id)) for s in library.calendar.seasons}
+
+
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
-    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette repeats,
+    """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette and customer repeats,
     and with the player who never opens the back room (`branches/shop.py`), then the shop's introductions
     (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
@@ -47,6 +53,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
             run = play(library, seed, player, target)
             print_run(run, world)
             print_repeats(run, plain_pools(library))
+            print_customers(run, customer_pools(library))
             failures += run.failures
         shut = check_shop(library, seed, target)
         print_shop(seed, shut)

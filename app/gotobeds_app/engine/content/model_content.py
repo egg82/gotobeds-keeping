@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import cached_property
 
 from .assessor import Assessor
+from .kinds.customers import Customers
 from .kinds.figure import Figure
 from .kinds.idle import Idle
 from .kinds.introductions import Introduction
@@ -54,6 +55,8 @@ class Content:
     "Every visit ends with the visitor going")."""
     introductions: tuple[Introduction, ...] = ()
     """How the shop's controls and mechanics are introduced, in priority order; empty: nothing is (`kinds/introductions.py`)."""
+    customers: Customers | None = None
+    """The pool the front room's ordinary customers are drawn from; None: nobody comes but the story's beats."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

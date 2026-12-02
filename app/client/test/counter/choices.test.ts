@@ -40,6 +40,11 @@ assert.equal(look?.label, 'Look into it');
 assert.equal(look?.lit, undefined, 'only the guided First lights it');
 assert.deepEqual(labels(choiceSpecs({ ...normal, declinable: false })), ['Keep it for later'], 'an offer the API says cannot be declined offers no decline');
 assert.equal(lookOffer({ ...normal, kind: 'trade' }, () => undefined), null, 'only a diagnosis has a case to open');
+// An ordinary customer: nothing keeps their case, so the API says it is not deferrable, and the quiet choice after the
+// case lets them go by name.
+const customer = choiceSpecs({ ...normal, declinable: false, deferrable: false });
+assert.deepEqual(labels(customer), ['Let Bryony go']);
+assert.deepEqual(customer.map((s) => [s.quiet, s.command]), [[true, { kind: 'next', payload: {} }]]);
 
 const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);
