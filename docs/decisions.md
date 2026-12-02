@@ -1216,6 +1216,14 @@ promised. It costs no hours and moves no trust, and it records `"declined"` as t
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
 does, so declining is how the player clears the wall of work they will not do.
 
+The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
+The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
+commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
+label for declining, at the counter and on a wall note, where "Hand over" is the lit choice and "Turn it down" quiet. On
+a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
+keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
+the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
+
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
 could still be turned down, so it always comes once it has been. A line in it refers back to the refusal. The content

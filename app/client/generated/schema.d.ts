@@ -824,6 +824,8 @@ export interface components {
             sealed_until: components["schemas"]["DayView"] | null;
             /** Declinable */
             declinable: boolean;
+            /** Deferrable */
+            deferrable: boolean;
             blank_list: components["schemas"]["BlankListView"] | null;
         };
         /** CustomerPageView */

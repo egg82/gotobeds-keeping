@@ -2578,6 +2578,10 @@
             "type": "boolean",
             "title": "Declinable"
           },
+          "deferrable": {
+            "type": "boolean",
+            "title": "Deferrable"
+          },
           "blank_list": {
             "anyOf": [
               {
@@ -2604,6 +2608,7 @@
           "terms",
           "sealed_until",
           "declinable",
+          "deferrable",
           "blank_list"
         ],
         "title": "CounterView",

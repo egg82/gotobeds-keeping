@@ -1,5 +1,5 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
-// let go a trade, put a diagnosis off, take one of an ask's picks, carry on from a scene, or, once night work is
+// let go a trade, open a diagnosis's case first and then keep it for later, take one of an ask's picks, carry on from a scene, or, once night work is
 // promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
@@ -16,12 +16,14 @@ import { sealedText } from '../room/assessor';
 export type Payload = Record<string, string | number>;
 export type Send = (kind: string, payload: Payload, control: HTMLElement) => void;
 
-/** One choice: what it says, and what it does. */
-export type Spec = { label: string; command: { kind: string; payload: Payload } };
+/** One choice: what it says, and what it does. `quiet` marks a way of letting go, drawn beneath the choices that take the
+ * work up. */
+export type Spec = { label: string; command: { kind: string; payload: Payload }; quiet?: true };
 
-/** The choices for the beat at the counter, by its kind. A trade the shop cannot take now offers only letting it go; an
- * ask offers its picks, in order, as the API lists them, or letting it go when the seal leaves none; a declinable offer
- * adds turning it down last. */
+/** The choices for the beat at the counter, by its kind, apart from a diagnosis's first, opening its case (`lookSpec`). A
+ * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
+ * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
+ * declinable offer adds turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
   if (visit.terms != null) {
@@ -31,28 +33,36 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
     return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
   }
-  const decline: Spec[] = visit.declinable ? [{ label: 'Turn it down', command: { kind: 'decline', payload: { visit: visit.beat } } }] : [];
+  const decline: Spec[] = visit.declinable
+    ? [{ label: 'Turn it down', command: { kind: 'decline', payload: { visit: visit.beat } }, quiet: true }] : [];
   if (visit.kind === 'ask') {
     const picks = (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
     return [...(picks.length > 0 ? picks : [next('Let them go')]), ...decline];
   }
-  return [next(visit.kind === 'diagnosis' ? 'Not now' : 'Continue'), ...decline];
+  if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...next('Keep it for later'), quiet: true as const }] : []), ...decline];
+  return [next('Continue'), ...decline];
+}
+
+/** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
+export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) => void): Offer | null {
+  return visit.kind === 'diagnosis' && visit.terms == null
+    ? { label: 'Look into it', open: openCase, ...(visit.guided === true ? { lit: true as const } : {}) } : null;
 }
 
 function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
-  const b = el(doc, 'button', 'obj choice', spec.label);
+  const b = el(doc, 'button', spec.quiet === true ? 'obj choice quiet' : 'obj choice', spec.label);
   b.type = 'button';
   b.addEventListener('click', () => send(spec.command.kind, spec.command.payload, b));
   return b;
 }
 
 /** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
-export type Offer = { label: string; open: () => void };
+export type Offer = { label: string; open: (control: HTMLElement) => void; lit?: true };
 
 function offerButton(doc: Document, offer: Offer, className: string): HTMLButtonElement {
-  const b = el(doc, 'button', className, offer.label);
+  const b = el(doc, 'button', offer.lit === true ? `${className} target` : className, offer.label);
   b.type = 'button';
-  b.addEventListener('click', () => offer.open());
+  b.addEventListener('click', () => offer.open(b));
   return b;
 }
 
@@ -66,9 +76,9 @@ export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void):
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
- * until the lines are read. With nobody at the counter, the only choice is `idle`, when the API offers it. */
+ * until the lines are read, then a diagnosis's opening its case first. With nobody at the counter, the only choice is `idle`, when the API offers it. */
 export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
-  offer: Offer | null = null, idle: Spec | Offer | null = null): HTMLElement {
+  offer: Offer | null = null, idle: Spec | Offer | null = null, openCase: (control: HTMLElement) => void = () => undefined): HTMLElement {
   const box = el(doc, 'div', 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
@@ -79,6 +89,8 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   if (offer !== null) box.append(offerButton(doc, offer, 'obj choice wait-offer'));
+  const look = lookOffer(visit, openCase);
+  if (look !== null) box.append(offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }

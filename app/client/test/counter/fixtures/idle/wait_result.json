@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 48,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -345,7 +345,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_winter_ashes",
+   "id": "idle_buttons",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -354,7 +354,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Somebody has thrown ashes on the ice outside your step. You can see where they slipped before they thought of it.",
+     "text": "You sort the tray of loose buttons by size. Seven of them are the same horn button, off one coat.",
      "points_at": [],
      "cue": null
     }

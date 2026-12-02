@@ -80,7 +80,11 @@ class CounterView(BaseModel):
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
     out every pick that owes it. None otherwise."""
     declinable: bool
-    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet."""
+    """A `decline` command naming `beat` would be accepted now: the visit offers work and none is promised yet. False on
+    a guided First's diagnosis visit, where only the guided action is offered (the engine would still accept it)."""
+    deferrable: bool
+    """A diagnosis visit may be let go for later (`next`), its commission staying on the wall: True for a diagnosis visit
+    that is not a guided First, False for the guided one, where only the guided action is offered, and for any other beat."""
     blank_list: BlankListView | None
     """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
     (the marsh ending's last); None for any other beat."""
@@ -154,10 +158,11 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False,
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False,
                            pages=pages_view(state, content, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
+    guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
     ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
     shut = _sealed_until(state, world, visit)
@@ -171,7 +176,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
-                       declinable=_accepted(state, engine.Decline(visit.id), world),
+                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided,
                        pages=pages_view(state, content, (visit.villager,)), blank_list=None)
 
 

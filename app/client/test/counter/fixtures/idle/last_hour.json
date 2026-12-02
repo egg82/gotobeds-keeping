@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 8,
+  "save_id": 49,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -371,7 +371,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_label",
+   "id": "idle_borrowed_jar",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -380,7 +380,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You write a faded label out again in your own hand. Underneath, Ebba had spelled it with one letter fewer.",
+     "text": "A neighbour brings back a jar she borrowed, washed out, with a sprig of mint inside by way of thanks.",
      "points_at": [],
      "cue": null
     }

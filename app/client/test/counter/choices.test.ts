@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs, idleSpec } from '../../src/counter/talk/choices';
+import { choiceSpecs, idleSpec, lookOffer } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
@@ -17,11 +17,23 @@ const labels = (specs: { label: string }[]): string[] => specs.map((s) => s.labe
 
 const bryony = counterFrom(bryonyState as StateView);
 const diagnosis = choiceSpecs(bryony.visit!);
-assert.deepEqual(labels(diagnosis), ['Not now', 'Turn it down'], 'a diagnosis can be put off or turned down; its case opens from the slot beside the choices');
-assert.deepEqual(diagnosis[0]?.command, { kind: 'next', payload: {} });
-assert.deepEqual(diagnosis[1]?.command, { kind: 'decline', payload: { visit: 'bryony_gran_tired' } });
-const undeclinable = { ...bryony.visit!, declinable: false };
-assert.deepEqual(labels(choiceSpecs(undeclinable)), ['Not now'], 'an offer the API says cannot be declined offers no decline');
+assert.equal(bryony.visit?.guided, true);
+assert.deepEqual(labels(diagnosis), [], 'the guided First offers only its case: no keeping it for later, no turning it down');
+assert.deepEqual(lookOffer(bryony.visit!, () => undefined)?.lit, true, 'its case is the lit control');
+
+// A diagnosis that is not the guided First: its case first, then keeping it for later, then turning it down; the two
+// ways of letting go are quiet, and say plainly how they differ. The fields are turned on the captured visit.
+const normal = { ...bryony.visit!, guided: false, declinable: true, deferrable: true };
+const normalSpecs = choiceSpecs(normal);
+assert.deepEqual(labels(normalSpecs), ['Keep it for later', 'Turn it down']);
+assert.deepEqual(normalSpecs.map((s) => s.quiet), [true, true]);
+assert.deepEqual(normalSpecs[0]?.command, { kind: 'next', payload: {} });
+assert.deepEqual(normalSpecs[1]?.command, { kind: 'decline', payload: { visit: 'bryony_gran_tired' } });
+const look = lookOffer(normal, () => undefined);
+assert.equal(look?.label, 'Look into it');
+assert.equal(look?.lit, undefined, 'only the guided First lights it');
+assert.deepEqual(labels(choiceSpecs({ ...normal, declinable: false })), ['Keep it for later'], 'an offer the API says cannot be declined offers no decline');
+assert.equal(lookOffer({ ...normal, kind: 'trade' }, () => undefined), null, 'only a diagnosis has a case to open');
 
 const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);

@@ -1,5 +1,5 @@
 {
- "save_id": 34,
+ "save_id": 75,
  "commands": 13,
  "day": 4,
  "month": 2,
@@ -161,6 +161,7 @@
   "terms": null,
   "sealed_until": null,
   "declinable": true,
+  "deferrable": true,
   "blank_list": null
  },
  "ledger": [],
@@ -295,7 +296,7 @@
     "name": "Bryony Teale",
     "portrait": "bryony"
    },
-   "trust": 2
+   "trust": 4
   },
   {
    "patron": {

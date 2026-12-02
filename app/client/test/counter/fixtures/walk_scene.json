@@ -1,5 +1,5 @@
 {
- "save_id": 33,
+ "save_id": 65,
  "commands": 24,
  "day": 7,
  "month": 2,
@@ -162,6 +162,7 @@
   "terms": null,
   "sealed_until": null,
   "declinable": false,
+  "deferrable": false,
   "blank_list": null
  },
  "ledger": [

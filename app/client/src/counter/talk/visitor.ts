@@ -58,7 +58,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     work: drawWork(doc, shown, ready, hands.openCase),
     choices: counter === null ? el(doc, 'div', 'choices')
       : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut)),
+        : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offer, counter.idle === null ? null : idleSpec(counter.idle, counter.slot.label, hands.sitOut), hands.openCase),
   };
 }
 

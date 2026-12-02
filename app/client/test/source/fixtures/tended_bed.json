@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 32,
+  "save_id": 64,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -65,6 +65,7 @@
    "terms": null,
    "sealed_until": null,
    "declinable": false,
+   "deferrable": false,
    "blank_list": null
   },
   "ledger": [
