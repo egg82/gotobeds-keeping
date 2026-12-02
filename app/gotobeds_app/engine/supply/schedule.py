@@ -13,8 +13,9 @@ rolled.
 - `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`
   (`arrivals_on`: a gated trade visitor's goods never count).
 - `expected_on(state, world, day)`: the villager of each visit placed on `day` whose `when` holds in `state`, in slot
-  then beat order, each once. Checked content lets a visit's `when` name only results, and places it at least
-  `CERTAIN_DAYS` after its beat can last be open (`content/when_checks.py`), so on a certain day it is already decided.
+  then beat order, each once; an `unannounced` visit is never listed. Checked content lets any other visit's `when` name
+  only results, and places it at least `CERTAIN_DAYS` after its beat can last be open (`content/when_checks.py`), so on
+  a certain day it is already decided.
 - `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
   arrivals (`arrivals_for`, then `coming_on`) and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
@@ -120,7 +121,8 @@ def offered(world: World, ingredient: str, day: int) -> bool:
 
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
     visits = {v.id: v for v in world.content.visits}
-    who = [visits[b].villager for b in _placed(world, day) if b in visits and holds(state, world, visits[b].when)]
+    who = [visits[b].villager for b in _placed(world, day)
+           if b in visits and not visits[b].unannounced and holds(state, world, visits[b].when)]
     return tuple(dict.fromkeys(who))
 
 

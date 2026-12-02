@@ -163,6 +163,10 @@ class Visit:
     """An ask visit's choices, offered after its opening, in data order."""
     when: When | None = None
     """The visit comes only while this holds; None: always."""
+    unannounced: bool = False
+    """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
+    its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
+    only."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

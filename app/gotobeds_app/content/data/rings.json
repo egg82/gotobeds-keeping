@@ -7,5 +7,6 @@
   {"id": "maud", "name": "Maud's keeping", "villager": "abner", "calling_back": true, "holders": ["abner"], "source": "design"},
   {"id": "browband", "name": "The mare's browband", "villager": "wat", "calling_back": true, "holders": ["wat"], "source": "draft"},
   {"id": "moss", "name": "Moss, Hob's dog", "villager": "hob", "calling_back": true, "holders": ["hob"], "source": "draft"},
-  {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"}
+  {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"},
+  {"id": "bryony", "name": "Bryony's keeping", "villager": "bryony", "threading": "bryony_keeping", "holders": ["bryony"], "source": "bible"}
 ]
