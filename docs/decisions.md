@@ -1304,6 +1304,11 @@ plaque's line stays. A wide screen is unchanged. His visits earn no played day: 
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
 played day's plaque.
 
+**The day block names the water mark on a narrow screen only** (#422). On a wide screen
+the window beside the day block already shows the readings chalked on the church door, so the block does not say them
+again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
+state's `chalk`, never from text, and `app/client/render/phone-counter.mjs` checks each width tells it.
+
 **A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
 rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
 county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
