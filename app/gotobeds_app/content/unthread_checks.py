@@ -4,7 +4,9 @@ case from every way its ring can hang when it comes.
 A ring's cases come in the order of the played days whose visits owe them. Before each, every earlier case on the ring
 was either missed (the ring hangs as it was) or released by one of its winning plans (those charms off, its subjects
 settled); every one of those start states is checked, so a case still solves when an earlier visit went unserved.
-`when`s on those visits are not followed, so a gated case is checked from more starts than it can meet, never fewer.
+Of the `when`s on the visits that owe a case, only those waiting on an earlier releasing on the same ring having been
+done are followed (`needs`): that case is checked only from starts with that releasing's subjects settled. Every other
+`when` is not followed, so a gated case is checked from more starts than it can meet, never fewer.
 
 Problems, in order: `unknown_id` at `unthreadings.cases[i].ring` for a ring content does not have; `case_fails` at
 `unthreadings.<case id>`, detail the solver's failure codes (plus `not_cumulative` when an earlier case on the ring
@@ -14,6 +16,7 @@ freed a subject this one does not list in `frees`, `nothing_to_free` when they f
 `due_in_days`."""
 
 from collections.abc import Iterator, Mapping
+from functools import cache
 
 from ..engine import Content
 from ..minigames.ring import unthread
@@ -27,7 +30,7 @@ type Start = tuple[tuple[str, ...], tuple[str, ...]]
 """(charm ids off the cord, subject ids settled), each in cord or subject order."""
 
 
-def _owing_order(content: Content, unthreadings: Mapping[str, Unthreading]) -> list[str]:
+def owing_order(content: Content, unthreadings: Mapping[str, Unthreading]) -> list[str]:
     """Every case id, in the order of the played days whose visits owe them; cases no visit owes go last."""
     visits = {v.id: v for v in content.visits}
     out: list[str] = []
@@ -45,6 +48,7 @@ def _canonical(case: unthread.Case, off: set[str], settled: set[str]) -> Start:
     return (tuple(c.id for c in case.charms if c.id in off), tuple(s.id for s in case.subjects if s.id in settled))
 
 
+@cache  # the content check and the size plan both walk every start, and tests re-check the shipped rings
 def _checked(case: unthread.Case, start: Start) -> tuple[tuple[str, ...], tuple[tuple[str, ...], ...]]:
     """The case's failures from `start`, and its winning plans from there."""
     off, settled = start
@@ -56,13 +60,36 @@ def _checked(case: unthread.Case, start: Start) -> tuple[tuple[str, ...], tuple[
     return check.failures, check.winners
 
 
-def _walk(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[tuple[str, Start, tuple[str, ...]]]:
-    """Each case in `order` from each start the ring's earlier cases can leave, with the solver's failures from there."""
+def needs(content: Content, ring_cases: Mapping[str, Unthreading]) -> dict[str, list[frozenset[str]]]:
+    """For each case on one ring, each visit owing it with the subjects its `when` needs settled: those of an earlier
+    releasing on the ring whose outcome the `when` waits on (empty for a visit that waits on none)."""
+    by_outcome = {u.case.outcome: frozenset(u.case.frees) for u in ring_cases.values()}
+    out: dict[str, list[frozenset[str]]] = {c: [] for c in ring_cases}
+    for v in content.visits:
+        need: frozenset[str] = frozenset()
+        for c in v.when.conditions if v.when is not None else ():
+            if c.beat is not None and c.states and all(s in by_outcome for s in c.states):
+                need |= frozenset[str].intersection(*(by_outcome[s] for s in c.states))
+        for r in v.on_outcome.values():
+            if r.releases in out:
+                out[r.releases].append(need)
+    return out
+
+
+def meets(owed: list[frozenset[str]], start: Start) -> bool:
+    """Some visit owing the case can come at `start` (`needs`); a case no visit owes meets every start."""
+    return not owed or any(n <= set(start[1]) for n in owed)
+
+
+def walk_starts(order: list[str], unthreadings: Mapping[str, Unthreading], owed: Mapping[str, list[frozenset[str]]]
+                ) -> Iterator[tuple[str, Start, tuple[str, ...]]]:
+    """Each case in `order` (one ring's) from each start the ring's earlier cases can leave and some visit owing it can
+    come at (`owed`, from `needs`), with the solver's failures from there."""
     starts: set[Start] = {((), ())}
     for case_id in order:
         case = unthreadings[case_id].case
         reached = set(starts)
-        for start in sorted(starts):
+        for start in sorted(s for s in starts if meets(owed[case_id], s)):
             failures, winners = _checked(case, start)
             yield case_id, start, failures
             for plan in () if failures else winners:
@@ -70,8 +97,9 @@ def _walk(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator
         starts = reached
 
 
-def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
-    for case_id, start, failures in _walk(order, unthreadings):
+def _ring_cases(content: Content, order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+    owed = needs(content, {c: unthreadings[c] for c in order})
+    for case_id, start, failures in walk_starts(order, unthreadings, owed):
         if failures:
             where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
             yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))
@@ -80,16 +108,6 @@ def _ring_cases(order: list[str], unthreadings: Mapping[str, Unthreading]) -> It
 def live_charms(case: unthread.Case, start: Start) -> int:
     """The charms of `case` in play from `start` (`Case.standing`): neither gone nor another visit's."""
     return len(hanging(case, *start).live)
-
-
-def worst_in_play(content: Content, unthreadings: Mapping[str, Unthreading]) -> dict[str, int]:
-    """Each case's most live charms (`live_charms`) when it opens, over every start its ring's earlier cases can leave."""
-    out: dict[str, int] = {}
-    order = _owing_order(content, unthreadings)
-    for ring in dict.fromkeys(unthreadings[c].ring for c in order):
-        for case_id, start, _ in _walk([c for c in order if unthreadings[c].ring == ring], unthreadings):
-            out[case_id] = max(out.get(case_id, 0), live_charms(unthreadings[case_id].case, start))
-    return out
 
 
 def _replies(content: Content, unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
@@ -109,7 +127,7 @@ def check_unthreadings(content: Content, unthreadings: Mapping[str, Unthreading]
     rings = {r.id for r in content.rings}
     found = [Problem(f"unthreadings.cases[{i}].ring", "unknown_id") for i, u in enumerate(unthreadings.values())
              if u.ring not in rings]
-    order = _owing_order(content, unthreadings)
+    order = owing_order(content, unthreadings)
     for ring in dict.fromkeys(unthreadings[c].ring for c in order):
-        found += _ring_cases([c for c in order if unthreadings[c].ring == ring], unthreadings)
+        found += _ring_cases(content, [c for c in order if unthreadings[c].ring == ring], unthreadings)
     return (*found, *_replies(content, unthreadings))

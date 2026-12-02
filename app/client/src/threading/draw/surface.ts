@@ -15,6 +15,7 @@ function head(doc: Document, work: Job): HTMLElement {
 }
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+  if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.guided && !ui.hand.locked;
   const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
   if (leaving) {
@@ -22,7 +23,6 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
     back.addEventListener('click', () => leave.back());
   }
   back.dataset['key'] = 'back';
-  if (walking) return el(doc, 'div', 'th-foot', back);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
   const tie = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Tie off');
   return el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), el(doc, 'span', 'price', work.price), tie);

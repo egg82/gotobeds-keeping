@@ -215,6 +215,29 @@ simulator checks this as an invariant
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
 refused action pulses visually and never explains itself in text.
 
+## A line plays once per showing
+
+A scene or visit shows its lines once each time it comes to the counter, and the page keeps its place in them while the
+same beat stays there: a make at the mortar, a page closed or any command that says nothing new redraws the counter
+without reading the lines again (owner, on #346, after the sleep tea label played twice on day one). No line id is shown
+twice in one day unless its scene carries `repeatable`, a field in the content. The simulator fails any steered run
+that does, checking the lines each beat brings as it comes to the counter. Lines that ride in on later days are across
+days, and unaffected.
+
+## A beat at the counter stays until it goes
+
+A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
+something the player does while one beat is at the counter can make an earlier one come: on Wat's fourth visit's
+morning, handing over Kit's sleep tea during Ebba's report brings his trust to close, and his second offer then comes.
+The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
+slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
+came round again once it went (#352).
+
+- **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
+  displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
+- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose
+  Wat's second offer that morning, which the reach rulings (#307, #313) keep open until it comes.
+
 ## Choices are open sets
 
 The answer to a story puzzle lives in the ordinary verbs: what is brewed, which job is taken or dropped, who is told
@@ -250,6 +273,13 @@ before the next one comes. Diagnosis is day one; making's First (open the mortar
 placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
+Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
+straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
+it never explains why the answer worked, and each working writes its own (`done` in the guide's data; diagnosis's is in
+`app/client/src/diagnosis/guide/bryony_gran_tired.ts`). The per-step "why" lines and the line that ties a result to its
+action stay. Rejected: a closing walk-back through why the puzzle was solved that way (it repeats the steps). Making's
+First has no closing restatement, so it is unchanged.
+
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (Hob's
@@ -261,14 +291,14 @@ reports, per working, how often it is used and the longest gap between uses, as 
 Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
 work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
 they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
-pieces a case opens with, and a content check at load refuses a case over its working's:
+pieces a case opens with:
 
 | Working | Ceiling | Counted as |
 |---|---|---|
 | Diagnosis | 5 | features |
 | Witch bottle | 6 | items |
 | Threading | 6 | charms |
-| Unthreading | 5 | live charms, worst over every start the ring's earlier cases can leave |
+| Unthreading | 5 | live charms with every earlier case on the ring released, and at each other start the case can meet |
 | Forgetting | 6 | herbs (two rows of three fit the 28 em bundle) |
 
 The playtest ranking behind them. Difficulty, easiest first: diagnosis, bottle, threading and forgetting (tied),
@@ -284,10 +314,25 @@ grow most; threading and the forgetting grow slowly; unthreading stays flat and 
 what the story allows, and under the ceilings above.
 
 Only the owner raises a
-ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 live charms and are held over
-the ceiling in the same file: her cord marks no charm as one visit's yet, because the split needs a tenth place
-("A releasing is paid in the morning it sleeps through", below). A held line may only shrink, and comes off when its case is at or
-under the ceiling.
+ceiling, after playtest, never to fit one case.
+
+**Each working's case sizes follow a written plan** (owner, 2026-12-01, #317). A loose "around four or five" creeps to
+the top and past it, one well-argued extra at a time, so the same file holds a size plan: each working's cases in the
+order the player meets them, each with the pieces it is planned to open with, written before the cases are. The
+content check at load fails a built case whose size is not its row's, or that has no row; a row whose case is not
+built yet is not checked, and the readout shows it unbuilt. A size changes only by editing the plan in its own
+reviewed change, signed off by the design session, never one case at a time. Leeway lives in the plan itself: holds,
+and cases planned below the ceiling. The ceilings bound the plan: a row over its working's ceiling carries a `reason`,
+written plainly, and so does any start of a releasing over it, as its own row naming the start by its settled
+subjects. A releasing's start is counted only if the case can meet it: a releasing whose visits all wait on an earlier
+one on the ring being done counts only starts after it (Maud's last visit comes only once her years are released). One
+row is over today: Maud's years after both earlier visits were missed (the reason is beside it in the plan). The
+simulator's `--reach` prints the plan against what is built, per working (`sim.sizes`: how many built cases at each
+size, at the ceiling and over, and rows unbuilt; `sim.size`: each row, planned and built), a readout that never fails;
+a working whose cases bunch at the ceiling is raised in review.
+
+- **Rejected:** a list of exceptions over loose ceilings (#297's proposal). It records each extra as it arrives, which
+  is how a size creeps; the plan records the ramp before the cases.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
@@ -1201,6 +1246,25 @@ promised. It costs no hours and moves no trust, and it records `"declined"` as t
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
 does, so declining is how the player clears the wall of work they will not do.
 
+The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
+The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
+commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
+label for declining, at the counter and on a wall note, where "Hand over" is the lit choice and "Turn it down" quiet. On
+a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
+keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
+the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
+
+Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
+way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
+"Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
+advance button shows. Every option says what it does: when a visitor is owed a remedy, the API's `owing` names it, and
+the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
+not made yet, "Say the sleep tea is not ready". The wall note's "Hand over" stays a second way in. On the guided
+First's hand-over only the hand-over is offered (`leavable` false).
+A scene that offers a wait (`offered_wait`) is a decision too: the wait is the primary, dated from the offer's preview
+("Wait for the carter: Tuesday 3 February"), with "Let Wilf go" quiet beside it. Letting him go costs nothing: the wait
+stays in the calendar sheet until it is refused, and the wall's commissions keep their dates.
+
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
 could still be turned down, so it always comes once it has been. A line in it refers back to the refusal. The content
@@ -1243,7 +1307,9 @@ are gone, and the subjects freed earlier start settled and count as met. So each
 earlier ones did, and its hours are never authored: they are the fewest charms a winning plan takes off from the cord as
 it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
 cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
-leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable.
+leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable. A case whose
+visits all wait on an earlier releasing on the ring having been done is played only from starts after it, since it
+can meet no other.
 
 Only the visit's own charms are in play. The ring stays one object, drawn whole on every visit (owner, 2026-12-01, on
 Maud's). A charm on a cord may name the subject whose visit it belongs to (`of` in `unthreadings.json`); one without
@@ -1255,13 +1321,19 @@ are gone from the cord on every later visit, drawn as empty sockets. The solver 
 depend on an inert one, and the ceiling counts live charms. A missed visit's subject is freed by the next releasing,
 as before, so that releasing's live charms are every unfreed subject's it frees.
 
-Maud's cord marks no charm yet, because her four visits don't fit on nine places this way. Each releasing takes off at
-least one charm of its own, and at her last visit only Maud's own charms are left. A ring of three always has the free
-beside the name, so that visit needs four (name, hold, free, root): four names, three earlier removals and three more
-make ten. A searched ten-place cord passes every check from every start, with three live charms on each visit served
-in turn and four on the last. Two numbers remain the owner's: the releasing's `MAX_PLACES` of 9, which a tenth place
-needs, and the ceiling's count for a releasing after two missed visits, which frees three subjects at once and so
-can't have fewer than six live charms (three names, two holds, a free).
+Maud's cord has ten places, each charm marked as one visit's but the feather, which every visit needs. Each
+releasing takes off at least one charm of its own, and at her last visit only Maud's own charms are left; a ring of
+three always has the free beside the name, so that visit needs four (name, hold, free, root): four names, three
+earlier removals and three more make ten, so the releasing's `MAX_PLACES` is 10 (owner, 2026-12-01, once the ten-place
+ring was rendered at 360 and 390 wide and read: every socket distinct, live charms apart from dimmed and gone ones, tap
+targets at the 44 px minimum). Round the cord from the top: the feather, then each visit's hold and name in visit
+order (the doorstep stone and the taper, the wedding ring and the gate nail, the silver ring and the hand mirror, the
+porch lantern and the ribbon), then Maud's fen grass beside the feather. Served in turn, each visit takes off its own
+hold for an hour, with three live charms and four on the last. The guided First takes off the doorstep stone; the
+lead token has no place on this cord, since silencing the feather leaves her nights unheld at the start. After two
+missed visits her years' releasing frees three subjects at once with seven live charms (three names, three holds, the
+feather), and that count is forced: each of those visits needs a name and a charm of its own to take off. It is the
+one row of the unthreading size plan over its ceiling ("Each working's case sizes follow a written plan", above).
 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every

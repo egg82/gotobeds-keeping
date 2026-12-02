@@ -34,7 +34,7 @@ DROP = object()
     (("items",), [], "items", "too_few"),
     (("guide", "steps", 0, "act", "item"), "nope", "guide.steps[0].act.item", "unknown_id"),
     (("guide", "steps", 0, "lights", 0, "kind"), "charm", "guide.steps[0].lights[0].kind", "bad_value"),
-    (("guide", "walk"), [], "guide.walk", "too_few"),
+    (("guide", "done"), "", "guide.done", "bad_type"),
 ])
 def test_bad_data_is_refused_where_it_is(path: tuple[Any, ...], value: object, where: str, reason: str) -> None:
     data = first_data()

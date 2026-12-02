@@ -4,6 +4,8 @@ from collections.abc import Callable
 
 from fastapi.testclient import TestClient
 
+from tests.api.test_back_room_http import at_wat
+
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
 
@@ -39,10 +41,11 @@ def test_the_next_beat_trades_and_a_wait_over_the_story_is_refused(make_client: 
     assert (due.status_code, due.json()) == (422, {"error": "played_day_between"})
 
 
-def test_the_offer_at_the_counter_and_a_note_on_the_ledger_say_they_can_be_declined(make_client: Maker):
+def test_the_guided_first_hides_its_declines_but_the_engine_still_accepts_them_and_a_note_can_be_declined(make_client: Maker):
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
-    assert (state["counter"]["beat"], state["counter"]["declinable"]) == ("bryony_gran_tired", True)
+    assert (state["counter"]["beat"], state["counter"]["guided"]) == ("bryony_gran_tired", True)
+    assert (state["counter"]["declinable"], state["counter"]["deferrable"]) == (False, False)  # the guided First offers neither
     let_go = send(client, save_id, 0, "next", {}).json()["state"]
     [note] = let_go["ledger"]
     assert (note["visit"], note["declinable"]) == ("bryony_gran_tired", True)
@@ -52,3 +55,25 @@ def test_the_offer_at_the_counter_and_a_note_on_the_ledger_say_they_can_be_decli
     again = client.post(f"/api/saves/{save_id}/commands", headers=W,
                         json={"after": 2, "kind": "decline", "payload": {"visit": "bryony_gran_tired"}})
     assert (again.status_code, again.json()) == (422, {"error": "not_here"})
+
+
+def test_a_diagnosis_that_is_not_the_guided_first_offers_keeping_it_and_turning_it_down(make_client: Maker):
+    counter = at_wat(make_client).state()["counter"]
+    assert (counter["kind"], counter["guided"]) == ("diagnosis", False)
+    assert (counter["declinable"], counter["deferrable"]) == (True, True)
+
+
+def test_bryony_back_for_the_tea_is_owed_it_and_the_guided_hand_over_cannot_be_left(make_client: Maker):
+    client, save_id = start(make_client)
+    tea: dict[str, object] = {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+    assert send(client, save_id, 0, "serve", tea).status_code == 200
+    assert send(client, save_id, 1, "end_slot", {}).status_code == 200
+    label = client.get(f"/api/saves/{save_id}/state").json()["counter"]
+    assert (label["beat"], label["owing"]) == ("sleep_tea_label", None), "the scene before her is no one's debt"
+    assert send(client, save_id, 2, "next", {}).status_code == 200
+    unmade = client.get(f"/api/saves/{save_id}/state").json()["counter"]
+    assert (unmade["beat"], unmade["owing"]["handable"]) == ("bryony_back_for_tea", False)
+    assert send(client, save_id, 3, "make", {"recipe": "sleep_tea"}).status_code == 200
+    counter = client.get(f"/api/saves/{save_id}/state").json()["counter"]
+    assert counter["owing"] == {"visit": "bryony_gran_tired", "remedy": {"id": "sleep_tea", "name": "Sleep tea"}, "handable": True,
+                                "leavable": False}

@@ -1,8 +1,10 @@
 """Every case solves and has no shortcut: the content checks and the solver's verdict, reused, then each winning answer
-served through the engine's own `Diagnosis`; ring threading, releasing and forgetting cases through `threadings.py`,
-calling cases through `callings.py`."""
+served through the engine's own `Diagnosis`; ring threading, releasing and forgetting cases through `threadings.py`
+(a releasing as its ring first hangs, unless every visit owing it waits on an earlier releasing on the ring: the content
+check plays it from the starts after that one), calling cases through `callings.py`."""
 
 from gotobeds_app.content import Library, check_content
+from gotobeds_app.content.unthread_checks import meets, needs
 from gotobeds_app.engine import Refused
 from gotobeds_app.minigames.diagnosis import check_case, winners
 
@@ -29,7 +31,9 @@ def check_cases(library: Library) -> list[Violation]:
                 continue
             if outcome != case.remedy(answer.remedy).outcome:
                 found.append(Violation(CASE_SOLVES, f"{case_id}: the winning answer gives another outcome"))
-    releasing = {k: u.case for k, u in library.unthreadings.items()}
+    rings = {u.ring for u in library.unthreadings.values()}
+    owed = {k: n for r in rings for k, n in needs(library.content, {k: u for k, u in library.unthreadings.items() if u.ring == r}).items()}
+    releasing = {k: u.case for k, u in library.unthreadings.items() if meets(owed[k], ((), ()))}
     callings = {k: c.case for k, c in library.callings.items()}
     return (found + check_threadings(library.threadings) + check_unthreadings(releasing) + check_callings(callings)
             + check_forgettings(library.forgettings))

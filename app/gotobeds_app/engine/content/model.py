@@ -249,6 +249,8 @@ class Scene:
     step: str | None = None
     """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
     has one."""
+    repeatable: bool = False
+    """The scene may come to the counter more than once in a day; any other plays its lines once a day."""
 
 
 @dataclass(frozen=True)

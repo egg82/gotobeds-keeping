@@ -63,12 +63,13 @@ class BottleView(BaseModel):
     guide: list[BottleStepView]
     """The guide, in order; empty when the case has none. With no "seal" step it is a teach: once its layers are in,
     the player plays alone."""
-    walk: list[str]
+    done: str
+    """The line the guided First ends on; empty when not guided."""
 
 
 def bottle_view(table: BottleTable) -> BottleView:
     return BottleView(
-        id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, walk=list(table.walk),
+        id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, done=table.done,
         items=[BottleItemView(id=i.id, name=i.name, kind=i.kind, calls=list(i.calls), ingredient=i.ingredient, rule=i.rule)
                for i in table.items],
         subjects=[BottleSubjectView(id=s.id, name=s.name, living=s.living, fen=s.fen) for s in table.subjects],

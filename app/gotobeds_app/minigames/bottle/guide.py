@@ -7,9 +7,9 @@ The format, the optional `guide` of a case:
 {"steps": [{"act":    {"kind": "add", "item": item id} | {"kind": "seal"},
             "lights": [{"kind": "item" | "subject", "id": str}, ...],
             "do": str, "why": str}, ...],
- "walk":  [str, ...]}
+ "done":  str}
 ```
-At least one step and one walk line. A script that ends in a seal is a guided First; one with no seal is a teach: its
+At least one step and the closing line. A script that ends in a seal is a guided First; one with no seal is a teach: its
 layers are guided, then the guide steps back and the player plays alone (the sundew's first fen calling, design ruling
 on #99). Whether the script is sound for its case (every layer allowed by the rules, a seal only as the last step, and
 that seal calling) is `check_guide`; whether a teach's layers start some winning bottle is the solver's, and both run in
@@ -57,15 +57,12 @@ def _step(data: Any, w: str, items: list[str], subjects: list[str]) -> Step:
 
 def guide_from_data(data: Any, items: list[str], subjects: list[str]) -> Guide:
     """The `Guide` that `data` describes (paths under `guide`), or `CaseFormatError`."""
-    r = obj(data, "guide", ("steps", "walk"))
+    r = obj(data, "guide", ("steps", "done"))
     steps = rows(r["steps"], "guide.steps")
-    walk = rows(r["walk"], "guide.walk")
     if not steps:
         raise CaseFormatError("guide.steps", "too_few")
-    if not walk:
-        raise CaseFormatError("guide.walk", "too_few")
     return Guide(tuple(_step(s, f"guide.steps[{i}]", items, subjects) for i, s in enumerate(steps)),
-                 tuple(text(x, f"guide.walk[{i}]") for i, x in enumerate(walk)))
+                 text(r["done"], "guide.done"))
 
 
 def is_teach(guide: Guide) -> bool:

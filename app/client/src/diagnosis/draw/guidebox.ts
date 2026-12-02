@@ -1,4 +1,4 @@
-// The guide's words: the current step and how far along it is, or the closing walk-through with the way back.
+// The guide's words: the current step and how far along it is, or the one closing line with the way back.
 import { el } from '../../counter/dom';
 import type { Script } from '../guide/engine';
 import type { Ui } from './control';
@@ -19,14 +19,13 @@ export function drawStep(doc: Document, script: Script, ui: Ui): HTMLElement {
   return box;
 }
 
-/** After the commit: why it was solved that way, and the one control that goes back to the counter. */
-export function drawWalk(doc: Document, script: Script, back: () => void): HTMLElement {
+/** After the commit: the closing line, and the one control that goes back to the counter. */
+export function drawDone(doc: Document, script: Script, back: () => void): HTMLElement {
   const go = el(doc, 'button', 'obj target leave', 'Back to the counter');
   go.type = 'button';
   go.dataset['key'] = 'leave';
   go.addEventListener('click', back);
-  const lines = script.walk.map((words) => el(doc, 'li', '', words));
-  const box = el(doc, 'div', 'dx-guide walk', el(doc, 'ul', 'why', ...lines), go);
+  const box = el(doc, 'div', 'dx-guide done', el(doc, 'p', 'now', script.done), go);
   box.setAttribute('role', 'status');
   return box;
 }
