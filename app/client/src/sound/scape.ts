@@ -3,13 +3,14 @@
 // reads or sends game state, and nothing waits on it.
 import { currentPrefs, PREFS_EVENT, type Prefs } from '../shell/prefs';
 import type { Hearing, StateStack } from '../shell/stack';
-import { fetchBytes, Mixer, type FetchBytes } from './engine';
-import { crossing, levels, THRESHOLD, VOLUME_DB } from './mix';
+import { fetchBytes, Mixer, type FetchBytes, type Later } from './engine';
+import { crossing, FADE_S, fadeFor, levels, THRESHOLD, VOLUME_DB } from './mix';
 
 export interface SoundPorts {
   context(): AudioContext;
   fetcher: FetchBytes;
   prefs(): Prefs;
+  later?: Later;
 }
 
 const BROWSER: SoundPorts = { context: () => new AudioContext(), fetcher: fetchBytes, prefs: currentPrefs };
@@ -20,7 +21,7 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
   let hearing: Hearing = stack.hearing();
   let prefs = ports.prefs();
 
-  const apply = (): void => {
+  const apply = (fade = FADE_S): void => {
     if (ctx === null || mixer === null) return;
     if (prefs.sound === 'off' || doc.hidden) {
       void ctx.suspend();
@@ -28,14 +29,14 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
     }
     void ctx.resume();
     mixer.volume(VOLUME_DB[prefs.volume]);
-    mixer.set(levels(hearing));
+    mixer.set(levels(hearing), fade);
   };
 
   // Called inside a gesture's handler, the only place a browser lets an AudioContext start.
   const unlock = (): void => {
     if (mixer !== null || prefs.sound === 'off') return;
     ctx = ports.context();
-    mixer = new Mixer(ctx, ports.fetcher);
+    mixer = new Mixer(ctx, ports.fetcher, ports.later);
     apply();
   };
 
@@ -46,11 +47,13 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
     unlock(); // turning sound on in Settings is itself a gesture
     apply();
   });
-  doc.addEventListener('visibilitychange', apply);
+  // No prompt and no autoplay: sound is on by default and simply begins with the player's first tap or key.
+  doc.addEventListener('visibilitychange', () => apply());
   stack.onHearing((next) => {
     const shot = crossing(hearing.place, next.place);
+    const fade = fadeFor(hearing.place);
     hearing = next;
-    apply();
+    apply(fade);
     if (shot !== null && mixer !== null && prefs.sound === 'on') void mixer.play(shot, THRESHOLD.db);
   });
 }

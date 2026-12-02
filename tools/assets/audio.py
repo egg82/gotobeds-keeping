@@ -21,6 +21,7 @@ QUALITY = {"music": 5, "ambience": 6}
 PEAK_CEILING = -1.0
 RATE = 44100
 PAD_S = 0.25
+LAYOUT = {1: "mono", 2: "stereo"}
 
 
 class MeasureFailed(Exception):
@@ -78,7 +79,7 @@ def graph(clip: Clip, tail: str, wrap: int | None = None) -> str:
     if clip.fade_out > 0 and clip.dur is None:
         raise ValueError(f"clip {clip.id!r}: a fade out needs a duration")
     chains = [
-        f"[{k}:a]aformat=sample_rates={RATE}:channel_layouts=stereo,volume={_n(s.gain_db)}dB[s{k}]"
+        f"[{k}:a]aformat=sample_rates={RATE}:channel_layouts={LAYOUT[clip.channels]},volume={_n(s.gain_db)}dB[s{k}]"
         for k, s in enumerate(clip.stems)
     ]
     n = len(clip.stems)
@@ -136,7 +137,7 @@ def encode(clip: Clip, src: Source, gain_db: float, samples: int, path: Path) ->
     path.parent.mkdir(parents=True, exist_ok=True)
     cmd = [_ffmpeg(), "-hide_banner", "-nostats", "-loglevel", "error", "-y", *_inputs(clip, src), "-filter_complex",
            graph(clip, f"volume={_n(gain_db)}dB", None if clip.once else samples), "-map", "[out]", "-c:a", "libmp3lame",
-           "-q:a", str(QUALITY.get(clip.kind, 5)), "-ar", str(RATE), "-ac", "2", "-map_metadata", "-1", "-fflags",
+           "-q:a", str(QUALITY.get(clip.kind, 5)), "-ar", str(RATE), "-ac", str(clip.channels), "-map_metadata", "-1", "-fflags",
            "+bitexact", "-flags:a", "+bitexact", str(path)]
     subprocess.run(cmd, check=True)
 
@@ -151,6 +152,10 @@ class Cut:
     def loop(self) -> dict[str, float] | None:
         """Where the page loops this file, in seconds: past the padding, for the loop's exact length."""
         return None if self.clip.once else {"start_s": PAD_S, "length_s": self.measured.samples / RATE}
+
+    def decoded(self) -> dict[str, float | int]:
+        """What a page decodes: the file's length with its padding, and its channels (its memory is their product)."""
+        return {"seconds": round(self.measured.samples / RATE + (0 if self.clip.once else 2 * PAD_S), 4), "channels": self.clip.channels}
 
 
 def cut_all(clips: list[Clip], src: Source, render_dir: Path) -> list[Cut]:

@@ -100,7 +100,7 @@ def test_a_cut_is_levelled_looped_and_listed(tmp_path: Path) -> None:
     clips = [
         Clip("bed", "ambience", (Stem("full.wav"),), -23.0, start=0.2, dur=1.0, loop_xfade=0.3),
         Clip("thin", "ambience", (Stem("half.wav"),), -23.0, level_as="bed"),
-        Clip("once", "ambience", (Stem("half.wav"),), -23.0, dur=1.0, fade_out=0.5, once=True),
+        Clip("once", "ambience", (Stem("half.wav"),), -23.0, dur=1.0, fade_out=0.5, once=True, channels=1),
     ]
     cut.run(packs, out, cuts=[], clips=clips)
     bed, thin, once = out / "ambience/bed.mp3", out / "ambience/thin.mp3", out / "ambience/once.mp3"
@@ -111,6 +111,8 @@ def test_a_cut_is_levelled_looped_and_listed(tmp_path: Path) -> None:
     assert files["ambience/bed.mp3"]["loop"] == {"start_s": audio.PAD_S, "length_s": 1.0}, "a loop is as long as its window"
     assert files["ambience/thin.mp3"]["loop"] == {"start_s": audio.PAD_S, "length_s": 1.5}
     assert "loop" not in files["ambience/once.mp3"] and abs(seconds(once) - 1.0) < 0.06, "a one-shot is not padded"
+    assert files["ambience/once.mp3"]["channels"] == 1 and files["ambience/once.mp3"]["seconds"] == 1.0
+    assert files["ambience/bed.mp3"]["channels"] == 2 and files["ambience/bed.mp3"]["seconds"] == 1.0 + 2 * audio.PAD_S
     assert abs(seconds(bed) - (1.0 + 2 * audio.PAD_S)) < 0.06, "a loop carries its padding on both sides"
     s, pad, n = pcm(bed), round(audio.PAD_S * 44100), 44100
     assert similar(s[:pad], s[n:n + pad]) > 0.9, "the padding before is the loop's own end"
@@ -133,3 +135,11 @@ def test_the_page_asks_for_exactly_the_sounds_the_spec_cuts() -> None:
     cut_ids = {f"{c.kind}/{c.id}" for c in all_clips()}
     assert asked, "mix.ts names no sound: the pattern no longer matches it"
     assert asked == cut_ids
+
+
+def test_the_spec_keeps_beds_mono_and_the_two_music_mixes_on_one_window() -> None:
+    clips = {c.id: c for c in all_clips()}
+    assert all(c.channels == 1 for c in clips.values() if c.kind == "ambience"), "a bed or the gust in stereo doubles its memory"
+    shop, back = clips["shop"], clips["back_room"]
+    assert (shop.start, shop.dur, shop.loop_xfade) == (back.start, back.dur, back.loop_xfade), "the mixes must stay in step"
+    assert shop.dur is not None and shop.dur <= 60.0, "a music loop is a phrase of 60 s or less"

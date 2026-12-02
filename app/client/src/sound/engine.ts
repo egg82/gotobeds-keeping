@@ -49,16 +49,22 @@ function ramp(param: AudioParam, value: number, now: number, seconds: number, fr
   param.linearRampToValueAtTime(value, now + seconds);
 }
 
+/** Runs `fn` after `seconds`; a port so a test can run it at once. */
+export type Later = (fn: () => void, seconds: number) => void;
+
+const LATER: Later = (fn, seconds) => { setTimeout(fn, seconds * 1000); };
+
 export class Mixer {
   private readonly master: GainNode;
   private readonly epoch: number;
   private readonly gains = new Map<Loop, GainNode>();
   private readonly targets = new Map<Loop, number>();
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
-  private readonly started = new Set<Loop>();
+  private readonly playing = new Map<Loop, AudioBufferSourceNode>();
+  private readonly starting = new Set<Loop>();
   private readonly points: Promise<LoopPoints>;
 
-  constructor(private readonly ctx: AudioContext, private readonly fetcher: FetchBytes = fetchBytes) {
+  constructor(private readonly ctx: AudioContext, private readonly fetcher: FetchBytes = fetchBytes, private readonly later: Later = LATER) {
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
     this.epoch = ctx.currentTime;
@@ -81,23 +87,30 @@ export class Mixer {
     ramp(this.master.gain, gainOf(db), this.ctx.currentTime, 0.2);
   }
 
-  /** Fades every loop to its level (null is silent); a loop heard for the first time is fetched and started. */
-  set(levels: Record<Loop, number | null>): void {
+  /** The loops decoded or being decoded now: only the current place's, plus any still fading out of the last one. */
+  held(): Loop[] {
+    return LOOPS.filter((l) => this.buffers.has(l));
+  }
+
+  /** Fades each loop whose level changed over `fade` seconds (null is silent). A loop heard for the first time is
+   * fetched and started; one gone silent is stopped and its buffer dropped once its fade is over, so a phone holds
+   * only the place it is in. */
+  set(levels: Record<Loop, number | null>, fade = FADE_S): void {
     const now = this.ctx.currentTime;
     for (const loop of LOOPS) {
       const value = gainOf(levels[loop]);
+      if (this.targets.get(loop) === value) continue; // already heading there: leave its fade alone
       this.targets.set(loop, value);
-      ramp(this.gains.get(loop)!.gain, value, now, FADE_S);
-      if (value > 0 && !this.started.has(loop)) {
-        this.started.add(loop);
-        void this.start(loop);
-      }
+      ramp(this.gains.get(loop)!.gain, value, now, fade);
+      if (value > 0 && !this.playing.has(loop) && !this.starting.has(loop)) void this.start(loop);
+      if (value === 0) this.later(() => { if (this.targets.get(loop) === 0) this.drop(loop); }, fade);
     }
   }
 
-  /** Plays a sound once over whatever is playing. */
+  /** Plays a sound once over whatever is playing, decoded for the occasion and dropped when it ends. */
   async play(sound: OneShot, db: number): Promise<void> {
     const buffer = await this.load(sound);
+    this.buffers.delete(sound);
     if (buffer === null) return;
     const gain = this.ctx.createGain();
     gain.gain.value = gainOf(db);
@@ -105,23 +118,40 @@ export class Mixer {
     const source = this.ctx.createBufferSource();
     source.buffer = buffer;
     source.connect(gain);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
     source.start();
   }
 
+  private drop(loop: Loop): void {
+    const source = this.playing.get(loop);
+    if (source !== undefined) {
+      source.stop();
+      source.disconnect();
+      this.playing.delete(loop);
+    }
+    this.buffers.delete(loop);
+  }
+
   private async start(loop: Loop): Promise<void> {
+    this.starting.add(loop);
     const [buffer, points] = await Promise.all([this.load(loop), this.points]);
-    if (buffer === null) return;
+    this.starting.delete(loop);
+    const target = this.targets.get(loop) ?? 0;
+    if (buffer === null || target === 0) { // missing, or left before it arrived
+      if (buffer !== null) this.buffers.delete(loop);
+      return;
+    }
     const region = points.get(`${loop}.mp3`) ?? { start: 0, length: buffer.duration };
-    const gain = this.gains.get(loop)!;
     const now = this.ctx.currentTime;
-    ramp(gain.gain, this.targets.get(loop) ?? 0, now, FADE_S, 0); // it arrived late: fade in from silence, never jump
+    ramp(this.gains.get(loop)!.gain, target, now, FADE_S, 0); // it arrived late: fade in from silence, never jump
     const source = this.ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
     source.loopStart = region.start;
     source.loopEnd = region.start + region.length;
-    source.connect(gain);
+    source.connect(this.gains.get(loop)!);
     source.start(now, region.start + offsetFor(now, this.epoch, region.length));
+    this.playing.set(loop, source);
   }
 
   private load(id: string): Promise<AudioBuffer | null> {

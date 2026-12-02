@@ -49,8 +49,10 @@ def run(src_root: Path, out: Path, cuts: list[Cut] | None = None, clips: list[Cl
             shutil.move(made.path, path)
             written.append(path)
             loop = made.loop()
+            entry: dict[str, object] = {**made.decoded()}
             if loop is not None:
-                extra[path] = {"loop": loop}
+                entry["loop"] = loop
+            extra[path] = entry
             m = made.measured
             print(f"tool=assets event=sound id={made.clip.kind}/{made.clip.id} lufs_in={m.lufs} peak_in={m.peak} samples={m.samples} gain_db={made.gain_db}")
     result = manifest.write(out, written, src.digest(), extra)

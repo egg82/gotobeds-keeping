@@ -10,8 +10,9 @@ export type OneShot = 'ambience/gust';
 /** `sky` stands for the bed the day's weather picks (SKY). A loop a place leaves out is silent there. */
 type Level = Partial<Record<Loop | 'sky', number>>;
 
+/** Both music roles are cut to one loudness, so the causeway's -8 plays it well under the shop's music. */
 export const PLACES: Record<Place, Level> = {
-  outside: { 'music/outside': -2 },
+  outside: { 'music/outside': -8 },
   shop: { 'music/shop': 0, sky: -4, 'ambience/clock': -14 },
   back: { 'music/back_room': 0, sky: -18, 'ambience/clock': -2 },
 };
@@ -28,6 +29,13 @@ export const VOLUME_DB = { quiet: -14, medium: -7, loud: 0 } as const;
 
 /** Seconds a change of place takes to fade across. */
 export const FADE_S = 1.5;
+
+/** A place left faster than FADE_S: the causeway's tune is gone by the time the counter draws, never under the shop's. */
+export const LEAVE_S: Partial<Record<Place, number>> = { outside: 0.4 };
+
+export function fadeFor(from: Place | null): number {
+  return (from === null ? undefined : LEAVE_S[from]) ?? FADE_S;
+}
 
 export const LOOPS: readonly Loop[] = ['music/shop', 'music/back_room', 'music/outside', 'ambience/rain', 'ambience/wind', 'ambience/clock'];
 
