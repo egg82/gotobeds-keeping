@@ -259,6 +259,10 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
   where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
   committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
+- **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
+  "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
+  twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
+  same remedy (`sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
@@ -271,12 +275,14 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
 - **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
-  (`sim/collected.py`), and the floor reads out how many of its runs met two promises owing one remedy at once.
+  (`sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
+  failure, above).
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it.
 
 - **Rejected:** a Hand over button (no choice behind it).
+- **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
 - **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
 - **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
 - **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).

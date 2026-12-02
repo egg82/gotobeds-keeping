@@ -29,7 +29,7 @@ from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece
 from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..run import Failure, Run, play
-from ..violation import ROUTE_FLOOR, Violation
+from ..violation import ROUTE_FLOOR, SQUEEZE_UNRULED, Violation
 from .placed import LET_GO, placed_days
 from .routes import Route, bad_aims, load_routes, missing, route_player
 
@@ -69,12 +69,17 @@ class Checked:
     held line no longer checked."""
     runs: int
     squeezed: int = 0
-    """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`): the
-    squeeze a set-aside settles. A readout, never a failure."""
+    """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`). Any is a
+    failure: a set-aside unit stays with its promise, and moving one between promises is rejected only while no content
+    owes one remedy twice at once (docs/decisions.md, "A promised remedy is set aside, and collected")."""
 
     @property
     def failures(self) -> tuple[Failure, ...]:
-        return self.broken + tuple(x for f in self.floors for x in f.failures)
+        squeeze = () if not self.squeezed else (Failure(0, "floor", Violation(SQUEEZE_UNRULED, (
+            f"{self.squeezed} of {self.runs} floor runs had two promises owing one remedy at once; a set-aside unit stays "
+            "with its promise only while no content does this, so content that makes the squeeze brings a rule for "
+            "moving a set-aside unit (docs/decisions.md, \"A promised remedy is set aside, and collected\")")), ()),)
+        return self.broken + tuple(x for f in self.floors for x in f.failures) + squeeze
 
 
 def _failure(detail: str) -> Failure:

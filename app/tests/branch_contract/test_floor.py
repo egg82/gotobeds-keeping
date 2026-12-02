@@ -9,11 +9,15 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, State, World, standing, visit_from_data
+from gotobeds_app.engine import (
+    SLOT_HOURS, ContentFormatError, Next, Open, Slot, State, World, standing, visit_from_data,
+)
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.branches import floor
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
+from gotobeds_app.sim.readout import Readout
+from gotobeds_app.sim.violation import SQUEEZE_UNRULED
 
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
 WAT_WAY_DAY = 152
@@ -133,3 +137,27 @@ def test_fixed_by_date_parses_on_a_diagnosis_or_ask_visit(visit: str):
 def test_fixed_by_date_is_refused_on_a_trade():
     with pytest.raises(ContentFormatError):
         visit_from_data({**_raw("bryony_reed_cuts"), "fixed_by_date": True})
+
+
+def _squeezed() -> Readout:
+    """A readout that saw two promises owing sleep tea at once with nothing set aside: Lettice's and a planted second."""
+    w = shipped().world()
+    before = State(seed=1, day=30, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0)
+    two = (Open("lettice_son_walks", 35, "sleep_tea", "boy_sleep_tea"), Open("jory_knocks", 35, "sleep_tea", "jory_sleeps"))
+    readout = Readout()
+    readout.record(before, replace(before, ledger=two), w, Next())
+    assert readout.contested == 1
+    return readout
+
+
+def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_rule(monkeypatch: pytest.MonkeyPatch):
+    w = shipped().world()
+    route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
+    clean = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
+    assert clean.squeezed == 0 and not any(f.violation.invariant == SQUEEZE_UNRULED for f in clean.failures)
+    real, squeezed = floor.play, _squeezed()
+    monkeypatch.setattr(floor, "play", lambda *a, **k: replace(real(*a, **k), readout=squeezed))
+    planted = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
+    [squeeze] = [f.violation.detail for f in planted.failures if f.violation.invariant == SQUEEZE_UNRULED]
+    assert planted.squeezed == planted.runs > 0 and squeeze.startswith(f"{planted.runs} of {planted.runs} floor runs")
+    assert "A promised remedy is set aside, and collected" in squeeze

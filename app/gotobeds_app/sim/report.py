@@ -99,8 +99,8 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:
-    """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for; a
-    readout, never a failure. With none, it says the content made no such squeeze in these runs rather than faking one."""
+    """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for. Any
+    is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
     note = {} if squeezed else {"note": "no run had two promises owing one remedy at once"}
     logs.info(LOG, "sim.squeeze", runs=runs, squeezed=squeezed, **note)
 
