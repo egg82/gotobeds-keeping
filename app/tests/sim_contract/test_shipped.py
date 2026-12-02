@@ -4,14 +4,15 @@ from functools import partial
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Reached, World, keepings_paid, new_game, walk_day, when_of
+from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names, names
-from gotobeds_app.sim.branches.steer import once_per_state, steered
+from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
+from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim import Failure, Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
@@ -20,6 +21,13 @@ from tests.sim_contract.lib import library
 
 SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
+GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
+"""Day 22's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
+pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
+
+
+def _playing(seed: int, player: str, asked_by: str):
+    return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], GRAN_ASKED_BY[asked_by]))
 """The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 
 
@@ -67,13 +75,13 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
-    told = play(library(), 3, "diligent", MAY_FAIR_ENDS)
+    told = _playing(3, "diligent", "bryony_asked")
     assert told.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
 
 
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
-    renewed = play(library(), 1, "obliging", MAY_FAIR_ENDS)
+    renewed = _playing(1, "obliging", "you_asked")
     assert renewed.failures == ()
     assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's, and all three of Mother Sedge's renewed
 
@@ -89,11 +97,23 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
+@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
 @pytest.mark.parametrize("player", ["diligent", "obliging"])
-def test_gran_is_kept_whoever_asked(player: str):
-    run = play(library(), 1, player, MAY_FAIR_ENDS, checked=False)
+def test_gran_is_kept_whoever_asked(player: str, asked_by: str):
+    run = _playing(1, player, asked_by)
     assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
     assert [ring for ring, _ in run.state.asked].count("gran") == 1
+
+
+@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
+def test_a_pinned_pick_is_taken_on_every_seed_and_leaves_the_rest_of_the_run_alone(asked_by: str):
+    """Seeds 1 to 5 of the diligent player pick both ways unpinned; pinned, each takes the aimed one, and only the pick
+    differs from the seed's own run."""
+    for seed in range(1, 6):
+        own = play(library(), seed, "diligent", 23, checked=False)
+        pinned_run = play(library(), seed, "diligent", 23, using=pinned(PLAYERS["diligent"], GRAN_ASKED_BY[asked_by]), checked=False)
+        assert [c.pick for c in pinned_run.log if isinstance(c, Choose)] == [asked_by]
+        assert [c for c in own.log if not isinstance(c, Choose)] == [c for c in pinned_run.log if not isinstance(c, Choose)]
 
 
 def test_a_seed_plays_the_same_every_time():

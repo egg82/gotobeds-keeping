@@ -10,7 +10,9 @@ from gotobeds_app.engine import (
 from gotobeds_app.engine.content import When
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.sim import play
+from gotobeds_app.sim.branches.steer import pinned
 from gotobeds_app.sim.main import target_day
+from gotobeds_app.sim.players import PLAYERS
 from tests.sim_contract.lib import library
 from tests.trust_contract.build import data, with_trust
 from tests.trust_contract.build import world as trust_world
@@ -94,7 +96,7 @@ def test_letting_her_ask_for_gran_closes_it_however_close_she_is() -> None:
 
 def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
     lib = library()
-    run = play(lib, 1, "diligent", target_day(lib), checked=False)
+    run = play(lib, 1, "diligent", target_day(lib), using=pinned(PLAYERS["diligent"], (("bryony_keep_gran", "you_asked"),)), checked=False)
     w = lib.world()
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
