@@ -28,6 +28,7 @@ ENDING_RULE = "ending_rule"
 ENDING_FROZEN = "ending_frozen"
 ROUTE_FLOOR = "route_floor"
 SHOP_REACHED = "shop_reached"
+YEARS_AFTER_SHOWN = "years_after_shown"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

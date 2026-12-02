@@ -10,7 +10,7 @@ import pytest
 from gotobeds_app.content import check_grimoire
 from gotobeds_app.content.forgettings import HearthForgetting
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, Burn, Refused, Serve, State, World, apply, content_from_data, forget_work, from_wire, list_names,
+    NIGHT_WORK_HOURS, Burn, Hung, Refused, Serve, State, World, apply, content_from_data, forget_work, from_wire, list_names,
     memories_at_stake, memories_spent, new_game, to_wire, trust,
 )
 from tests.back_room_contract.build import Case
@@ -135,6 +135,18 @@ def test_burning_needs_an_owed_forgetting_and_the_night() -> None:
     assert refusal(owed(w), Burn("v_reg", *GUIDED), w) == "no_forgetting"
     day = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w)
     assert refusal(day, Burn("v_pat", *GUIDED), w) == "not_night"
+
+
+def test_a_forgetting_whose_reply_lets_go_ends_the_keeping_its_asker_alone_holds() -> None:
+    data = _content()
+    data["rings"] = [{"id": "r", "name": "R", "villager": "pat", "calling_back": True, "holders": ["pat"], "source": "draft"}]
+    data["visits"][0]["on_outcome"]["o_renew"]["lets_go"] = "r"
+    w = World(calendar(), content_from_data(data), {"case": Case()},
+              forgettings={"first": HearthForgetting(first()), "bundle": HearthForgetting(bundle())})
+    night = replace(owed(w), wall=(Hung("r", None, ("pat",)),))
+    after = apply(night, Burn("v_pat", *GUIDED), w)
+    assert after.wall == () and after.released == (("r", "let_go"),)
+    assert after.results[-1] == ("v_pat", "door_forgotten")
 
 
 def test_a_forgetting_writes_no_name_on_ebbas_list() -> None:

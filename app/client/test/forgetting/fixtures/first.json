@@ -9,7 +9,7 @@
    "catches_from": null,
    "passes_to": null,
    "rule": "r",
-   "x": 18.0,
+   "x": 14.0,
    "y": 4.0
   },
   {
@@ -31,7 +31,7 @@
    "catches_from": "door",
    "passes_to": null,
    "rule": "r",
-   "x": 82.0,
+   "x": 86.0,
    "y": 4.0
   }
  ],

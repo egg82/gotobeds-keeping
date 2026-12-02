@@ -197,8 +197,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      calling case or owing one with no due day.
   12. Forgetting cases (`forgettings/`, read from `workings/forgettings.json` when present): a case the solver fails, a case
      whose thread crosses a card at the phone's or desktop's width (`thread_crosses_card`), a reply
-     naming an unknown forgetting case or owing one with no due day; and (`grimoire_checks.py`) `forgetting_lets_go` at
-     `grimoire.entries[i].learned.is[j]` for a list entry keyed on a forgetting's outcome.
+     naming an unknown forgetting case or owing one with no due day; (`forgettings/afford.py`) `unaffordable` at
+     `visits[i].on_outcome.<k>.forgets` for a case whose cheapest burn is more memories than the recipes offered by its
+     visit's day, unless held in `afford_held.json`, and `held_affordable` there for a held one now in reach; and
+     (`grimoire_checks.py`) `forgetting_lets_go` at `grimoire.entries[i].learned.is[j]` for a list entry keyed on a
+     forgetting's outcome.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

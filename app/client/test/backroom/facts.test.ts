@@ -2,7 +2,7 @@
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CallWorkView, CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, callFacts, markText, ringFacts } from '../../src/backroom/facts';
+import { backRoomFrom, callFacts, markText, ringFacts, yearsAfterText } from '../../src/backroom/facts';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
 import tied from './fixtures/thread_tied.json';
@@ -17,7 +17,8 @@ assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false
   renew: null }]);
 assert.deepEqual(room.work, [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', guided: true,
-  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk', years: 3,
+  title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
+    + 'After this, 3 years spent. There is room for 6 more workings before the one that takes your last years.', years: 3,
   workable: true,
 }]);
 assert.equal(room.years, '0 years spent');
@@ -34,9 +35,16 @@ const [work] = before.night_work;
 assert.ok(work !== undefined && work.years === before.costs.next_keeping_years && work.hours === before.hours_left);
 
 // The working that brings the years to the limit says so on its price, from the API's `takes_last_years`.
-const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true } });
+const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true, room_after_next: null } });
 assert.equal(walks.work[0]?.price, 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · '
   + 'This working takes your last years. At dawn you walk into the marsh.');
+
+// Every other one says the years spent once it is paid, and how many more fit before the one that takes the last
+// years, from the API's `years_after_next` and `room_after_next`; the one that takes them says only that.
+const near = (years: number, left: number | null) => yearsAfterText({ ...before.costs, years_after_next: years, room_after_next: left });
+assert.equal(near(42, 0), 'After this, 42 years spent. The next working takes your last years.');
+assert.equal(near(33, 1), 'After this, 33 years spent. There is room for one more working before the one that takes your last years.');
+assert.equal(near(52, null), null);
 
 // Tied: the work leaves the table, the years are paid, and the ring still hangs tight (renewed early, it changes nothing).
 const done = backRoomFrom(after);
@@ -53,7 +61,8 @@ assert.deepEqual(slack, {
   ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
     tie: { kind: 'renew', ring: 'kit' }, threading: 'kit_keeping', title: "Kit's keeping", who: 'Wat Fenner',
-    due: 'Gives way after Friday 2 October', price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk', workable: true, guided: true,
+    due: 'Gives way after Friday 2 October',
+    price: 'Takes 6 hours · costs 3 years · The water mark sticks at the next chalk · After this, 3 years spent. There is room for 6 more workings before the one that takes your last years.', workable: true, guided: true,
   },
 });
 const [slackRing] = slackState.wall;

@@ -74,7 +74,8 @@ visit:      {"id", "villager", "kind", "source", ...}
                                     forgetting at night, when `line` is said; promised: said at that serve; asker:
                                     who asked outright for that keeping, "shop" being the shopkeeper themself;
                                     lets_go: the visit's villager lets go of that keeping when the visit concludes
-                                    (at the hand-over, beside hands_over; never beside night work);
+                                    (at the hand-over, beside hands_over, or as a forgetting burns, beside forgets; never beside other night
+                                    work);
                                     credits: the patron whose trust the work moves when it concludes, in place of
                                     the visit's villager; trust: what the reply earns that patron, in place of the 2
                                     a real problem is worth (`standing/patrons.py`, `worth`);

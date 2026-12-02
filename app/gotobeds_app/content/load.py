@@ -19,7 +19,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
-from .forgettings import HearthForgetting, check_forgettings, forgettings_from_data
+from .forgettings import HearthForgetting, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .threadings import check_rings, check_threadings, threadings_from_data
@@ -97,6 +97,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_book(content, cal)
                 + check_callings(content, callings) + check_forgettings(content, forgettings)
+                + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)

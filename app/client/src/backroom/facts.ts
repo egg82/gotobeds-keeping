@@ -64,6 +64,17 @@ export function lastYearsText(costs: CostsView): string | null {
   return costs.takes_last_years ? 'This working takes your last years. At dawn you walk into the marsh.' : null;
 }
 
+/** Said on the price of every other keeping, renewal or calling back: the years spent once it is paid and how many
+ * more fit before the one that takes the last years, from the API's `years_after_next` and `room_after_next`. */
+export function yearsAfterText(costs: CostsView): string | null {
+  const room = costs.room_after_next;
+  if (room === null) return null;
+  const after = `After this, ${plural(costs.years_after_next, 'year')} spent.`;
+  if (room === 0) return `${after} The next working takes your last years.`;
+  const more = room === 1 ? 'one more working' : `${room} more workings`;
+  return `${after} There is room for ${more} before the one that takes your last years.`;
+}
+
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
   const renewal = ring.renewal;
   if (renewal === null || ring.holds_through === null) return null;
@@ -74,7 +85,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
     price: priced([takesText(renewal.hours), `costs ${plural(renewal.years, 'year')}`, markText(renewal.sticks_mark, false),
-      lastYearsText(costs)]),
+      yearsAfterText(costs), lastYearsText(costs)]),
     workable: renewal.workable,
     guided: costs.years_spent === 0,
   };
@@ -122,7 +133,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
     price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
-      lastYearsText(costs)]),
+      yearsAfterText(costs), lastYearsText(costs)]),
     years: work.years,
     workable: work.workable,
   };
@@ -167,7 +178,7 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     who: work.villager.name,
     due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? untilNightText(work.stays_until) : '',
     price: priced([takesText(work.hours), `costs ${plural(work.years, 'year')}`, markText(work.sticks_mark, false),
-      lastYearsText(costs)]),
+      yearsAfterText(costs), lastYearsText(costs)]),
     years: `Sealing it costs ${plural(work.years, 'year')}.`,
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
     workable: work.workable,

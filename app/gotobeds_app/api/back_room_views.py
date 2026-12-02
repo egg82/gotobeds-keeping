@@ -125,6 +125,11 @@ class CostsView(BaseModel):
     takes_last_years: bool
     """The next keeping, renewal or calling back brings the years spent to the limit: its price says that the shopkeeper
     walks into the marsh at dawn, the ending that follows."""
+    years_after_next: int
+    """The years spent once the next keeping, renewal or calling back is paid: exactly what paying it leaves."""
+    room_after_next: int | None
+    """How many more of them, at the prices that follow, still leave the years spent under the limit once the next is
+    paid; the one after those takes the last years. None when the next one does (`takes_last_years`)."""
     mornings_slept: int
     """Mornings slept through, paid for releasings and staying up."""
     sleep_band: int
@@ -198,6 +203,7 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
     next_memory = None if recipe is None else next(r.name for r in world.content.remedies if r.id == recipe.makes)
     return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
                      years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state),
+                     years_after_next=engine.years_after_next(state), room_after_next=engine.room_after_next(state),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
                      next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world))
