@@ -1,6 +1,9 @@
 """The ledger of open commissions in the state: who and by when, with dates the way the calendar gives them."""
 import json
 
+from gotobeds_app import engine
+from tests.api.seeded import seed
+from tests.api.test_make_http import Save
 from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
@@ -46,8 +49,10 @@ def test_ending_the_slot_lets_the_beats_go_the_same_way_as_next(make_client: Mak
 def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_due_day(make_client: Maker):
     play = start(make_client)
     play.send("next")
-    while play.state().json()["day"] < 13:
-        play.send("end_slot")
+    save = Save.of(play.client, play.save_id)
+    save.log = play.log
+    seed(save, lambda s: engine.EndSlot() if s.day < 13 else None)
+    play.log = save.log
     state = play.state().json()
     assert [entry["visit"] for entry in state["ledger"]] == [CASE, WAT]  # Wat was let go on day 10, due the same day
     assert state["counter"] is None
@@ -58,8 +63,10 @@ def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_
 def test_a_commission_past_its_due_day_leaves_the_ledger_and_cannot_be_served(make_client: Maker):
     play = start(make_client)
     play.send("next")
-    while play.state().json()["day"] < 14:
-        play.send("end_slot")
+    save = Save.of(play.client, play.save_id)
+    save.log = play.log
+    seed(save, lambda s: engine.EndSlot() if s.day < 14 else None)
+    play.log = save.log
     assert play.state().json()["ledger"] == []
     late = play.send("serve", SERVE)
     assert (late.status_code, late.json()) == (422, {"error": "not_here"})
@@ -70,7 +77,7 @@ def test_serving_from_the_ledger_closes_it_and_leaves_the_counter_alone(make_cli
     play.send("next")
     served = play.send("serve", SERVE).json()
     assert served["state"]["ledger"] == []
-    assert served["state"]["counter"] is None
+    assert served["state"]["counter"]["beat"] == "sleep_tea_label"
     assert play.state().json()["ledger"] == []
 
 
@@ -89,4 +96,4 @@ def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make
     state = result["state"]
     assert (state["day"], state["weekday"], state["counter"]["beat"]) == (2, "tuesday", "josiah_cart")
     assert [entry["visit"] for entry in state["ledger"]] == [CASE]
-    assert (result["said"], result["meets"]) == ([], None)
+    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left"], None)

@@ -5,7 +5,8 @@ one counter remedy.
 `Make(recipe)` refusals, checked in this order (a refusal changes nothing):
 
 - `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
-  `known_slot` onward (later slots that day, and every later day).
+  `known_slot` onward (later slots that day, and every later day), or from the moment a scene whose `guides_make` names
+  it is at the counter (Ebba's label teaches the sleep tea straight after Bryony's visit), and after it is seen.
 - `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
 - `book_away`: the Assessor has Ebba's recipe book (`marsh/assessor.py`, `book_back`) and the recipe is not known by
   heart (`by_heart`: made until its hours reached the last entry of its list).
@@ -24,6 +25,7 @@ the first-make hours, since forgetting reset the count. Whether it is stopped ke
 from dataclasses import replace
 
 from .commands import Make
+from .counter.visits import counter
 from .content import Recipe
 from .day import ORDER, Slot
 from .errors import Refused
@@ -38,13 +40,16 @@ from .endings.after import frozen
 COUNTER_SLOTS = (Slot.MORNING, Slot.AFTERNOON)
 
 
-def _known(state: State, recipe: Recipe) -> bool:
-    return (state.day, ORDER.index(state.slot)) >= (recipe.known_day, ORDER.index(recipe.known_slot))
+def _known(state: State, world: World, recipe: Recipe) -> bool:
+    if (state.day, ORDER.index(state.slot)) >= (recipe.known_day, ORDER.index(recipe.known_slot)):
+        return True
+    guides = {s.id for s in world.content.scenes if s.guides_make == recipe.id}
+    return counter(state, world) in guides or any(b in guides and r == "seen" for b, r in state.results)
 
 
 def known_recipes(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes the shopkeeper knows at `state`'s day and slot, in data order, makeable now or not."""
-    return tuple(r for r in world.content.recipes if _known(state, r))
+    return tuple(r for r in world.content.recipes if _known(state, world, r))
 
 
 def hours_now(state: State, recipe: Recipe) -> int:
@@ -69,7 +74,7 @@ def stopped(world: World, recipe: Recipe) -> bool:
 
 def make(state: State, world: World, command: Make) -> State:
     recipe = next((r for r in world.content.recipes if r.id == command.recipe), None)
-    if recipe is None or not _known(state, recipe):
+    if recipe is None or not _known(state, world, recipe):
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")

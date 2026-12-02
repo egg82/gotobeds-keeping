@@ -155,9 +155,10 @@ def stood(world: World, run: Run, beat: str, at: Callable[[State], str]) -> tupl
 
 
 def check_branches(library: Library, only: frozenset[str] | None = None,
-                   states: frozenset[str] | None = None, jobs: int = 1) -> tuple[Branch, ...]:
+                   states: frozenset[str] | None = None, jobs: int = 1, checked: bool = True) -> tuple[Branch, ...]:
     """One steered run per gated beat and state (or band) its `when` names; `only` limits it to those beats, `states`
-    to those states. The runs are played across `jobs` processes (`pool.py`)."""
+    to those states. The runs are played across `jobs` processes (`pool.py`); `checked=False` leaves the invariants
+    of each to the sweep (`play`), and a branch still fails when its beat does not come."""
     world = library.world()
     steers: list[Steer] = []
     judges: list[Callable[[Run], Branch]] = []
@@ -185,7 +186,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 body = tuple(a for a in _together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
                 steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
-    return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs), strict=True))
+    return tuple(judge(run) for judge, run in zip(judges, play_steered(library, steers, jobs, checked), strict=True))
 
 
 def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Branch]:

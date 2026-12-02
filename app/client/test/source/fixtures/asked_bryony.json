@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 35,
+  "save_id": 215,
   "commands": 14,
   "day": 4,
   "month": 2,
@@ -162,7 +162,9 @@
    "terms": null,
    "sealed_until": null,
    "declinable": true,
-   "blank_list": null
+   "deferrable": true,
+   "blank_list": null,
+   "owing": null
   },
   "ledger": [],
   "stock": [
@@ -289,7 +291,7 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "trust": 2
+    "trust": 4
    },
    {
     "patron": {

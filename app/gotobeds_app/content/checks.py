@@ -8,6 +8,7 @@ from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
+from .exits.checks import check_exits
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
@@ -40,8 +41,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
                     if r.hands_over is not None and r.hands_over not in remedies)
-        yield from (Problem(f"{w}.on_outcome.{k}.promised", "unknown_id") for k, r in v.on_outcome.items()
-                    if r.promised is not None and r.promised not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.promised[{j}]", "unknown_id") for k, r in v.on_outcome.items()
+                    for j, x in enumerate(r.promised) if x not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
@@ -93,7 +94,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     heard: set[str] = set()
     request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in v.request}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
-    speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
+    speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
@@ -103,6 +104,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     vignettes = content.idle.vignettes if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
+    speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -160,7 +162,7 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
                 if owed is not None and v.due_in_days is None:
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
-            if r.promised is not None and not r.owes_work:
+            if r.promised and not r.owes_work:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
             if (r.works is None) != (r.asker is None):
                 yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")
@@ -291,7 +293,8 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms, exits); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
-            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))
+            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
+            *check_exits(content))

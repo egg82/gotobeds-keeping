@@ -20,7 +20,7 @@ const GUIDES: Record<string, MakeGuide> = {
   sleep_tea: {
     recipe: 'sleep_tea',
     open: { do: 'Open the mortar.', why: 'Remedies are made at the mortar, from what the shop holds.' },
-    make: { do: 'Make sleep tea.', why: 'It takes the one valerian root and an hour, as the label says, and the hour is spent when you make it.' },
+    make: { do: 'Make sleep tea.', why: 'It takes the one valerian root the label asks for, and the hours on its card are spent when you make it.' },
   },
 };
 

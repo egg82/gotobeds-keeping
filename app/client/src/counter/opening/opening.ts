@@ -1,8 +1,8 @@
-// The opening before a new save's first morning (issue: what the player keeps and why): the shop's sign in the fog, then
-// the account book open on the counter, where the player signs the right-hand page (the save's first command, `name`),
+// The opening before a new save's first morning (issue: what the player keeps and why): the account book open on the
+// counter, where the player signs the right-hand page (the save's first command, `name`),
 // then the opening's lines in the shop's voice under the book, Ebba's jar label coming with the last. Every step waits
 // for a tap; nothing is timed. On a later save of the same account the API says it is skippable, and Skip goes straight
-// to signing, or past the lines once signed.
+// past the lines once signed. The front page's "Open the shop" is the only start press, so the book comes first.
 import './opening.css';
 import '../book.css';
 import type { OpeningView, YouView } from '../../api';
@@ -16,13 +16,13 @@ import type { Talk } from '../talk/talk';
 import { drawBook } from './book';
 import { OPENING } from './text';
 
-type Step = 'sign' | 'ledger' | 'lines';
+type Step = 'ledger' | 'lines';
 
 export class OpeningState implements PageState {
   trace() { return { screen: 'opening' }; }
   readonly covers = true;
   private layer: HTMLElement | undefined;
-  private step: Step = 'sign';
+  private step: Step = 'ledger';
   private index = 0;
   private sending = false;
   private you: YouView;
@@ -47,15 +47,8 @@ export class OpeningState implements PageState {
     if (layer === undefined) return;
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const doc = layer.ownerDocument;
-    const scene = this.step === 'sign' ? this.signScene(doc) : this.bookScene(doc);
-    layer.replaceChildren(el(doc, 'div', `opening at-${this.step}`, fog(doc), scene));
-    layer.querySelector<HTMLElement>('.field, .go, .open, .go-in')?.focus({ preventScroll: true });
-  }
-
-  private signScene(doc: Document): HTMLElement {
-    const board = el(doc, 'div', 'board', el(doc, 'h1', 'board-name', OPENING.sign));
-    const goIn = button(doc, 'obj go-in', OPENING.goIn, () => this.to('ledger'));
-    return el(doc, 'div', 'opening-stage', board, this.foot(doc, goIn));
+    layer.replaceChildren(el(doc, 'div', `opening at-${this.step}`, fog(doc), this.bookScene(doc)));
+    layer.querySelector<HTMLElement>('.field, .go, .open')?.focus({ preventScroll: true });
   }
 
   private bookScene(doc: Document): HTMLElement {
@@ -65,7 +58,7 @@ export class OpeningState implements PageState {
     const sign = reading ? null : (name: string, gender: string, control: HTMLElement) => this.sign(name, gender, control);
     const parts: HTMLElement[] = [drawBook(doc, this.opening.ebba, label, this.you, sign)];
     if (reading) parts.push(this.slip(doc, last));
-    return el(doc, 'div', 'opening-stage', ...parts, this.foot(doc, null));
+    return el(doc, 'div', 'opening-stage', ...parts, this.foot(doc));
   }
 
   private slip(doc: Document, last: boolean): HTMLElement {
@@ -75,13 +68,12 @@ export class OpeningState implements PageState {
     return slip;
   }
 
-  /** Skip, when the API allows it and there is something left to skip; `main` is the step's own control. */
-  private foot(doc: Document, main: HTMLElement | null): HTMLElement {
+  /** Skip, while the lines are being read and the API allows it. */
+  private foot(doc: Document): HTMLElement {
     const foot = el(doc, 'div', 'opening-foot');
-    if (this.opening.skippable && this.step !== 'ledger') {
-      foot.append(button(doc, 'obj skip', OPENING.skip, () => (this.step === 'sign' ? this.to('ledger') : this.finish())));
+    if (this.opening.skippable && this.step === 'lines') {
+      foot.append(button(doc, 'obj skip', OPENING.skip, () => this.finish()));
     }
-    if (main !== null) foot.append(main);
     return foot;
   }
 
@@ -117,7 +109,7 @@ function button(doc: Document, className: string, label: string, onTap: () => vo
   return b;
 }
 
-/** Fog drifting across the scene in two bands, from the cut set's fog strips. */
+/** Fog behind the book in two still bands, from the cut set's fog strips. */
 function fog(doc: Document): HTMLElement {
   const box = el(doc, 'div', 'opening-fog', el(doc, 'span', 'band far'), el(doc, 'span', 'band near'));
   box.setAttribute('aria-hidden', 'true');

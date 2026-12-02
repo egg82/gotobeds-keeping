@@ -5,7 +5,8 @@ kind; without it a wait says nothing):
 ```
 idle:      {"off_one_in": int >= 2 (one wait in every this many, in each run of that many, is an off one),
             "vignettes": [vignette, ...] (at least 1), "source"}
-vignette:  {"id", "line": line id (what the wait says), "off"?: bool (default false: an ordinary one),
+vignette:  {"id", "line": line id (what the wait says), "place": one of `PLACES` (where in the shop the hour is spent,
+            which the wait's label names), "off"?: bool (default false: an ordinary one),
             "season"?: calendar season id (default: any season), "source"}
 ```
 
@@ -13,16 +14,24 @@ A vignette id repeated is `duplicate_id` at the repeat's `id`. What the ids name
 is checked across kinds (`content/checks.py`)."""
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
-from ...fields import at, count, faults_as, flag, listed, obj, text, unique
+from ...fields import at, choice, count, faults_as, flag, listed, obj, text, unique
 from ..error import ContentFormatError, source
+
+
+Place = Literal["window", "stove", "door", "shop"]
+PLACES: tuple[Place, ...] = ("window", "stove", "door", "shop")
+"""Where a wait's hour is spent: watching the street, by the stove, in the doorway, minding the shop."""
+_PLACE: dict[str, Place] = {p: p for p in PLACES}
 
 
 @dataclass(frozen=True)
 class Vignette:
     id: str
     line: str
+    place: Place
+    """One of `PLACES`; the wait offered before it is drawn names it (`api/views/front.py`)."""
     off: bool
     season: str | None
     """None: it is true in every season."""
@@ -41,10 +50,11 @@ class Idle:
 
 
 def _vignette(data: Any, where: str) -> Vignette:
-    o = obj(data, where, ("id", "line", "source"), ("off", "season"))
+    o = obj(data, where, ("id", "line", "place", "source"), ("off", "season"))
     off = flag(o["off"], at(where, "off")) if "off" in o else False
     season = text(o["season"], at(where, "season")) if "season" in o else None
-    return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where))
+    return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")),
+                    _PLACE[choice(o["place"], at(where, "place"), PLACES)], off, season, source(o, where))
 
 
 @faults_as(ContentFormatError)

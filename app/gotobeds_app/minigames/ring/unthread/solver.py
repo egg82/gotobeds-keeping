@@ -85,11 +85,21 @@ def check_case(case: Case) -> Check:
 def fewest_hours(case: Case) -> int | None:
     """The fewest charms any plan that releases `case` takes off, at any number of hours; None when none releases."""
     unbounded = replace(case, hours=len(case.charms))
-
-    def wins_within(plan: Plan, hours: int) -> bool:
-        status = reading(unbounded, plan).status
-        if status != "open" or len(plan.taken) >= hours:
-            return status == "released"
-        return any(wins_within(take(unbounded, plan, c), hours) for c in case.live if c not in plan.taken)
-
-    return next((h for h in range(1, len(case.live) + 1) if wins_within(start(case), h)), None)
+    # Breadth first, one charm deeper each round. Two plans with the same charms off and the same fates settled read
+    # the same from there on, whatever their order, so each such state is grown once.
+    status = reading(unbounded, start(case)).status
+    if status != "open" or not case.live:
+        return 1 if status == "released" and case.live else None
+    frontier = [start(case)]
+    for hours in range(1, len(case.live) + 1):
+        grown: dict[tuple[frozenset[str], frozenset[tuple[str, str]]], Plan] = {}
+        for plan in frontier:
+            for c in (c for c in case.live if c not in plan.taken):
+                after = take(unbounded, plan, c)
+                read = reading(unbounded, after)
+                if read.status == "released":
+                    return hours
+                if read.status == "open":
+                    grown.setdefault((frozenset(after.taken), frozenset(read.fates.items())), after)
+        frontier = list(grown.values())
+    return None

@@ -12,6 +12,7 @@ from gotobeds_app.accounts.service import PgAccounts
 from gotobeds_app.db.engine import Database, connect
 from gotobeds_app.saves.interface import Command, NotFound, Stale, Unavailable
 from gotobeds_app.saves.service import PgSaves
+from tests import pg
 from tests.db.impl_fixture import Stepped
 
 
@@ -44,7 +45,7 @@ def test_append_extends_the_log_forward_only_and_stamps_the_save(database: Datab
         saves.append(account + 1, made.save_id, 2, [Command("c", {})])
 
 
-def test_append_waits_for_the_save_row_lock_then_sees_the_count_that_row_ended_at(database: Database,
+def test_append_waits_for_the_save_row_lock_then_sees_the_count_that_row_ended_at(database: Database, impl_url: str,
                                                                                 impl_clock: Stepped):
     saves, accounts = PgSaves(database.engine, impl_clock, 1), PgAccounts(database.engine, impl_clock)
     account = accounts.create().account_id
@@ -63,7 +64,7 @@ def test_append_waits_for_the_save_row_lock_then_sees_the_count_that_row_ended_a
         holder.execute(text("UPDATE saves SET commands = 1 WHERE id = :i"), {"i": save_id})
         writer = threading.Thread(target=write)
         writer.start()
-        writer.join(0.5)
+        pg.wait_until_blocked(impl_url)
         assert writer.is_alive() and outcome == []
     writer.join(3)
     assert len(outcome) == 1 and isinstance(outcome[0], Stale) and outcome[0].commands == 1

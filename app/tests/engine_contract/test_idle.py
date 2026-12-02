@@ -23,9 +23,9 @@ def _calendar(seasons: list[dict[str, Any]] = SEASONS):
                                "moon": {"source": "none", "phases": []}})
 
 
-VIGNETTES = (Vignette("p1", "l_p1", False, None, "draft"), Vignette("p2", "l_p2", False, None, "draft"),
-             Vignette("c1", "l_c1", False, "cold", "draft"), Vignette("w1", "l_w1", False, "warm", "draft"),
-             Vignette("o1", "l_o1", True, None, "draft"), Vignette("o2", "l_o2", True, None, "draft"))
+VIGNETTES = (Vignette("p1", "l_p1", "window", False, None, "draft"), Vignette("p2", "l_p2", "window", False, None, "draft"),
+             Vignette("c1", "l_c1", "window", False, "cold", "draft"), Vignette("w1", "l_w1", "window", False, "warm", "draft"),
+             Vignette("o1", "l_o1", "window", True, None, "draft"), Vignette("o2", "l_o2", "window", True, None, "draft"))
 IDLE = Idle(4, VIGNETTES, "draft")
 
 
@@ -145,9 +145,9 @@ def test_a_sit_that_leaves_hours_or_is_no_front_room_wait_has_no_slot_to_end() -
 
 def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:
     idle = idle_from_data({"off_one_in": 5, "source": "draft", "vignettes": [
-        {"id": "a", "line": "la", "source": "draft"}, {"id": "b", "line": "lb", "off": True, "season": "cold", "source": "draft"}]})
-    assert idle == Idle(5, (Vignette("a", "la", False, None, "draft"), Vignette("b", "lb", True, "cold", "draft")), "draft")
-    one = {"id": "a", "line": "la", "source": "draft"}
+        {"id": "a", "line": "la", "place": "window", "source": "draft"}, {"id": "b", "line": "lb", "place": "window", "off": True, "season": "cold", "source": "draft"}]})
+    assert idle == Idle(5, (Vignette("a", "la", "window", False, None, "draft"), Vignette("b", "lb", "window", True, "cold", "draft")), "draft")
+    one = {"id": "a", "line": "la", "place": "window", "source": "draft"}
     cases: tuple[tuple[dict[str, Any], str, str], ...] = (
         ({"off_one_in": 1, "source": "draft", "vignettes": [one]}, "off_one_in", "bad_value"),
         ({"off_one_in": 3, "source": "draft", "vignettes": []}, "vignettes", "bad_value"),
@@ -161,7 +161,7 @@ def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:
 
 
 def test_the_checks_name_unknown_ids_and_every_season_left_without_a_kind() -> None:
-    idle =Idle(4, (Vignette("x", "nope", False, "spring", "draft"), Vignette("o", "nope", True, None, "draft")), "draft")
+    idle =Idle(4, (Vignette("x", "nope", "window", False, "spring", "draft"), Vignette("o", "nope", "window", True, None, "draft")), "draft")
     found = Counter((p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), _calendar(), {}))
     assert found[("idle.vignettes[0].line", "unknown_id")] == 1
     assert found[("idle.vignettes[0].season", "unknown_id")] == 1

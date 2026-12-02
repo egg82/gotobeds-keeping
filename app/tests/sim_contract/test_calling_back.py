@@ -48,7 +48,7 @@ def test_the_case_check_plays_each_calling_and_its_guide() -> None:
     case = first()
     assert case.guide is not None
     swapped = Guide((replace(case.guide.steps[0], act=Add("honey")), replace(case.guide.steps[1], act=Add("water")),
-                     case.guide.steps[2]), case.guide.walk)
+                     case.guide.steps[2]), case.guide.done)
     found = check_cases(replace(lib, callings={"first": BottleCalling("r", replace(case, guide=swapped))}))
     assert [v.detail for v in found] == ["first fails guide_uncalled", "first: the guided bottle does not call"]
 

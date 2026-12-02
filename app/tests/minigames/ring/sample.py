@@ -42,7 +42,7 @@ SMALL: dict[str, Any] = {
             {"act": {"kind": "place", "charm": "grass", "at": 2}, "lights": [], "do": "d", "why": "w"},
             {"act": {"kind": "commit"}, "lights": [], "do": "d", "why": "w"},
         ],
-        "walk": ["w"],
+        "done": "d",
     },
 }
 

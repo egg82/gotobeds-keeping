@@ -40,6 +40,7 @@ if (step.kind === 'moved') {
   assert.deepEqual(step.counter.ledger, []);
   assert.equal(step.counter.stock.some((s) => s.id === 'sleep_tea'), false);
   const talk = talkFor(step.counter.visit, step.replies);
-  assert.deepEqual(talk.items.map((i) => i.line.id), ['bryony_takes_sleep_tea', 'sleep_tea_label', 'sleep_tea_recipe']);
+  assert.deepEqual(talk.items.map((i) => i.line.id),
+    ['bryony_takes_sleep_tea', 'bryony_goes_served', 'sleep_tea_label', 'sleep_tea_recipe'], 'her exit follows her reply');
   assert.equal(personOf(talk.items[0]!)?.id, 'bryony');
 }

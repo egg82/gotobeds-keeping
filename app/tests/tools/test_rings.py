@@ -22,7 +22,7 @@ def test_every_place_count_has_one_stretch_per_neighbouring_pair() -> None:
 
 def test_a_stretch_lies_on_the_cord_and_the_stretches_of_a_ring_go_all_the_way_round() -> None:
     centre = rings.CORD / 2
-    for n in (3, 7, 9):
+    for n in (3, 7, 10):
         angles: set[int] = set()
         for i in range(n):
             px = opaque(rings.arc(n, i))

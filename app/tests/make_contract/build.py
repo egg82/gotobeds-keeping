@@ -33,7 +33,7 @@ def _outcomes(**hands: str | None) -> dict[str, Any]:
         entry: dict[str, Any] = {"meets": "real_problem", "line": "l_out"}
         if remedy:
             entry["hands_over"] = remedy
-            entry["promised"] = "l_prom"
+            entry["promised"] = ["l_prom"]
         out[outcome] = entry
     return out
 

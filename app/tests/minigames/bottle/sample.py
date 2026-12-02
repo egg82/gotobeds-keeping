@@ -34,7 +34,7 @@ FIRST: dict[str, Any] = {
             {"act": {"kind": "seal"}, "lights": [{"kind": "subject", "id": "band"}],
              "do": "Seal it.", "why": "Each layer acts on the one beneath it."},
         ],
-        "walk": ["The honey sat on the water's call, so the band came up gentle."],
+        "done": "The bottle is sealed.",
     },
 }
 
@@ -52,7 +52,7 @@ LETTICE: dict[str, Any] = {
             {"act": {"kind": "add", "item": "sundew"}, "lights": [{"kind": "item", "id": "sundew"}, {"kind": "subject", "id": "jory"}],
              "do": "Put the sundew in first.", "why": "The taken in the fen answer only with sundew beneath."},
         ],
-        "walk": ["The sundew lay under the call, so the call reached into the fen."],
+        "done": "The bottle is sealed.",
     },
 }
 

@@ -14,7 +14,7 @@ def test_a_sound_case_parses_every_field() -> None:
     tooth = case.charm("tooth")
     assert (tooth.kind, tooth.names, tooth.asks) == ("name", "kit", False)
     assert case.charm("bit").names is None and case.charm("bit").asks is False
-    assert case.guide is not None and len(case.guide.steps) == 4 and case.guide.walk == ("w",)
+    assert case.guide is not None and len(case.guide.steps) == 4 and case.guide.done == "d"
     assert case.guide.steps[0].act == Place("tooth", 0) and case.guide.steps[-1].act == Commit()
     assert case.guide.steps[0].lights == (Piece("subject", "kit"),)
 
@@ -64,7 +64,7 @@ CASES: list[tuple[Callable[[dict[str, Any]], None], str, str]] = [
     (edit(("holds",), {"freed": "x"}), "holds.freed", "bad_value"),
     (edit(("holds",), {"fast": ""}), "holds.fast", "bad_type"),
     (edit(("guide", "steps"), []), "guide.steps", "too_few"),
-    (edit(("guide", "walk"), []), "guide.walk", "too_few"),
+    (edit(("guide", "done"), ""), "guide.done", "bad_type"),
     (edit(("guide", "steps", 0, "act", "charm"), "nope"), "guide.steps[0].act.charm", "unknown_id"),
     (edit(("guide", "steps", 0, "act", "kind"), "lift"), "guide.steps[0].act.kind", "bad_value"),
     (edit(("guide", "steps", 3, "act", "at"), 0), "guide.steps[3].act.at", "unknown_field"),

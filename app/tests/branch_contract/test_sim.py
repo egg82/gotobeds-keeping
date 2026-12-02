@@ -99,7 +99,7 @@ def test_the_per_pr_sweep_keeps_one_branch_per_class_and_one_decline():
 
 @pytest.mark.parametrize(("beat", "state"), _per_pr())
 def test_every_shipped_branch_comes_with_nothing_broken(beat: str, state: str):
-    branches = check_branches(library(), frozenset({beat}), frozenset({state}))
+    branches = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
     assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())]
 
 
@@ -125,7 +125,7 @@ def _after_bryony() -> int:
 def test_each_ending_of_an_ask_can_be_steered_to(state: str):
     after = _after_bryony()
     scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
-    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}))
+    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}), checked=False)
     assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
 
 
@@ -143,7 +143,7 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
 def test_each_band_of_a_patron_can_be_steered_to(band: str):
     after = _after_bryony()
     scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", When(None, (band,), trust="bryony"))
-    [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}))
+    [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}), checked=False)
     assert (branch.state, branch.came, branch.failures) == (band, True, ())
 
 

@@ -3,6 +3,11 @@ from collections.abc import Callable
 
 from fastapi.testclient import TestClient
 
+from gotobeds_app import engine
+from gotobeds_app.services import shipped
+from tests.api.seeded import seed
+from tests.api.test_make_http import Save
+
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
 
@@ -21,7 +26,7 @@ def test_the_end_slot_preview_names_each_beat_ahead_with_its_effect_and_changes_
     url = f"/api/saves/{save_id}/end-slot-preview"
     body = client.get(url).json()
     assert [(a["beat"], a["kind"], a["effect"], [p["name"] for p in a["who"]]) for a in body["ahead"]] == [
-        ("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"])]
+        ("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"]), ("sleep_tea_label", "scene", "unseen", [])]
     due = body["ahead"][0]["due"]
     assert (due["weekday"], due["day_of_month"], due["month"]) == ("saturday", 14, 2)
     assert (body["hours_unspent"], body["next_slot"], body["arrives"]["day"], body["lapses"]) == (4, "afternoon", 1, [])
@@ -36,20 +41,16 @@ def test_ending_the_slot_does_what_the_preview_said(make_client: Maker):
     assert (state["slot"], state["day"], state["hours_left"]) == (body["next_slot"], body["arrives"]["day"], 4)
     assert [(o["visit"], o["due"]["day"]) for o in state["ledger"]] == [("bryony_gran_tired", body["ahead"][0]["due"]["day"])]
     after = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
-    assert [(a["beat"], a["effect"], a["due"]) for a in after["ahead"]] == [("sleep_tea_label", "unseen", None)]
-    assert after["next_slot"] == "night"
+    assert (after["ahead"], after["next_slot"]) == ([], "night")
 
 
 def test_the_night_preview_says_what_lapses_as_the_day_turns(make_client: Maker):
     client, save_id = start(make_client)
-    n = 0
-    while True:
-        night = client.get(f"/api/saves/{save_id}/state").json()
-        if night["day"] == 13 and night["slot"] == "night":
-            break
-        kind = "next" if night["counter"] else "end_slot"
-        n += send(client, save_id, n, kind, {}).status_code == 200
-        assert n < 200
+    world = shipped().world()
+    save = Save.of(client, save_id)
+    seed(save, lambda s: None if s.day == 13 and s.slot is engine.Slot.NIGHT
+         else engine.Next() if engine.counter(s, world) else engine.EndSlot())
+    n = save.log
     body = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
     # Everything lapses at dawn, so nothing is open and the night skips on to the next played day.
     assert body["next_slot"] == "morning" and [d["day"] for d in body["skipped"]] == list(range(14, body["arrives"]["day"]))

@@ -14,7 +14,7 @@ import { begin, hasAccount, saves, type Result } from './calls';
 import { DeviceSheet } from './device';
 import { door, type Entry } from './door';
 import { laneFor, type Lane } from './geometry';
-import { drawLane, nameBoard } from './lane';
+import { drawLane, nameBoard, setSince } from './lane';
 import { codeFromHash } from './link';
 import { failLine, menuFor, type Menu } from './model';
 import { navFor, retryPlate, settingsPlate, type Plate } from './plates';
@@ -96,6 +96,7 @@ export class TitleScreen implements PageState {
     const focused = (doc.activeElement as HTMLElement | null)?.dataset?.['plate'] as Plate | undefined;
     const look = { lit: this.menu?.kind === 'continue', heavyFog: this.menu === null, doorFrame: this.entry?.frame ?? 0 };
     const root = el(doc, 'div', 'lane', ...drawLane(doc, lane, look), nameBoard(doc, lane));
+    setSince(root);
     const space = this.controls(doc, lane, root);
     if (this.entry?.inside === true) root.append(el(doc, 'div', 'lane-inside'));
     layer.replaceChildren(root);
