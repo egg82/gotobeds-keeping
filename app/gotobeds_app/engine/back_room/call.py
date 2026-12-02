@@ -34,6 +34,7 @@ from ..stock import take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from .wall import hung, ring_of
+from ..passing.kept import Kept
 from ..endings.after import frozen
 
 
@@ -66,15 +67,18 @@ def staying(state: State, world: World, day: int) -> tuple[Open, ...]:
                  and (lapsing.get(v) == key or next((x for b, x in reversed(state.results) if b == v), "") == "none"))
 
 
-_stays: list[tuple[object, tuple[tuple[str, str, int, str | None], ...]]] = []
+_stays = Kept[None, tuple[tuple[str, str, int, str | None], ...]]()
 
 
 def _stay_replies(world: World) -> tuple[tuple[str, str, int, str | None], ...]:
-    """(visit, outcome, `stays_until`, `calls`) of every reply that stays, in data order; kept per content."""
-    if not _stays or _stays[0][0] is not world.content:
-        _stays[:] = [(world.content, tuple((v.id, key, r.stays_until, r.calls) for v in world.content.visits
-                                           for key, r in v.on_outcome.items() if r.stays_until is not None))]
-    return _stays[0][1]
+    """(visit, outcome, `stays_until`, `calls`) of every reply that stays, in data order; kept per content (`kept.py`)."""
+    kept = _stays.of(world.content)
+    found = kept.get(None)
+    if found is None:
+        found = tuple((v.id, key, r.stays_until, r.calls) for v in world.content.visits
+                      for key, r in v.on_outcome.items() if r.stays_until is not None)
+        kept[None] = found
+    return found
 
 
 def stayed(state: State, world: World) -> tuple[Open, ...]:

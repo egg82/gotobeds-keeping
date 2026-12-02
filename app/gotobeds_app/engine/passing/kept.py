@@ -1,23 +1,33 @@
-"""Readings of a state kept while it is asked about again: reading how far a way still reaches asks the same few states
-(the one before a command and the one after) the same things many times over. Each is kept against the state's
-identity and holds the state, so the id is never reused while kept; `State` is frozen, so a kept reading never goes
-stale. Only the last few states are kept."""
+"""Readings kept while they are asked again: how far a way still reaches asks the same few states (the one before a
+command and the one after) the same things many times over, and every reader asks the content for the same indexes.
 
-from ..state import State
+A reading is kept against its owner (a `State`, or the `Content`) and the world it was read in, by identity, for the last
+few owners asked about. Each entry holds its owner, so the owner's id is never reused while the entry is kept, and an
+owner is frozen, so a kept reading never goes stale.
+
+The api reads several saves at once, one per thread of its handler pool, so these hold under threads: `of` reads the
+entry once and checks it is the caller's own owner and world before handing back its dict, so no thread is ever handed
+another's; another thread clearing the entries only drops them, and a thread keeps the dict it was handed. A reader
+puts each reading into that dict whole, in one assignment (never filled in place), so a thread reading the same owner
+sees a reading whole or not at all. Two threads may each work a reading out; it is the same reading either way."""
+
+from typing import Any
 
 _SIZE = 8
 
 
-class PerState[K, V]:
-    """A dict of readings for each of the last few states (and world) asked about."""
+class Kept[K, V]:
+    """A dict of readings for each of the last few owners (and worlds) asked about."""
 
     def __init__(self) -> None:
-        self._kept: dict[int, tuple[State, object, dict[K, V]]] = {}
+        self._kept: dict[int, tuple[Any, Any, dict[K, V]]] = {}
 
-    def of(self, state: State, world: object = None) -> dict[K, V]:
-        got = self._kept.get(id(state))
-        if got is None or got[0] is not state or got[1] is not world:
+    def of(self, owner: object, world: object = None) -> dict[K, V]:
+        got = self._kept.get(id(owner))
+        if got is None or got[0] is not owner or got[1] is not world:
             if len(self._kept) >= _SIZE:
                 self._kept.clear()
-            got = self._kept[id(state)] = (state, world, {})
+            fresh: dict[K, V] = {}
+            got = (owner, world, fresh)
+            self._kept[id(owner)] = got
         return got[2]

@@ -4,7 +4,7 @@ the ending rule can read a beat without importing what reads the ending."""
 from ..content import Visit
 from ..state import State
 from ..world import World
-from .kept import PerState
+from .kept import Kept
 
 OFFERED_AGAIN = frozenset({"unmet", "left"})
 """The states of a first ask visit in which its second chance may come."""
@@ -16,17 +16,18 @@ def standing(state: State, beat: str) -> str:
     return _stood(state).get(beat, "unmet")
 
 
-_stood_kept = PerState[str, str]()
+_stood_kept = Kept[None, dict[str, str]]()
 
 
 def _stood(state: State) -> dict[str, str]:
-    """Every beat's standing but `"unmet"`, worked out once per state (`kept.py`); with none, it is worked out again,
-    which costs nothing."""
-    found = _stood_kept.of(state)
-    if not found:
-        found.update((b, r) for b, r in state.results)
+    """Every beat's standing but `"unmet"`, worked out once per state (`kept.py`)."""
+    kept = _stood_kept.of(state)
+    found = kept.get(None)
+    if found is None:
+        found = {b: r for b, r in state.results}
         for o in reversed(state.ledger):
             found[o.visit] = "owed" if o.promised else "open"
+        kept[None] = found
     return found
 
 

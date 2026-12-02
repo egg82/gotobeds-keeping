@@ -24,6 +24,7 @@ from ..endings.after import beats_on
 from ..marsh.assessor import riders
 from ..marsh.figure import at_dawn
 from ..passing.beat_state import comes
+from ..passing.kept import Kept
 from ..state import State
 from ..world import World
 from .riding import riding
@@ -52,17 +53,15 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
     afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats. Around an ending,
-    what of them comes is `endings/after.py`'s. Kept per slot for the state asked about last: reading how far a way
+    what of them comes is `endings/after.py`'s. Kept per state and slot (`passing/kept.py`): reading how far a way
     still reaches asks the same state's slots many times over."""
-    if not (_last_beats and _last_beats[0][0] is state and _last_beats[0][1] is world):
-        _last_beats[:] = [(state, world, {})]
-    kept = _last_beats[0][2]
+    kept = _beats_kept.of(state, world)
     if (day, slot) not in kept:
         kept[day, slot] = _slot_beats(state, world, day, slot)
     return kept[day, slot]
 
 
-_last_beats: list[tuple[State, World, dict[tuple[int, Slot], tuple[str, ...]]]] = []
+_beats_kept = Kept[tuple[int, Slot], tuple[str, ...]]()
 
 
 def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
@@ -74,22 +73,23 @@ def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, 
     return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
 
 
-_last_showing: list[tuple[State, World, tuple[int, str] | None]] = []
+_showing_kept = Kept[None, tuple[int, str] | None]()
 
 
 def showing(state: State, world: World) -> tuple[int, str] | None:
     """The beat at the counter and where it stands: the first of `State.next_up` whose `when` holds now, at its index
     counted back from the end of `next_up` (below 0), or else the first of the slot's beats not behind the player whose
-    `when` holds, at its index in the slot. Kept for the state asked about last: a player asks the same state's counter
+    `when` holds, at its index in the slot. Kept per state (`passing/kept.py`): a player asks the same state's counter
     many times over."""
-    if _last_showing and _last_showing[0][0] is state and _last_showing[0][1] is world:
-        return _last_showing[0][2]
+    kept = _showing_kept.of(state, world)
+    if None in kept:
+        return kept[None]
     queue = state.next_up
     at = next(((k - len(queue), b) for k, b in enumerate(queue) if comes(state, world, b)), None)
     if at is None:
         beats = slot_beats(state, world, state.day, state.slot)
         at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
-    _last_showing[:] = [(state, world, at)]
+    kept[None] = at
     return at
 
 

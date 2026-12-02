@@ -22,7 +22,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from ..back_room.call import stayed
-from ..content import Content, Visit, When
+from ..content import Visit, When
 from ..counter.order import slot_beats
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
@@ -32,7 +32,7 @@ from ..world import World
 from ..endings.after import beats_on, frozen
 from ..endings.fixed import fate_entries, fate_holds, fate_written
 from .beat_state import holds, standing, when_of
-from .kept import PerState
+from .kept import Kept
 from .stood import missed, second_of, stands
 
 Pos = tuple[int, int, int]
@@ -45,20 +45,22 @@ ANY = frozenset({"*"})
 _UNSETTLED = ("open", "owed", "unmet")
 
 
-_placed: list[tuple[Content, dict[str, tuple[int, int]]]] = []
+_placed = Kept[None, dict[str, tuple[int, int]]]()
 
 
 def placed_at(world: World, beat: str) -> tuple[int, int] | None:
     """The day and slot index content places `beat` in, or None when it is placed nowhere. Indexed once per content: the
     readers above ask it for every beat still to come, many times a state."""
-    if not _placed or _placed[0][0] is not world.content:
-        index: dict[str, tuple[int, int]] = {}
+    kept = _placed.of(world.content)
+    index = kept.get(None)
+    if index is None:
+        index = dict[str, tuple[int, int]]()
         for d in world.content.days.played:
             for i, slot in enumerate(ORDER):
                 for b in d.beats[slot]:
                     index.setdefault(b, (d.day, i))
-        _placed[:] = [(world.content, index)]
-    return _placed[0][1].get(beat)
+        kept[None] = index
+    return index.get(beat)
 
 
 def here(state: State) -> Pos:
@@ -66,7 +68,7 @@ def here(state: State) -> Pos:
     return state.day, ORDER.index(state.slot), state.beat
 
 
-_come_kept = PerState[str, Pos | None]()
+_come_kept = Kept[str, Pos | None]()
 
 
 def to_come(state: State, world: World, beat: str) -> Pos | None:
@@ -135,7 +137,7 @@ def possible(state: State, world: World, when: When | None, before: Pos = END,
     return kept[key]
 
 
-_possible_kept = PerState[tuple[When, Pos, frozenset[str], tuple[str, Pos] | None], bool]()
+_possible_kept = Kept[tuple[When, Pos, frozenset[str], tuple[str, Pos] | None], bool]()
 
 
 def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: tuple[str, ...]) -> bool:
@@ -224,14 +226,12 @@ def _can_break(visit: Visit) -> bool:
     return any(r.owes_work for r in visit.on_outcome.values())
 
 
-_moving: list[tuple[Content, dict[str, tuple[Visit, ...]]]] = []
+_moving = Kept[str, tuple[Visit, ...]]()
 
 
 def _movers(world: World, patron: str) -> tuple[Visit, ...]:
     """The visits that can move `patron`'s trust, theirs or another's crediting them, in data order; kept per content."""
-    if not _moving or _moving[0][0] is not world.content:
-        _moving[:] = [(world.content, {})]
-    kept = _moving[0][1]
+    kept = _moving.of(world.content)
     if patron not in kept:
         kept[patron] = tuple(v for v in world.content.visits if v.villager == patron or _gain(v, patron) != 0)
     return kept[patron]
