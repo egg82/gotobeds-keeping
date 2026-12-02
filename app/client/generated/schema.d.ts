@@ -1867,6 +1867,8 @@ export interface components {
             arrivals: components["schemas"]["ArrivalView"][];
             /** Expected */
             expected: components["schemas"]["PersonView"][];
+            /** Walk */
+            walk: boolean;
         };
         /** TagView */
         TagView: {

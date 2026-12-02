@@ -77,9 +77,9 @@ def check_ways(state: State, after: State, world: World) -> list[Violation]:
 
 
 def _time_alone(state: State, after: State) -> bool:
-    """The command moved only the clock: no visit's standing, trust or asking changed."""
-    return ((state.ledger, state.results, state.trust, state.asked)
-            == (after.ledger, after.results, after.trust, after.asked))
+    """The command moved only the clock: no visit's standing, trust or asking changed, and no working was done."""
+    return ((state.ledger, state.results, state.trust, state.asked, state.workings)
+            == (after.ledger, after.results, after.trust, after.asked, after.workings))
 
 
 def _place(state: State) -> tuple[int, int]:
