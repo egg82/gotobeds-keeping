@@ -50,9 +50,9 @@ def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear
 
 
 SEEN = ("hob_sweet_churn", "seen")
-AT_STEP = tuple((d, "forgetting") for d in range(100, 114))
-"""Fourteen forgettings, the last on the night of day 113: Ebba stands at the back step from day 114. Forgettings cost
-no years, so no walk into the marsh comes first."""
+AT_STEP = tuple((d, "forgetting") for d in range(100, 100 + engine.WORKINGS_TO_POST[-1]))
+"""Just the forgettings that bring her to the back step, from day 100 on: she stands there from the day after the last.
+Forgettings cost no years, so no walk into the marsh comes first."""
 NAME = (("list_lettice", 60),)
 BASKET = (("bryony_asks_seventeen", "left"),)
 """Bryony let go at her day-89 ask, so she brings the basket on day 120 (`bryony_eighteen_anyway`)."""

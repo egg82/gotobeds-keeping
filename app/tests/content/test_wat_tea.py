@@ -57,8 +57,8 @@ def test_his_way_reads_closed_once_he_can_no_longer_call_back_before_his_offer()
 
 
 def test_setting_the_tea_aside_during_ebbas_report_leaves_it_there_and_brings_his_return_then_his_offer_after_noon() -> None:
-    reported = ((31, "releasing"), (42, "keeping"), (44, "keeping"), (46, "keeping"), (125, "releasing"),
-                (176, "releasing"), (240, "keeping"))  # the seed 1 run's workings: her fifth post's report is due
+    reported = ((31, "releasing"), (42, "keeping"), (125, "releasing"),
+                (176, "releasing"), (240, "keeping"))  # two keepings bring her to the fifth post: its report is due
     start = morning(246, trust=(("bryony", 4),), results=(("wat_kit_grow", "wat_tonic"),), workings=reported,
                     wall=(KIT,))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")

@@ -8,7 +8,9 @@ from pathlib import Path
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, EndSlot, State, World
+from gotobeds_app.engine import BACK_STEP, FAR_POST, WORKINGS_TO_POST, Command, EndSlot, State, World
+from gotobeds_app.engine.counter import order
+from gotobeds_app.engine.marsh import figure
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.branches.placed import LET_GO
@@ -17,6 +19,8 @@ from gotobeds_app.sim.policies import Policy, load_policies, variants
 from gotobeds_app.sim.policies.aims import policy_aims
 from gotobeds_app.sim.policies.runs import ending_day, measure, policy_player
 from gotobeds_app.sim.scenes.workings import working_aims
+from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes
+from gotobeds_app.sim.violation import EBBA_PACE
 
 WORLD = shipped().world()
 POLICIES = {p.name: p for p in load_policies()}
@@ -140,3 +144,58 @@ def test_a_policy_file_with_a_bad_field_is_refused(tmp_path: Path, change: dict[
 def test_the_only_policy_run_for_light_is_the_careful_one():
     assert [p.name for p in POLICIES.values() if p.light] == ["careful"]
     assert isinstance(AIMS_ONE, Policy)
+
+
+PACE_DAY = 187
+"""The day after the yes-to-every-patron run's walk into the marsh is at its latest; the full run to the ending is the sweep's."""
+YES = POLICIES["yes_to_everything"]
+
+
+def test_the_thresholds_name_every_post_from_the_one_below_the_far_post_to_the_back_step_in_order():
+    assert len(WORKINGS_TO_POST) == FAR_POST - BACK_STEP
+    assert all(a < b for a, b in zip(WORKINGS_TO_POST, WORKINGS_TO_POST[1:]))
+
+
+def test_saying_yes_to_every_patron_brings_ebba_to_the_back_step_on_the_last_threshold_and_her_line_there_plays():
+    [run], found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    assert counted(run) >= WORKINGS_TO_POST[-1] and any(b == "ebba_at_step" for b, _ in run.state.results)
+    assert {f.violation.detail for f in found} == {"no policy leaves her partway"}
+
+
+def test_a_back_step_the_yes_policy_cannot_reach_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (*WORKINGS_TO_POST[:-1], WORKINGS_TO_POST[-1] + 2))
+    _, found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    assert [f.violation.invariant for f in found if f.player == YES.name] == [EBBA_PACE]
+
+
+def test_a_back_step_whose_line_never_plays_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
+    def never(state: State, world: World, day: int) -> tuple[str, ...]:
+        return ()
+
+    monkeypatch.setattr(order, "at_dawn", never)
+    _, found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    [bad] = [f for f in found if f.player == YES.name]
+    assert bad.violation.invariant == EBBA_PACE and "never played" in bad.violation.detail
+
+
+def test_a_one_patron_way_that_reaches_the_back_step_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (1,) * len(WORKINGS_TO_POST))
+    _, found = pace_failures(shipped(), (AIMS_ONE,), 60, seeds=1)
+    assert [f.player for f in found if f.violation.invariant == EBBA_PACE and "partway" in f.violation.detail] == [
+        f"aims_one:{aim}" for aim in variants(WORLD, AIMS_ONE)]
+
+
+def test_a_policy_that_should_stay_partway_turns_the_pace_check_red_when_it_reaches_the_back_step():
+    _, found = pace_failures(shipped(), (replace(YES, ebba="partway"),), PACE_DAY, seeds=1)
+    assert [f.violation.invariant for f in found if f.player == YES.name] == [EBBA_PACE]
+
+
+def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_held_one_that_plays_fails():
+    runs, _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    scenes = step_scenes(WORLD)
+    assert {"ebba_at_step", "ebba_post_0", "bryony_comes_by_front", "amos_comes_by_front"} <= set(scenes)
+    held = {"bryony_comes_by_front": 405, "amos_comes_by_front": 405, "hob_comes_by_front": 405}
+    assert step_failures(WORLD, runs, held) == ()
+    assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
+    came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
+    assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]

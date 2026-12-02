@@ -1347,11 +1347,20 @@ Not kept, she comes in and sits down before she asks.
 On a clear morning the shop window shows Ebba as a still figure at a causeway post, the posts counted from the shop
 outward, post 1 just across the yard (story bible, Story tab, "What you see of it"; the mock-up's section 6). She
 stands at post 7, the furthest the window draws, until the forbidden work brings her nearer: every working but a
-releasing counts, whatever its kind, two to a post (`WORKINGS_PER_POST`, a placeholder under #64), from the nights
-before the day, so she moves only overnight and is never seen moving. Counter work and releasings never move her,
-either way. Post 0 is the back step, and she stays there. The pace aims at the player who never lets go: saying yes to
-every patron brings her to the back step around when the years run out, while one patron's way leaves her partway up
-the causeway. The simulator reads out each run's post at Martinmas to tune it, never as a failure. Her post is derived
+releasing counts, whatever its kind, from the nights before the day, so she moves only overnight and is never seen
+moving. Counter work and releasings never move her, either way. Post 0 is the back step, and she stays there. The pace
+is a threshold per post (`WORKINGS_TO_POST`, the workings counted together at which she reaches posts 6 down to 0: 1, 2,
+3, 5, 6, 7, 8, a placeholder under #64). It aims at the player who never lets go: saying yes to every patron brings her
+to the back step one working before the years run out, while one patron's way leaves her partway up the causeway. Post 0
+is the yes-to-every-patron policy's eighth working that is not a releasing, read off its run (it does nine, the ninth on
+the night of day 185, the dawn before the walk into the marsh), and posts 6 to 1 are spaced evenly below it. Reaching the
+step the same night the years run out means its scenes never play, so she arrives on day 163 (151 on some seeds), with
+played days before the walk. The simulator holds the target: the policies that name where they leave her (`ebba` in
+`policies.json`) are played in every sweep, and the yes policy must end at the back step with her line there
+(`ebba_at_step`) played, while one patron's way (every variant, seeds 1 to 6) ends at post 6 to post 1, never the back step, else the sweep fails and the thresholds are
+retuned; the scenes that wait on the step must come in some yes run (seeds 1 to 6) or be held under an issue
+(`sim/story/pace_held.json`; Bryony's and Amos's front-door signs, #405). It also reads out each run's post at Martinmas,
+never as a failure. Her post is derived
 from `State.workings`, never stored.
 
 A clear day is one the calendar lists no weather for, so clear mornings are calendar data, with no roll; day 7 is the
@@ -1400,6 +1409,10 @@ A move takes effect from a day, not a slot: the only clear mornings after the en
 the difference between dawn and dusk on day 284.
 
 - **Rejected:** a stored count of her post. The workings already record everything she answers to.
+- **Rejected:** a flat count a post (two, then fourteen for the back step), which the years' twelve workings at most
+  can never reach, and the theoretical twelve as the last threshold, which no run reaches either. The yes policy's own
+  ninth working, the last it does, as post 0: she would reach the step the dawn the walk begins and its scenes would never
+  play. Its eighth is the number.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
   the shopkeeper, and the bible makes the back step the end of the gauge.
 - **Built:** the regulars no longer using the back door once she stands there (the next section).

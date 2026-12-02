@@ -30,6 +30,7 @@ ROUTE_FLOOR = "route_floor"
 SHOP_REACHED = "shop_reached"
 YEARS_AFTER_SHOWN = "years_after_shown"
 LINE_TWICE = "line_twice"
+EBBA_PACE = "ebba_pace"
 NOT_COLLECTED = "not_collected"
 SQUEEZE_UNRULED = "squeeze_unruled"
 
