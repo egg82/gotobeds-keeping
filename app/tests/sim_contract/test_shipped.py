@@ -47,7 +47,7 @@ def test_wats_visit_is_played_both_ways_with_nothing_broken():
     told, renewed = (play(library(), 1, player, MAY_FAIR_ENDS) for player in ("diligent", "obliging"))
     assert told.failures == renewed.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 3  # Gran's, then the ferryman's and the girl's renewed
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's and all three of Mother Sedge's renewed
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 6  # Kit's, Gran's, all three of Mother Sedge's renewed, and Bryony's at the May fair
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():

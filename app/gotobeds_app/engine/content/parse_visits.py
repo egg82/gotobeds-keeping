@@ -87,7 +87,7 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"), ("opening", "guided", "due_in_days", "hangs", "when")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when",)),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when")),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced")),
 }
 
 
@@ -139,7 +139,7 @@ def when_from_data(data: Any, here: str) -> When:
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs", "picks", "when"))
+                                      "hangs", "picks", "when", "unannounced"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -156,6 +156,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         hangs=texts(o["hangs"], at(where, "hangs"), 1) if "hangs" in o else (),
         picks=_picks(o["picks"], at(where, "picks")) if "picks" in o else (),
         when=_when(o, where),
+        unannounced=flag(o["unannounced"], at(where, "unannounced")) if "unannounced" in o else False,
     )
 
 
