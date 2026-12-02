@@ -275,9 +275,10 @@ bottle adds a piece every two or three cases; threading adds one rarely, at a pa
 flat, its difficulty coming from structure rather than size, since the story needs it often (Abner four times, Gran,
 Kit, Mother Sedge); forgetting ramps slowly, like threading, and comes back more often than threading
 because it is fun. Only the owner raises a
-ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 charms and are held over the
-ceiling in the same file until #298 makes only the visit's own subject's charms live; a held line may only shrink, and
-comes off when its case is at or under the ceiling.
+ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 live charms and are held over
+the ceiling in the same file: her cord marks no charm as one visit's yet, because the split needs a tenth place
+("A releasing is paid in the morning it sleeps through", below). A held line may only shrink, and comes off when its case is at or
+under the ceiling.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
@@ -1175,6 +1176,24 @@ earlier ones did, and its hours are never authored: they are the fewest charms a
 it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
 cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
 leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable.
+
+Only the visit's own charms are in play. The ring stays one object, drawn whole on every visit (owner, 2026-12-01, on
+Maud's). A charm on a cord may name the subject whose visit it belongs to (`of` in `unthreadings.json`); one without
+belongs to the whole ring. In a releasing,
+a charm is live when it belongs to the whole ring or to a subject the releasing frees. Another visit's charm is inert:
+drawn dimmed, it can't be taken off, it does nothing, and it keeps its neighbours apart as an empty place does in a
+threading. A subject only inert charms name stays held, out of this night's reach. Once a subject is freed, its charms
+are gone from the cord on every later visit, drawn as empty sockets. The solver plays only live charms, so no case can
+depend on an inert one, and the ceiling counts live charms. A missed visit's subject is freed by the next releasing,
+as before, so that releasing's live charms are every unfreed subject's it frees.
+
+Maud's cord marks no charm yet, because her four visits don't fit on nine places this way. Each releasing takes off at
+least one charm of its own, and at her last visit only Maud's own charms are left. A ring of three always has the free
+beside the name, so that visit needs four (name, hold, free, root): four names, three earlier removals and three more
+make ten. A searched ten-place cord passes every check from every start, with three live charms on each visit served
+in turn and four on the last. Two numbers remain the owner's: the releasing's `MAX_PLACES` of 9, which a tenth place
+needs, and the ceiling's count for a releasing after two missed visits, which frees three subjects at once and so
+can't have fewer than six live charms (three names, two holds, a free).
 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
