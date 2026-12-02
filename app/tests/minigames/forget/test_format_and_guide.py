@@ -81,7 +81,7 @@ def test_outcomes_follow_the_wish() -> None:
 
 def test_a_bundle_needs_two_herbs_and_a_tie() -> None:
     data = first_data()
-    data["herbs"] = [herb("door", "reed")]
+    data["herbs"] = [herb("door", "reed", 0)]
     assert refused(data) == ("herbs", "too_few")
     data = first_data()
     data["ties"] = []

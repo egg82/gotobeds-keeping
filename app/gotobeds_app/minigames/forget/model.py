@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Literal
 
+from . import layout
+
 Kind = Literal["reed", "myrtle", "moss"]
 KINDS: tuple[str, ...] = ("reed", "myrtle", "moss")
 BURNABLE: tuple[str, ...] = ("reed", "myrtle")
@@ -21,7 +23,8 @@ class Herb:
     one way, catching only from `catches_from` and passing only to `passes_to` (None: to nothing); `moss` never burns.
     `short` is its label on the bundle ("Door"); `memory` what it holds, as it reads inside a sentence ("barring the
     door"), set on every herb that can burn, since each one burnt costs the worker a memory of their own; `rule` is
-    its one shown line."""
+    its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
+    in em from its top)."""
     id: str
     short: str
     memory: str | None
@@ -29,6 +32,7 @@ class Herb:
     catches_from: str | None
     passes_to: str | None
     rule: str
+    at: tuple[float, float]
 
 
 @dataclass(frozen=True)
@@ -105,6 +109,11 @@ class Case:
 
     def herb(self, herb_id: str) -> Herb:
         return next(h for h in self.herbs if h.id == herb_id)
+
+    @property
+    def height(self) -> float:
+        """The bundle's height in em on the hearth: down to the lowest card's bottom."""
+        return layout.height([h.at for h in self.herbs])
 
 
 @dataclass(frozen=True)

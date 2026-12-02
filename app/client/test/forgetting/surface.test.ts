@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, ForgettingView, StateView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
-import { oneWay, placeOf } from '../../src/forgetting/draw/bundle';
+import { oneWay } from '../../src/forgetting/draw/bundle';
 import { after, allows, currentStep, isTarget, type Hand } from '../../src/forgetting/guide';
 import { readingOf, type Plan } from '../../src/forgetting/reading';
 import { captionOf, goalOf, priceOf, statusOf } from '../../src/forgetting/words';
@@ -68,8 +68,9 @@ assert.equal(priceOf(3, ['Tea']), 'Costs 3 memories, and you have only 1 to give
 assert.equal(priceOf(0, ['Tea']), 'Costs a memory of your own for each herb that burns');
 
 // The drawing: herbs never sit on one another, and a myrtle's thread is one-way from the herb it catches from.
-const places = table.herbs.map((_, i) => placeOf(i, table.herbs.length).join());
+const places = table.herbs.map((h) => [h.x, h.y].join());
 assert.equal(new Set(places).size, places.length);
+assert.ok(table.height > Math.max(...table.herbs.map((h) => h.y)), 'the bundle reaches below its lowest herb');
 const [doorSon] = table.ties;
 assert.ok(doorSon !== undefined);
 assert.deepEqual(oneWay(table, doorSon), ['door', 'son']);

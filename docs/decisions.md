@@ -991,6 +991,13 @@ not forget (lit on moss or the wetted herb, burning a memory that must stay, or 
 offered and costs nothing. It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
 reads as a cord.
 
+Each herb has an authored place on the hearth (`at`: across as a percentage of the bundle's width, down in em), so a
+bundle reads cleanly instead of being laid out by rule. The case format refuses a card not wholly inside the bundle and
+two cards sharing ground, and a label over nine letters, which would outgrow its card. A test holds every shipped case to
+the layout the page draws, at the phone's width and the desktop's: no thread runs through a card it does not join, and no
+knot, the button that cuts a thread, lands on one. Every case has positions and there is no automatic layout: a case
+without them would be a case nobody had checked.
+
 It costs one of the shopkeeper's memories for each memory removed (story bible, Magic rules, "The worker pays"): one
 per herb burnt, each the recipe made most often, ties to the latest, applied in turn ("What the workings cost, and why
 each cost bites"). It takes the whole night and counts as one working on the water mark however many memories it burns.

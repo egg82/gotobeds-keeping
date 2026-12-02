@@ -942,6 +942,8 @@ export interface components {
             id: string;
             /** Herbs */
             herbs: components["schemas"]["HerbView"][];
+            /** Height */
+            height: number;
             /** Ties */
             ties: components["schemas"]["TieView"][];
             /** Burn */
@@ -995,6 +997,10 @@ export interface components {
             passes_to: string | null;
             /** Rule */
             rule: string;
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
         };
         /**
          * HoldingView

@@ -38,14 +38,14 @@ def failures(data: dict[str, Any]) -> tuple[str, ...]:
 
 def test_a_bundle_nothing_forgets_fails() -> None:
     # Three herbs to spare tied to the one to burn: one wetting and one cut can stop only two of them.
-    data = {"id": "hard", "herbs": [herb("door", "reed"), herb("a", "reed"), herb("b", "reed"), herb("c", "reed")],
+    data = {"id": "hard", "herbs": [herb("door", "reed", 0), herb("a", "reed", 1), herb("b", "reed", 2), herb("c", "reed", 3)],
             "ties": [tie("door", "a"), tie("door", "b"), tie("door", "c")], "burn": ["door"], "spare": ["a", "b", "c"],
             "outcomes": {"done": "o"}}
     assert failures(data) == ("no_winner",)
 
 
 def test_a_bundle_most_plans_forget_fails() -> None:
-    data = {"id": "easy", "herbs": [herb("a", "reed"), herb("b", "reed")], "ties": [tie("a", "b")], "burn": ["a"],
+    data = {"id": "easy", "herbs": [herb("a", "reed", 0), herb("b", "reed", 1)], "ties": [tie("a", "b")], "burn": ["a"],
             "spare": [], "outcomes": {"done": "o"}}
     assert failures(data) == ("shortcut_guess",)
 
@@ -53,7 +53,7 @@ def test_a_bundle_most_plans_forget_fails() -> None:
 def test_a_verdict_no_winner_reaches_fails() -> None:
     # The cup catches only from the moss, so it burns only when lit itself, and then the door is left: no forgetting
     # can lose the wish.
-    data = {"id": "wish", "herbs": [herb("door", "reed"), herb("wed", "moss"), herb("cup", "myrtle", catches_from="wed")],
+    data = {"id": "wish", "herbs": [herb("door", "reed", 0), herb("wed", "moss", 1), herb("cup", "myrtle", 2, catches_from="wed")],
             "ties": [tie("door", "wed"), tie("wed", "cup")], "burn": ["door"], "spare": [], "wish": "cup",
             "outcomes": {"wish_kept": "kept", "wish_lost": "lost"}}
     assert failures(data) == ("unreachable_outcome",)
@@ -69,7 +69,7 @@ def test_a_guide_that_burns_more_than_it_must_fails() -> None:
     # With a cup tied to the door, the guide (light the door, wet her boy) burns the cup too: two memories, where
     # wetting the cup and cutting her boy's tie costs one.
     data = first_data()
-    data["herbs"].append(herb("cup", "reed"))
+    data["herbs"].append(herb("cup", "reed", 3))
     data["ties"].append(tie("door", "cup"))
     data["burn"] = ["door"]
     data["guide"]["steps"][1]["act"] = {"kind": "wet", "herb": "son"}

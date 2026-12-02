@@ -2927,6 +2927,10 @@
             "type": "array",
             "title": "Herbs"
           },
+          "height": {
+            "type": "number",
+            "title": "Height"
+          },
           "ties": {
             "items": {
               "$ref": "#/components/schemas/TieView"
@@ -2978,6 +2982,7 @@
         "required": [
           "id",
           "herbs",
+          "height",
           "ties",
           "burn",
           "spare",
@@ -3117,6 +3122,14 @@
           "rule": {
             "type": "string",
             "title": "Rule"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
           }
         },
         "type": "object",
@@ -3127,7 +3140,9 @@
           "kind",
           "catches_from",
           "passes_to",
-          "rule"
+          "rule",
+          "x",
+          "y"
         ],
         "title": "HerbView"
       },

@@ -27,6 +27,10 @@ class HerbView(BaseModel):
     """For myrtle, the only herb it passes fire to; None when it passes to nothing, and for every other kind."""
     rule: str
     """The herb's one shown line."""
+    x: float
+    """Where its card sits across the bundle: a percentage of the bundle's width."""
+    y: float
+    """Where its card sits down the bundle: em from the top."""
 
 
 class TieView(BaseModel):
@@ -61,6 +65,8 @@ class ForgettingView(BaseModel):
 
     id: str
     herbs: list[HerbView]
+    height: float
+    """The bundle's height in em, down to the lowest card's bottom."""
     ties: list[TieView]
     burn: list[str]
     """The herb ids whose memories the forgetting is for."""
@@ -81,8 +87,9 @@ def get_forgetting(case_id: str, account: Account, svc: Svc) -> ForgettingView:
         raise NotFound()
     return ForgettingView(
         id=table.id, burn=list(table.burn), spare=list(table.spare), wish=table.wish, walk=list(table.walk),
+        height=table.height,
         herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, kind=h.kind, catches_from=h.catches_from,
-                        passes_to=h.passes_to, rule=h.rule) for h in table.herbs],
+                        passes_to=h.passes_to, rule=h.rule, x=h.x, y=h.y) for h in table.herbs],
         ties=[TieView(id=i, herbs=[a, b]) for i, a, b in table.ties],
         guide=[BurnStepView(act=s.act, herb=s.herb, tie=s.tie, lights=[PieceView(kind=k, id=i) for k, i in s.lights],
                             do=s.do, why=s.why) for s in table.steps])

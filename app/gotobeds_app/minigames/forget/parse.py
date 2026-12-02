@@ -4,6 +4,7 @@ level.
 ```
 {"id": str,
  "herbs":    [{"id": str, "short": str, "kind": "reed" | "myrtle" | "moss", "rule": str,
+               "at": {"x": number, "y": number},    # where its card sits (`layout.py`)
                "memory": str,                       # required unless moss: what the herb holds
                "catches_from": herb id,             # required for myrtle, refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
@@ -16,13 +17,16 @@ level.
 ```
 Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HERBS` herbs. Besides the shared codes
 (`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with no `memory` (each herb burnt costs the
-worker one memory of their own, so every herb that can burn must be one of the asker's), `never_burns` for moss in
-`burn` or as the `wish`, `not_tied` for a myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a
-tie binding a herb to itself, and `bad_value` for a herb in both `burn` and `spare`, or a wish in either.
+worker one memory of their own, so every herb that can burn must be one of the asker's), `too_long` for a `short` over
+`layout.SHORT_MOST` letters, `out_of_range` for a herb whose card does not sit wholly inside the bundle, `overlap` for
+two cards sharing ground at the narrowest width, `never_burns` for moss in `burn` or as the `wish`, `not_tied` for a
+myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a tie binding a herb to itself, and `bad_value`
+for a herb in both `burn` and `spare`, or a wish in either.
 """
 from typing import Any
 
 from ..ring.fields import CaseFormatError, choice, mapping, obj, rows, text, unique
+from . import layout
 from .guide import guide_from_data
 from .model import KINDS, Case, Herb, Kind, Tie
 
@@ -37,8 +41,22 @@ def _kind(value: str) -> Kind:
     raise ValueError(value)
 
 
+def _number(data: Any, w: str) -> float:
+    if isinstance(data, bool) or not isinstance(data, int | float):
+        raise CaseFormatError(w, "bad_type")
+    return float(data)
+
+
+def _spot(data: Any, w: str) -> tuple[float, float]:
+    r = obj(data, w, ("x", "y"))
+    at = (_number(r["x"], w + ".x"), _number(r["y"], w + ".y"))
+    if not layout.inside(at):
+        raise CaseFormatError(w, "out_of_range")
+    return at
+
+
 def _herb(row: Any, w: str, ids: list[str]) -> Herb:
-    r = obj(row, w, ("id", "short", "kind", "rule"), ("memory", "catches_from", "passes_to"))
+    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "catches_from", "passes_to"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
     if kind != "moss" and "memory" not in r:
         raise CaseFormatError(w + ".memory", "not_a_memory")
@@ -53,8 +71,19 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
     if kind == "myrtle" and ends["catches_from"] is None:
         raise CaseFormatError(w + ".catches_from", "missing_field")
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
-    return Herb(text(r["id"], w + ".id"), text(r["short"], w + ".short"), memory, kind, ends["catches_from"],
-                ends["passes_to"], text(r["rule"], w + ".rule"))
+    short = text(r["short"], w + ".short")
+    if len(short) > layout.SHORT_MOST:
+        raise CaseFormatError(w + ".short", "too_long")
+    return Herb(text(r["id"], w + ".id"), short, memory, kind, ends["catches_from"],
+                ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"))
+
+
+def _check_apart(herbs: tuple[Herb, ...]) -> None:
+    width = min(layout.WIDTHS.values())
+    for i, a in enumerate(herbs):
+        for b in herbs[:i]:
+            if layout.overlap(a.at, b.at, width):
+                raise CaseFormatError(f"herbs[{i}].at", "overlap")
 
 
 def _tie(row: Any, w: str, ids: list[str]) -> Tie:
@@ -120,6 +149,7 @@ def case_from_data(data: Any) -> Case:
     ids = [text(mapping(h, f"herbs[{i}]").get("id"), f"herbs[{i}].id") for i, h in enumerate(given)]
     unique(ids, "herbs")
     herbs = tuple(_herb(row, f"herbs[{i}]", ids) for i, row in enumerate(given))
+    _check_apart(herbs)
     ties = tuple(_tie(row, f"ties[{i}]", ids) for i, row in enumerate(rows(top["ties"], "ties")))
     if not ties:
         raise CaseFormatError("ties", "too_few")
