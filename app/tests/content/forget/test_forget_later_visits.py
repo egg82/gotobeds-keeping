@@ -5,7 +5,7 @@ from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Hung, Slot, State, apply, forget_work, ring_state
+from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Hung, Next, Slot, State, apply, counter, forget_work, ring_state
 from gotobeds_app.minigames import forget
 from tests.content.test_wat_later_visits import beats_at_counter, morning, to_night
 
@@ -114,14 +114,25 @@ def test_the_face_she_kept_or_lost_is_answered_on_day_150_and_turning_her_down_i
     assert "echo_ivy_forget" not in beats_at_counter(morning(150, results=(("ivy_forget", "ivy_face_kept"),)))
 
 
-TOM = (("bryony_tom_cough", "bryony_told"),)
+TOM = (("bryony_called_it_off", "seen"),)
+TOLD = {"told on day 4": (("bryony_tom_cough", "bryony_told"),),
+        "told on day 46": (("bryony_tom_cough", "none"), ("bryony_tom_again", "bryony_told_again")),
+        "married": (("bryony_tom_cough", "bryony_settled"), ("bryony_tom_again", "bryony_settled_again"))}
 
 
-def test_tom_comes_on_day_176_only_once_bryony_turned_him_down_herself() -> None:
-    assert (DAYS["tom_forget"], DAYS["echo_tom_forget"], VISITS["tom_forget"].due_in_days) == (176, 215, 12)
-    assert beats_at_counter(at(176, results=(*BURNT, *TOM))) == ["tom_forget"]
-    assert beats_at_counter(at(176, results=TOM)) == []
-    assert beats_at_counter(at(176, results=(*BURNT, ("bryony_tom_cough", "none")))) == []
+def after_day_54(results: tuple[tuple[str, str], ...]) -> tuple[tuple[str, str], ...]:
+    """The results once day 54's morning, where Bryony says she called the wedding off, has been let go."""
+    state = morning(54, results=results)
+    while counter(state, WORLD) is not None:
+        state = apply(state, Next(), WORLD)
+    return state.results
+
+
+def test_tom_comes_on_day_176_after_either_route_where_bryony_tells_him_no_herself() -> None:
+    assert (DAYS["tom_forget"], DAYS["echo_tom_forget"], VISITS["tom_forget"].due_in_days) == (176, 215, 10)
+    came = {route: beats_at_counter(at(176, results=(*BURNT, *after_day_54(r)))) for route, r in TOLD.items()}
+    assert came == {"told on day 4": ["tom_forget"], "told on day 46": ["tom_forget"], "married": []}
+    assert beats_at_counter(at(176, results=after_day_54(TOLD["told on day 4"]))) == []
 
 
 def test_toms_bundle_has_five_winners_and_two_keep_the_summer_they_were_fifteen() -> None:

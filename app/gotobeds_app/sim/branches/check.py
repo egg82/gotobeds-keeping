@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
+from gotobeds_app.content.forgettings import recipes_offered
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
 from gotobeds_app.engine.endings.fixed import fate_state, fates
 from gotobeds_app.engine.passing.stood import stands
@@ -39,9 +40,10 @@ SECOND_CHANCE_UNSTEERED = "branch_reachable_second_chance"
 on the first offer's day and close by its own, which no steered run is (`tests/content/test_wat_later_visits.py` reaches it
 from a seeded state). The state `left` is steered, and is what the route floor lets go."""
 MEMORIES_UNSTEERED = "branch_reachable_memories"
-"""Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay: it makes only recipes
-whose inputs a sourcing brings, never one that wants a patron's trade (the chestnut bottle's horse chestnuts), so the
-outcome that burns a wish too is reached from a seeded state (`tests/content/forget/test_forget_later_visits.py`)."""
+"""Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay: it makes only the
+recipes offered on no patron's route (`content.forgettings.recipes_offered`), never one that wants a patron's terms (the
+chestnut bottle's horse chestnuts), so the outcome that burns a wish too is reached from a seeded state
+(`tests/content/forget/test_forget_later_visits.py`)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `NOT_CHECKED` when a beat waits on an ending: no run is steered toward an ending, so those beats are
 skipped here; the ending's rule is checked on every seeded run instead (`story/endings.py`)."""
@@ -72,23 +74,14 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     return state == "unmet" and any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits)
 
 
-def memory_supply(world: World, day: int) -> int:
-    """How many recipes a steered run can have made by `day`: those known by then that make something and whose every
-    input a sourcing brings."""
-    brought = {x for s in world.content.sourcing for x, _ in s.brings}
-    kept = {x.id for x in world.content.ingredients if x.kept}
-    return sum(1 for r in world.content.recipes
-               if r.known_day <= day and all(x in brought and x not in kept for x, _ in r.inputs))
-
-
 def unaffordable(library: Library, world: World, c: When, state: str, day: int) -> bool:
     """Condition `c` names an outcome of a forgetting whose cheapest burn, in herbs, is more memories than a steered run
-    has by `day`."""
+    can have made by `day` (`content.forgettings.recipes_offered`)."""
     visit = next((v for v in world.content.visits if v.id == c.beat), None)
     cases = [] if visit is None else [library.forgettings[r.forgets] for r in visit.on_outcome.values() if r.forgets and r.forgets in library.forgettings]
     costs = [len(forget.reading(case, p).burnt) for case in cases for p in forget.winners(case)
              if case.outcomes[forget.reading(case, p).verdict or ""] == state]
-    return bool(costs) and min(costs) > memory_supply(world, day)
+    return bool(costs) and min(costs) > len(recipes_offered(world, day))
 
 
 def gated(world: World) -> tuple[tuple[str, int, When], ...]:
@@ -103,7 +96,7 @@ def gated(world: World) -> tuple[tuple[str, int, When], ...]:
 def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     """`beat` played into `state`, then up the chain of the `when`s on beats that it waits on, each into its first
     state, ahead of the trust, asking and terms aims beside it (a visit takes the first aim naming it, and a trust aim
-    serves every visit of the patron). A condition there on trust, asking or terms is steered into its first state too, as of the day the beat
+    serves every visit of the patron). A condition there on trust, asking, terms or a fate is steered into its first state too, as of the day the beat
     waiting on it is placed (an unannounced visit waits on Bryony's trust and asking); the chain goes on through every
     condition on a beat, so a beat waiting on two others has both played."""
     out: list[Aim] = [(beat, state)]
@@ -115,7 +108,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
             continue
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]
         out += [(c.beat, c.states[0]) for c in up.conditions if c.beat in ahead]
-        steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms]
+        steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms or c.fate]
         out += _together(world, steer, _placed_on(world, at)) if steer else ()
         seen.update(ahead)
         queue += ahead
@@ -173,7 +166,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
                 if unaffordable(library, world, c, state, day):
-                    NOT_CHECKED[MEMORIES_UNSTEERED] = "no steered run can pay a forgetting's memories beyond the recipes a sourcing alone supplies"
+                    NOT_CHECKED[MEMORIES_UNSTEERED] = "no steered run can pay a forgetting's memories beyond the recipes offered on no patron's route"
                     continue
                 if unsteered(world, beat, c, state):
                     NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run is short of trust on a first offer and close on its second chance"

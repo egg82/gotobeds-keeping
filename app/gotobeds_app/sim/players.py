@@ -3,7 +3,8 @@ declining now and then);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
 needs), burns the bundles it owes and renews the slack rings on the wall, hands over what it owes, makes what it owes and lacks
 (sourcing an input it can't make it from), serves every commission
-with a winning answer, takes one of an ask visit's picks at random, then lets the day go; `obliging` does the same but serves what each villager asked for where a
+with a winning answer, takes one of an ask visit's picks at random (one owing a forgetting only when the memories it holds
+already pay its cheapest burn), then lets the day go; `obliging` does the same but serves what each villager asked for where a
 remedy meets the request, so it plays the back room's promised work."""
 
 import random
@@ -15,8 +16,8 @@ from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine import (
     TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, HandOver, Make, Next, ReleaseWork, Renew, Serve, Source, State,
     Thread, Terms, Trade, Unthread, Visit, terms_offered,
-    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, night_work, offers, recipe_for,
-    release_work, renewals, sourceable, waitable,
+    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
+    recipe_for, release_work, renewals, sourceable, waitable,
 )
 from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
@@ -247,6 +248,12 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
+def _payable(state: State, world: World, choose: Choose) -> bool:
+    reply = (v.on_outcome.get(choose.pick) if (v := _visit(world, choose.visit)) else None)
+    n = world.forgettings[reply.forgets].fewest if reply is not None and reply.forgets is not None else 0
+    return len(memories_at_stake(state, n)) >= n
+
+
 def ring_horizon(state: State) -> int:
     """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
     wall gives way (a ring with no due date never does)."""
@@ -264,7 +271,7 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
     if targets:
         return _serve(library, targets[0], rng, obliging)
-    choices = term_picks(state, world) or picks(state, world)
+    choices = term_picks(state, world) or [c for c in picks(state, world) if _payable(state, world, c)]
     if choices:
         return rng.choice(choices)
     beat = counter(state, world)

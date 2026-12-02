@@ -1316,26 +1316,40 @@ and no ending reads any of them. Herbs climb slowly toward the ceiling, one more
 | Lettice (`lettice_forget`) | 41 | 3 | her brother | her boy's name, her wedding day | none, the guided First | |
 | Wilf (`wilf_forget`) | 80 | 4 | Agnes on the causeway, her wet footprints | his eel trap | the first eel he sold you | Agnes walked home on day 75 |
 | Ivy (`ivy_forget`) | 125 | 4 | the months he was kept, his last night | their wedding day | his face | her day-120 sign seen |
-| Tom (`tom_forget`) | 176 | 5 | the day she said no, the May fair, the wedding coat | his work in the reed beds | the summer they were fifteen | Bryony called the wedding off herself |
+| Tom (`tom_forget`) | 176 | 5 | the day she said no, the May fair, the wedding coat | his work in the reed beds | the summer they were fifteen | Bryony's day-54 news that she called the wedding off seen |
 | Hob (`hob_forget`) | 246 | 5 | Moss on the step, the day in the fen, Moss in the yard | his herd and his churn (one herb) | Moss as a pup | Moss called back |
 
 Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
-design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. Hob is the only holder of
-Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules, "It holds only
-while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released` records it
-`"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read it.
-Each bundle is solved to a few winning plans, a handful of which keep the wish.
+design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. He comes after either route
+where Bryony tells him no herself, her answer to his cough on day 4 or to the second chance on day 46, and never after
+she married him. A `when` lists conditions that must all hold, so his waits on the one beat both routes reach: her
+day-54 scene saying she called the wedding off (`bryony_called_it_off`), which keys on her fate, and her fate is exactly
+those two results. Gran's release and letting the cottage go are not part of it, so they never bring him. Hob is the
+only holder of Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules,
+"It holds only while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released`
+records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read
+it. Each bundle is solved to a few winning plans, a handful of which keep the wish.
 
-Losing the wish burns one herb more, so it costs one more memory, and a shop has made only the recipes it knows: the
-sleep tea, the fog syrup and the chestnut bottle (which wants a patron's horse chestnuts), then the angelica draught
-from day 185. So Wilf's and Ivy's losing outcomes need all three of the first, and Tom's needs four, which is why his
-ask stays open twelve days and his answer waits for day 215. A plan the shop cannot pay for is greyed with its reason
-before the bundle is opened, as for any forgetting. The simulator's branch check plays a run to each outcome the
-recipes a sourcing alone supplies can pay for and names the others not checked; the forgetting tests reach those from
-seeded states.
+Losing the wish burns one herb more, so it costs one more memory, and a memory is a recipe the shop has made. No ask is
+timed to wait for a recipe (design ruling on #248): each is due in an ordinary ten days or fewer, and the year having
+too few recipes is the diagnosis ramp's to fix (#303). A plan the shop cannot pay for is greyed with its reason before
+the bundle is opened, as for any forgetting, which is honest and no softlock.
+
+What must hold is that every forgetting can be paid for by someone: its cheapest burn is no more memories than the
+recipes a player on no patron's route can have made by the ask's day, those known by then that make something and whose
+inputs the herb bed, a calendar event or an ungated trade visit offers (`content/forgettings/afford.py`, checked at
+load). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. A case short of
+recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
+only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
+only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
+days). The simulator counts the same recipes (`recipes_offered`): its branch check plays a run to each outcome they pay
+for and names the others not checked, and the forgetting tests reach those from seeded states. The diligent player takes
+a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
 
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
   (`ask_without_work`), and Wilf has no counter remedy to make his visit a diagnosis.
+- **Rejected:** Tom's `when` on Bryony's fate itself. A visit may not wait on a fate, which can still come to be met, so
+  the calendar could show him and be wrong; the day-54 scene reads the fate once both routes are settled.
 - **Rejected:** a separate ring state for a forgotten keeping. One state, one representation: a holder who forgets is a
   holder who lets go.
 
