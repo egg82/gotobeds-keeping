@@ -43,7 +43,7 @@ const wilf = counterFrom(wilfState);
 const trade = choiceSpecs(wilf.visit!);
 assert.equal(wilf.visit?.trade?.takeable, true);
 assert.deepEqual(labels(trade), ['Take the trade', 'Let them go']);
-assert.deepEqual(trade[0], { label: 'Take the trade', command: { kind: 'trade', payload: { visit: 'wilf_eels' } } });
+assert.deepEqual(trade[0], { action: 'take_trade', fill: {}, label: 'Take the trade', command: { kind: 'trade', payload: { visit: 'wilf_eels' } } });
 assert.deepEqual(trade[1]?.command, { kind: 'next', payload: {} }, 'letting a trade go is next');
 assert.equal(wilf.visit?.trade?.hours, 1);
 
@@ -100,11 +100,12 @@ assert.equal(counterFrom((emptyCounter as CommandResult).state).ledger.length, 1
 const idle = counterFrom((emptyCounter as CommandResult).state);
 assert.deepEqual(idle.idle, { hours: 1, ends_slot: false, ends: null });
 const sitOut = (): void => {};
-assert.deepEqual(idleSpec(idle.idle!, idle.slot.label, sitOut), { label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
+assert.deepEqual(idleSpec(idle.idle!, idle.slot.label, sitOut),
+  { action: 'sit', fill: { hours: 1 }, label: 'Sit an hour', command: { kind: 'wait', payload: { hours: 1 } } });
 const last = counterFrom((idleLastHour as CommandResult).state);
 assert.equal(last.slot.hoursLeft, 1);
 assert.equal(last.idle?.ends_slot, true);
-assert.deepEqual(idleSpec(last.idle!, last.slot.label, sitOut), { label: 'Sit out the morning', open: sitOut },
+assert.deepEqual(idleSpec(last.idle!, last.slot.label, sitOut), { action: 'sit_out', fill: { slot: 'Morning' }, label: 'Sit out the morning', open: sitOut },
   'the slot\'s last hour opens what ending it lets go, and sends nothing itself');
 assert.equal(bryony.idle, null, 'nobody sits by the window while Bryony waits at the counter');
 assert.equal(counterFrom(nightEmpty as StateView).idle, null, 'the back room at night offers no front-room wait');

@@ -4,7 +4,9 @@
 // "Unthreading Maud's keeping".
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
-import { el, inert } from '../../counter/dom';
+import { el } from '../../counter/dom';
+import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf, statusOf, subjectLines } from '../words';
 import { control, type Ui } from './control';
@@ -46,17 +48,12 @@ function planBox(doc: Document, ui: Ui): HTMLElement {
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.guided && !ui.hand.locked;
-  const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
-  if (leaving) {
-    back.type = 'button';
-    back.addEventListener('click', () => leave.back());
-  }
-  back.dataset['key'] = 'back';
+  const back = leaveButton(doc, leaving ? () => leave.back() : null);
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Undo');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
-  const commit = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Unthread it');
+  const commit = commitControl('unthread', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const price = el(doc, 'span', 'price', el(doc, 'span', '', work.price), ...(work.later === '' ? [] : [el(doc, 'span', 'later', work.later)]));
-  return el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [undo, again]), price, commit);
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [undo, again]), price, commit));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
@@ -64,5 +61,5 @@ export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, 
   const head = el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
   const ringSide = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawRing(doc, ui));
   const side = el(doc, 'div', 'th-side', guideBox(doc, ui, walking, () => leave.done()), planBox(doc, ui));
-  return el(doc, 'div', 'th un planks', head, el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave));
+  return decision(el(doc, 'div', 'th un planks', head, el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave)));
 }

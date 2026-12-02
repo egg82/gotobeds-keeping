@@ -5,6 +5,7 @@ import type { LedgerView, TermView } from '../../api';
 import { el } from '../dom';
 import { dayText } from '../facts';
 import type { Send } from './choices';
+import { actionButton, decision, region } from '../../actions/vocabulary';
 
 /** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
  * night), null before; `hand` is null unless it can be handed over now. */
@@ -45,29 +46,25 @@ export function noteOf(entry: LedgerView): Note {
 }
 
 function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
-  const li = el(doc, 'li', 'note', el(doc, 'b', 'who', note.who));
+  const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(el(doc, 'span', 'due', note.due));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
-  for (const term of note.terms) {
-    const button = el(doc, 'button', 'obj hand', term.label);
-    button.type = 'button';
-    button.addEventListener('click', () => send('terms', term.payload, button));
-    li.append(button);
+  for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label }, 'obj hand', (b) => send('terms', term.payload, b)));
+  if (note.hand !== null) {
+    const hand = note.hand;
+    li.append(actionButton(doc, 'note_hand_over', {}, 'obj hand', (b) => send(hand.kind, hand.payload, b)));
   }
-  for (const [label, act, quiet] of [['Hand over', note.hand, false], ['Turn it down', note.decline, true]] as const) {
-    if (act === null) continue;
-    const button = el(doc, 'button', quiet ? 'obj hand quiet' : 'obj hand', label);
-    button.type = 'button';
-    button.addEventListener('click', () => send(act.kind, act.payload, button));
-    li.append(button);
+  if (note.decline !== null) {
+    const decline = note.decline;
+    li.append(actionButton(doc, 'note_turn_down', {}, 'obj hand quiet', (b) => send(decline.kind, decline.payload, b)));
   }
   return li;
 }
 
 export function drawLedger(doc: Document, entries: LedgerView[], send: Send): HTMLElement {
-  const wall = el(doc, 'ul', 'ledger');
+  const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
   for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send));
   return wall;

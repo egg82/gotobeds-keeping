@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { makeGuide } from '../../src/counter/make/guide';
-import { waitLabel } from '../../src/counter/talk/visitor';
+import { waitLabel } from '../../src/actions/vocabulary';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import saltJar from './fixtures/salt_jar_offers_wait.json';
 import madeTea from './fixtures/made_tea.json';

@@ -2,7 +2,7 @@
 // the talk slot), the counter top as the work surface, and the drawer front as the edge shelf. `counter` is null before
 // there is a save to draw from: the same room, with no facts.
 import { sprite, type Kind } from './art';
-import { el, inert } from './dom';
+import { el } from './dom';
 import { hoursText, type Counter } from './facts';
 import { makeGuide, type MakeGuide } from './make/guide';
 import { blankRow } from './make/labels';
@@ -16,6 +16,7 @@ import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
+import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -64,7 +65,7 @@ slip swaps it in, and not the buttons. */
 function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLElement {
   const say = el(doc, 'div', 'say', slip);
   say.setAttribute('aria-live', 'polite');
-  return el(doc, 'div', 'talk', say, choices);
+  return decision(el(doc, 'div', 'talk', say, choices));
 }
 
 /** The window, and under it, beside the church door's chalk, the village's signs (wide screens; the day strip has them on
@@ -99,37 +100,28 @@ export function candle(doc: Document, hour: Hour): HTMLElement {
 /** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
  * First lights it as the one control that acts. */
 function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
-  const parts = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Mortar')];
-  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) return inert(doc, 'obj tool', ...parts);
-  const button = el(doc, 'button', guide === null ? 'obj tool live' : 'obj tool live target', ...parts);
-  button.type = 'button';
-  button.addEventListener('click', () => actions.openMortar());
-  return button;
+  const icon = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)')];
+  if (counter === null || (counter.recipes.length === 0 && counter.assessor?.book_back == null)) return iconButton(doc, 'open_mortar', {}, 'obj tool', null, icon);
+  return iconButton(doc, 'open_mortar', {}, guide === null ? 'obj tool live' : 'obj tool live target', () => actions.openMortar(), icon);
 }
 
 /** The herb basket opens the supplies sheet while anything comes now (the afternoon's, or a forager at the counter);
  * otherwise, and while a guided First runs, it is inert. */
 function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
-  const parts = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Supplies')];
-  if (counter === null || guide !== null || !hasSourcing(counter.sourcing)) return inert(doc, 'obj tool', ...parts);
-  const button = el(doc, 'button', 'obj tool live', ...parts);
-  button.type = 'button';
-  button.addEventListener('click', () => actions.openSupplies());
-  return button;
+  const icon = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)')];
+  const live = counter !== null && guide === null && hasSourcing(counter.sourcing);
+  return iconButton(doc, 'open_supplies', {}, live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
 }
 
 /** The jar on the counter opens the arranging shelves while there are any; while a guided First runs it is inert. */
 function shelves(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
-  const parts = [sprite(doc, 'icons', 'jar_flask_gold', 'icon grade', 'var(--su)'), el(doc, 'span', '', 'Shelves')];
-  if (counter === null || guide !== null || counter.shelves.length === 0) return inert(doc, 'obj tool', ...parts);
-  const button = el(doc, 'button', 'obj tool live', ...parts);
-  button.type = 'button';
-  button.addEventListener('click', () => actions.openShelves());
-  return button;
+  const icon = [sprite(doc, 'icons', 'jar_flask_gold', 'icon grade', 'var(--su)')];
+  const live = counter !== null && guide === null && counter.shelves.length > 0;
+  return iconButton(doc, 'open_shelves', {}, live ? 'obj tool live' : 'obj tool', live ? () => actions.openShelves() : null, icon);
 }
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
-  const top = el(doc, 'div', 'surface region planks');
+  const top = region(el(doc, 'div', 'surface region planks'), 'table');
   if (counter !== null) top.append(...blankRow(doc, counter.blanks), drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
   top.append(shelves(doc, counter, actions, guide), supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide),
@@ -140,41 +132,37 @@ function surface(doc: Document, counter: Counter | null, parts: Parts, actions: 
 /** The door is the one tall sprite on the shelf: half the icons' scale, still a whole number, so it fits the button. */
 const SHELF_SCALE: Record<string, string> = { door: 'max(1, round(down, calc(var(--su) / 2), 1))' };
 
-export function shelfButton(doc: Document, kind: Kind, art: string, label: string, onTap: ((b: HTMLElement) => void) | null): HTMLElement {
-  const icon = sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)');
-  const button = onTap === null ? inert(doc, 'obj', icon, el(doc, 'span', '', label)) : el(doc, 'button', 'obj', icon, el(doc, 'span', '', label));
-  if (onTap !== null) {
-    button.type = 'button';
-    button.addEventListener('click', () => onTap(button));
-  }
-  return button;
+export function shelfButton(doc: Document, kind: Kind, art: string, id: ActionId, onTap: ((b: HTMLElement) => void) | null, fill: Fill = {}): HTMLElement {
+  return iconButton(doc, id, fill, 'obj', onTap, [sprite(doc, kind, art, 'icon grade', SHELF_SCALE[art] ?? 'var(--su)')]);
 }
 
-/** Ends the slot: always there once there is a counter, and it asks before it does. */
-export function endButton(doc: Document, counter: Counter | null, endSlot: () => void): HTMLElement {
-  const button = counter === null
-    ? shelfButton(doc, 'icons', 'taper', 'End slot', null)
-    : shelfButton(doc, 'icons', 'taper', `End ${counter.slot.label.toLowerCase()}`, () => endSlot());
+/** Ends the slot: always there once there is a counter, and it asks before it does; inert with `endSlot` null. */
+export function endButton(doc: Document, counter: Counter | null, endSlot: (() => void) | null): HTMLElement {
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', counter === null ? null : endSlot, { slot: counter?.slot.label ?? 'slot' });
   button.classList.add('end');
   return button;
 }
 
+/** The edge shelf's nav, marked as the bar region. */
+export function shelfBar(doc: Document): HTMLElement {
+  const bar = region(el(doc, 'nav', 'shelf region front'), 'bar');
+  bar.setAttribute('aria-label', 'Edge shelf');
+  return bar;
+}
+
 /** The edge shelf. While a guided First runs, every shelf control is inert: only the lit one acts. */
 function shelf(doc: Document, counter: Counter | null, actions: Actions, guided: boolean): HTMLElement {
-  const bar = el(doc, 'nav', 'shelf region front');
-  bar.setAttribute('aria-label', 'Edge shelf');
+  const bar = shelfBar(doc);
   const live = (act: () => void) => (guided ? null : act);
-  const end = guided ? shelfButton(doc, 'icons', 'taper', `End ${counter?.slot.label.toLowerCase() ?? 'slot'}`, null) : endButton(doc, counter, () => actions.endSlot());
-  end.classList.add('end');
   bar.append(
-    shelfButton(doc, 'icons', 'book', 'Grimoire', counter === null ? null : live(() => actions.openGrimoire())),
-    shelfButton(doc, 'icons', 'calendar', 'Calendar', live(() => actions.openCalendar())),
-    shelfButton(doc, 'props', 'cord_icon', 'Cords', null),
-    shelfButton(doc, 'props', 'window_frame', 'Window', counter === null ? null : live(() => actions.openWindow())),
+    shelfButton(doc, 'icons', 'book', 'open_grimoire', counter === null ? null : live(() => actions.openGrimoire())),
+    shelfButton(doc, 'icons', 'calendar', 'open_calendar', live(() => actions.openCalendar())),
+    shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
+    shelfButton(doc, 'props', 'window_frame', 'open_window', counter === null ? null : live(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    end,
-    shelfButton(doc, 'icons', 'lantern', 'Menu', live(() => actions.toTitle())),
-    shelfButton(doc, 'props', 'door', 'Back room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
+    endButton(doc, counter, live(() => actions.endSlot())),
+    shelfButton(doc, 'icons', 'lantern', 'menu', live(() => actions.toTitle())),
+    shelfButton(doc, 'props', 'door', 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
   return bar;
 }

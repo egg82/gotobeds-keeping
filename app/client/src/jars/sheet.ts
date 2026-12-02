@@ -9,6 +9,7 @@ import { applyScale, scaleFor } from '../counter/scale';
 import { DOWN_LINE } from '../counter/talk/play';
 import type { PageState, StateStack } from '../shell/stack';
 import { drawShelf } from './draw';
+import { actionButton, sheetOf } from '../actions/vocabulary';
 
 export class JarSheet implements PageState {
   trace() { return { screen: 'jars' }; }
@@ -25,10 +26,8 @@ export class JarSheet implements PageState {
     this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const close = el(doc, 'button', 'obj close', 'Close');
-    close.type = 'button';
-    close.addEventListener('click', () => this.stack.pop());
-    const sheet = el(doc, 'div', 'sheet ach-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Jar shelf'), close), el(doc, 'div'));
+    const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
+    const sheet = sheetOf(el(doc, 'div', 'sheet ach-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Jar shelf'), close), el(doc, 'div')));
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-label', 'Jar shelf');
     layer.append(sheet);

@@ -2,6 +2,7 @@
 import { el } from '../../counter/dom';
 import type { Script } from '../guide/engine';
 import type { Ui } from './control';
+import { doneButton, workingRegion } from '../../actions/working';
 
 function pips(doc: Document, total: number, at: number): HTMLElement {
   const row = el(doc, 'span', 'pips');
@@ -21,11 +22,7 @@ export function drawStep(doc: Document, script: Script, ui: Ui): HTMLElement {
 
 /** After the commit: the closing line, and the one control that goes back to the counter. */
 export function drawDone(doc: Document, script: Script, back: () => void): HTMLElement {
-  const go = el(doc, 'button', 'obj target leave', 'Back to the counter');
-  go.type = 'button';
-  go.dataset['key'] = 'leave';
-  go.addEventListener('click', back);
-  const box = el(doc, 'div', 'dx-guide done', el(doc, 'p', 'now', script.done), go);
+  const box = workingRegion(el(doc, 'div', 'dx-guide done', el(doc, 'p', 'now', script.done), doneButton(doc, 'counter', back)));
   box.setAttribute('role', 'status');
   return box;
 }

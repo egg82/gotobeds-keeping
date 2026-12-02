@@ -88,7 +88,7 @@ const notes = before.ledger.map(noteOf);
 assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['bryony_gran_tired', null], ['wat_kit_renewal', 'Keeping owed']]);
 
 // Staying up is offered at night with its price said before the player commits, and not at all off the night.
-assert.deepEqual(room.stayUp, { title: "Stay up: costs a night's sleep", price: "Buys 6 more hours · You'll sleep through tomorrow morning",
+assert.deepEqual(room.stayUp, { price: "Buys 6 more hours · You'll sleep through tomorrow morning",
   later: room.stayUp?.later ?? '', workable: true });
 assert.equal(backRoomFrom({ ...before, stay_up: null }).stayUp, null);
 assert.equal(backRoomFrom({ ...before, stay_up: { ...before.stay_up!, workable: false } }).stayUp?.workable, false);

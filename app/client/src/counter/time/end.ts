@@ -9,6 +9,7 @@ import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
 import { lapseLines, letGoLines } from './letgo';
 import { passingText } from './waits';
+import { actionButton, sheetOf } from '../../actions/vocabulary';
 
 function list(doc: Document, className: string, rows: string[], heading?: string): HTMLElement {
   const box = el(doc, 'div', className);
@@ -35,16 +36,13 @@ export class EndSheet implements PageState {
     this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const keep = el(doc, 'button', 'obj', 'Not yet');
-    keep.type = 'button';
-    keep.addEventListener('click', () => this.stack.pop());
+    const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
     const { sit } = this;
-    const end = el(doc, 'button', 'obj end-go', sit === null ? `End ${slot}` : `Sit out the ${slot}`);
-    end.type = 'button';
-    end.addEventListener('click', () => (sit === null ? this.send('end_slot', {}, end) : this.send('wait', { hours: sit.hours }, end)));
+    const end = actionButton(doc, sit === null ? 'end_slot_go' : 'sit_out_go', { slot }, 'obj end-go',
+      (b) => (sit === null ? this.send('end_slot', {}, b) : this.send('wait', { hours: sit.hours }, b)));
     const said = el(doc, 'div', 'let-go-said');
     const title = sit === null ? `End the ${slot}?` : `Sit out the ${slot}?`;
-    layer.append(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', title), said, el(doc, 'div', 'wait-foot', keep, end)));
+    layer.append(sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', title), said, el(doc, 'div', 'wait-foot', keep, end))));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     keep.focus();

@@ -11,40 +11,41 @@ import { el } from '../dom';
 import { takesText } from '../facts';
 import { holdsText, labelText, owedTexts, usedText } from './holdings';
 import { sealedText } from '../room/assessor';
+import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Payload = Record<string, string | number>;
 export type Send = (kind: string, payload: Payload, control: HTMLElement) => void;
 
-/** One choice: what it says, and what it does. `quiet` marks a way of letting go, drawn beneath the choices that take the
- * work up; `primary` the choice that does, drawn across the row, and `lit` while it is the only live action. */
-export type Spec = { label: string; command: { kind: string; payload: Payload }; quiet?: true; primary?: true; lit?: true };
+/** One choice: its action (what it says, from the vocabulary), and the command it sends. `quiet` marks a way of letting go,
+ * drawn beneath the choices that take the work up; `primary` the choice that does, drawn across the row, and `lit` while
+ * it is the only live action. */
+export type Spec = { action: ActionId; fill: Fill; label: string; command: { kind: string; payload: Payload }; quiet?: true; primary?: true; lit?: true };
+
+function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {}): Spec {
+  return { action, fill, label: labelOf(action, fill), command: { kind, payload } };
+}
 
 /** The choices for the beat at the counter, by its kind, apart from a diagnosis's first, opening its case (`lookSpec`). A
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
  * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
  * declinable offer adds turning it down last. */
 export function choiceSpecs(visit: CounterView, waiting = false): Spec[] {
-  const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
+  const letGo = spec('let_go', { who: 'them' }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit, waiting);
-  if (visit.terms != null) {
-    return visit.terms.map((t) => ({ label: t.name, command: { kind: 'terms', payload: { visit: visit.beat, term: t.term } } }));
-  }
+  if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
-    const take: Spec = { label: 'Take the trade', command: { kind: 'trade', payload: { visit: visit.beat } } };
-    return visit.trade?.takeable === true ? [take, next('Let them go')] : [next('Let them go')];
+    const take = spec('take_trade', {}, 'trade', { visit: visit.beat });
+    return visit.trade?.takeable === true ? [take, letGo] : [letGo];
   }
-  const decline: Spec[] = visit.declinable
-    ? [{ label: 'Turn it down', command: { kind: 'decline', payload: { visit: visit.beat } }, quiet: true }] : [];
+  const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', {}, 'decline', { visit: visit.beat }), quiet: true }] : [];
   if (visit.kind === 'ask') {
-    const picks = (visit.picks ?? []).map((p) => ({ label: p.name, command: { kind: 'choose', payload: { visit: visit.beat, pick: p.pick } } }));
-    return [...(picks.length > 0 ? picks : [next('Let them go')]), ...decline];
+    const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
+    return [...(picks.length > 0 ? picks : [letGo]), ...decline];
   }
-  if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...next('Keep it for later'), quiet: true as const }] : []), ...decline];
+  if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }] : []), ...decline];
   return decline;
 }
-
-const lower = (name: string): string => name.charAt(0).toLowerCase() + name.slice(1);
 
 /** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
  * go without it (not offered on the guided First); or, when it is not made, saying so. A scene that offers a wait (the
@@ -53,41 +54,40 @@ const lower = (name: string): string => name.charAt(0).toLowerCase() + name.slic
 function owingSpecs(visit: CounterView, waiting: boolean): Spec[] {
   const { owing } = visit;
   const first = visit.who[0]?.name.split(' ')[0] ?? 'them';
-  if (owing == null) return waiting ? [{ label: `Let ${first} go`, command: { kind: 'next', payload: {} }, quiet: true }] : [];
-  const name = lower(owing.remedy.name);
-  if (!owing.handable) return [{ label: `Say the ${name} is not ready`, command: { kind: 'next', payload: {} } }];
-  const hand: Spec = { label: `Hand over the ${name}`, command: { kind: 'hand_over', payload: { visit: owing.visit } }, primary: true,
+  if (owing == null) return waiting ? [{ ...spec('let_go', { who: first }, 'next'), quiet: true }] : [];
+  const remedy = { remedy: owing.remedy.name };
+  if (!owing.handable) return [spec('not_ready', remedy, 'next')];
+  const hand: Spec = { ...spec('hand_over', remedy, 'hand_over', { visit: owing.visit }), primary: true,
     ...(owing.leavable ? {} : { lit: true as const }) };
-  return owing.leavable ? [hand, { label: `Let ${first} go without it`, command: { kind: 'next', payload: {} }, quiet: true }] : [hand];
+  return owing.leavable ? [hand, { ...spec('let_go_without', { who: first }, 'next'), quiet: true }] : [hand];
 }
 
 /** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */
 export function goOnSpec(visit: CounterView | null, waiting = false): Spec | null {
-  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit, waiting).length === 0 ? { label: 'Go on', command: { kind: 'next', payload: {} } } : null;
+  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit, waiting).length === 0 ? spec('go_on', {}, 'next') : null;
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
 export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) => void): Offer | null {
   return visit.kind === 'diagnosis' && visit.terms == null
-    ? { label: 'Look into it', open: openCase, ...(visit.guided === true ? { lit: true as const } : {}) } : null;
+    ? { ...offer('look_into_it', {}, openCase), ...(visit.guided === true ? { lit: true as const } : {}) } : null;
 }
 
-function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
-  const b = el(doc, 'button', ['obj choice', ...(spec.quiet === true ? ['quiet'] : []), ...(spec.primary === true ? ['primary'] : []),
-    ...(spec.lit === true ? ['target'] : [])].join(' '), spec.label);
-  b.type = 'button';
-  b.addEventListener('click', () => send(spec.command.kind, spec.command.payload, b));
-  return b;
+function drawChoice(doc: Document, s: Spec, send: Send): HTMLButtonElement {
+  const className = ['obj choice', ...(s.quiet === true ? ['quiet'] : []), ...(s.primary === true ? ['primary'] : []),
+    ...(s.lit === true ? ['target'] : [])].join(' ');
+  return actionButton(doc, s.action, s.fill, className, (b) => send(s.command.kind, s.command.payload, b));
 }
 
-/** A wait the scene at the counter offers: it opens a sheet showing what passes before anything is sent. */
-export type Offer = { label: string; open: (control: HTMLElement) => void; lit?: true };
+/** A choice that opens a sheet or the case before anything is sent: a wait, sitting the slot out, looking into it. */
+export type Offer = { action: ActionId; fill: Fill; label: string; open: (control: HTMLElement) => void; lit?: true };
 
-function offerButton(doc: Document, offer: Offer, className: string): HTMLButtonElement {
-  const b = el(doc, 'button', offer.lit === true ? `${className} target` : className, offer.label);
-  b.type = 'button';
-  b.addEventListener('click', () => offer.open(b));
-  return b;
+export function offer(action: ActionId, fill: Fill, open: (control: HTMLElement) => void): Offer {
+  return { action, fill, label: labelOf(action, fill), open };
+}
+
+function offerButton(doc: Document, o: Offer, className: string): HTMLButtonElement {
+  return actionButton(doc, o.action, o.fill, o.lit === true ? `${className} target` : className, (b) => o.open(b));
 }
 
 /** Sitting in the front room with nobody at the counter, for the hours the API offers (`idle`). The label names no
@@ -95,15 +95,15 @@ function offerButton(doc: Document, offer: Offer, className: string): HTMLButton
  * slot, so the choice opens what ending it lets go first (`sitOut`): "Sit out the morning". */
 export function idleSpec(idle: IdleView, slotLabel: string, sitOut: () => void): Spec | Offer {
   const { hours } = idle;
-  if (idle.ends_slot) return { label: `Sit out the ${slotLabel.toLowerCase()}`, open: sitOut };
-  return { label: hours === 1 ? 'Sit an hour' : `Sit ${hours} hours`, command: { kind: 'wait', payload: { hours } } };
+  if (idle.ends_slot) return offer('sit_out', { slot: slotLabel }, sitOut);
+  return spec('sit', { hours }, 'wait', { hours });
 }
 
 /** The choice buttons (a scene's offered wait first), and the shop's one plain line when something was refused. Empty
  * until the lines are read, then a diagnosis's opening its case first. With nobody at the counter, the only choice is `idle`, when the API offers it. */
 export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
   offer: Offer | null = null, idle: Spec | Offer | null = null, openCase: (control: HTMLElement) => void = () => undefined): HTMLElement {
-  const box = el(doc, 'div', 'choices');
+  const box = region(el(doc, 'div', 'choices'), 'choices');
   if (message !== null) {
     const line = el(doc, 'p', 'shop-line', message);
     line.setAttribute('role', 'status');

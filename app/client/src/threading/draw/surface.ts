@@ -2,7 +2,9 @@
 // the charms, the live reading, and at the foot what tying off costs beside the control that does it. The mock-up's
 // "Threading Kit's keeping", laid on the brewing table.
 import type { Leave } from '../../backroom/working';
-import { el, inert } from '../../counter/dom';
+import { el } from '../../counter/dom';
+import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf } from '../words';
 import { control, type Ui } from './control';
@@ -17,19 +19,14 @@ function head(doc: Document, work: Job): HTMLElement {
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.guided && !ui.hand.locked;
-  const back = leaving ? el(doc, 'button', 'obj back', 'Back') : inert(doc, 'obj back', 'Back');
-  if (leaving) {
-    back.type = 'button';
-    back.addEventListener('click', () => leave.back());
-  }
-  back.dataset['key'] = 'back';
+  const back = leaveButton(doc, leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
-  const tie = control(doc, ui, { kind: 'commit' }, 'commit', 'commit', 'Tie off');
-  return el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), el(doc, 'span', 'price', work.price), tie);
+  const tie = commitControl('tie_off', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), el(doc, 'span', 'price', work.price), tie));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   const ringSide = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawRing(doc, ui));
   const side = el(doc, 'div', 'th-side', guideBox(doc, ui, walking, () => leave.done()), drawCharms(doc, ui), drawStatus(doc, ui));
-  return el(doc, 'div', 'th planks', head(doc, work), el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave));
+  return decision(el(doc, 'div', 'th planks', head(doc, work), el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave)));
 }

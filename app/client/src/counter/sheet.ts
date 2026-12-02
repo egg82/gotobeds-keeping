@@ -10,6 +10,7 @@ import { applyScale, scaleFor } from './scale';
 import type { Send } from './talk/choices';
 import { drawWaits } from './time/wait-panel';
 import { loadOptions } from './time/waits';
+import { actionButton, sheetOf } from '../actions/vocabulary';
 
 export class CalendarSheet implements PageState {
   trace() { return { screen: 'calendar' }; }
@@ -24,12 +25,10 @@ export class CalendarSheet implements PageState {
     this.open = true;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    const close = el(doc, 'button', 'obj close', 'Close');
-    close.type = 'button';
-    close.addEventListener('click', () => this.stack.pop());
+    const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Calendar'), close);
     const week = this.counter === null ? el(doc, 'div', 'cal') : drawCalendar(doc, this.counter, []);
-    const sheet = el(doc, 'div', 'sheet', head, week);
+    const sheet = sheetOf(el(doc, 'div', 'sheet', head, week));
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);

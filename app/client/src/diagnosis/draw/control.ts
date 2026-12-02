@@ -32,11 +32,13 @@ export function control(
   if (!allows(ui, action)) {
     const dead = inert(doc, classes, ...children);
     dead.dataset['key'] = key;
+    dead.dataset['control'] = key;
     return dead;
   }
   const button = el(doc, 'button', classes, ...children);
   button.type = 'button';
   button.dataset['key'] = key;
+  button.dataset['control'] = key;
   button.addEventListener('click', () => ui.act(action, button));
   return button;
 }
