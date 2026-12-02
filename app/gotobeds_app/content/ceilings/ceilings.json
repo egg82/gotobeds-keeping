@@ -1,0 +1,10 @@
+{
+  "note": "Each working's piece count has a ceiling: more pieces in play stop being fun. A ceiling is raised only by an owner decision after playtest, never to fit one case. A held case is over today, listed with the count it opens with and the issue to bring it under; the list may only shrink.",
+  "ceilings": {"diagnosis": 5, "bottle": 6, "threading": 6, "unthreading": 5, "forgetting": 6},
+  "held": [
+    {"working": "unthreading", "case": "maud_nights", "in_play": 9, "issue": 298},
+    {"working": "unthreading", "case": "maud_yesterday", "in_play": 9, "issue": 298},
+    {"working": "unthreading", "case": "maud_years", "in_play": 9, "issue": 298},
+    {"working": "unthreading", "case": "maud_whole", "in_play": 9, "issue": 298}
+  ]
+}

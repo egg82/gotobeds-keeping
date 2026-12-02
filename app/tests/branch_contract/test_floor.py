@@ -103,7 +103,7 @@ def test_a_prerequisite_that_meets_no_target_is_let_go_too_and_fails_unheld(monk
 def test_a_target_no_route_reaches_and_a_held_line_no_longer_checked_both_fail():
     w = shipped().world()
     route = next(r for r in load_routes(w) if r.to == "nine_nights")
-    unreached = missing(route, "bryony_tom_cough", "diagnosis")
+    unreached = missing(missing(route, "bryony_tom_cough", "diagnosis"), "bryony_tom_again", "diagnosis")
     checked = check_floor(shipped(), (unreached,), {("way:bryony", "bryony_keep_gran"): 2}, frozenset({"way:bryony"}),
                           day=BRYONY_WAY_DAY)
     assert sorted(f.violation.detail for f in checked.failures) == [

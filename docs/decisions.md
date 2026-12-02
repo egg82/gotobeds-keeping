@@ -234,7 +234,7 @@ the request that matter are linked to the pieces they name, as data on the reque
 words. A clue is always in the text (her break in speech, then a beat in the shop's voice for the yawn); the portrait carries
 it too only when the owned art has the expression. At the end it walks through why the puzzle was solved that
 way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
-a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case; previews stay
+a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case and up to the working's ceiling (below); previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
 grimoire fails visibly in the fiction and costs a retry. The page gets only the grimoire's public table of a case;
@@ -249,12 +249,35 @@ placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the 
 bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
-piece count rising. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
+piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (a dog
 gone into the fen, a lost ring, a voice). Lettice's brother Jory is not one: in the story bible he walks back up out of
 the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).
+
+Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
+work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
+they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
+pieces a case opens with, and a content check at load refuses a case over its working's:
+
+| Working | Ceiling | Counted as |
+|---|---|---|
+| Diagnosis | 5 | features |
+| Witch bottle | 6 | items |
+| Threading | 6 | charms |
+| Unthreading | 5 | live charms, worst over every start the ring's earlier cases can leave |
+| Forgetting | 6 | herbs (two rows of three fit the 28 em bundle) |
+
+The playtest ranking behind them. Difficulty, easiest first: diagnosis, bottle, threading and forgetting (tied),
+unthreading. Fun, most first: bottle, forgetting, diagnosis, threading, unthreading. How each ramps: diagnosis slowest per case, with the most room; the
+bottle adds a piece every two or three cases; threading adds one rarely, at a patron's turning point; unthreading stays
+flat, its difficulty coming from structure rather than size, since the story needs it often (Abner four times, Gran,
+Kit, Mother Sedge); forgetting ramps slowly, like threading, and comes back more often than threading
+because it is fun. Only the owner raises a
+ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 charms and are held over the
+ceiling in the same file until #298 makes only the visit's own subject's charms live; a held line may only shrink, and
+comes off when its case is at or under the ceiling.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
@@ -375,9 +398,13 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    day and whatever any patron's trust ("no patron's trust stops the work taking you"). It can only come before the
    ending day, since no working is done after it.
 2. **The shop**: the back room was never opened, so the save has no working.
-3. **Everyone else is all right**: no keeping, calling back or forgetting, and every patron's visit that came with a real
-   problem concluded meeting it. A regular's visit whose real-problem reply credits a patron counts as that patron's
-   (Gran's releasing is Bryony's), and a releasing counts by its case's outcome. A visit that never came asks nothing.
+3. **Everyone else is all right**: no keeping, calling back or forgetting, and each patron's fate met (ruling on #270:
+   not every real problem, since each of thirteen visits was then a single point of failure). A fate is what the
+   ending's scene shows: Bryony sleeps and tells Tom no herself, Lettice has said what she did, Kit has been asked what he
+   wants, Maud is cross with Abner about the gate. It is read from results, as `fates` on the ending's row (a `when` on
+   one beat for each visit that can meet it, any one of which counts), so a later visit makes up a missed one, and a
+   releasing counts by its case's outcome. Every patron has at least two such visits, which a test on the shipped content
+   holds.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.
 5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
@@ -550,14 +577,18 @@ walking in her sleep. Ebba's figure moves to the first post on day 429 (a `figur
 
 Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
 anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
-for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps (`bryony_tom_cough`
-standing `bryony_told`); Lettice has told the bar about the door (`lettice_dream` standing `lettice_confessed`); Kit has
-outgrown his coat and Wat asked him what he wants for Christmas (`wat_kit_grow` standing `kit_grows`); Maud made Abner
-rehang the gate (`abner_maud_changing` standing `maud_changing`). Then Cobb's April count of forty, Agnes growing in the
+for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate. Each is met by either of two
+visits (ruling on #270), so the scenes name no visit and read only the ending, and their lines hold whichever came:
+Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
+(`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
+Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
+holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
+on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
+told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
+that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
-church door moving and Hob's milk turning. The rule leaves each of those results exactly one value, so each clause names
-it alone, and its test derives that value from the shipped visits: a result added later that also meets the real
-problem fails it. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
+church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
 the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
 name on the last line of Ebba's list, shown beside the scene. In the sleep version it is four in the morning at the
 counter and they can't tell whether what they feel is relief; in the light version they slept, and stand in the open
@@ -640,7 +671,7 @@ Where any visit counts, passing the floor means at least two routes that differ 
   failure when a route is added that reaches the target without it. A new route is evidence, never a loosening: it has
   to reach.
 - What counts toward a target follows from what reaches it: its patrons' visits, and those credited to them, for a way,
-  a patron's ending or a mix; every patron's real-problem visit for Everyone else is all right; nothing for The shop,
+  a patron's ending or a mix; every visit that can meet a patron's fate for Everyone else is all right; nothing for The shop,
   which is reached by leaving work undone.
 - **An ending nobody aims for is marked `exempt` on its row** (Spread thin and Into the marsh; design ruling on #271,
   2026-12-01). It is the price of what the player did, and a failure ending owes no second route, so the floor counts no
@@ -656,6 +687,14 @@ Where any visit counts, passing the floor means at least two routes that differ 
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
   follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
   content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
+- **Standing owner approval (2026-12-01): "Visits that come up if you missed the first time are okay, and help fill
+  in gaps."** A make-up visit that only comes when an earlier visit was missed needs no further owner approval, even if it
+  adds a visit the bible doesn't list, provided it re-offers the same real problem in the patron's voice, invents no new
+  secret or canon fact, and never comes back after an explicit decline. Bryony's second chance at Tom
+  (`bryony_tom_again`) is one.
+- **Who approves what (the owner's standing delegation, 2026-12-01):** the owner judges the overall arc and the story
+  bible, and gives general guidance. Detail-level content that leaves the bible as it is (regulars' cases, small story
+  facts) is the design session's to rule; a change to the bible or the arc still goes to the owner.
 
 **Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
 of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
@@ -739,7 +778,7 @@ rulings on #94, 2026-12-01):
   (`abner_maud_changing`).
 - Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
   shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off`, after Bryony 2's real-problem
-  result). That last covers the hardest route, which has no keeping in it.
+  result, or `bryony_called_it_off_late`, after the second chance on day 46). That last covers the hardest route, which has no keeping in it.
 - Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
   or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).
@@ -1171,10 +1210,10 @@ steered run is short of Wat's trust on day 150 and close on day 246; a seeded te
 Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
 `second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
 does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
-has a result `stands` reads Abner 3 as it, so Maud's last visit, her fates and Everyone else is all right (which asks
-that every real problem was met) read the make-up; left or turned down, her years stand `left` or `declined` and she goes
-back to the water. The simulator's branch runs steer a second chance `left` so a first missed stands missed. The
-floor's held line for Abner 3 under Everyone else is gone.
+has a result `stands` reads Abner 3 as it, so Maud's later visits read the make-up; left or turned down, her years stand
+`left` or `declined` and she goes back to the water. Everyone else is all right does not ask for her years: Abner's
+fate there is met by her dropsy or her changing (#285). The simulator's branch runs steer a second chance `left` so a
+first missed stands missed.
 
 - **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
   settling.
