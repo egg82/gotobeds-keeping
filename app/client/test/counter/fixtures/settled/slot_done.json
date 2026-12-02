@@ -221,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_bell",
+   "id": "idle_off_household",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,7 +230,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The church bell gives a single stroke and stops. Nobody comes out to see why.",
+     "text": "A woman wants sleep for her whole household and counts them off for you: her man, her sister, her boy, and the boy by the door. She has the one boy.",
      "points_at": [],
      "cue": null
     }

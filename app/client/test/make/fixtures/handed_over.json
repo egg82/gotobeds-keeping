@@ -308,7 +308,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_hymn",
+   "id": "idle_shutter",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -317,7 +317,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "In the house opposite, a woman sings the first verse of a hymn three times over and never gets to the second.",
+     "text": "A loose shutter over the road bangs for an hour before somebody comes out to tie it.",
      "points_at": [],
      "cue": null
     }
