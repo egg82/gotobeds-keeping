@@ -4,11 +4,19 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import ENDING_KINDS, FICTIONS, PATRONS_OF_KIND, EndingType, Endings
+from .model_endings import ENDING_KINDS, FICTIONS, PATRONS_OF_KIND, EbbaMove, EndingType, Endings
+
+
+def _move(data: Any, where: str) -> EbbaMove | None:
+    if data is None:
+        return None
+    o = obj(data, where, ("day", "post"))
+    post = None if o["post"] is None else count(o["post"], at(where, "post"), 0)
+    return EbbaMove(count(o["day"], at(where, "day")), post)
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "source"), ("finished", "unfinished", "scenes", "fiction"))
+    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -25,7 +33,7 @@ def _ending(data: Any, where: str) -> EndingType:
     if len(set(fiction)) != len(fiction):
         raise Fault(at(where, "fiction"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
-                      fiction=fiction, scenes=scenes)
+                      fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")))
 
 
 @faults_as(ContentFormatError)

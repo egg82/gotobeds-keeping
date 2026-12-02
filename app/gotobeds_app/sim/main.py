@@ -32,19 +32,20 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     every slot that offers it (`sitting.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes."""
     target = days if days is not None else target_day(library)
+    world = library.world()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
     for seed in range(1, seeds + 1):
         for player in PLAYERS:
             run = play(library, seed, player, target)
-            print_run(run)
+            print_run(run, world)
             failures += run.failures
         sitter = play(library, seed, "sitter", target, using=Sitter())
-        print_run(sitter)
+        print_run(sitter, world)
         print_repeats(sitter, plain_pools(library))
         failures += sitter.failures
-    for branch in (*check_branches(library), *check_term_bands(library, library.world())):
+    for branch in (*check_branches(library), *check_term_bands(library, world)):
         print_branch(branch)
         failures += branch.failures
     for named in check_names(library):

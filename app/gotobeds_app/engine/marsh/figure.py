@@ -8,6 +8,10 @@ work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays
 overnight and is never seen moving. The window shows her on a clear day (the calendar lists no weather) in a daylight
 slot, unless she is at the back step, which the window cannot see.
 
+Once an ending is fixed, its fiction can move her (`EndingType.ebba`): from its day she stands at the post it names, or is
+off the causeway altogether (`stands_at`), and the window and the simulator's report read that. The riders below keep
+to the workings' post, since an ending fixes nothing until its own scenes say so and riders stop once it is fixed.
+
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
 (`arrival_day`), which is a beat and so stops a skip or a wait, and then on every played day's morning after; on days
 that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). On a played day the content's report for her post rides along after the morning's
@@ -53,6 +57,16 @@ def _reached(state: State, day: int) -> int:
     return 1 if needed == 0 else _nights(state, day)[needed - 1] + 1
 
 
+def stands_at(state: State, world: World, day: int) -> int | None:
+    """The post she stands at on `day`: the fixed ending's move from its day on, otherwise the workings'; None when the
+    ending has taken her off the causeway."""
+    endings = world.content.endings
+    fixed = None if state.ending is None or endings is None else next(
+        (e for e in endings.endings if e.id == state.ending.id), None)
+    move = None if fixed is None else fixed.ebba
+    return post_on(state, day) if move is None or day < move.day else move.post
+
+
 def is_clear(world: World, day: int) -> bool:
     return world.calendar.facts(day).weather is None
 
@@ -61,7 +75,7 @@ def seen_post(state: State, world: World) -> int | None:
     """The post the window shows her at now, or None when it shows her nowhere."""
     if state.slot is Slot.NIGHT or not is_clear(world, state.day):
         return None
-    at = post_on(state, state.day)
+    at = stands_at(state, world, state.day)
     return None if at == BACK_STEP else at
 
 
