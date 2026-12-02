@@ -1,8 +1,9 @@
 """The shipped world, and a save walked to the ending day that never works a night."""
+from dataclasses import replace
 from functools import cache
 
 from gotobeds_app.content.forgettings.cases import HearthForgetting
-from gotobeds_app.engine import Decline, EndSlot, Name, Next, State, World, apply, counter, new_game
+from gotobeds_app.engine import Decline, EndSlot, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
 
 
@@ -65,3 +66,30 @@ def beats(state: State, limit: int = 20) -> list[str]:
         out.append(beat)
         state = apply(state, Next(), w)
     return out
+
+
+def fixed(ending: str, kind: str, colouring: str, door: str | None = None, results: tuple[tuple[str, str], ...] = (),
+          terms: tuple[tuple[str, str], ...] = ()) -> State:
+    """The walked save with `ending` fixed on it, coloured so, with `door` at the door and `results` and `terms` added."""
+    state = walk()
+    return replace(state, ending=Reached(ending, kind, colouring, door), results=(*state.results, *results),
+                   terms=(*state.terms, *terms))
+
+
+def seen(state: State, until: int) -> tuple[list[tuple[int, Slot, str]], State]:
+    """Every beat seen from `state` to the end of day `until`, with its day and slot, and the state reached."""
+    w, out = shipped_world(), list[tuple[int, Slot, str]]()
+    while state.day <= until:
+        beat = counter(state, w)
+        if beat is not None:
+            out.append((state.day, state.slot, beat))
+        state = apply(state, EndSlot() if beat is None else Next(), w)
+    return out, state
+
+
+def kit_fate(results: dict[str, str]) -> str:
+    """What became of Kit, from his two visits' results, worked out apart from any scene's `when`: `"grows"` (let grow),
+    `"saltcote"`, `"easy_end"`, or `"kept"` (still nine)."""
+    if results.get("wat_kit_grow") == "kit_grows":
+        return "grows"
+    return {"kit_to_saltcote": "saltcote", "wat_easy_end": "easy_end"}.get(results.get("wat_kit_cough", ""), "kept")

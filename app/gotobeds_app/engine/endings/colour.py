@@ -40,6 +40,17 @@ def by_cost(state: State) -> str:
     return max(COSTS, key=lambda c: paid[c])
 
 
+PAIRS = {"years_sleep": ("years", "sleep")}
+"""Pairs of costs a `when` on `heavier` may compare, by id."""
+
+
+def heavier(state: State, pair: str) -> str:
+    """Which cost of `PAIRS[pair]` was paid more often; a tie goes to the first, as colouring ties do."""
+    first, second = PAIRS[pair]
+    paid = payments(state)
+    return first if paid[first] >= paid[second] else second
+
+
 def promises_kept(state: State, world: World) -> int:
     """Diagnosis and ask visits concluded at the counter with one of their outcomes."""
     visits = {v.id: v for v in world.content.visits if v.kind != "trade"}

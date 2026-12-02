@@ -3,14 +3,16 @@ it stays the one reached, with its colouring and door, whatever is done after; a
 says of the save holds. The shop only when no working was ever done; Spread thin only when no way is finished;
 Everyone else is all right only when no keeping, calling back or forgetting was done; a patron's or a pair's ending
 only for a patron whose way is finished, and never with one of its own patrons at the door; a mix only with both
-patrons' trust above 0 and the ways its row requires finished, or unfinished, standing so; the marsh only from the walk's
+patrons' trust above 0, the ways its row requires finished, or unfinished, and the results its row's `when` names
+standing so; the marsh only from the walk's
 dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn), the scenes it
 records seen, and what that ending's own scenes write: the grimoire entries they write, and their steps exactly as
 `scene_step` writes them (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
 
 from dataclasses import fields
 
-from gotobeds_app.engine import Reached, State, When, World, ending, finishing_piece, scene_step, trust, walk_day, when_of
+from gotobeds_app.engine import (Reached, State, When, World, ending, finishing_piece, holds, scene_step, trust, walk_day,
+                                 when_of)
 
 from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
 
@@ -54,6 +56,8 @@ def _broken_mix(state: State, world: World, reached: Reached) -> str | None:
         return f"{reached.id} reached with a patron's trust at 0 or below"
     if any(not _finished(state, world, p) for p in row.finished) or any(_finished(state, world, p) for p in row.unfinished):
         return f"{reached.id} reached without the ways its row requires"
+    if not holds(state, world, row.when):
+        return f"{reached.id} reached without the results its row's when names"
     return None
 
 
