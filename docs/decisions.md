@@ -1978,3 +1978,11 @@ what they would already know.
 - **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
 - **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
   them for years.
+
+## Paper has one elevation
+
+Every raised paper surface (the slip, notes, the case slot, sheets, leaves, recipes, pins, the front page's notes, tags and
+sheets) casts the same shadow, `--lift`: two art pixels down, 30% black. Nothing that isn't paper above the room casts
+one: dark frames, plates and boards sit flat, and an inset line or a halo stays a highlight, never a shadow.
+
+- **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.
