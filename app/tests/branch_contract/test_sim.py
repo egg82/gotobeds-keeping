@@ -6,11 +6,12 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
-from gotobeds_app.sim import check_branches
+from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, Source, When
+from gotobeds_app.sim import check_branches, play
 from gotobeds_app.sim.branches import gated
 from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
+from gotobeds_app.sim.branches.steer import once_per_state, steered
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -210,3 +211,11 @@ def test_branch_runs_played_across_processes_are_the_runs_played_here():
     beats = frozenset({"bryony_slept", "gran_spurns_tonic", "gran_spills_cordial"})
     one, two = (check_branches(library(), beats, jobs=n) for n in (1, 2))
     assert len(one) == 3 and one == two
+
+
+def test_steering_can_close_terms_untaken_and_ask_a_visitor_for_a_foraging():
+    lib = library()
+    closed = play(lib, 1, "steered", 12, using=once_per_state(steered((("wat_kit_renewal", "terms:closed"),))), checked=False)
+    assert closed.failures == () and ("wat_kit_renewal", "wat_nothing") in closed.state.terms
+    asked = play(lib, 1, "steered", 7, using=once_per_state(steered((("bryony_tom_cough", "source:bryony_sundew"),))), checked=False)
+    assert asked.failures == () and Source("bryony_sundew") in asked.log

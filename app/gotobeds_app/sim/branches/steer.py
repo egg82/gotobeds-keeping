@@ -7,9 +7,9 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, Slot, State,
+    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, Slot, Source, State,
     Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable, memories_at_stake, offers,
-    standing, stopped, takes_last_years,
+    sourceable, standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget
 
@@ -21,6 +21,9 @@ Aim = tuple[str, str]
 
 LEAVE_ALONE = frozenset({"none", "open", "owed"})
 """Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
+SOURCE_PREFIX = "source:"
+"""An aim's state for asking a visitor for a forage sourcing: `"source:bryony_sundew"` prepares its price on the
+shelf beforehand and asks for it while the visit is at the counter."""
 
 
 def results_left(library: Library, outcome: str, reply: Reply | None) -> set[str]:
@@ -78,10 +81,29 @@ def _burn_toward(state: State, library: Library, world: World, visit: Visit, aim
     return None if work is None else Burn(visit.id, plan.light or "", plan.wet, plan.cut)
 
 
+def _toward_source(state: State, world: World, visit: Visit, sourcing_id: str) -> Command | None:
+    """Ask `visit` for `sourcing_id` while at the counter (when not already coming), or prepare its price on the shelf
+    in an earlier afternoon."""
+    sourcing = next((s for s in world.content.sourcing if s.id == sourcing_id), None)
+    if sourcing is None or any(c.sourcing == sourcing_id for c in state.coming):
+        return None
+    if counter(state, world) == visit.id:
+        return Source(sourcing.id) if any(s.id == sourcing.id for s in sourceable(state, world)) else None
+    if state.slot is not Slot.AFTERNOON or counter(state, world) is not None or standing(state, visit.id) != "unmet":
+        return None
+    wanted: set[str | None] = set(sourcing.wants)
+    if not wanted or any(state.held(w) > 0 for w in sourcing.wants) or any(o.owes in wanted and not o.set_aside for o in state.ledger):
+        return None
+    ready = next((r for r in makeable(state, world) if r.makes in wanted), None)
+    return Make(ready.id) if ready is not None else source_for(state, world, wanted, set())
+
+
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
     if aim.startswith(PREFIX):
         return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
+    if aim.startswith(SOURCE_PREFIX):
+        return _toward_source(state, world, visit, aim.removeprefix(SOURCE_PREFIX))
     at_counter = counter(state, world) == visit.id
     now = standing(state, visit.id)
     if aim == DECLINED:

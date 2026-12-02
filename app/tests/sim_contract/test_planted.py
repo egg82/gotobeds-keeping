@@ -10,11 +10,11 @@ from gotobeds_app.engine import (
     Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Reach, Recipe, Serve, SetAside, Slot, Source, State, Trade, Wait, WaitFor, Waitable, World,
     apply, counter, makeable, new_game, preview_end_slot, preview_wait, reach, replay, waitable, way_patrons,
 )
-from gotobeds_app.sim import Failure, Violation, check_cases, play
+from gotobeds_app.sim import Failure, Violation, check_cases, play, replay as replay_check
+from gotobeds_app.sim.branches.steer import Aim, once_per_state, steered
 from gotobeds_app.sim.dates import check_end_slot_date, check_wait_dates
 from gotobeds_app.sim.making import check_make
 from gotobeds_app.sim.previews import check_end_slot, check_wait
-from gotobeds_app.sim import replay as replay_check
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim.story import ways
 from gotobeds_app.sim.story.ways import check_ways
@@ -175,7 +175,6 @@ def test_a_make_listed_with_the_wrong_hours_fails_a_run(monkeypatch: pytest.Monk
     assert isinstance(run.failures[0].log[-1], Make)
 
 
-
 def test_a_way_shown_closed_that_opens_again_or_outlives_its_last_chance_goes_red():
     world = library().world()
     start = new_game(1, world)
@@ -292,9 +291,10 @@ def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monke
         f"{patron}'s way stayed open past day {dawn.day}'s morning, its last chance {last.risk}'s last slot, with that visit unserved"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(17, 7), (94, 7), (103, 74), (117, 74)])
-def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
-    """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
-    already shown certain."""
-    run = play(library(), seed, "random", day)
+@pytest.mark.parametrize(("aims", "day"), [((("bryony_tom_cough", "source:bryony_sundew"),), 7),
+    ((("bryony_keep_gran", "left"), ("jory_knocks", "left"), ("bryony_keep_cottage", "source:bryony_sundew")), 74)])
+def test_a_steered_run_that_asks_bryony_for_sundew_keeps_its_calendar(aims: tuple[Aim, ...], day: int):
+    """Regression: steered runs that ask Bryony for sundew on day 4 or 71 keep their calendar when her basket comes
+    two days later, on a day already shown certain."""
+    run = play(library(), 1, "steered", day, using=once_per_state(steered(aims)))
     assert Source("bryony_sundew") in run.log and run.failures == ()

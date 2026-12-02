@@ -21,6 +21,7 @@ from gotobeds_app.sim import readout
 from gotobeds_app.sim.main import target_day
 from gotobeds_app.sim.run import play
 from tests.db.impl_fixture import impl_template, impl_url
+from tests.tools.fixtures.capture_minutes import player_for
 
 __all__ = ["impl_template", "impl_url"]
 
@@ -32,7 +33,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 def _stored(seed: int, player: str, gaps: list[float]) -> tuple[int, list[TimedCommand]]:
     """The run as a save would hold it: each command stamped a captured gap after the one before."""
     stamp, log = START, list[TimedCommand]()
-    for i, command in enumerate(play(shipped(), seed, player, target_day(shipped()), checked=False).log):
+    for i, command in enumerate(play(shipped(), seed, player, target_day(shipped()), using=player_for(player), checked=False).log):
         stamp += timedelta(seconds=gaps[(i - 1) % len(gaps)] if i else 0)
         kind, payload = engine.to_wire(command)
         log.append(TimedCommand(i, kind, payload, stamp))

@@ -3,7 +3,7 @@ before the gated beat's day that offers terms into owing the work, and takes a t
 player then does the work, which pays it."""
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Choose, Command, Serve, State, Terms, Visit, World, asking_terms, counter, terms_offered
+from gotobeds_app.engine import Choose, Command, Next, Serve, State, Terms, Visit, World, asking_terms, counter, terms_offered
 
 from .placed import placed_before
 
@@ -12,11 +12,15 @@ PREFIX = "terms:"
 SPARE = "spare"
 """The kind aimed at on the patron's earlier terms jobs when a secret is aimed at: a secret is offered only while
 unwritten, so they take nothing if their terms are asked, and are never played into owing work for it."""
+CLOSED = "closed"
+"""The kind aimed at when the asking is closed untaken (`Next`): promises work a reply offering terms, then leaves
+the counter."""
 
 
 def _offering(visit: Visit, kind: str) -> list[str]:
-    """The outcomes of `visit` whose reply offers a term of `kind`."""
-    return [o for o, r in visit.on_outcome.items() if any(t.kind == kind for t in r.terms)]
+    """The outcomes of `visit` whose reply offers a term of `kind`, or any term when `kind` is `CLOSED`."""
+    return [o for o, r in visit.on_outcome.items()
+            if (bool(r.terms) if kind == CLOSED else any(t.kind == kind for t in r.terms))]
 
 
 def terms_aims(world: World, patron: str, kind: str, day: int) -> tuple[tuple[str, str], ...]:
@@ -30,12 +34,15 @@ def terms_aims(world: World, patron: str, kind: str, day: int) -> tuple[tuple[st
 
 
 def toward_terms(state: State, library: Library, world: World, visit: Visit, kind: str) -> Command | None:
-    """Take a term of `kind` while `visit` asks terms; else, at the counter, promise the work a reply offering one."""
+    """Take a term of `kind` while `visit` asks terms (or `Next` when `kind` is `CLOSED`); else, at the counter,
+    promise the work a reply offering one."""
     entry = asking_terms(state, visit.id)
     if kind == SPARE:
         return None if entry is None else next(Terms(visit.id, t.id) for t in terms_offered(state, world, entry)
                                                if t.kind == "nothing")
     if entry is not None:
+        if kind == CLOSED:
+            return Next()
         return next((Terms(visit.id, t.id) for t in terms_offered(state, world, entry) if t.kind == kind), None)
     if counter(state, world) != visit.id or any(o.visit == visit.id for o in state.ledger):
         return None

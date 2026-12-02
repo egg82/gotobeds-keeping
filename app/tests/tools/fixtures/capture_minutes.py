@@ -18,22 +18,44 @@ from pathlib import Path
 from sqlalchemy import Engine, create_engine, update
 
 from gotobeds_app import engine
+from gotobeds_app.content import Library
 from gotobeds_app.db import saves as rows
 from gotobeds_app.db.tables import saves
+from gotobeds_app.engine import Command, Make, Slot, State, Wait, World, counter
 from gotobeds_app.services import shipped
+from gotobeds_app.sim.branches.steer import once_per_state, steered
 from gotobeds_app.sim.main import target_day
+from gotobeds_app.sim.players import Player
 from gotobeds_app.sim.run import play
 from replay_cost import Api
 
-RUNS = ((1, "obliging"), (3, "random"))
-"""The obliging run plays every night working, a trade and waits; the random one also closes a terms asking."""
+RUNS = ((1, "obliging"), (1, "steered"))
+"""The obliging run plays every night working, a trade and waits; the steered one closes a terms asking, declines a
+visit, sets a remedy aside and waits an hour."""
 OUT = Path(__file__).with_name("minutes_gaps.json")
+
+
+def _minutes_steered() -> Player:
+    """A steered run that closes a terms asking, declines a visit, sets a remedy aside and waits an hour."""
+    base = once_per_state(steered((("wat_kit_renewal", "terms:closed"), ("bryony_tom_cough", "declined")), walks=False))
+
+    def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        if state.day == 2 and state.slot is Slot.MORNING and counter(state, world) is None and state.hours_left > 2:
+            return Wait(1)
+        command = base(state, library, world, rng)
+        return Make(command.recipe) if isinstance(command, Make) and command.recipe == "fog_syrup" and command.aside else command
+
+    return player
+
+
+def player_for(name: str) -> Player | None:
+    return _minutes_steered() if name == "steered" else None
 
 
 def capture(api: Api, db: Engine, seed: int, player: str, pause: random.Random) -> dict[str, object]:
     """One run stored as a save over HTTP, read back as the seconds between its stamped commands."""
     library = shipped()
-    log = play(library, seed, player, target_day(library)).log
+    log = play(library, seed, player, target_day(library), using=player_for(player)).log
     status, made, _ = api.call("POST", "/api/saves")
     assert status == 201, (status, made)
     save_id = int(str(made["save_id"]))
