@@ -1936,9 +1936,11 @@ Superseded 2026-12-01: this section listed favours beside rarities and secrets; 
 
 A trade nobody weighs is not a choice. Josiah's day-2 cart visit carries `settles` (a field on the trade visit, never
 read from words): he arrives, his lines are read, and on "Go on" the salt comes in and the Coldhythe bottles go to his
-cart, at no hours. With none bottled the salt comes in all the same, he says he will ask again, and the visit records
-`left`; nothing lapses. The `trade` command is still accepted on such a visit, so a saved log that took the trade
-replays to the same stock and results.
+cart, at no hours. No game reaches his day-2 morning without the starting bottles (nothing on day 1 consumes bottled
+stock: no recipe takes it, no reply hands it over, no day-1 trade or sourcing wants it, and a search of every command
+sequence through day 1 found none that does), so the visit has no `left` exit and the content check does not ask for one
+on a settling visit. Were the stock ever gone the engine still brings the salt and records `left`. The `trade` command
+is still accepted on such a visit, so a saved log that took the trade replays to the same stock and results.
 
 - **Rejected:** moving the stock through a scene's `wants`. Scenes have no trade result to record and a saved log's
   `trade {visit: josiah_cart}` would be refused on replay, changing a tester's game under her.

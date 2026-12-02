@@ -1030,11 +1030,6 @@
   {"id": "wat_takes_settling", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Something to settle me, is it? It isn't me that needs settling, but I'll take it."},
   {"id": "wat_hears_fetch_nephew", "speaker": "wat", "mood": "worried", "source": "draft", "text": "It's her nephew she's waiting on. I should have gone to him in March, and I put it off. I'll take Josiah's cart up on Friday and bring him down myself."},
   {"id": "echo_wat_alms_no", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "I came about the almswoman's chest, and you sent me off. She's no better. The nephew still hasn't come, and I haven't gone to fetch him."},
-  {"id": "josiah_cart_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"Nothing bottled, then. I'll ask again when I'm next through.\" Josiah sets the last sack down by the counter and "},
-    {"text": "backs out through the door", "cue": "door"},
-    {"text": "."}
-  ]},
   {"id": "wat_kit_renewal_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wat nods once, the way he does when a deal is done, jams his cap on and "},
     {"text": "goes", "cue": "door"},
