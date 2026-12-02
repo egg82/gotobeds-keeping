@@ -14,6 +14,8 @@ export interface Row {
   makes: string;
   uses: Use[];
   cost: string;
+  /** Whose hand the recipe is in: Ebba's slanted violet, or the shopkeeper's own upright ink. */
+  author: 'ebba' | 'you';
   /** Its memory is spent: the card shows a blank label, and making it again relearns it at the hours shown. */
   forgotten: boolean;
   command: { kind: 'make'; payload: { recipe: string } };
@@ -28,6 +30,7 @@ export function rowOf(recipe: RecipeView): Row {
       text: input.count === 1 ? input.ingredient.name : `${input.ingredient.name} ×${input.count}`,
     })),
     cost: takesText(recipe.hours),
+    author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },
   };

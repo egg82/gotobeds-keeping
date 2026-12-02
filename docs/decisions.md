@@ -1304,6 +1304,28 @@ Once any record exists, every diagnosis visit must have exactly one, and every a
 - **Rejected:** deriving what was named and given from the outcome id. The case format lets remedies share an outcome,
   and a remedy listed under two conditions gives the same outcome for both.
 
+## The name is earned by a recipe in the shopkeeper's own hand
+
+Until the player has earned it, the regulars call them by what a line's span authors ("address"); from then on the
+span says the player's name (story bible, "You and Ebba"). The trigger is a fact about the recipe: a recipe has an
+`author`, `"ebba"` (in her book, the default) or `"you"` (worked out by the shopkeeper), and the first time a reply
+concludes by handing over a remedy whose recipe has author `"you"`, the name is earned (`standing/you.py`). Nothing is
+hand-marked on a reply, so there is one field and nothing to keep in step with it. The mortar's recipe card says which
+hand it is in, and the page draws Ebba's recipes in her slanted hand and the player's in their upright one, as the
+grimoire does.
+
+The beat has two routes, since a beat meant to be reached needs at least two (owner, 2026-12-01). The common one is
+Josiah's cough from the river fog on day 30, a cart day: Ebba's book has honey and hot water for a cough and nothing
+for this one, so the fog syrup is the shopkeeper's own recipe, known from that morning, and its grimoire gap on his page
+is answered when it is first made. The other is Maud's angelica draught on day 185, which Ebba never made because Maud
+was called back with the dropsy stopped. Whichever is handed over first earns the name and the other just serves. Both
+visits are placed on fixed days with no `when`, so a run reaches the name whatever the patrons' states, and a run that
+turns Josiah down still reaches it in August (`tests/sim_contract/test_own_hand.py`).
+
+- **Rejected:** a flag on the reply (`off_book`). It said the same thing as the recipe a second time, and a reply could
+  be marked while its recipe was Ebba's.
+- **Rejected:** earning it at a concluding serve with no remedy. A serve that hands nothing over has no recipe to ask.
+
 ## The account is the browser
 
 No sign-up, password or email: the first game a browser starts makes an anonymous account held by a session cookie,

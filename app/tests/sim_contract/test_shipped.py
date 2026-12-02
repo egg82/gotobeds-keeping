@@ -37,9 +37,9 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()))
-    assert run.readout.diagnoses == 14 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Abner's five
+    assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
-    assert (run.readout.makes, run.readout.hand_overs) == (3, 3)  # Bryony's and Jory's sleep tea and Maud's angelica
+    assert (run.readout.makes, run.readout.hand_overs) == (4, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica
 
 
 def test_wats_visit_is_played_both_ways_with_nothing_broken():
@@ -61,11 +61,11 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert not [r for r, how in run.state.released if how == "lapsed"]
 
 
-def test_gran_is_kept_whoever_asked():
-    for player in ("diligent", "obliging"):
-        run = play(library(), 1, player, MAY_FAIR_ENDS)
-        assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
-        assert [ring for ring, _ in run.state.asked].count("gran") == 1
+@pytest.mark.parametrize("player", ["diligent", "obliging"])
+def test_gran_is_kept_whoever_asked(player: str):
+    run = play(library(), 1, player, MAY_FAIR_ENDS)
+    assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
+    assert [ring for ring, _ in run.state.asked].count("gran") == 1
 
 
 def test_a_seed_plays_the_same_every_time():

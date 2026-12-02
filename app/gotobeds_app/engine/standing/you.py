@@ -5,7 +5,7 @@
 single spaces, apostrophes, hyphens and full stops between them: `bad_name` otherwise. `gender` is one of `GENDERS`,
 else `bad_gender`.
 
-Until the first off-book remedy is sold (a concluding reply with `off_book`), the regulars call the player by what a
+Until the first remedy of the player's own recipe is handed over (a recipe with author `"you"`), the regulars call the player by what a
 span's authored `text` says ("Ebba's one"); from then on a span with `you` says the player's own name, or a pronoun
 by their gender. A span with no `you` is never touched."""
 
@@ -16,6 +16,7 @@ from ..commands import Name
 from ..content import Reply, Span
 from ..errors import Refused
 from ..state import State
+from ..world import World
 
 NAME_MAX = 24
 GENDERS = ("she", "he", "they")
@@ -41,9 +42,10 @@ def name_player(state: State, command: Name) -> State:
     return replace(state, name=command.name, gender=command.gender)
 
 
-def earn_name(state: State, reply: Reply) -> State:
-    """`state` after a reply concluded: the first off-book one earns the player their name."""
-    return replace(state, earned_name=True) if reply.off_book and not state.earned_name else state
+def earn_name(state: State, world: World, reply: Reply) -> State:
+    """`state` after a reply concluded: the first remedy handed over whose recipe is the player's own earns their name."""
+    own = reply.hands_over is not None and any(r.makes == reply.hands_over and r.author == "you" for r in world.content.recipes)
+    return replace(state, earned_name=True) if own and not state.earned_name else state
 
 
 def said(state: State, span: Span) -> str:
