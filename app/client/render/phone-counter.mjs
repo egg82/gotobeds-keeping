@@ -1,5 +1,5 @@
 // A real-browser check of the counter's phone layout: the portrait's whole face sits inside its frame, and the window
-// is big enough to read a causeway post and a figure on. The page is the built bundle with its API and art stubbed in
+// is big enough to read a causeway post and a figure on, and two figures at one post are two shapes in the window. The page is the built bundle with its API and art stubbed in
 // the browser, so it needs no server and no bought art. Usage: npm run build && node render/phone-counter.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
@@ -7,13 +7,14 @@ import { deflateSync, crc32 } from 'node:zlib';
 import { chromium } from 'playwright-core';
 
 const WIDTHS = [[360, 780], [390, 844]];
+const DESKTOP = [1440, 900];
 const MIN_WINDOW = 100; // CSS px a side: the least that shows a post and Ebba's figure at a glance (the old window was 56 and 84)
 const FACE = [46, 48]; // bryony's cut size in art pixels (src/counter/art.ts)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;
 
-function png(w, h) {
+function png(w, h, shade = 0x90) {
   const chunk = (type, data) => {
     const body = Buffer.concat([Buffer.from(type), data]);
     const out = Buffer.alloc(body.length + 8);
@@ -22,11 +23,12 @@ function png(w, h) {
   };
   const head = Buffer.alloc(13);
   head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 2;
-  const rows = Buffer.alloc((w * 3 + 1) * h, 0x90);
+  const rows = Buffer.alloc((w * 3 + 1) * h, shade);
   for (let y = 0; y < h; y++) rows[y * (w * 3 + 1)] = 0;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]);
 }
 
+const FIGURE = [17, 30]; // scenery/figure's cut size in art pixels (src/counter/art.ts)
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
 const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
 
@@ -36,6 +38,7 @@ async function stub(page) {
     if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>' });
     if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
     if (pathname === '/assets/faces/bryony.png') return route.fulfill({ contentType: 'image/png', body: png(...FACE) });
+    if (pathname === '/assets/scenery/figure.png') return route.fulfill({ contentType: 'image/png', body: png(...FIGURE, 0xff) });
     if (pathname in JSON_BODIES) return route.fulfill({ json: JSON_BODIES[pathname] });
     return route.fulfill({ status: 404, body: '' });
   });
@@ -77,6 +80,33 @@ async function counterAt(browser, [width, height], plant) {
   return got;
 }
 
+/** The window's pixels with the server naming `figures`, the fog and the weather held still. */
+async function windowWith(browser, [width, height], figures, plant) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await stub(page);
+  state.figures = figures;
+  await page.goto('http://gb.test/');
+  await page.click('[data-plate="door"]');
+  await page.waitForSelector('.win .view .fog');
+  await page.addStyleTag({ content: `*{animation:none !important;transition:none !important}${plant ?? ''}` });
+  await page.waitForFunction(() => [...document.querySelectorAll('.win .figure img')].every((i) => i.complete));
+  const drawn = await page.locator('.win .figure').count();
+  const shot = await page.locator('.win').screenshot();
+  await page.close();
+  state.figures = [];
+  return { drawn, shot };
+}
+
+/** The reasons the window with two figures at post 3 does not differ from the one with a single figure there. */
+async function twoFigures(browser, size, plant) {
+  const one = await windowWith(browser, size, [3], plant);
+  const two = await windowWith(browser, size, [3, 3], plant);
+  const out = [];
+  if (one.drawn !== 1 || (plant === undefined && two.drawn !== 2)) out.push(`drew ${one.drawn} and ${two.drawn} figures for one and two`);
+  if (one.shot.equals(two.shot)) out.push('two figures at one post look the same as one');
+  return out;
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 for (const size of WIDTHS) {
@@ -90,6 +120,13 @@ for (const size of WIDTHS) {
     console.log(`${size[0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
     if (caught.length === 0) failed = true;
   }
+}
+for (const size of [...WIDTHS, DESKTOP]) {
+  const real = await twoFigures(browser, size);
+  console.log(`${size[0]} wide, two figures at one post: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  const caught = await twoFigures(browser, size, '.view .figure + .figure { display: none; }');
+  console.log(`${size[0]} wide, plant "second figure not drawn": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+  if (real.length > 0 || caught.length === 0) failed = true;
 }
 await browser.close();
 process.exit(failed ? 1 : 0);

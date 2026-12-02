@@ -927,13 +927,14 @@ ending day or past the furthest post. What each ending states, from its scenes:
 | Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
 | Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |
 | The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
-| Into the marsh | the walk | where the gauge left her; the shopkeeper at the third post | the figure "past the third post" is the shopkeeper, drawn as the same still shape beside hers (design ruling on #242) |
+| Into the marsh | the walk | the third post, beside the shopkeeper's | the figure "past the third post" is the shopkeeper, drawn as the same still shape; Ebba, still kept, has come to her nearest holder (design ruling on #242) |
 | The three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
 
 The shopkeeper has no art of their own: the window draws its one standing figure for them too, so the view carries a list of
-posts (`CounterView.figures`, hers first) and two identical shapes stand at two posts when both are out there. Drawing keys
-on the row's `figures`, never on the scene's words; the row puts the shopkeeper in her place by also moving her off the
-causeway.
+posts (`CounterView.figures`, hers first) and one shape is drawn per entry. Any two at one post stand a sprite's width
+apart, side by side, so they read as two. The figures stand on the post's own side of the road, clear of the church door
+that fills the lower right pane, which hid a figure at the near posts. Drawing keys on the row's `figures`, never on the
+scene's words; the row puts the shopkeeper in her place by moving Ebba off the causeway.
 
 A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
 the difference between dawn and dusk on day 284.

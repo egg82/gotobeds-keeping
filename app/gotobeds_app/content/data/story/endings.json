@@ -11,7 +11,7 @@
     {"id": "the_shop", "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
     {"id": "spread_thin", "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
     {"id": "everyone_else", "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}], "source": "bible"},
-    {"id": "into_the_marsh", "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}], "source": "bible"}
+    {"id": "into_the_marsh", "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
   ],
   "source": "bible"
 }

@@ -54,13 +54,14 @@
   opacity: .92; white-space: nowrap;
 }
 
-/* The still figure (window.ts): the scenery sprite turned to silhouette, on the far verge of the causeway from its post
-   (clear of the window's middle bar even at the far post) with her feet on the post's base line (the sprite's bottom 7 rows are her ground shadow), at two fifths of the post's whole-number
+/* The still figure (window.ts): the scenery sprite turned to silhouette, on the near verge of the causeway, the post's side
+   (clear of the window's middle bar at the far post, and of the church door at the near ones), the nth at a post a sprite's
+   width further toward the road, with her feet on the post's base line (the sprite's bottom 7 rows are her ground shadow), at two fifths of the post's whole-number
    scale, about the post's height, as the mock-up draws her. */
 .view .figure {
   --fs: max(1, round(var(--s) * var(--vk) * .4));
   position: absolute; translate: -50% -100%; filter: brightness(.12) opacity(.72);
-  left: calc(50% + (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px);
+  left: calc(50% - (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px + var(--n) * 17 * var(--fs) * 1px);
   top: calc(100% - (var(--b) * var(--vk) - 7 * var(--fs)) * 1px);
 }
 

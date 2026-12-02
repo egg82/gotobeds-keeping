@@ -76,5 +76,5 @@ def test_the_shipped_window_draws_what_each_ending_says(ending: str, day: int, p
     assert _window(ending, day) == (() if post is None else (post,))
 
 
-def test_the_marsh_walk_puts_the_shopkeeper_at_the_third_post_beside_where_the_gauge_left_ebba() -> None:
-    assert _window("into_the_marsh", 401) == (FAR_POST, 3)
+def test_the_marsh_walk_puts_the_shopkeeper_and_ebba_both_at_the_third_post() -> None:
+    assert _window("into_the_marsh", 401) == (3, 3)
