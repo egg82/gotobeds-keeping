@@ -702,7 +702,10 @@ honest result of spreading yourself thin, never a punishment, so every patron wh
 what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
 the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
 have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
-(`hold` `spread` above `none`), and the chalk has said the same for weeks while it has stuck two weeks or more. The week
+(`hold` `spread` above `none`), and, when the mark stuck two weeks or more running at any point in the year (`hold`
+`longest_stuck`), the sexton chalked the same mark for weeks earlier in the year. It reads the longest run, in the past
+tense, because by the ending day the work has wound down and the mark as it stands can't be stuck (design ruling on
+#388); the line names no season, since the run the simulator finds falls in mid-March, in the calendar's thaw. The week
 runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
 at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
 (a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
@@ -947,12 +950,13 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds
+(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
+so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
-CI stands in for per-scene reach only between nightlies, never in place of them.** The scenes the search doesn't bring
-yet are held in `app/gotobeds_app/sim/scenes/endings_held.json`, each under an issue asking for a design ruling, since
-the rules rule each one out: Spread thin's stuck water (#388), since no working can be done in the week the day-279
-reading counts. The list may only shrink: a held scene that comes fails too.
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
 
 An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
 derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
@@ -1125,7 +1129,7 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
 spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
-for four or more. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+for four or more: `stuck` for the run up to the latest reading, `longest_stuck` for the longest run of the year so far. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
 the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
 placeholders under #64.
 

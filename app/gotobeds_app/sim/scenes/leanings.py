@@ -21,6 +21,7 @@ from gotobeds_app.engine import (
 )
 
 from ..branches.placed import placed_days
+from ..branches.routes import early
 from ..branches.shop import BACK_ROOM
 from ..branches.steer import Aim, once_per_state, steered
 from ..players import Player
@@ -42,6 +43,8 @@ class Candidate:
     """The rings its player never renews, so they lapse."""
     stays: str | None = None
     """When its player stays up: `FREE`, `TOPUP` or never."""
+    late: bool = False
+    """Its player renews each ring only on the last night it holds, as its route says."""
 
 
 @dataclass(frozen=True)
@@ -107,7 +110,8 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         if _stays(state, world, candidate.stays, last):
             return StayUp()
         command = player(state, library, world, rng)
-        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed
+        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed \
+            or candidate.late and early(state, command)
         return EndSlot() if refused else command
 
     return once_per_state(chooser)
