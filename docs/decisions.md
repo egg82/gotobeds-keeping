@@ -786,8 +786,10 @@ chance back, so none of these numbers rests on a decline.
   Abner's visits is let go.
 - **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
   for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
-  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem and is worth
-  what a real problem usually is, 2. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
+  the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem, so **it is worth
+  what the visit it makes up for is worth** (ruling on #310): Bryony's two are worth 4, as her sleep tea and her told no
+  are, Wat's release of Kit again 3, the rest 2. It cannot be earned twice, since it comes only when the original was
+  missed. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
   visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
   Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
   after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
@@ -1320,9 +1322,8 @@ fate there is met by her changing or by the water (#310).
 Wat 3's release of Kit is offered again the same way (#310): `wat_kit_again`, an ask visit on the May fair's morning
 (day 89, the first played day after Wat 3 falls due), after Kit has run past in last year's boots. It comes while Wat 3
 stands lapsed or answered with the tonic or the nerves draught, never after a refusal, and re-offers asking Kit and
-releasing him whole, so Wat's fate in Everyone else is all right has a second visit. It is worth 3, as Wat 3's release
-is, because on the path where it comes it takes the place of both that release and the fourth visit, which then never
-comes. Left, Wat 3 stands `left` and Kit coughs by Michaelmas as before; turned down, Wat says so on day 120
+releasing him whole, so Wat's fate in Everyone else is all right has a second visit. It is worth 3, what Wat 3's release
+is worth, as every make-up is worth its original. Left, Wat 3 stands `left` and Kit coughs by Michaelmas as before; turned down, Wat says so on day 120
 (`echo_wat_kit_again`); served, he answers what he paid that day. The simulator's branch runs steer a second chance `left` so a
 first missed stands missed.
 
