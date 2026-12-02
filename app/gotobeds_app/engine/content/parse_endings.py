@@ -16,7 +16,7 @@ def _move(data: Any, where: str) -> EbbaMove | None:
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction"))
+    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -28,12 +28,15 @@ def _ending(data: Any, where: str) -> EndingType:
     if ("scenes" in o) != (kind == "marsh"):
         raise Fault(at(where, "scenes"), "bad_value")
     scenes = texts(o["scenes"], at(where, "scenes"), 1) if "scenes" in o else ()
+    if "card" in o and kind == "marsh":
+        raise Fault(at(where, "card"), "bad_value")
     named = texts(o["fiction"], at(where, "fiction"), 1) if "fiction" in o else ()
     fiction = tuple(choice(f, at(where, "fiction"), FICTIONS) for f in named)
     if len(set(fiction)) != len(fiction):
         raise Fault(at(where, "fiction"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
-                      fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")))
+                      fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")),
+                      card=text(o["card"], at(where, "card")) if "card" in o else None)
 
 
 @faults_as(ContentFormatError)

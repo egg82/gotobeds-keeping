@@ -9,6 +9,8 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           the rest), "finished"?: [patron, ...] (a mix only: whose ways must be finished for it to play),
           "unfinished"?: [patron, ...] (a mix only: whose ways must not be),
           "scenes"?: [scene id, ...] (the marsh only, and required there: what comes at the walk's dawn, in order),
+          "card"?: scene id (an ending whose scenes are not written yet, and only one: the plain card its ending day
+          shows instead; `engine/endings/after.py`, `has_scenes`),
           "fiction"?: [one of FICTIONS, ...] (what is true in the ending's world that more than one ending can share,
           for a `when` on `fiction`), "ebba": move or null (required: where Ebba's figure goes in this ending's
           fiction; null when she stays where the gauge left her), "source"}
@@ -18,7 +20,8 @@ move:    {"day": int >= 1 (the first day she stands there), "post": int >= 0 (th
 
 Ending ids are unique (`duplicate_id`); a kind with the wrong number of patrons is `bad_value` at `patrons`, and
 `finished` or `unfinished` on a kind other than a mix, or naming someone not among its patrons, `bad_value` there;
-`scenes` missing or empty on the marsh, or present on another kind, `bad_value` at `scenes`; a `fiction` entry not in
+`scenes` missing or empty on the marsh, or present on another kind, `bad_value` at `scenes`; `card` on the marsh,
+`bad_value` at `card`; a `fiction` entry not in
 FICTIONS, or listed twice, `bad_value` at `fiction`; `ebba` absent, `missing_field`. What the ids name, and that no patron, pair or kind is listed
 twice, and that a move falls on or after the ending day and within the window's posts, is checked across kinds (`content/endings/checks.py`)."""
 
@@ -59,6 +62,8 @@ class EndingType:
     """The marsh's scenes, in the order they come at the walk's dawn; empty for every other kind."""
     ebba: EbbaMove | None = None
     """Where Ebba's figure goes in this ending; None when she stays where the gauge left her."""
+    card: str | None = None
+    """The scene shown on the ending day while no scene of this ending is written, or None."""
 
 
 @dataclass(frozen=True)
