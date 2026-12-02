@@ -208,8 +208,9 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
 
 
 def _want(data: Any, where: str) -> Want:
-    o = obj(data, where, ("recipe", "event", "line"), ())
-    return Want(text(o["recipe"], at(where, "recipe")), text(o["event"], at(where, "event")), text(o["line"], at(where, "line")))
+    keys = ("recipe", "event", "line", "come", "now", "later", "let_go")
+    o = obj(data, where, keys, ())
+    return Want(*(text(o[k], at(where, k)) for k in keys))
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

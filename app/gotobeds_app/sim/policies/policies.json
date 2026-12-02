@@ -4,5 +4,9 @@
   {"name": "careful", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true},
   {"name": "yes_to_everything", "player": "obliging", "ebba": "back_step"},
   {"name": "drifts", "neglect": 0.5, "waits": true},
-  {"name": "works_hard", "serves": "workings", "miss": 0.1}
+  {"name": "works_hard", "serves": "workings", "miss": 0.1},
+  {"name": "keeps_the_years", "serves": "workings", "walks": false, "ebba": "back_step", "seeds": 1,
+   "scene": "amos_comes_by_front", "about": "works the back room but never pays the last years"},
+  {"name": "lets_bryony_down", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "ebba": "back_step", "seeds": 1,
+   "scene": "bryony_comes_by_front", "about": "promises Bryony and lets her down, works the back room, forgets to stay ahead of the years"}
 ]}

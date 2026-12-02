@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 13,
+  "save_id": 101,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -84,6 +84,8 @@
      "figures": [],
      "light": null
     },
+    "come": false,
+    "under": null,
     "event": "carter",
     "event_name": "The carter",
     "arrives": {
@@ -483,7 +485,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Wilf picks up his pail and goes off into the fog. ",
+     "text": "Wilf tips the eels into the tub on your step and goes off into the fog with his empty pail. ",
      "points_at": [],
      "cue": null
     },

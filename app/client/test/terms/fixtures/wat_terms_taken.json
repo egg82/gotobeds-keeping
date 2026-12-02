@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 32,
+  "save_id": 134,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -562,7 +562,7 @@
    "light": null
   },
   {
-   "id": "exit_promised",
+   "id": "wat_kit_renewal_goes_promised",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -571,22 +571,17 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Wat",
+     "text": "Wat ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": " leaves the work with you and goes out, and ",
-     "points_at": [],
-     "cue": null
-    },
-    {
-     "text": "the door swings shut",
+     "text": "goes out without looking back at the ring",
      "points_at": [],
      "cue": "door"
     },
     {
-     "text": ". It is promised by ",
+     "text": ". You have until ",
      "points_at": [],
      "cue": null
     },
@@ -596,7 +591,7 @@
      "cue": null
     },
     {
-     "text": ".",
+     "text": " to renew it.",
      "points_at": [],
      "cue": null
     }

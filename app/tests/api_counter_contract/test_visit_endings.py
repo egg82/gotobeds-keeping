@@ -98,21 +98,28 @@ def _at_wat(make_client: Maker) -> Save:
     return save
 
 
-def test_wat_let_go_goes_on_the_shared_exit_with_his_name(make_client: Maker):
-    gone = _at_wat(make_client).send("next").json()
-    [exit_line] = gone["said"]
-    assert exit_line["id"] in ("exit_left", "exit_left_waiting") and exit_line["speaker"]["kind"] == "shop"
-    assert "".join(s["text"] for s in exit_line["spans"]).startswith("Wat ")
+def _wat(save: Save) -> engine.Visit:
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    return app.state.services.world.content.visit_by_id["wat_kit_renewal"]
+
+
+def test_wat_let_go_says_his_own_last_word_and_the_door_shuts(make_client: Maker):
+    save = _at_wat(make_client)
+    [exit_line] = save.send("next").json()["said"]
+    assert exit_line["id"] == _wat(save).leaves["left"] and exit_line["speaker"]["kind"] == "shop"
+    assert [s["cue"] for s in exit_line["spans"] if s["cue"]] == ["door"]
 
 
 def test_wat_promised_his_keeping_leaves_it_with_you_by_its_due_day(make_client: Maker):
     save = _at_wat(make_client)
     asked = save.send("serve", {"visit": "wat_kit_renewal", "condition": "keeping_slack", "remedy": "renew"}).json()
-    assert not asked["said"][-1]["id"].startswith("exit_") and asked["state"]["counter"]["beat"] == "wat_kit_renewal"
+    own = _wat(save).leaves["promised"]
+    assert asked["said"][-1]["id"] != own and asked["state"]["counter"]["beat"] == "wat_kit_renewal"
     (owed,) = [o for o in asked["state"]["ledger"] if o["visit"] == "wat_kit_renewal"]
     taken = save.send("terms", {"visit": "wat_kit_renewal", "term": "wat_nothing"}).json()
     exit_text = "".join(s["text"] for s in taken["said"][-1]["spans"])
     due: dict[str, Any] = owed["due"]
     month = MONTHS[int(due["month"]) - 1]
-    assert taken["said"][-1]["id"] in ("exit_promised", "exit_promised_until", "exit_promised_hands")
+    assert taken["said"][-1]["id"] == own
     assert "Wat" in exit_text and f"{due['weekday'].capitalize()} {due['day_of_month']} {month}" in exit_text

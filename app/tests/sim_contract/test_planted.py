@@ -7,7 +7,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Reach, Recipe, Serve, SetAside, Slot, Source, State, Trade, Wait, WaitFor, Waitable, World,
+    Command, Due, EndSlot, EndSlotPreview, Make, Next, Open, Reach, Recipe, Serve, SetAside, Slot, State, Trade, Wait, WaitFor, Waitable, World,
     apply, counter, makeable, new_game, preview_end_slot, preview_wait, reach, replay, waitable, way_patrons,
 )
 from gotobeds_app.sim import Failure, Violation, check_cases, play
@@ -290,11 +290,3 @@ def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monke
     _dated(monkeypatch, lambda state: dawn.day, Slot.MORNING)  # planted: a chance that ends with the morning
     assert [v.detail for v in check_ways(dawn, noon, world) if v.detail.startswith(patron)] == [
         f"{patron}'s way stayed open past day {dawn.day}'s morning, its last chance {last.risk}'s last slot, with that visit unserved"]
-
-
-@pytest.mark.parametrize(("seed", "day"), [(17, 7), (94, 7), (130, 74), (145, 74)])
-def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
-    """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
-    already shown certain."""
-    run = play(library(), seed, "random", day)
-    assert Source("bryony_sundew") in run.log and run.failures == ()

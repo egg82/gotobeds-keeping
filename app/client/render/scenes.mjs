@@ -96,6 +96,8 @@ async function play(browser, [width, height], plant) {
     if (!pressed) found.push(`${c.name}: Go on cannot be pressed`);
     else found.push(...broken(await page.evaluate(drawn), { pane: 'window', figures: 2, step: 0, lane: false, lamp: false }, `${c.name}, then the next line`));
     await page.close();
+    // A plant needs catching once; the real run still checks every case.
+    if (plant && found.length > 0) break;
   }
   return found;
 }

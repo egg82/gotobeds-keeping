@@ -37,12 +37,13 @@ def door(ident: str) -> Data:
 
 def with_rule() -> Data:
     """`with_exits()` with the rule switched on: shared exits for every ending but a trade, each exit with the door, and
-    Bo's trade with an exit of its own."""
+    each named villager's visit with an exit of its own for every ending it can reach."""
     d = with_exits()
     d["lines"] = [x for x in d["lines"] if x["id"] not in ("ann_out", "dusk_out")]
     d["lines"] += [door("ann_out"), door("dusk_out"), door("all_out"), door("bo_out")]
     d["exits"] = {k: ["all_out"] for k in ("served", "owed", "promised", "left", "declined")}
-    put(d, ("visits", 1, "leaves"), {"traded": "bo_out"})
+    put(d, ("visits", 0, "leaves", "declined"), "ann_out")
+    put(d, ("visits", 1, "leaves"), {"traded": "bo_out", "left": "bo_out"})
     return d
 
 
@@ -64,3 +65,11 @@ def test_each_exit_check_goes_red_on_a_planted_fault() -> None:
     plain["lines"] = [x if x["id"] != "all_out" else line("all_out", "shop", "Gone.") for x in plain["lines"]]
     assert [r for _, r in found(plain) if r == "exit_without_door"] == ["exit_without_door"]
     assert ("exits.left[0]", "unknown_id") in found(put(with_rule(), ("exits", "left"), ["nope"]))
+
+
+def test_a_named_villager_missing_an_exit_of_their_own_is_red_and_anyone_else_takes_a_shared_one() -> None:
+    d = with_rule()
+    del d["visits"][0]["leaves"]["declined"]
+    assert found(d) == [("visits[0].leaves.declined", "missing_own_exit")]
+    unnamed = put(put(with_rule(), ("visits", 1, "leaves"), {"traded": "bo_out"}), ("villagers", 1, "role"), "keeper")
+    assert found(unnamed) == []

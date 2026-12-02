@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 14,
+  "save_id": 102,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -37,7 +37,7 @@
      "mood": "glad",
      "spans": [
       {
-       "text": "Here's your salt, two sacks of it, like you asked. They've come through the fog dry, which is more than I have.",
+       "text": "Here's your salt, two sacks of it, the same as Ebba always had. They've come through the fog dry, which is more than I have.",
        "points_at": [],
        "cue": null
       }
@@ -129,7 +129,12 @@
       "kind": "ingredient",
       "held_now": 0,
       "held_after": 1,
-      "used_in": [],
+      "used_in": [
+       {
+        "id": "salted_eel",
+        "name": "Salted eel"
+       }
+      ],
       "label": null,
       "owed": []
      },
@@ -236,6 +241,8 @@
      "figures": [],
      "light": null
     },
+    "come": false,
+    "under": null,
     "event": "carter",
     "event_name": "The carter",
     "arrives": {

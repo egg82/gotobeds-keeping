@@ -1,0 +1,53 @@
+{
+ "ahead": [],
+ "hours_unspent": 3,
+ "next_slot": "afternoon",
+ "arrives": {
+  "day": 2,
+  "month": 2,
+  "day_of_month": 3,
+  "weekday": "tuesday",
+  "feast": null,
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "waning_gibbous",
+  "events": [
+   {
+    "id": "carter",
+    "name": "The carter",
+    "hour": null
+   }
+  ],
+  "closed": [],
+  "season": "winter",
+  "weather": "fog"
+ },
+ "lapses": [],
+ "gives_way": [],
+ "skipped": [],
+ "skip_line": null,
+ "passing": [],
+ "wants": [
+  {
+   "id": "want_salt_let_go",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The eels go unsalted today.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
+ ],
+ "lets_go": true
+}
