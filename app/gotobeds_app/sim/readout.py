@@ -4,8 +4,8 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, Command, HandOver, Make, Serve, State, Thread, Unthread, Wait, World, ending,
-                                 level_now, post_on, promises_kept, sealed_nights, vignette)
+from gotobeds_app.engine import (Burn, CallBack, Command, HandOver, Make, Serve, State, Thread, Unthread, Wait, World,
+                                 ending, level_now, post_on, promises_kept, sealed_nights, vignette)
 
 MINUTES_DIAGNOSIS = 6.0
 """Estimated minutes of one diagnosis served: reading the table, pencilling, committing. A tuning placeholder."""
@@ -15,11 +15,38 @@ MINUTES_SCENE = 2.0
 """Estimated minutes of one scene seen."""
 MINUTES_LEFT = 1.0
 """Estimated minutes of a visit let go: its opening, read."""
+# One per kind of night working, each still MINUTES_DIAGNOSIS's placeholder until real play measures it
+# (tools/play_minutes.py prints the measured value beside each).
+MINUTES_KEEPING = 6.0
+"""Estimated minutes of one ring threaded at night."""
+MINUTES_RELEASING = 6.0
+"""Estimated minutes of one keeping released at night."""
+MINUTES_CALLING_BACK = 6.0
+"""Estimated minutes of one bottle sealed at night."""
+MINUTES_FORGETTING = 6.0
+"""Estimated minutes of one bundle burnt at night."""
+
+WORKINGS: dict[type[Command], str] = {
+    Thread: "keeping", Unthread: "releasing", CallBack: "calling_back", Burn: "forgetting"}
+"""The kind of working (`State.workings`'s names) each night working command is."""
+MINUTES_WORKING = {"keeping": MINUTES_KEEPING, "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK,
+                   "forgetting": MINUTES_FORGETTING}
+
+RUN_HOURS = (10.0, 14.0)
+"""The hours a run to a first ending is expected to take (docs/decisions.md): printed beside each policy's estimate,
+never a target or a failure."""
 
 MARTINMAS = "martinmas"
 """The feast the first year's story runs to; where Ebba stands then is read out to tune her pace."""
 
 _MINUTES = {"traded": MINUTES_TRADE, "seen": MINUTES_SCENE, "left": MINUTES_LEFT}
+
+
+def _priced(command: Command) -> float:
+    """The minutes of a beat the command concluded with a result of its own: a night working by its kind, anything else
+    (a diagnosis served, a remedy handed over, an offer declined) as a diagnosis."""
+    working = WORKINGS.get(type(command))
+    return MINUTES_DIAGNOSIS if working is None else MINUTES_WORKING[working]
 
 
 @dataclass
@@ -75,7 +102,7 @@ class Readout:
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
-            self.minutes += _MINUTES.get(result, MINUTES_DIAGNOSIS)
+            self.minutes += _MINUTES.get(result, _priced(command))
         self.diagnoses += isinstance(command, Serve)
         self.makes += isinstance(command, Make)
         self.hand_overs += isinstance(command, HandOver)

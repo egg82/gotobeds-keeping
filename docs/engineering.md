@@ -173,6 +173,13 @@ every name, the check to run before pushing content with a new `when`. What runs
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
 
+Every run reads out its estimated `minutes`: each beat it concludes priced by a constant in
+`app/gotobeds_app/sim/readout.py`, one each for a diagnosis, a trade, a scene, a visit let go and every kind of night
+working. Those prices are meant to come from real play ("Play time", below); until then each night working keeps the
+diagnosis's placeholder. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
+beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`: a readout, never a
+failure.
+
 ## Replay cost
 
 Every request rebuilds the save's state by replay, from the snapshot its last command left (`decisions.md`, "The game
