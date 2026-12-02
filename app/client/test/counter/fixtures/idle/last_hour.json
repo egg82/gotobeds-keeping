@@ -371,7 +371,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_label",
+   "id": "idle_buttons",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -380,7 +380,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You write a faded label out again in your own hand. Underneath, Ebba had spelled it with one letter fewer.",
+     "text": "You sort the tray of loose buttons by size. Seven of them are the same horn button, off one coat.",
      "points_at": [],
      "cue": null
     }

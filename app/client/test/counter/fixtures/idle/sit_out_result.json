@@ -65,7 +65,9 @@
    "terms": null,
    "sealed_until": null,
    "declinable": false,
-   "blank_list": null
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null
   },
   "ledger": [
    {
@@ -520,7 +522,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_off_salve",
+   "id": "idle_winter_skates",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -529,7 +531,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A woman who has bought goose-grease salve here for years asks for it three times while you wrap it, in the same words each time. She thanks you like a stranger.",
+     "text": "Three lads go by with skates hung round their necks, making for the frozen washes.",
      "points_at": [],
      "cue": null
     }

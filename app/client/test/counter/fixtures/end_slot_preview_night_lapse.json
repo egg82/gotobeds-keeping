@@ -3,15 +3,15 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 40,
+  "day": 37,
   "month": 3,
-  "day_of_month": 13,
-  "weekday": "friday",
+  "day_of_month": 10,
+  "weekday": "tuesday",
   "feast": null,
   "village_names": [
    "Carter"
   ],
-  "moon": "waning_crescent",
+  "moon": "waning_gibbous",
   "events": [
    {
     "id": "carter",
@@ -99,61 +99,6 @@
    "closed": [],
    "season": "thaw",
    "weather": null
-  },
-  {
-   "day": 37,
-   "month": 3,
-   "day_of_month": 10,
-   "weekday": "tuesday",
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 38,
-   "month": 3,
-   "day_of_month": 11,
-   "weekday": "wednesday",
-   "feast": null,
-   "village_names": [],
-   "moon": "last_quarter",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  {
-   "day": 39,
-   "month": 3,
-   "day_of_month": 12,
-   "weekday": "thursday",
-   "feast": null,
-   "village_names": [
-    "Cobb"
-   ],
-   "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "cobb",
-     "name": "Cobb",
-     "hour": 10
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
   }
  ],
  "skip_line": null,

@@ -65,7 +65,9 @@
    "terms": null,
    "sealed_until": null,
    "declinable": false,
-   "blank_list": null
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null
   },
   "ledger": [],
   "stock": [
@@ -216,7 +218,7 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "trust": 2
+    "trust": 4
    },
    {
     "patron": {

@@ -345,7 +345,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_winter_ashes",
+   "id": "idle_winter_boys",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -354,7 +354,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Somebody has thrown ashes on the ice outside your step. You can see where they slipped before they thought of it.",
+     "text": "Boys go along the street knocking for anything going. They skip your door, then come back for it.",
      "points_at": [],
      "cue": null
     }

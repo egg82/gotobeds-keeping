@@ -33,7 +33,7 @@ FIRST: dict[str, Any] = {
             {"act": {"kind": "commit"}, "lights": [{"kind": "subject", "id": "supper"}],
              "do": "Unthread it.", "why": "The cord closed up and the feather sits beside the thread now. Unthreading does it for real."},
         ],
-        "walk": ["With the lead off, the feather sat beside the thread that names the supper, and freed it."],
+        "done": "The supper is freed.",
     },
 }
 

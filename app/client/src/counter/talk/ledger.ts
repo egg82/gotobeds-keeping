@@ -56,9 +56,9 @@ function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
     button.addEventListener('click', () => send('terms', term.payload, button));
     li.append(button);
   }
-  for (const [label, act] of [['Hand over', note.hand], ['Turn it down', note.decline]] as const) {
+  for (const [label, act, quiet] of [['Hand over', note.hand, false], ['Turn it down', note.decline, true]] as const) {
     if (act === null) continue;
-    const button = el(doc, 'button', 'obj hand', label);
+    const button = el(doc, 'button', quiet ? 'obj hand quiet' : 'obj hand', label);
     button.type = 'button';
     button.addEventListener('click', () => send(act.kind, act.payload, button));
     li.append(button);

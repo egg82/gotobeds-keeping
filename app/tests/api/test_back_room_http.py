@@ -62,7 +62,7 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     client = Save(make_client).client
     body = client.get("/api/threadings/kit_keeping").json()
     assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (3, "kit", ["tooth", "bit", "grass", "feather"])
-    assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "commit"] and body["walk"]
+    assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "commit"] and body["done"]
     assert "kit_kept" not in str(body) and "holds" not in body
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
