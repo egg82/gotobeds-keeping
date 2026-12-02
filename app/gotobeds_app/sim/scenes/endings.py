@@ -9,33 +9,35 @@ until one brings it. The candidates, in order:
   each of their visits in turn (`trust.py`);
 - played as the route plays, then never paying years, then with no keeping, renewal, calling back or forgetting worked
   (a harmless route only so), then with each visit the route leaves unserved served by an outcome that owes a
-  releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`).
+  releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`);
+- then, only when one of these has something to add, the same routes, patrons and leans again, with the scene's
+  conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, and
+  the leaning toward the one colouring it waits on, if any (`leanings.py`), which for The shop plays every route on
+  file.
 
 The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
 unless `endings_held.json` holds it (`held.py`)."""
 
-import random
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import CallBack, Command, EndSlot, Renew, State, Thread, When, World
+from gotobeds_app.engine import When, World
 
 from ..branches.check import Branch, gated, together
 from ..branches.placed import LET_GO
 from ..branches.pool import map_forked
-from ..branches.routes import HARMFUL, UNSERVED, load_routes
-from ..branches.steer import Aim, once_per_state, steered
+from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
+from ..branches.steer import Aim
 from ..branches.trust import trust_aims
-from ..players import Player
 from ..run import Failure, Run, play
+from .alternatives import alternatives
 from .held import judged, load_held
+from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, unrenewed
 
 HELD_FILE = Path(__file__).with_name("endings_held.json")
 SEED = 1
-YEARS = (Thread, Renew, CallBack)
-"""The workings paid in years."""
 OWING = ("releases", "forgets", "works")
 """The reply fields an outcome lean serves by, each the night work of one cost."""
 
@@ -89,31 +91,46 @@ def _leaned(aims: tuple[Aim, ...], lean: dict[str, str]) -> tuple[Aim, ...]:
     return (*out, *rest.items())
 
 
-def candidates(world: World, beat: str, day: int, when: When) -> Iterator[tuple[tuple[Aim, ...], tuple[type, ...]]]:
-    """Each candidate's aims and the workings its player never does, in search order."""
-    conds = together(world, [(c, c.states[0]) for c in when.conditions if _steerable(c)], day)
+def _routed(route: Route, head: tuple[Aim, ...]) -> tuple[Aim, ...]:
+    named = {b for b, _ in head}
+    return (*head, *(a for a in route.aims if a[0] not in named))
+
+
+def candidates(library: Library, beat: str, day: int, when: When) -> Iterator[Candidate]:
+    """Each candidate, in search order."""
+    world = library.world()
+    steer = [c for c in when.conditions if _steerable(c)]
+    conds = together(world, [(c, c.states[0]) for c in steer], day)
     leans = [_owing(world, f) for f in OWING]
-    for route in (r for r in load_routes(world) if r.to in _endings(world, when)):
+    routes = [r for r in load_routes(world) if r.to in _endings(world, when)]
+    for route in routes:
         for ahead in ((), conds) if conds else ((),):
             for prefix in _prefixes(world, when, day):
-                head = (*prefix, *ahead)
-                named = {b for b, _ in head}
-                aims = (*head, *(a for a in route.aims if a[0] not in named))
-                yield from ((aims, refuse) for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
+                aims = _routed(route, (*prefix, *ahead))
+                yield from (Candidate(aims, refuse) for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
                 if not route.harmless:
-                    yield from ((_leaned(aims, lean), ()) for lean in leans)
+                    yield from (Candidate(_leaned(aims, lean)) for lean in leans)
+    yield from _further(library, when, day, routes, conds, alternatives(library, steer, day))
 
 
-def _player(aims: tuple[Aim, ...], refuse: tuple[type, ...]) -> Player:
-    """The steered player of `aims`, which never walks into the marsh (`steer.py`), ending the slot in place of any
-    working in `refuse`."""
-    player = steered(aims, walks=False)
-
-    def refusing(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        command = player(state, library, world, rng)
-        return EndSlot() if isinstance(command, refuse) else command
-
-    return once_per_state(refusing if refuse else player)
+def _further(library: Library, when: When, day: int, routes: list[Route], conds: tuple[Aim, ...],
+             others: list[tuple[Aim, ...]]) -> Iterator[Candidate]:
+    """The candidates of the conditions' other ways, a ring left to lapse and a leaning toward one colouring; none when
+    the scene has none of these, since the candidates before them already played everything else."""
+    world, off, toward = library.world(), unrenewed(when), leanings(library, when)
+    plain = Leaning({}, ((),))
+    if not (others or off or toward):
+        return
+    for leaning in (*toward, plain):
+        new = leaning is not plain or bool(off)
+        played = load_routes(world) if leaning.every_route else routes
+        for route in played:
+            for ahead in ((conds,) if new else ()) + tuple(others):
+                for prefix in _prefixes(world, when, day):
+                    aims = _leaned(_routed(route, (*prefix, *ahead)), leaning.lean) if leaning.lean else \
+                        _routed(route, (*prefix, *ahead))
+                    for refuse in leaning.refusals:
+                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays)
 
 
 def _came(run: Run, beat: str) -> bool:
@@ -125,10 +142,10 @@ def search(library: Library, target: tuple[str, int, When]) -> Branch:
     candidate's run, unchecked, and the beat not come."""
     beat, day, when = target
     world, run, wanted = library.world(), None, ",".join(sorted(_endings(library.world(), when))) or "-"
-    for aims, refuse in candidates(world, beat, day, when):
-        run = play(library, SEED, f"ending:{beat}", day + 1, using=_player(aims, refuse), checked=False)
+    for candidate in candidates(library, beat, day, when):
+        run = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate), checked=False)
         if _came(run, beat):
-            checked = play(library, SEED, f"ending:{beat}", day + 1, using=_player(aims, refuse))
+            checked = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate))
             return Branch(beat, wanted, checked, _came(checked, beat), "its ending")
     run = run or play(library, SEED, f"ending:{beat}", 1, checked=False)
     return Branch(beat, wanted, run, False, "its ending")

@@ -16,8 +16,8 @@ from gotobeds_app.sim.scenes.endings import ending_beats
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
-UNREACHED = "planted_shop_many"
-"""The shop with many in on its last morning: its one route lets every visitor go, so it keeps no promise."""
+UNREACHED = "planted_shop_light"
+"""The shop coloured light, which no run can bring: the shop is coloured by its customers, never by a cost."""
 REACHED = "planted_shop_any"
 
 
@@ -28,15 +28,15 @@ def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def _planted() -> Library:
-    """The shipped content with two scenes on the shop's last morning, day 284: one waiting on it with many in, one on
+    """The shipped content with two scenes on the shop's last morning, day 284: one waiting on it coloured light, one on
     any colouring of it."""
     lib, content = library(), library().content
     like = next(s for s in content.scenes if s.id == "shop_many")
-    many = replace(like, id=UNREACHED, when=When(None, ("many",), ending="the_shop"))
+    light = replace(like, id=UNREACHED, when=When(None, ("light",), ending="the_shop"))
     every = replace(like, id=REACHED, when=When(None, ("few", "some", "many"), ending="the_shop"))
-    days = tuple(replace(d, beats={**d.beats, Slot.MORNING: (*d.beats[Slot.MORNING], many.id, every.id)})
+    days = tuple(replace(d, beats={**d.beats, Slot.MORNING: (*d.beats[Slot.MORNING], light.id, every.id)})
                  if d.day == 284 else d for d in content.days.played)
-    return replace(lib, content=replace(content, scenes=(*content.scenes, many, every), days=Days(days, content.days.unplaced)))
+    return replace(lib, content=replace(content, scenes=(*content.scenes, light, every), days=Days(days, content.days.unplaced)))
 
 
 def _held(tmp_path: Path, held: dict[str, int]) -> Path:
