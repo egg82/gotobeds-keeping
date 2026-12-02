@@ -25,9 +25,13 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it
-  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading`, and
+  carries either, `works_calling_back` at a reply's `works` naming it; for any other `missing_threading` when a reply works it or no visit hangs it (a hung ring
+  no reply works is only renewed from the wall, and plays no case), and
   `missing_due` for one a visit `hangs` with no `due`, `dated_unhung` for one no visit hangs that carries one (the
   shop's own threading dates it).
+  `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
+  `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
+  holding rings.
   `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and

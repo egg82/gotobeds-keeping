@@ -310,8 +310,18 @@ player cares about.
 
 The workings arrive one at a time, in the story bible's beat order, each with its guided First, and each is learned
 before the next one comes. Diagnosis is day one; making's First (open the mortar, make the tea) comes straight after
-Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. The witch
-bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
+Bryony's visit that morning, so the mortar is the next thing lit while Ebba's label is at the counter. It is placed by a scene's `guides_make` (`app/client/src/counter/make/guide.ts`); the keeping is second, when Wat asks to renew Kit's. Its First is four charms on four places (milk tooth, bridle bit,
+fen grass, wren's feather; design session, #304): the smallest tie that can later be released, since a releasing only
+takes charms off and frees Kit only through a feather already on the cord, held back by the grass. Of the three rings
+the four charms make, one holds. A ring released is the ring that was tied: the content load checks that a threaded
+ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app/content/rings/tied_released.py`).
+
+- **Rejected:** a two-place First of three charms. Nothing on it could free Kit, so his releasing could not be the ring
+  that was tied.
+- **Rejected:** a releasing that threads a charm on first, and a later visit adding the feather. Each is a new rule to
+  save a smaller tutorial.
+
+The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
@@ -1068,7 +1078,11 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Four days because the bible's "within days" is short and urgent, the mock-up's
+tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
+First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
@@ -1085,6 +1099,8 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
   a ring needs tending or it doesn't.
+- **Rejected:** replaying the ring's threading case for a renewal. It asked again for an answer the player already
+  gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
 
