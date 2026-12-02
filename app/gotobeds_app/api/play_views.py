@@ -128,9 +128,9 @@ class StateView(BaseModel):
     costs: CostsView
     chalk: ChalkView | None
     """The water mark on the church door; None when the calendar has no water."""
-    figure: int | None
-    """The causeway post the window shows a still figure at now, counted from the shop outward (1 is just across the
-    yard); None when it shows none: in fog, at night, or while she stands at the back step, out of the window's sight."""
+    figures: list[int]
+    """The causeway posts the window shows a still figure at now, counted from the shop outward (1 is just across the
+    yard); empty when it shows none: in fog, at night, or while one stands at the back step, out of the window's sight."""
     assessor: AssessorView | None
     """The Assessor who reads that door; None when the content has none or the calendar no water."""
     you: YouView
@@ -190,7 +190,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),
                      trust=trust_view(state, world),
                      costs=costs_view(state, world), chalk=chalk_view(state, world),
-                     figure=engine.seen_post(state, world), assessor=assessor_view(state, world),
+                     figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      offered_wait=offered_wait(state, world),

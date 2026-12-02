@@ -8,8 +8,9 @@ work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays
 overnight and is never seen moving. The window shows her on a clear day (the calendar lists no weather) in a daylight
 slot, unless she is at the back step, which the window cannot see.
 
-Once an ending is fixed, its fiction can move her (`EndingType.ebba`): from its day she stands at the post it names, or is
-off the causeway altogether (`stands_at`), and the window and the simulator's report read that. The riders below keep
+Once an ending is fixed, its fiction can move her (a `figures` entry of hers on `EndingType`): from its day she stands at
+the post it names, or is off the causeway altogether (`stands_at`), and the window and the simulator's report read that.
+The fiction can also stand the shopkeeper on the causeway (`shopkeeper_at`), the same shape beside hers or in her place. The riders below keep
 to the workings' post, since an ending fixes nothing until its own scenes say so and riders stop once it is fixed.
 
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
@@ -22,6 +23,7 @@ ever told on a morning she has come nearer; its own `when` says which such morni
 
 from ..day import Slot
 from ..endings.after import frozen
+from ..content import Stand
 from ..state import State
 from ..world import World
 
@@ -61,23 +63,35 @@ def _reached(state: State, day: int) -> int:
 def stands_at(state: State, world: World, day: int) -> int | None:
     """The post she stands at on `day`: the fixed ending's move from its day on, otherwise the workings'; None when the
     ending has taken her off the causeway."""
+    move = _figure(state, world, "ebba")
+    return post_on(state, day) if move is None or day < (move.day or 0) else move.post
+
+
+def _figure(state: State, world: World, who: str) -> Stand | None:
+    """The fixed ending's entry for `who`, if it has one."""
     endings = world.content.endings
     fixed = None if state.ending is None or endings is None else next(
         (e for e in endings.endings if e.id == state.ending.id), None)
-    move = None if fixed is None else fixed.ebba
-    return post_on(state, day) if move is None or day < move.day else move.post
+    return None if fixed is None else next((f for f in fixed.figures if f.who == who), None)
+
+
+def shopkeeper_at(state: State, world: World, day: int) -> int | None:
+    """The post the shopkeeper stands at on `day`, from the fixed ending's figure for them; None when it has none or it
+    puts them off the causeway."""
+    stands = _figure(state, world, "shopkeeper")
+    return None if stands is None or day < (stands.day or 0) else stands.post
 
 
 def is_clear(world: World, day: int) -> bool:
     return world.calendar.facts(day).weather is None
 
 
-def seen_post(state: State, world: World) -> int | None:
-    """The post the window shows her at now, or None when it shows her nowhere."""
+def seen_posts(state: State, world: World) -> tuple[int, ...]:
+    """The posts the window shows a figure at now, hers first; empty when it shows none."""
     if state.slot is Slot.NIGHT or not is_clear(world, state.day):
-        return None
-    at = stands_at(state, world, state.day)
-    return None if at == BACK_STEP else at
+        return ()
+    posts = (stands_at(state, world, state.day), shopkeeper_at(state, world, state.day))
+    return tuple(p for p in posts if p is not None and p != BACK_STEP)
 
 
 def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:

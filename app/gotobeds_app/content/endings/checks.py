@@ -6,8 +6,8 @@
 a card that is no scene and `card_has_when` for a card with a `when`, which could hold it back; per ending, `unknown_id` at
 `endings.endings[i].patrons[j]` for no villager and `not_patron` there for one who is not a patron; `duplicate_ending`
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
-Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].ebba.day`
-for a move of Ebba's figure before the ending day, and `bad_value` at `endings.endings[i].ebba.post` for a post past
+Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].figures[j].day`
+for a figure's day before the ending day, and `bad_value` at `endings.endings[i].figures[j].post` for a post past
 `engine.FAR_POST`, which the window never draws; `unknown_id` at `endings.endings[i].when` for a mix's condition on a
 beat that is no visit or scene; for a condition on `heavier`, `heavier_unended` at it when its `when` names no
 ending (the costs still move until one is fixed), at `.heavier` `bad_value` for a list that is not exactly two,
@@ -55,10 +55,11 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
                 yield Problem(f"{where}.patrons[{j}]", "unknown_id")
             elif roles[p] != "patron":
                 yield Problem(f"{where}.patrons[{j}]", "not_patron")
-        if e.ebba is not None and e.ebba.day < endings.day:
-            yield Problem(f"{where}.ebba.day", "before_ending")
-        if e.ebba is not None and e.ebba.post is not None and e.ebba.post > FAR_POST:
-            yield Problem(f"{where}.ebba.post", "bad_value")
+        for k, f in enumerate(e.figures):
+            if f.day is not None and f.day < endings.day:
+                yield Problem(f"{where}.figures[{k}].day", "before_ending")
+            if f.post is not None and f.post > FAR_POST:
+                yield Problem(f"{where}.figures[{k}].post", "bad_value")
         beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
         if e.when is not None and any(c.beat not in beats for c in e.when.conditions):
             yield Problem(f"{where}.when", "unknown_id")

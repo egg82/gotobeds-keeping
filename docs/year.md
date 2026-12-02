@@ -22,7 +22,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **Regulars ride along.** A regular, a rumour or a sign never earns a played day; each is listed on a patron's day.
   Ebba's figure has no rows either: Bryony's report of her post rides along on any played day, the first she gives followed by her saying it is your holding on that brings Ebba nearer (`ebba_gauge`), and her line at the back
   step opens every morning (`decisions.md`, "Ebba comes up the causeway with the forbidden work"). Once an ending is
-  fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `ebba`).
+  fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `figures`), and on the marsh walk's dawn the window draws the shopkeeper's own figure and Ebba's side by side at the third post, she having come to her nearest holder.
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer).
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,

@@ -40,7 +40,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("idle") is None  # Bryony is at the counter: tests/api/test_wait_http.py
     assert [s["id"] for s in state.pop("shelves")] == ["front", "ebba"]  # tests/content_contract/test_shelves.py
     assert state.pop("chalk") is not None  # test_hold_http.py
-    assert state.pop("figure") is None  # day one is fog: tests/marsh_contract/test_figure_http.py
+    assert state.pop("figures") == []  # day one is fog: tests/marsh_contract/test_figure_http.py
     assert state.pop("assessor") is not None  # tests/marsh_contract/test_assessor_views.py
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
                      "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
