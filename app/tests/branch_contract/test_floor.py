@@ -67,17 +67,26 @@ def test_a_floor_fails_unheld_and_stale_never_held_and_failing():
 
 
 def test_a_single_point_of_failure_not_held_fails(monkeypatch: pytest.MonkeyPatch):
-    """Wat's way is written at his day-150 teaching and nothing else writes it; one visit is enough to show it, so the
-    other runs are skipped to stay under the ceiling."""
+    """The target stands for one reached only with Lettice's coat burnt, and nothing but the coat counts toward it: let
+    go, no route reaches it. Played to the day after the coat, so the run stays under the ceiling."""
     w = shipped().world()
-    route = next(r for r in load_routes(w) if r.to == "honest_prices")
-    def one(world: World, state: State, target: str) -> tuple[str, ...]:
-        return ("wat_teaches_calling",)
+    route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
 
-    monkeypatch.setattr(floor, "counting", one)
-    checked = check_floor(shipped(), (route,), {}, frozenset({"way:wat"}), day=WAT_WAY_DAY)
-    assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("wat_teaches_calling", False)]
-    assert [f.violation.detail for f in checked.failures] == ["way:wat reached by no route with wat_teaches_calling let go"]
+    def coat_only(world: World, state: State, target: str) -> tuple[str, ...]:
+        return ("lettice_coat",)
+
+    def coat_served(world: World, state: State, target: str) -> bool:
+        return standing(state, "lettice_coat") == "coat_burns"
+
+    def none(world: World, state: State, counted: tuple[str, ...]) -> tuple[str, ...]:
+        return ()
+
+    monkeypatch.setattr(floor, "counting", coat_only)
+    monkeypatch.setattr(floor, "reached", coat_served)
+    monkeypatch.setattr(floor, "prerequisites", none)
+    checked = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY)
+    assert [(f.beat, f.saved_by is not None) for f in checked.floors] == [(None, True), ("lettice_coat", False)]
+    assert [f.violation.detail for f in checked.failures] == ["led_home reached by no route with lettice_coat let go"]
 
 
 def test_a_prerequisite_that_meets_no_target_is_let_go_too_and_fails_unheld(monkeypatch: pytest.MonkeyPatch):
