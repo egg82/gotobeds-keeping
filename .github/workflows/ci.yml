@@ -174,6 +174,40 @@ jobs:
       - run: npx playwright-core install --with-deps chromium-headless-shell
       - run: npm run test:render
 
+  # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
+  # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget.
+  sim-sweep:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - run: pip install -r app/requirements.txt
+      - working-directory: app
+        run: python -m gotobeds_app.sim --seeds 0
+
+  sim-floor:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - run: pip install -r app/requirements.txt
+      - working-directory: app
+        run: python -m gotobeds_app.sim --floor
+
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
   app-image:
@@ -217,7 +251,7 @@ jobs:
   # unless every job this run was meant to run succeeded and every other one was skipped.
   ci-ok:
     if: always()
-    needs: [changes, docs, tests, pyright, client, render, app-image]
+    needs: [changes, docs, tests, pyright, client, render, sim-sweep, sim-floor, app-image]
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -227,7 +261,7 @@ jobs:
         run: |
           echo "$NEEDS" | jq -c 'map_values(.result)'
           echo "$NEEDS" | jq -e --arg code "$CODE" '
-            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "render", "app-image"] else ["docs"] end)) as $wanted
+            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "render", "sim-sweep", "sim-floor", "app-image"] else ["docs"] end)) as $wanted
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null
