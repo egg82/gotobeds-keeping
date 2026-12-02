@@ -41,6 +41,15 @@
      "bryony_settled": {"meets": "neither", "line": "bryony_takes_drops"},
      "bryony_told": {"meets": "real_problem", "line": "bryony_hears_tell_him"}
    }},
+  {"id": "bryony_tom_again", "villager": "bryony", "kind": "diagnosis", "source": "draft",
+   "case": "bryony_tom_again", "due_in_days": 4,
+   "when": {"beat": "bryony_tom_cough", "is": ["none", "declined", "bryony_settled"]},
+   "request": ["bryony_cake_ordered", "bryony_asks_for_the_week", "bryony_tom_ploughhorse", "bryony_church_gate"],
+   "on_outcome": {
+     "tom_cough_again": {"meets": "request", "line": "bryony_takes_cough_draught"},
+     "bryony_settled_again": {"meets": "neither", "line": "bryony_takes_drops"},
+     "bryony_told_again": {"meets": "real_problem", "line": "bryony_hears_tell_him"}
+   }},
   {"id": "lettice_dream", "villager": "lettice", "kind": "diagnosis", "source": "bible",
    "case": "lettice_dream", "due_in_days": 6,
    "request": ["lettice_asks_dream", "lettice_knocking", "lettice_tea_label", "lettice_not_pining"],

@@ -21,10 +21,15 @@ def test_a_back_room_never_opened_is_the_shop_whatever_the_trust():
     assert _picked(on(workings=(), trust={"a": 9}, finished={"a": 1})) == ("shop", None)
 
 
-def test_remedies_and_releases_alone_with_every_real_problem_met_is_everyone_else():
-    assert _picked(on(workings=("releasing",), trust={"a": 4}, finished={"a": 1}, results=(("a_ill", "cured"),))) == ("all_right", None)
-    assert _picked(on(workings=("releasing",), trust={"a": 4}, finished={"a": 1}, results=(("a_ill", "asked"),))) == ("a_own", "b")
-    assert _picked(on(workings=("releasing", "keeping"), trust={"a": 4}, finished={"a": 1}, results=(("a_ill", "cured"),))) == ("a_own", "b")
+MET = (("a_ill", "cured"), ("r_gran", "gran_free"))
+"""Each patron's fate in the toy world: a's by `a_ill`, b's by the regular's visit credited to b."""
+
+
+def test_remedies_and_releases_alone_with_every_fate_met_is_everyone_else():
+    assert _picked(on(workings=("releasing",), trust={"a": 4}, finished={"a": 1}, results=MET)) == ("all_right", None)
+    asked = (("a_ill", "asked"), ("r_gran", "gran_free"))
+    assert _picked(on(workings=("releasing",), trust={"a": 4}, finished={"a": 1}, results=asked)) == ("a_own", "b")
+    assert _picked(on(workings=("releasing", "keeping"), trust={"a": 4}, finished={"a": 1}, results=MET)) == ("a_own", "b")
 
 
 def test_no_way_finished_is_spread_thin():
@@ -55,7 +60,7 @@ def test_a_mix_needs_both_patrons_trust_above_nothing():
 
 
 def test_the_shop_beats_everyone_else_which_beats_spread_thin():
-    assert _picked(on(workings=("releasing",))) == ("all_right", None), "no way finished, yet every real problem met"
+    assert _picked(on(workings=("releasing",), results=MET)) == ("all_right", None), "no way finished, yet every fate met"
     assert _picked(on(workings=())) == ("shop", None)
 
 

@@ -4,7 +4,7 @@ counts toward it is a single point of failure: for each visit a reaching route s
 with that visit let go still reaches it, every invariant held. Which visits count depends on what reaches the target:
 
 - a patron's way, a patron's ending or a mix: the visits of its patrons, or credited to one of them;
-- Everyone else is all right: every patron's visit with a real problem (`engine/endings/fixed.py`);
+- Everyone else is all right: every visit that can meet a patron's fate (`fates` on its row; `engine/endings/fixed.py`);
 - the marsh: the visits that can owe a keeping or a calling back, the workings paid in years;
 - The shop and Spread thin: none, since they are reached by leaving work undone.
 
@@ -93,9 +93,8 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
     credited = {visit.villager, *(r.credits for r in visit.on_outcome.values() if r.credits)}
     if row is None or row.kind in ("patron", "mix"):
         return bool(credited & patrons)
-    every = {v.id for v in world.content.villagers if v.role == "patron"}
     if row.kind == "everyone_else":
-        return any(r.meets == "real_problem" and (r.credits or visit.villager) in every for r in visit.on_outcome.values())
+        return any(w.beat == visit.id for fate in row.fates for w in fate.met)
     return row.kind == "marsh" and any(r.works is not None or r.calls is not None for r in visit.on_outcome.values())
 
 

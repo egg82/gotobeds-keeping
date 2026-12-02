@@ -1,5 +1,6 @@
-"""The Everyone else is all right ending in the shipped content: on the ending day's afternoon each patron's fate is read
-from their own result, then Saltcote's count and the signs of the names on Ebba's list; on the clear ninth of March the
+"""The Everyone else is all right ending in the shipped content: it is reached when each patron's fate is met (by any
+one of the visits that can meet it) and nothing harmful was worked; on the ending day's afternoon each patron's fate
+is shown, then Saltcote's count and the signs of the names on Ebba's list; on the clear ninth of March the
 causeway is empty and the shopkeeper writes their own name on the list's last line; on the Friday the carter passes a
 woman on the Coldhythe road. Two versions, sleep and light."""
 from dataclasses import replace
@@ -9,26 +10,30 @@ import pytest
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.content import check_grimoire
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, World, apply, counter, list_names, yours_written
-from gotobeds_app.engine.endings.fixed import met_by
+from gotobeds_app.engine.endings.fixed import fixed_everything
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.story.endings import changed_after
-from tests.ending_contract.shipped_walk import results_of, shipped_world, walk
+from tests.ending_contract.shipped_walk import shipped_world, walk
 
 ENDING_DAY, CLEAR, FRIDAY = 284, 401, 404
 """Thursday 12 November; Tuesday 9 March, the first clear morning after it and the date Ebba walked out; Friday 12
 March, a cart day."""
 FATES = {"allright_bryony": "bryony_tom_cough", "allright_lettice": "lettice_dream", "allright_kit": "wat_kit_grow",
          "allright_maud": "abner_maud_changing"}
-"""Each patron's clause and the visit whose result it reads."""
+"""Each patron's scene and the visit whose result the walk is left with."""
 NAMES = ("list_lettice", "list_bryony_tom", "list_wat_grows", "list_abner_changing")
 VILLAGE = ["allright_afternoon", *FATES, "allright_saltcote", "allright_signs"]
 
 
-def _forced(w: World, visit: str) -> set[str]:
-    """The results `visit` can be left standing at when this ending is reached: those meeting its real problem (`fixed.py`
-    reads every other result of a patron's real-problem visit as the ending ruled out)."""
+def _meets(w: World, visit: str, result: str) -> bool:
+    """`visit` concluding with `result` meets its real problem: a counter reply's outcome is its key, a releasing records
+    its case's outcome."""
     v = next(v for v in w.content.visits if v.id == visit)
-    return {r for r in results_of(visit) if r != "unmet" and met_by(w, v, r) == "real_problem"}
+    reply = v.on_outcome.get(result)
+    if reply is not None and not reply.at_night:
+        return reply.meets == "real_problem"
+    return any(r.meets == "real_problem" and w.releases[r.releases].outcome == result
+               for r in v.on_outcome.values() if r.releases is not None and r.releases in w.releases)
 
 
 def _in(colouring: str = "light") -> State:
@@ -91,16 +96,41 @@ def test_no_other_ending_writes_the_shopkeeper_s_line():
     assert view is not None and view.lines[-1].yours and view.lines[-1].name is None
 
 
-@pytest.mark.parametrize(("scene", "visit"), FATES.items())
-def test_each_patron_s_clause_reads_exactly_the_result_the_rule_leaves_their_visit(scene: str, visit: str):
+def _fates() -> dict[str, list[tuple[str, tuple[str, ...]]]]:
+    endings = shipped_world().content.endings
+    assert endings is not None
+    row = next(e for e in endings.endings if e.kind == "everyone_else")
+    return {f.patron: [(w.beat or "", w.states) for w in f.met] for f in row.fates}
+
+
+def test_every_patron_has_a_fate_and_at_least_two_visits_that_can_meet_it():
     w = shipped_world()
-    when = next(s.when for s in w.content.scenes if s.id == scene)
-    assert when is not None
-    [read] = [c for c in when.conditions if c.beat is not None]
-    assert read.beat == visit and set(read.states) == _forced(w, visit) != set()
-    v = next(v for v in w.content.visits if v.id == visit)
-    if v.when is not None:
-        assert v.when.beat is not None and _forced(w, v.when.beat) <= set(v.when.states), f"{visit} always comes"
+    patrons = {v.id for v in w.content.villagers if v.role == "patron"}
+    fates = _fates()
+    assert set(fates) == patrons
+    for patron, met in fates.items():
+        assert len({beat for beat, _ in met}) >= 2, f"{patron}'s fate rests on one visit"
+        for beat, states in met:
+            assert states and all(_meets(w, beat, r) for r in states), f"{beat} {states} is no real problem met"
+
+
+@pytest.mark.parametrize("patron", sorted(_fates()))
+def test_any_one_visit_that_can_meet_a_patron_s_fate_is_enough_and_none_leaves_it_unmet(patron: str):
+    w = shipped_world()
+    others = tuple((beat, states[0]) for p, met in _fates().items() if p != patron for beat, states in met[:1])
+    base = replace(walk(), workings=(), results=others, ledger=())
+    assert not fixed_everything(base, w), "a fate no visit has met"
+    for beat, states in _fates()[patron]:
+        met = replace(base, results=(*others, (beat, states[0])))
+        assert fixed_everything(met, w), f"{beat} {states[0]} does not meet {patron}'s fate"
+        assert not fixed_everything(replace(met, workings=((1, "keeping"),)), w), "a keeping rules it out"
+
+
+def test_each_patron_s_scene_reads_only_the_ending_since_either_visit_leaves_the_fate_met():
+    scenes = {s.id: s.when for s in shipped_world().content.scenes}
+    for scene in FATES:
+        when = scenes[scene]
+        assert when is not None and [c.ending for c in when.conditions] == ["everyone_else"], scene
 
 
 def test_saltcote_reads_nan_unkept_since_every_reply_to_her_keeping_is_a_keeping():

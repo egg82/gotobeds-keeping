@@ -17,8 +17,11 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           "fiction"?: [one of FICTIONS, ...] (what is true in the ending's world that more than one ending can share,
           for a `when` on `fiction`), "figures": [figure, ...] (required: who stands on the causeway in this ending's
           fiction once it is fixed; empty when Ebba stays where the gauge left her and no one else is out there),
-          "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
+          "fates": [fate, ...] (Everyone else is all right only, and required there: one per patron whose fate its
+          scenes show), "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
           readout: `sim/story/reach.py`; null for no target), "source"}
+fate:    {"patron": villager id, "met": [`when` on one beat, ...] (the results that leave this patron's fate met: any one
+          standing so meets it, so each is a visit that can)}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
           fixed, for an ending that falls on no fixed day), "post": int >= 0 (the causeway post; 0 is the back step)
           or null (off the causeway: indoors, or gone from it)}
@@ -39,7 +42,7 @@ from .model_when import When
 
 ENDING_KINDS = ("patron", "mix", "shop", "spread_thin", "everyone_else", "marsh")
 """`"patron"`: the most trusted patron's own ending; `"mix"`: a pair's; `"shop"`: the back room never opened;
-`"spread_thin"`: no way finished; `"everyone_else"`: every real problem fixed with remedies and releases alone;
+`"spread_thin"`: no way finished; `"everyone_else"`: every patron's fate met with remedies and releases alone;
 `"marsh"`: the shopkeeper walked into the marsh, the years spent (`standing/costs.py`, `walk_day`)."""
 PATRONS_OF_KIND = {"patron": 1, "mix": 2, "shop": 0, "spread_thin": 0, "everyone_else": 0, "marsh": 0}
 FICTIONS = ("three_parishes",)
@@ -62,6 +65,13 @@ class Stand:
 
 
 @dataclass(frozen=True)
+class Fate:
+    """A patron's fate in Everyone else is all right: met while any one of `met` stands (a `when` on one beat)."""
+    patron: str
+    met: tuple[When, ...]
+
+
+@dataclass(frozen=True)
 class EndingType:
     id: str
     kind: str
@@ -75,6 +85,8 @@ class EndingType:
     """What is true in the ending's world that a `when` on `fiction` keys on (`FICTIONS`)."""
     scenes: tuple[str, ...] = ()
     """The marsh's scenes, in the order they come at the walk's dawn; empty for every other kind."""
+    fates: tuple[Fate, ...] = ()
+    """Everyone else is all right's per-patron fates, each of which must be met; empty for every other kind."""
     figures: tuple[Stand, ...] = ()
     """Who stands on the causeway in this ending; Ebba stays where the gauge left her unless a figure of hers moves her."""
     card: str | None = None
