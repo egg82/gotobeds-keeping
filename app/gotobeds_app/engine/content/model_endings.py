@@ -4,7 +4,8 @@
 
 ```
 endings: {"day": int >= 1 (the day the ending is decided, and the first its scenes may be placed on),
-          "endings": [ending, ...], "source"}
+          "endings": [ending, ...], "light_reach"?: int 0..100 or null (the percent of the simulator's seeded runs
+          that should reach the light version of any ending), "source"}
 ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one for "patron", two for "mix", none for
           the rest), "finished"?: [patron, ...] (a mix only: whose ways must be finished for it to play),
           "unfinished"?: [patron, ...] (a mix only: whose ways must not be),
@@ -15,7 +16,9 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           shows instead; `engine/endings/after.py`, `has_scenes`),
           "fiction"?: [one of FICTIONS, ...] (what is true in the ending's world that more than one ending can share,
           for a `when` on `fiction`), "ebba": move or null (required: where Ebba's figure goes in this ending's
-          fiction; null when she stays where the gauge left her), "source"}
+          fiction; null when she stays where the gauge left her), "reach"?: int 0..100 or null (the percent of the
+          simulator's seeded runs that should reach it, a tuning readout: `sim/story/reach.py`; null for no target),
+          "source"}
 move:    {"day": int >= 1 (the first day she stands there), "post": int >= 0 (the causeway post she moves to; 0 is
           the back step) or null (she is off the causeway: indoors, or gone from it)}
 ```
@@ -71,6 +74,8 @@ class EndingType:
     """The scene shown on the ending day while no scene of this ending is written, or None."""
     when: When | None = None
     """A mix's condition on beats' results, which must hold for it to play beside its ways; None for no condition."""
+    reach: int | None = None
+    """The percent of seeded runs that should reach it; None for no target."""
 
 
 @dataclass(frozen=True)
@@ -78,6 +83,8 @@ class Endings:
     day: int
     endings: tuple[EndingType, ...]
     source: str
+    light_reach: int | None = None
+    """The percent of seeded runs that should reach the light version of any ending; None for no target."""
 
     def of_kind(self, kind: str, patrons: frozenset[str] = frozenset()) -> EndingType | None:
         """The ending of `kind` for exactly `patrons`, or None."""
