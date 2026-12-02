@@ -6,12 +6,13 @@ from collections.abc import Sequence
 
 from .. import logs
 from gotobeds_app.content import Library, load_content
+from gotobeds_app.content.ceilings import built, shipped, spread
 
 from .branches import check_branches, check_floor, check_names, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_named, print_not_checked, print_reach,
-                     print_repeats, print_run, print_shop)
+                     print_repeats, print_run, print_shop, print_sizes)
 from .run import Failure, play
 from .sitting import Sitter
 from .content.weather import check_weather
@@ -61,9 +62,11 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
 
 
 def reach(library: Library, seeds: int) -> list[Failure]:
-    """How often each player policy's runs reach each ending (`policies/`), printed, never a failure; the failures are
-    the invariants its runs broke."""
+    """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
+    reach each ending (`policies/`), printed, never a failure; the failures are the invariants its runs broke."""
     world, failures = library.world(), list[Failure]()
+    print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
+                                        library.unthreadings, library.forgettings)))
     for measured in measure(library, seeds):
         print_reach(measured, world)
         failures += measured.failures

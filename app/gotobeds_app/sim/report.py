@@ -3,6 +3,7 @@
 import logging
 
 from .. import logs
+from ..content.ceilings import Spread
 from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
@@ -64,6 +65,16 @@ def print_reach(measured: Measured, world: World) -> None:
                   target="-" if target is None else target, measured=share, runs=reach.runs)
     for failure in measured.failures:
         print_failure(failure)
+
+
+def print_sizes(spreads: list[Spread]) -> None:
+    """Each working's size plan, planned against built (`content/ceilings/readout.py`); a readout, never a failure."""
+    for s in spreads:
+        logs.info(LOG, "sim.sizes", working=s.working, ceiling=s.ceiling, at_ceiling=s.at_ceiling, over=s.over,
+                  unbuilt=s.unbuilt, sizes=",".join(f"{n}:{k}" for n, k in s.sizes) or "-")
+        for case, settled, planned, made in s.rows:
+            logs.info(LOG, "sim.size", working=s.working, case=case, start="-" if settled is None else ",".join(settled) or "none",
+                      planned=planned, built="-" if made is None else made)
 
 
 def print_repeats(run: Run, pools: dict[str, int]) -> None:

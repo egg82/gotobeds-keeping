@@ -259,14 +259,14 @@ reports, per working, how often it is used and the longest gap between uses, as 
 Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
 work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
 they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
-pieces a case opens with, and a content check at load refuses a case over its working's:
+pieces a case opens with:
 
 | Working | Ceiling | Counted as |
 |---|---|---|
 | Diagnosis | 5 | features |
 | Witch bottle | 6 | items |
 | Threading | 6 | charms |
-| Unthreading | 5 | live charms, worst over every start the ring's earlier cases can leave |
+| Unthreading | 5 | live charms with every earlier case on the ring released, and at each other start the case can meet |
 | Forgetting | 6 | herbs (two rows of three fit the 28 em bundle) |
 
 The playtest ranking behind them. Difficulty, easiest first: diagnosis, bottle, threading and forgetting (tied),
@@ -275,10 +275,25 @@ bottle adds a piece every two or three cases; threading adds one rarely, at a pa
 flat, its difficulty coming from structure rather than size, since the story needs it often (Abner four times, Gran,
 Kit, Mother Sedge); forgetting ramps slowly, like threading, and comes back more often than threading
 because it is fun. Only the owner raises a
-ceiling, after playtest, never to fit one case. The four Maud releasings open with 9 live charms and are held over
-the ceiling in the same file: her cord marks no charm as one visit's yet, because the split needs a tenth place
-("A releasing is paid in the morning it sleeps through", below). A held line may only shrink, and comes off when its case is at or
-under the ceiling.
+ceiling, after playtest, never to fit one case.
+
+**Each working's case sizes follow a written plan** (owner, 2026-12-01, #317). A loose "around four or five" creeps to
+the top and past it, one well-argued extra at a time, so the same file holds a size plan: each working's cases in the
+order the player meets them, each with the pieces it is planned to open with, written before the cases are. The
+content check at load fails a built case whose size is not its row's, or that has no row; a row whose case is not
+built yet is not checked, and the readout shows it unbuilt. A size changes only by editing the plan in its own
+reviewed change, signed off by the design session, never one case at a time. Leeway lives in the plan itself: holds,
+and cases planned below the ceiling. The ceilings bound the plan: a row over its working's ceiling carries a `reason`,
+written plainly, and so does any start of a releasing over it, as its own row naming the start by its settled
+subjects. A releasing's start is counted only if the case can meet it: a releasing whose visits all wait on an earlier
+one on the ring being done counts only starts after it (Maud's last visit comes only once her years are released). One
+row is over today: Maud's years after both earlier visits were missed (the reason is beside it in the plan). The
+simulator's `--reach` prints the plan against what is built, per working (`sim.sizes`: how many built cases at each
+size, at the ceiling and over, and rows unbuilt; `sim.size`: each row, planned and built), a readout that never fails;
+a working whose cases bunch at the ceiling is raised in review.
+
+- **Rejected:** a list of exceptions over loose ceilings (#297's proposal). It records each extra as it arrives, which
+  is how a size creeps; the plan records the ramp before the cases.
 
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
@@ -1225,7 +1240,9 @@ are gone, and the subjects freed earlier start settled and count as met. So each
 earlier ones did, and its hours are never authored: they are the fewest charms a winning plan takes off from the cord as
 it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
 cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
-leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable.
+leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable. A case whose
+visits all wait on an earlier releasing on the ring having been done is played only from starts after it, since it
+can meet no other.
 
 Only the visit's own charms are in play. The ring stays one object, drawn whole on every visit (owner, 2026-12-01, on
 Maud's). A charm on a cord may name the subject whose visit it belongs to (`of` in `unthreadings.json`); one without
@@ -1249,7 +1266,7 @@ hold for an hour, with three live charms and four on the last. The guided First 
 lead token has no place on this cord, since silencing the feather leaves her nights unheld at the start. After two
 missed visits her years' releasing frees three subjects at once with seven live charms (three names, three holds, the
 feather), and that count is forced: each of those visits needs a name and a charm of its own to take off. It is the
-one planned row over the ceiling (below).
+one row of the unthreading size plan over its ceiling ("Each working's case sizes follow a written plan", above).
 
 - **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
   afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
