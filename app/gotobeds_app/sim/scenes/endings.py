@@ -12,8 +12,8 @@ until one brings it. The candidates, in order:
   releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`);
 - then, only when one of these has something to add, the same routes, patrons and leans again, with the scene's
   conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, and
-  the leaning toward the one colouring it waits on, if any (`leanings.py`), which for The shop plays every route on
-  file.
+  the leanings toward a stuck water mark and toward the one colouring it waits on, if any (`leanings.py`), which for
+  The shop plays every route on file.
 
 The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
 unless `endings_held.json` holds it (`held.py`)."""
@@ -130,7 +130,8 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                     aims = _leaned(_routed(route, (*prefix, *ahead)), leaning.lean) if leaning.lean else \
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
-                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays)
+                        yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
+                                        leaning.late)
 
 
 def _came(run: Run, beat: str) -> bool:

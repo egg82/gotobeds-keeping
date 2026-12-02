@@ -13,7 +13,8 @@ water's `start_inches`.
 The spread is the keepings in place: the rings on the wall (`State.wall`), hung by a visit or tied by the shop. It
 grows with each ring hung and shrinks when one ends, released, lapsed or let go.
 
-Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS`, `STUCK_BANDS`, and `NAMES_BANDS` for
+Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS`, `STUCK_BANDS` (for `stuck`, the run up
+to the latest reading, and `longest_stuck`, the longest run of the year so far), and `NAMES_BANDS` for
 how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it), and
 `POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on, and
 `REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on."""
@@ -38,8 +39,8 @@ POST_BANDS = ("far", "near", "step")
 """Where Ebba stands by the workings: at the far post she starts at, partway up the causeway, or at the back step."""
 REPORT_BANDS = ("none", *(str(post) for post in range(FAR_POST)))
 """The post whose report is due on a played morning, 0 the back step, or `"none"` (`figure.report_due`)."""
-HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "names": NAMES_BANDS,
-              "post": POST_BANDS, "report": REPORT_BANDS}
+HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS,
+              "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
 
@@ -103,15 +104,16 @@ def readings(state: State, world: World) -> tuple[Reading, ...] | None:
 def chalk(state: State, world: World) -> Chalk | None:
     """The water mark as it stands on `state.day`; None when the calendar has no water."""
     every = readings(state, world)
-    return None if every is None else Chalk(every[-SHOWN:], _run(every))
+    return None if every is None else Chalk(every[-SHOWN:], _runs(every)[0])
 
 
-def _run(every: tuple[Reading, ...]) -> int:
-    """The stuck readings in a row up to the latest in `every`."""
-    stuck = 0
+def _runs(every: tuple[Reading, ...]) -> tuple[int, int]:
+    """The stuck readings in a row up to the latest, and the most in a row anywhere in `every`."""
+    stuck = longest = 0
     for reading in every:
         stuck = stuck + 1 if reading.stuck else 0
-    return stuck
+        longest = max(longest, stuck)
+    return stuck, longest
 
 
 def sticks_next(state: State, world: World, working: int) -> bool | None:
@@ -137,9 +139,10 @@ def spread_band(state: State) -> str:
     return [band for band, least in SPREAD_BANDS if n >= least][-1]
 
 
-def stuck_band(state: State, world: World) -> str:
+def stuck_band(state: State, world: World, longest: bool = False) -> str:
+    """The weeks stuck up to the latest reading, or with `longest` the longest run of the year so far, as a band."""
     every = readings(state, world)
-    weeks = 0 if every is None else _run(every)
+    weeks = 0 if every is None else _runs(every)[1 if longest else 0]
     return STUCK_BANDS[min(weeks, len(STUCK_BANDS) - 1)]
 
 
@@ -155,4 +158,4 @@ def hold_band(state: State, world: World, reading: str) -> str:
         from .figure import report_due
         due = report_due(state, world, state.day)
         return REPORT_BANDS[0] if due is None else str(due)
-    return spread_band(state) if reading == "spread" else stuck_band(state, world)
+    return spread_band(state) if reading == "spread" else stuck_band(state, world, reading == "longest_stuck")
