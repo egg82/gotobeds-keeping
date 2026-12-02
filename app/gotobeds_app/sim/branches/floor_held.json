@@ -1,11 +1,8 @@
 {
   "held": [
     {"target": "way:bryony", "beat": "bryony_gran_tired", "issue": 267},
-    {"target": "way:bryony", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "nine_nights", "beat": "bryony_gran_tired", "issue": 267},
-    {"target": "nine_nights", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "led_home", "beat": "bryony_gran_tired", "issue": 267},
-    {"target": "led_home", "beat": "bryony_tom_cough", "issue": 267},
     {"target": "the_broker", "beat": "wat_kit_renewal", "issue": 269},
     {"target": "the_broker", "beat": "wat_sedge_rings", "issue": 269},
     {"target": "boots_that_fit", "beat": "wat_sedge_rings", "issue": 269}

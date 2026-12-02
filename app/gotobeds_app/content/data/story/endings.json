@@ -13,7 +13,7 @@
     {"id": "spread_thin", "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
     {"id": "everyone_else", "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}],
      "fates": [
-       {"patron": "bryony", "met": [{"beat": "bryony_tom_cough", "is": ["bryony_told"]}]},
+       {"patron": "bryony", "met": [{"beat": "bryony_tom_cough", "is": ["bryony_told"]}, {"beat": "bryony_tom_again", "is": ["bryony_told_again"]}]},
        {"patron": "lettice", "met": [{"beat": "lettice_dream", "is": ["lettice_confessed"]}, {"beat": "lettice_coat_held", "is": ["coat_held"]}]},
        {"patron": "wat", "met": [{"beat": "wat_kit_renewal", "is": ["wat_told"]}, {"beat": "wat_kit_grow", "is": ["kit_grows"]}]},
        {"patron": "abner", "met": [{"beat": "abner_maud_dropsy", "is": ["abner_angelica"]}, {"beat": "abner_maud_changing", "is": ["maud_changing"]}]}

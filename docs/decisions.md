@@ -660,6 +660,11 @@ Where any visit counts, passing the floor means at least two routes that differ 
 - The failures on main when the floor arrived are held in `app/gotobeds_app/sim/branches/floor_held.json`, each with its
   follow-up issue, in a list that may only shrink: a held line that passes fails too, until it is removed. The fix is
   content (a recovery visit, a second source of trust, a later deadline), never a looser floor.
+- **Standing owner approval (Alex, 2026-12-01): "Visits that come up if you missed the first time are okay, and help fill
+  in gaps."** A make-up visit that only comes when an earlier visit was missed needs no further owner approval, even if it
+  adds a visit the bible doesn't list, provided it re-offers the same real problem in the patron's voice, invents no new
+  secret or canon fact, and never comes back after an explicit decline. Bryony's second chance at Tom
+  (`bryony_tom_again`) is one.
 
 **Above the floor, each ending row carries a target reach for a player aiming at it**: `reach`, the percent of the runs
 of the player policy that aims at that ending which should reach it, and `light_reach` on the endings for the light
