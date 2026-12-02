@@ -240,6 +240,78 @@
  "customers": [
   {
    "villager": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "book": {
+    "villager": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
+    },
+    "trades": "He thatches roofs, and he pays whatever we ask and says sorry as he pays it.",
+    "history": [
+     "He is sixty-two, and he lives in the cottage by the dyke where Wilf sets his eel trap.",
+     "His wife Maud walked into the marsh with dropsy five winters ago, and came home the autumn after."
+    ],
+    "ebba": [
+     "Abner, for his knees after a day up a ladder. Comfrey, warmed, and he is to sit down while it works."
+    ]
+   },
+   "entries": [
+    {
+     "id": "maud_hem",
+     "hand": "ebba",
+     "kind": "fact",
+     "text": "Maud Thew's keeping. It can be let out a littel at a time, like letting out a hem.",
+     "written": null,
+     "who": null,
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "case_abner_maud_sleep",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Abner wanted something to make Maud sleep before he goes to Coldhythe for four days. She sits up at the window all night.",
+     "written": {
+      "day": 37,
+      "month": 3,
+      "day_of_month": 10,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "abner",
+      "name": "Abner Thew",
+      "portrait": "abner"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
     "portrait": "bryony"
@@ -261,22 +333,18 @@
    },
    "entries": [
     {
-     "id": "case_bryony_gran_tired",
+     "id": "case_bryony_tom_cough",
      "hand": "mine",
      "kind": "fact",
-     "text": "Bryony wanted something for Gran, who was getting tired, she said. She yawned halfway through saying it.",
+     "text": "Bryony wanted a draught to give Tom Reeder a cough bad enough to put the wedding off.",
      "written": {
-      "day": 1,
+      "day": 8,
       "month": 2,
-      "day_of_month": 2,
+      "day_of_month": 9,
       "weekday": "monday",
-      "feast": {
-       "id": "candlemas",
-       "name": "Candlemas",
-       "hour": null
-      },
+      "feast": null,
       "village_names": [],
-      "moon": "waning_gibbous",
+      "moon": "last_quarter",
       "events": [],
       "closed": [],
       "season": "winter",
@@ -290,70 +358,26 @@
      "closed_by": null,
      "record": {
       "lines": [
-       "Found: Gran's low",
-       "Gave her a cordial for Gran.",
-       "Gran gave the sexton a piece of her mind on Saturday. She isn't low."
+       "Not seen to."
       ]
      }
     },
     {
-     "id": "bryony_wedding",
+     "id": "case_bryony_gran_tired",
      "hand": "mine",
      "kind": "fact",
-     "text": "She wanted Tom given a cough bad enough to put the wedding off. She counted everyone who wants it but herself.",
+     "text": "Bryony wanted something for Gran, who was getting tired, she said. She yawned halfway through saying it.",
      "written": {
-      "day": 4,
+      "day": 15,
       "month": 2,
-      "day_of_month": 5,
-      "weekday": "thursday",
+      "day_of_month": 16,
+      "weekday": "monday",
       "feast": null,
-      "village_names": [
-       "Cobb"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
-       }
-      ],
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
       "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     },
-     "who": {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
-     },
-     "closed_by": null,
-     "record": null
-    },
-    {
-     "id": "case_bryony_tom_cough",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Bryony wanted a draught to give Tom Reeder a cough bad enough to put the wedding off.",
-     "written": {
-      "day": 4,
-      "month": 2,
-      "day_of_month": 5,
-      "weekday": "thursday",
-      "feast": null,
-      "village_names": [
-       "Cobb"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
-       }
-      ],
-      "closed": [],
-      "season": "winter",
+      "season": "thaw",
       "weather": "fog"
      },
      "who": {
@@ -364,9 +388,75 @@
      "closed_by": null,
      "record": {
       "lines": [
-       "Found: Tom's chesty",
-       "Gave her a cough draught for Tom.",
-       "Tom will cough, and she won't have to say a word to anyone."
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_bryony_friend_awake",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Bryony wanted something for a friend who can't sleep, and wouldn't say who.",
+     "written": {
+      "day": 41,
+      "month": 3,
+      "day_of_month": 14,
+      "weekday": "saturday",
+      "feast": null,
+      "village_names": [
+       "Chalk"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "chalk",
+        "name": "The chalk",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_bryony_tom_again",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Bryony came in again the week before the wedding, with Tom as well as ever and her feet unable to find the church gate.",
+     "written": {
+      "day": 59,
+      "month": 4,
+      "day_of_month": 1,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waxing_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
       ]
      }
     }
@@ -447,6 +537,44 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_josiah_fog_cough",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Josiah wanted honey in hot water for a cough. It was worse when the river fog was down, and it rattled in his chest.",
+     "written": {
+      "day": 34,
+      "month": 3,
+      "day_of_month": 7,
+      "weekday": "saturday",
+      "feast": null,
+      "village_names": [
+       "Chalk"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "chalk",
+        "name": "The chalk",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -486,6 +614,82 @@
       "village_names": [],
       "moon": "waxing_crescent",
       "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "lettice",
+      "name": "Lettice Crane",
+      "portrait": "lettice"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_lettice_coat_held",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Lettice wanted Jory's coat gone. It stopped dead at my step, so it hung on the rail outside.",
+     "written": {
+      "day": 30,
+      "month": 3,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "full",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     },
+     "who": {
+      "id": "lettice",
+      "name": "Lettice Crane",
+      "portrait": "lettice"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_lettice_son_walks",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Lettice wanted her boy to stop walking in his sleep. He goes out as far as the second post with his boots laced.",
+     "written": {
+      "day": 37,
+      "month": 3,
+      "day_of_month": 10,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -566,6 +770,49 @@
       "closed": [],
       "season": "thaw",
       "weather": "fog"
+     },
+     "who": {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": null
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_wat_sedge_rings",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wat brought down Mother Sedge's three Coldhythe rings and asked which one should go: the ferryman, the almswoman or the miller's girl.",
+     "written": {
+      "day": 44,
+      "month": 3,
+      "day_of_month": 17,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       },
+       {
+        "id": "nine_nights",
+        "name": "The nine nights",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
      },
      "who": {
       "id": "wat",
@@ -736,6 +983,44 @@
   },
   {
    "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "pieces": [
+    {
+     "id": "abner_way_maud",
+     "hand": "ebba",
+     "text": "Abner's way is Maud's keeping. It holds her days and not her mind. She remembers well enuff, she just has no new days to remember.",
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "abner_way_nights",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
+     "id": "abner_way_carry",
+     "hand": "mine",
+     "text": null,
+     "written": null,
+     "finishes": true
+    }
+   ],
+   "written": 0,
+   "total": 2,
+   "reach": {
+    "status": "open",
+    "who": null,
+    "by": null,
+    "slot": null
+   }
+  },
+  {
+   "patron": {
     "id": "lettice",
     "name": "Lettice Crane",
     "portrait": "lettice"
@@ -766,7 +1051,7 @@
    "written": 0,
    "total": 3,
    "reach": {
-    "status": "open",
+    "status": "closed",
     "who": null,
     "by": null,
     "slot": null
