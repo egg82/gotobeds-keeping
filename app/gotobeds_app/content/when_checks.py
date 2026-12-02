@@ -86,7 +86,8 @@ def check_whens(content: Content, threadings: Mapping[str, ring.Case],
                 unthreadings: Mapping[str, Unthreading] | None = None,
                 callings: Mapping[str, BottleCalling] | None = None,
                 forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> tuple[Problem, ...]:
-    """Every problem with a visit's or scene's `when`, visits first, each in data order."""
+    """Every problem with a visit's or scene's `when`, visits first, each in data order. An `unannounced` visit's is
+    checked as a scene's: the calendar never lists it, so it cannot make the calendar wrong."""
     return tuple(_whens(content, threadings, unthreadings or {}, callings or {}, forgettings))
 
 
@@ -200,8 +201,10 @@ def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
 
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
            callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
+    yield from (Problem(f"visits[{i}].unannounced", "unannounced_without_when")
+                for i, v in enumerate(content.visits) if v.unannounced and v.when is None)
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-    gated = [(f"visits[{i}]", v.id, v.when, True) for i, v in enumerate(content.visits)]
+    gated = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
     gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
     for w, beat, when, is_visit in gated:
         for at, c in conditions(when, f"{w}.when"):

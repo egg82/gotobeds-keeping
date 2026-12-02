@@ -51,7 +51,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   day; and for each condition of its `stands`, `unsettled_state` for a condition that is not on a beat, or a state a
   beat leaves again, `unknown_id` at `.beat` for no visit or scene, `unknown_state` for a state that beat can never
   stand in, and `decided_after_count` for a beat unplaced or able to stand open on or after the count day.
-  `check_whens(content, threadings)` (`when_checks.py`), per visit and then per scene whose `when` names a known beat:
+  `check_whens(content, threadings)` (`when_checks.py`): first `unannounced_without_when` at `visits[i].unannounced` for
+  an unannounced visit with no `when` (hiding an unconditional visit only hides a visitor the calendar should show); an
+  unannounced visit's `when` is then checked as a scene's. Then per visit and per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
   (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
   when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
