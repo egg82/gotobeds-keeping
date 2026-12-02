@@ -68,8 +68,10 @@ export const ACTIONS = {
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
   end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar' },
   menu: { label: fixed('Menu'), outcome: 'goes', region: 'bar' },
-  to_back_room: { label: fixed('Into the back room'), outcome: 'goes', region: 'bar' },
-  to_counter: { label: fixed('Back to the counter'), outcome: 'goes', region: 'bar' },
+  // In the bar a door's destination is its outcome, so the bare place name says what it does, and fits a phone's bar on
+  // one line. Leaving something (a working, a walk-through's end) says "Back to the …" (`back_to_room`).
+  to_back_room: { label: fixed('Back room'), outcome: 'goes', region: 'bar' },
+  to_counter: { label: fixed('Counter'), outcome: 'goes', region: 'bar' },
 
   close: { label: fixed('Close'), outcome: 'goes', region: 'sheet' },
   make: { label: fixed('Make'), outcome: 'commits', region: 'sheet', content: true },

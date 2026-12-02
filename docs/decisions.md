@@ -1330,7 +1330,8 @@ region. Screens refer to the id and never write button text of their own. There 
 visitor leaves, opens a working, opens a sheet (nothing spent), spends time, commits, declines, and goes. Goes leaves
 the current view without changing anything: a sheet's "Close", a working's way back, the doors, the menu. The label
 names the outcome as the player will see it ("Let Wilf go", "Look into it", "End morning"), and a goes label says where
-the player ends up ("Back to the counter", "Into the back room"). A sheet's "Close" and the end sheet's "Not yet" leave
+the player ends up: a working's way out says "Back to the counter", and a door in the bar names the room alone ("Back
+room", "Counter"), since there the destination is the whole outcome and a longer label wraps on a phone. A sheet's "Close" and the end sheet's "Not yet" leave
 the player in the room the sheet lies over, which is already in view. An action that asks first has the outcome of what
 it asks about: an offered wait opens the sheet that says what passes, and "End morning" does when ending lets
 something go. The regions are the slip's foot,
@@ -1986,3 +1987,11 @@ what they would already know.
 - **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
 - **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
   them for years.
+
+## Paper has one elevation
+
+Every raised paper surface (the slip, notes, the case slot, sheets, leaves, recipes, pins, the front page's notes, tags and
+sheets) casts the same shadow, `--lift`: two art pixels down, 30% black. Nothing that isn't paper above the room casts
+one: dark frames, plates and boards sit flat, and an inset line or a halo stays a highlight, never a shadow.
+
+- **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.
