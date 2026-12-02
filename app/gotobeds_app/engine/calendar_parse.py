@@ -32,7 +32,7 @@ from typing import Any
 
 from .calendar import WEEKDAYS, Calendar, Event, Feast, Spell
 from .day import Slot
-from .fields import count, faults_as, listed, obj, text
+from .fields import count, faults_as, listed, month_day, obj, text
 from .moon import PRINCIPAL, Moon, MoonTable
 from .water import Water
 from .when import MonthDay, When
@@ -55,21 +55,10 @@ def _date(data: Any, where: str) -> date:
         raise CalendarFormatError(where, "bad_value") from None
 
 
-def _month_day(data: Any, where: str) -> MonthDay:
-    md = text(data, where)
-    try:
-        parsed = date.fromisoformat(f"2025-{md}")  # 2025 is no leap year, so 02-29 is refused
-    except ValueError:
-        raise CalendarFormatError(where, "bad_value") from None
-    if len(md) != 5:
-        raise CalendarFormatError(where, "bad_value")
-    return parsed.month, parsed.day
-
-
 def _range(data: Any, where: str) -> tuple[MonthDay, MonthDay]:
     o = obj(data, where, ("from",), ("to",))
-    start = _month_day(o["from"], f"{where}.from")
-    end = _month_day(o["to"], f"{where}.to") if "to" in o else start
+    start = month_day(o["from"], f"{where}.from")
+    end = month_day(o["to"], f"{where}.to") if "to" in o else start
     if end < start:
         raise CalendarFormatError(where, "bad_value")
     return start, end

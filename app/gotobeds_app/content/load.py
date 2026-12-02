@@ -93,7 +93,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     forgettings_file = data_dir / "workings" / "forgettings.json"
     forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
-                + check_unthreadings(content, unthreadings) + check_book(content)
+                + check_unthreadings(content, unthreadings) + check_book(content, cal)
                 + check_callings(content, callings) + check_forgettings(content, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)

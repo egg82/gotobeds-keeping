@@ -1,16 +1,22 @@
-"""The account book's load-time checks (the reasons and their `where` paths: `content/__init__.py`)."""
+"""The account book's load-time checks: `unknown_id` at `book.pages[i].villager` for a page naming no villager, then,
+when the book has any page, `missing_page` at `villagers[i]` for each villager without one; with an opening, `after_went`
+at `book.opening.ebba[i].on` for an entry of Ebba's dated after the day she walked out (`book.opening.went`, compared
+within a calendar year, through the calendar), and `not_went_day` at `endings.endings[i].ebba.day` for a day that is not
+that date's anniversary on the Everyone else ending, where she crosses the causeway on the day she went (the reasons and
+their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator
+from datetime import date
 
-from ..engine import Content
+from ..engine import Calendar, Content
 from .checks import Problem
 
 
-def check_book(content: Content) -> tuple[Problem, ...]:
-    return tuple(_book(content))
+def check_book(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
+    return tuple(_book(content, calendar))
 
 
-def _book(content: Content) -> Iterator[Problem]:
+def _book(content: Content, calendar: Calendar) -> Iterator[Problem]:
     villagers = {v.id for v in content.villagers}
     pages = {p.villager for p in content.book.pages}
     for i, page in enumerate(content.book.pages):
@@ -18,3 +24,20 @@ def _book(content: Content) -> Iterator[Problem]:
             yield Problem(f"book.pages[{i}].villager", "unknown_id")
     if pages:
         yield from (Problem(f"villagers[{i}]", "missing_page") for i, v in enumerate(content.villagers) if v.id not in pages)
+    opening = content.book.opening
+    if opening is None:
+        return
+    yield from (Problem(f"book.opening.ebba[{i}].on", "after_went")
+                for i, e in enumerate(opening.ebba) if _placed(calendar, e.on) > _placed(calendar, opening.went))
+    for i, ending in enumerate(content.endings.endings if content.endings is not None else ()):
+        if ending.kind == "everyone_else" and ending.ebba is not None:
+            on = calendar.date_of(ending.ebba.day)
+            if (on.month, on.day) != opening.went:
+                yield Problem(f"endings.endings[{i}].ebba.day", "not_went_day")
+
+
+def _placed(calendar: Calendar, md: tuple[int, int]) -> int:
+    """The game day (month, day) falls on in the calendar year of the first day. Dates carry no year, so entries are
+    compared within that one year."""
+    january = 1 - (calendar.first_day - date(calendar.first_day.year, 1, 1)).days
+    return calendar.next_on(january, *md)

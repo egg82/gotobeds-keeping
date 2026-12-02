@@ -170,7 +170,7 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
     if opening is None:
         return OpeningView(ebba=[], lines=[], label=None, skippable=later_save)
     scene = next(s for s in content.scenes if s.id == opening.scene)
-    return OpeningView(ebba=list(opening.ebba), lines=[line_view(content, ln, state) for ln in scene.lines],
+    return OpeningView(ebba=[e.line for e in opening.ebba], lines=[line_view(content, ln, state) for ln in scene.lines],
                        label=opening.label, skippable=later_save)
 
 
