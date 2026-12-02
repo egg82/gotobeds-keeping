@@ -2,6 +2,7 @@
 each a bundle with a wish that the burn may keep or lose. Each test starts on the visit's day, since walking there costs
 the year."""
 from dataclasses import replace
+from typing import Any
 
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Hung, Slot, State, apply, forget_work, ring_state
@@ -16,11 +17,11 @@ BURNT = (("lettice_forget", "brother_burnt"),)
 MADE = (("sleep_tea", 4), ("salt_eel", 3), ("linctus", 2), ("cough_syrup", 1), ("reed_salve", 1))
 
 
-def at(day: int, slot: Slot = Slot.AFTERNOON, **fields: object) -> State:
+def at(day: int, slot: Slot = Slot.AFTERNOON, **fields: Any) -> State:
     return replace(morning(day, **fields), slot=slot, hours_left=SLOT_HOURS[slot])
 
 
-def burn(visit: str, pick: str, day: int, plan: tuple[str, str | None, str | None], **fields: object) -> State:
+def burn(visit: str, pick: str, day: int, plan: tuple[str, str | None, str | None], **fields: Any) -> State:
     """`visit` taken at its day's counter and burnt at night by `plan`, the shopkeeper holding `MADE`."""
     owed = apply(at(day, made=MADE, **fields), Choose(visit, pick), WORLD)
     return apply(to_night(owed), Burn(visit, *plan), WORLD)
@@ -30,7 +31,7 @@ def winners(case: str) -> tuple[tuple[str | None, ...], ...]:
     return tuple((p.light, p.wet, p.cut) for p in forget.check_case(LIB.forgettings[case]).winners)
 
 
-def kept(case: str) -> list[tuple[str, str | None, str | None]]:
+def kept(case: str) -> list[tuple[str | None, str | None, str | None]]:
     """The winning plans that keep the case's wish."""
     c = LIB.forgettings[case]
     return [(p.light, p.wet, p.cut) for p in forget.winners(c) if forget.reading(c, p).verdict == "wish_kept"]

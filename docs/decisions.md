@@ -1295,6 +1295,34 @@ it is lit.
   forget is refused at no cost, as a slack ring and an unreleased plan are.
 - **Rejected:** a working per memory on the water mark. One night's forgetting is one working.
 
+### The forgetting comes back later, with more herbs (owner, 2026-12-01)
+
+Four more regulars ask to forget, each only once Lettice's brother was burnt and each a bundle with a wish, so the first
+use of the case format's `wish`: its two outcomes are what the player cares about (the memory kept or lost), and the
+burn's result names which. The reply's line is the same for both, so the verdict is answered by a scene on a later
+played day, as the terms are. Each is a regular's ask visit: it can be declined, an echo says so on a later played day,
+and no ending reads any of them. Herbs climb slowly toward the ceiling, one more at a time:
+
+| Visit | Day | Herbs | Must go | Must stay | Would rather keep | Gate |
+|---|---|---|---|---|---|---|
+| Lettice (`lettice_forget`) | 41 | 3 | her brother | her boy's name, her wedding day | none, the guided First | |
+| Wilf (`wilf_forget`) | 80 | 4 | Agnes on the causeway, her wet footprints | his eel trap | the first eel he sold you | Agnes walked home on day 75 |
+| Ivy (`ivy_forget`) | 125 | 4 | the months he was kept, his last night | their wedding day | his face | her day-120 sign seen |
+| Tom (`tom_forget`) | 176 | 5 | the day she said no, the May fair, the wedding coat | his work in the reed beds | the summer they were fifteen | Bryony called the wedding off herself |
+| Hob (`hob_forget`) | 246 | 5 | Moss on the step, the day in the fen, Moss in the yard | his herd and his churn (one herb) | Moss as a pup | Moss called back |
+
+Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
+design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. Hob is the only holder of
+Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules, "It holds only
+while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released` records it
+`"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read it.
+Each bundle is solved to a few winning plans, a handful of which keep the wish.
+
+- **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
+  (`ask_without_work`), and Wilf has no counter remedy to make his visit a diagnosis.
+- **Rejected:** a separate ring state for a forgotten keeping. One state, one representation: a holder who forgets is a
+  holder who lets go.
+
 ## Sourcing is an afternoon's commitment, paid in hours and in kind
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
