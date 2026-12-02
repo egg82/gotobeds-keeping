@@ -57,8 +57,9 @@ cheated of time:
   line. The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
-  still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input, such as Wilf's eel under
-  salt) never does either ("A slot with nothing more in it closes on a vignette").
+  still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
+  a want on the wall names its recipe: Wilf's eel under salt holds the slot while it can be made, until the slot is
+  first ended with it open ("A slot with nothing more in it closes on a vignette", the wants paragraph).
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
@@ -129,7 +130,8 @@ chasing. A slot with a guided step pending is never done, since a guided First's
 counter and the remedy it owes (owner rulings on #349 and #353).
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
-shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes. Making
+shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below).
+Making
 ahead is a choice, so it never holds the day: the mortar stays usable until "Go on" passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
 makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
@@ -139,8 +141,8 @@ is set aside, and collected"). So the guided morning closes once the sleep tea i
 the afternoon. An owed remedy on the shelf with nothing set aside holds the slot, since setting one aside is something
 to do. No guided step is passed this way: each is held by its beat at the counter (design rulings on #369 and #347).
 
-The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
-a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
+The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a want
+holding the slot, a lapse, or a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
 does "Go on" from a done slot. "End morning" stays in the bar for moving on early. A line the page builds from a
 villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
 
@@ -153,12 +155,20 @@ now, is known by then, and lacks only what the event brings (`engine/supply/bloc
 blocked there is no wait button, however much stock the shop holds.
 
 A want is something the shop wants that an event will bring, put on the ledger by a scene's `wants` (the recipe, the
-event and a line) as the scene is seen. Its wall note says the line in the shop's voice and the arrival ("You need salt
-for the eels." over "The carter comes on Tuesday."). A want is shown, never owed: it holds no slot (`slot_done` ignores it), never
-lapses and moves no trust. It clears when a make of its recipe is committed, whatever the make comes to, or when the
-player turns it down from its note ("Turn it down", the same action as on a commission's note). Wilf's salt jar puts
-one up, so the empty jar is never the last thing said: Wilf goes, the want is on the wall, and the wait for the cart is
-the next thing on the counter (`engine/counter/wants.py`).
+event and its lines) as the scene is seen. Its wall note reads from state. While the event's goods are still to come it
+says the want's line and the arrival ("You need salt for the eels." over "The carter comes on Tuesday.", or "today" on
+the day). Once the shop holds what the event brings it never names the arrival again: "The salt has come.", over "You
+can salt the eels now." while the recipe can be made, or "You can salt them in the morning." at night, when the
+recipe is known and the slot refuses making. A want never lapses and moves no trust. While its recipe can be made now
+it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
+end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
+their own. Once walked past it stays on the wall as a note, with "Turn it down", but never holds a slot or comes on an
+end-of-slot sheet again, on any later day. A want waiting on its goods holds nothing (`passing/empty.py`, `holding`;
+the walked-past mark is `State.wants_passed`, set by the end of the slot). It clears when a make of its recipe is committed, whatever the make
+comes to, or when the player turns it down from its note ("Turn it down", the same action as on a commission's note).
+Wilf's salt jar puts one up, so the empty jar is never the last thing said: Wilf goes, the want is on the wall, and the
+wait for the cart is the next thing on the counter. Josiah's salt comes on day 2's morning, and the eels can be salted
+that morning (design rulings on #397, `engine/counter/wants.py`).
 
 - **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
   an hour passing, so the front room's hourly sit is gone, and its vignette plays as the slot closes.
@@ -1358,8 +1368,16 @@ step the same night the years run out means its scenes never play, so she arrive
 played days before the walk. The simulator holds the target: the policies that name where they leave her (`ebba` in
 `policies.json`) are played in every sweep, and the yes policy must end at the back step with her line there
 (`ebba_at_step`) played, while one patron's way (every variant, seeds 1 to 6) ends at post 6 to post 1, never the back step, else the sweep fails and the thresholds are
-retuned; the scenes that wait on the step must come in some yes run (seeds 1 to 6) or be held under an issue
-(`sim/story/pace_held.json`; Bryony's and Amos's front-door signs, #405). It also reads out each run's post at Martinmas,
+retuned; the scenes that wait on the step must come in some run that reaches it (the yes policy's seeds 1 to 6, and the
+two routes below) or be held under an issue (`sim/story/pace_held.json`, empty). Two front-door signs come only to a
+particular way of playing, so each has a named route, played with one seed, that must bring its own scene (`scene` in
+`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 125
+and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, forgets
+to stay ahead of the years") reaches the step on day 150 and Bryony's sign on her day-162 visit. The step is the eighth
+counted working and only seven can be paid in years before the walk (42 of the 45), so a route that outlasts the walk
+needs a forgetting, which spends memories; the second route makes each recipe once (`stocks`) so there are memories to
+spend. Bryony is wary only through a promise that lapses, since a visit let go moves no trust, so that route promises
+her three asks and never works them (`lets_down`). It also reads out each run's post at Martinmas,
 never as a failure. Her post is derived
 from `State.workings`, never stored.
 
