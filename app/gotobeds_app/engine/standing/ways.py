@@ -8,9 +8,10 @@ the pieces written out of those still to write.
 
 `reach` says whether the way can still be finished, from `passing/reach.py`'s upper bound on its finishing piece's
 `when`: "closed" is always true. While it is open, its last chance is the visit on the calendar (`on_calendar`),
-earliest deadline first, without which it could not be finished: a visit on the ledger by its due day, one still to
-come by its placed day plus `due_in_days`. A visit the calendar does not show yet is never named: the notes never
-know more than the calendar does (design ruling on #93). A way whose page has no finishing piece yet has no reach (None): it is unknown, never guessed.
+earliest deadline first, without which it could not be finished, and its date the latest day, no later than that
+deadline (a visit on the ledger's due day, one still to come's placed day plus `due_in_days`), on which serving it still
+lets the piece's `when` hold: the same bound, with the visit settling no earlier than that day. A visit the calendar
+does not show yet is never named: the notes never know more than the calendar does (design ruling on #93). A way whose page has no finishing piece yet has no reach (None): it is unknown, never guessed.
 The API, the page and the simulator all read this one function."""
 
 from dataclasses import dataclass
@@ -33,7 +34,7 @@ class Reach:
     """The visit on the calendar whose settling unserved would close it, earliest deadline first; None when no single
     one would, or none the calendar shows yet."""
     by: int | None = None
-    """The last day `risk` can still be served."""
+    """The last day on which serving `risk` still keeps the way open, counting what waits on its result."""
 
 
 def on_calendar(state: State, world: World, visit: str) -> bool:
@@ -66,7 +67,14 @@ def reach(state: State, world: World, patron: str, last_chance: bool = True) -> 
         return Reach(finished=True, open=True)
     if not possible(state, world, end.learned):
         return Reach(finished=False, open=False)
-    for by, visit in _pending(state, world) if last_chance else ():
+    for due, visit in _pending(state, world) if last_chance else ():
         if not possible(state, world, end.learned, gone=frozenset({visit})):
-            return Reach(finished=False, open=True, risk=visit, by=by)
+            return Reach(finished=False, open=True, risk=visit, by=_last_day(state, world, end.learned, visit, due))
     return Reach(finished=False, open=True)
+
+
+def _last_day(state: State, world: World, when: When, visit: str, due: int) -> int:
+    """The latest day up to `due` on which serving `visit` still lets `when` hold; when no later day does, the first
+    day it can be served, since serving it from now on is what `possible` without `late` allows."""
+    first = max(state.day, (placed_at(world, visit) or (state.day, 0))[0])
+    return next((d for d in range(due, first, -1) if possible(state, world, when, late=(visit, (d, 0, 0)))), first)
