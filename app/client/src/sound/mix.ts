@@ -1,0 +1,50 @@
+// How loud each sound plays in each place, as data: dB on top of the loudness it was cut to
+// (tools/assets/specs/sound.py picks and levels the files; these ids are the roles it cuts). Stepping into the back
+// room thins the music to its slow layer, quiets the weather outside and brings the clock up, and the door lets in one
+// gust (docs/decisions.md, "Sound is presentation"). A re-level is a change here; a re-pick is a change in the spec.
+import type { Hearing, Place } from '../shell/stack';
+
+export type Loop = 'music/shop' | 'music/back_room' | 'music/outside' | 'ambience/rain' | 'ambience/wind' | 'ambience/clock';
+export type OneShot = 'ambience/gust';
+
+/** `sky` stands for the bed the day's weather picks (SKY). A loop a place leaves out is silent there. */
+type Level = Partial<Record<Loop | 'sky', number>>;
+
+export const PLACES: Record<Place, Level> = {
+  outside: { 'music/outside': -2 },
+  shop: { 'music/shop': 0, sky: -4, 'ambience/clock': -14 },
+  back: { 'music/back_room': 0, sky: -18, 'ambience/clock': -2 },
+};
+
+/** The bed outside the window by the calendar's weather id; any other day has the wind. */
+export const SKY: Record<string, Loop> = { rain: 'ambience/rain' };
+export const SKY_OTHERWISE: Loop = 'ambience/wind';
+
+/** Played once, at this level, on stepping from the shop into the back room. */
+export const THRESHOLD: { sound: OneShot; from: Place; to: Place; db: number } = { sound: 'ambience/gust', from: 'shop', to: 'back', db: 0 };
+
+/** The Settings volume choices, as the master gain in dB. */
+export const VOLUME_DB = { quiet: -14, medium: -7, loud: 0 } as const;
+
+/** Seconds a change of place takes to fade across. */
+export const FADE_S = 1.5;
+
+export const LOOPS: readonly Loop[] = ['music/shop', 'music/back_room', 'music/outside', 'ambience/rain', 'ambience/wind', 'ambience/clock'];
+
+/** Every loop's level in dB for a hearing; null where it is silent. */
+export function levels(hearing: Hearing): Record<Loop, number | null> {
+  const out = Object.fromEntries(LOOPS.map((l) => [l, null])) as Record<Loop, number | null>;
+  if (hearing.place === null) return out;
+  const sky = SKY[hearing.weather ?? ''] ?? SKY_OTHERWISE;
+  for (const [key, db] of Object.entries(PLACES[hearing.place]) as [Loop | 'sky', number][]) out[key === 'sky' ? sky : key] = db;
+  return out;
+}
+
+/** The one-shot a move from one place to another plays, if any. */
+export function crossing(from: Place | null, to: Place | null): OneShot | null {
+  return from === THRESHOLD.from && to === THRESHOLD.to ? THRESHOLD.sound : null;
+}
+
+export function gainOf(db: number | null): number {
+  return db === null ? 0 : 10 ** (db / 20);
+}
