@@ -6,6 +6,7 @@ import type { ScheduleView, StateView } from '../../src/api';
 import { drawCalendar, weekOf } from '../../src/counter/calendar';
 import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
 import { counterFrom } from '../../src/counter/facts';
+import { drawWaits } from '../../src/counter/time/wait-panel';
 import { loadOptions } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
@@ -58,15 +59,23 @@ const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirty
 assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane', 'Abner Thew']);
 assert.equal(thirtyFive.length, 7);
 
-// Once the last years are paid, the walk's day says so and the days after it bring nothing. The captured day-one week
-// with its second day marked as the API marks the walk's day and the days after emptied as the API empties them.
-const walking: ScheduleView = {
-  certain: one.certain.map((d, i) => (i === 0 ? d : { ...d, arrivals: [], expected: [], walk: i === 1 })),
-  rumoured: one.rumoured.map((d) => ({ ...d, rumours: [], expected: [] })),
-};
+// Once the last years are paid the API serves the whole week as certain days, the walk's day marked and it and the days
+// after it emptied (no arrivals, who, event or feast): the captured day-one week, so marked, is drawn as it comes.
+const emptied = (d: ScheduleView['certain'][number], i: number) =>
+  ({ ...d, arrivals: [], expected: [], walk: i === 1, day: { ...d.day, events: [], feast: null } });
+const weekDays = [...scheduleOne.certain, ...scheduleOne.rumoured.map((d) => ({ ...d, arrivals: [], walk: false }))];
+const walking = { certain: weekDays.map((d, i) => (i === 0 ? d : emptied(d as ScheduleView['certain'][number], i))), rumoured: [] } as ScheduleView;
 const walkWeek = weekOf(morning, options, walking);
 assert.deepEqual(walkWeek.map((s) => s.walk), [false, true, false, false, false, false, false]);
-assert.ok(walkWeek.slice(1).every((s) => s.goods.length === 0 && s.who.length === 0 && s.said.length === 0));
+assert.ok(walkWeek.every((s) => s.kind === 'certain'), 'every day of the walk week is a plain square');
 const elements = (e: FakeElement): FakeElement[] => e.kids.filter((k): k is FakeElement => typeof k !== 'string');
-const walkDay = elements(elements(asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, walking)))[1]!)[1]!;
-assert.ok(walkDay.text.includes('You walk into the marsh.'), 'the walk is written on its day');
+const days = elements(elements(asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, walking)))[1]!);
+assert.ok(days[1]!.text.includes('You walk into the marsh.'), 'the walk is written on its day');
+assert.ok(days.every((d) => !d.text.includes('Nothing heard')), 'no square says Nothing heard');
+
+// A deadline is composed from the ledger, so the page leaves it off the walk's day and after it.
+const walkToday = { ...scheduleThirtyFive, certain: scheduleThirtyFive.certain.map((d, i) => ({ ...d, walk: i === 0 })) } as ScheduleView;
+assert.deepEqual(weekOf(counterFrom(dueToday as StateView), [], walkToday)[0]?.pins, []);
+
+// With no wait on offer the panel has no heading either.
+assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), [], [], [], async () => undefined as never)).kids.length, 0);
