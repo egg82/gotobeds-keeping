@@ -243,6 +243,19 @@ def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monk
         "wat's way closed on day 246 with time alone, not after day 250, its last chance wat_kit_cough's last slot"]
 
 
+@pytest.mark.xfail(strict=True, reason="#391: a working that pays the last years reads as time alone")
+def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone():
+    world = library().world()
+    s = apply(new_game(1, world), Serve("bryony_gran_tired", "gran_low", "cordial"), world)
+    while counter(s, world) != "bryony_tom_cough":
+        s = apply(s, Next() if counter(s, world) else EndSlot(), world)
+    s = apply(s, Serve("bryony_tom_cough", "tom_chesty", "cough_draught"), world)
+    s = replace(s, results=(*s.results, ("bryony_friend_awake", "bryony_drops_again")), ledger=(Open("bryony_keep_gran", 29),))
+    renewed = replace(s, workings=((s.day, "keeping"),) * 8)  # a renewal moves only the wall and the years
+    assert reach(s, world, "bryony").risk == "bryony_keep_gran" and not reach(renewed, world, "bryony").open
+    assert check_ways(s, renewed, world) == []
+
+
 def test_a_way_closing_with_time_alone_within_its_last_chances_slot_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = library().world()
     start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),), stock=(("sleep_tea", 1),))
