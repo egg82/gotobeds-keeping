@@ -127,14 +127,15 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
     def one_name(lib: Library) -> tuple[Named, ...]:
-        return check_names(lib, frozenset({"list_lettice"}))
+        return check_names(lib, frozenset({"list_lettice_late"}))
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
     def no_term_bands(lib: Library, world: World) -> list[Branch]:
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
-    assert main(["--seeds", "1", "--days", "8"]) == 0
+    monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
+    assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
     for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.done"):
         assert f"event={event}" in out

@@ -178,14 +178,15 @@ class _Runs:
 
 def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
                 holding: dict[tuple[str, str], int] | None = None, only: frozenset[str] | None = None,
-                day: int | None = None) -> Checked:
+                day: int | None = None, checked: bool = True) -> Checked:
     """One `Floor` per target reached at all, then one per visit counting toward it; `only` limits it to those targets,
-    and `day`, when given, ends every run on that day in place of the morning after the ending day."""
+    and `day`, when given, ends every run on that day in place of the morning after the ending day. `checked=False`
+    plays the runs with no invariant checked (`play`), for a caller testing the floor's own rules."""
     world = library.world()
     routes = load_routes(world) if routes is None else routes
     holding = held() if holding is None else holding
     broken = [_failure(f"route {r.name} aims {bad}") for r in routes if (bad := bad_aims(world, r))]
-    runs = _Runs(library, day)
+    runs = _Runs(library, day, checked)
     floors: list[Floor] = []
     for target in (t for t in targets(world) if only is None or t in only):
         floors += _target(runs, world, target, routes, holding)
