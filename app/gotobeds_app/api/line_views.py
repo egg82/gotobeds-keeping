@@ -46,6 +46,8 @@ class LineView(BaseModel):
     """The speaker's mood for the line, an authored word the page may pick a portrait by."""
     spans: list[SpanView]
     """The text in order; a plain line is one span pointing at nothing."""
+    backdrop: str | None = None
+    """The picture to draw behind the line, "counter" or "window"; None when the page keeps the one it has."""
 
 
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
@@ -63,7 +65,7 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
     spans = [SpanView(text=given.get(s.fills, s.text) if s.fills else engine.said(state, s), cue=s.cue,
                       points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
              for s in line.spans]
-    return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans)
+    return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans, backdrop=line.backdrop)
 
 
 def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:

@@ -1,8 +1,9 @@
 // The opening before a new save's first morning (issue: what the player keeps and why): the account book open on the
-// counter, where the player signs the right-hand page (the save's first command, `name`),
-// then the opening's lines in the shop's voice under the book, Ebba's jar label coming with the last. Every step waits
-// for a tap; nothing is timed. On a later save of the same account the API says it is skippable, and Skip goes straight
-// past the lines once signed. The front page's "Open the shop" is the only start press, so the book comes first.
+// counter, where the player signs the right-hand page (the save's first command, `name`), then the opening's lines in the
+// shop's voice, each over the picture its `backdrop` names and each added to a page that keeps the lines before it.
+// Every step waits for a tap; nothing is timed. On a later save of the same account the API says it is skippable, and
+// Skip goes straight past the lines once signed. The counter underneath stays empty until the opening ends: the last
+// line's button takes the named state to it and the opening's layer eases away, so the first visitor is there as it clears.
 import './opening.css';
 import '../book.css';
 import type { OpeningView, YouView } from '../../api';
@@ -11,27 +12,31 @@ import { el, refuse } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { play } from '../talk/play';
-import { drawSlip } from '../talk/slip';
-import type { Talk } from '../talk/talk';
-import { drawBook } from './book';
+import { drawBackdrop, fitBackdrop } from './backdrop';
+import { drawBook, type News } from './book';
+import { drawPage } from './page';
 import { OPENING } from './text';
+
+/** How long the layer takes to clear (opening.css, `.leaving`), after which it is removed. */
+const CLEARING_MS = 900;
 
 type Step = 'ledger' | 'lines';
 
 export class OpeningState implements PageState {
   trace() { return { screen: 'opening' }; }
-  readonly covers = true;
+  readonly covers = false;
   private layer: HTMLElement | undefined;
   private step: Step = 'ledger';
   private index = 0;
   private sending = false;
+  private finished = false;
   private you: YouView;
   private readonly opening: OpeningView;
 
   /** `named` hands the counter the state the `name` command returned, before the lines are read. */
   constructor(private readonly stack: StateStack, private counter: Counter, private readonly named: (counter: Counter) => void) {
     this.you = counter.you;
-    this.opening = counter.opening ?? { ebba: [], lines: [], label: null, skippable: false };
+    this.opening = counter.opening ?? { ebba: [], news_from: 0, unwritten: [], lines: [], label: null, skippable: false };
   }
 
   enter(layer: HTMLElement): void {
@@ -47,32 +52,41 @@ export class OpeningState implements PageState {
     if (layer === undefined) return;
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const doc = layer.ownerDocument;
-    layer.replaceChildren(el(doc, 'div', `opening at-${this.step}`, fog(doc), this.bookScene(doc)));
+    const backdrop = drawBackdrop(doc, this.counter, this.shownBackdrop());
+    layer.replaceChildren(...(backdrop === null ? [] : [backdrop]), el(doc, 'div', `opening at-${this.step}`, this.bookScene(doc)));
+    fitBackdrop(backdrop);
     layer.querySelector<HTMLElement>('.field, .go, .open')?.focus({ preventScroll: true });
   }
 
+  /** The picture the line being read names; the counter's own while the ledger is being signed. */
+  private shownBackdrop(): string | null {
+    return this.step === 'lines' ? this.opening.lines[this.index]?.backdrop ?? null : null;
+  }
+
+  /** The ledger shows on the counter's pictures; Ebba's news shows from the line the content names. */
   private bookScene(doc: Document): HTMLElement {
     const reading = this.step === 'lines';
-    const last = this.index >= this.opening.lines.length - 1;
-    const label = reading && last ? this.opening.label : null;
+    const news: News | null = reading && this.index >= this.opening.news_from
+      ? { unwritten: this.opening.unwritten, label: this.opening.label ?? '' } : null;
+    const fresh = !reading ? 'entries' : this.index === this.opening.news_from ? 'news' : null;
     const sign = reading ? null : (name: string, gender: string, control: HTMLElement) => this.sign(name, gender, control);
-    const parts: HTMLElement[] = [drawBook(doc, this.opening.ebba, label, this.you, sign)];
-    if (reading) parts.push(this.slip(doc, last));
+    const parts: HTMLElement[] = [];
+    if (this.shownBackdrop() !== 'window') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh));
+    if (reading) parts.push(this.page(doc));
     return el(doc, 'div', 'opening-stage', ...parts, this.foot(doc));
   }
 
-  private slip(doc: Document, last: boolean): HTMLElement {
-    const talk: Talk = { items: this.opening.lines.map((line) => ({ line, people: [] })) };
-    const slip = drawSlip(doc, talk, this.index, () => { this.index += 1; this.draw(); }, null);
-    if (last) slip.querySelector('.foot')?.append(button(doc, 'obj open', OPENING.open, () => this.finish()));
-    return slip;
+  private page(doc: Document): HTMLElement {
+    const last = this.index >= this.opening.lines.length - 1;
+    const finish = last ? button(doc, 'obj open', OPENING.open, () => this.finish(true)) : null;
+    return drawPage(doc, this.opening.lines, this.index, () => { this.index += 1; this.draw(); }, finish);
   }
 
   /** Skip, while the lines are being read and the API allows it. */
   private foot(doc: Document): HTMLElement {
     const foot = el(doc, 'div', 'opening-foot');
     if (this.opening.skippable && this.step === 'lines') {
-      foot.append(button(doc, 'obj skip', OPENING.skip, () => this.finish()));
+      foot.append(button(doc, 'obj skip', OPENING.skip, () => this.finish(false)));
     }
     return foot;
   }
@@ -91,14 +105,20 @@ export class OpeningState implements PageState {
       if (step.kind !== 'moved') return refuse(control);
       this.counter = step.counter;
       this.you = step.counter.you;
-      this.named(step.counter);
-      if (this.opening.lines.length === 0) return this.finish();
+      if (this.opening.lines.length === 0) return this.finish(false);
       this.to('lines');
     });
   }
 
-  private finish(): void {
-    this.stack.pop();
+  /** Hands the counter underneath the named state, then removes the layer: at once, or after it has eased away. */
+  private finish(ease: boolean): void {
+    if (this.finished) return;
+    this.finished = true;
+    this.named(this.counter);
+    const layer = this.layer;
+    if (!ease || layer === undefined) return void this.stack.pop();
+    layer.classList.add('leaving');
+    setTimeout(() => this.stack.pop(), CLEARING_MS);
   }
 }
 
@@ -107,11 +127,4 @@ function button(doc: Document, className: string, label: string, onTap: () => vo
   b.type = 'button';
   b.addEventListener('click', onTap);
   return b;
-}
-
-/** Fog behind the book in two still bands, from the cut set's fog strips. */
-function fog(doc: Document): HTMLElement {
-  const box = el(doc, 'div', 'opening-fog', el(doc, 'span', 'band far'), el(doc, 'span', 'band near'));
-  box.setAttribute('aria-hidden', 'true');
-  return box;
 }

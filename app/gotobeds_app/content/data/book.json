@@ -2,6 +2,7 @@
   "opening": {"scene": "opening", "source": "design", "went": "03-09",
     "ebba": [{"on": "03-05", "text": "Hob Dunnage, chest syrup. Two pats of butter for it."},
              {"on": "03-08", "text": "Bryony brought the first nettles. I owe her honey."}],
+    "news": "opening_labels", "blank": 3,
     "label": "Hob. Not more than two spoons, though he will try for three."},
   "pages": [
     {"villager": "bryony", "source": "draft",
