@@ -1251,6 +1251,8 @@ export interface components {
             figures: number[];
             /** Light */
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
+            /** Figure Kind */
+            figure_kind?: "child" | null;
         };
         /** ListLineView */
         ListLineView: {

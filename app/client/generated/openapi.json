@@ -3954,6 +3954,18 @@
               }
             ],
             "title": "Light"
+          },
+          "figure_kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "child"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Figure Kind"
           }
         },
         "type": "object",

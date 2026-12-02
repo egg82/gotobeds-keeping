@@ -9,8 +9,10 @@ from .. import engine
 
 BackdropName = Literal["counter", "window", "front", "step"]
 LightName = Literal["dawn", "four_am", "dusk", "lamp"]
+FigureKind = Literal["child"]
 _BACKDROPS: dict[str, BackdropName] = {n: n for n in get_args(BackdropName)}
 _LIGHTS: dict[str, LightName] = {n: n for n in get_args(LightName)}
+_FIGURE_KINDS: dict[str, FigureKind] = {n: n for n in get_args(FigureKind)}
 
 
 class PieceView(BaseModel):
@@ -58,6 +60,8 @@ class LineView(BaseModel):
     """The posts a still figure stands at in the picture, one entry per figure; 0 is the back step."""
     light: LightName | None = None
     """The light the picture is drawn in; None for the slot's own hour."""
+    figure_kind: FigureKind | None = None
+    """What the figures are: a child, drawn at a child's height; None for the grown figure."""
 
 
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
@@ -77,7 +81,7 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
              for s in line.spans]
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans,
                     backdrop=_BACKDROPS.get(line.backdrop or ""), figures=list(line.figures),
-                    light=_LIGHTS.get(line.light or ""))
+                    light=_LIGHTS.get(line.light or ""), figure_kind=_FIGURE_KINDS.get(line.figure_kind or ""))
 
 
 def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:

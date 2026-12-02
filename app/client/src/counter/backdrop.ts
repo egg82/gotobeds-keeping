@@ -15,7 +15,7 @@ import { BACKDROP, viewScale } from './window-sheet';
 import { laneFor } from '../front/geometry';
 import { drawLane } from '../front/lane';
 
-export type Picture = Pick<LineView, 'backdrop' | 'figures' | 'light'>;
+export type Picture = Pick<LineView, 'backdrop' | 'figures' | 'figure_kind' | 'light'>;
 
 /** The pane for `line`'s picture, carrying `cls` beside its own classes; null when the line names none. */
 export function drawBackdrop(doc: Document, counter: Counter, line: Picture | null, cls: string): HTMLElement | null {
@@ -30,7 +30,7 @@ export function drawBackdrop(doc: Document, counter: Counter, line: Picture | nu
     const sky = skyOf(counter.day);
     const hour = light === null ? hourOf(counter.slot) : lightHour(light);
     pane.classList.add('wv-pane');
-    pane.append(drawView(doc, hour, sky, { chalk: null, figures: line.figures, step: backdrop === 'step' }));
+    pane.append(drawView(doc, hour, sky, { chalk: null, figures: line.figures, child: line.figure_kind === 'child', step: backdrop === 'step' }));
     pane.dataset['season'] = sky.season ?? '';
     pane.dataset['weather'] = sky.weather ?? '';
   }

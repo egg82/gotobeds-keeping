@@ -4,9 +4,9 @@ from typing import Any, get_args
 
 import pytest
 
-from gotobeds_app.api.line_views import BackdropName, LightName, LineView, line_view
+from gotobeds_app.api.line_views import BackdropName, FigureKind, LightName, LineView, line_view
 from gotobeds_app.engine import ContentFormatError, Slot, State, line_from_data
-from gotobeds_app.engine.content.parse_entries import BACKDROPS, LIGHTS
+from gotobeds_app.engine.content.parse_entries import BACKDROPS, FIGURE_KINDS, LIGHTS
 from gotobeds_app.services import shipped
 
 STATE = State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=0)
@@ -55,9 +55,18 @@ def test_figures_or_a_light_without_a_backdrop_are_refused() -> None:
     assert refused(light="dusk") == ("lines[0].backdrop", "missing_field")
 
 
-def test_the_api_names_the_same_backdrops_and_lights_as_the_content() -> None:
+def test_the_figures_are_grown_unless_a_kind_names_them() -> None:
+    assert line_from_data(line(backdrop="step", figures=[0])).figure_kind is None
+    assert line_from_data(line(backdrop="step", figures=[0], figure_kind="child")).figure_kind == "child"
+    assert refused(backdrop="step", figures=[0], figure_kind="giant") == ("lines[0].figure_kind", "bad_value")
+    assert refused(backdrop="step", figure_kind="child") == ("lines[0].figures", "missing_field")
+    assert refused(figure_kind="child") == ("lines[0].backdrop", "missing_field")
+
+
+def test_the_api_names_the_same_backdrops_lights_and_figure_kinds_as_the_content() -> None:
     assert get_args(BackdropName) == BACKDROPS
     assert get_args(LightName) == LIGHTS
+    assert get_args(FigureKind) == FIGURE_KINDS
 
 
 def test_a_shipped_line_shows_its_picture_through_the_api() -> None:
@@ -66,3 +75,8 @@ def test_a_shipped_line_shows_its_picture_through_the_api() -> None:
     assert (view.backdrop, view.figures, view.light) == ("window", [3], "dawn")
     plain = line_view(content, "agnes_asks_mam", STATE)
     assert (plain.backdrop, plain.figures, plain.light) == (None, [], None)
+
+
+def test_agnes_comes_up_to_the_step_as_a_child() -> None:
+    view = line_view(shipped().content, "agnes_up_causeway", STATE)
+    assert (view.backdrop, view.figures, view.figure_kind) == ("step", [0], "child")
