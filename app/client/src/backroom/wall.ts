@@ -1,13 +1,13 @@
 // The back-room wall: every keeping in place hangs on its peg as a ring (docs/decisions.md, "Real art only"), tight
 // until its due day and slack from it, so upkeep reads off the wall; a slack ring's frame offers its renewal with the
-// price. The ring sprites are the cut set's `rings` kind; a face is drawn inside only when the person has a portrait,
+// price, one tap with no threading. The ring sprites are the cut set's `rings` kind; a face is drawn inside only when the person has a portrait,
 // and the page never draws one itself.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
 import { actionButton, decision, region } from '../actions/vocabulary';
 import type { RenewFacts, RingFacts } from './facts';
 
-/** Lays the threading surface for renewing a slack ring over the room. */
+/** Renews a slack ring: sends `renew`, and the room redraws from the state it returns. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
 
 function face(doc: Document, ring: RingFacts): HTMLElement[] {
@@ -16,9 +16,9 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
   return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--iu)'), portrait)];
 }
 
-/** The frame's "Renew" with what it costs; it opens the threading while the rules allow, and pulses refused otherwise. */
+/** The frame's "Renew" with what it costs; it renews the ring while the rules allow, and pulses refused otherwise. */
 function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
-  const button = actionButton(doc, 'renew', { threading: renew.threading }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, el(doc, 'span', 'price', renew.price));
+  const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, el(doc, 'span', 'price', renew.price));
   button.setAttribute('aria-label', `Renew ${renew.title}: ${renew.price}. ${renew.due}.`);
   return [button];
 }

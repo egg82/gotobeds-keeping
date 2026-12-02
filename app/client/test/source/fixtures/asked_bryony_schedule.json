@@ -29,7 +29,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "walk": false
   },
   {
    "day": {
@@ -74,7 +75,8 @@
      "wanted_by": []
     }
    ],
-   "expected": []
+   "expected": [],
+   "walk": false
   },
   {
    "day": {
@@ -118,7 +120,8 @@
      "wanted_by": []
     }
    ],
-   "expected": []
+   "expected": [],
+   "walk": false
   }
  ],
  "rumoured": [
