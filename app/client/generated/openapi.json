@@ -3916,13 +3916,44 @@
           "backdrop": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "counter",
+                  "window",
+                  "front",
+                  "step"
+                ]
               },
               {
                 "type": "null"
               }
             ],
             "title": "Backdrop"
+          },
+          "figures": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Figures",
+            "default": []
+          },
+          "light": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "dawn",
+                  "four_am",
+                  "dusk",
+                  "lamp"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Light"
           }
         },
         "type": "object",

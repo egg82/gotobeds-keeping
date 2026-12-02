@@ -240,7 +240,7 @@
      "id": "weighs",
      "name": "weighs your rare stock against the ledger",
      "label": "weighs your stock",
-     "level": 2,
+     "level": 1,
      "book_away_days": 0,
      "seal_nights": 0
     },
@@ -248,7 +248,7 @@
      "id": "notice",
      "name": "serves a notice and takes Ebba's recipe book to the county",
      "label": "notice; book taken",
-     "level": 3,
+     "level": 2,
      "book_away_days": 14,
      "seal_nights": 0
     },
@@ -256,7 +256,7 @@
      "id": "seal",
      "name": "seals the back room",
      "label": "back room sealed",
-     "level": 4,
+     "level": 3,
      "book_away_days": 0,
      "seal_nights": 5
     }
@@ -308,7 +308,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_shutter",
+   "id": "idle_winter_ferns",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -317,11 +317,14 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A loose shutter over the road bangs for an hour before somebody comes out to tie it.",
+     "text": "Frost has drawn ferns on the inside of the window. You scrape a hole through them to see the street.",
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   "offered_wait": null,
   "shelves": [
@@ -419,7 +422,10 @@
         "points_at": [],
         "cue": null
        }
-      ]
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false
@@ -442,7 +448,10 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
   },
   {
    "id": "bryony_goes_served",
@@ -468,7 +477,10 @@
      "points_at": [],
      "cue": null
     }
-   ]
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
   }
  ],
  "meets": "real_problem"

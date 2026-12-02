@@ -2166,10 +2166,24 @@ shows, and carries what a picture can't: who the player is, the ague, that they 
 decision depends on are still said outright (the three-clue rule); showing comes first, but is never a reason to drop a
 line the player needs.
 
-- **Each line names its picture.** A scene's line may carry a `backdrop` field (`counter` or `window`), never keyed on its
-  words. Every line of the opening has one: the counter, empty and dimmed, for the room the player is about to work in;
-  the window's causeway in fog with nobody on it for the line where Ebba walks out past the third post. The page never
-  draws what didn't happen. Later scenes extend the same field with figures and light (#336).
+- **Each line names its picture.** Any scene's line may carry its picture as explicit fields, never keyed on its words
+  (#336): a `backdrop` (the counter; the causeway through the window; the shop's front, as the front page draws it,
+  with its door open; or the causeway from the back door, with the step across the foreground), the posts its still
+  `figures` stand at (0 is the back step, which only the step's picture shows), and a `light` (dawn, four in the
+  morning, dusk, or a lamp-lit night, which also stands a lamp on the window's sill). The parser refuses a figure or
+  light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
+  has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
+  with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
+  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room. The page never draws
+  what didn't happen, so a figure stands only where the line's scene puts someone, and a beat whose picture needs art
+  the kit lacks has its best composition from what exists, or none, until a design ruling.
+- **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
+  third post on day 7, Ebba first at the back step, the empty causeway (Everyone else is all right), Ebba at the step
+  at dusk with tea over the sill (Honest prices), the lamp in the window and the two on the step on the ninth morning
+  (Nine nights), Ebba walking in at the back door (Something new), the shop's front in fog with its door open (Sent
+  home), Ebba at the far post (The shop), at the first post (Spread thin), two figures at the third post (the marsh
+  walk), and the mixes at the back step and the front door. A line that only described what its picture now shows was
+  cut (the clear causeway, before "Nobody is standing at any of the posts").
 - **The ledger shows the news.** Ebba's last entries are written in her hand, each with its date; then the dates carry on
   from the day she went, with nothing written beside them, and her jar label. The empty lines are the news, and the
   `news` field names the line they appear with.

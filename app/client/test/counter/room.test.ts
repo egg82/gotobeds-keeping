@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { hourOf, stageOf } from '../../src/counter/room/hour';
+import { hourOf, lightHour, stageOf } from '../../src/counter/room/hour';
 import { propId, sillOf, skyOf, skyText, weathered } from '../../src/counter/room/season';
 import { depths } from '../../src/counter/room/view';
 import bryonyState from './fixtures/bryony_state.json';
@@ -29,6 +29,12 @@ for (let i = 1; i < stages.length; i++) {
   assert.ok(stages[i]!.light <= stages[i - 1]!.light, 'the light never comes back');
 }
 assert.deepEqual(stages.map((h) => h.candle), ['candle_0', 'candle_0', 'candle_1', 'candle_2', 'candle_3'], 'the candle burns down');
+
+// A scene line's light sets the hour in place of the slot's: dawn is the brightest and not dusk, four in the morning the
+// darkest, and the lamp-lit night between it and dusk.
+const [dawn, dusk, lamp, four] = (['dawn', 'dusk', 'lamp', 'four_am'] as const).map(lightHour);
+assert.ok(!dawn!.dusk && dusk!.dusk && lamp!.dusk && four!.dusk, 'only dawn draws the day backdrop');
+assert.ok(dawn!.light > dusk!.light && dusk!.light > lamp!.light && lamp!.light > four!.light, 'the light falls from dawn to four in the morning');
 
 const ds = depths();
 assert.deepEqual(ds.map((d) => d.post), [7, 6, 5, 4, 3, 2, 1], 'drawn back to front');

@@ -55,6 +55,11 @@ class Line:
     source: str
     backdrop: str | None = None
     """The picture a scene's page draws behind this line, one of `BACKDROPS`; None leaves the page's own."""
+    figures: tuple[int, ...] = ()
+    """The posts a still figure stands at in the picture, one entry per figure (0 is the back step); only posts the
+    backdrop shows (`SHOWN_POSTS`)."""
+    light: str | None = None
+    """The light the picture is drawn in, one of `LIGHTS`; None draws it in the slot's own hour."""
 
     @property
     def text(self) -> str:

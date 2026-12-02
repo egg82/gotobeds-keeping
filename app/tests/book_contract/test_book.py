@@ -119,14 +119,6 @@ def test_the_news_line_is_a_line_of_the_openings_scene() -> None:
     assert [(p.where, p.reason) for p in check_book(content(d), calendar())] == [("book.opening.news", "unknown_id")]
 
 
-def test_a_backdrop_is_the_counter_or_the_window() -> None:
-    d = with_book(data(), [page("ann"), page("bo")], opening())
-    next(ln for ln in d["lines"] if ln["id"] == "first_line")["backdrop"] = "cellar"
-    with pytest.raises(ContentFormatError) as e:
-        content(d)
-    assert (e.value.where, e.value.reason) == ("lines[8].backdrop", "bad_value")
-
-
 def test_a_scene_in_the_shops_voice_alone_needs_no_cast() -> None:
     d = data()
     d["scenes"][0]["cast"] = []

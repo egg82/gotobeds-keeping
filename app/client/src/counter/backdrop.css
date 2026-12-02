@@ -1,0 +1,34 @@
+/* A scene line's picture (backdrop.ts): over the whole counter behind the talk, which stays on top of it, or over the
+   opening's whole layer (opening.css). It fades in once and then holds still. The view, the step and the lane are
+   window.css's and front.css's; what is new here is the pane over the room, the light over the counter, and the lamp. */
+.scene-pane { animation: scene-in .6s ease both; }
+@keyframes scene-in { from { opacity: 0; } }
+:root[data-motion="off"] .scene-pane { animation: none; }
+
+.counter > .scene-pane { position: absolute; inset: 0; z-index: 2; max-height: none; aspect-ratio: auto; height: auto;
+  border: 0; border-image: none; }
+.counter > .scene-pane.none { display: none; }
+.counter:has(> .scene-pane:not(.none)) .band-top > .talk { z-index: 3; }
+/* The counter's own window keeps drifting under the picture, so the picture's fog holds still. */
+.counter > .scene-pane .view .fog { animation: none; }
+
+/* The counter's own picture is the room; its light is laid over it. */
+.scene-pane[data-backdrop="counter"][data-light="dawn"] { background: rgb(150 165 170 / .18); }
+.scene-pane[data-backdrop="counter"][data-light="dusk"] { background: rgb(40 26 10 / .32); }
+.scene-pane[data-backdrop="counter"][data-light="lamp"] {
+  background: radial-gradient(circle at 50% 100%, rgb(255 190 110 / .16), transparent 55%), rgb(6 9 8 / .5); }
+.scene-pane[data-backdrop="counter"][data-light="four_am"] {
+  background: radial-gradient(circle at 50% 100%, rgb(255 190 110 / .1), transparent 45%), rgb(6 9 8 / .66); }
+
+/* The shop's front: the lane, its light by the line's. */
+.scene-pane[data-backdrop="front"] { overflow: hidden; }
+.scene-pane[data-light="dawn"] .lane { filter: brightness(.92) saturate(.8); }
+.scene-pane[data-light="lamp"] .lane { filter: brightness(.72); }
+.scene-pane[data-light="four_am"] .lane { filter: brightness(.55); }
+
+/* The lamp on the window's sill: the kit's lantern, its light drawn in code. */
+.scene-lamp { --lk: max(1, round(down, calc(var(--vk) / 2), 1)); position: absolute; left: 50%; bottom: 3%; z-index: 3;
+  translate: -50% 0; }
+.scene-lamp::before { content: ""; position: absolute; left: 50%; top: 40%; width: calc(64px * var(--lk));
+  height: calc(64px * var(--lk)); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 196 120 / .45), transparent 65%); pointer-events: none; }

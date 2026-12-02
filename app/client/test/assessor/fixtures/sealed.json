@@ -65,7 +65,10 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
    },
    {
     "id": "cobb_seal_order",
@@ -81,7 +84,10 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   ],
   "news": false
@@ -197,7 +203,10 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   },
   {
@@ -217,7 +226,10 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
    }
   }
  ],

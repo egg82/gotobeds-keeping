@@ -6,7 +6,7 @@
 // line's button takes the named state to it and the opening's layer eases away, so the first visitor is there as it clears.
 import './opening.css';
 import '../book.css';
-import type { OpeningView, YouView } from '../../api';
+import type { LineView, OpeningView, YouView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el, refuse } from '../dom';
 import type { Counter } from '../facts';
@@ -52,15 +52,15 @@ export class OpeningState implements PageState {
     if (layer === undefined) return;
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const doc = layer.ownerDocument;
-    const backdrop = drawBackdrop(doc, this.counter, this.shownBackdrop());
+    const backdrop = drawBackdrop(doc, this.counter, this.shownLine(), 'opening-view');
     layer.replaceChildren(...(backdrop === null ? [] : [backdrop]), el(doc, 'div', `opening at-${this.step}`, this.bookScene(doc)));
     fitBackdrop(backdrop);
     layer.querySelector<HTMLElement>('.field, .go, .open')?.focus({ preventScroll: true });
   }
 
-  /** The picture the line being read names; the counter's own while the ledger is being signed. */
-  private shownBackdrop(): string | null {
-    return this.step === 'lines' ? this.opening.lines[this.index]?.backdrop ?? null : null;
+  /** The line being read, whose picture is drawn; none while the ledger is being signed, which shows the counter's own. */
+  private shownLine(): LineView | null {
+    return this.step === 'lines' ? this.opening.lines[this.index] ?? null : null;
   }
 
   /** The ledger shows on the counter's pictures; Ebba's news shows from the line the content names. */
@@ -71,7 +71,7 @@ export class OpeningState implements PageState {
     const fresh = !reading ? 'entries' : this.index === this.opening.news_from ? 'news' : null;
     const sign = reading ? null : (name: string, gender: string, control: HTMLElement) => this.sign(name, gender, control);
     const parts: HTMLElement[] = [];
-    if (this.shownBackdrop() !== 'window') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh));
+    if ((this.shownLine()?.backdrop ?? 'counter') === 'counter') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh));
     if (reading) parts.push(this.page(doc));
     return el(doc, 'div', 'opening-stage', ...parts, this.foot(doc));
   }
