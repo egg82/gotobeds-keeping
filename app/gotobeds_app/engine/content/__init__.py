@@ -50,12 +50,14 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
             arrives_in_days: what it brings reaches stock at that many days' dawn
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", and exactly one of "text": str | "spans": [span, ...] (at least 1)}
-  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn",
-             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat at this span; you: the
+  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
+             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's
+             sound ("door") at this span; you: the
              span refers to the player, and says `text` until the player has earned their name ("address") or has a
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
-visit:      {"id", "villager", "kind", "source", "leaving"?: line id (the shop's line showing the visitor go), ...}
+visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded": line id}
+            (at least 1; the line showing the visitor go, by how the visit ended), ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
@@ -113,7 +115,8 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       `when[j]`,
              "guides_make"?: recipe id (the page guides making it while the scene is at the counter),
              "offers_wait"?: feast or event id (the scene offers waiting for it),
-             "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen)}
+             "lets_go"?: ring id (every holder of it in `cast` lets go as the scene is seen),
+             "leaves"?: line id (showing the cast go, said as the scene leaves the counter)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
@@ -133,7 +136,7 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
 nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
-each pick's lines, then each reply's line, promised lines and terms' lines, then the leaving. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
+each pick's lines, then each reply's line, promised lines and terms' lines, then the leaves' lines. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
 playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
 `7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
 text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by

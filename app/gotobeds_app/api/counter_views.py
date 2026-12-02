@@ -216,28 +216,38 @@ def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
     return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
-_AT_COUNTER = (engine.Next, engine.Serve, engine.Choose, engine.Terms, engine.Trade, engine.Decline)
+def _ended(state: engine.State, visit: engine.Visit) -> str:
+    """How `visit` ended, as a `leaves` key: owed work promised or left open on the ledger, else its last result."""
+    opened = next((o for o in state.ledger if o.visit == visit.id), None)
+    if opened is not None:
+        return "owed" if opened.promised else "left"
+    result = next((r for b, r in reversed(state.results) if b == visit.id), "left")
+    return "served" if result in visit.on_outcome else result
 
 
-def _gone(before: engine.State, after: engine.State, command: engine.Command, world: engine.World) -> engine.Visit | None:
-    """The visit whose visitor `command` sees out of the shop: the one handed its remedy (whoever is at the counter, they
-    came for it), or the visit at the counter that a command acting there takes off it."""
+def _exit(before: engine.State, after: engine.State, command: engine.Command, world: engine.World) -> str | None:
+    """The line showing a visitor go, when `command` sees one out: the one handed a remedy (they came in for it), else the
+    beat at the counter once the command has taken it off (by how its visit ended, or its scene's), or None."""
     if isinstance(command, engine.HandOver):
-        return next(v for v in world.content.visits if v.id == command.visit)
+        return next(v for v in world.content.visits if v.id == command.visit).leaves.get("served")
     here = engine.counter(before, world)
-    if not isinstance(command, _AT_COUNTER) or here is None or engine.counter(after, world) == here:
+    moved = (after.day, after.slot) != (before.day, before.slot)
+    if here is None or (engine.counter(after, world) == here and not moved):
         return None
-    return next((v for v in world.content.visits if v.id == here), None)
+    scene = next((s for s in world.content.scenes if s.id == here), None)
+    if scene is not None:
+        return scene.leaves
+    visit = next(v for v in world.content.visits if v.id == here)
+    return visit.leaves.get(_ended(after, visit))
 
 
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
-    """What `_said` gives, then, when the command sees a visitor out (`_gone`), their visit's `leaving` line, so every
-    way a visit ends shows them go."""
+    """What `_said` gives, then the line showing a visitor go when the command sees one out (`_exit`), so a visit ends
+    on its exit and the bell, never on the empty counter (docs/decisions.md, "Every visit ends with the visitor going")."""
     said, meets = _said(before, after, command, world)
-    gone = _gone(before, after, command, world)
-    leaving = None if gone is None else gone.leaving
-    return (said if leaving is None else [*said, line_view(world.content, leaving, after)]), meets
+    leaves = _exit(before, after, command, world)
+    return (said if leaves is None else [*said, line_view(world.content, leaves, after)]), meets
 
 
 def _said(before: engine.State, after: engine.State, command: engine.Command,

@@ -262,7 +262,7 @@ def test_a_way_still_open_a_day_past_its_last_chances_date_goes_red(monkeypatch:
         f"{patron}'s way stayed open past day {s.day}, its last chance {last.risk}'s last day, with that visit unserved"]
 
 
-@pytest.mark.parametrize(("seed", "day"), [(140, 7), (187, 7), (8, 74), (20, 74)])
+@pytest.mark.parametrize(("seed", "day"), [(146, 7), (180, 7), (8, 74), (1, 74)])
 def test_a_random_run_that_asks_bryony_for_sundew_keeps_its_calendar(seed: int, day: int):
     """Regression: these seeds ask Bryony for sundew on day 4 or 71, and her basket comes two days later, on a day
     already shown certain."""

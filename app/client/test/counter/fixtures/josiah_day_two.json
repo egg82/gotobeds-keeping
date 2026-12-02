@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 22,
+  "save_id": 63,
   "commands": 4,
   "day": 2,
   "month": 2,
@@ -498,6 +498,33 @@
   ]
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "wilf_goes_unsalved",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Wilf goes out, ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "letting the door bang shut behind him",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ", and carries his pail of eels home without the salve.",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
  "meets": null
 }

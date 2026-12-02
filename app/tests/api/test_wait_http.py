@@ -82,9 +82,11 @@ def test_a_front_room_wait_is_offered_with_the_counter_empty_and_says_its_vignet
     client, save_id = start(make_client)
     first = client.get(f"/api/saves/{save_id}/state").json()
     assert first["counter"] is not None and first["idle"] is None, "nobody sits by the window while Bryony waits"
-    empty = send(client, save_id, 0, "next", {}).json()["state"]
+    label = send(client, save_id, 0, "next", {}).json()["state"]
+    assert label["counter"]["beat"] == "sleep_tea_label" and label["idle"] is None, "nor while Ebba's label is read"
+    empty = send(client, save_id, 1, "next", {}).json()["state"]
     assert empty["counter"] is None and empty["idle"] == {"hours": engine.IDLE_HOURS, "ends_slot": False, "ends": None}
-    waited = send(client, save_id, 1, "wait", {"hours": empty["idle"]["hours"]}).json()
+    waited = send(client, save_id, 2, "wait", {"hours": empty["idle"]["hours"]}).json()
     assert waited["state"]["hours_left"] == empty["hours_left"] - engine.IDLE_HOURS and waited["passed"] == []
     [line] = waited["said"]
     assert line["speaker"]["kind"] == "shop" and line["id"].startswith("idle_")

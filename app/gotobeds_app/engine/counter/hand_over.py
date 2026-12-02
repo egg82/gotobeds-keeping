@@ -4,15 +4,10 @@ from dataclasses import replace
 
 from ..commands import HandOver
 from ..errors import Refused
-from ..state import Open, State
+from ..state import State
 from ..stock import take
 from ..world import World
-from .visits import behind, concluded, counter, go, visit_of
-
-
-def owed(state: State, visit: str) -> Open | None:
-    """The commission for `visit` that owes a counter remedy, or None."""
-    return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
+from .visits import behind, concluded, counter, go, owed, visit_of
 
 
 def hand_over(state: State, world: World, command: HandOver) -> State:

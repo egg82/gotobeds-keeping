@@ -124,7 +124,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
      (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
-     counter remedy, an `on_outcome.<k>.promised[j]` naming no line, a `leaving` naming no line, an `on_outcome.<k>.works` naming no ring, an
+     counter remedy, an `on_outcome.<k>.promised[j]` naming no line, a `leaves.<kind>` naming no line, a scene's `leaves` naming no line, an `on_outcome.<k>.works` naming no ring, an
      `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, an `on_outcome.<k>.lets_go` naming no ring (or
      `not_a_holder` there when the ring's `holders` leave out the visit's villager), an `on_outcome.<k>.pays.<id>` naming
      no ingredient, an `on_outcome.<k>.credits` naming no villager (or `not_patron` there for one who is not a patron),

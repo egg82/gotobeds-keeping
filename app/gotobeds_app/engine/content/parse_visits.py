@@ -1,5 +1,7 @@
 """Parsers for visits, scenes and the played days: one JSON-shaped value in, one frozen entry out."""
 
+from collections.abc import Mapping
+from types import MappingProxyType
 from typing import Any
 
 from ..day import ORDER, Slot
@@ -8,6 +10,9 @@ from .error import ContentFormatError, source
 from .model import SCENE_STEPS, Days, Pick, PlayedDay, Reply, Riding, Scene, Term, Unplaced, Visit, When
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
+LEAVE_KINDS = ("served", "owed", "left", "declined", "traded")
+"""How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed work promised, let go,
+turned down, or traded with."""
 MEETS = ("real_problem", "request", "neither")
 _COMMON = ("id", "villager", "kind", "source")
 
@@ -89,9 +94,9 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaving")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaving")),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaving")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves")),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves")),
 }
 
 
@@ -145,10 +150,17 @@ def when_from_data(data: Any, here: str) -> When:
                 first.door, first.fiction, first.way, first.ring, first.heavier, first.fate)
 
 
+def _leaves(data: Any, where: str) -> Mapping[str, str]:
+    o = mapping(data, where)
+    if not o:
+        raise Fault(where, "bad_value")
+    return MappingProxyType({choice(k, at(where, str(k)), LEAVE_KINDS): text(v, at(where, str(k))) for k, v in o.items()})
+
+
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaving"))
+                                      "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -168,20 +180,22 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         unannounced=flag(o["unannounced"], at(where, "unannounced")) if "unannounced" in o else False,
         second_chance_of=text(o["second_chance_of"], at(where, "second_chance_of")) if "second_chance_of" in o else None,
         fixed_by_date=flag(o["fixed_by_date"], at(where, "fixed_by_date")) if "fixed_by_date" in o else False,
-        leaving=text(o["leaving"], at(where, "leaving")) if "leaving" in o else None,
+        leaves=_leaves(o["leaves"], at(where, "leaves")) if "leaves" in o else MappingProxyType({}),
     )
 
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait", "lets_go", "shows_list", "step"))
+    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "offers_wait", "lets_go", "shows_list", "step",
+                                                                     "leaves"))
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
                  source(o, where), _when(o, where),
                  text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
                  text(o["offers_wait"], at(where, "offers_wait")) if "offers_wait" in o else None,
                  text(o["lets_go"], at(where, "lets_go")) if "lets_go" in o else None,
                  flag(o["shows_list"], at(where, "shows_list")) if "shows_list" in o else False,
-                 choice(o["step"], at(where, "step"), SCENE_STEPS) if "step" in o else None)
+                 choice(o["step"], at(where, "step"), SCENE_STEPS) if "step" in o else None,
+                 text(o["leaves"], at(where, "leaves")) if "leaves" in o else None)
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

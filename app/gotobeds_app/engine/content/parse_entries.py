@@ -16,7 +16,7 @@ SOURCING_KINDS = ("herb_bed", "event", "forage")
 """The supply kinds a sourcing may come from; trades come as visits."""
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
-CUES = ("yawn",)
+CUES = ("yawn", "door")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 

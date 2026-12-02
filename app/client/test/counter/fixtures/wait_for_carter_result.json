@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 24,
+  "save_id": 65,
   "commands": 5,
   "day": 2,
   "month": 2,
@@ -516,6 +516,33 @@
    "weather": "fog"
   }
  ],
- "said": [],
+ "said": [
+  {
+   "id": "wilf_leaves_pail",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Wilf picks up his pail and goes off into the fog, ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "letting the door bang shut behind him",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ]
+  }
+ ],
  "meets": null
 }

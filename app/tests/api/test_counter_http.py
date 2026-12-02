@@ -35,8 +35,8 @@ def test_serving_gives_the_reply_and_wilfs_trade_comes_that_night(make_client: M
     client, save_id = start(make_client)
     served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
     body = served.json()
-    assert [ln["id"] for ln in body["said"]] == ["bryony_takes_tonic", "bryony_goes"] and body["meets"] == "request"
-    assert body["state"]["counter"] is None
+    assert [ln["id"] for ln in body["said"]] == ["bryony_takes_tonic", "bryony_goes_served"] and body["meets"] == "request"
+    assert body["state"]["counter"]["beat"] == "sleep_tea_label"
     send(client, save_id, 1, "end_slot", {})
     counter = send(client, save_id, 2, "end_slot", {}).json()["state"]["counter"]
     assert (counter["beat"], counter["kind"], counter["case"], counter["guided"]) == ("wilf_eels", "trade", None, None)
@@ -50,7 +50,7 @@ def test_serving_gives_the_reply_and_wilfs_trade_comes_that_night(make_client: M
 def test_a_commission_left_open_is_on_the_ledger_with_its_due_day(make_client: Maker):
     client, save_id = start(make_client)
     body = send(client, save_id, 0, "next", {}).json()
-    assert [ln["id"] for ln in body["said"]] == ["bryony_goes"] and body["meets"] is None
+    assert [ln["id"] for ln in body["said"]] == ["bryony_goes_left"] and body["meets"] is None
     (entry,) = body["state"]["ledger"]
     assert (entry["visit"], entry["villager"]["id"], entry["due"]["day"]) == ("bryony_gran_tired", "bryony", 13)
     assert entry["villager"]["name"] and {"month", "day_of_month", "weekday"} <= set(entry["due"]) and "year" not in entry["due"]

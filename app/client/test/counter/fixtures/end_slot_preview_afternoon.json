@@ -1,13 +1,5 @@
 {
- "ahead": [
-  {
-   "beat": "sleep_tea_label",
-   "kind": "scene",
-   "effect": "unseen",
-   "who": [],
-   "due": null
-  }
- ],
+ "ahead": [],
  "hours_unspent": 4,
  "next_slot": "night",
  "arrives": {

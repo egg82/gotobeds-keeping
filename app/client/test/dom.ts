@@ -15,6 +15,7 @@ export class FakeDocument {
     this.listeners[type] = (this.listeners[type] ?? []).filter((l) => l !== fn);
   }
   press(key: string): void { for (const l of this.listeners['keydown'] ?? []) l({ key }); }
+  dispatchEvent(e: Event): boolean { for (const l of this.listeners[e.type] ?? []) l(e as { key?: string }); return true; }
 }
 
 export class FakeElement {

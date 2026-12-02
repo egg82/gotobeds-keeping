@@ -21,7 +21,7 @@ def test_the_end_slot_preview_names_each_beat_ahead_with_its_effect_and_changes_
     url = f"/api/saves/{save_id}/end-slot-preview"
     body = client.get(url).json()
     assert [(a["beat"], a["kind"], a["effect"], [p["name"] for p in a["who"]]) for a in body["ahead"]] == [
-        ("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"])]
+        ("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"]), ("sleep_tea_label", "scene", "unseen", [])]
     due = body["ahead"][0]["due"]
     assert (due["weekday"], due["day_of_month"], due["month"]) == ("saturday", 14, 2)
     assert (body["hours_unspent"], body["next_slot"], body["arrives"]["day"], body["lapses"]) == (4, "afternoon", 1, [])
@@ -36,8 +36,7 @@ def test_ending_the_slot_does_what_the_preview_said(make_client: Maker):
     assert (state["slot"], state["day"], state["hours_left"]) == (body["next_slot"], body["arrives"]["day"], 4)
     assert [(o["visit"], o["due"]["day"]) for o in state["ledger"]] == [("bryony_gran_tired", body["ahead"][0]["due"]["day"])]
     after = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
-    assert [(a["beat"], a["effect"], a["due"]) for a in after["ahead"]] == [("sleep_tea_label", "unseen", None)]
-    assert after["next_slot"] == "night"
+    assert (after["ahead"], after["next_slot"]) == ([], "night")
 
 
 def test_the_night_preview_says_what_lapses_as_the_day_turns(make_client: Maker):

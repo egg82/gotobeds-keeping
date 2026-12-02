@@ -1,6 +1,7 @@
 [
   {"id": "bryony_gran_tired", "villager": "bryony", "kind": "diagnosis", "source": "bible",
-   "case": "bryony_gran_tired", "guided": true, "due_in_days": 12, "leaving": "bryony_goes",
+   "case": "bryony_gran_tired", "guided": true, "due_in_days": 12,
+   "leaves": {"served": "bryony_goes_served", "owed": "bryony_goes_owed", "left": "bryony_goes_left", "declined": "bryony_goes_declined"},
    "request": ["bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"],
    "on_outcome": {
      "bryony_sleep_tea": {"meets": "real_problem", "trust": 4, "line": "bryony_takes_sleep_tea", "hands_over": "sleep_tea", "promised": ["bryony_promised_sleep_tea", "you_tell_bryony_tea", "bryony_caught_out"],
@@ -9,7 +10,8 @@
      "gran_cordial": {"meets": "neither", "line": "bryony_takes_cordial"}
    }},
   {"id": "wilf_eels", "villager": "wilf", "kind": "trade", "source": "design",
-   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"]},
+   "opening": ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"], "offers": ["cold_eel"], "wants": ["reed_salve"],
+   "leaves": {"left": "wilf_goes_unsalved"}},
   {"id": "josiah_cart", "villager": "josiah", "kind": "trade", "source": "design",
    "opening": ["josiah_salt_in", "josiah_sedge_door", "josiah_sedge_age", "josiah_wants_bottles"],
    "offers": ["salt"], "wants": ["bottled_stock"]},

@@ -24,11 +24,21 @@
   {"id": "bryony_promised_sleep_tea", "speaker": "bryony", "mood": "sheepish", "source": "draft",
    "text": "Sleep tea? It was Gran I came about."},
   {"id": "you_tell_bryony_tea", "speaker": "shop", "mood": "neutral", "source": "draft",
-   "text": "You tell her plainly that the tea is for her. She is the one who isn't sleeping: she yawned while she was asking after Gran, and Gran still has an opinion on everything."},
+   "text": "You tell her plainly that the tea is for her, because she is the one who isn't sleeping. She yawned while she was asking after Gran, and Gran still has an opinion on everything."},
   {"id": "bryony_caught_out", "speaker": "bryony", "mood": "sheepish", "source": "draft",
-   "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it this afternoon."},
-  {"id": "bryony_goes", "speaker": "shop", "mood": "neutral", "source": "draft",
-   "text": "Bryony pulls the door shut behind her, and the bell over it rings."},
+   "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it once it's made."},
+  {"id": "bryony_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony goes off into the fog with her basket on her arm, "}, {"text": "and the bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "bryony_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony goes off into the fog until the tea is ready, "}, {"text": "and the bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "bryony_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony goes off into the fog with nothing for Gran yet, "}, {"text": "and the bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "bryony_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "You've turned her down, so Bryony goes off into the fog with nothing for Gran. "}, {"text": "The bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
   {"id": "bryony_takes_tonic", "speaker": "bryony", "mood": "glad", "source": "draft",
    "text": "Ta. She'll pull a face, but she'll take it."},
   {"id": "bryony_takes_cordial", "speaker": "bryony", "mood": "neutral", "source": "draft",
@@ -43,6 +53,12 @@
    "text": "It's still looking at me."},
   {"id": "bryony_never_asked", "speaker": "bryony", "mood": "worried", "source": "bible",
    "text": "Never asked, never owed. I've never asked the marsh for anything, so it can't hold me."},
+  {"id": "wilf_goes_unsalved", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wilf goes out, "}, {"text": "letting the door bang shut behind him", "cue": "door"}, {"text": ", and carries his pail of eels home without the salve."}
+  ]},
+  {"id": "wilf_leaves_pail", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Wilf picks up his pail and goes off into the fog, "}, {"text": "letting the door bang shut behind him", "cue": "door"}, {"text": "."}
+  ]},
   {"id": "wilf_wants_salve", "speaker": "wilf", "mood": "sheepish", "source": "draft",
    "text": "Swap you for some salve? The reeds have cut me up."},
   {"id": "walk_clear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "No fog this morning. You can see the posts all the way out."},

@@ -41,8 +41,8 @@ def test_the_whole_diagnosis_plays_through_the_engine() -> None:
         engine.apply(state, engine.Serve("bryony_gran_tired", "gran_tired", "cordial"), WORLD)
     assert raised.value.reason == "fizzled"
     state = engine.apply(state, engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), WORLD)
-    assert state.results == () and engine.counter(state, WORLD) is None
+    assert state.results == () and engine.counter(state, WORLD) == "sleep_tea_label"
     assert state.ledger == (engine.Open("bryony_gran_tired", 13, "sleep_tea", "bryony_sleep_tea"),)
-    state = engine.apply(engine.apply(state, engine.EndSlot(), WORLD), engine.Make("sleep_tea"), WORLD)
+    state = engine.apply(state, engine.Make("sleep_tea"), WORLD)
     state = engine.apply(state, engine.HandOver("bryony_gran_tired"), WORLD)
     assert state.results[-1] == ("bryony_gran_tired", "bryony_sleep_tea") and state.ledger == ()

@@ -167,9 +167,10 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
-    leaving: str | None = None
-    """The shop's line showing the visitor go, said after the last word of whichever way the visit ends while they are
-    in the shop (`api/counter_views.py`, `said_lines`)."""
+    leaves: Mapping[str, str] = MappingProxyType({})
+    """The line showing the visitor go, by how the visit ended (a `LEAVE_KINDS` key), said after the last word of that
+    ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:
+    a scene of the same villager that follows carries it (`Scene.leaves`)."""
     second_chance_of: str | None = None
     """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
     has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
@@ -190,8 +191,7 @@ class Visit:
         """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
         and terms' lines in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
-        leaving = () if self.leaving is None else (self.leaving,)
-        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *leaving)
+        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
 @dataclass(frozen=True)
@@ -252,6 +252,9 @@ class Scene:
     step: str | None = None
     """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
     has one."""
+    leaves: str | None = None
+    """The line showing the cast go, said as the scene leaves the counter; None when nobody leaves (a scene with no
+    cast, or one whose villager stays on into the next beat)."""
 
 
 @dataclass(frozen=True)

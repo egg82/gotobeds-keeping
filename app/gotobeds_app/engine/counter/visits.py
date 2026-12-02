@@ -267,6 +267,11 @@ def serve(state: State, world: World, command: Serve) -> State:
     return replace(after, beat=behind(state, world)) if at_counter and not stays else after
 
 
+def owed(state: State, visit: str) -> Open | None:
+    """The commission for `visit` that owes a counter remedy, or None."""
+    return next((o for o in state.ledger if o.visit == visit and o.owes is not None), None)
+
+
 def trade(state: State, world: World, command: Trade) -> State:
     visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:

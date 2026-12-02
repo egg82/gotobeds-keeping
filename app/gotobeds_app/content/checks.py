@@ -42,8 +42,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.hands_over is not None and r.hands_over not in remedies)
         yield from (Problem(f"{w}.on_outcome.{k}.promised[{j}]", "unknown_id") for k, r in v.on_outcome.items()
                     for j, x in enumerate(r.promised) if x not in lines)
-        if v.leaving is not None and v.leaving not in lines:
-            yield Problem(f"{w}.leaving", "unknown_id")
+        yield from (Problem(f"{w}.leaves.{k}", "unknown_id") for k, x in v.leaves.items() if x not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
@@ -74,6 +73,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         if s.offers_wait is not None and s.offers_wait not in marks:
             yield Problem(f"scenes[{i}].offers_wait", "unknown_id")
+        if s.leaves is not None and s.leaves not in lines:
+            yield Problem(f"scenes[{i}].leaves", "unknown_id")
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"
         yield from (Problem(f"{w}.inputs.{x}", "unknown_id") for x, _ in r.inputs if x not in ingredients)
@@ -95,7 +96,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     heard: set[str] = set()
     request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in v.request}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
-    speakers += [(f"scenes[{i}]", s.lines, set(s.cast)) for i, s in enumerate(content.scenes)]
+    speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]

@@ -37,8 +37,8 @@ def test_the_shipped_content_has_no_problems() -> None:
 def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a_wait() -> None:
     day = LIB.content.days.played[0]
     assert day.day == 1
-    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired",)
-    assert day.beats[engine.Slot.AFTERNOON] == ("sleep_tea_label", "bryony_back_for_tea")
+    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired", "sleep_tea_label")
+    assert day.beats[engine.Slot.AFTERNOON] == ("bryony_back_for_tea",)
     assert day.beats[engine.Slot.NIGHT] == ("wilf_eels", "salt_jar_empty")
     scenes = {s.id: s for s in LIB.content.scenes}
     assert scenes["sleep_tea_label"].guides_make == "sleep_tea"
@@ -137,7 +137,7 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("offer", plant(["visits", 1, "offers", 0], "nobody"), ("visits[1].offers[0]", "unknown_id")),
     ("want", plant(["visits", 1, "wants", 0], "nobody"), ("visits[1].wants[0]", "unknown_id")),
     ("cast", plant(["scenes", 0, "cast", 0], "wilf"), ("scenes[0]:bryony_never_asked", "wrong_speaker")),
-    ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[14]", "unused_line")),
+    ("orphan", plant(["scenes", 1, "lines"], ["wilf_dare"]), ("lines[17]", "unused_line")),
     ("links", plant(["visits", 0, "opening"], ["bryony_gran_sharp"], plant(["visits", 0, "request"], ["bryony_asks_for_gran"])),
      ("lines[3]", "links_outside_request")),
     ("missing outcome", rename_outcome(raw()), ("visits[0].on_outcome", "missing_outcome")),
