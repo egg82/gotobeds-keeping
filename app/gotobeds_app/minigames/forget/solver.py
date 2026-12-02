@@ -56,8 +56,17 @@ def plans(case: Case) -> tuple[Plan, ...]:
     return tuple(Plan(h.id, w, c) for h in case.herbs for w in wets for c in cuts)
 
 
+_WON: dict[int, tuple[Case, tuple[tuple[Plan, Reading], ...]]] = {}
+"""Each case's winning plans by its identity (a case is unhashable): a night's listing and the simulator's players ask
+for them at every step, and a case never changes."""
+
+
 def _won(case: Case) -> tuple[tuple[Plan, Reading], ...]:
-    return tuple((p, r) for p in plans(case) if (r := reading(case, p)).status == "forgotten")
+    kept = _WON.get(id(case))
+    if kept is None or kept[0] is not case:
+        kept = (case, tuple((p, r) for p in plans(case) if (r := reading(case, p)).status == "forgotten"))
+        _WON[id(case)] = kept
+    return kept[1]
 
 
 def winners(case: Case) -> tuple[Plan, ...]:
