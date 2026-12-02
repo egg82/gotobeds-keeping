@@ -67,10 +67,19 @@ def _answers(library: Library, visit: Visit) -> Iterator[Serve]:
     return (Serve(visit.id, c.id, r.id) for c in case.conditions for r in case.remedies)
 
 
+_TRIED: dict[tuple[int, bool], tuple[ring.Case, list[tuple[str, ...]]]] = {}
+
+
 def _tried(library: Library, threading: str, holding_only: bool) -> list[tuple[str, ...]]:
+    """A threading's charm lists, winners first. A case is unhashable and the player asks about it every step, so the
+    answer is kept by the case's identity."""
     case = library.threadings[threading]
-    extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
-    return [r.charms for r in dict.fromkeys((*ring.winners(case), *extra))]
+    kept = _TRIED.get((id(case), holding_only))
+    if kept is None or kept[0] is not case:
+        extra: tuple[ring.Ring, ...] = () if holding_only else ring.rings(case)
+        kept = (case, [r.charms for r in dict.fromkeys((*ring.winners(case), *extra))])
+        _TRIED[(id(case), holding_only)] = kept
+    return list(kept[1])
 
 
 def _plans(library: Library, work: ReleaseWork, winning_only: bool) -> list[tuple[str, ...]]:
