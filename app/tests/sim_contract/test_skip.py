@@ -33,6 +33,9 @@ def test_days_whose_mornings_were_slept_pass_with_work_open_and_any_other_day_do
     owing = replace(after, ledger=(Open("d_three", 9),))
     assert check_skip(before, replace(owing, slept=(2, 3, 4)), preview, w) == []
     assert check_skip(before, replace(owing, slept=(2, 4)), preview, w)
+    lapsed = replace(after, results=(*before.results, ("d_three", "none")), slept=(2,))
+    assert check_skip(replace(before, ledger=(Open("d_three", 2),)), lapsed, preview, w) == []
+    assert check_skip(replace(before, ledger=(Open("d_three", 3),)), lapsed, preview, w)
 
 
 def test_a_skip_the_preview_did_not_show_or_showed_wrongly_goes_red() -> None:
