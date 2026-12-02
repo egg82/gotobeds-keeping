@@ -111,7 +111,7 @@ _threads_of: list[tuple[State, World, bool, tuple[Working, ...]]] = []
 def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
     """A `Thread` per ring of each night's work listed, then an `Unthread` per plan of each releasing listed, then a
     `CallBack` per bottle of each calling back listed, then a `Burn` per plan of each forgetting listed, then a `Renew`
-    per ring of each slack ring listed: the ones that hold, release, call or forget first, or only those. Worked out
+    of each slack ring listed: the ones that hold, release, call or forget first, or only those. Worked out
     once for the state and `holding_only` asked about last, as `waits` is."""
     if _threads_of and _threads_of[0][0] is state and _threads_of[0][1] is world and _threads_of[0][2] == holding_only:
         return list(_threads_of[0][3])
@@ -134,7 +134,7 @@ def _working(state: State, library: Library, world: World, holding_only: bool) -
         out += [Burn(burning.visit, p.light or "", p.wet, p.cut)
                 for p in _burns(library.forgettings[burning.forgetting], holding_only)]
     for renewal in renewals(state, world):
-        out += [Renew(renewal.ring, c) for c in _tried(library, renewal.threading, holding_only)]
+        out.append(Renew(renewal.ring))
     return out
 
 

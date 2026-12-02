@@ -47,6 +47,11 @@
   grid-template-areas: "plaque win" "years win" "wall wall" "choices choices";
 }
 [data-layout="tall"] .keepings { padding-top: calc(var(--iu) * 9px); }
+/* A phone's wall holds the rings at their own width and scrolls sideways, and the band grows to the tallest frame, so the
+   choices row sits under the wall and never over a frame's Renew (#304). */
+[data-layout="tall"] .counter.back { grid-template-rows: minmax(min-content, 1fr) minmax(14em, 42%) calc(var(--u) * 23px); }
+[data-layout="tall"] .keepings { overflow-x: auto; overflow-y: hidden; min-height: max-content; }
+[data-layout="tall"] .keep { flex-shrink: 0; }
 [data-layout="tall"] .back .surface { align-content: flex-start; }
 [data-layout="tall"] .work-slip, [data-layout="tall"] .back .said { flex: 1 1 100%; max-width: none; }
 

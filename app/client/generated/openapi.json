@@ -4635,10 +4635,6 @@
       },
       "RenewalView": {
         "properties": {
-          "threading": {
-            "type": "string",
-            "title": "Threading"
-          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -4665,7 +4661,6 @@
         },
         "type": "object",
         "required": [
-          "threading",
           "hours",
           "years",
           "workable",

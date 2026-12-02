@@ -1489,8 +1489,6 @@ export interface components {
          * @description Renewing a slack ring from the wall, done at night by the `renew` command.
          */
         RenewalView: {
-            /** Threading */
-            threading: string;
             /** Hours */
             hours: number;
             /** Years */
