@@ -62,6 +62,14 @@ save_commands = Table(
     Column("payload", JSONB, nullable=False),
 )
 
+save_snapshots = Table(
+    "save_snapshots", metadata,
+    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), primary_key=True),
+    Column("position", Integer, nullable=False),
+    Column("rules", Text, nullable=False),
+    Column("state", JSONB, nullable=False),
+)
+
 achievements = Table(
     "achievements", metadata,
     Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),
