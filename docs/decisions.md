@@ -143,8 +143,10 @@ to do. No guided step is passed this way: each is held by its beat at the counte
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a lapse, or
 a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
-does "Go on" from a done slot. "End morning" stays in the bar for moving on early, but stands down (drawn, inert) while
-a done slot's "Go on" shows: the two would end the slot the same way, so they would be one button (#353). A line the page builds from a
+does "Go on" from a done slot. "End morning" stays in the bar for moving on early, but stands down while a done slot's
+"Go on" shows: the two would end the slot the same way, so they would be one button. Stood down it keeps the greyed
+look, its accessible name says what to do ("End afternoon: use Go on"), and a tap only moves the focus to "Go on"
+(design rulings on #413). A line the page builds from a
 villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
@@ -471,12 +473,13 @@ How it is built (#353 part D):
   night, the first night with work in the back room, a night short of hours, a quiet moment, the slot passing), its
   line, and `greys` for a control on the bar. The engine decides the step now and the greyed controls
   (`engine/counter/introduce.py`) and the state view carries both; the page only draws them.
-- **When a step comes.** Only while nobody is at the counter, so a step never interrupts a visit or a guided First. The
-  first step in the list whose moment is now comes first, so a mechanic's step comes at its need, and the bar's
-  controls come one to a quiet moment (a `quiet` step waits for a slot where no other `quiet` step was done). On days 1
-  and 2 that is the grimoire with Ebba's notes, the calendar, the window and End; the back room's door comes at the
-  first night with work there. A want the shop can make points at the mortar; at night it points at the mortar to say
-  making is for the daytime.
+- **When a step comes.** In a quiet moment: nobody at the counter and no beat on screen, so a step never interrupts a
+  visit or a guided First, and never shows under a visitor's last line (the slip's "Go on" clears a reply first; the
+  page decides this, since the server cannot see the slip). One step to a quiet moment, mechanics' steps included:
+  once a step has been on screen in a slot the rest wait for a later one, and a greyed control tapped early uses up no
+  moment. The first step in the list whose moment is now comes, and the list puts first what the player must do now,
+  the slot passing on a done slot, then the mechanics' steps, then the bar's controls. A want the shop can make points
+  at the mortar; at night it points at the mortar to say making is for the daytime (design rulings on #413).
 - **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
   mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
   The cords have no step and are never greyed, since they do nothing yet; nor is the back room's jar shelf, which no
@@ -488,7 +491,10 @@ How it is built (#353 part D):
   from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice
   for the next new save, so a returning player can start a run with it off. Off ungreys everything and shows no
   steps; on again brings back only the steps not done, since the record of what was introduced is kept. A save from
-  before introductions has no field and reads off, so nothing in a live run greys mid-story.
+  before introductions (a `name` with no `introduce`) starts with the switch on and its bar controls introduced, so
+  nothing in a live run greys mid-story, while its mechanics' steps come at their moments. No logged command does
+  anything different for a pending step: ending a slot with one pending draws the vignette as before
+  (`app/tests/intro_contract/test_old_saves.py`).
 - **The check** is `app/gotobeds_app/sim/branches/introduced.py`, in `--seeds 0`: two players with the switch on (one
   deciding the rest as the diligent player does, one as the obliging) play the first days, each doing every step as
   it comes. It fails when a command needs something whose step is not done yet (a want made, a back-room working, End

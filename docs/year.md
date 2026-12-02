@@ -52,11 +52,11 @@ issue that writes the slot.
 | 4 | Thu 5 Feb | Bryony 2: `bryony_tom_cough` | 3 | counter | day | built |
 | 7 | Sun 8 Feb | The walk to the third post. Ends the arc | | | day | built |
 
-With "Introduce the shop" on, days 1 and 2's quiet moments also introduce the bar's controls, one to a moment
-(grimoire, calendar, window, End), beside the steps a moment needs: the notes on the wall, the slot passing on "Go on",
-the wait for the cart after Wilf goes, and on day 2's night the mortar, for the daytime. The salt eels' step at the mortar comes on day 4, the first morning the shop can
-make them, and the back room's door at the first night with work there (`decisions.md`, "Every mechanic is pointed at
-once, the first time it is needed").
+With "Introduce the shop" on, each quiet moment of days 1 and 2 brings one step: the slot passing on "Go on" on day 1's
+morning, then the grimoire, the notes on the wall and the calendar, then the window as the moments come (the diligent
+run's order; End waits for day 7 in it, which the introductions check reports late). The salt eels' step at the mortar
+comes on day 4, the first morning the shop can make them, and the back room's door at the first night with work there
+(`decisions.md`, "Every mechanic is pointed at once, the first time it is needed").
 
 ### Lent: days 10 to 42
 
