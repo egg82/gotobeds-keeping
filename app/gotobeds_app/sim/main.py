@@ -7,11 +7,11 @@ from collections.abc import Sequence
 from .. import logs
 from gotobeds_app.content import Library, load_content
 
-from .branches import check_branches, check_floor, check_names, check_term_bands
+from .branches import check_branches, check_floor, check_names, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_branch, print_failure, print_floor, print_named, print_not_checked, print_reach,
-                     print_repeats, print_run)
+                     print_repeats, print_run, print_shop)
 from .run import Failure, play
 from .sitting import Sitter
 from .content.weather import check_weather
@@ -31,7 +31,7 @@ def plain_pools(library: Library) -> dict[str, int]:
 
 def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), and with a player who sits an hour in
-    every slot that offers it (`sitting.py`), then every branch and every name on Ebba's list (`branches/`), printing as
+    every slot that offers it (`sitting.py`), and with the player who never opens the back room (`branches/shop.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes."""
     target = days if days is not None else target_day(library)
     world = library.world()
@@ -47,6 +47,9 @@ def simulate(library: Library, seeds: int, days: int | None) -> list[Failure]:
         print_run(sitter, world)
         print_repeats(sitter, plain_pools(library))
         failures += sitter.failures
+        shut = check_shop(library, seed, target)
+        print_shop(seed, shut)
+        failures += shut
     for branch in (*check_branches(library), *check_term_bands(library, world)):
         print_branch(branch)
         failures += branch.failures

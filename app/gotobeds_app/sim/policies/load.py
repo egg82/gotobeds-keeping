@@ -25,6 +25,8 @@ class Policy:
     """The chance an aimed visit slips and is let go."""
     neglect: float = 0.0
     """The chance a visit it does not aim at is let go."""
+    diagnosis_error: float = 0.0
+    """The chance an aimed diagnosis is served a plausible wrong outcome from its case's options, in place of the aimed one."""
     harmless: bool = False
     """It never threads, renews, calls back or burns."""
     waits: bool = False
@@ -50,8 +52,8 @@ def _policy(data: dict[str, Any]) -> Policy:
     if data.get("player") is not None and data["player"] not in PLAYERS:
         raise ValueError(f"policy {data['name']}: no player {data['player']}")
     return Policy(str(data["name"]), data.get("aims_at"), data.get("serves"), _chance(data, "miss"),
-                  _chance(data, "neglect"), bool(data.get("harmless", False)), bool(data.get("waits", False)),
-                  bool(data.get("light", False)), data.get("player"))
+                  _chance(data, "neglect"), _chance(data, "diagnosis_error"), bool(data.get("harmless", False)),
+                  bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

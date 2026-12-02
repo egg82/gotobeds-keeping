@@ -61,7 +61,7 @@ from ..commands import HandOver, Serve, Trade
 from ..day import Slot
 from ..errors import Refused
 from ..marsh.assessor import riders
-from ..marsh.figure import at_dawn, reports
+from ..marsh.figure import at_dawn
 from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
@@ -89,15 +89,15 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The placed beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the Assessor's
-    scenes, the riding scenes and the report of Ebba's post riding along after them (`marsh/assessor.py`, `counter/riding.py`,
-    `marsh/figure.py`)."""
+    scenes and then the riding scenes, Ebba's reports among them, riding along after them (`marsh/assessor.py`,
+    `counter/riding.py`)."""
     here = placed(world, day, slot)
     if slot is not Slot.MORNING:
         return here
     dawn = at_dawn(state, world, day)
     if not any(d.day == day for d in world.content.days.played):
         return dawn + here
-    return dawn + here + riders(state, world, day) + riding(world, day) + reports(state, world, day)
+    return dawn + here + riders(state, world, day) + riding(world, day)
 
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
@@ -112,10 +112,18 @@ def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, .
     return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
 
 
+_last_at: list[tuple[State, World, tuple[int, str] | None]] = []
+
+
 def _at(state: State, world: World) -> tuple[int, str] | None:
-    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now."""
+    """The beat at the counter and its index in the slot: the first not behind the player whose `when` holds now. Kept
+    for the state asked about last: a player asks the same state's counter many times over."""
+    if _last_at and _last_at[0][0] is state and _last_at[0][1] is world:
+        return _last_at[0][2]
     beats = slot_beats(state, world, state.day, state.slot)
-    return next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
+    _last_at[:] = [(state, world, at)]
+    return at
 
 
 def counter(state: State, world: World) -> str | None:

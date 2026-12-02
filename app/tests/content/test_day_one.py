@@ -68,6 +68,11 @@ def test_every_portrait_is_a_cut_face_and_every_icon_a_cut_icon() -> None:
     assert {i.icon for i in (*LIB.content.ingredients, *LIB.content.remedies) if i.icon} <= set(PICKS)
 
 
+def test_every_ingredient_and_remedy_names_a_cut_icon() -> None:
+    held = [*LIB.content.ingredients, *LIB.content.remedies]
+    assert held and [i.id for i in held if i.icon not in PICKS] == []
+
+
 def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
     eel = next(i for i in LIB.content.ingredients if i.kept)
     assert [s.kind for s in eel.supplies] == ["trade"]

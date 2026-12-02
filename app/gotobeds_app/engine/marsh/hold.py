@@ -15,13 +15,15 @@ grows with each ring hung and shrinks when one ends, released, lapsed or let go.
 
 Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS`, `STUCK_BANDS`, and `NAMES_BANDS` for
 how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it), and
-`POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on."""
+`POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on, and
+`REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on."""
 
 from dataclasses import dataclass
 
 from ..calendar import Calendar
 from ..standing.blank_list import list_names, written_on
 from ..state import State
+from .posts import BACK_STEP, FAR_POST
 from ..world import World
 
 SHOWN = 4
@@ -34,8 +36,10 @@ NAMES_BANDS = ("none", "one", "two", "three", "four")
 """Names written on Ebba's list, one band per count; a patron's name is written once, so four is every patron's."""
 POST_BANDS = ("far", "near", "step")
 """Where Ebba stands by the workings: at the far post she starts at, partway up the causeway, or at the back step."""
+REPORT_BANDS = ("none", *(str(post) for post in range(FAR_POST)))
+"""The post whose report is due on a played morning, 0 the back step, or `"none"` (`figure.report_due`)."""
 HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "names": NAMES_BANDS,
-              "post": POST_BANDS}
+              "post": POST_BANDS, "report": REPORT_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
 
@@ -141,7 +145,11 @@ def hold_band(state: State, world: World, reading: str) -> str:
     if reading == "names":
         return NAMES_BANDS[min(len(list_names(state, world)), len(NAMES_BANDS) - 1)]
     if reading == "post":
-        from .figure import BACK_STEP, FAR_POST, post_on  # figure reads the ending, which reads `when`s, which read this
+        from .figure import post_on  # figure reads the ending, which reads `when`s, which read this
         at = post_on(state, state.day)
         return POST_BANDS[0] if at == FAR_POST else POST_BANDS[2] if at == BACK_STEP else POST_BANDS[1]
+    if reading == "report":
+        from .figure import report_due
+        due = report_due(state, world, state.day)
+        return REPORT_BANDS[0] if due is None else str(due)
     return spread_band(state) if reading == "spread" else stuck_band(state, world)
