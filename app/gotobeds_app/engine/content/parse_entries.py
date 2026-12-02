@@ -17,6 +17,7 @@ SOURCING_KINDS = ("herb_bed", "event", "forage")
 MOODS = ("neutral", "glad", "worried", "sheepish", "cross")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door")
+FILLS = ("visitor", "due")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 
@@ -113,14 +114,15 @@ def _piece(data: Any, where: str) -> Piece:
 
 
 def _span(data: Any, where: str) -> Span:
-    o = obj(data, where, ("text",), ("points_at", "cue", "you"))
+    o = obj(data, where, ("text",), ("points_at", "cue", "you", "fills"))
     pieces: tuple[Piece, ...] = ()
     if "points_at" in o:
         w = at(where, "points_at")
         pieces = tuple(_piece(p, f"{w}[{i}]") for i, p in enumerate(listed(o["points_at"], w, 1)))
     cue = choice(o["cue"], at(where, "cue"), CUES) if "cue" in o else None
     you = choice(o["you"], at(where, "you"), YOU) if "you" in o else None
-    return Span(text(o["text"], at(where, "text")), pieces, cue, you)
+    fills = choice(o["fills"], at(where, "fills"), FILLS) if "fills" in o else None
+    return Span(text(o["text"], at(where, "text")), pieces, cue, you, fills)
 
 
 @faults_as(ContentFormatError)

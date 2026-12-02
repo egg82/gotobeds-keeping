@@ -1,6 +1,6 @@
 """A visit's `leaves` (its exit line by how it ended) and a scene's `leaves` (the cast's exit): parsed, heard through the
 entry, and checked like any other line reference."""
-from tests.content_contract.build import Data, content, data, line, listing, put
+from tests.content_contract.build import Data, content, data, line, listing, put, span
 from tests.content_contract.test_format import refused
 
 
@@ -29,3 +29,38 @@ def test_an_exit_naming_no_line_is_unknown() -> None:
     d = put(put(with_exits(), ("visits", 0, "leaves", "left"), "nope"), ("scenes", 0, "leaves"), "gone")
     found = [(w, r) for w, r, _ in listing(d)]
     assert ("visits[0].leaves.left", "unknown_id") in found and ("scenes[0].leaves", "unknown_id") in found
+
+
+def door(ident: str) -> Data:
+    return line(ident, "shop", spans=[span("Off they go, "), span("and the door shuts", cue="door"), span(".")])
+
+
+def with_rule() -> Data:
+    """`with_exits()` with the rule switched on: shared exits for every ending but a trade, each exit with the door, and
+    Bo's trade with an exit of its own."""
+    d = with_exits()
+    d["lines"] = [x for x in d["lines"] if x["id"] not in ("ann_out", "dusk_out")]
+    d["lines"] += [door("ann_out"), door("dusk_out"), door("all_out"), door("bo_out")]
+    d["exits"] = {k: ["all_out"] for k in ("served", "owed", "promised", "left", "declined")}
+    put(d, ("visits", 1, "leaves"), {"traded": "bo_out"})
+    return d
+
+
+def found(d: Data) -> list[tuple[str, str]]:
+    return [(w, r) for w, r, _ in listing(d)]
+
+
+def test_with_the_rule_on_the_sound_set_has_no_problems() -> None:
+    assert listing(with_rule()) == [] and dict(content(with_rule()).exits or {})["left"] == ("all_out",)
+
+
+def test_each_exit_check_goes_red_on_a_planted_fault() -> None:
+    d = with_rule()
+    del d["exits"]["declined"]
+    assert ("exits.declined", "missing_shared_exit") in found(d)
+    assert ("visits[0].leaves.traded", "unreachable_exit") in found(put(with_rule(), ("visits", 0, "leaves", "traded"), "ann_out"))
+    assert ("visits[1].leaves.traded", "no_exit") in found(put(with_rule(), ("visits", 1, "leaves"), {"left": "bo_out"}))
+    plain = with_rule()
+    plain["lines"] = [x if x["id"] != "all_out" else line("all_out", "shop", "Gone.") for x in plain["lines"]]
+    assert [r for _, r in found(plain) if r == "exit_without_door"] == ["exit_without_door"]
+    assert ("exits.left[0]", "unknown_id") in found(put(with_rule(), ("exits", "left"), ["nope"]))

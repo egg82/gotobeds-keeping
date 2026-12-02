@@ -20,11 +20,11 @@ from .parse_entries import (
 from .parse_rings import ring_from_data
 from .parse_saltcote import saltcote_from_data
 from .parse_endings import endings_from_data
-from .parse_visits import days_from_data, scene_from_data, visit_from_data
+from .parse_visits import days_from_data, exits_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
-                  "endings", "achievements")
+                  "endings", "achievements", "exits")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -52,6 +52,7 @@ def content_from_data(data: Any) -> Content:
     shelves = shelves_from_data(o["shelves"], "shelves") if "shelves" in o else ()
     endings = endings_from_data(o["endings"], "endings") if "endings" in o else None
     achievements = achievements_from_data(o.get("achievements", []), "achievements")
+    exits = exits_from_data(o["exits"]) if "exits" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -68,4 +69,4 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements)
+                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits)

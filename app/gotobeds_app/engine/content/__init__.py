@@ -6,7 +6,8 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 `"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
 absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`), and `"assessor": {...}` and
 `"saltcote": {...}`, `"figure": {...}`, `"idle": {...}` and `"endings": {...}`, each None when absent (formats in
-`assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py` and `model_endings.py`), `"shelves": {...}`, empty when absent (format in `shelves.py`), and `"achievements": [...]`, empty when absent (`achievements.py`). Each entry kind also has its own
+`assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py` and `model_endings.py`), `"shelves": {...}`, empty when absent (format in `shelves.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
+how a visit ended, None when absent (`parse_visits.py`). Each entry kind also has its own
 parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)
 and `reason` one of:
@@ -148,7 +149,8 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import Days, Line, Pick, Piece, PlayedDay, Reply, Riding, Ring, Rumour, Scene, Span, Term, Unplaced, Villager, Visit, When
+from .model import Line, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
+from .model_days import Days, PlayedDay, Riding, Scene, Unplaced
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote

@@ -7,12 +7,10 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import SCENE_STEPS, Days, Pick, PlayedDay, Reply, Riding, Scene, Term, Unplaced, Visit, When
+from .model import LEAVE_KINDS, Pick, Reply, Term, Visit, When
+from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
-LEAVE_KINDS = ("served", "owed", "left", "declined", "traded")
-"""How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed work promised, let go,
-turned down, or traded with."""
 MEETS = ("real_problem", "request", "neither")
 _COMMON = ("id", "villager", "kind", "source")
 
@@ -155,6 +153,14 @@ def _leaves(data: Any, where: str) -> Mapping[str, str]:
     if not o:
         raise Fault(where, "bad_value")
     return MappingProxyType({choice(k, at(where, str(k)), LEAVE_KINDS): text(v, at(where, str(k))) for k, v in o.items()})
+
+
+@faults_as(ContentFormatError)
+def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, ...]]:
+    """The shared exits for each way of ending but `traded`: {kind: [line id, ...] (at least 1)}."""
+    o = mapping(data, where)
+    kinds = tuple(k for k in LEAVE_KINDS if k != "traded")
+    return MappingProxyType({choice(k, at(where, str(k)), kinds): texts(v, at(where, str(k)), 1) for k, v in o.items()})
 
 
 @faults_as(ContentFormatError)

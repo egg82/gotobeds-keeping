@@ -1017,5 +1017,50 @@
   {"id": "wat_takes_chest_linctus", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Linctus, then. I'll take it up on Friday. She'll say it tastes of nothing and drink it anyway."},
   {"id": "wat_takes_settling", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Something to settle me, is it? It isn't me that needs settling, but I'll take it."},
   {"id": "wat_hears_fetch_nephew", "speaker": "wat", "mood": "worried", "source": "draft", "text": "It's her nephew she's waiting on. I should have gone to him in March, and I put it off. I'll take Josiah's cart up on Friday and bring him down myself."},
-  {"id": "echo_wat_alms_no", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "I came about the almswoman's chest, and you sent me off. She's no better. The nephew still hasn't come, and I haven't gone to fetch him."}
+  {"id": "echo_wat_alms_no", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "I came about the almswoman's chest, and you sent me off. She's no better. The nephew still hasn't come, and I haven't gone to fetch him."},
+  {"id": "exit_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes back out, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out to wait for it, and "}, {"text": "the door clicks shut", "cue": "door"}, {"text": ". It is promised by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
+  ]},
+  {"id": "exit_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " leaves the work with you and goes out, and "}, {"text": "the bell jangles over the door", "cue": "door"}, {"text": ". It is promised by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
+  ]},
+  {"id": "exit_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out with nothing from you, and "}, {"text": "the door bangs shut", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out empty-handed, since you've said no, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "josiah_goes_traded", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Josiah heaves the bottles up onto his cart and drives off towards Coldhythe, "}, {"text": "letting the door bang shut behind him", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "bryony_goes_reed_salve", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony goes off with the salve in her apron pocket, "}, {"text": "and the bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "bryony_goes_fen_salve", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony rubs a little of the salve into her wrists and goes off, "}, {"text": "and the bell over the door rings behind her", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_served_nods", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " nods a goodbye and goes, and "}, {"text": "the door clicks shut", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_served_street", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out into the street, and "}, {"text": "the door bangs shut", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_owed_back", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": ". "}, {"text": "They", "fills": "visitor"}, {"text": " will be back for it by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
+  ]},
+  {"id": "exit_promised_until", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " goes out, and "}, {"text": "the door clicks shut", "cue": "door"}, {"text": ". You have until "}, {"text": "the day it falls due", "fills": "due"}, {"text": " to do the work."}
+  ]},
+  {"id": "exit_promised_hands", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "With the work left in your hands, "}, {"text": "They", "fills": "visitor"}, {"text": " goes, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": ". It is promised by "}, {"text": "the day it falls due", "fills": "due"}, {"text": "."}
+  ]},
+  {"id": "exit_left_waiting", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " gives up waiting and goes, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": "."}
+  ]},
+  {"id": "exit_declined_takes", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "They", "fills": "visitor"}, {"text": " takes your no and goes, and "}, {"text": "the door bangs shut", "cue": "door"}, {"text": "."}
+  ]}
 ]

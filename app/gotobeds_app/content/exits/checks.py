@@ -1,0 +1,76 @@
+"""Every way a visit can end shows the visitor go (docs/decisions.md, "Every visit ends with the visitor going"). The
+server says the visit's own exit for that ending or else the shared one (`api/views/exits.py`), so the check is on the
+data that choice reads:
+
+- `unknown_id` at `visits[i].leaves.<kind>` or `scenes[i].leaves`: no such line.
+- `missing_shared_exit` at `exits.<kind>`, `unknown_id` at `exits.<kind>[j]`: a content set with shared exits names
+  at least one for every ending but `traded`, so a visit with none of its own still shows its visitor go.
+- `unreachable_exit` at `visits[i].leaves.<kind>`: the visit can never end that way (`traded` on no trade visit,
+  `declined` on no offer, `owed` with no reply owing a counter remedy, `promised` with none owing night work, `served`
+  on no diagnosis visit).
+- `no_exit` at `visits[i].leaves.traded`: a trade visit with no exit of its own for the trade and no scene that
+  follows the trade (its `when` the visit `"traded"`) carrying the villager's exit.
+- `exit_without_door` at the line: an exit line with no span cued `"door"`, the sound the page plays as they go.
+
+A content set without `exits` (the small worlds tests build) is held only to the references; the shipped content has
+them (`tests/content/test_exits.py`)."""
+
+from collections.abc import Iterator
+
+from ...engine import Content, Visit
+from ...engine.content.model import LEAVE_KINDS
+from ..problem import Problem
+
+
+def reachable(v: Visit) -> set[str]:
+    replies = v.on_outcome.values()
+    out = {"left"}
+    if v.kind == "trade":
+        out.add("traded")
+    if v.is_offer:
+        out.add("declined")
+    if any(r.hands_over is not None for r in replies):
+        out |= {"owed", "served"}
+    if any(r.owes_work and r.hands_over is None for r in replies):
+        out.add("promised")
+    if v.kind == "diagnosis" and any(not r.owes_work for r in replies):
+        out.add("served")
+    return out
+
+
+def _followed(content: Content, v: Visit) -> bool:
+    """A scene that comes once `v` is traded carries the exit."""
+    return any(s.leaves is not None and s.when is not None and s.when.beat == v.id and "traded" in s.when.states
+               for s in content.scenes)
+
+
+def check_exits(content: Content) -> Iterator[Problem]:
+    by_id = {x.id: (i, x) for i, x in enumerate(content.lines)}
+    used: list[str] = []
+    for i, v in enumerate(content.visits):
+        reach = reachable(v)
+        for k, x in v.leaves.items():
+            if x not in by_id:
+                yield Problem(f"visits[{i}].leaves.{k}", "unknown_id")
+            elif k not in reach:
+                yield Problem(f"visits[{i}].leaves.{k}", "unreachable_exit")
+            used.append(x)
+    for i, s in enumerate(content.scenes):
+        if s.leaves is not None and s.leaves not in by_id:
+            yield Problem(f"scenes[{i}].leaves", "unknown_id")
+        elif s.leaves is not None:
+            used.append(s.leaves)
+    if content.exits is None:
+        return
+    yield from (Problem(f"visits[{i}].leaves.traded", "no_exit") for i, v in enumerate(content.visits)
+                if v.kind == "trade" and "traded" not in v.leaves and not _followed(content, v))
+    for kind in (k for k in LEAVE_KINDS if k != "traded"):
+        if kind not in content.exits:
+            yield Problem(f"exits.{kind}", "missing_shared_exit")
+        for j, x in enumerate(content.exits.get(kind, ())):
+            if x not in by_id:
+                yield Problem(f"exits.{kind}[{j}]", "unknown_id")
+            used.append(x)
+    for x in dict.fromkeys(used):
+        if x in by_id and not any(s.cue == "door" for s in by_id[x][1].spans):
+            yield Problem(f"lines[{by_id[x][0]}]", "exit_without_door")

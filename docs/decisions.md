@@ -1243,9 +1243,10 @@ A visit never ends with the visitor vanishing and the empty counter in their pla
 ends while the visitor is in the shop, the last thing on screen is their last word, then their exit: one line showing
 them go, then the door's sound as they go, then the counter settles on "No one is at the counter", which is the resting
 state after an exit and never instead of one. The exit is content keyed on how the visit ended, the visit's `leaves`:
-`served` (a serve that concludes it, or a hand-over), `owed` (work promised), `left` (let go, by "Not now" or by ending
-the slot over them), `declined` or `traded`. An exit for an ending that leaves something unresolved says so plainly:
-Bryony let go goes out "with nothing for Gran yet". The server picks it from the save's result and ledger, never from
+`served` (a serve that concludes it, or a hand-over), `owed` (a counter remedy they will come back for), `promised` (night
+work), `left` (let go, by "Not now" or by ending the slot over them), `declined` or `traded`. An exit for an ending that
+leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
+day it is promised by. The server picks it from the save's result and ledger, never from
 words, and says it after the path's own lines whenever a command takes the visitor off the counter
 (`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
 it. A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
@@ -1253,16 +1254,27 @@ the page never reads "she is back on the step" after she has gone. A visit whose
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
+A visit with no exit of its own for an ending says one of the shared exits for it (`content/data/counter/exits.json`), in the
+shop's voice. Its spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
+written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
+neighbouring visits differ and the same visit always says the same one: over a sim year no shared exit is said more
+than about six times. The content check holds the rule (`content/exits/checks.py`): every ending but a trade has a
+shared exit, a visit's own exits are for endings it can reach, every trade has an exit of its own or a scene after it
+that carries one, and every exit line has the door's cue.
+
 The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
 line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
 
 Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
 Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
 telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
-coming back for it that afternoon. Then she goes. A reply's `promised` is a list for this.
+coming back for it once it is made. Then she goes. A reply's `promised` is a list for this.
 
 - **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
   one: a visit is seen once, on one path, so its exit is never read twice.
+- **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
+  year; two or three per ending, picked by the visit, keep any one to a handful.
 - **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
 
 ## A releasing is paid in the morning it sleeps through

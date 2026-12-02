@@ -8,6 +8,7 @@ from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
+from .exits.checks import check_exits
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
@@ -42,7 +43,6 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.hands_over is not None and r.hands_over not in remedies)
         yield from (Problem(f"{w}.on_outcome.{k}.promised[{j}]", "unknown_id") for k, r in v.on_outcome.items()
                     for j, x in enumerate(r.promised) if x not in lines)
-        yield from (Problem(f"{w}.leaves.{k}", "unknown_id") for k, x in v.leaves.items() if x not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
@@ -73,8 +73,6 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         if s.offers_wait is not None and s.offers_wait not in marks:
             yield Problem(f"scenes[{i}].offers_wait", "unknown_id")
-        if s.leaves is not None and s.leaves not in lines:
-            yield Problem(f"scenes[{i}].leaves", "unknown_id")
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"
         yield from (Problem(f"{w}.inputs.{x}", "unknown_id") for x, _ in r.inputs if x not in ingredients)
@@ -106,6 +104,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     vignettes = content.idle.vignettes if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
+    speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -294,7 +293,8 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms); empty means sound."""
+    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms, exits); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
-            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content))
+            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
+            *check_exits(content))

@@ -1,9 +1,12 @@
 """Bryony's first visit ends with her going, on the promised path and at the hand-over, and the tea comes back on day
 four as her having slept (docs/decisions.md, "Every visit ends with the visitor going")."""
+from typing import Any
+
 import pytest
 from fastapi import FastAPI
 
 from gotobeds_app import engine
+from gotobeds_app.engine.content.book import MONTHS
 from tests.api.seeded import seed
 from tests.api.test_make_http import Save
 
@@ -77,3 +80,40 @@ def test_wilf_goes_after_the_salt_jar_however_it_is_left(make_client: Maker, kin
     assert save.send("trade", {"visit": "wilf_eels"}).json()["state"]["counter"]["beat"] == "salt_jar_empty"
     gone = save.send(kind, payload).json()
     assert [s["id"] for s in gone["said"]][:1] == ["wilf_leaves_pail"]
+
+
+def _to_wat(world: engine.World):
+    def step(state: engine.State) -> engine.Command | None:
+        here = engine.counter(state, world)
+        if here == "wat_kit_renewal":
+            return None
+        return engine.Next() if here is not None else engine.EndSlot()
+    return step
+
+
+def _at_wat(make_client: Maker) -> Save:
+    save = Save(make_client)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    seed(save, _to_wat(app.state.services.world))
+    return save
+
+
+def test_wat_let_go_goes_on_the_shared_exit_with_his_name(make_client: Maker):
+    gone = _at_wat(make_client).send("next").json()
+    [exit_line] = gone["said"]
+    assert exit_line["id"] in ("exit_left", "exit_left_waiting") and exit_line["speaker"]["kind"] == "shop"
+    assert "".join(s["text"] for s in exit_line["spans"]).startswith("Wat ")
+
+
+def test_wat_promised_his_keeping_leaves_it_with_you_by_its_due_day(make_client: Maker):
+    save = _at_wat(make_client)
+    asked = save.send("serve", {"visit": "wat_kit_renewal", "condition": "keeping_slack", "remedy": "renew"}).json()
+    assert not asked["said"][-1]["id"].startswith("exit_") and asked["state"]["counter"]["beat"] == "wat_kit_renewal"
+    (owed,) = [o for o in asked["state"]["ledger"] if o["visit"] == "wat_kit_renewal"]
+    taken = save.send("terms", {"visit": "wat_kit_renewal", "term": "wat_nothing"}).json()
+    exit_text = "".join(s["text"] for s in taken["said"][-1]["spans"])
+    due: dict[str, Any] = owed["due"]
+    month = MONTHS[int(due["month"]) - 1]
+    assert taken["said"][-1]["id"] in ("exit_promised", "exit_promised_until", "exit_promised_hands")
+    assert "Wat" in exit_text and f"{due['weekday'].capitalize()} {due['day_of_month']} {month}" in exit_text
