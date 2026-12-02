@@ -25,8 +25,8 @@ const at = (hearing: Partial<Hearing>): PageState => ({ covers: true, enter: () 
 const contexts: Ctx[] = [];
 const fades = held();
 const stack = new StateStack(new FakeElement() as unknown as HTMLElement); // a fake DOM node -- node has no DOM
-startSound(doc as unknown as Document, stack, {
-  context: () => { const c = new Ctx(); contexts.push(c); return c as unknown as AudioContext; },
+startSound(doc as unknown as Document, stack, { // a stand-in document -- node has no DOM
+  context: () => { const c = new Ctx(); contexts.push(c); return c as unknown as AudioContext; }, // a stand-in -- node has no Web Audio
   fetcher: files({ '/assets/music/outside.mp3': 9, '/assets/music/shop.mp3': 8, '/assets/ambience/rain.mp3': 3 }, { files: [] }),
   prefs: () => resolve({}, false),
   later: fades.later,
