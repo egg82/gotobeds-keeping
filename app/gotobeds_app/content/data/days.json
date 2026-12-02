@@ -9,7 +9,7 @@
     {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["echo_bryony_gran_tired", "bryony_keep_gran"], "afternoon": [], "night": [], "source": "design"},
     {"after": {"beat": "lettice_dream", "days": 10}, "morning": ["echo_lettice_dream", "lettice_coat", "lettice_coat_held"], "afternoon": [], "night": [], "source": "design"},
     {"day": 30, "morning": ["lettice_son_walks", "josiah_fog_cough"], "afternoon": [], "night": [], "source": "design"},
-    {"day": 31, "morning": ["echo_lettice_coat", "echo_lettice_coat_held", "lettice_passes_gossip", "abner_maud_sleep"], "afternoon": ["nan_back_step_knees", "nan_in_sitting", "echo_bryony_keep_gran"], "night": [], "source": "design"},
+    {"day": 31, "morning": ["echo_lettice_coat", "lettice_coat_burns_late", "echo_lettice_coat_held", "lettice_passes_gossip", "abner_maud_sleep"], "afternoon": ["nan_back_step_knees", "nan_in_sitting", "echo_bryony_keep_gran"], "night": [], "source": "design"},
     {"day": 40, "morning": ["echo_wat_kit_renewal", "echo_josiah_fog_cough", "wat_terms_chestnuts", "wat_terms_spirits", "wat_terms_nothing", "wat_sedge_rings"], "afternoon": ["wilf_eels_dead", "wilf_eels_still", "bryony_basket_left"], "night": [], "source": "design"},
     {"day": 41, "morning": ["echo_lettice_son_walks", "lettice_forget", "lettice_cobb_gossip"], "afternoon": [], "night": [], "source": "design"},
     {"day": 46, "morning": ["bryony_tom_again"], "afternoon": [], "night": [], "source": "design"},

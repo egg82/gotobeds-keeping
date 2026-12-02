@@ -560,7 +560,8 @@ visits (ruling on #270), so the scenes name no visit and read only the ending, a
 Bryony by `bryony_tom_cough` (`bryony_told`) or the second chance eight days before the wedding, `bryony_tom_again`
 (`bryony_told_again`), a new visit because none of her other visits could carry "tells Tom no" (the rest are keepings);
 Lettice by `lettice_dream` (`lettice_confessed`) or, when she has not said it, `lettice_coat_held`, where telling her what
-holds the coat makes her say it (`coat_held`); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
+holds the coat makes her say it (`coat_held`) and the coat burns on the stove at her next beat (`lettice_coat_burns_late`,
+on day 31, so a confession never reaches the ending with the coat unburnt); Wat by `wat_kit_grow` (`kit_grows`) or `wat_kit_renewal`, where Wat is
 told what Kit wants and says he will ask him (`wat_told`); Maud by `abner_maud_dropsy` (`abner_angelica`), the visit
 that opens on her being cross about the gate, or `abner_maud_changing` (`maud_changing`). Then Cobb's April count of forty, Agnes growing in the
 lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the

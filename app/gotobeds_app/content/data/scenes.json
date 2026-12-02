@@ -90,6 +90,7 @@
   {"id": "echo_wat_kit_renewal", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_renewal_no"], "when": {"beat": "wat_kit_renewal", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_dream", "cast": ["lettice"], "lines": ["echo_lettice_unslept", "echo_dream_no"], "when": {"beat": "lettice_dream", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_bryony_keep_gran", "cast": ["nan"], "lines": ["echo_keep_gran_no"], "when": {"beat": "bryony_keep_gran", "is": ["declined"]}, "source": "draft"},
+  {"id": "lettice_coat_burns_late", "cast": ["lettice"], "lines": ["coat_burns_late"], "when": {"beat": "lettice_coat_held", "is": ["coat_held"]}, "source": "design"},
   {"id": "echo_lettice_coat", "cast": [], "lines": ["echo_coat_no"], "when": {"beat": "lettice_coat", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_coat_held", "cast": [], "lines": ["echo_coat_no"], "when": {"beat": "lettice_coat_held", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_wat_sedge_rings", "cast": ["wat"], "lines": ["echo_wat_at_door", "echo_sedge_no"], "when": {"beat": "wat_sedge_rings", "is": ["declined"]}, "source": "draft"},

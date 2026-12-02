@@ -12,6 +12,8 @@ from gotobeds_app.content import check_grimoire
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, World, apply, counter, list_names, yours_written
 from gotobeds_app.engine.endings.fixed import fixed_everything
 from gotobeds_app.services import shipped
+from gotobeds_app.sim import play
+from gotobeds_app.sim.branches.steer import steered
 from gotobeds_app.sim.story.endings import changed_after
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
@@ -166,3 +168,19 @@ def test_the_freeze_lets_this_ending_s_scene_write_the_line_and_nothing_else():
     w, state = shipped_world(), _in()
     assert changed_after(state, replace(state, learned=(*state.learned, ("list_yours", CLEAR))), w) == []
     assert changed_after(state, replace(state, learned=(*state.learned, ("list_wat_easy_end", CLEAR))), w) == ["learned"]
+
+
+def test_a_confession_through_the_held_coat_burns_the_coat_before_the_ending_day():
+    w = shipped_world()
+    scene = next(s for s in w.content.scenes if s.id == "lettice_coat_burns_late")
+    assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held",))
+    assert (("lettice_coat_held", ("coat_held",))) in _fates()["lettice"], "the scene reads the result the fate reads"
+    days = {b: d.day for d in w.content.days.played for beats in d.beats.values() for b in beats}
+    visit = next(v for v in w.content.visits if v.id == "lettice_coat_held")
+    assert days["lettice_coat_burns_late"] > days["lettice_coat_held"] + (visit.due_in_days or 0)
+    assert w.content.endings is not None and days["lettice_coat_burns_late"] < w.content.endings.day
+    played = play(shipped(), 1, "steered", days["lettice_coat_burns_late"] + 1,
+                  using=steered((("lettice_dream", "none"), ("lettice_coat_held", "coat_held"))))
+    results = dict(played.state.results)
+    assert played.failures == () and results["lettice_coat_held"] == "coat_held"
+    assert results["lettice_coat_burns_late"] == "seen"

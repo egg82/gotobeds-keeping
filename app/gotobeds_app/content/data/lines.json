@@ -251,6 +251,7 @@
   {"id": "bryony_church_gate", "speaker": "bryony", "mood": "worried", "source": "draft", "spans": [{"text": "I walk to the church every evening, and "}, {"text": "I can't make my feet turn in at the gate", "points_at": [{"kind": "feature", "id": "bryony_willing"}]}, {"text": "."}]},
   {"id": "echo_bryony_with_the_cake", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in with a cake box she plainly doesn't want to be carrying."},
   {"id": "echo_tom_again_no", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "You wouldn't help me, so I was married on Wednesday. Gran cried through the whole service, and Tom's mam cried louder."},
+  {"id": "coat_burns_late", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice takes Jory's coat down from the rail outside and carries it in. This time it lies on the stove coals and burns, the collar first, and she stays until there is nothing left of it but the buttons."},
   {"id": "bryony_in_from_fair", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in from the fair with a ribbon still tied round her wrist."},
   {"id": "bryony_offers_sundew_way", "speaker": "bryony", "mood": "glad", "source": "bible", "text": "I've never asked the marsh for anything, and Ebba said that mattered. I know Ebba's way to the sundew."},
   {"id": "bryony_eighteen_soon", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I'll be eighteen in ten days. Everyone keeps telling me what a grown woman does."},
