@@ -7,10 +7,10 @@ one, is charged to that command: reading a table and pencilling come before a se
 that closes it. A gap longer than AWAY_SECONDS is the player away from the game and is dropped, counted per save. A
 command with no earlier time (a save's first, or one either side of a row older than the times) is unmeasured, never
 counted as zero. Each kind's mean is printed as the suggested value beside the readout constant that prices it
-(`sim/readout.py`); a kind the readout does not price shows `-`.
+(`sim/readout.py`), which charges each command by the same kinds (`beat_kind`).
 
-A Next carries no payload, so whether it saw a scene or let a visit go is read from the result its replay records; a
-log this checkout's content refuses leaves its later Nexts as `next_unreplayed`."""
+A Next carries no payload, so whether it saw a scene, let a visit go or closed a terms asking is read from its replay;
+a log this checkout's content refuses leaves its later Nexts as `next_unreplayed`, which no constant prices."""
 
 import argparse
 from collections.abc import Sequence
@@ -21,43 +21,17 @@ from gotobeds_app import engine
 from gotobeds_app.db import saves as rows
 from gotobeds_app.db.engine import connect
 from gotobeds_app.services import shipped
-from gotobeds_app.sim.readout import (MINUTES_DIAGNOSIS, MINUTES_LEFT, MINUTES_SCENE, MINUTES_TRADE, MINUTES_WORKING,
-                                      WORKINGS)
+from gotobeds_app.sim.readout import KINDS, MINUTES, beat_kind
 
 AWAY_SECONDS = 900.0
 """A gap between two commands longer than this is time away from the game, not play."""
 
-BEATS = ("serve", "make", "hand_over", *MINUTES_WORKING, "renew", "wait", "scene", "let_go", "trade")
-"""The kinds printed first, in this order; any other command kind follows by its own name."""
-
-CURRENT: dict[str, tuple[str, float]] = {
-    "serve": ("MINUTES_DIAGNOSIS", MINUTES_DIAGNOSIS), "trade": ("MINUTES_TRADE", MINUTES_TRADE),
-    "scene": ("MINUTES_SCENE", MINUTES_SCENE), "let_go": ("MINUTES_LEFT", MINUTES_LEFT),
-    **{k: (f"MINUTES_{k.upper()}", v) for k, v in MINUTES_WORKING.items()}}
-"""The readout constant that prices each kind, and its value now."""
-
-
-def kind_of(command: engine.Command, concluded: Sequence[str]) -> str:
-    """The beat kind of a command, from its type and the results applying it recorded."""
-    match command:
-        case engine.Serve():
-            return "serve"
-        case engine.Make():
-            return "make"
-        case engine.HandOver():
-            return "hand_over"
-        case engine.Wait():
-            return "wait"
-        case engine.Trade():
-            return "trade"
-        case engine.Next():
-            return "scene" if "seen" in concluded else "let_go"
-        case _:
-            return WORKINGS.get(type(command)) or engine.to_wire(command)[0]
+UNREPLAYED = "next_unreplayed"
 
 
 def beat_kinds(seed: int, log: Sequence[rows.TimedCommand], world: engine.World) -> list[str]:
-    """Each command's beat kind, replaying the log from `seed`."""
+    """Each command's kind as the readout prices it, replaying the log from `seed`; once a command is refused, a Next is
+    `UNREPLAYED` and an unknown command its stored kind."""
     state: engine.State | None = engine.new_game(seed, world)
     kinds: list[str] = []
     for c in log:
@@ -73,10 +47,10 @@ def beat_kinds(seed: int, log: Sequence[rows.TimedCommand], world: engine.World)
                 state = engine.apply(before, command, world)
             except engine.Refused:
                 pass
-        if before is None or state is None:
-            kinds.append("next_unreplayed" if isinstance(command, engine.Next) else kind_of(command, ()))
+        if before is not None and state is not None:
+            kinds.append(beat_kind(command, before, state))
         else:
-            kinds.append(kind_of(command, [r for _, r in state.results[len(before.results):]]))
+            kinds.append(UNREPLAYED if isinstance(command, engine.Next) else KINDS[type(command)])
     return kinds
 
 
@@ -127,8 +101,9 @@ def suggest(measured: Sequence[SaveTimes]) -> list[Row]:
     for save in measured:
         for kind, gaps in save.seconds.items():
             pooled.setdefault(kind, []).extend(gaps)
-    order = [*(k for k in BEATS if k in pooled), *sorted(k for k in pooled if k not in BEATS)]
-    return [Row(k, len(pooled[k]), round(sum(pooled[k]) / len(pooled[k]) / 60, 2), CURRENT.get(k)) for k in order]
+    order = [*(k for k in MINUTES if k in pooled), *sorted(k for k in pooled if k not in MINUTES)]
+    return [Row(k, len(pooled[k]), round(sum(pooled[k]) / len(pooled[k]) / 60, 2),
+                (f"MINUTES_{k.upper()}", MINUTES[k]) if k in MINUTES else None) for k in order]
 
 
 def report(measured: Sequence[SaveTimes], away: float = AWAY_SECONDS) -> list[str]:
