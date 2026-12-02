@@ -1,0 +1,95 @@
+// A real-browser check of the counter's phone layout: the portrait's whole face sits inside its frame, and the window
+// is big enough to read a causeway post and a figure on. The page is the built bundle with its API and art stubbed in
+// the browser, so it needs no server and no bought art. Usage: npm run build && node render/phone-counter.mjs
+// Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
+import { readFileSync } from 'node:fs';
+import { deflateSync, crc32 } from 'node:zlib';
+import { chromium } from 'playwright-core';
+
+const WIDTHS = [[360, 780], [390, 844]];
+const MIN_WINDOW = 100; // CSS px a side: the least that shows a post and Ebba's figure at a glance (the old window was 56 and 84)
+const FACE = [46, 48]; // bryony's cut size in art pixels (src/counter/art.ts)
+const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
+state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
+state.opening = null;
+
+function png(w, h) {
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length, 0); body.copy(out, 4); out.writeUInt32BE(crc32(body), body.length + 4);
+    return out;
+  };
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 2;
+  const rows = Buffer.alloc((w * 3 + 1) * h, 0x90);
+  for (let y = 0; y < h; y++) rows[y * (w * 3 + 1)] = 0;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
+const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
+
+async function stub(page) {
+  await page.route('**/*', (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>' });
+    if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
+    if (pathname === '/assets/faces/bryony.png') return route.fulfill({ contentType: 'image/png', body: png(...FACE) });
+    if (pathname in JSON_BODIES) return route.fulfill({ json: JSON_BODIES[pathname] });
+    return route.fulfill({ status: 404, body: '' });
+  });
+}
+
+/** What the page drew: the frame's content box, the face and its image, and the window. */
+function measure() {
+  const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, w: r.width, h: r.height }; };
+  const frame = document.querySelector('.portrait');
+  const style = getComputedStyle(frame);
+  const pad = (side) => parseFloat(style[`padding${side}`]);
+  const f = box(frame);
+  const content = { left: f.left + pad('Left'), top: f.top + pad('Top'), right: f.right - pad('Right'), bottom: f.bottom - pad('Bottom') };
+  const img = document.querySelector('.portrait .face img');
+  return { content, face: box(document.querySelector('.portrait .face')), img: box(img), natural: [img.naturalWidth, img.naturalHeight], win: box(document.querySelector('.win')) };
+}
+
+/** The reasons a measured counter breaks the rule, empty when it keeps it. */
+function violations(m) {
+  const out = [];
+  for (const [name, b] of [['face', m.face], ['image', m.img]]) {
+    if (b.left < m.content.left - 0.5 || b.top < m.content.top - 0.5 || b.right > m.content.right + 0.5 || b.bottom > m.content.bottom + 0.5) out.push(`${name} spills out of the portrait frame`);
+  }
+  if (m.natural[0] === 0) out.push('the face image never loaded');
+  if (Math.min(m.win.w, m.win.h) < MIN_WINDOW) out.push(`window is ${Math.round(m.win.w)}x${Math.round(m.win.h)}, under ${MIN_WINDOW}`);
+  return out;
+}
+
+async function counterAt(browser, [width, height], plant) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await stub(page);
+  await page.goto('http://gb.test/');
+  await page.click('[data-plate="door"]');
+  await page.waitForSelector('.portrait .face img');
+  await page.waitForFunction(() => document.querySelector('.portrait .face img')?.complete);
+  if (plant) { await page.addStyleTag({ content: plant }); await page.waitForTimeout(50); }
+  const got = await page.evaluate(measure);
+  await page.close();
+  return got;
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+let failed = false;
+for (const size of WIDTHS) {
+  const real = violations(await counterAt(browser, size));
+  console.log(`${size[0]} wide: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  if (real.length > 0) failed = true;
+  // The old layout, put back: a face drawn 48 art pixels across in a 32-pixel frame, and the small window.
+  const plants = { 'face wider than its frame': '.portrait .face { width: 144px !important; height: 144px !important; }', 'window too small': '.win { width: 56px !important; height: 56px !important; }' };
+  for (const [name, css] of Object.entries(plants)) {
+    const caught = violations(await counterAt(browser, size, css));
+    console.log(`${size[0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+    if (caught.length === 0) failed = true;
+  }
+}
+await browser.close();
+process.exit(failed ? 1 : 0);

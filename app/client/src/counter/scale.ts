@@ -17,6 +17,8 @@ export interface Scale {
 const SCENE_RATIO = 1.6;
 const ART_PIXELS_ACROSS = { wide: 190, tall: 130 };
 const WIDE_FROM = 700;
+/** The share of a phone's width the window takes (its frame is 14 art pixels across), so a post and the figure read. */
+const PHONE_WINDOW_SHARE = 0.32;
 
 /** Sets the scale's custom properties and layout on a layer. */
 export function applyScale(layer: HTMLElement, scale: Scale): void {
@@ -34,6 +36,6 @@ export function scaleFor(width: number, height: number): Scale {
   const across = wide ? Math.min(width, Math.floor(height * SCENE_RATIO)) : width;
   const u = Math.max(1, Math.floor(across / ART_PIXELS_ACROSS[wide ? 'wide' : 'tall']));
   const su = Math.max(1, Math.floor(u / 3));
-  const wu = wide ? Math.floor(u * 2.5) : u * 2;
+  const wu = wide ? Math.floor(u * 2.5) : Math.max(u * 2, Math.floor((width * PHONE_WINDOW_SHARE) / 14));
   return { u, wu, vk: Math.max(1, Math.ceil((wu * 12) / 128)), su, cu: Math.max(1, Math.round(u * 0.75)), iu: Math.max(2, su), layout: wide ? 'wide' : 'tall' };
 }
