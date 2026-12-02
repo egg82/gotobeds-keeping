@@ -7,11 +7,13 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, CallBack, Choose, Command, Decline, EndSlot, Next, Renew, Reply, Serve, State, Thread, Trade, Visit,
-    WaitFor, World, counter, standing, takes_last_years,
+    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, Slot, State,
+    Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable, memories_at_stake, standing, stopped,
+    takes_last_years,
 )
+from gotobeds_app.minigames import forget
 
-from ..players import Player, working_player
+from ..players import Player, source_for, working_player
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -45,6 +47,26 @@ def _serves(library: Library, visit: Visit, outcome: str | None) -> Iterator[Ser
                 yield Serve(visit.id, condition, r)
 
 
+def _burn_toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
+    """The command that works `visit`'s owed forgetting toward the outcome `aim` names (a case with a wish ends two ways):
+    a make of a recipe not yet made while the winning plan that ends so would burn more herbs than there are memories to
+    pay with, then the burn itself once the night allows it; None when no plan ends so or nothing can be made, which
+    leaves it to the diligent player."""
+    entry = next(o for o in state.ledger if o.visit == visit.id and o.forgets is not None)
+    case = library.forgettings[entry.forgets or ""]
+    plan = next((p for p in forget.winners(case) if case.outcomes[forget.reading(case, p).verdict or ""] == aim), None)
+    if plan is None:
+        return None
+    herbs = len(forget.reading(case, plan).burnt)
+    if len(memories_at_stake(state, herbs)) < herbs:
+        fresh = next((r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)), None)
+        made = None if fresh is None else Make(fresh.id) if any(r.id == fresh.id for r in makeable(state, world)) else source_for(
+            state, world, {fresh.makes}, set())
+        return made or (EndSlot() if state.slot is Slot.NIGHT else None)
+    work = next((w for w in forget_work(state, world) if w.visit == visit.id and w.refused is None), None)
+    return None if work is None else Burn(visit.id, plan.light or "", plan.wet, plan.cut)
+
+
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
     if aim.startswith(PREFIX):
@@ -56,6 +78,8 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     if visit.kind == "trade":
         return (Trade(visit.id) if aim == "traded" and state.hours_left >= TRADE_HOURS else Next()) if at_counter else None
     if visit.kind == "ask":
+        if any(o.visit == visit.id and o.forgets is not None for o in state.ledger):
+            return _burn_toward(state, library, world, visit, aim)
         if not at_counter or any(o.visit == visit.id for o in state.ledger):
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome

@@ -221,10 +221,10 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
     recipe = next((r for r in makeable(state, world) if r.makes in lacking), None) if lacking else None
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
-    return Make(recipe.id) if recipe is not None else _source_for(state, world, lacking, needed)
+    return Make(recipe.id) if recipe is not None else source_for(state, world, lacking, needed)
 
 
-def _source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
+def source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
     """A sourcing `source` would accept now that brings an input of a recipe making a remedy in `lacking`, or an
     ingredient in `needed` (one an owed calling back's bottle uses up)."""
     wanted = needed | {x for m in lacking if m is not None and (r := recipe_for(world, m)) is not None for x, _ in r.inputs}

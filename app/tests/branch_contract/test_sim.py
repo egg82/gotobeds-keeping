@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, aims, memory_supply, unaffordable, ENDING_UNSTEERED, FIGURE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.violation import NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -160,6 +160,28 @@ def test_a_close_run_serves_each_earlier_visit_for_the_most_trust_and_a_wary_one
     assert trust_aims(world, gate, "close", 7) == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"))
     assert trust_aims(world, gate, "wary", 7) == (("bryony_gran_tired", "owed"), ("bryony_tom_cough", "none"))
     assert trust_aims(world, gate, "even", 3) == (("bryony_gran_tired", "none"),)
+
+
+def test_the_chain_of_aims_goes_up_every_beat_a_when_names_not_only_the_first():
+    world = library().world()
+    chain = dict(aims(world, "wilf_forget", "declined"))
+    assert chain["wilf_forget"] == "declined" and chain["lettice_forget"] == "brother_burnt"
+    assert chain["agnes_walks_home"] == "seen" and chain["bryony_keep_gran"] == "none"
+    called = dict(aims(world, "hob_forget", "declined"))
+    assert called["hob_moss"] == "moss_called" and called["lettice_forget"] == "brother_burnt" and called["wat_teaches_calling"] == "wat_teaches"
+
+
+def test_a_steered_run_pays_a_forgettings_memories_only_in_recipes_a_sourcing_supplies():
+    lib = library()
+    world = lib.world()
+    def cond(beat: str, state: str) -> When:
+        return next(c for s in world.content.scenes if s.id == beat and s.when for c in s.when.conditions if state in c.states)
+    assert [memory_supply(world, d) for d in (80, 176, 188, 246)] == [2, 2, 3, 3]
+    found = {(b, s, d): unaffordable(lib, world, cond(b, s), s, d) for b, s, d in (
+        ("wilf_forgot_kept", "wilf_eel_kept", 89), ("wilf_forgot_lost", "wilf_eel_lost", 89),
+        ("tom_forgot_kept", "tom_summer_kept", 215), ("tom_forgot_lost", "tom_summer_lost", 215),
+        ("hob_forgot_kept", "hob_pup_kept", 276), ("hob_forgot_lost", "hob_pup_lost", 276))}
+    assert [k[1] for k, v in found.items() if v] == ["wilf_eel_lost", "tom_summer_lost", "hob_pup_lost"]
 
 
 def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():
