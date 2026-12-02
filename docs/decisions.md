@@ -494,7 +494,7 @@ The year after Martinmas exists only to reach the nine nights' dates (design rul
 `ending_reached`), and every listing of work, making, sourcing, staying up or sitting offers nothing, so no preview
 offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
-`when` names that ending come; the riders (Ebba at the back step, the Assessor, her post's report) do not.
+`when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
