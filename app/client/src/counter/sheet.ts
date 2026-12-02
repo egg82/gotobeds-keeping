@@ -12,6 +12,7 @@ import { drawWaits } from './time/wait-panel';
 import { loadOptions } from './time/waits';
 
 export class CalendarSheet implements PageState {
+  trace() { return { screen: 'calendar' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;

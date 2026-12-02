@@ -11,6 +11,7 @@ import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Script } from './guide/engine';
 import { complete, EMPTY_PLAN, pencil, pickCondition, pickRemedy, readingOf, type Plan } from './reading';
+import { traceStep } from '../telemetry';
 
 /** What the counter needs to carry on after the work: the server's answer to the commit (played or stale), or null when
  * the player left without committing. */
@@ -27,6 +28,7 @@ export interface Work {
 }
 
 export class DiagnosisState implements PageState {
+  trace() { return { screen: 'diagnosis', case: this.work.table.id }; }
   readonly covers = true;
   hearing(): Partial<Hearing> {
     return { place: 'shop' };
@@ -90,6 +92,7 @@ export class DiagnosisState implements PageState {
     if (action.kind === 'mark') this.plan = pencil(this.plan, action.feature, action.mark);
     else if (action.kind === 'condition') this.plan = pickCondition(this.plan, action.id);
     else this.plan = pickRemedy(this.plan, action.id);
+    traceStep(control, false);
     this.draw(control.dataset['key'] ?? '');
   }
 

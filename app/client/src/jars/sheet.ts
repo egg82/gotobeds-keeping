@@ -11,6 +11,7 @@ import type { PageState, StateStack } from '../shell/stack';
 import { drawShelf } from './draw';
 
 export class JarSheet implements PageState {
+  trace() { return { screen: 'jars' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;

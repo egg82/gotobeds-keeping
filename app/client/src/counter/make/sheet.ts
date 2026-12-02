@@ -27,6 +27,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLEle
 }
 
 export class MakeSheet implements PageState {
+  trace() { return { screen: 'make' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

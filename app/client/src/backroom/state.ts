@@ -34,6 +34,7 @@ export interface Links {
 }
 
 export class BackRoomState implements PageState {
+  trace() { return { screen: 'back_room' }; }
   readonly covers = true;
   hearing(): Partial<Hearing> {
     return { place: 'back' };

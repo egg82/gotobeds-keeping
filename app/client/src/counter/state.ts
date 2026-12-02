@@ -29,6 +29,7 @@ import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
 
 export class CounterState implements PageState {
+  trace() { return { screen: 'counter' }; }
   readonly covers = true;
   hearing(): Partial<Hearing> {
     return { place: 'shop', weather: this.counter?.day.weather ?? null };

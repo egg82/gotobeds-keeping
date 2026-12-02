@@ -4,6 +4,7 @@ import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { statusOf } from '../words';
 import { control, type Ui } from './control';
+import { traceRules } from '../../telemetry';
 
 function pips(doc: Document, total: number, at: number): HTMLElement {
   const row = el(doc, 'span', 'pips');
@@ -35,7 +36,7 @@ function walkBox(doc: Document, ui: Ui, back: () => void): HTMLElement {
 
 function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const rules = ui.table.charms.map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
-  return el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules));
+  return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
 }
 
 export function guideBox(doc: Document, ui: Ui, walking: boolean, back: () => void): HTMLElement {

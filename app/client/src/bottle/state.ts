@@ -9,6 +9,7 @@ import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { readingOf, type Plan } from './reading';
+import { traceStep } from '../telemetry';
 
 export type { Done } from '../backroom/working';
 
@@ -36,6 +37,7 @@ export interface Work {
 }
 
 export class BottleState extends WorkingState {
+  trace() { return { screen: 'bottle', case: this.work.table.id }; }
   private plan: Plan = [];
 
   constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
@@ -83,6 +85,7 @@ export class BottleState extends WorkingState {
         this.plan = [];
         break;
     }
+    traceStep(control, action.kind === 'undo' || action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
   }
 }
