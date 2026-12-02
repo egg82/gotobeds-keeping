@@ -97,7 +97,8 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
     dawn = at_dawn(state, world, day)
     if not any(d.day == day for d in world.content.days.played):
         return dawn + here
-    return dawn + here + riders(state, world, day) + riding(world, day)
+    rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
+    return dawn + here + riders(state, world, day) + rides
 
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
