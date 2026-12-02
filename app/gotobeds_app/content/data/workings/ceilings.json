@@ -36,9 +36,6 @@
     "threading": [
       {"case": "kit_keeping", "pieces": 4},
       {"case": "gran_keeping", "pieces": 4},
-      {"case": "ferry_keeping", "pieces": 5},
-      {"case": "alms_keeping", "pieces": 5},
-      {"case": "girl_keeping", "pieces": 5},
       {"case": "cottage_keeping", "pieces": 4},
       {"case": "bryony_keeping", "pieces": 5}
     ],
