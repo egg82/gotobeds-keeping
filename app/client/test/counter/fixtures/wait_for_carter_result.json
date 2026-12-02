@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 192,
+  "save_id": 58,
   "commands": 5,
   "day": 2,
   "month": 2,
@@ -529,12 +529,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Wilf picks up his pail and goes off into the fog, ",
+     "text": "Wilf picks up his pail and goes off into the fog. ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "letting the door bang shut behind him",
+     "text": "The door bangs shut behind him",
      "points_at": [],
      "cue": "door"
     },

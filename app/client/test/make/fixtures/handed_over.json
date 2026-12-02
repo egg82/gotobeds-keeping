@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 196,
+  "save_id": 62,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -361,7 +361,7 @@
    "mood": "sheepish",
    "spans": [
     {
-     "text": "Ta. And don't tell Gran I've not been sleeping. Here, have this sundew for it. It only grows out past the second post.",
+     "text": "Ta. And don't tell Gran I've not been sleeping. Here, have this sundew in return. It only grows out past the second post.",
      "points_at": [],
      "cue": null
     }
@@ -382,7 +382,7 @@
      "cue": null
     },
     {
-     "text": "and the bell over the door rings behind her",
+     "text": "and the door shuts behind her",
      "points_at": [],
      "cue": "door"
     },

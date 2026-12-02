@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 31,
+  "save_id": 74,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -572,7 +572,7 @@
      "cue": null
     },
     {
-     "text": "the bell jangles over the door",
+     "text": "the door swings shut",
      "points_at": [],
      "cue": "door"
     },
