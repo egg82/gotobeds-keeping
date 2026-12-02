@@ -24,17 +24,17 @@ def test_every_recipe_in_the_players_hand_is_handed_over_by_some_visit_and_there
 
 
 def test_the_spring_case_earns_the_name_by_the_first_visit_that_follows_it() -> None:
-    run = play(library(), 1, "diligent", 33)
+    run = play(library(), 1, "diligent", 33, checked=False)
     assert run.failures == ()
     assert dict(run.state.results)[SPRING] == "josiah_syrup" and run.state.earned_name is True
 
 
 def test_a_run_that_misses_the_spring_case_has_no_name_until_maud_has_her_angelica() -> None:
-    before = play(library(), 1, "diligent", 184, using=_missing_josiah)
+    before = play(library(), 1, "diligent", 184, using=_missing_josiah, checked=False)
     assert before.failures == () and before.state.earned_name is False and dict(before.state.results)[SPRING] == "none"
 
 
 def test_the_second_route_earns_it_after_august() -> None:
-    after = play(library(), 1, "diligent", 190, using=_missing_josiah)
+    after = play(library(), 1, "diligent", 190, using=_missing_josiah, checked=False)
     assert after.failures == () and dict(after.state.results)["abner_maud_dropsy"] == "abner_angelica"
     assert after.state.earned_name is True

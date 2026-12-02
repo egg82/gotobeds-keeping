@@ -1,6 +1,9 @@
 """The ledger of open commissions in the state: who and by when, with dates the way the calendar gives them."""
 import json
 
+from gotobeds_app import engine
+from tests.api.seeded import seed
+from tests.api.test_make_http import Save
 from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
@@ -58,8 +61,10 @@ def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_
 def test_a_commission_past_its_due_day_leaves_the_ledger_and_cannot_be_served(make_client: Maker):
     play = start(make_client)
     play.send("next")
-    while play.state().json()["day"] < 14:
-        play.send("end_slot")
+    save = Save.of(play.client, play.save_id)
+    save.log = play.log
+    seed(save, lambda s: engine.EndSlot() if s.day < 14 else None)
+    play.log = save.log
     assert play.state().json()["ledger"] == []
     late = play.send("serve", SERVE)
     assert (late.status_code, late.json()) == (422, {"error": "not_here"})

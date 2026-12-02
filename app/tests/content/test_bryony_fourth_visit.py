@@ -5,7 +5,7 @@ asks for the cottage kept through the funeral, which ties her, and lets it go th
 Ebba's way to the sundew while she is close and never asked, or asks to be kept at seventeen while close and asked:
 her own keeping, due before her birthday ten days off, which she asks herself (rulings on #91 and #96), paid on her
 terms, its ring hung a year from the night it is threaded, and answered when she next comes in, on day 120.
-Each run plays the shipped content with the steered simulator player, every invariant checked on the way."""
+Each run plays the shipped content with the steered simulator player; the invariants of such a run are the sweep's."""
 import random
 from dataclasses import replace
 from functools import cache
@@ -30,7 +30,7 @@ BEST = (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_
 
 @cache
 def run(aims: tuple[Aim, ...]) -> Run:
-    return play(LIB, 1, "steered", FAIR + 1, using=steered(aims))
+    return play(LIB, 1, "steered", FAIR + 1, using=steered(aims), checked=False)
 
 
 def test_gran_asks_for_her_own_keeping_undone_and_it_comes_off_the_wall() -> None:
@@ -105,7 +105,7 @@ LATER = ("echo_bryony_asks_seventeen", "bryony_eighteen_anyway", "bryony_sevente
 @cache
 def seventeen(aim: str) -> Run:
     aims: tuple[Aim, ...] = (*CLOSE_AND_ASKED, ("bryony_asks_seventeen", aim))
-    return play(LIB, 1, "steered", DAYS["bryony_seventeen_sundew"] + 1, using=steered(aims))
+    return play(LIB, 1, "steered", DAYS["bryony_seventeen_sundew"] + 1, using=steered(aims), checked=False)
 
 
 def test_the_fair_asks_before_her_birthday_and_the_calendar_never_lists_it() -> None:
