@@ -35,8 +35,8 @@ def test_a_ring_without_holders_is_refused(holders: Any) -> None:
     assert error.value.where.startswith("rings[0]")
 
 
-def test_lets_go_beside_night_work_is_refused_and_beside_a_hand_over_parses() -> None:
-    for extra in ({"works": "rg", "asker": "ann"}, {"releases": "x"}, {"calls": "x"}, {"forgets": "x"}):
+def test_lets_go_beside_night_work_is_refused_and_beside_a_hand_over_or_a_forgetting_parses() -> None:
+    for extra in ({"works": "rg", "asker": "ann"}, {"releases": "x"}, {"calls": "x"}):
         d = with_ring(lets_go="rg")
         entry(d, "visits", "ann_visit")["on_outcome"]["o_tonic"] |= extra
         with pytest.raises(ContentFormatError) as error:
@@ -45,6 +45,9 @@ def test_lets_go_beside_night_work_is_refused_and_beside_a_hand_over_parses() ->
     visits = content(with_ring(lets_go="rg", hands_over="tonic")).visits
     reply = next(v for v in visits if v.id == "ann_visit").on_outcome["o_tonic"]
     assert (reply.hands_over, reply.lets_go) == ("tonic", "rg")
+    d = with_ring(lets_go="rg", forgets="x")
+    forgetting = next(v for v in content(d).visits if v.id == "ann_visit").on_outcome["o_tonic"]
+    assert (forgetting.forgets, forgetting.lets_go) == ("x", "rg")
 
 
 def test_holders_and_lets_go_must_resolve() -> None:

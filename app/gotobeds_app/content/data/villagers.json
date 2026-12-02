@@ -11,5 +11,6 @@
   {"id": "ivy", "name": "Ivy Pask", "role": "regular", "portrait": "ivy", "source": "bible"},
   {"id": "amos", "name": "Amos Rook", "role": "regular", "portrait": "amos", "source": "bible"},
   {"id": "agnes", "name": "Agnes Teale", "role": "regular", "portrait": "agnes", "source": "bible"},
-  {"id": "ebba", "name": "Ebba", "role": "keeper", "source": "draft"}
+  {"id": "ebba", "name": "Ebba", "role": "keeper", "source": "draft"},
+  {"id": "tom", "name": "Tom Reeder", "role": "regular", "source": "draft"}
 ]
