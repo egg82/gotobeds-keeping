@@ -4,6 +4,7 @@
 // and the page never draws one itself.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
+import { partsSay, priceEl } from '../counter/figure';
 import { actionButton, decision, region } from '../actions/vocabulary';
 import type { RenewFacts, RingFacts } from './facts';
 
@@ -18,8 +19,8 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
 
 /** The frame's "Renew" with what it costs; it renews the ring while the rules allow, and pulses refused otherwise. */
 function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
-  const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, el(doc, 'span', 'price', renew.price));
-  button.setAttribute('aria-label', `Renew ${renew.title}: ${renew.price}. ${renew.due}.`);
+  const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
+  button.setAttribute('aria-label', `Renew ${renew.title}: ${partsSay(renew.price)}. ${renew.due}.`);
   return [button];
 }
 

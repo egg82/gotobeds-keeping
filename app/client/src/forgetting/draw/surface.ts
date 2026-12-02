@@ -4,6 +4,7 @@
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
+import { partsEl, priceEl } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
@@ -31,7 +32,7 @@ function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () =
   const step = ui.hand.step;
   if (!ui.hand.guided || step === null) return rulesBox(doc, ui);
   const steps = ui.table.guide;
-  const price = step.act === 'commit' ? [el(doc, 'p', 'reason price', `${priceOf(ui.hand.reading.burnt.length, work.blanks)}.`)] : [];
+  const price = step.act === 'commit' ? [el(doc, 'p', 'reason price', ...partsEl(doc, priceOf(ui.hand.reading.burnt.length, work.blanks)))] : [];
   const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', step.do), el(doc, 'p', 'reason', step.why), ...price,
     pips(doc, steps.length, steps.indexOf(step)));
   box.setAttribute('role', 'status');
@@ -50,8 +51,8 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const light = commitControl('light_bundle', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
-  const price = el(doc, 'span', 'price', el(doc, 'span', '', work.price),
-    el(doc, 'span', 'memories', priceOf(ui.hand.reading.burnt.length, work.blanks)));
+  const price = el(doc, 'span', 'price', priceEl(doc, work.price, ''),
+    priceEl(doc, priceOf(ui.hand.reading.burnt.length, work.blanks), 'memories'));
   return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [again]), price, light));
 }
 

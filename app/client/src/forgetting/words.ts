@@ -3,6 +3,7 @@
 // picked by a field (a herb's `kind`, the plan, the reading's `status`, the case's `burn`, `spare` and `wish`), never by
 // matching text.
 import type { ForgettingView } from '../api';
+import { figure, plural, type Part } from '../counter/figure';
 import type { Plan, Reading } from './reading';
 
 function memoryOf(table: ForgettingView, id: string): string {
@@ -59,9 +60,10 @@ export function statusOf(table: ForgettingView, reading: Reading): string {
 
 /** What lighting the pencilled plan costs: a memory of your own per herb burnt, naming the labels that go blank, the
  * first of `blanks` (the listing's, the order the server spends them). */
-export function priceOf(burnt: number, blanks: string[]): string {
-  if (burnt === 0) return 'Costs a memory of your own for each herb that burns';
-  if (burnt > blanks.length) return `Costs ${burnt} memories, and you have only ${blanks.length} to give`;
+export function priceOf(burnt: number, blanks: string[]): Part[] {
+  if (burnt === 0) return ['A memory of your own goes for each herb that burns'];
+  const cost = figure(`−${plural(burnt, 'memory', 'memories')}`, `Costs ${plural(burnt, 'memory', 'memories')}`);
+  if (burnt > blanks.length) return [cost, figure(String(blanks.length), `You have only ${blanks.length} to give`, 'Have')];
   const names = listed(blanks.slice(0, burnt));
-  return burnt === 1 ? `Costs a memory: the label on ${names} goes blank` : `Costs ${burnt} memories: the labels on ${names} go blank`;
+  return [cost, burnt === 1 ? `The label on ${names} goes blank` : `The labels on ${names} go blank`];
 }

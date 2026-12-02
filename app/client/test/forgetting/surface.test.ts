@@ -9,6 +9,8 @@ import { after, allows, currentStep, isTarget, type Hand } from '../../src/forge
 import { readingOf, type Plan } from '../../src/forgetting/reading';
 import { captionOf, goalOf, priceOf, statusOf } from '../../src/forgetting/words';
 import { drawSurface } from '../../src/forgetting/draw/surface';
+import { figure } from '../../src/counter/figure';
+import { said, shown } from '../figures';
 import { FakeDocument, asDoc, asFake, closingOf, type FakeElement } from '../dom';
 import tableJson from './fixtures/first.json';
 import nightJson from './fixtures/forget_night.json';
@@ -28,7 +30,7 @@ function hand(plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).forgettings;
 assert.deepEqual(slip, {
   kind: 'forget', visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: 'By Wednesday 4 February',
-  price: 'Takes the night · costs at least 1 memory', blanks: ['Tea'], short: '', workable: true,
+  price: ['Takes the night', figure('1 memory', 'Costs at least 1 memory', 'At least')], blanks: ['Tea'], short: '', workable: true,
 });
 assert.deepEqual(backRoomFrom(forgotten.state).forgettings, [], 'burnt: the slip leaves the table');
 assert.equal(forgotten.state.costs.memories_spent, 1);
@@ -64,10 +66,11 @@ assert.equal(goalOf(table), 'Forget the door. Keep the son.');
 assert.equal(statusOf(table, uncut), 'The son would burn.');
 assert.equal(statusOf(table, readingOf(table, ready.plan)), 'Lighting this forgets the door.');
 assert.equal(statusOf(table, readingOf(table, { ...NONE, light: 'wed' })), "It won't catch: moss and a wetted herb never burn.");
-assert.equal(priceOf(1, ['Tea']), 'Costs a memory: the label on Tea goes blank');
-assert.equal(priceOf(2, ['Tea', 'Salve', 'Broth']), 'Costs 2 memories: the labels on Tea and Salve go blank');
-assert.equal(priceOf(3, ['Tea']), 'Costs 3 memories, and you have only 1 to give');
-assert.equal(priceOf(0, ['Tea']), 'Costs a memory of your own for each herb that burns');
+assert.equal(shown(priceOf(1, ['Tea'])), '−1 memory · The label on Tea goes blank');
+assert.equal(shown(priceOf(2, ['Tea', 'Salve', 'Broth'])), '−2 memories · The labels on Tea and Salve go blank');
+assert.equal(shown(priceOf(3, ['Tea'])), '−3 memories · Have 1');
+assert.equal(said(priceOf(3, ['Tea'])), 'Costs 3 memories. You have only 1 to give');
+assert.equal(shown(priceOf(0, ['Tea'])), 'A memory of your own goes for each herb that burns');
 
 // The drawing: herbs never sit on one another, and a myrtle's thread is one-way from the herb it catches from.
 const places = table.herbs.map((h) => [h.x, h.y].join());
@@ -80,7 +83,7 @@ assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
 
 // Burnt, the First ends on its one line and the one control back to the room.
 {
-  const job = { visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: '', price: '', blanks: [] };
+  const job = { visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: '', price: [], blanks: [] };
   const burnt = { ...hand({ light: 'door', wet: null, cut: 'door_son' }, true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table, hand: burnt, act: () => undefined }, job, true,

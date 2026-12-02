@@ -12,7 +12,7 @@ import kitJson from './fixtures/kit_keeping.json';
 stubObserver();
 const table = kitJson as ThreadingView;
 const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat',
-  due: 'Friday', price: 'Takes the night' };
+  due: 'Friday', price: ['Takes the night'] };
 
 /** The same case with no guide: a keeping after the First plays unguided. */
 const unguided: ThreadingView = { ...table, guide: [] };

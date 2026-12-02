@@ -3,7 +3,8 @@
 // there is a save to draw from: the same room, with no facts.
 import { sprite, type Kind } from './art';
 import { el } from './dom';
-import { FIRST_SLOT_LABEL, hoursText, type Counter } from './facts';
+import { FIRST_SLOT_LABEL, hoursFigure, type Counter } from './facts';
+import { figureEl } from './figure';
 import { makeGuide, type MakeGuide } from './make/guide';
 import { blankRow } from './make/labels';
 import { drawStock } from './make/stock';
@@ -48,7 +49,8 @@ export function plaque(doc: Document, counter: Counter | null): HTMLElement {
   box.append(el(doc, 'b', 'when', when));
   if (day.feast !== null) box.append(el(doc, 'span', 'feast', day.feast));
   if (day.moon !== null) box.append(el(doc, 'span', 'moon', day.moon));
-  box.append(el(doc, 'span', 'hours', `${slot.label} · ${hoursText(slot)}`));
+  const left = hoursFigure(slot);
+  box.append(el(doc, 'span', 'hours', ...(left === null ? [`${slot.label} · Closed`] : [`${slot.label} · `, figureEl(doc, left)])));
   const chalked = nextChalkText(counter.assessor);
   const water = counter.chalk === null ? null : waterText(counter.chalk, chalked);
   if (water !== null) box.append(el(doc, 'span', 'water', water));

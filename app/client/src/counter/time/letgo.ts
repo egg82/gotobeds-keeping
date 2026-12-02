@@ -3,6 +3,7 @@
 // states what the preview says and works nothing out.
 import type { AheadView, EndSlotPreviewView } from '../../api';
 import { dayText } from '../facts';
+import { figure, plural, type Part } from '../figure';
 
 function names(beat: AheadView): string {
   return beat.who.map((p) => p.name).join(' and ');
@@ -17,12 +18,12 @@ function aheadLine(beat: AheadView): string {
   return beat.kind === 'trade' ? `${names(beat)} leaves without trading.` : `${names(beat)} leaves.`;
 }
 
-export function letGoLines(preview: EndSlotPreviewView): string[] {
-  const lines = preview.ahead.map(aheadLine);
+export function letGoLines(preview: EndSlotPreviewView): Part[] {
+  const lines: Part[] = preview.ahead.map(aheadLine);
   if (lines.length === 0) lines.push('No one is at the counter.');
   lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
-  if (hours > 0) lines.push(`${hours} ${hours === 1 ? 'hour goes' : 'hours go'} unspent.`);
+  if (hours > 0) lines.push(figure(`${hours} h unspent`, `${plural(hours, 'hour')} ${hours === 1 ? 'goes' : 'go'} unspent`));
   if (preview.next_slot === 'morning') lines.push('The day ends and the next begins.');
   return lines;
 }

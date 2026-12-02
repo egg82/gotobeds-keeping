@@ -24,7 +24,7 @@ function hand(plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).releases;
 assert.deepEqual(slip, {
   kind: 'release', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
-  price: "Takes the night · You'll sleep through tomorrow morning", later: 'Reg comes back in the afternoon.', workable: true,
+  price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.', workable: true,
 });
 assert.deepEqual(backRoomFrom(released.state).releases, [], 'released: the slip leaves the table');
 assert.equal(released.state.costs.mornings_slept, 1);

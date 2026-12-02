@@ -8,6 +8,7 @@ import { allows, currentStep, isTarget, type Hand } from '../../src/bottle/guide
 import { readingOf, type Plan } from '../../src/bottle/reading';
 import { captionOf, comesOf, goalOf, statusOf } from '../../src/bottle/words';
 import { drawSurface } from '../../src/bottle/draw/surface';
+import { figure } from '../../src/counter/figure';
 import { FakeDocument, asDoc, asFake, closingOf, type FakeElement } from '../dom';
 import firstJson from './fixtures/first.json';
 import letticeJson from './fixtures/lettice.json';
@@ -28,7 +29,8 @@ function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).callings;
 assert.deepEqual(slip, {
   kind: 'call', visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: 'By Wednesday 4 February',
-  price: 'Takes 6 hours · costs 3 years · After this, 3 years spent.', years: 'Sealing it costs 3 years.', held: {}, workable: true,
+  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years'), figure('0 → 3', 'Years spent: 0, then 3', 'Years spent')],
+  years: figure('−3 years', 'Sealing it costs 3 years', 'Sealing'), held: {}, workable: true,
 });
 assert.deepEqual(backRoomFrom(called.state).callings, [], 'called: the slip leaves the table');
 assert.equal(called.state.costs.years_spent, 3);
@@ -73,7 +75,7 @@ assert.equal(statusOf(r), 'Not what the calling asks for yet.');
 
 // Sealed, the First ends on its one line and the one control back to the room.
 {
-  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: '', years: '', held: {} };
+  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: [], years: figure('−3 years', 'Sealing it costs 3 years', 'Sealing'), held: {} };
   const sealed = { ...hand(first, ['water', 'honey'], true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table: first, hand: sealed, held: {}, act: () => undefined }, job, true,

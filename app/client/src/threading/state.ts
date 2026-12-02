@@ -2,6 +2,7 @@
 // "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and read live; only tying off goes
 // to the server, as the `thread` command, and what it costs is shown beside the control before it is tapped.
 import type { ThreadingView } from '../api';
+import type { Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import { uiOf, type Ui } from './draw/control';
@@ -21,7 +22,7 @@ export interface Job {
   who: string;
   due: string;
   /** What tying off costs, from the API's night work: shown before the commit, and exactly what it takes. */
-  price: string;
+  price: Part[];
 }
 
 export interface Work {

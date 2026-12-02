@@ -3,6 +3,7 @@
 // "The back room": the same room as the counter, graded darker.
 import type { LineView } from '../api';
 import { el } from '../counter/dom';
+import { figureEl, priceEl } from '../counter/figure';
 import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
 import { candle, endButton, introducedButton, plaque, shelfBar, shelfButton, winSlot } from '../counter/scene';
@@ -35,8 +36,8 @@ export interface RoomActions {
 const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'end_slot'];
 
 function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
-  const years = el(doc, 'p', 'years', room.years);
-  years.setAttribute('aria-label', `The workings so far: ${room.years}`);
+  const years = el(doc, 'p', 'years', figureEl(doc, room.years));
+  years.setAttribute('aria-label', `The workings so far: ${room.years.say}`);
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(winSlot(doc, counter), plaque(doc, counter), years,
     drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, counter, room.stayUp, actions));
@@ -47,7 +48,7 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
 function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, actions: RoomActions): HTMLElement {
   const note = !('kind' in work) ? '' : work.kind === 'release' ? work.later : work.kind === 'forget' ? work.short : '';
   const later = note !== '' ? [el(doc, 'span', 'k', note)] : [];
-  const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), el(doc, 'span', 'price', work.price), ...later];
+  const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price), ...later];
   const fill = { name: work.title, visit: work.visit };
   if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);
   const slip = actionButton(doc, 'open_work', fill, 'obj case-slot diagnosis-slot work-slip', (b) => actions.openWork(work, b), ...parts);
@@ -63,7 +64,7 @@ function choices(doc: Document, counter: Counter, stay: StayUpFacts | null, acti
   const step = stepOn(intros, ON_BACK);
   if (step !== null) row.append(stepBox(doc, step, actions.introduce));
   if (stay === null) return row;
-  const parts = [el(doc, 'span', 'price', stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
+  const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
   const tap = viaIntro(intros, 'stay_up', stay.workable ? (b) => actions.stayUp(b) : null, actions.introduce);
   row.append(mark(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', tap, ...parts), intros, 'stay_up'));
   return row;

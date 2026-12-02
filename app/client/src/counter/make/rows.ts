@@ -1,7 +1,8 @@
 // What the mortar sheet says of each recipe the API lists as makeable now: what it makes, what it uses, its hours, and
 // the command that makes it. The page lists what it is given and works nothing out.
 import type { RecipeView, StockView } from '../../api';
-import { takesText } from '../facts';
+import { takesFigure } from '../facts';
+import type { Figure } from '../figure';
 
 export interface Use {
   name: string;
@@ -13,7 +14,7 @@ export interface Use {
 export interface Row {
   makes: string;
   uses: Use[];
-  cost: string;
+  cost: Figure;
   /** Whose hand the recipe is in: Ebba's slanted violet, or the shopkeeper's own upright ink. */
   author: 'ebba' | 'you';
   /** Its memory is spent: the card shows a blank label, and making it again relearns it at the hours shown. */
@@ -39,7 +40,7 @@ export function rowOf(recipe: RecipeView): Row {
       icon: input.ingredient.icon,
       text: input.count === 1 ? input.ingredient.name : `${input.ingredient.name} ×${input.count}`,
     })),
-    cost: takesText(recipe.hours),
+    cost: takesFigure(recipe.hours),
     author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },

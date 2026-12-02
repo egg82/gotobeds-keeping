@@ -3,6 +3,7 @@
 // the `burn` command, and what it costs (a memory per herb burnt, each label named) is shown beside the control first.
 import './forgetting.css';
 import type { ForgettingView } from '../api';
+import type { Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
@@ -21,7 +22,7 @@ export interface Job {
   who: string;
   due: string;
   /** "Takes the night", and whether it sticks the water mark, from the API's forget work. */
-  price: string;
+  price: Part[];
   /** The remedies whose labels go blank, in the order memories are spent (the API's `blanks`). */
   blanks: string[];
 }

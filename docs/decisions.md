@@ -2319,6 +2319,18 @@ what they would already know.
 - **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
   them for years.
 
+## A quantity, or a change in one, is a figure, never a sentence
+
+The full-sentence rule above is for story lines and narration. A quantity (stock, hours, years, memories) or a change in
+one is a figure: a number, an arrow ("0 → 1") or a unit ("2 h", "−3 years"), with at most one short label ("Stock",
+"Owed", "Takes") and never a sentence. It is drawn from the same view field the sentence used (`figure.ts`).
+
+- **Named states stay names.** Trust bands, seasons and moon phases are not numbers, and showing a band as one would
+  expose a hidden stat. A warning about an ending, a consequence ("You'll sleep through tomorrow morning") and a date stay
+  words.
+- **Every figure is said in words too.** `figureEl` gives each a role and an `aria-label` ("Stock: 0, then 1"), so a
+  screen reader still hears a sentence; a test fails a figure drawn without one.
+
 ## Paper has one elevation
 
 Every raised paper surface (the slip, notes, the case slot, sheets, leaves, recipes, pins, the front page's notes, tags and

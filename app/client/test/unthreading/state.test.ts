@@ -11,7 +11,7 @@ import firstJson from './fixtures/first.json';
 stubObserver();
 const table = firstJson as UnthreadingView;
 const job: Job = { visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'Wednesday',
-  price: "Takes the night · You'll sleep through tomorrow morning", later: 'Reg comes back in the afternoon.' };
+  price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.' };
 
 function open(at: Job, ...replies: { status: number; body?: unknown }[]) {
   const doc = new FakeDocument();

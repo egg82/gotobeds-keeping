@@ -8,6 +8,7 @@ import './make.css';
 import type { PageState, StateStack } from '../../shell/stack';
 import { sprite } from '../art';
 import { el } from '../dom';
+import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
@@ -49,7 +50,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLEle
     make.disabled = false;
   };
   const who = asks ? [forWhom(doc, row, lit !== null, picked)] : [];
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, el(doc, 'b', 'cost', row.cost), make);
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, figureEl(doc, row.cost, 'cost'), make);
 }
 
 export class MakeSheet implements PageState {

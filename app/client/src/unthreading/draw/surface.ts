@@ -5,6 +5,7 @@
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
+import { priceEl } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
@@ -52,7 +53,7 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Undo');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const commit = commitControl('unthread', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
-  const price = el(doc, 'span', 'price', el(doc, 'span', '', work.price), ...(work.later === '' ? [] : [el(doc, 'span', 'later', work.later)]));
+  const price = el(doc, 'span', 'price', priceEl(doc, work.price, ''), ...(work.later === '' ? [] : [el(doc, 'span', 'later', work.later)]));
   return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [undo, again]), price, commit));
 }
 

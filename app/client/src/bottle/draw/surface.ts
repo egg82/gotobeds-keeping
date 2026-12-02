@@ -4,6 +4,7 @@
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
+import { figureEl, priceEl } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
@@ -30,7 +31,7 @@ function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () =
   const step = ui.hand.step;
   if (!ui.hand.guided || step === null) return rulesBox(doc, ui);
   const steps = ui.table.guide;
-  const price = step.act === 'seal' ? [el(doc, 'p', 'reason price', work.years)] : [];
+  const price = step.act === 'seal' ? [el(doc, 'p', 'reason price', figureEl(doc, work.years))] : [];
   const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', step.do), el(doc, 'p', 'reason', step.why), ...price,
     pips(doc, steps.length, steps.indexOf(step)));
   box.setAttribute('role', 'status');
@@ -50,7 +51,7 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Take out the top layer');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const seal = commitControl('seal', (label) => control(doc, ui, { kind: 'seal' }, 'seal', 'commit', label));
-  return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [undo, again]), el(doc, 'span', 'price', work.price), seal));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [undo, again]), priceEl(doc, work.price), seal));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
