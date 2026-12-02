@@ -366,7 +366,38 @@
     ],
     "ebba": []
    },
-   "entries": []
+   "entries": [
+    {
+     "id": "list_counted",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "I've pinned Ebba's list at the front of her notes. She left five lines under \"if nobody minded\", and I write a name there when someone stops holding on too hard. I can count four people in Mardle who were holding on that hard: Bryony, Wat, Abner and Lettice. I can't think who the fifth line is for.",
+     "written": {
+      "day": 25,
+      "month": 2,
+      "day_of_month": 26,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waxing_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": null,
+     "closed_by": null,
+     "record": null
+    }
+   ]
   },
   {
    "villager": {
@@ -763,7 +794,7 @@
    "written": 2,
    "total": 5,
    "reach": {
-    "status": "closed",
+    "status": "open",
     "who": null,
     "by": null
    }

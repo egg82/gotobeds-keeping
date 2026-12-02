@@ -5,6 +5,7 @@ Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4
 `keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.
 The working that brings the years spent to `YEARS_LIMIT` is done that night, and the shopkeeper walks into the marsh at
 the next dawn (`walk_day`), the ending fixed then (`endings/pick.py`). Its preview says so first: `takes_last_years`.
+Every other one's preview says how close it leaves the walk: `years_after_next` and `room_after_next`.
 
 Sleep: each releasing costs the next morning (`back_room/release.py`); `State.slept` lists those mornings and
 `mornings_slept` counts them, the measure an ending reads. A stay-up (`back_room/stay_up.py`) is paid the same way.
@@ -127,6 +128,23 @@ def takes_last_years(state: State) -> bool:
     """The next keeping, renewal or calling back brings the years spent to `YEARS_LIMIT`: at dawn the shopkeeper walks
     into the marsh."""
     return years_spent(state) < YEARS_LIMIT <= years_spent(state) + keeping_price(state)
+
+
+def years_after_next(state: State) -> int:
+    """The years spent once the next keeping, renewal or calling back is paid."""
+    return years_spent(pay_keeping(state))
+
+
+def room_after_next(state: State) -> int | None:
+    """How many more keepings, renewals or callings back, at the prices that follow, still leave the years spent under
+    `YEARS_LIMIT` once the next one is paid: the one after those takes the last years. None when the next one does."""
+    state = pay_keeping(state)
+    if years_spent(state) >= YEARS_LIMIT:
+        return None
+    room = 0
+    while not takes_last_years(state):
+        state, room = pay_keeping(state), room + 1
+    return room
 
 
 def pay_calling_back(state: State) -> State:
