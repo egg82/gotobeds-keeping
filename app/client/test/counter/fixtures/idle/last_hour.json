@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 49,
+  "save_id": 8,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -371,7 +371,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_borrowed_jar",
+   "id": "idle_buttons",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -380,7 +380,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A neighbour brings back a jar she borrowed, washed out, with a sprig of mint inside by way of thanks.",
+     "text": "You sort the tray of loose buttons by size. Seven of them are the same horn button, off one coat.",
      "points_at": [],
      "cue": null
     }

@@ -2591,6 +2591,16 @@
                 "type": "null"
               }
             ]
+          },
+          "owing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OwingView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2609,7 +2619,8 @@
           "sealed_until",
           "declinable",
           "deferrable",
-          "blank_list"
+          "blank_list",
+          "owing"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -4256,6 +4267,34 @@
         ],
         "title": "OwedView",
         "description": "A commission on the ledger that handing a remedy over would leave short."
+      },
+      "OwingView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          },
+          "handable": {
+            "type": "boolean",
+            "title": "Handable"
+          },
+          "leavable": {
+            "type": "boolean",
+            "title": "Leavable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "remedy",
+          "handable",
+          "leavable"
+        ],
+        "title": "OwingView",
+        "description": "What the shop owes someone at the counter, and whether it may be handed over now."
       },
       "PageView": {
         "properties": {

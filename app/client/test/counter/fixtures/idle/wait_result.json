@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 48,
+  "save_id": 7,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -345,7 +345,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_buttons",
+   "id": "idle_winter_boys",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -354,7 +354,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You sort the tray of loose buttons by size. Seven of them are the same horn button, off one coat.",
+     "text": "Boys go along the street knocking for anything going. They skip your door, then come back for it.",
      "points_at": [],
      "cue": null
     }

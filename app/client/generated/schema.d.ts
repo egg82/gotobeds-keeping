@@ -827,6 +827,7 @@ export interface components {
             /** Deferrable */
             deferrable: boolean;
             blank_list: components["schemas"]["BlankListView"] | null;
+            owing: components["schemas"]["OwingView"] | null;
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1348,6 +1349,19 @@ export interface components {
             villager: components["schemas"]["PersonView"];
             /** Left After */
             left_after: number;
+        };
+        /**
+         * OwingView
+         * @description What the shop owes someone at the counter, and whether it may be handed over now.
+         */
+        OwingView: {
+            /** Visit */
+            visit: string;
+            remedy: components["schemas"]["CounterRemedyView"];
+            /** Handable */
+            handable: boolean;
+            /** Leavable */
+            leavable: boolean;
         };
         /**
          * PageView

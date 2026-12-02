@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs, idleSpec, lookOffer } from '../../src/counter/talk/choices';
+import { choiceSpecs, goOnSpec, idleSpec, lookOffer } from '../../src/counter/talk/choices';
 import { talkFor } from '../../src/counter/talk/talk';
+import backMade from './fixtures/owing/made.json';
+import backUnmade from './fixtures/owing/unmade.json';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
 import idleWait from './fixtures/idle/wait_result.json';
@@ -57,7 +59,25 @@ assert.equal(day2.visit?.who[0]?.id, 'josiah');
 assert.deepEqual(choiceSpecs(day2.visit!)[0]?.command.payload, { visit: 'josiah_cart' });
 
 const scene = counterFrom(walkScene as StateView);
-assert.deepEqual(labels(choiceSpecs(scene.visit!)), ['Continue']);
+assert.deepEqual(labels(choiceSpecs(scene.visit!)), [], 'a scene with no decision offers none: it ends on the slip\'s Go on');
+assert.deepEqual(goOnSpec(scene.visit)?.command, { kind: 'next', payload: {} });
+assert.equal(goOnSpec(bryony.visit!), null, 'a beat with a decision has no Go on');
+
+// Bryony back for the tea: what she is owed is the decision, named from the API's remedy; the same scene before the tea
+// is made says so. Real captured states.
+const made = counterFrom(backMade as StateView);
+assert.deepEqual(labels(choiceSpecs(made.visit!)), ['Hand over the sleep tea'], 'day one is the guided hand-over: it is the only choice, lit');
+assert.deepEqual(choiceSpecs(made.visit!)[0]?.command, { kind: 'hand_over', payload: { visit: 'bryony_gran_tired' } });
+assert.equal(choiceSpecs(made.visit!)[0]?.primary, true);
+assert.equal(choiceSpecs(made.visit!)[0]?.lit, true);
+assert.equal(goOnSpec(made.visit), null, 'a scene that waits on a decision has no Go on');
+const unguided = { ...made.visit!, owing: { ...made.visit!.owing!, leavable: true } };
+assert.deepEqual(labels(choiceSpecs(unguided)), ['Hand over the sleep tea', 'Let Bryony go without it'], 'later hand-overs can be left');
+assert.equal(choiceSpecs(unguided)[1]?.quiet, true);
+assert.equal(choiceSpecs(unguided)[0]?.lit, undefined);
+const unmade = counterFrom(backUnmade as StateView);
+assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
+assert.equal(goOnSpec(unmade.visit), null);
 
 // The ledger note's day: weekday, date and month, no year and no countdown.
 assert.equal(wilf.ledger.length, 1);

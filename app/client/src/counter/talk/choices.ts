@@ -1,6 +1,6 @@
 // What the player may do about the beat at the counter, once its lines are read, by the beat's kind (a field): take or
-// let go a trade, open a diagnosis's case first and then keep it for later, take one of an ask's picks, carry on from a scene, or, once night work is
-// promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
+// let go a trade, open a diagnosis's case first and then keep it for later, take one of an ask's picks, hand over what a
+// scene's visitor is owed or say it is not ready, or, once night work is promised, ask one of the patron's terms for it. An offer the API marks `declinable` can also be turned down. A trade shows its hours before the button that spends them,
 // and its take is offered only when the API says the trade is `takeable` now. A refusal that does come back shakes the
 // control and says nothing.
 import type { BlankListView, CounterView, HoldingView, IdleView, TermView } from '../../api';
@@ -17,8 +17,8 @@ export type Payload = Record<string, string | number>;
 export type Send = (kind: string, payload: Payload, control: HTMLElement) => void;
 
 /** One choice: what it says, and what it does. `quiet` marks a way of letting go, drawn beneath the choices that take the
- * work up. */
-export type Spec = { label: string; command: { kind: string; payload: Payload }; quiet?: true };
+ * work up; `primary` the choice that does, drawn across the row, and `lit` while it is the only live action. */
+export type Spec = { label: string; command: { kind: string; payload: Payload }; quiet?: true; primary?: true; lit?: true };
 
 /** The choices for the beat at the counter, by its kind, apart from a diagnosis's first, opening its case (`lookSpec`). A
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
@@ -26,6 +26,7 @@ export type Spec = { label: string; command: { kind: string; payload: Payload };
  * declinable offer adds turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
+  if (visit.kind === 'scene') return owingSpecs(visit);
   if (visit.terms != null) {
     return visit.terms.map((t) => ({ label: t.name, command: { kind: 'terms', payload: { visit: visit.beat, term: t.term } } }));
   }
@@ -40,7 +41,28 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     return [...(picks.length > 0 ? picks : [next('Let them go')]), ...decline];
   }
   if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...next('Keep it for later'), quiet: true as const }] : []), ...decline];
-  return [next('Continue'), ...decline];
+  return decline;
+}
+
+const lower = (name: string): string => name.charAt(0).toLowerCase() + name.slice(1);
+
+/** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
+ * go without it (not offered on the guided First); or, when it is not made, saying so. A scene with nothing owed has no
+ * decision: it ends on the slip's "Go on" (`goOnSpec`). */
+function owingSpecs(visit: CounterView): Spec[] {
+  const { owing } = visit;
+  if (owing == null) return [];
+  const name = lower(owing.remedy.name);
+  const first = visit.who[0]?.name.split(' ')[0] ?? 'them';
+  if (!owing.handable) return [{ label: `Say the ${name} is not ready`, command: { kind: 'next', payload: {} } }];
+  const hand: Spec = { label: `Hand over the ${name}`, command: { kind: 'hand_over', payload: { visit: owing.visit } }, primary: true,
+    ...(owing.leavable ? {} : { lit: true as const }) };
+  return owing.leavable ? [hand, { label: `Let ${first} go without it`, command: { kind: 'next', payload: {} }, quiet: true }] : [hand];
+}
+
+/** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */
+export function goOnSpec(visit: CounterView | null): Spec | null {
+  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit).length === 0 ? { label: 'Go on', command: { kind: 'next', payload: {} } } : null;
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
@@ -50,7 +72,8 @@ export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) =
 }
 
 function drawChoice(doc: Document, spec: Spec, send: Send): HTMLButtonElement {
-  const b = el(doc, 'button', spec.quiet === true ? 'obj choice quiet' : 'obj choice', spec.label);
+  const b = el(doc, 'button', ['obj choice', ...(spec.quiet === true ? ['quiet'] : []), ...(spec.primary === true ? ['primary'] : []),
+    ...(spec.lit === true ? ['target'] : [])].join(' '), spec.label);
   b.type = 'button';
   b.addEventListener('click', () => send(spec.command.kind, spec.command.payload, b));
   return b;

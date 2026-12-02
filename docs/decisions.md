@@ -1224,6 +1224,14 @@ a guided First the counter offers only "Look into it", lit, and the API says so 
 keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
 the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
 
+Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
+way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
+"Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
+advance button shows. Every option says what it does: when a visitor is owed a remedy, the API's `owing` names it, and
+the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
+not made yet, "Say the sleep tea is not ready". The wall note's "Hand over" stays a second way in. On the guided
+First's hand-over only the hand-over is offered (`leavable` false).
+
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
 could still be turned down, so it always comes once it has been. A line in it refers back to the refusal. The content
