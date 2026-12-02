@@ -43,6 +43,9 @@ decides flavour only" and "Time is spent, never raced"). Callers import from `go
   step, `marsh/figure.py`; `WaitPreview.passing` too). `apply` of `EndSlot` commits the state it previews (`end_slot.run_end_slot`).
 - `waitable(state, world) -> tuple[Waitable, ...]` lists every feast, then every event, as `Waitable(id, name, kind,
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
+- `Introduce(intro)` marks an introduction step done and `IntroduceShop(on)` turns the save's switch; neither spends
+  time or gates another command. `introduction_step(state, world)` is the step now and `greyed(state, world)` the bar's
+  controls still to introduce (`counter/introduce.py`).
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire` raise it.
 - `replay(seed, commands, calendar, start=None) -> State`: `new_game` (or `start`, the state the log's earlier commands gave) then `apply` of each, in order; `Refused` if any is refused. `state_to_wire(state)` is a state as JSON-shaped data, a save's snapshot, and `state_from_wire` reads it back exactly (`state.py`).
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a

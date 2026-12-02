@@ -253,7 +253,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_stove",
+  "id": "idle_winter_teal",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -262,7 +262,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "You darn a stocking by the stove. Whenever the wind gets under the door, the flame lies flat.",
+    "text": "A fowler walks by with a string of teal over his shoulder. He holds them up to your window as if you had asked.",
     "points_at": [],
     "cue": null
    }
@@ -398,7 +398,7 @@
    {
     "id": "end",
     "points_at": "end_slot",
-    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be let go."
+    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
    }
   ]
  }

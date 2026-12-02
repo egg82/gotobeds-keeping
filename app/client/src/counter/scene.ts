@@ -199,9 +199,11 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
 
 export function drawCounter(doc: Document, counter: Counter | null, reading: Reading, actions: Actions): HTMLElement {
   const parts = drawParts(doc, counter, reading, actions);
-  const guide = makeGuide(counter, atEnd(reading.talk, reading.index));
+  const read = atEnd(reading.talk, reading.index);
+  const guide = makeGuide(counter, read);
+  // An introduction's step lights its control only once its line is up, after the last line is read.
+  const lit = counter === null || (read && reading.page === null) ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
-  room.append(topBand(doc, counter, parts, actions), surface(doc, counter, parts, actions, guide),
-    shelf(doc, counter, actions, guide !== null));
+  room.append(topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide), shelf(doc, lit, actions, guide !== null));
   return room;
 }

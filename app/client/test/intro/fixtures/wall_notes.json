@@ -361,7 +361,7 @@
   "step": {
    "id": "wall_notes",
    "points_at": "wall",
-   "line": "Each note on the wall is someone waiting on the shop: what they are owed, and by when."
+   "line": "The notes on the wall say what the shop owes and what it needs, and by when."
   },
   "greyed": [
    {
@@ -387,7 +387,7 @@
    {
     "id": "end",
     "points_at": "end_slot",
-    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be let go."
+    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
    }
   ]
  }

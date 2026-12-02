@@ -499,7 +499,7 @@
    {
     "id": "end",
     "points_at": "end_slot",
-    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be let go."
+    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
    }
   ]
  }

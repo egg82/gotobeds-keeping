@@ -429,7 +429,7 @@
   "step": {
    "id": "waits",
    "points_at": "wait_offer",
-   "line": "The work on the wall is waiting for a delivery. You can wait for it here: the days in between go by, and you see first what falls due."
+   "line": "A note on the wall is waiting for a delivery. You can wait for it here, and the days in between go by. You see what falls due before you decide."
   },
   "greyed": [
    {
@@ -445,7 +445,7 @@
    {
     "id": "end",
     "points_at": "end_slot",
-    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be let go."
+    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
    }
   ]
  }

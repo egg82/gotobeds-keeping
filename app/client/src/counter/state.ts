@@ -247,11 +247,12 @@ export class CounterState implements PageState {
     return makeGuide(this.shown(), atEnd(reading.talk, reading.index));
   }
 
-  /** The next line. Reaching the last one may start a guided First, which lights the room, so that redraws it whole. */
+  /** The next line. Reaching the last one may start a guided First or show an introduction's step, which light the room,
+   * so those redraw it whole. */
   private advance(): void {
     this.index = Math.min(this.index + 1, this.talk().items.length - 1);
     const layer = this.layer;
-    if (this.guide() === null || layer === undefined) {
+    if ((this.guide() === null && this.counter?.introductions.step == null) || layer === undefined) {
       this.redrawVisitor();
       return;
     }
