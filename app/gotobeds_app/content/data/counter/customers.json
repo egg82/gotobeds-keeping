@@ -1,5 +1,6 @@
 {
   "source": "design",
+  "taught": "keeping",
   "pool": [
     {"visit": "hob_hands_chapped", "seasons": ["winter", "thaw"], "source": "draft"},
     {"visit": "hob_cough_chesty", "source": "draft"},

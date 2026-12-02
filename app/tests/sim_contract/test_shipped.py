@@ -72,14 +72,14 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
     assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.customers > 0  # and the ordinary customers who came
-    assert run.readout.releasings == 6  # Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all; this seed lets the almswoman's ring lapse
+    assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (5, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
     told = _playing(3, "diligent", "bryony_asked")
     assert told.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
+    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 5  # Gran's, all three of Mother Sedge's renewed (this seed's chart answer keeps the almswoman), and Bryony's at the May fair
 
 
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():

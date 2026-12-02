@@ -1,12 +1,13 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, two on day two,
 after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from a shared
-family. Letting one go leaves no record at all; serving one records its outcome and nothing else: no ledger, no trust,
-no stock."""
+family; mornings rise to three once the keeping has first been done. Letting one go leaves no record at all; serving one
+records its outcome and nothing else: no ledger, no trust, no stock, and no promise kept for the shop's colouring."""
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Make, Next, Serve, Slot, apply, counter, is_customer, new_game, replay, slot_beats
+from gotobeds_app.engine import (Make, Next, Serve, Slot, apply, counter, is_customer, new_game, promises_kept, replay,
+                                 slot_beats)
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
 
@@ -18,10 +19,32 @@ DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sl
 
 
 def test_every_played_day_before_the_endings_writes_its_morning_count_and_no_afternoon_has_any() -> None:
-    written = {d.day: dict(d.customers) for d in LIB.content.days.played}
-    assert (written[1], written[2], written[10], written[15]) == ({Slot.MORNING: 1}, {Slot.MORNING: 2}, {Slot.MORNING: 2},
-                                                                  {Slot.MORNING: 3})
-    assert all(Slot.AFTERNOON not in w for w in written.values())
+    written = {d.day: (dict(d.customers), dict(d.customers_taught)) for d in LIB.content.days.played}
+    assert written[1] == ({Slot.MORNING: 1}, {}) and written[15] == ({Slot.MORNING: 2}, {Slot.MORNING: 3})
+    assert all(Slot.AFTERNOON not in c and Slot.AFTERNOON not in t for c, t in written.values())
+    assert POOL is not None and POOL.taught == "keeping", "the rise waits on the second working, the keeping"
+
+
+def test_mornings_rise_to_three_only_after_the_night_the_keeping_was_first_done() -> None:
+    day = replace(new_game(1, WORLD), day=15)
+    untaught = [b for b in slot_beats(day, WORLD, 15, Slot.MORNING) if is_customer(WORLD, b)]
+    kept = replace(day, workings=((10, "keeping"),))
+    taught = [b for b in slot_beats(kept, WORLD, 15, Slot.MORNING) if is_customer(WORLD, b)]
+    released = replace(day, workings=((10, "releasing"),))
+    assert (len(untaught), len(taught)) == (2, 3)
+    assert len([b for b in slot_beats(released, WORLD, 15, Slot.MORNING) if is_customer(WORLD, b)]) == 2, "only the keeping"
+    late = replace(day, workings=((15, "keeping"),))
+    assert len([b for b in slot_beats(late, WORLD, 15, Slot.MORNING) if is_customer(WORLD, b)]) == 2, "a night after the morning"
+
+
+def test_a_customer_served_is_no_promise_kept_for_the_shops_colouring() -> None:
+    state = new_game(1, WORLD)
+    for command in DAY_ONE:
+        state = apply(state, command, WORLD)
+    visit = WORLD.content.visit_by_id[counter(state, WORLD) or ""]
+    answer = winners(LIB.cases[visit.case or ""])[0]
+    served = apply(state, Serve(visit.id, answer.condition, answer.remedy), WORLD)
+    assert promises_kept(served, WORLD) == promises_kept(state, WORLD) and len(served.results) == len(state.results) + 1
 
 
 @pytest.mark.parametrize("seed", [1, 2, 3, 4])

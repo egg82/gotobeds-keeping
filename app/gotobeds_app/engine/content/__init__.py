@@ -139,7 +139,8 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                (default false; true marks a day that closes an arc, whose skip ends on its line),
                "skip_line"?: line id (the shop's line the days skipped after this day end on),
                "customers"?: {"morning"?: int >= 1, "afternoon"?: int >= 1} (how many ordinary customers come in
-               that slot, drawn from the `customers` pool), "source"}
+               that slot, drawn from the `customers` pool), "customers_taught"?: as `customers` (the counts once the
+               pool's `taught` working has first been done on an earlier night), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}

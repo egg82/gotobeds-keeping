@@ -214,8 +214,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
   two has two, after Josiah's cart; later mornings have two, and three once the keeping (the second working) is taught;
-  afternoons have none. A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a
-  day: the check refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
+  afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
+  working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,
+  never on a day number, since a player who turns Wat down learns the keeping later, or never (design ruling on #428).
+  A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a day: the check
+  refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
   hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
   hour band.
 - **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
@@ -233,12 +236,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes, and the pool grows from that
   readout.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
-  result a later beat or the replay contract reads; one served records its outcome like any diagnosis, so it counts
-  toward the promises kept at the counter that colour the shop's last morning, and its villager's page records the
-  case once.
-- **Nothing is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
-  draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot,
-  and no command records a draw.
+  result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
+  villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
+  toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
+  (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
+- **No draw is kept on the state.** The streams' counts at any slot follow from the calendar, the content and the night
+  the keeping was first done, which is never undone, so the draw is a pure function of the seed and that night
+  (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 
 - **Rejected:** a new villager role for the customers, so that they use the shared exits. The ruling names the named
   regulars first, and a role belongs to the villager, so Hob cannot be a regular in his own visits and a customer in
@@ -771,7 +775,9 @@ forgetting burns several memories at once. At most `LIGHT_MOST` payments in all 
 is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
 on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
 coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
-some or many customers on the last morning. Every threshold is a placeholder the simulator reads out.
+some or many customers on the last morning. The front room's ordinary customers are not among them, since a walk-in
+served on the spot was never promised anything; they count toward the diagnosis ramp and the recipe floor only
+(design ruling on #428). Every threshold is a placeholder the simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
 (`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
