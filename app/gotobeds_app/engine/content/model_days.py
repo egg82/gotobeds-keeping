@@ -8,7 +8,8 @@ from ..day import Slot
 from .model_when import When
 
 
-SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label")
+SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label",
+               "keep_label")
 """What a scene may write on the save as it is seen (`endings/after.py`, `scene_step`)."""
 
 
@@ -52,6 +53,8 @@ class Scene:
     step: str | None = None
     """What seeing the scene writes on the save beyond its result, one of `SCENE_STEPS`; only a scene keyed on an ending
     has one."""
+    label: str | None = None
+    """The words on the label a `keep_label` step keeps (given with that step and no other)."""
     leaves: str | None = None
     """The line showing the cast go, said as the scene leaves the counter; None when nobody leaves (a scene with no
     cast, or one whose villager stays on into the next beat)."""

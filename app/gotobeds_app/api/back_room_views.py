@@ -109,7 +109,8 @@ class KeptLabelView(BaseModel):
     """The label the shopkeeper kept back when the blank labels were written in (State.kept_label)."""
 
     name: str | None
-    """The name on it, in the shopkeeper's own hand: the keeper's (Ebba's); None for a label they can't place."""
+    """The words on it, in the shopkeeper's own hand: the keeper's name (Ebba's) or a scene's `label`; None for a label
+    they can't place."""
 
 
 class CostsView(BaseModel):
@@ -211,4 +212,7 @@ def _kept(state: engine.State, world: engine.World) -> KeptLabelView | None:
     if state.kept_label is None:
         return None
     keeper = next((v.name for v in world.content.villagers if v.role == "keeper"), None)
+    scene = next((s for s in world.content.scenes if s.id == state.kept_label), None)
+    if scene is not None:
+        return KeptLabelView(name=scene.label)
     return KeptLabelView(name=keeper if state.kept_label == "her_name" else None)
