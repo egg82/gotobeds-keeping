@@ -9,7 +9,7 @@ import pytest
 
 from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
-from tests.ending_contract.shipped_walk import result_sets, results_of, shipped_world, walk
+from tests.ending_contract.shipped_walk import overriding, result_sets, results_of, shipped_world, standing_in, walk
 
 ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR = 284, 417, 419, 421, 423, 429
 """Thursday 12 November; Thursday 25 March, Lady Day; Saturday 27, Monday 29 and Wednesday 31 March; Tuesday 6 April,
@@ -24,7 +24,7 @@ def _in(colouring: str = "years", results: tuple[tuple[str, str], ...] = (),
     """The walked save with Spread thin fixed on it, coloured so."""
     state = walk()
     return replace(state, ending=Reached("spread_thin", "spread_thin", colouring),
-                   results=(*state.results, *results), learned=(*state.learned, *learned), asked=(*state.asked, *asked))
+                   results=overriding(state, results), learned=(*state.learned, *learned), asked=(*state.asked, *asked))
 
 
 def _seen(state: State, until: int = CLEAR) -> list[tuple[int, Slot, str]]:
@@ -144,12 +144,12 @@ def _maud(r: dict[str, str]) -> str:
         return "spread_maud_changing"
     if r["abner_maud_water"] == "abner_let_go":
         return "spread_maud_water"
-    return "spread_maud_grey" if r["abner_maud_years"] == "maud_grey_hair" else "spread_maud_same"
+    return "spread_maud_grey" if standing_in(r, "abner_maud_years") == "maud_grey_hair" else "spread_maud_same"
 
 
 def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
     _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water"],
-              result_sets("abner_maud_years", "abner_maud_changing", "abner_maud_water"), _maud)
+              result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
 
 
 def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_result():

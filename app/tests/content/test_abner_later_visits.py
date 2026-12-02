@@ -1,14 +1,22 @@
 """Abner's later visits as shipped (story bible, "Abner Thew", visits 2 to 4 and his offer): Maud's ring is one object
 across four visits, each releasing letting it out "like a hem" from where the last left it; a visit missed earlier makes
 the next night cost more hours, never makes it unsolvable; the dropsy comes back once her years are freed; and the last
-visit lets her keep changing or, if he was failed, sends her back to the water."""
+visit lets her keep changing or, if he was failed, sends her back to the water. A release missed at the third visit is
+offered again on day 215 (design ruling on #286), a visit that stands in for the first once it has a result."""
 from collections.abc import Mapping
+from dataclasses import replace
 from functools import cache
 
 from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
 from gotobeds_app.content.unthreadings import hanging
-from gotobeds_app.engine import EndSlot, Hung, Next, Serve, State, Unthread, World, apply, counter, new_game, release_work
+from gotobeds_app.content.offers.second_chance import check_second_chances
+from gotobeds_app.engine import (
+    SLOT_HOURS, Choose, EndSlot, Hung, Next, Serve, Slot, State, Unthread, World, apply, counter, holds, new_game,
+    release_work, when_of,
+)
+from gotobeds_app.engine.endings.fixed import fixed_everything
+from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.sim import play
 
@@ -99,3 +107,56 @@ def test_a_trusted_shop_has_his_offer_and_treats_her_dropsy_at_the_counter() -> 
     results = dict(run.state.results)
     assert (results["abner_maud_dropsy"], results["abner_offer"]) == ("abner_angelica", "seen")
     assert "ebba_route" in dict(run.state.learned) and dict(run.state.tried)["angelica_draught"] == 185
+
+
+
+
+FIRST, AGAIN = "abner_maud_years", "abner_years_again"
+WORLD = lib().world()
+
+
+def morning(day: int, **fields: object) -> State:
+    return replace(State(seed=1, day=day, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0), **fields)
+
+
+def beats_at_counter(state: State) -> list[str]:
+    out: list[str] = []
+    while (beat := counter(state, WORLD)) is not None:
+        out.append(beat)
+        state = apply(state, Next(), WORLD)
+    return out
+
+
+def test_it_comes_on_the_offer_day_only_after_a_release_missed_and_not_one_taken_or_turned_down() -> None:
+    for result, comes in (("none", True), ("abner_maud_tonic", True), ("abner_chamomile", True),
+                          ("maud_grey_hair", False), ("declined", False)):
+        assert (AGAIN in beats_at_counter(morning(215, results=((FIRST, result),)))) == comes, result
+
+
+def test_taking_it_frees_her_years_late_and_the_last_visit_is_the_whole_release_not_the_water() -> None:
+    state = apply(morning(215, results=((FIRST, "none"),)), Choose(AGAIN, "abner_years_again"), WORLD)
+    assert [o.releases for o in state.ledger] == ["maud_years"] and stands(state, WORLD, FIRST) == "owed"
+    state = replace(state, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], beat=0)
+    [work] = [w for w in release_work(state, WORLD) if w.refused is None]
+    case = hanging(lib().unthreadings[work.release].case, work.off, work.settled)
+    state = apply(state, Unthread(work.visit, unthread.winners(case)[0]), WORLD)
+    assert stands(state, WORLD, FIRST) == "maud_grey_hair" and dict(state.results)[FIRST] == "none"
+    assert holds(state, WORLD, when_of(WORLD, "abner_maud_changing"))
+    assert not holds(state, WORLD, when_of(WORLD, "abner_maud_water"))
+
+
+def test_left_it_stands_as_left_and_she_goes_back_to_the_water() -> None:
+    state = morning(276, results=((FIRST, "none"), (AGAIN, "left")))
+    assert stands(state, WORLD, FIRST) == "left" and holds(state, WORLD, when_of(WORLD, "abner_maud_water"))
+    assert not holds(state, WORLD, when_of(WORLD, "abner_maud_changing"))
+
+
+def test_it_meets_her_real_problem_for_everyone_else_where_the_missed_first_did_not() -> None:
+    assert not fixed_everything(morning(300, results=((FIRST, "none"),)), WORLD)
+    assert not fixed_everything(morning(300, results=((FIRST, "none"), (AGAIN, "left"))), WORLD)
+    assert fixed_everything(morning(300, results=((FIRST, "none"), (AGAIN, "maud_grey_hair"))), WORLD)
+
+
+def test_the_shipped_second_chance_is_placed_after_the_first_and_passes_its_checks() -> None:
+    days = {b: d.day for d in lib().content.days.played for beats in d.beats.values() for b in beats}
+    assert check_second_chances(lib().content) == () and days[FIRST] < days[AGAIN] == days["abner_offer"]

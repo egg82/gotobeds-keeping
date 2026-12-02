@@ -2,9 +2,10 @@
 else is all right"): no keeping, calling back or forgetting was ever worked, and every patron's visit that came with a
 real problem to fix concluded meeting it. A patron's visit is one by a patron, or one a real-problem reply credits to a
 patron (Gran's releasing is Bryony's). A visit that never came, because the `when` it waits on never held, asks
-nothing; one let go, lapsed or turned down did not meet it."""
+nothing; one let go, lapsed or turned down did not meet it, unless a second offer of it (`Visit.second_chance_of`) did."""
 
 from ..content import Visit
+from ..passing.stood import stands
 from ..state import State
 from ..world import World
 
@@ -34,14 +35,13 @@ def fixed_everything(state: State, world: World) -> bool:
     if any(kind in NOT_REMEDIES for _, kind in state.workings):
         return False
     patrons = frozenset(v.id for v in world.content.villagers if v.role == "patron")
-    results = dict(state.results)
     pinned = {o.visit for o in state.ledger}
     for visit in world.content.visits:
         if not _real_problem_of_patron(visit, patrons):
             continue
         if visit.id in pinned:
             return False
-        result = results.get(visit.id)
-        if result is not None and met_by(world, visit, result) != "real_problem":
+        result = stands(state, world, visit.id)
+        if result != "unmet" and met_by(world, visit, result) != "real_problem":
             return False
     return True

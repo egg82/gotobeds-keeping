@@ -1153,6 +1153,14 @@ teaching skips both: Hob is a regular and loses nothing. A declined late offer i
 The simulator's branch check steers the second offer from a first one left and names the `unmet` state not checked, since no
 steered run is short of Wat's trust on day 150 and close on day 246; a seeded test covers it (`test_wat_later_visits.py`).
 
+Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
+`second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
+does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
+has a result `stands` reads Abner 3 as it, so Maud's last visit, her fates and Everyone else is all right (which asks
+that every real problem was met) read the make-up; left or turned down, her years stand `left` or `declined` and she goes
+back to the water. The simulator's branch runs steer a second chance `left` so a first missed stands missed. The
+floor's held line for Abner 3 under Everyone else is gone.
+
 - **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
   settling.
 
