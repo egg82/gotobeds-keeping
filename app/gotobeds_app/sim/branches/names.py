@@ -1,8 +1,8 @@
 """Every name on Ebba's list can be written (`engine/standing/blank_list.py`): for each grimoire entry about a patron's
 line whose `learned` is a `when` on one beat, and for each state it names, a run steered to play that beat into that
 state (and up the chain of `when`s it waits on, as `check.py` does) plays on to the morning after the beat's night, and
-the entry must be written by then (the steered player does owed work on the first night it can), with every invariant
-held on the way. An entry whose `learned` is anything else is named in `NOT_CHECKED`. The shopkeeper's own line is not a
+the entry must be written by then (the steered player does owed work on the first night it can, and, as the branch
+runs do, leaves a working that would walk it into the marsh), with every invariant held on the way. An entry whose `learned` is anything else is named in `NOT_CHECKED`. The shopkeeper's own line is not a
 patron's: an ending's scene writes it and no run is steered to an ending, so its test reads it from a direct state
 (`tests/ending_contract/test_all_right.py`)."""
 
@@ -59,6 +59,6 @@ def check_names(library: Library, only: frozenset[str] | None = None) -> tuple[N
             continue
         for state in learned.states:
             run = play(library, SEED, f"name:{e.id}:{state}", day + SETTLE_DAYS,
-                       using=steered(aims(world, learned.beat, state)))
+                       using=steered(aims(world, learned.beat, state), walks=False))
             out.append(Named(e.id, state, run, any(x == e.id for x, _ in run.state.learned)))
     return tuple(out)

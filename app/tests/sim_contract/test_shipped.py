@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Reached, World, keepings_paid, new_game, when_of
+from gotobeds_app.engine import Reached, World, keepings_paid, new_game, walk_day, when_of
 from gotobeds_app.sim.branches.check import ASSESSOR_UNSTEERED, ENDING_UNSTEERED, FIGURE_UNSTEERED, RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -34,7 +34,8 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
     run = play(library(), seed, player, per_pr_day(library()))
     assert run.failures == ()
     assert run.state.day >= per_pr_day(library())
-    days = [d for d in library().content.days.played if d.day <= run.state.day]
+    walked = walk_day(run.state)  # after the walk into the marsh nothing comes again
+    days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
     assert run.readout.total() and run.readout.minutes > 0
