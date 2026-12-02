@@ -4,6 +4,7 @@ import threading
 from pathlib import Path
 
 import psycopg
+from tests import pg
 from gotobeds_app.db import migrate as migrate_module
 from gotobeds_app.db.migrate import migrate
 
@@ -44,7 +45,8 @@ def test_the_lock_is_held_while_a_migrate_runs(impl_url: str):
         holder.execute("SELECT pg_advisory_xact_lock(%s)", (migrate_module.MIGRATE_LOCK,))
         done = threading.Event()
         threading.Thread(target=lambda: (migrate(impl_url), done.set()), daemon=True).start()
-        assert not done.wait(0.5)
+        pg.wait_until_blocked(impl_url)
+        assert not done.is_set()
         holder.rollback()
         assert done.wait(3)
 

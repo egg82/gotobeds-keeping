@@ -76,11 +76,18 @@ def test_every_kind_of_join_try_is_counted_over_http(make_client: Maker):
     check_429(guess(guest), 3600)
 
 
+def anon(c: TestClient) -> TestClient:
+    """`c` with an empty cookie jar, a browser that has never been here: the limits count the address, not the app."""
+    c.cookies.clear()
+    return c
+
+
 def test_the_two_limits_are_separate_over_http(make_client: Maker):
+    c = make_client(1)
     for _ in range(GUESSES_PER_CLIENT):
-        guess(make_client(1))
-    check_429(guess(make_client(1)), 3600)
+        guess(anon(c))
+    check_429(guess(anon(c)), 3600)
     for _ in range(ACCOUNTS_PER_CLIENT):
-        assert start(make_client(1)).status_code == 201
-    check_429(start(make_client(1)), 3600)
-    check_429(guess(make_client(1)), 3600)
+        assert start(anon(c)).status_code == 201
+    check_429(start(anon(c)), 3600)
+    check_429(guess(anon(c)), 3600)
