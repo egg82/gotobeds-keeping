@@ -57,10 +57,10 @@
     {"text": "Wilf carries his pail of eels home without the salve. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
   ]},
   {"id": "wilf_leaves_pail", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Wilf tips the eels into your tub, picks up his empty pail and goes off into the fog. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
+    {"text": "Wilf tips the eels into the tub on your step and goes off into the fog with his empty pail. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": "."}
   ]},
   {"id": "wilf_takes_salve", "speaker": "wilf", "mood": "glad", "source": "draft",
-   "text": "Ta. That's cooled the cuts already."},
+   "text": "That's cooled the cuts already."},
   {"id": "wilf_wants_salve", "speaker": "wilf", "mood": "sheepish", "source": "draft",
    "text": "Swap you for some salve? The reeds have cut me up."},
   {"id": "walk_clear", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "No fog this morning. You can see the posts all the way out."},
@@ -71,7 +71,7 @@
   {"id": "walk_cold", "speaker": "shop", "mood": "worried", "source": "draft", "text": "The cold creeps into your fingers, and then up into your wrist."},
   {"id": "week_one_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody knocks for a while. The fog comes back over the posts. The cold goes out of your hand a finger at a time."},
   {"id": "bryony_wades_in", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "Let go of her hand. Take mine instead."},
-  {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Here's your salt, two sacks of it, the same as Ebba always has. They've come through the fog dry, which is more than I have."},
+  {"id": "josiah_salt_in", "speaker": "josiah", "mood": "glad", "source": "draft", "text": "Here's your salt, two sacks of it, the same as Ebba always had. They've come through the fog dry, which is more than I have."},
   {"id": "josiah_sedge_door", "speaker": "josiah", "mood": "worried", "source": "draft", "text": "I knocked at Mother Sedge's on my way out of Coldhythe. There was smoke coming from her chimney, but she wouldn't come to the door."},
   {"id": "josiah_sedge_age", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Forty-four, she is. My sister was at school with her. You'd say a hundred and four."},
   {"id": "eel_salt_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it."},

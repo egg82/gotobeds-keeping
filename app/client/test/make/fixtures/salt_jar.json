@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 14,
+  "save_id": 58,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -39,7 +39,7 @@
      "mood": "glad",
      "spans": [
       {
-       "text": "Ta. That's cooled the cuts already.",
+       "text": "That's cooled the cuts already.",
        "points_at": [],
        "cue": null
       }
