@@ -42,8 +42,9 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = _fixture(make_client)
     table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
-    assert set(table) == {"id", "charms", "subjects", "frees", "settled", "hours", "guide", "walk"}
+    assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "walk"}
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
+    assert (table["gone"], table["inert"]) == ([], [])
     assert (table["frees"], table["settled"], table["hours"]) == (["supper"], [], 1)
     assert [s["act"] for s in table["guide"]] == ["take", "commit"] and table["guide"][0]["charm"] == "lead"
     assert "supper_freed" not in str(table)
@@ -64,12 +65,13 @@ def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_cl
 
 def test_a_case_opens_on_its_ring_as_the_save_left_it(make_client: Maker) -> None:
     """The fixture's two cases share ring `r`: once Maud's releasing lets it out (lead, button and Abner's charm off), the
-    First's table opens without the lead."""
+    First's table opens with the lead gone from the whole cord."""
     save = _fixture(make_client)
     assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "real"}).status_code == 200
     while save.state()["slot"] != "night":
         assert save.send("end_slot").status_code == 200
     assert save.send("unthread", {"visit": "v_pat", "charms": ["lead", "button", "abner"]}).status_code == 200
     table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
-    assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "feather"]
+    assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
+    assert table["gone"] == ["lead"]
     assert table["settled"] == []

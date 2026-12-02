@@ -10,7 +10,7 @@ import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
-import { readingOf, type Plan } from './reading';
+import { liveOf, readingOf, type Plan } from './reading';
 
 /** A commission's owed releasing as the surface names it. */
 export interface Job {
@@ -59,8 +59,8 @@ export class UnthreadingState extends WorkingState {
   private ui(): Ui {
     const { table } = this.work;
     const locked = this.held !== null;
-    const hand: Hand = { plan: this.plan, reading: readingOf(table, this.plan), hours: table.hours, guided: this.guided,
-      locked, step: this.guided && !locked ? currentStep(table.guide, this.plan) : null };
+    const hand: Hand = { plan: this.plan, reading: readingOf(table, this.plan), hours: table.hours, live: liveOf(table),
+      guided: this.guided, locked, step: this.guided && !locked ? currentStep(table.guide, this.plan) : null };
     return { table, hand, act: (action, control) => this.act(action, control) };
   }
 

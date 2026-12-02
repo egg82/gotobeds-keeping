@@ -7,7 +7,8 @@ through").
  "cases": [{"id": str, "ring": ring id, "frees": [...], "outcome": str, "guide": {...}?}, ...]}
 ```
 
-A cord is the ring's whole charm list, round the cord from the top, and every subject its charms can name. A case is
+A cord is the ring's whole charm list, round the cord from the top, and every subject its charms can name; a charm's
+`of` names the subject whose visit it belongs to (`minigames.ring.unthread.case_from_data`). A case is
 the unthreading case format (`minigames.ring.unthread.case_from_data`) without `charms`, `subjects` and `hours`: its
 cord supplies the first two, and its hours are derived (`hanging`). A releasing on a ring that an earlier one let out
 "like a hem" frees that one's subjects too, so its `frees` lists them; those already freed start settled.
@@ -49,13 +50,14 @@ def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
 @cache
 def hanging(case: unthread.Case, off: tuple[str, ...], settled: tuple[str, ...]) -> unthread.Case:
     """`case` opened on its ring as it hangs now: the charms in `off` gone from the cord, the subjects in `settled`
-    freed by an earlier releasing, and `hours` the fewest charms a winning plan takes off from there
-    (`unthread.fewest_hours`; the whole cord when none wins, which the checks report). The preview and the command both
-    read the hours from here, so the shown number comes true. A guided First is kept only on the ring as first hung."""
-    charms = tuple(c for c in case.charms if c.id not in off)
-    opened = replace(case, charms=charms, settled=tuple(s.id for s in case.subjects if s.id in settled),
-                     hours=len(charms), guide=case.guide if not off and not settled else None)
-    return replace(opened, hours=unthread.fewest_hours(opened) or len(charms))
+    freed by an earlier releasing (their charms gone with them), and `hours` the fewest charms a winning plan takes off
+    from there (`unthread.fewest_hours`; every charm in play when none wins, which the checks report). The preview and
+    the command both read the hours from here, so the shown number comes true. A guided First is kept only on the ring
+    as first hung."""
+    opened = replace(case, gone=tuple(c.id for c in case.charms if c.id in off),
+                     settled=tuple(s.id for s in case.subjects if s.id in settled),
+                     hours=len(case.charms), guide=case.guide if not off and not settled else None)
+    return replace(opened, hours=unthread.fewest_hours(opened) or max(len(opened.live), 1))
 
 
 def _fields(entry: Any, w: str, allowed: tuple[str, ...]) -> Mapping[str, Any]:
