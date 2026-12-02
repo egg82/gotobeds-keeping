@@ -54,7 +54,20 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The beats that come in `slot` on `day`, in order: none in a morning slept through, whose beats come ahead of the
     afternoon's own; on a played day's morning, the Assessor's scenes ride along after its placed beats. Around an ending,
-    what of them comes is `endings/after.py`'s."""
+    what of them comes is `endings/after.py`'s. Kept per slot for the state asked about last: reading how far a way
+    still reaches asks the same state's slots many times over."""
+    if not (_last_beats and _last_beats[0][0] is state and _last_beats[0][1] is world):
+        _last_beats[:] = [(state, world, {})]
+    kept = _last_beats[0][2]
+    if (day, slot) not in kept:
+        kept[day, slot] = _slot_beats(state, world, day, slot)
+    return kept[day, slot]
+
+
+_last_beats: list[tuple[State, World, dict[tuple[int, Slot], tuple[str, ...]]]] = []
+
+
+def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     if state.asleep(day, slot):
         return ()
     if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
