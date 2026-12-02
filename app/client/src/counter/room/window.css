@@ -26,7 +26,6 @@
 /* The season tints the backdrop and the fog; the weather's fog and light are set in window.ts. The sill's piece sits on
    the pane's bottom edge, under the frame. */
 .win .sill { position: absolute; left: calc(3px * var(--wu)); bottom: calc(3px * var(--wu)); z-index: 2; image-rendering: pixelated; }
-.win .sill img { filter: var(--grade) brightness(.62) contrast(.85); }
 :is(.win, .wv-pane)[data-season="winter"] .bd { filter: hue-rotate(185deg) saturate(.8) brightness(1.1); }
 :is(.win, .wv-pane)[data-season="thaw"] .bd { filter: saturate(.75) brightness(.97); }
 :is(.win, .wv-pane)[data-season="green"] .bd { filter: sepia(.35) hue-rotate(55deg) saturate(1.5); }
