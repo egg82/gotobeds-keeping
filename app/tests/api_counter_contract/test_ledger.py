@@ -49,8 +49,10 @@ def test_ending_the_slot_lets_the_beats_go_the_same_way_as_next(make_client: Mak
 def test_the_ledger_stays_while_days_pass_and_the_commission_is_servable_on_its_due_day(make_client: Maker):
     play = start(make_client)
     play.send("next")
-    while play.state().json()["day"] < 13:
-        play.send("end_slot")
+    save = Save.of(play.client, play.save_id)
+    save.log = play.log
+    seed(save, lambda s: engine.EndSlot() if s.day < 13 else None)
+    play.log = save.log
     state = play.state().json()
     assert [entry["visit"] for entry in state["ledger"]] == [CASE, WAT]  # Wat was let go on day 10, due the same day
     assert state["counter"] is None

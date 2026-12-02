@@ -19,6 +19,8 @@ def functions(node: ast.AST) -> Iterator[ast.FunctionDef | ast.AsyncFunctionDef]
 
 
 def over(text: str, name: str) -> list[str]:
+    if text.count("\n") < LIMIT:
+        return []  # a file this short holds no function that long
     return [f"{name}:{n.name}" for n in functions(ast.parse(text)) if (n.end_lineno or n.lineno) - n.lineno + 1 > LIMIT]
 
 
