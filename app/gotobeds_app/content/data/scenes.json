@@ -288,5 +288,8 @@
   {"id": "boots_ebba", "cast": [], "lines": ["boots_ebba"], "when": {"ending": "boots_that_fit", "is": ["memories", "sleep", "years", "light"]}, "source": "bible"},
   {"id": "boots_memories", "cast": [], "lines": ["boots_memories"], "when": {"ending": "boots_that_fit", "is": ["memories"]}, "source": "draft"},
   {"id": "boots_sleep", "cast": [], "lines": ["boots_sleep"], "when": {"ending": "boots_that_fit", "is": ["sleep"]}, "source": "draft"},
-  {"id": "boots_years", "cast": [], "lines": ["boots_years"], "when": {"ending": "boots_that_fit", "is": ["years"]}, "source": "bible"}
+  {"id": "boots_years", "cast": [], "lines": ["boots_years"], "when": {"ending": "boots_that_fit", "is": ["years"]}, "source": "bible"},
+  {"id": "wilf_forgot_kept", "cast": ["wilf"], "lines": ["wilf_after_pail", "wilf_after_slept", "wilf_after_eel_kept"], "when": {"beat": "wilf_forget", "is": ["wilf_eel_kept"]}, "source": "draft"},
+  {"id": "wilf_forgot_lost", "cast": ["wilf"], "lines": ["wilf_after_pail", "wilf_after_slept", "wilf_after_eel_lost"], "when": {"beat": "wilf_forget", "is": ["wilf_eel_lost"]}, "source": "draft"},
+  {"id": "echo_wilf_forget", "cast": ["wilf"], "lines": ["echo_wilf_comes", "echo_wilf_no"], "when": {"beat": "wilf_forget", "is": ["declined"]}, "source": "draft"}
 ]

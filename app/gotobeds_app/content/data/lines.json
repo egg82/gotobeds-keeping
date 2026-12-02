@@ -882,5 +882,19 @@
 {"id": "allright_light_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You stand in the open doorway with the broom in your hand for a long time. Then you go in and light the stove."},
 {"id": "allright_carter_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah Thurlow's cart comes in from Coldhythe with the week's news."},
 {"id": "allright_carter_woman", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "I passed a woman on the Coldhythe road at first light, walking. I asked her name and whether she wanted a ride, and she wouldn't give me either."},
-{"id": "allright_carter_on", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drinks the tea you give him standing up, and goes on up the street."}
+{"id": "allright_carter_on", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drinks the tea you give him standing up, and goes on up the street."},
+  {"id": "wilf_forget_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf Saberton comes up the step without his pail, and he has dark smudges under his eyes."},
+  {"id": "wilf_forget_asks", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "I was down at my trap on Friday and I saw Agnes, Nan Teale's girl, come up out of the water. Then her wet footprints went past our door, and I can't stop seeing any of it."},
+  {"id": "wilf_forget_child", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Forgetting is forbidden work, and Wilf is twelve. Ebba's notes say a child's asking counts as much as anyone's, and that you pay a memory of your own for every memory you take."},
+  {"id": "wilf_forget_keep", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Please take Agnes on the causeway, and her footprints going past our door. Leave me my eel trap behind Abner Thew's house, because I can't sell you eels if I forget where it is."},
+  {"id": "wilf_forget_wish", "speaker": "wilf", "mood": "sheepish", "source": "draft", "text": "And if you can, leave me the first eel I ever sold you. I carried it up the step in both hands, in case it got away."},
+  {"id": "you_say_forget_wilf", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tell Wilf you'll do it at the hearth in the back room, some night in the next few days."},
+  {"id": "wilf_wont_watch", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Do I have to come and watch? I'd sooner be down at my trap."},
+  {"id": "wilf_burnt", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The fire runs through the bundle and dies out. Down the lane, Wilf Saberton walks out to his trap behind Abner Thew's and doesn't once look at the causeway."},
+  {"id": "wilf_after_pail", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf comes up the step with his pail, whistling, and the smudges under his eyes have gone."},
+  {"id": "wilf_after_slept", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "I slept right through the night for once. I couldn't tell you what was keeping me up before."},
+  {"id": "wilf_after_eel_kept", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "I still remember the first eel I ever sold you, though. I carried it up the step in both hands."},
+  {"id": "wilf_after_eel_lost", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "I know I've sold you eels since Candlemas, but I can't remember the very first one. It's gone out of my head."},
+  {"id": "echo_wilf_comes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf comes up the step with his pail, and he keeps his back to the causeway the whole time he is there."},
+  {"id": "echo_wilf_no", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "I go the long way round to my trap now, so I don't have to look at where she came up. You said no, so I'll have to get used to it."}
 ]

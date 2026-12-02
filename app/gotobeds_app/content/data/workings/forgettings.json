@@ -39,5 +39,24 @@
         "Her boy's tie was cut, so the fire never reached his name."
       ]
     }
+  },
+  {
+    "id": "wilf_agnes",
+    "herbs": [
+      {"id": "agnes", "short": "Agnes", "kind": "reed", "at": {"x": 16, "y": 4}, "memory": "Agnes coming up the causeway", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "prints", "short": "Prints", "kind": "myrtle", "at": {"x": 50, "y": 4}, "memory": "her wet footprints past his door", "catches_from": "agnes", "passes_to": "trap", "rule": "Bog myrtle. It burns one way: it catches only from Agnes, and passes fire only to the eel trap."},
+      {"id": "trap", "short": "Eel trap", "kind": "reed", "at": {"x": 50, "y": 16}, "memory": "his eel trap by Abner's house", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "eel", "short": "First eel", "kind": "myrtle", "at": {"x": 16, "y": 16}, "memory": "the first eel he sold you", "catches_from": "agnes", "rule": "Bog myrtle. It burns one way: it catches only from Agnes, and passes fire to nothing."}
+    ],
+    "ties": [
+      {"id": "agnes_prints", "herbs": ["agnes", "prints"]},
+      {"id": "agnes_trap", "herbs": ["agnes", "trap"]},
+      {"id": "agnes_eel", "herbs": ["agnes", "eel"]},
+      {"id": "prints_trap", "herbs": ["prints", "trap"]}
+    ],
+    "burn": ["agnes", "prints"],
+    "spare": ["trap"],
+    "wish": "eel",
+    "outcomes": {"wish_kept": "wilf_eel_kept", "wish_lost": "wilf_eel_lost"}
   }
 ]
