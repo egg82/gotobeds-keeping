@@ -1,5 +1,5 @@
 {
- "save_id": 94,
+ "save_id": 46,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -251,24 +251,8 @@
   "name_max": 24
  },
  "opening": null,
- "slot_done": true,
- "closing": {
-  "id": "idle_winter_candle",
-  "speaker": {
-   "kind": "shop",
-   "id": null,
-   "name": null
-  },
-  "mood": "neutral",
-  "spans": [
-   {
-    "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
-    "points_at": [],
-    "cue": null
-   }
-  ],
-  "backdrop": null
- },
+ "slot_done": false,
+ "closing": null,
  "offered_wait": null,
  "shelves": [
   {
@@ -375,9 +359,9 @@
  "introductions": {
   "on": true,
   "step": {
-   "id": "slot_passes",
-   "points_at": "go_on_slot",
-   "line": "Nothing more will happen in this part of the day. Go on, and the day moves along."
+   "id": "wall_notes",
+   "points_at": "wall",
+   "line": "The notes on the wall say what the shop owes and what it needs, and by when."
   },
   "greyed": [
    {

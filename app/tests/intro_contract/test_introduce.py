@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (EndSlot, Introduce, IntroduceShop, Make, Name, Next, Refused, Serve, State, apply, from_wire, greyed,
+from gotobeds_app.engine import (EndSlot, Introduce, IntroduceShop, Make, Name, Next, Refused, Serve, Slot, State, apply, from_wire, greyed,
                                  introduction_step, new_game, slot_done, to_wire)
 from gotobeds_app.sim.players import every_command
 from tests.sim_contract.lib import library
@@ -57,7 +57,7 @@ def test_a_save_named_before_introductions_has_the_switch_on_nothing_greyed_and_
     assert (state.introducing, greyed(state, world)) == (True, ())
     for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next()):
         state = apply(state, command, world)
-    assert _step_id(state) == "slot_passes"
+    assert _step_id(state) == "wall_notes"
     with pytest.raises(Refused, match="already_introduced"):
         apply(state, Introduce("grimoire"), world)
 
@@ -69,22 +69,25 @@ def test_with_the_switch_off_nothing_is_greyed_and_no_step_comes():
     assert slot_done(_morning_done(False), world)
 
 
-def test_with_it_on_the_bar_starts_greyed_and_a_quiet_moment_holds_one_step_the_pass_first():
-    """The first quiet moment's step is the one for what the player must do now, the slot passing; once it has been on
-    screen the slot holds no other, though the wall's note and the grimoire are waiting."""
+def test_with_it_on_the_bar_starts_greyed_and_need_beats_spacing_while_ahead_of_need_waits():
+    """The first quiet moment: the wall's note (needed now) holds the slot; the slot passing, needed now too, comes
+    though the moment is used; the grimoire, given ahead of need, waits for a moment no step has used."""
     world = library().world()
     assert [g.id for g in greyed(_named(True), world)] == BAR
     state = _morning_done(True)
+    assert _step_id(state) == "wall_notes" and not slot_done(state, world)
+    state = apply(state, Introduce("wall_notes"), world)
     assert _step_id(state) == "slot_passes" and slot_done(state, world)
     after = apply(state, Introduce("slot_passes"), world)
     assert (_step_id(after), slot_done(after, world)) == (None, True)
-    assert _step_id(replace(after, introduced=())) == "slot_passes", "the slot is spent by the step shown, nothing else"
+    assert _step_id(replace(after, introduced=tuple(i for i in after.introduced if i[0] != "slot_passes")
+                            + (("slot_passes", 1, after.slot, False),))) is None, "the grimoire waits: the moment is used"
 
 
 def test_a_greyed_control_tapped_early_uses_up_no_quiet_moment():
     world = library().world()
     state = apply(_morning_done(True), Introduce("calendar"), world)
-    assert state.introduced[-1] == ("calendar", 1, state.slot, False) and _step_id(state) == "slot_passes"
+    assert state.introduced[-1] == ("calendar", 1, state.slot, False) and _step_id(state) == "wall_notes"
 
 
 def test_a_step_never_comes_while_someone_is_at_the_counter():
@@ -112,7 +115,7 @@ def test_off_mid_run_ungreys_everything_and_on_again_brings_back_only_the_steps_
     assert (greyed(off, world), introduction_step(off, world), slot_done(off, world)) == ((), None, True)
     on = apply(off, IntroduceShop(True), world)
     assert [g.id for g in greyed(on, world)] == [i for i in BAR if i != "grimoire"]
-    assert _step_id(on) == "slot_passes"
+    assert _step_id(on) == "wall_notes"
 
 
 def test_a_pending_step_never_makes_another_command_refuse():
@@ -132,3 +135,13 @@ def test_a_pending_step_never_makes_another_command_refuse():
         return out
 
     assert accepted(state) == accepted(replace(state, introducing=False))
+
+
+def test_a_thing_used_counts_as_introduced_in_every_save_and_never_as_shown():
+    """Ending a done slot uses the slot passing (the mortar's case is the first days' test). It holds with the switch off
+    too, so turning it on later never introduces what the save already did."""
+    world = library().world()
+    for introduce in (True, False):
+        state = apply(_morning_done(introduce), EndSlot(), world)
+        assert ("slot_passes", 1, Slot.MORNING, False) in state.introduced
+        assert "grimoire" not in {i for i, *_ in state.introduced}

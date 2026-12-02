@@ -23,6 +23,9 @@ from ..error import ContentFormatError, source
 WHEN = ("note_on_wall", "wait_offered", "want_makeable", "want_at_night", "night_work", "night_short", "quiet",
         "slot_passes")
 """The moments a step can wait for, each a field of the save's state (`counter/introduce.py`)."""
+AT_NEED = ("note_on_wall", "wait_offered", "want_makeable", "night_work", "night_short", "slot_passes")
+"""The moments when the thing a step points at is needed now: such a step shows even in a quiet moment another step has
+used. The rest (`quiet`, `want_at_night`) are given ahead of need, one to a quiet moment."""
 
 
 @dataclass(frozen=True)

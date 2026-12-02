@@ -3,9 +3,10 @@ the page shows now, the bar's controls still greyed, and the two commands that m
 command or spends time: a step pending, or a control greyed, never makes a command refuse.
 
 With the save's switch on (`State.introducing`), the step now is the first in content order not yet done whose `when`
-holds, only while nobody is at the counter, so a step never interrupts a visit or a guided First, and only one to a
-slot: once a step has been on screen in a slot, the rest wait for a later one. Content order puts first what the player
-must do now (the slot passing, on a done slot). Each `when` is a field of the state:
+holds, and only while nobody is at the counter, so a step never interrupts a visit or a guided First. A step whose
+moment is one of need (`AT_NEED`: the thing it points at is needed now) shows whenever that holds; one given ahead of
+need shows only in a slot where no step has yet been on screen, so those come one to a quiet moment. Each `when` is a
+field of the state:
 
 - `note_on_wall`: a commission or a want stands on the ledger.
 - `wait_offered`: the settled counter offers a wait (`supply/blocked.py`).
@@ -19,7 +20,10 @@ must do now (the slot passing, on a done slot). Each `when` is a field of the st
 `Introduce(intro)`: refused `unknown_intro` for an id the content lacks and `already_introduced` for one done; otherwise
 the step is recorded with today, the slot, and whether it was the step on screen (a greyed control tapped early uses up no
 slot). A save named before introductions counts every step with `greys` as done (`State.bar_introduced`). `IntroduceShop(on)`: refused
-`unchanged` when the switch already reads `on`. The record is kept while the switch is off."""
+`unchanged` when the switch already reads `on`. The record is kept while the switch is off.
+
+A thing the save has already used counts as introduced, in every save: as a command applies, `used` records each step
+whose `points_at` that command used (`_uses`), not shown. It changes nothing a command does."""
 
 from dataclasses import replace
 
@@ -29,8 +33,9 @@ from ..back_room.night import night_work
 from ..back_room.release import release_work
 from ..back_room.renewal import renewals
 from ..back_room.stay_up import stay_up_offer
-from ..commands import Introduce, IntroduceShop
-from ..content import Introduction
+from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Renew,
+                        SetAside, StayUp, Thread, Unthread, WaitFor)
+from ..content import AT_NEED, Introduction
 from ..day import Slot
 from ..endings.after import frozen
 from ..errors import Refused
@@ -94,9 +99,11 @@ def holds(state: State, world: World, when: str) -> bool:
 def step(state: State, world: World) -> Introduction | None:
     """The step the page shows now, or None: the switch is off, an ending is fixed, someone is at the counter, or no
     step not yet done has its moment now."""
-    if not state.introducing or frozen(state) or counter(state, world) is not None or _shown_here(state):
+    if not state.introducing or frozen(state) or counter(state, world) is not None:
         return None
-    return next((s for s in world.content.introductions if not done(state, s) and holds(state, world, s.when)), None)
+    free = not _shown_here(state)
+    return next((s for s in world.content.introductions
+                 if not done(state, s) and (free or s.when in AT_NEED) and holds(state, world, s.when)), None)
 
 
 def holds_slot(state: State, world: World) -> bool:
@@ -121,6 +128,53 @@ def introduce(state: State, world: World, command: Introduce) -> State:
     now = step(state, world)
     shown = now is not None and now.id == intro.id
     return replace(state, introduced=(*state.introduced, (intro.id, state.day, state.slot, shown)))
+
+
+def _offered(state: State, world: World, command: WaitFor) -> bool:
+    wait = blocked_wait(state, world)
+    return wait is not None and wait.id == command.target
+
+
+def _on_wall(state: State, world: World, command: Decline) -> bool:
+    return counter(state, world) != command.visit and (command.visit in state.wants or any(o.visit == command.visit for o in state.ledger))
+
+
+def _wanted(state: State, world: World, command: Make) -> bool:
+    return any(w.recipe == command.recipe for _, w in standing(state, world))
+
+
+def _uses(before: State, world: World, command: Command) -> set[str]:
+    """The targets `command` uses: the done slot's Go on (an EndSlot from a slot with nothing more in it), End (any other
+    EndSlot), the mortar (a Make of a want's recipe), the back room (a working, a renewal or staying up), staying up, the
+    offered wait (a WaitFor of it), the calendar (a WaitFor of anything else), the wall (SetAside, HandOver, or a
+    Decline of a note on it) and the shelves (FindClue)."""
+    match command:
+        case EndSlot():
+            return {"go_on_slot" if is_empty(before, world) else "end_slot"}
+        case Make():
+            return {"open_mortar"} if _wanted(before, world, command) else set()
+        case Thread() | Unthread() | CallBack() | Burn() | Renew():
+            return {"to_back_room"}
+        case StayUp():
+            return {"to_back_room", "stay_up"}
+        case WaitFor():
+            return {"wait_offer" if _offered(before, world, command) else "open_calendar"}
+        case SetAside() | HandOver():
+            return {"wall"}
+        case Decline():
+            return {"wall"} if _on_wall(before, world, command) else set()
+        case FindClue():
+            return {"open_shelves"}
+        case _:
+            return set()
+
+
+def used(before: State, after: State, command: Command, world: World) -> State:
+    """`after` with each step `command` used recorded as done (`_uses`), dated by `before`; unchanged when none."""
+    targets = _uses(before, world, command)
+    new = tuple((s.id, before.day, before.slot, False) for s in world.content.introductions
+                if s.points_at in targets and not done(after, s))
+    return replace(after, introduced=(*after.introduced, *new)) if new else after
 
 
 def switch(state: State, command: IntroduceShop) -> State:

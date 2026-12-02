@@ -7,7 +7,7 @@ from .counter import let_go, visits
 from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
-from .counter.introduce import introduce, switch
+from .counter.introduce import introduce, switch, used
 from .counter.aside import set_aside
 from .counter.hand_over import hand_over
 from .counter.idle import close, wait
@@ -104,7 +104,7 @@ def apply(state: State, command: Command, world: World) -> State:
             after = introduce(state, world, command)
         case IntroduceShop():
             after = switch(state, command)
-    return fix(write(replace(hold(state, after, world), turn=state.turn + 1), world), world)
+    return fix(write(replace(used(state, hold(state, after, world), command, world), turn=state.turn + 1), world), world)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World, start: State | None = None) -> State:

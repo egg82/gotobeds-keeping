@@ -5,8 +5,9 @@ tea is a commission on the wall from the first morning), once as the `obliging` 
 is not yet done (`NEEDS`), and when a state's only ways forward are controls still greyed that no step lights now.
 
 The needs are the commands that use each thing, read from the command and the state before it, never from the step's
-own `when`, so a step whose moment is placed too late goes red here. Grimoire, calendar, window and End are promised on
-days 1 and 2, so the dawn of day 3 needs them too. A step with no need (`None`) is pointed at but never required."""
+own `when`, so a step whose moment is placed too late goes red here. A step with no need (`None`) is pointed at but never
+required: the grimoire and the window are read, never used by a command, so each is introduced at a free quiet moment
+or at its first tap (design ruling on #413)."""
 
 import random
 from collections.abc import Callable
@@ -26,8 +27,6 @@ DAYS = 11
 """Played to the dawn of this day: the first back-room night comes on day 10."""
 
 Need = Callable[[State, State, Command, World], bool]
-FIRST_DAYS = 3
-"""The dawn of this day needs every control promised on days 1 and 2."""
 
 
 def _wanted(state: State, world: World) -> set[str]:
@@ -39,10 +38,6 @@ def _offered(before: State, command: Command, world: World) -> bool:
     return isinstance(command, WaitFor) and wait is not None and wait.id == command.target
 
 
-def _days(before: State, after: State) -> bool:
-    return before.day < FIRST_DAYS <= after.day
-
-
 NEEDS: dict[str, Need | None] = {
     "wall_notes": lambda b, a, c, w: {o.visit for o in b.ledger} - {o.visit for o in a.ledger} != set() or bool(set(b.wants) - set(a.wants)),
     "waits": lambda b, a, c, w: _offered(b, c, w),
@@ -50,10 +45,10 @@ NEEDS: dict[str, Need | None] = {
     "make_by_day": None,
     "back_room": lambda b, a, c, w: isinstance(c, (Thread, Unthread, CallBack, Burn, Renew)),
     "stay_up": lambda b, a, c, w: isinstance(c, StayUp),
-    "grimoire": lambda b, a, c, w: _days(b, a),
-    "calendar": lambda b, a, c, w: _days(b, a) or (isinstance(c, WaitFor) and not _offered(b, c, w)),
-    "window": lambda b, a, c, w: _days(b, a),
-    "end": lambda b, a, c, w: _days(b, a) or (isinstance(c, EndSlot) and not slot_done(b, w)),
+    "grimoire": None,
+    "calendar": lambda b, a, c, w: isinstance(c, WaitFor) and not _offered(b, c, w),
+    "window": None,
+    "end": lambda b, a, c, w: isinstance(c, EndSlot) and not slot_done(b, w),
     "shelves": lambda b, a, c, w: isinstance(c, FindClue),
     "slot_passes": lambda b, a, c, w: isinstance(c, EndSlot) and slot_done(b, w),
 }

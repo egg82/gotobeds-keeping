@@ -49,3 +49,15 @@ def test_ending_a_slot_with_a_step_pending_draws_its_vignette_as_with_no_introdu
     step = engine.introduction_step(ours, world)
     assert step is not None and step.when != "slot_passes" and not engine.slot_done(ours, world)
     assert engine.apply(ours, engine.EndSlot(), world).draws == engine.apply(theirs, engine.EndSlot(), bare).draws
+
+
+def test_her_day_two_night_shows_the_mortars_daytime_step_and_what_she_used_counts_as_introduced():
+    """Her hand-over used the wall's notes and her end of a done slot used the slot passing, so neither waits for her;
+    the mortar's daytime step does, at her second night, since she never made the eels."""
+    world = library().world()
+    states = _replayed(world)
+    last = states[-1]
+    assert (last.day, last.slot) == (2, engine.Slot.NIGHT)
+    step = engine.introduction_step(last, world)
+    assert step is not None and step.id == "make_by_day"
+    assert {i for i, _, _, shown in last.introduced if not shown} == {"wall_notes", "slot_passes"}
