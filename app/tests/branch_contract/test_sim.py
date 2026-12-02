@@ -196,3 +196,10 @@ def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_
     assert not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
     assert "the marsh's spread wide" in branch.failures[0].violation.detail
+
+
+@pytest.mark.filterwarnings("ignore:This process .* is multi-threaded:DeprecationWarning")  # pytest-timeout's timer thread
+def test_branch_runs_played_across_processes_are_the_runs_played_here():
+    beats = frozenset({"bryony_slept", "gran_spurns_tonic", "gran_spills_cordial"})
+    one, two = (check_branches(library(), beats, jobs=n) for n in (1, 2))
+    assert len(one) == 3 and one == two
