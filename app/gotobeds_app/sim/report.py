@@ -4,13 +4,14 @@ import logging
 
 from .. import logs
 from ..content.ceilings import Spread
-from gotobeds_app.engine import Command, World, stands_at, to_wire, years_spent
+from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
 from .policies import Measured
 from .readout import RUN_HOURS
 from .run import Failure, Run
+from .story.pace import counted
 from .violation import CHECKED_NIGHTLY, NOT_CHECKED
 
 LOG = logging.getLogger("gotobeds.sim")
@@ -108,6 +109,11 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
     for season, (closed, repeats) in run.readout.repeats().items():
         logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, closed=closed, repeats=repeats,
                   repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
+
+
+def print_pace(run: Run) -> None:
+    logs.info(LOG, "sim.pace", seed=run.seed, player=run.player, ebba_post=post_on(run.state, run.state.day),
+              workings=counted(run), final_day=run.state.day)
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:

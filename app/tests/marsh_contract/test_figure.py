@@ -4,7 +4,7 @@ clear mornings; days 5, 9, 12, 19 and 22 are played."""
 from dataclasses import replace
 
 from gotobeds_app.content.checks import check_content
-from gotobeds_app.engine import (BACK_STEP, FAR_POST, NO_CONTENT, WORKINGS_PER_POST, Days, Figure,
+from gotobeds_app.engine import (BACK_STEP, FAR_POST, NO_CONTENT, Days, Figure,
                                  PlayedDay, Riding, Scene, Slot, State, When, World, calendar_from_data, counter,
                                  post_on, seen_posts)
 from tests.marsh_contract.build import calendar_data
@@ -51,7 +51,6 @@ def nights(*days: int, kind: str = "keeping") -> tuple[tuple[int, str], ...]:
 
 
 def test_every_forbidden_working_counts_toward_a_post_and_releasings_never_do() -> None:
-    assert WORKINGS_PER_POST == 2, "the cases below are written for two workings a post"
     assert post_on(on(30), 30) == FAR_POST
     assert post_on(on(30, (3, "keeping")), 30) == FAR_POST, "one working is not yet a post"
     assert post_on(on(30, (3, "keeping"), (4, "forgetting")), 30) == FAR_POST - 1

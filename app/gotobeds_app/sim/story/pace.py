@@ -1,0 +1,92 @@
+"""Ebba's pace keeps its target (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"): the policies
+that mark `ebba` in `policies.json` are played to the ending's day, and the one that says yes to every patron leaves her
+at the back step, with her line there played (`Figure.at_step`), while one patron's way leaves her partway up the
+causeway, post 6 to post 1, never the back step. A content change that moves either fails here, and `WORKINGS_TO_POST` is retuned. Her post is
+read off the workings, which an ending fixing does not move.
+
+The scenes that wait on the back step (`step_scenes`) must come in some run that reaches it, over the seeds the yes
+policy is played with, unless `pace_held.json` holds them under an issue (`scenes/held.py`)."""
+
+from dataclasses import replace
+from pathlib import Path
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import BACK_STEP, FAR_POST, World, post_on, when_of
+from gotobeds_app.engine.marsh.posts import STAYS_AWAY
+
+from ..policies import Policy, load_policies, variants
+from ..policies.runs import ending_day, policy_player
+from ..branches.check import Branch
+from ..run import Failure, Run, play
+from ..scenes.held import judged, load_held
+from ..violation import EBBA_PACE, Violation
+
+HELD_FILE = Path(__file__).with_name("pace_held.json")
+SEED = 1
+BACK_STEP_SEEDS = 6
+"""Seeds 1 to this each marked policy is played with: Hob's front-door sign comes only on some of the yes policy's."""
+PARTWAY = range(BACK_STEP + 1, FAR_POST)
+"""Post 1 to post 6: nearer than the far post, short of the back step."""
+
+
+def counted(run: Run) -> int:
+    """The workings that bring her nearer."""
+    return sum(1 for _, kind in run.state.workings if kind not in STAYS_AWAY)
+
+
+def step_scenes(world: World) -> tuple[str, ...]:
+    """The scenes that wait on Ebba standing at the back step: her own line there, and each riding scene whose `when`
+    names the step, as the hold's `post` or as the report of post 0."""
+    figure = world.content.figure
+    found = [] if figure is None else [figure.at_step]
+    for riding in world.content.days.riding:
+        when = when_of(world, riding.scene)
+        if when is not None and any(c.hold == "post" and "step" in c.states or c.hold == "report" and str(BACK_STEP) in c.states
+                                    for c in when.conditions):
+            found.append(riding.scene)
+    return tuple(found)
+
+
+def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, until: int | None = None,
+                  seeds: int = BACK_STEP_SEEDS) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
+    """The runs of every policy that names where it leaves her (`policies`, default all on file), played to `until`
+    (default the day after the ending's), each with seeds 1 to `seeds`; a failure for each that leaves her elsewhere, for each back-step run where her line there never played,
+    and for each place no policy names."""
+    world, runs, failures = library.world(), list[Run](), list[Failure]()
+    marked = [p for p in (load_policies() if policies is None else policies) if p.ebba is not None]
+    for place in ("back_step", "partway"):
+        if not any(p.ebba == place for p in marked):
+            failures.append(Failure(0, "pace", Violation(EBBA_PACE, f"no policy leaves her {place}"), ()))
+    line = None if world.content.figure is None else world.content.figure.at_step
+    for policy in marked:
+        for aim in variants(world, policy):
+            for seed in range(SEED, seeds + 1):
+                run = _play(library, world, policy, aim, until, seed)
+                post = post_on(run.state, run.state.day)
+                runs.append(run)
+                failures += run.failures
+                wrong = f"left her at post {post} with {counted(run)} workings, not {policy.ebba}"
+                if post != BACK_STEP if policy.ebba == "back_step" else post not in PARTWAY:
+                    failures.append(Failure(seed, run.player, Violation(EBBA_PACE, f"{run.player} {wrong}"), run.log))
+                elif policy.ebba == "back_step" and line is not None and all(b != line for b, _ in run.state.results):
+                    detail = f"{run.player} reached the back step and {line} never played"
+                    failures.append(Failure(seed, run.player, Violation(EBBA_PACE, detail), run.log))
+    return tuple(runs), tuple(failures)
+
+
+def step_failures(world: World, runs: tuple[Run, ...], held: dict[str, int] | None = None) -> tuple[Failure, ...]:
+    """A failure for each scene that waits on the back step (`step_scenes`) that came in none of the `runs` that reached
+    it and is not held (`pace_held.json`), and for each held scene that came or is not one of them."""
+    reached = [r for r in runs if post_on(r.state, r.state.day) == BACK_STEP]
+    if not reached:
+        return ()
+    came = {b for r in reached for b, _ in r.state.results}
+    bare = replace(reached[0], failures=())
+    branches = tuple(Branch(s, "the back step", bare, s in came, "Ebba at") for s in step_scenes(world))
+    return judged(branches, load_held(HELD_FILE) if held is None else held, "pace")
+
+
+def _play(library: Library, world: World, policy: Policy, aim: str | None, until: int | None, seed: int) -> Run:
+    name = policy.name if aim is None else f"{policy.name}:{aim}"
+    day = ending_day(world) if until is None else until
+    return play(library, seed, name, day, using=policy_player(world, policy, aim, seed), checked=False)
