@@ -169,6 +169,40 @@ every name, the check to run before pushing content with a new `when`. What runs
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
 
+## Replay cost
+
+Every request rebuilds the save's state by replay, from the snapshot its last command left (`decisions.md`, "The game
+is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
+stores each simulator log as a real save, cut at the first command on days 30, 150, 284 and 417, and sends the next
+Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first command after a deploy
+that changed the package) and with one. The bound is 100 ms, past which a response stops feeling instant.
+
+To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
+`api` container in the cluster repo's `gotobeds/api.yaml`<!--external-->; the pod sets no CPU limit, and one uvicorn
+worker uses one core), e.g. `systemd-run --user --scope -p MemoryMax=192M python -m uvicorn
+gotobeds_app.api.app:create_app --factory --port 8991`, then from `app/`:
+`PYTHONPATH=. python ../tools/replay_cost.py --api http://127.0.0.1:8991 --database postgresql+psycopg://…`. The
+nodes are slower than a desktop, so scale by each node's factor: the same in-process replay timed in a pod of the
+deployed image on that node, with the api's limits, against the desktop.
+
+Measured 2026-12-01 on a shared Ryzen 7 7800X3D, 40 samples per case, milliseconds, each cell the slowest of the three
+kinds, the longest simulator log first (the sitter at seed 40, 320 commands by day 284; seeds 1 to 3 give 144 to 206;
+no run of seeds 1 to 40 plays more than nine commands after day 284, since the chapter skip passes empty days without a
+command):
+
+| Log at | Whole log: POST p50 / p95 | Snapshot: POST p50 / p95 | Seeds 1 to 3, whole log: POST p50 |
+|---|---|---|---|
+| day 30 | 22 / 27 | 9 / 9 | 11 to 18 |
+| day 150 | 49 / 54 | 11 / 14 | 26 to 33 |
+| day 284 | 63 / 69 | 10 / 11 | 25 to 42 |
+| day 417 | 58 / 64 | 6 / 7 | 23 to 37 |
+
+The nodes replay 1.6 to 1.8 times (iss's Ryzen 9 9955HX workers), 3.9 to 4.9 times (iss's Xeon E5-2697 v4 workers)
+and 3.1 to 4.1 times (asgard's workers) slower than the desktop, so without snapshots a day-284 command took about 100
+to 310 ms, and
+with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
+overstates the database's share, so these are upper bounds.
+
 ## Rules from day one
 
 - **Postgres 18 from the first table**, C collation. SQL lives only in `db/`, through SQLAlchemy Core into typed
