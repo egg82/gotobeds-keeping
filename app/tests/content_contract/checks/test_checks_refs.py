@@ -84,7 +84,7 @@ def test_every_calendar_event_id_is_accepted_for_an_event_supply() -> None:
 
 def test_each_line_of_a_scenes_want_must_name_a_line() -> None:
     want = {"recipe": "r_salve", "event": "carter", "line": "shop_says", "come": "shop_says", "now": "shop_says",
-            "later": "shop_says", "let_go": "shop_says"}
+            "later": "shop_says", "let_go": "shop_says", "decline": "Leave it"}
     recipe = {"id": "r_salve", "inputs": {"mint": 1}, "hours": [1], "makes": "balm", "known_from": {"day": 1, "slot": "morning"},
               "source": "draft"}
     def wanting(**lines: str):

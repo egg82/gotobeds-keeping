@@ -100,6 +100,7 @@ assert.equal(wantUnder(settled.wants[0]!, settled.wants[0]!.arrives!.day), 'The 
 // Once the salt is in, the note says so and never names the carter again; the line under it is the API's.
 const salted = counterFrom(eelAfternoon as StateView).wants[0]!;
 assert.deepEqual([salted.line.spans[0]!.text, wantUnder(salted, 2)], ['The salt has come.', 'You can salt the eels now.']);
+assert.equal(salted.decline, 'Leave them unsalted', 'the note turns the want down by what it gives up');
 assert.equal(wantUnder({ ...salted, under: null }, 2), null, 'come, with no line under it from the API: nothing drawn');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);

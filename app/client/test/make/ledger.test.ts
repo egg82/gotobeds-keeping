@@ -6,6 +6,7 @@ import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger'
 import { asDoc, asFake, FakeDocument } from '../dom';
 import wilfAfterNext from '../counter/fixtures/wilf_after_next.json';
 import promised from '../diagnosis/fixtures/serve_promised.json';
+import eelAfternoon from './fixtures/eel_afternoon.json';
 import madeForShelf from './fixtures/made_for_shelf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
@@ -45,3 +46,9 @@ const back = made.ledger[0]!.calls_back!;
 assert.equal(callBackWhen(back, back.day.day), `this ${back.slot}`);
 assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 1), 'tomorrow morning');
 assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 3), `on ${back.day.weekday.charAt(0).toUpperCase()}${back.day.weekday.slice(1)} morning`);
+
+// A want's note turns it down by what the player gives up, from the want's own `decline`; the commission's stays "Turn it down".
+const want = counterFrom(eelAfternoon as StateView).wants[0]!;
+const wantWall = asFake(drawLedger(asDoc(new FakeDocument()), [], () => {}, [want]));
+const button = wantWall.all().find((e) => e.dataset['action'] === 'note_decline')!;
+assert.equal(button.text, 'Leave them unsalted');

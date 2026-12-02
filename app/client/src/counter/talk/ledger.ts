@@ -97,7 +97,7 @@ function drawWant(doc: Document, want: WantView, send: Send, today: number): HTM
   li.dataset['visit'] = want.scene;
   const under = wantUnder(want, today);
   if (under !== null) li.append(el(doc, 'span', 'due', under));
-  li.append(actionButton(doc, 'note_turn_down', { visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
+  li.append(actionButton(doc, 'note_decline', { name: want.decline, visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
   return li;
 }
 

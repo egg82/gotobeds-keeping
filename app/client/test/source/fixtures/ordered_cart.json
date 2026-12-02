@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 25,
+  "save_id": 74,
   "commands": 8,
   "day": 2,
   "month": 2,
@@ -105,6 +105,7 @@
      "figures": [],
      "light": null
     },
+    "decline": "Leave them unsalted",
     "event": "carter",
     "event_name": "The carter",
     "arrives": null

@@ -29,6 +29,8 @@ class WantView(BaseModel):
     under: LineView | None
     """The line under `line` once `come` is true: that `recipe` can be made now, or, while it is known and the slot is
     one where `make` is refused by slot (the night), that it can be made in the morning. None otherwise."""
+    decline: str
+    """The label of the note's button that turns it down: what the player gives up."""
     event: str
     event_name: str
     arrives: DayView | None
@@ -57,6 +59,6 @@ def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
         out.append(WantView(scene=scene, recipe=want.recipe, come=come,
                             line=line_view(world.content, want.come if come else want.line, state),
                             under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known),
-                            event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),
+                            decline=want.decline, event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),
                             arrives=None if come else _arrives(state, world, want.event)))
     return out
