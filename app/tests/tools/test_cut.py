@@ -11,8 +11,10 @@ from assets.cut import NearlyEmpty
 from assets.__main__ import main
 from assets.edits import knotted_cord, pinned_bottle, teal_to_tan
 from assets.model import Cut, from_sheet
-from assets.source import MissingSource, icon_cell
+from assets.sheets import CHILDREN
+from assets.source import MissingSource, Source, icon_cell
 from assets.specs import all_cuts, tiles
+from assets.specs.scenery import GROUND, child
 from tests.tools.packs import fake_packs, paint
 
 SIZES = {"faces": (48, 48), "icons": (16, 16)}
@@ -143,3 +145,14 @@ def test_a_duplicate_id_in_the_spec_is_refused(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(tiles, "cuts", lambda: [dup, dup])
     with pytest.raises(AssertionError, match="share a kind and id"):
         all_cuts()
+
+
+def test_the_child_stands_on_the_grown_figures_ground_line(tmp_path: Path) -> None:
+    sheet = Image.new("RGBA", (192, 256))
+    sheet.paste(Image.new("RGBA", (10, 20), (200, 30, 30, 255)), (165, 140))
+    path = tmp_path / CHILDREN
+    path.parent.mkdir(parents=True)
+    sheet.save(path)
+    out = child(Source(tmp_path))
+    assert out.size == (10, 20 + GROUND)
+    assert out.getchannel("A").getbbox() == (0, 0, 10, 20), "her feet end GROUND rows above the file's bottom"
