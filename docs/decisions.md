@@ -746,7 +746,8 @@ The game says the fifth line is the shopkeeper's three times, so no single misse
   same command, so the note bears the name's day.
 - **Bryony's report:** on a morning she reports Ebba a post nearer, she says the marsh's people only come toward someone
   who can't let them go, so it is the shopkeeper's holding on that brings her (the bible's gauge rule). It is the
-  figure content's `gauge` scene, riding right after whichever report rides, once, and not while she is wary. On the
+  `ebba_gauge` scene, riding right after the reports, told once on a morning a report is due (`hold` `report` in any
+  post's band), and not while she is wary. On the
   hardest route Ebba never moves, so there is no report and no line: it teaches a first run what a second can act on.
 - **Ebba's last words to Abner**, in his offer and the entry it writes (`ebba_route`), in the owner's words (ruling on
   #90): "The last line on my list is for the one I kept. When they stop holding on, the marsh lets me go." Only a
@@ -966,8 +967,11 @@ causeway is also the Released ending's picture, so a line saying she stands at t
 arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
 dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
 only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
-(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The scenes are content (`figure.json`), one per
-post.
+(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The
+reports are scenes, one per post, each a riding scene (`days.riding`) whose `when` names its post on `hold` `report`:
+the post whose report is due today (`marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
+her post unless the window has shown her there since she reached it. The back step is never shown, so its report is always
+due.
 
 **Once an ending is fixed, her figure follows its fiction** (design ruling on #106, 2026-12-01). Every ending's content
 states who stands on the causeway (`figures`, required, so a new ending cannot leave it out), each entry a person (Ebba
@@ -1007,8 +1011,8 @@ the difference between dawn and dusk on day 284.
 
 Most signs have a day in `year.md`. Two cannot, because the player decides when their condition first holds: the first
 name written on Ebba's list, and Ebba reaching the back step. Those are riding scenes (`days.riding` in `days.json`),
-which come on a played day's morning after its beats and the Assessor's scenes and ahead of Ebba's report, whichever
-day that is, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
+which come on a played day's morning after its beats and the Assessor's scenes, whichever
+day that is, with Ebba's reports and the gauge last among them, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
 one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
 morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
 may name a `villager`, and then rides only on a played day that places a visit or scene of theirs, which is that
@@ -1028,6 +1032,10 @@ regular's visit; "their first visit after" is the first such day on which the `w
 - **Nothing moves to the front step.** The page draws no basket or pail at any step; Bryony's basket and Wilf's pail
   exist only in the shop's lines, so the signs are lines only.
 - **Rejected:** a flag on the save for "told once". A scene's own `unmet` says it, as every report does.
+- **Not on this list:** the Assessor's scenes and Wat's warning. A visit's scene comes at every visit that stands at its
+  stage, so it cannot be once-only (the check above), and no `when` says "the Assessor's visit stands at this stage
+  today" or "tomorrow's visit acts"; they ride from `marsh/assessor.py`'s ladder, ahead of this list. Ebba's line at
+  the back step is a beat that stops a skip, which a riding scene never does, so it stays too.
 - **Rejected:** one scene with a line per regular. Each regular's line comes on their own visit, and a scene that
   rides is one beat.
 
