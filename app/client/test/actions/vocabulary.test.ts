@@ -1,32 +1,32 @@
 // The vocabulary itself keeps the rule's table-level parts: the outcome decides the place, and one word means one
 // outcome. The drawn screens are held to it by render/actions.mjs. Each check is proved on a planted entry.
 import assert from 'node:assert/strict';
-import { ACTIONS, labelOf, type Action, type ActionId, type Outcome, type Region } from '../../src/actions/vocabulary';
+import { ACTIONS, labelOf, type Action, type Outcome, type Region } from '../../src/actions/vocabulary';
 
 /** Where each outcome may sit: next line in the slip's foot; decisions in the choices row, or inside the note, sheet or
- * working they belong to; spending time in the choices row or the bar (a sheet confirms it); panels from the bar; the
- * back room's night work and renewals from its table and wall. */
+ * working they belong to; spending time in the choices row or the bar (a sheet confirms it); panels from the bar, or
+ * from their own object on the work surface; the back room's night work and renewals from its table and wall. */
 const PLACES: Record<Outcome, Region[]> = {
   next_line: ['foot'],
   visitor_leaves: ['choices'],
   declines: ['choices', 'wall'],
   commits: ['choices', 'wall', 'sheet', 'working'],
-  opens_working: ['choices', 'wall', 'table'],
+  opens_working: ['choices', 'wall', 'surface'],
   spends_time: ['choices', 'bar', 'sheet'],
-  opens_sheet: ['bar'],
+  opens_sheet: ['bar', 'surface'],
   goes: ['bar', 'sheet', 'working'],
 };
 
-/** Today's controls outside their outcome's place, held so the list can only shrink: the counter top's tools open their
- * sheets from the table, and staying up is a slip on the back room's table. */
-const HELD: Partial<Record<ActionId, Region>> = { open_shelves: 'table', open_supplies: 'table', open_mortar: 'table', stay_up: 'table' };
+function misplaced(actions: Record<string, Action>): string[] {
+  return Object.entries(actions).filter(([, a]) => !PLACES[a.outcome].includes(a.region)).map(([id, a]) => `${id}: ${a.outcome} in ${a.region}`);
+}
 
-function misplaced(actions: Record<string, Action>, held: Record<string, Region | undefined>): string[] {
-  const out = Object.entries(actions).filter(([id, a]) => !PLACES[a.outcome].includes(a.region) && held[id] !== a.region)
-    .map(([id, a]) => `${id}: ${a.outcome} in ${a.region}`);
-  out.push(...Object.entries(held).filter(([id, r]) => actions[id] === undefined || PLACES[actions[id]!.outcome].includes(r!))
-    .map(([id]) => `${id}: held but in place now; take it off the list`));
-  return out;
+/** An action marked as the same as another must name one that exists, does the same thing, and sits elsewhere. */
+function badSame(actions: Record<string, Action>): string[] {
+  return Object.entries(actions).filter(([, a]) => a.same !== undefined).flatMap(([id, a]) => {
+    const other = actions[a.same!];
+    return other === undefined || other.outcome !== a.outcome || other.region === a.region ? [`${id}: same as ${a.same} does not hold`] : [];
+  });
 }
 
 const SAMPLE = { who: 'W', remedy: 'R', slot: 'S', hours: 2, event: 'E', day: 'D', room: 'O', name: 'N' };
@@ -47,11 +47,12 @@ function overloaded(actions: Record<string, Action>): string[] {
 
 const table: Record<string, Action> = ACTIONS;
 assert.ok(Object.keys(table).length > 0);
-assert.deepEqual(misplaced(table, HELD), []);
+assert.deepEqual(misplaced(table), []);
 assert.deepEqual(overloaded(table), []);
+assert.deepEqual(badSame(table), []);
 
-assert.equal(misplaced({ ...table, go_on: { ...table['go_on']!, region: 'choices' } }, HELD).length, 1, 'an advance in the choices row is caught');
-assert.equal(misplaced(table, { ...HELD, close: 'sheet' }).length, 1, 'a held entry that is in place is caught');
+assert.equal(misplaced({ ...table, go_on: { ...table['go_on']!, region: 'choices' } }).length, 1, 'an advance in the choices row is caught');
+assert.equal(badSame({ ...table, note_hand_over: { ...table['note_hand_over']!, same: 'turn_down' } }).length, 1, 'a wrong same is caught');
 assert.equal(overloaded({ ...table, passed_on: { label: () => 'Go on', outcome: 'goes', region: 'sheet' } }).length, 1,
   '"Go on" meaning anything but the next line is caught');
 

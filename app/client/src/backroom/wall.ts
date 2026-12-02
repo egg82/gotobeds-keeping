@@ -18,7 +18,7 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
 
 /** The frame's "Renew" with what it costs; it opens the threading while the rules allow, and pulses refused otherwise. */
 function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
-  const button = actionButton(doc, 'renew', {}, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, el(doc, 'span', 'price', renew.price));
+  const button = actionButton(doc, 'renew', { threading: renew.threading }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, el(doc, 'span', 'price', renew.price));
   button.setAttribute('aria-label', `Renew ${renew.title}: ${renew.price}. ${renew.due}.`);
   return [button];
 }

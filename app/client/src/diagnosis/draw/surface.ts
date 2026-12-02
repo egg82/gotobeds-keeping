@@ -28,7 +28,7 @@ function foot(doc: Document, ui: Ui, walking: boolean, leave: Leave): HTMLElemen
   const commit = commitControl('settle_on_it', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const leaving = !ui.guided && !ui.locked;
   if (walking) return el(doc, 'div', 'dx-foot');
-  const back = leaveButton(doc, leaving ? () => leave.back() : null);
+  const back = leaveButton(doc, 'counter', leaving ? () => leave.back() : null);
   return workingRegion(el(doc, 'div', 'dx-foot', back, commit));
 }
 

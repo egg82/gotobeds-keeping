@@ -18,7 +18,7 @@ import { actionButton, sheetOf } from '../../actions/vocabulary';
 function card(doc: Document, row: Row, send: Send, lit: boolean | null): HTMLElement {
   const uses = row.uses.map((use) =>
     el(doc, 'span', 'item', use.icon === null ? '' : sprite(doc, 'icons', use.icon, 'icon grade', 'var(--su)'), use.text));
-  const make = actionButton(doc, 'make', {}, lit === true ? 'obj make-go target' : 'obj make-go',
+  const make = actionButton(doc, 'make', { recipe: row.command.payload.recipe }, lit === true ? 'obj make-go target' : 'obj make-go',
     lit === false ? null : (b) => send(row.command.kind, row.command.payload, b));
   make.setAttribute('aria-label', row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`);
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));

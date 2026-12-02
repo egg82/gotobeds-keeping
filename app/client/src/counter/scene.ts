@@ -83,7 +83,7 @@ function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: 
   wall.append(
     winSlot(doc, counter),
     plaque(doc, counter),
-    drawLedger(doc, counter?.ledger ?? [], actions.send),
+    drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.visit?.owing?.visit ?? null),
     parts.portrait,
     talk(doc, parts.slip, parts.choices),
   );
@@ -121,7 +121,7 @@ function shelves(doc: Document, counter: Counter | null, actions: Actions, guide
 }
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
-  const top = region(el(doc, 'div', 'surface region planks'), 'table');
+  const top = region(el(doc, 'div', 'surface region planks'), 'surface');
   if (counter !== null) top.append(...blankRow(doc, counter.blanks), drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
   top.append(shelves(doc, counter, actions, guide), supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide),

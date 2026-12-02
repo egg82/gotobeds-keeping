@@ -6,7 +6,7 @@ import { el } from '../counter/dom';
 import type { Counter } from '../counter/facts';
 import { hourOf } from '../counter/room/hour';
 import { candle, endButton, plaque, shelfBar, shelfButton, winSlot } from '../counter/scene';
-import { actionButton, region } from '../actions/vocabulary';
+import { actionButton, decision, region } from '../actions/vocabulary';
 import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
@@ -30,7 +30,7 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   years.setAttribute('aria-label', `The workings so far: ${room.years}`);
   const wall = el(doc, 'div', 'band-top region wall');
   wall.append(winSlot(doc, counter), plaque(doc, counter), years,
-    drawWall(doc, room.rings, (renew, control) => actions.openWork(renew, control)));
+    drawWall(doc, room.rings, (renew, control) => actions.openWork(renew, control)), choices(doc, room.stayUp, actions));
   return wall;
 }
 
@@ -39,17 +39,21 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   const note = !('kind' in work) ? '' : work.kind === 'release' ? work.later : work.kind === 'forget' ? work.short : '';
   const later = note !== '' ? [el(doc, 'span', 'k', note)] : [];
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), el(doc, 'span', 'price', work.price), ...later];
-  if (!work.workable) return actionButton(doc, 'open_work', { name: work.title }, 'obj case-slot work-slip', null, ...parts);
-  const slip = actionButton(doc, 'open_work', { name: work.title }, 'obj case-slot diagnosis-slot work-slip', (b) => actions.openWork(work, b), ...parts);
+  const fill = { name: work.title, visit: work.visit };
+  if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);
+  const slip = actionButton(doc, 'open_work', fill, 'obj case-slot diagnosis-slot work-slip', (b) => actions.openWork(work, b), ...parts);
   slip.dataset['visit'] = work.visit;
   return slip;
 }
 
-/** Staying up, a slip on the table beside the work: its price is said on it, and it asks once. */
-function stayUpSlip(doc: Document, stay: StayUpFacts, actions: RoomActions): HTMLElement {
+/** The back room's choices row: staying up, which spends time (the front room's wait, at night). Its price is said on
+ * it, and it asks once. */
+function choices(doc: Document, stay: StayUpFacts | null, actions: RoomActions): HTMLElement {
+  const row = decision(region(el(doc, 'div', 'choices'), 'choices'));
+  if (stay === null) return row;
   const parts = [el(doc, 'span', 'price', stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
-  return actionButton(doc, 'stay_up', {}, stay.workable ? 'obj case-slot diagnosis-slot work-slip stay-up' : 'obj case-slot work-slip stay-up',
-    stay.workable ? (b) => actions.stayUp(b) : null, ...parts);
+  row.append(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', stay.workable ? (b) => actions.stayUp(b) : null, ...parts));
+  return row;
 }
 
 /** What the last working said, read on the table, in the shop's voice or the visitor's. */
@@ -63,9 +67,9 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 }
 
 function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
-  const table = region(el(doc, 'div', 'surface region planks'), 'table');
+  const table = region(el(doc, 'div', 'surface region planks'), 'surface');
   table.append(...[...room.work, ...room.releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
-    ...(room.stayUp === null ? [] : [stayUpSlip(doc, room.stayUp, actions)]), ...said(doc, lines), el(doc, 'span', 'spacer'),
+    ...said(doc, lines), el(doc, 'span', 'spacer'),
     candle(doc, hourOf(counter.slot)));
   return table;
 }

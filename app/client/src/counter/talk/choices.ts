@@ -33,12 +33,12 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
 export function choiceSpecs(visit: CounterView, waiting = false): Spec[] {
   const letGo = spec('let_go', { who: 'them' }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit, waiting);
-  if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name }, 'terms', { visit: visit.beat, term: t.term }));
+  if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
     const take = spec('take_trade', {}, 'trade', { visit: visit.beat });
     return visit.trade?.takeable === true ? [take, letGo] : [letGo];
   }
-  const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', {}, 'decline', { visit: visit.beat }), quiet: true }] : [];
+  const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', { visit: visit.beat }, 'decline', { visit: visit.beat }), quiet: true }] : [];
   if (visit.kind === 'ask') {
     const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     return [...(picks.length > 0 ? picks : [letGo]), ...decline];
@@ -57,7 +57,7 @@ function owingSpecs(visit: CounterView, waiting: boolean): Spec[] {
   if (owing == null) return waiting ? [{ ...spec('let_go', { who: first }, 'next'), quiet: true }] : [];
   const remedy = { remedy: owing.remedy.name };
   if (!owing.handable) return [spec('not_ready', remedy, 'next')];
-  const hand: Spec = { ...spec('hand_over', remedy, 'hand_over', { visit: owing.visit }), primary: true,
+  const hand: Spec = { ...spec('hand_over', { ...remedy, visit: owing.visit }, 'hand_over', { visit: owing.visit }), primary: true,
     ...(owing.leavable ? {} : { lit: true as const }) };
   return owing.leavable ? [hand, { ...spec('let_go_without', { who: first }, 'next'), quiet: true }] : [hand];
 }

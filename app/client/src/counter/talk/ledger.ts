@@ -45,27 +45,31 @@ export function noteOf(entry: LedgerView): Note {
   };
 }
 
-function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
+/** `owedHere`: the note whose villager is at the counter now, owed what it holds; the choices row hands it over, so the
+ * note does not. */
+function drawNote(doc: Document, note: Note, send: Send, owedHere: boolean): HTMLElement {
   const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(el(doc, 'span', 'due', note.due));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
-  for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label }, 'obj hand', (b) => send('terms', term.payload, b)));
-  if (note.hand !== null) {
+  const visit = note.visit;
+  for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label, visit }, 'obj hand', (b) => send('terms', term.payload, b)));
+  if (note.hand !== null && !owedHere) {
     const hand = note.hand;
-    li.append(actionButton(doc, 'note_hand_over', {}, 'obj hand', (b) => send(hand.kind, hand.payload, b)));
+    li.append(actionButton(doc, 'note_hand_over', { visit }, 'obj hand', (b) => send(hand.kind, hand.payload, b)));
   }
   if (note.decline !== null) {
     const decline = note.decline;
-    li.append(actionButton(doc, 'note_turn_down', {}, 'obj hand quiet', (b) => send(decline.kind, decline.payload, b)));
+    li.append(actionButton(doc, 'note_turn_down', { visit }, 'obj hand quiet', (b) => send(decline.kind, decline.payload, b)));
   }
   return li;
 }
 
-export function drawLedger(doc: Document, entries: LedgerView[], send: Send): HTMLElement {
+/** `owedAtCounter`: the commission whose villager is at the counter, owed it (the counter's `owing.visit`), or null. */
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send, owedAtCounter: string | null = null): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry), send, entry.visit === owedAtCounter));
   return wall;
 }

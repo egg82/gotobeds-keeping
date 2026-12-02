@@ -8,8 +8,9 @@
 .back .band-top {
   grid-template-columns: 21% minmax(0, 1fr);
   grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas: "win wall" "plaque wall" "years wall" ". wall";
+  grid-template-areas: "win wall" "plaque wall" "years wall" ". choices";
 }
+.back .band-top > .choices { grid-area: choices; align-self: start; }
 .back .years { grid-area: years; margin: 0; align-self: start; justify-self: start; padding: .3em .6em;
   background: rgba(17, 23, 21, .72); border-left: calc(var(--u) * 1px) solid var(--g5); color: var(--g7); font-size: .9em; }
 
@@ -42,8 +43,8 @@
 
 [data-layout="tall"] .back .band-top {
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto auto;
-  grid-template-areas: "plaque win" "years win" "wall wall";
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas: "plaque win" "years win" "wall wall" "choices choices";
 }
 [data-layout="tall"] .keepings { padding-top: calc(var(--iu) * 9px); }
 [data-layout="tall"] .back .surface { align-content: flex-start; }
@@ -53,8 +54,9 @@
 .keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
 .keep .renew .price { font-size: .85em; color: var(--g7); }
 
-/* Staying up: a slip beside the night's work, priced in the morning it costs. */
-.stay-up .price { color: #7a4d0b; }
+/* Staying up: the back room's one choice, priced in the morning it costs. */
+.choices .stay-up { flex-direction: column; align-items: flex-start; gap: .15em; }
+.choices .stay-up .price, .choices .stay-up .k { font-size: .85em; color: var(--g7); }
 /* A jar lit since the shelf was last opened: the shelf's button glints, a still frame (no animation, so reduced motion
    loses nothing), with its jar drawn warm instead of graded. */
 .shelf .obj.glint { --fr: var(--f-live_hi); outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }

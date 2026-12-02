@@ -3,12 +3,13 @@
 // place"); `render/actions.mjs` holds every drawn control to this table.
 import { el, inert, type Child } from '../counter/dom';
 
-/** What the player sees happen. `goes` is closing what is open, a working's way back, a door or the menu: nothing spent. */
+/** What the player sees happen. `goes` leaves the current view and changes nothing (a sheet's Close, a working's way back,
+ * a door, the menu); its label says where the player ends up. */
 export type Outcome = 'next_line' | 'visitor_leaves' | 'opens_working' | 'opens_sheet' | 'spends_time' | 'commits' | 'declines' | 'goes';
 
-/** Where a control sits: the slip's foot, the choices row, the edge shelf, the counter top (or the back room's table),
- * the wall (commission notes, keepings), inside a sheet, inside a working. */
-export type Region = 'foot' | 'choices' | 'bar' | 'table' | 'wall' | 'sheet' | 'working';
+/** Where a control sits: the slip's foot, the choices row, the edge shelf (the bar), the work surface (the counter top,
+ * the back room's table), the wall (commission notes, keepings), inside a sheet, inside a working. */
+export type Region = 'foot' | 'choices' | 'bar' | 'surface' | 'wall' | 'sheet' | 'working';
 
 /** The fields a label names: a person's first name, a remedy, a slot, a count, or a content option's own name. */
 export type Fill = Record<string, string | number>;
@@ -19,9 +20,11 @@ export interface Action {
   region: Region;
   /** A second thing that happens with the outcome, which no other choice beside it may also do. */
   also?: Outcome;
-  /** A content option (an ask's pick, a patron's term, a wait's event, a recipe card): one action that may repeat in a
-   * decision, once per option, labelled from the option's own fields. */
+  /** Drawn once per option or entry (an ask's pick, a patron's term, a wait's event, a recipe card, a wall note): one
+   * action that may repeat, told apart by its fill, labelled from the option's own fields. */
   content?: true;
+  /** The same action drawn in another region (a wall note's hand-over is the counter's): never both on one screen. */
+  same?: string;
 }
 
 /** "Wait for the carter": an event's name, its leading article lowered to sit mid-sentence. */
@@ -52,16 +55,16 @@ export const ACTIONS = {
   sit: { label: (f) => (f['hours'] === 1 ? 'Sit an hour' : `Sit ${String(f['hours'])} hours`), outcome: 'spends_time', region: 'choices' },
   sit_out: { label: (f) => `Sit out the ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'choices' },
 
-  note_term: { label: named, outcome: 'commits', region: 'wall', content: true },
-  note_hand_over: { label: fixed('Hand over'), outcome: 'commits', region: 'wall' },
-  note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall' },
+  note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },
+  note_hand_over: { label: fixed('Hand over'), outcome: 'commits', region: 'wall', content: true, same: 'hand_over' },
+  note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   renew: { label: fixed('Renew'), outcome: 'opens_working', region: 'wall', content: true },
 
-  open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'table' },
-  open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'table' },
-  open_mortar: { label: fixed('Mortar'), outcome: 'opens_sheet', region: 'table' },
-  open_work: { label: named, outcome: 'opens_working', region: 'table', content: true },
-  stay_up: { label: fixed("Stay up: costs a night's sleep"), outcome: 'spends_time', region: 'table' },
+  open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
+  open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'surface' },
+  open_mortar: { label: fixed('Mortar'), outcome: 'opens_sheet', region: 'surface' },
+  open_work: { label: named, outcome: 'opens_working', region: 'surface', content: true },
+  stay_up: { label: fixed("Stay up: costs a night's sleep"), outcome: 'spends_time', region: 'choices' },
 
   open_grimoire: { label: fixed('Grimoire'), outcome: 'opens_sheet', region: 'bar' },
   open_calendar: { label: fixed('Calendar'), outcome: 'opens_sheet', region: 'bar' },
@@ -70,8 +73,8 @@ export const ACTIONS = {
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
   end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar' },
   menu: { label: fixed('Menu'), outcome: 'goes', region: 'bar' },
-  to_back_room: { label: fixed('Back room'), outcome: 'goes', region: 'bar' },
-  to_counter: { label: fixed('Counter'), outcome: 'goes', region: 'bar' },
+  to_back_room: { label: fixed('Into the back room'), outcome: 'goes', region: 'bar' },
+  to_counter: { label: fixed('Back to the counter'), outcome: 'goes', region: 'bar' },
 
   close: { label: fixed('Close'), outcome: 'goes', region: 'sheet' },
   make: { label: fixed('Make'), outcome: 'commits', region: 'sheet', content: true },
@@ -82,8 +85,7 @@ export const ACTIONS = {
   end_slot_go: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'sheet' },
   sit_out_go: { label: (f) => `Sit out the ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'sheet' },
 
-  leave_working: { label: fixed('Back'), outcome: 'goes', region: 'working' },
-  back_after_working: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
+  back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
   settle_on_it: { label: fixed('Settle on it'), outcome: 'commits', region: 'working' },
   tie_off: { label: fixed('Tie off'), outcome: 'commits', region: 'working' },
   unthread: { label: fixed('Unthread it'), outcome: 'commits', region: 'working' },
