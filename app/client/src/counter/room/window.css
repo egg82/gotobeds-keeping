@@ -26,6 +26,7 @@
 /* The season tints the backdrop and the fog; the weather's fog and light are set in window.ts. The sill's piece sits on
    the pane's bottom edge, under the frame. */
 .win .sill { position: absolute; left: calc(3px * var(--wu)); bottom: calc(3px * var(--wu)); z-index: 2; image-rendering: pixelated; }
+.win .sill img { filter: var(--grade) brightness(.62) contrast(.85); }
 :is(.win, .wv-pane)[data-season="winter"] .bd { filter: hue-rotate(185deg) saturate(.8) brightness(1.1); }
 :is(.win, .wv-pane)[data-season="thaw"] .bd { filter: saturate(.75) brightness(.97); }
 :is(.win, .wv-pane)[data-season="green"] .bd { filter: sepia(.35) hue-rotate(55deg) saturate(1.5); }
@@ -60,7 +61,7 @@
    scale, about the post's height, as the mock-up draws her. */
 .view .figure {
   --fs: max(1, round(var(--s) * var(--vk) * .4));
-  position: absolute; translate: -50% -100%; filter: brightness(.12) opacity(.72);
+  position: absolute; translate: -50% -100%; filter: brightness(0) invert(.12);
   left: calc(50% - (var(--edge) * var(--vk) + 9 * var(--fs)) * 1px + var(--n) * 17 * var(--fs) * 1px);
   top: calc(100% - (var(--b) * var(--vk) - 7 * var(--fs)) * 1px);
 }
