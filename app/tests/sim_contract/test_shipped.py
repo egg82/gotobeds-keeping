@@ -21,6 +21,7 @@ from tests.sim_contract.lib import library
 
 SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
+"""The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
 """Day 22's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
 pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
@@ -28,7 +29,6 @@ pick, because the player's own choice comes from the seed's random stream and mo
 
 def _playing(seed: int, player: str, asked_by: str):
     return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], GRAN_ASKED_BY[asked_by]))
-"""The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 
 
 def per_pr_day(lib: Library) -> int:
