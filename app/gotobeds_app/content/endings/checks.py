@@ -8,7 +8,10 @@ a card that is no scene and `card_has_when` for a card with a `when`, which coul
 at `endings.endings[i]` for a second ending of the same kind for the same patrons (one shop, one Spread thin, one
 Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].ebba.day`
 for a move of Ebba's figure before the ending day, and `bad_value` at `endings.endings[i].ebba.post` for a post past
-`engine.FAR_POST`, which the window never draws; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
+`engine.FAR_POST`, which the window never draws; `unknown_id` at `endings.endings[i].when` for a mix's condition on a
+beat that is no visit or scene; for a condition on `heavier`, `heavier_unended` at it when its `when` names no
+ending (the costs still move until one is fixed), `unknown_id` at `.heavier` for a pair not in `engine.PAIRS`'s ids, and
+`unknown_state` at `.is[j]` for a cost not in that pair; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
 `when` names no ending, since only an ending's own scenes write the save once it is fixed.
 
 `ending_when(content, where, when, beat, is_visit)`, for a `when` on `ending`, on `door` or on `fiction`: `unknown_id` at
@@ -20,7 +23,7 @@ its day; and `before_ending` at `<where>` for a beat placed before the ending da
 
 from collections.abc import Iterator
 
-from ...engine import FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
+from ...engine import FAR_POST, NO_DOOR, PAIRS, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
 
 
@@ -35,6 +38,7 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
     for i, s in enumerate(content.scenes):
         if s.step is not None and (s.when is None or all(c.ending is None for c in s.when.conditions)):
             yield Problem(f"scenes[{i}].step", "step_unended")
+    yield from _heavier(content)
     ids = {e.id for e in endings.endings}
     for event in calendar.events:
         if event.closes_in_ending is not None and event.closes_in_ending not in ids:
@@ -54,11 +58,32 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"{where}.ebba.day", "before_ending")
         if e.ebba is not None and e.ebba.post is not None and e.ebba.post > FAR_POST:
             yield Problem(f"{where}.ebba.post", "bad_value")
+        beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
+        if e.when is not None and any(c.beat not in beats for c in e.when.conditions):
+            yield Problem(f"{where}.when", "unknown_id")
         yield from _card(content, e, where)
         key = (e.kind, frozenset(e.patrons))
         if key in seen:
             yield Problem(where, "duplicate_ending")
         seen.add(key)
+
+
+def _heavier(content: Content) -> Iterator[Problem]:
+    gated = [(f"visits[{i}].when", v.when) for i, v in enumerate(content.visits)]
+    gated += [(f"scenes[{i}].when", s.when) for i, s in enumerate(content.scenes)]
+    for where, when in gated:
+        found = () if when is None else when.conditions
+        for k, c in enumerate(found):
+            if c.heavier is None:
+                continue
+            at = where if len(found) == 1 else f"{where}[{k}]"
+            if all(x.ending is None for x in found):
+                yield Problem(at, "heavier_unended")
+            pair = PAIRS.get(c.heavier)
+            if pair is None:
+                yield Problem(f"{at}.heavier", "unknown_id")
+            yield from (Problem(f"{at}.is[{j}]", "unknown_state")
+                        for j, x in enumerate(c.states) if pair is not None and x not in pair)
 
 
 def _card(content: Content, e: EndingType, where: str) -> Iterator[Problem]:

@@ -9,7 +9,7 @@ it is None before the content's ending day, and from that day the rule picks it,
 4. Otherwise the top patron is the most trusted of those whose way is finished (ties: the way finished first, then
    content order), and the second the most trusted of the other patrons (ties: content order). When the second's trust
    is at least three-quarters of the top's, both are above 0, and the pair has a mixed ending whose row's ways
-   (`finished`, `unfinished`) stand as it requires, the mix plays; otherwise the top patron's ending plays, with the
+   (`finished`, `unfinished`) and the results its `when` names stand as it requires, the mix plays; otherwise the top patron's ending plays, with the
    second at the door in the last scene.
 
 The ending is fixed on `State.ending` by the first command that reaches it (`fix`), and play after it is its own
@@ -22,6 +22,7 @@ it is, through a `when` on `fiction` (`fiction_state`)."""
 from dataclasses import replace
 
 from ..content import Content, EndingType, Endings, When
+from ..passing.stood import standing
 from ..standing.costs import walk_day
 from ..standing.pages import finishing_piece
 from ..standing.patrons import trust
@@ -59,11 +60,12 @@ def _by_trust(state: State, world: World, endings: Endings) -> tuple[EndingType 
 
 
 def _mix_plays(state: State, mix: EndingType, top: str, second: str, finished: set[str]) -> bool:
-    """Both patrons trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways
-    the mix's row requires finished, or unfinished, are."""
+    """Both patrons trust the shopkeeper (above 0), the second at least three-quarters as much as the top, the ways the
+    mix's row requires finished, or unfinished, are, and the results its row's `when` names stand so."""
     t, s = trust(state, top), trust(state, second)
+    stands = mix.when is None or all(standing(state, c.beat or "") in c.states for c in mix.when.conditions)
     return (t > 0 and s > 0 and 4 * s >= 3 * t and set(mix.finished) <= finished
-            and not set(mix.unfinished) & finished)
+            and not set(mix.unfinished) & finished and stands)
 
 
 def _pick(state: State, world: World, endings: Endings) -> tuple[EndingType | None, str | None]:

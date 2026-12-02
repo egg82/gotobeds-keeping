@@ -5,6 +5,8 @@ from typing import Any
 from ..fields import Fault, at, choice, count, faults_as, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
 from .model_endings import ENDING_KINDS, FICTIONS, PATRONS_OF_KIND, EbbaMove, EndingType, Endings
+from .model_when import When
+from .parse_visits import when_from_data
 
 
 def _move(data: Any, where: str) -> EbbaMove | None:
@@ -16,7 +18,7 @@ def _move(data: Any, where: str) -> EbbaMove | None:
 
 
 def _ending(data: Any, where: str) -> EndingType:
-    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card"))
+    o = obj(data, where, ("id", "kind", "patrons", "ebba", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -36,7 +38,15 @@ def _ending(data: Any, where: str) -> EndingType:
         raise Fault(at(where, "fiction"), "bad_value")
     return EndingType(text(o["id"], at(where, "id")), kind, patrons, source(o, where), ways["finished"], ways["unfinished"],
                       fiction=fiction, scenes=scenes, ebba=_move(o["ebba"], at(where, "ebba")),
-                      card=text(o["card"], at(where, "card")) if "card" in o else None)
+                      card=text(o["card"], at(where, "card")) if "card" in o else None,
+                      when=_when(o["when"], at(where, "when"), kind) if "when" in o else None)
+
+
+def _when(data: Any, where: str, kind: str) -> When:
+    when = when_from_data(data, where)
+    if kind != "mix" or any(c.beat is None for c in when.conditions):
+        raise Fault(where, "bad_value")
+    return when
 
 
 @faults_as(ContentFormatError)
