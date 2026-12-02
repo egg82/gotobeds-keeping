@@ -7,8 +7,8 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, Choose, Command, Decline, EndSlot, Next, Reply, Serve, State, Trade, Visit, WaitFor, World,
-    counter, standing,
+    DECLINED, TRADE_HOURS, CallBack, Choose, Command, Decline, EndSlot, Next, Renew, Reply, Serve, State, Thread, Trade, Visit,
+    WaitFor, World, counter, standing, takes_last_years,
 )
 
 from ..players import Player, working_player
@@ -67,9 +67,10 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     return next(_serves(library, visit, None if aim == "owed" else aim), None)
 
 
-def steered(aims: tuple[Aim, ...], waits: bool = False) -> Player:
+def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> Player:
     """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
-    a wait lets an aimed beat go unplayed, unless `waits`."""
+    a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
+    years to the limit: the walk into the marsh at dawn leaves no later beat to come."""
     avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
 
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
@@ -79,7 +80,10 @@ def steered(aims: tuple[Aim, ...], waits: bool = False) -> Player:
             if command is not None:
                 return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
-        return EndSlot() if isinstance(command, WaitFor) and not waits else command
+        if isinstance(command, WaitFor) and not waits or (
+                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state)):
+            return EndSlot()
+        return command
 
     return player
 
