@@ -43,7 +43,7 @@ export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[]
   box.setAttribute('aria-label', 'Wait for');
   const showList = (): void => {
     const rows = options.map((o) => row(doc, o, () => showDetail(o)));
-    box.replaceChildren(el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows));
+    box.replaceChildren(...(rows.length === 0 ? [] : [el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows)]));
   };
   const showDetail = (option: Option): void => {
     box.replaceChildren(drawWaitDetail(doc, option, ledger, wall, send, showList));

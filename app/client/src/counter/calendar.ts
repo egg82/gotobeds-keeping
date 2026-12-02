@@ -103,14 +103,13 @@ function loading(counter: Counter, options: Option[]): Square[] {
   return marked([today, ...later.map((d) => blank(d, 'named', false))], counter.ledger).slice(0, SHOWN);
 }
 
-/** The walk's day is the last word: it and the days after carry no event, feast or deadline, and the days after are plain
- * squares, never the dashed "Nothing heard", and none is added past the week for a deadline. */
+/** Deadlines are composed here from the ledger, not served with the days: none is drawn on the walk's day or after it,
+ * nor a square past the week for one. */
 function pastTheWalk(squares: Square[]): Square[] {
   const at = squares.findIndex((s) => s.walk);
   if (at < 0) return squares;
   const kept = squares.filter((s, i) => i <= at || s.kind !== 'named');
-  for (const s of kept.slice(at)) Object.assign(s, { events: [], feast: null, pins: [] });
-  for (const s of kept.slice(at + 1)) s.kind = 'certain';
+  for (const s of kept.slice(at)) s.pins = [];
   return kept;
 }
 

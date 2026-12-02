@@ -6,7 +6,8 @@ from dataclasses import fields, replace
 import pytest
 
 from gotobeds_app.engine import (
-    CERTAIN_DAYS, WEEK_DAYS, Arrival, Open, RumourDay, Slot, World, arrivals_on, expected_on, new_game, schedule,
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, Open, Refused, RumourDay, Slot, WaitFor, World, apply, arrivals_on, expected_on, new_game,
+    preview_wait, schedule, waitable,
 )
 from tests.content_contract.build import Data, calendar, content, data, line, put
 
@@ -96,6 +97,21 @@ def test_once_the_last_years_are_paid_the_walk_day_shows_the_walk_and_nothing_af
     assert [d.walk for d in room.certain] == [False] * 3
     assert room.certain[2].arrivals and {d.day: d.rumours for d in room.rumoured}[6] == ("fog",)
     walking = schedule(replace(night, workings=((2, "keeping"),) * 8), w)  # the walk at day 3's dawn
-    assert [(d.day, d.walk) for d in walking.certain] == [(2, False), (3, True), (4, False)]
+    assert [(d.day, d.walk) for d in walking.certain] == [(2, False), (3, True), *[(d, False) for d in range(4, 9)]]
     assert all(d.arrivals == () and d.expected == () for d in walking.certain[1:])
-    assert walking.rumoured and all(d.rumours == () and d.expected == () for d in walking.rumoured)
+    assert walking.rumoured == () and len(walking.certain) == WEEK_DAYS  # the whole week is certain once the walk is set
+    assert all(d.arrivals == () and d.expected == () and not d.walk for d in walking.certain[2:])
+
+
+def test_a_wait_is_refused_on_or_after_the_walk_day() -> None:
+    w = world()
+    night = replace(new_game(1, w), day=2, slot=Slot.NIGHT)
+    walking = replace(night, workings=((2, "keeping"),) * 8)  # the walk at day 3's dawn; the carter next comes on day 4
+    assert preview_wait(replace(night, workings=((2, "keeping"),) * 7), w, "carter").arrives.day == 4
+    with pytest.raises(Refused) as caught:
+        preview_wait(walking, w, "carter")
+    assert caught.value.reason == "past_the_walk"
+    with pytest.raises(Refused) as applied:
+        apply(walking, WaitFor("carter"), w)
+    assert applied.value.reason == "past_the_walk"
+    assert {x.id: x.refused for x in waitable(walking, w)}["carter"] == "past_the_walk"

@@ -1859,7 +1859,8 @@ export interface components {
         };
         /**
          * SupplyDayView
-         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`): everything on it comes true.
+         * @description A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):
+         *     everything on it comes true. The walk's day and the days after it carry no event or feast.
          */
         SupplyDayView: {
             day: components["schemas"]["DayView"];
