@@ -1231,6 +1231,9 @@ advance button shows. Every option says what it does: when a visitor is owed a r
 the row's primary is "Hand over the sleep tea" (`handable`) with "Let Bryony go without it" quiet beneath, or, when it is
 not made yet, "Say the sleep tea is not ready". The wall note's "Hand over" stays a second way in. On the guided
 First's hand-over only the hand-over is offered (`leavable` false).
+A scene that offers a wait (`offered_wait`) is a decision too: the wait is the primary, dated from the offer's preview
+("Wait for the carter: Tuesday 3 February"), with "Let Wilf go" quiet beside it. Letting him go costs nothing: the wait
+stays in the calendar sheet until it is refused, and the wall's commissions keep their dates.
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer

@@ -24,9 +24,9 @@ export type Spec = { label: string; command: { kind: string; payload: Payload };
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
  * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
  * declinable offer adds turning it down last. */
-export function choiceSpecs(visit: CounterView): Spec[] {
+export function choiceSpecs(visit: CounterView, waiting = false): Spec[] {
   const next = (label: string): Spec => ({ label, command: { kind: 'next', payload: {} } });
-  if (visit.kind === 'scene') return owingSpecs(visit);
+  if (visit.kind === 'scene') return owingSpecs(visit, waiting);
   if (visit.terms != null) {
     return visit.terms.map((t) => ({ label: t.name, command: { kind: 'terms', payload: { visit: visit.beat, term: t.term } } }));
   }
@@ -47,13 +47,14 @@ export function choiceSpecs(visit: CounterView): Spec[] {
 const lower = (name: string): string => name.charAt(0).toLowerCase() + name.slice(1);
 
 /** A scene's decisions, when its visitor is owed something: handing it over when the API says it can be, then letting them
- * go without it (not offered on the guided First); or, when it is not made, saying so. A scene with nothing owed has no
- * decision: it ends on the slip's "Go on" (`goOnSpec`). */
-function owingSpecs(visit: CounterView): Spec[] {
+ * go without it (not offered on the guided First); or, when it is not made, saying so. A scene that offers a wait (the
+ * wait is drawn first, `waiting`) lets them go beside it. A scene with nothing owed and no wait has no decision: it ends
+ * on the slip's "Go on" (`goOnSpec`). */
+function owingSpecs(visit: CounterView, waiting: boolean): Spec[] {
   const { owing } = visit;
-  if (owing == null) return [];
-  const name = lower(owing.remedy.name);
   const first = visit.who[0]?.name.split(' ')[0] ?? 'them';
+  if (owing == null) return waiting ? [{ label: `Let ${first} go`, command: { kind: 'next', payload: {} }, quiet: true }] : [];
+  const name = lower(owing.remedy.name);
   if (!owing.handable) return [{ label: `Say the ${name} is not ready`, command: { kind: 'next', payload: {} } }];
   const hand: Spec = { label: `Hand over the ${name}`, command: { kind: 'hand_over', payload: { visit: owing.visit } }, primary: true,
     ...(owing.leavable ? {} : { lit: true as const }) };
@@ -61,8 +62,8 @@ function owingSpecs(visit: CounterView): Spec[] {
 }
 
 /** Advancing a scene that holds no decision: the slip's "Go on" at its last line sends `next`. Null for any beat with a decision. */
-export function goOnSpec(visit: CounterView | null): Spec | null {
-  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit).length === 0 ? { label: 'Go on', command: { kind: 'next', payload: {} } } : null;
+export function goOnSpec(visit: CounterView | null, waiting = false): Spec | null {
+  return visit !== null && visit.kind === 'scene' && choiceSpecs(visit, waiting).length === 0 ? { label: 'Go on', command: { kind: 'next', payload: {} } } : null;
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
@@ -111,10 +112,10 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (ready && visit === null && idle !== null) box.append('open' in idle ? offerButton(doc, idle, 'obj choice') : drawChoice(doc, idle, send));
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
-  if (offer !== null) box.append(offerButton(doc, offer, 'obj choice wait-offer'));
+  if (offer !== null) box.append(offerButton(doc, offer, 'obj choice wait-offer primary'));
   const look = lookOffer(visit, openCase);
   if (look !== null) box.append(offerButton(doc, look, 'obj choice primary'));
-  box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
+  box.append(...choiceSpecs(visit, offer !== null).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }
 

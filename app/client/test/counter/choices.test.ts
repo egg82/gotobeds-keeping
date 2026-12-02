@@ -6,6 +6,7 @@ import { choiceSpecs, goOnSpec, idleSpec, lookOffer } from '../../src/counter/ta
 import { talkFor } from '../../src/counter/talk/talk';
 import backMade from './fixtures/owing/made.json';
 import backUnmade from './fixtures/owing/unmade.json';
+import saltJar from '../make/fixtures/salt_jar_offers_wait.json';
 import bryonyState from './fixtures/bryony_state.json';
 import emptyCounter from './fixtures/empty_counter.json';
 import idleWait from './fixtures/idle/wait_result.json';
@@ -75,6 +76,14 @@ const unguided = { ...made.visit!, owing: { ...made.visit!.owing!, leavable: tru
 assert.deepEqual(labels(choiceSpecs(unguided)), ['Hand over the sleep tea', 'Let Bryony go without it'], 'later hand-overs can be left');
 assert.equal(choiceSpecs(unguided)[1]?.quiet, true);
 assert.equal(choiceSpecs(unguided)[0]?.lit, undefined);
+// Wilf's empty salt jar offers a wait for the carter: the wait is the first choice (drawn by drawChoices), letting him go
+// is beside it, and the scene has no Go on while the wait stands.
+const jar = counterFrom((saltJar as CommandResult).state);
+assert.equal(jar.visit?.kind, 'scene');
+assert.deepEqual(labels(choiceSpecs(jar.visit!, true)), ['Let Wilf go']);
+assert.equal(choiceSpecs(jar.visit!, true)[0]?.quiet, true);
+assert.equal(goOnSpec(jar.visit!, true), null);
+assert.notEqual(goOnSpec(jar.visit!, false), null, 'with no wait offered it is a plain Go on');
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);

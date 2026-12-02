@@ -7,7 +7,7 @@ import { el } from '../dom';
 import { drawSlip } from './slip';
 import { drawPage } from './page';
 import type { PageView } from '../../api';
-import type { Counter } from '../facts';
+import { dayText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
 import { traceLine } from '../../telemetry';
@@ -50,9 +50,10 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
   const guide = makeGuide(counter, ready);
-  const goOn = ready && guide === null ? goOnSpec(shown) : null;
+  const offer = counter?.offeredWait == null ? null
+    : { label: `${waitLabel(counter.offeredWait.name)}: ${dayText(counter.offeredWait.preview.arrives)}`, open: hands.openWait };
+  const goOn = ready && guide === null ? goOnSpec(shown, offer !== null) : null;
   const finish = goOn === null ? null : (control: HTMLElement) => hands.send(goOn.command.kind, goOn.command.payload, control);
-  const offer = counter?.offeredWait == null ? null : { label: waitLabel(counter.offeredWait.name), open: hands.openWait };
   return {
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
     slip: page !== null ? drawPage(doc, page, hands.closePage)
