@@ -1050,8 +1050,8 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
 tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
-night and the years, and the frame says both before the tap. A new keeping is still a threading puzzle; a ring already
-tied needs no new answer, so asking for one again only repeats work (owner, 2026-12-01). Mother Sedge's three rings and
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
