@@ -367,7 +367,9 @@ since it is written by the same deterministic step every replay runs.
 **Colouring.** Every ending but The shop is coloured by the cost paid most often (the marsh too, never light, since its
 years alone are more payments than `LIGHT_MOST`): years (each keeping or calling back paid, renewals included), sleep
 (each morning slept through) or memories (each forgetting), ties in that order. It counts payments, not units, because a
-forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. The shop is
+forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. Everyone else
+is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
+on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
 coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
 some or many customers on the last morning. Every threshold is a placeholder the simulator reads out.
 
@@ -471,6 +473,26 @@ the kettle boils. What it reads, each through a `when`: Lettice's own forgetting
 the morning after Christmas rather than sooner, since until play after the ending skips the days other endings own, a
 played day between 284 and 327 would stop Honest prices' skip short of Christmas.
 
+Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
+anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
+for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps (`bryony_tom_cough`
+standing `bryony_told`); Lettice has told the bar about the door (`lettice_dream` standing `lettice_confessed`); Kit has
+outgrown his coat and Wat asked him what he wants for Christmas (`wat_kit_grow` standing `kit_grows`); Maud made Abner
+rehang the gate (`abner_maud_changing` standing `maud_changing`). Then Cobb's April count of forty, Agnes growing in the
+lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
+church door moving and Hob's milk turning. The rule leaves each of those results exactly one value, so each clause names
+it alone, and its test derives that value from the shipped visits: a result added later that also meets the real
+problem fails it. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
+the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
+name on the last line of Ebba's list, shown beside the scene. In the sleep version it is four in the morning at the
+counter and they can't tell whether what they feel is relief; in the light version they slept, and stand in the open
+doorway. On the Friday (day 404, a cart day) Josiah passed a woman on the Coldhythe road at first light who wouldn't
+give her name or take a ride, and the game says nothing more (story bible, Magic rules, Decisions, "Hardest ending":
+released means free, and free includes not coming back). Smallest calls (draft): the village on the ending day rather
+than a last week at the counter, and the clear ninth of March for the empty causeway, since November has no clear
+morning after the ending day. The window still draws Ebba's figure on that morning until the figure follows the fixed
+ending (#230).
+
 Each other ending fills the slot in its own issue. Not built yet: what follows the last scene.
 
 **An ending's fiction is a field, so a beat can belong to every ending that shares it.** What is true in an ending's
@@ -501,7 +523,8 @@ nothing falls due and the previews list nothing due. With nothing open, the chap
 the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
 skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
-the time (day, slot, hours, beat, turn) and the scenes it records seen. The page shows no commission and no shelf to put
+the time (day, slot, hours, beat, turn), the scenes it records seen and the grimoire entries written by that ending's
+own scenes (the shopkeeper's line on Ebba's list). The page shows no commission and no shelf to put
 in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
 clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
 (`passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
@@ -526,7 +549,10 @@ rulings on #94, 2026-12-01):
 - Wat: Kit's keeping released whole at his third visit, once Kit is asked and says yes (`wat_kit_grow`, `kit_grows`),
   or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
   over (`wat_kit_cough`, `wat_easy_end`).
-- The shopkeeper's line: only the hardest ending writes it, on the morning the causeway is empty (#110 adds its entry).
+- The shopkeeper's line: only Everyone else is all right writes it, on the morning the causeway is empty, an entry about
+  `{"list": "you"}` written in the save's own name once that morning's causeway scene is seen with all four names
+  written. The content check refuses it learned by anything but a scene of that ending. It is not a patron's name, so
+  the `names` reading, the water mark and the jars never count it.
 
 Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
 week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
