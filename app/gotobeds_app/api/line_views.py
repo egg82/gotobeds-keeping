@@ -46,7 +46,7 @@ class LineView(BaseModel):
     """The speaker's mood for the line, an authored word the page may pick a portrait by."""
     spans: list[SpanView]
     """The text in order; a plain line is one span pointing at nothing."""
-    backdrop: str | None
+    backdrop: str | None = None
     """The picture to draw behind the line, "counter" or "window"; None when the page keeps the one it has."""
 
 

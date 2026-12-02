@@ -3898,8 +3898,7 @@
           "id",
           "speaker",
           "mood",
-          "spans",
-          "backdrop"
+          "spans"
         ],
         "title": "LineView",
         "description": "One line to show."

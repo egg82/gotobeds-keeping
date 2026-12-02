@@ -1230,7 +1230,7 @@ export interface components {
             /** Spans */
             spans: components["schemas"]["SpanView"][];
             /** Backdrop */
-            backdrop: string | null;
+            backdrop?: string | null;
         };
         /** ListLineView */
         ListLineView: {

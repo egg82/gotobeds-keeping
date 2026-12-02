@@ -366,6 +366,12 @@
    "5 March. Hob Dunnage, chest syrup. Two pats of butter for it.",
    "8 March. Bryony brought the first nettles. I owe her honey."
   ],
+  "news_from": 3,
+  "unwritten": [
+   "9 March.",
+   "10 March.",
+   "11 March."
+  ],
   "lines": [
    {
     "id": "opening_upriver",
@@ -377,11 +383,12 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You came upriver to Mardle for one summer to keep Ebba Gotobed's books, and stayed nine years.",
+      "text": "You came upriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years.",
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": "counter"
    },
    {
     "id": "opening_ague",
@@ -393,11 +400,12 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Three winters ago you nearly died of the fen ague. In the spring it lifted.",
+      "text": "Three winters ago the fen ague nearly killed you. It lifted in the spring.",
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": "counter"
    },
    {
     "id": "opening_third_post",
@@ -413,7 +421,8 @@
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": "window"
    },
    {
     "id": "opening_labels",
@@ -425,11 +434,29 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You never made a remedy yourself. You have her herb bed and her jars, and on every jar a label in her hand saying what it's for and who it's for.",
+      "text": "You have never made a remedy yourself. You have her herb bed and her jars, and every jar has a label in her hand that says what it is for and who it is for.",
       "points_at": [],
       "cue": null
      }
-    ]
+    ],
+    "backdrop": "counter"
+   },
+   {
+    "id": "opening_morning",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "It is Candlemas morning, the second of February, and the first you will spend behind the counter without Ebba. Before you have lit the candle, the bell over the door rings.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": "counter"
    }
   ],
   "label": "Hob. Not more than two spoons, though he will try for three.",
