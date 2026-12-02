@@ -244,7 +244,9 @@ simulator's runs on the shipped content and stamps them from the seconds the run
 
 `python -m gotobeds_app.trace <save>` prints one save's playthrough as a timeline, one line per entry: its committed
 commands from the database `DATABASE_URL` names, and its page reports (`decisions.md`, "A playthrough is traced by
-ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. `--follow` keeps polling every few seconds and
+ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. A `dwell` report is sent when its line is
+replaced, so it is stamped with the moment the line left the screen, and `seconds` says how long it was there, not whether anyone was looking. Deleting
+a save deletes its commands, after which the reader answers "no such save"; the page reports stay in Loki. `--follow` keeps polling every few seconds and
 prints what arrives; a line Loki takes in late can print after a later one. Alloy ships the api pods' stdout with the
 labels `namespace="gotobeds"` and `container="api"`, which the reader selects on (`app/gotobeds_app/trace/loki.py`).
 Each site has its own Loki, so name both, comma-separated, to read a player whose requests went to both. With
