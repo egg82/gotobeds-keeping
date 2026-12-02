@@ -459,7 +459,7 @@
   "hours": 1,
   "ends_slot": false,
   "ends": null,
-  "place": "window"
+  "place": "door"
  },
  "shelves": [
   {

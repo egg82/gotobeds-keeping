@@ -37,6 +37,8 @@ class Scene:
     leaves: str | None = None
     """The line showing the cast go, said as the scene leaves the counter; None when nobody leaves (a scene with no
     cast, or one whose villager stays on into the next beat)."""
+    repeatable: bool = False
+    """The scene may come to the counter more than once in a day; any other plays its lines once a day."""
 
 
 @dataclass(frozen=True)

@@ -260,7 +260,7 @@
    "hours": 1,
    "ends_slot": false,
    "ends": null,
-   "place": "window"
+   "place": "door"
   },
   "shelves": [
    {
@@ -367,7 +367,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_label",
+   "id": "idle_peat_cart",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -376,7 +376,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You write a faded label out again in your own hand. Underneath, Ebba had spelled it with one letter fewer.",
+     "text": "A cart of cut peat creaks past. The driver lifts a hand to your window without looking up.",
      "points_at": [],
      "cue": null
     }

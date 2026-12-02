@@ -265,7 +265,7 @@
     "skip_line": null,
     "passing": []
    },
-   "place": "shop"
+   "place": "window"
   },
   "shelves": [
    {
@@ -372,7 +372,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_eel_boys",
+   "id": "idle_borrowed_jar",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -381,7 +381,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Two boys go down to the landing with an eel each, held up by the tail, arguing over whose is longer.",
+     "text": "A neighbour brings back a jar she borrowed, washed out, with a sprig of mint inside by way of thanks.",
      "points_at": [],
      "cue": null
     }

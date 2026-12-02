@@ -370,7 +370,7 @@
    "hours": 1,
    "ends_slot": false,
    "ends": null,
-   "place": "window"
+   "place": "shop"
   },
   "shelves": [
    {
@@ -477,7 +477,7 @@
  "passed": [],
  "said": [
   {
-   "id": "idle_winter_boys",
+   "id": "idle_buttons",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -486,7 +486,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Boys go along the street knocking for anything going. They skip your door, then come back for it.",
+     "text": "You sort the tray of loose buttons by size. Seven of them are the same horn button, off one coat.",
      "points_at": [],
      "cue": null
     }
