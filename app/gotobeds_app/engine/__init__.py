@@ -4,26 +4,7 @@ decides flavour only" and "Time is spent, never raced"). Callers import from `go
 
 # The calendar
 
-`Calendar` is an immutable value built from content data by `calendar_from_data(data)` (format and
-`CalendarFormatError(where, reason)`: `calendar_parse.py`; the app's data file and loader: `gotobeds_app.content`).
-It is passed to `new_game`, `apply` and `replay` explicitly; the engine holds no calendar of its own, and replaying a log
-under a different calendar may give a different state or a refusal. Game day 1 is `calendar.first_day`; later days are
-consecutive real dates (7-day weeks, real months), and no date ends the game. A year is never part of what a day reports.
-
-`calendar.facts(day) -> DayFacts` is a pure function of the calendar and the day number (>= 1). Its fields: `day`,
-`month`, `day_of_month`, `weekday` ("monday" to "sunday", lower case), `feast` (a `Mark(id, name, hour)` or None: the
-first listed feast whose rule holds that date), `village_names` (the `village_name` of every event that holds, in data
-order, events without one adding nothing), `events` (a `Mark` for every event that holds, in data order), `closed`
-(the slots the calendar closes that day, in slot order), `moon`, `season` (the id of the first listed season that
-holds, the data covering the whole year) and `weather` (the id of the first listed weather that holds, or None).
-
-A feast or event holds on a date when its rule matches: a weekday, a yearly month-day range (inclusive, repeating
-every year), or an explicit date. Ids are unique across feasts and events together.
-
-`moon` is a `Moon` or None. On a principal phase date (new, first_quarter, full, last_quarter, as listed in the data)
-it is that phase; on the dates between two listed phases it is the one after the earlier: waxing_crescent after new,
-waxing_gibbous after first_quarter, waning_gibbous after full, waning_crescent after last_quarter. Before the first
-listed date or after the last it is None (unknown), never extrapolated. With no phases listed it is always None.
+`Calendar`, built by `calendar_from_data(data)`, is passed to `new_game`, `apply` and `replay` explicitly (`calendar.py`).
 
 # Commands and rules
 
@@ -211,7 +192,8 @@ from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
     Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
-    Unthread, Wait, WaitFor, from_wire, to_wire)
+    Unthread, Wait, WaitFor)
+from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Figure, Idle, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Paid, Tag, Term, Used, grimoire_from_data
