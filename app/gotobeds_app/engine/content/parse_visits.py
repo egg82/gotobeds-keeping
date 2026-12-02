@@ -23,7 +23,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
                  "credits", "terms", "stays_until", "trust"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
-        promised = text(r["promised"], at(w, "promised")) if "promised" in r else None
+        promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
         asker = text(r["asker"], at(w, "asker")) if "asker" in r else None
         lets_go = text(r["lets_go"], at(w, "lets_go")) if "lets_go" in r else None
@@ -89,9 +89,9 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when",)),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaving")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaving")),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaving")),
 }
 
 
@@ -148,7 +148,7 @@ def when_from_data(data: Any, here: str) -> When:
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date"))
+                                      "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaving"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -168,6 +168,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         unannounced=flag(o["unannounced"], at(where, "unannounced")) if "unannounced" in o else False,
         second_chance_of=text(o["second_chance_of"], at(where, "second_chance_of")) if "second_chance_of" in o else None,
         fixed_by_date=flag(o["fixed_by_date"], at(where, "fixed_by_date")) if "fixed_by_date" in o else False,
+        leaving=text(o["leaving"], at(where, "leaving")) if "leaving" in o else None,
     )
 
 

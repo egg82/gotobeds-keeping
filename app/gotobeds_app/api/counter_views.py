@@ -187,11 +187,10 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:
-    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` line."""
+    """The lines that promised `visit` its night work: the pick's lines for an ask, else the reply's `promised` lines."""
     if visit.kind == "ask":
         return next(p.lines for p in visit.picks if p.outcome == outcome)
-    promised = visit.on_outcome[outcome].promised
-    return () if promised is None else (promised,)
+    return visit.on_outcome[outcome].promised
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
@@ -217,12 +216,36 @@ def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
     return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
 
 
+_AT_COUNTER = (engine.Next, engine.Serve, engine.Choose, engine.Terms, engine.Trade, engine.Decline)
+
+
+def _gone(before: engine.State, after: engine.State, command: engine.Command, world: engine.World) -> engine.Visit | None:
+    """The visit whose visitor `command` sees out of the shop: the one handed its remedy (whoever is at the counter, they
+    came for it), or the visit at the counter that a command acting there takes off it."""
+    if isinstance(command, engine.HandOver):
+        return next(v for v in world.content.visits if v.id == command.visit)
+    here = engine.counter(before, world)
+    if not isinstance(command, _AT_COUNTER) or here is None or engine.counter(after, world) == here:
+        return None
+    return next((v for v in world.content.visits if v.id == here), None)
+
+
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
+    """What `_said` gives, then, when the command sees a visitor out (`_gone`), their visit's `leaving` line, so every
+    way a visit ends shows them go."""
+    said, meets = _said(before, after, command, world)
+    gone = _gone(before, after, command, world)
+    leaving = None if gone is None else gone.leaving
+    return (said if leaving is None else [*said, line_view(world.content, leaving, after)]), meets
+
+
+def _said(before: engine.State, after: engine.State, command: engine.Command,
+          world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
     the visit or of a `hand_over`, or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `serve` that leaves
-    the visit owed says its `promised` line, if any, meeting nothing yet; a `make` stopped by a kept input says its
+    the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a front-room `wait` says the vignette it drew (`engine.vignette`); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
@@ -251,5 +274,5 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
         reply = visit.on_outcome[concluded]
         return [line_view(world.content, reply.line, after)], reply.meets
     owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
-    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else None
-    return ([line_view(world.content, promised, after)] if promised is not None else []), None
+    promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else ()
+    return [line_view(world.content, x, after) for x in promised], None

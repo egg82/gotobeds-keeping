@@ -68,8 +68,8 @@ class Reply:
     line: str
     hands_over: str | None = None
     """The counter remedy this diagnosis owes, handed over later from stock, or None when the serve concludes it."""
-    promised: str | None = None
-    """What the villager says when the work is promised (at the serve that makes it owed), or None."""
+    promised: tuple[str, ...] = ()
+    """What is said when the work is promised (at the serve that makes it owed), in order; empty for nothing."""
     works: str | None = None
     """The ring this outcome owes a threading of, worked at night (`back_room/night.py`), or None. At most one of
     `hands_over`, `works`, `releases`, `calls` and `forgets` is set."""
@@ -167,6 +167,9 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
+    leaving: str | None = None
+    """The shop's line showing the visitor go, said after the last word of whichever way the visit ends while they are
+    in the shop (`api/counter_views.py`, `said_lines`)."""
     second_chance_of: str | None = None
     """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
     has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
@@ -186,9 +189,9 @@ class Visit:
     def lines(self) -> tuple[str, ...]:
         """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
         and terms' lines in data order."""
-        replies = (x for r in self.on_outcome.values() for x in (r.line, r.promised, *(t.line for t in r.terms))
-                   if x is not None)
-        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies)
+        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
+        leaving = () if self.leaving is None else (self.leaving,)
+        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *leaving)
 
 
 @dataclass(frozen=True)

@@ -40,8 +40,10 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
                     if r.hands_over is not None and r.hands_over not in remedies)
-        yield from (Problem(f"{w}.on_outcome.{k}.promised", "unknown_id") for k, r in v.on_outcome.items()
-                    if r.promised is not None and r.promised not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.promised[{j}]", "unknown_id") for k, r in v.on_outcome.items()
+                    for j, x in enumerate(r.promised) if x not in lines)
+        if v.leaving is not None and v.leaving not in lines:
+            yield Problem(f"{w}.leaving", "unknown_id")
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()
@@ -160,7 +162,7 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
                 if owed is not None and v.due_in_days is None:
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
-            if r.promised is not None and not r.owes_work:
+            if r.promised and not r.owes_work:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")
             if (r.works is None) != (r.asker is None):
                 yield Problem(f"{w}.on_outcome.{k}.asker", "asker_without_works" if r.works is None else "works_without_asker")

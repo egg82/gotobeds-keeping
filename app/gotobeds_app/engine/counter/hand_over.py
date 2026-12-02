@@ -7,7 +7,7 @@ from ..errors import Refused
 from ..state import Open, State
 from ..stock import take
 from ..world import World
-from .visits import concluded, visit_of
+from .visits import behind, concluded, counter, go, visit_of
 
 
 def owed(state: State, visit: str) -> Open | None:
@@ -25,4 +25,14 @@ def hand_over(state: State, world: World, command: HandOver) -> State:
     visit = visit_of(world, entry.visit)
     if visit is None:
         return after
-    return concluded(after, world, visit, visit.on_outcome[entry.outcome])
+    return _came_for_it(state, concluded(after, world, visit, visit.on_outcome[entry.outcome]), world, visit.villager)
+
+
+def _came_for_it(state: State, after: State, world: World, villager: str) -> State:
+    """`after`, with the scene at the counter gone as by `Next()` when its `cast` holds `villager`: they came back for the
+    remedy and have it now, so the scene of them waiting for it is over."""
+    beat = counter(state, world)
+    scene = next((s for s in world.content.scenes if s.id == beat), None)
+    if beat is None or scene is None or villager not in scene.cast:
+        return after
+    return replace(go(after, world, beat), beat=behind(state, world))

@@ -1236,6 +1236,25 @@ with the coat she never confessed about.
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
 
+## Every visit ends with the visitor going
+
+A visit never ends with the shopkeeper staring at someone until they leave (owner, on #343). Whichever way it ends
+while the visitor is in the shop, the last thing on screen is their last word and then the visit's `leaving`: a line in
+the shop's voice that shows them go, the door and the bell. The server says it after the path's own lines whenever a
+command acting at the counter takes the visit off it (`next`, `serve`, `choose`, `terms`, `trade`, `decline`:
+`api/counter_views.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for it.
+A scene of that villager waiting for it at the counter ends with the hand-over (`engine/counter/hand_over.py`), so
+the page never reads "she is back on the step" after she has gone.
+
+Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
+Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
+telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
+coming back for it that afternoon. Then she goes. A reply's `promised` is a list for this.
+
+- **Rejected:** a leaving line per outcome. A visit is seen once, on one path, so one leaving per visit is never read
+  twice, and the server saying it means no path can miss it.
+- **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
+
 ## A releasing is paid in the morning it sleeps through
 
 A releasing (unthreading a keeping) takes the whole night, like a threading, and costs the next morning: the
