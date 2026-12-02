@@ -214,6 +214,18 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
+## Play time
+
+How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
+(`committed_at`), and `tools/play_minutes.py` turns one or more saves into minutes per kind of beat (serve, make,
+hand-over, each kind of night working, wait, scene seen, visit let go, and every other command by its kind). The gap
+before a command is charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away from the game and
+is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
+beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
+it, so the simulator's prices ("Simulator") can be set from the owner's and testers' play. From `app/`:
+`PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test reads a save the
+running API stored (`app/tests/tools/fixtures/capture_minutes.py` captures it).
+
 ## Rules from day one
 
 - **Postgres 18 from the first table**, C collation. SQL lives only in `db/`, through SQLAlchemy Core into typed
