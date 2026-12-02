@@ -5,19 +5,22 @@ finishing piece `<p>_end` is written once beat `<p>_offer` is seen, and the endi
 from dataclasses import replace
 from typing import Any
 
-from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Slot, State, Visit, World, calendar_from_data,
+from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Scene, Slot, State, Visit, World, calendar_from_data,
                                  endings_from_data, grimoire_from_data, villager_from_data)
 
 PATRONS = ("a", "b", "c", "d")
 DAY = 10
-ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [
+_BARE: list[dict[str, Any]] = [
     *({"id": f"{p}_own", "kind": "patron", "patrons": [p], "ebba": None, "source": "draft"} for p in PATRONS),
     {"id": "ab_mix", "kind": "mix", "patrons": ["a", "b"], "finished": ["a", "b"], "ebba": None, "source": "draft"},
     {"id": "ac_mix", "kind": "mix", "patrons": ["c", "a"], "finished": ["c"], "unfinished": ["a"], "ebba": None, "source": "draft"},
     {"id": "shop", "kind": "shop", "patrons": [], "ebba": None, "source": "draft"},
     {"id": "thin", "kind": "spread_thin", "patrons": [], "ebba": None, "source": "draft"},
     {"id": "all_right", "kind": "everyone_else", "patrons": [], "ebba": None, "source": "draft"},
-]}
+]
+ENDINGS: dict[str, Any] = {"day": DAY, "source": "draft", "endings": [{**e, "card": "card"} for e in _BARE]}
+"""Every ending carries the card `card`, which the world's content has as a scene; `BARE` is the same without it."""
+BARE: dict[str, Any] = {**ENDINGS, "endings": _BARE}
 
 
 def _entry(p: str, piece: str, finishes: bool = False) -> dict[str, object]:
@@ -63,7 +66,7 @@ def world(endings: dict[str, Any] | None = ENDINGS) -> World:
     villagers = tuple(villager_from_data({"id": p, "name": p, "role": "patron", "source": "draft"}) for p in PATRONS)
     content = replace(NO_CONTENT, villagers=(*villagers, villager_from_data({"id": "r", "name": "r", "role": "regular",
                                                                             "source": "draft"})),
-                      visits=VISITS, grimoire=grimoire_from_data(GRIMOIRE),
+                      visits=VISITS, scenes=(Scene("card", (), (), "draft"),), grimoire=grimoire_from_data(GRIMOIRE),
                       endings=None if endings is None else endings_from_data(endings))
     return World(calendar_from_data(calendar_data()), content, releases={"rel": Rel("let_out"), "gran_rel": Rel("gran_free")})
 

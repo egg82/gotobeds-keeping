@@ -793,5 +793,8 @@
 {"id": "allright_light_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You stand in the open doorway with the broom in your hand for a long time. Then you go in and light the stove."},
 {"id": "allright_carter_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Josiah Thurlow's cart comes in from Coldhythe with the week's news."},
 {"id": "allright_carter_woman", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "I passed a woman on the Coldhythe road at first light, walking. I asked her name and whether she wanted a ride, and she wouldn't give me either."},
-{"id": "allright_carter_on", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drinks the tea you give him standing up, and goes on up the street."}
+{"id": "allright_carter_on", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drinks the tea you give him standing up, and goes on up the street."},
+{"id": "card_the_broker", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Your ending is The broker. Its scenes aren't written yet."},
+{"id": "card_led_home", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Your ending is Led home. Its scenes aren't written yet."},
+{"id": "card_boots_that_fit", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Your ending is Boots that fit. Its scenes aren't written yet."}
 ]

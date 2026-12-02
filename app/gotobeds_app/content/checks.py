@@ -195,6 +195,7 @@ def _placement(content: Content) -> Iterator[Problem]:
     if content.endings is not None:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]
+        placed += [(f"endings.endings[{i}].card", e.card) for i, e in enumerate(content.endings.endings) if e.card]
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}
