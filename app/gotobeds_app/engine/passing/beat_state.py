@@ -40,7 +40,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.ring is not None:
         return ring_state(state, c.ring)
     if c.heavier is not None:
-        return heavier(state, c.heavier)
+        return heavier(state, (c.heavier[0], c.heavier[1]))
     if c.hold is not None:
         return hold_band(state, world, c.hold)
     if c.trust is not None:

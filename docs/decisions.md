@@ -577,9 +577,10 @@ Cobb, the inspector, in it, because you are the only one in the fen who can keep
 tab, "The broker"). Years against sleep always decides whether she stays, as the bible says (ruling on #258): years
 heavier (the calling's price, ties included, as colouring ties go), she stays; sleep heavier (the releasing's), she goes
 free at four in the morning, out of the front door toward the Coldhythe road. A scene reads that through a `when` on
-`heavier` (`{"heavier": "years_sleep", "is": ["years"]}`), naming a pair of costs from a closed list in code
-(`endings/colour.py`, `PAIRS`) and which of the two was paid more often; the costs move until the ending is fixed, so the
-content checks refuse one in a `when` that names no ending (`heavier_unended`). Memories never decides: when it is the
+`heavier` (`{"heavier": ["years", "sleep"], "is": ["years"]}`), naming any two distinct costs and which of the two was
+paid more often, by the payment count and tie order colouring uses (`endings/colour.py`, `heavier`), so a later ending
+that compares two costs adds no token; the costs move until the ending is fixed, so the content checks refuse one in a
+`when` that names no ending (`heavier_unended`), and a list that is not exactly two distinct known costs. Memories never decides: when it is the
 heaviest cost it only adds its sign, the blank labels, which she writes back in if she stays and which stay blank if she
 goes. Light: she stays, and you turn Mr Cobb away. She has crossed the doorstep in every version, so Ebba is off the
 causeway from the ending day (ruling on #258). Abner's line for #90 is not in it.
