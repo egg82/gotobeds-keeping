@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 91,
+  "save_id": 3,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -531,14 +531,24 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Bryony goes off into the fog to wait for the tea, ",
+     "text": "Bryony ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "and the door shuts behind her",
+     "text": "steps down into the yard with her empty basket",
      "points_at": [],
      "cue": "door"
+    },
+    {
+     "text": ". She will be back for the tea by ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "Saturday 14 February",
+     "points_at": [],
+     "cue": null
     },
     {
      "text": ".",
