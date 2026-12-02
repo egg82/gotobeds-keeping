@@ -14,8 +14,24 @@ from .source import Source
 from .specs import all_clips, all_cuts
 
 
+MIN_ICON_PIXELS = 36
+"""The fewest opaque pixels a 16 px icon may have (the button, the smallest on purpose, has 36): a pick on an empty
+or near-empty cell is refused rather than drawn as a dot."""
+
+
+class NearlyEmpty(Exception):
+    def __init__(self, sprite_id: str, opaque: int) -> None:
+        super().__init__(f"icon {sprite_id!r} has {opaque} opaque pixels, under {MIN_ICON_PIXELS}")
+        self.sprite_id = sprite_id
+        self.opaque = opaque
+
+
 def render(cut: Cut, src: Source) -> Image.Image:
     im = cut.make(src)
+    if cut.kind == "icons":
+        opaque = sum(1 for a in im.convert("RGBA").getchannel("A").get_flattened_data() if a)
+        if opaque < MIN_ICON_PIXELS:
+            raise NearlyEmpty(cut.id, opaque)
     box = im.getbbox()
     return im.crop(box) if cut.trim and box else im
 
