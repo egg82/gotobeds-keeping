@@ -6,7 +6,7 @@ import { drawChoices, drawWork, goOnSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import type { LineView } from '../../api';
-import { drawBackdrop, fitBackdrop } from '../backdrop';
+import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
 import { dayText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
@@ -103,6 +103,7 @@ export function refresh(room: HTMLElement, parts: Parts): void {
   const focused = room.contains(room.ownerDocument.activeElement);
   const shown = room.querySelector<HTMLElement>('.scene-pane');
   if (shown?.dataset['key'] !== parts.scene.dataset['key']) {
+    takeOver(parts.scene, shown);
     shown?.replaceWith(parts.scene);
     fitBackdrop(parts.scene);
   }
