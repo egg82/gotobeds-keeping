@@ -82,8 +82,9 @@ Toward = tuple[Target, int, bool]
 """The run toward a target's visit, by its index in `Target.visits`, checked or not."""
 
 
-def _toward(library: Library, toward: Toward) -> Run:
-    target, i, checked = toward
+def toward(library: Library, run: Toward) -> Run:
+    """The run toward a target's visit, paced up the ladder from its aims taken ahead of the schedule's."""
+    target, i, checked = run
     world, (visit, day) = library.world(), target.visits[i]
     aims = (*target.ahead, *((v, s) for v, s in working_aims(world).items() if v not in dict(target.ahead)))
     return play(library, SEED, f"assessor:{target.stage}:{visit}", day, using=paced(aims, target.level, visit), checked=checked)
@@ -97,7 +98,7 @@ def _climbed(library: Library, pool: Forked, found: list[Target], width: int) ->
     tried, came, last = [0] * len(found), dict[int, int](), dict[int, Run]()
     while searching := [k for k, t in enumerate(found) if k not in came and tried[k] < len(t.visits)]:
         batch = [(k, i) for k in searching for i in range(tried[k], min(tried[k] + width, len(found[k].visits)))]
-        for (k, i), run in zip(batch, pool.map(_toward, [(found[k], i, False) for k, i in batch]), strict=True):
+        for (k, i), run in zip(batch, pool.map(toward, [(found[k], i, False) for k, i in batch]), strict=True):
             if k in came:
                 continue
             if _came(run, found[k].scene):
@@ -106,7 +107,7 @@ def _climbed(library: Library, pool: Forked, found: list[Target], width: int) ->
                 last[k] = run
         for k in searching:
             tried[k] += width
-    checked = dict(zip(came, pool.map(_toward, [(found[k], i, True) for k, i in came.items()]), strict=True))
+    checked = dict(zip(came, pool.map(toward, [(found[k], i, True) for k, i in came.items()]), strict=True))
     out: list[Branch] = []
     for k, t in enumerate(found):
         run = checked.get(k) or last.get(k) or play(library, SEED, f"assessor:{t.stage}", 1, checked=False)
