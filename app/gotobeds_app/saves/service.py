@@ -18,7 +18,7 @@ from ..clock import Clock
 from ..db import accounts as account_rows
 from ..db import failover, unit
 from ..db import saves as rows
-from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Info, Json, LogFull, NotFound, Snapshot, Stale, Stored, TooManySaves,
+from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Count, Info, Json, LogFull, NotFound, Snapshot, Stale, Stored, TooManySaves,
                         Unavailable)
 from .rules import rules_digest
 
@@ -90,7 +90,8 @@ class PgSaves:
             raise NotFound()
         return found
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
+               count: Count | None = None) -> Info:
         if not commands:
             raise ValueError("append takes at least one command")
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
@@ -109,6 +110,8 @@ class PgSaves:
                              added=len(commands))
                 raise LogFull()
             previous, now = rows.last_committed(conn, save_id, held.commands), self._clock()
+            if count is not None:
+                count(conn, now)
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
                                  now, self._release, None if snapshot is None else (self._rules, snapshot))
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)

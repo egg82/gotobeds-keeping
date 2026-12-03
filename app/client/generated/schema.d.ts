@@ -3118,7 +3118,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-            /** @description `too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands in the last COMMAND_WINDOW_S (accounts/interface.py); nothing was written. */
+            /** @description `too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands this UTC day (accounts/interface.py); nothing was written. */
             429: {
                 headers: {
                     /** @description Whole seconds until the same call is no longer refused for this limit. */

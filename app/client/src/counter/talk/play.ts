@@ -8,7 +8,7 @@ import type { Item } from './talk';
 export const DOWN_LINE = 'The shop is closed for now.';
 
 /** What the shop says when this client has sent the most commands a day allows: nothing was written, and play goes on
- * once the oldest of them is a day old. No player at play's pace reaches it, so it names no time. */
+ * at midnight UTC, when the count starts again. No player at play's pace reaches it, so it names no time. */
 export const FULL_DAY_LINE = 'You have played more today than the shop can keep. Your game is saved. Come back tomorrow.';
 
 export type Step =

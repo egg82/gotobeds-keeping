@@ -3,7 +3,7 @@ written, another client still plays, and the refusal is logged under the client'
 shrunk through `limits.COMMAND`, so the test sends a handful of commands, never thousands."""
 import logging
 from collections.abc import Callable
-from datetime import timedelta
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -21,7 +21,7 @@ N = 3
 @pytest.fixture
 def shrunk(make_client: Maker, monkeypatch: pytest.MonkeyPatch) -> None:
     make_client(1)  # sets the database the browsers below reach
-    monkeypatch.setattr(limits, "COMMAND", limits.Limit("command", N, timedelta(days=1)))
+    monkeypatch.setattr(limits, "COMMAND", replace(limits.COMMAND, n=N))
 
 
 def toggle(browser: TestClient, save_id: int, after: int):

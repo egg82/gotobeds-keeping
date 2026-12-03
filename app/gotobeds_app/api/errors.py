@@ -25,7 +25,7 @@ RATE_LIMITED: dict[int | str, dict[str, Any]] = {
     429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).", "headers": RETRY_AFTER}}
 COMMANDS_LIMITED: dict[int | str, dict[str, Any]] = {
     429: {"model": ErrorBody, "headers": RETRY_AFTER,
-          "description": "`too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands in the last COMMAND_WINDOW_S "
+          "description": "`too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands this UTC day "
                          "(accounts/interface.py); nothing was written."}}
 LIMIT_CODES = {"command": "too_many_commands"}
 """The error code of each limit with its own; every other limit answers `rate_limited`."""

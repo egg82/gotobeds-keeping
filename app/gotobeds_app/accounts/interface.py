@@ -18,10 +18,11 @@ nothing and changes nothing.
   is a guess at a code like any other, so it cannot be used to test codes for free.
 - New codes: an account may make at most CODES_PER_ACCOUNT in any CODE_WINDOW_S, counted under the account, not the
   client; the next is RateLimited("code_made"). A refused `code` leaves the account's live code working.
-- Commands: every `command` counts one try under its client, for one command the caller is about to append to a
-  save, whichever of the client's accounts and saves it is for. At most COMMANDS_PER_CLIENT in any COMMAND_WINDOW_S;
-  the next is RateLimited("command"), and the caller appends nothing. It bounds the command rows one client can store,
-  since nothing prunes a save (the number against measured play: docs/engineering.md, "Replay cost").
+- Commands: every command appended under a client's `command_count` counts one try, whichever of the client's accounts
+  and saves it is for, in the append's own transaction. At most COMMANDS_PER_CLIENT in one UTC day (a day, not a
+  rolling window: the count starts again at midnight UTC); the next is RateLimited("command"), the append writes
+  nothing and the refused try is not counted. It bounds the command rows one client can store, since nothing prunes a
+  save (the number against measured play: docs/engineering.md, "Replay cost").
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
 and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
@@ -32,6 +33,8 @@ an achievement is never deleted, and nothing else deletes an account for being u
 
 from dataclasses import dataclass
 from typing import Protocol
+
+from ..saves.interface import Count
 
 CODE_TTL_S = 600
 """A transfer code works for ten minutes, once."""
@@ -46,7 +49,6 @@ CODES_PER_ACCOUNT = 10
 CODE_WINDOW_S = 3600
 
 COMMANDS_PER_CLIENT = 5000
-COMMAND_WINDOW_S = 24 * 3600
 
 PRUNE_AFTER_S = 7 * 24 * 3600
 PRUNE_BATCH = 100
@@ -105,16 +107,16 @@ class AccountsUnavailable(AccountError):
 
 class RateLimited(AccountError):
     """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account", "code_guess",
-    "code_made" or "command");
-    `.retry_after_s` is whole seconds, at least one, until the client's earliest try still counted leaves its window."""
+    "code_made" or "command"); `.retry_after_s` is whole seconds, at least one, until the client's earliest try still
+    counted leaves its window, or for "command" until the UTC day ends."""
 
     def __init__(self, scope: str, retry_after_s: int) -> None:
         super().__init__(scope)
         self.scope = scope
         """Which limit: "new_account", "code_guess", "code_made" or "command"."""
         self.retry_after_s = retry_after_s
-        """Whole seconds, at least one, until the client's earliest try still counted leaves its window: the least wait
-        after which the same call would no longer be refused for this limit."""
+        """Whole seconds, at least one, until the client's earliest try still counted leaves its window (for "command",
+        until the UTC day ends): the least wait after which the same call would no longer be refused for this limit."""
 
 
 class Accounts(Protocol):
@@ -148,9 +150,9 @@ class Accounts(Protocol):
         browser is already in is allowed and has `here == there`."""
         ...
 
-    def command(self, client: str) -> None:
-        """Counts one command `client` is about to append (see COMMANDS_PER_CLIENT), in its own transaction, so it stays
-        counted whatever the append then does. RateLimited("command"), counting nothing."""
+    def command_count(self, client: str) -> Count:
+        """The count `Saves.append` runs for a command `client` sends (see COMMANDS_PER_CLIENT): it raises
+        RateLimited("command") past the limit, so the append writes nothing and the try is taken back."""
         ...
 
 
@@ -172,5 +174,5 @@ class NullAccounts:
     def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
         raise AccountsUnavailable()
 
-    def command(self, client: str) -> None:
+    def command_count(self, client: str) -> Count:
         raise AccountsUnavailable()

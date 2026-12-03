@@ -289,8 +289,10 @@ The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account 
 on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
 process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
 `postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
-(`app/gotobeds_app/accounts/interface.py`), 5,000, in any day, counted under the same keyed hash as the account and
-code limits. Set against:
+(`app/gotobeds_app/accounts/interface.py`), 5,000, in one UTC day, counted under the same keyed hash as the account
+and code limits. The count is one row per client and day (`daily_tries`), bumped by one statement inside the append's
+own transaction, so a command pays one round trip for it and a refused one is rolled back uncounted; a client's first
+command of a day also deletes every count from before yesterday, so the table holds at most two days. Set against:
 
 - **Real play: 30 and 37.** The most commands any client sent in one UTC day in Loki's history, which holds lines from
   2026-11-30: 30 on the busiest day across all clients, and 37 for the busiest single save in a day (measured
