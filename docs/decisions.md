@@ -278,18 +278,20 @@ played morning brings ordinary customers after its story beats, each with a smal
   Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
   between a quarter and two fifths). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
   run like every case ("Every visit and case is reached").
-- **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
-  and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
-  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes, and the pool grows from that
-  readout. **In steered runs no season goes over a quarter repeats** (design session ruling on #429): the line prints
-  each season's share beside `REPEAT_TARGET` (`sim/readout.py`) with `over=`, a taste number read out, never a failure.
+- **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
+  turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
+  problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
+  they were; a slot with nobody left to draw brings fewer customers than it writes down. A "back again" opening is ruled
+  out. Nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
+  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes; the repeats are now 0, and
+  `--reach` prints per policy and season the customers drawn against the written count, the slots short of it and the
+  repeats over the runs (`sim.customers_season`), readouts and never failures. The pool grows from those readouts.
   The fourth family (the ache) was added for this rather than more faces: the only regulars with a face and no pool
   visits yet are Josiah, whom the bible brings on Tuesdays and Fridays, and Cobb, who comes on Thursdays and is the law,
   so at most a handful of thaw's mornings could take them; Agnes comes only once Nan is gone, which the seed cannot
   know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
   regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
-  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. That holds thaw to about one in
-  eight. Hob already had the largest bag.
+  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
