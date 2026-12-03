@@ -248,7 +248,7 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
-        run: python -m gotobeds_app.sim --floor
+        run: python -m gotobeds_app.sim --floor --jobs "$(nproc)"
 
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
