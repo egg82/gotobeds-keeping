@@ -147,7 +147,8 @@ def test_the_way_closes_through_the_second_offer_only_once_the_calendar_shows_it
     assert counter(afternoon, WORLD) == "wat_back_for_tea"
     closed = apply(afternoon, EndSlot(), WORLD)
     assert way_open(afternoon) and not way_open(closed) and stands(closed, WORLD, AGAIN) == "left"
-    assert on_calendar(afternoon, WORLD, AGAIN) and reach(afternoon, WORLD, "wat").risk == AGAIN
+    shown = reach(afternoon, WORLD, "wat")
+    assert on_calendar(afternoon, WORLD, AGAIN) and shown is not None and shown.risk == AGAIN
 
 
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
