@@ -1429,6 +1429,9 @@ by a content test (`app/tests/content_contract/test_crowded_rings.py`): the pair
 real problem, and dropping any ring of the pair leaves the others finishable. How crowded a run of nights is stays a readout, never a threshold (design ruling,
 2026-12-01): the simulator prints it (`docs/engineering.md`, "Simulator").
 
+How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
+per run (`docs/engineering.md`, "Simulator"), and the design session takes the numbers to the owner.
+
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
