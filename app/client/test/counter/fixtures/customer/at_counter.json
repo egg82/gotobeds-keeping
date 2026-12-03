@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "hob_ache_stiff",
+  "beat": "hob_stomach_chill",
   "kind": "diagnosis",
   "who": [
    {
@@ -29,7 +29,7 @@
   ],
   "lines": [
    {
-    "id": "hob_ache_stiff_ask",
+    "id": "hob_stomach_chill_ask",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -38,22 +38,22 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "I think ",
+      "text": "My stomach has been churning all week. Could you make me up ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "the rheumatism",
+      "text": "some peppermint water",
       "points_at": [
        {
         "kind": "condition",
-        "id": "rheumatism"
+        "id": "indigestion"
        }
       ],
       "cue": null
      },
      {
-      "text": " has got into my back at last. Could you make me up some willow-bark tea?",
+      "text": "?",
       "points_at": [],
       "cue": null
      }
@@ -63,7 +63,7 @@
     "light": null
    },
    {
-    "id": "hob_ache_stiff_signs",
+    "id": "hob_stomach_chill_signs",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -72,32 +72,32 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It isn't swollen anywhere that I can see",
+      "text": "It's the same whether I've eaten or not",
       "points_at": [
        {
         "kind": "feature",
-        "id": "swollen"
+        "id": "after_food"
        }
       ],
       "cue": null
      },
      {
-      "text": ". But ",
+      "text": ". And ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it's worse every time the weather turns damp",
+      "text": "I've had a bit of a fever",
       "points_at": [
        {
         "kind": "feature",
-        "id": "damp"
+        "id": "feverish"
        }
       ],
       "cue": null
      },
      {
-      "text": ", mind.",
+      "text": " with it, mind.",
       "points_at": [],
       "cue": null
      }
@@ -107,7 +107,7 @@
     "light": null
    },
    {
-    "id": "hob_ache_stiff_news",
+    "id": "hob_stomach_chill_news",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -116,7 +116,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "One of my cows calved in the night, a little bull calf. I was up with her until it was light.",
+      "text": "The drove has flooded at the low end again. I had to bring the cows round by the church.",
       "points_at": [],
       "cue": null
      }
@@ -126,7 +126,7 @@
     "light": null
    }
   ],
-  "case": "ache_stiff",
+  "case": "stomach_chill",
   "guided": false,
   "trade": null,
   "picks": null,

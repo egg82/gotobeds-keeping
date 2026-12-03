@@ -113,6 +113,12 @@ player tables are backed up and wiped when it deploys, and the tests that replay
 retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split
 test.
 
+A tester's save in play is the exception (#396). On every change her log replays to where she left it, her resume view
+is unchanged, and any state diff is named in the PR. Her resume view is what the API shows at her last command: the
+counter screen's state view and the grimoire's customers and notes pages, held against a capture from the API
+(`tests/playtest_contract/`, `capture.py`). A change she can see fails there; one that moves only a field no view
+draws passes, and the PR says which field moved.
+
 The same goes for every working: the same ingredients and moves always give the same result. Chance appears only
 where the game says so, and then only as an upside (a chance of a bonus), never a chance of failing; the default is
 no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a missed roll feels like being cheated).
@@ -164,7 +170,14 @@ event and its lines) as the scene is seen. Its wall note reads from state. While
 says the want's line and the arrival ("You need salt for the eels." over "The carter comes on Tuesday.", or "today" on
 the day). Once the shop holds what the event brings it never names the arrival again: "The salt has come.", over "You
 can salt the eels now." while the recipe can be made, or "You can salt them in the morning." at night, when the
-recipe is known and the slot refuses making. A want never lapses and moves no trust. While its recipe can be made now
+recipe is known and the slot refuses making. While the mortar offers the make, the note also shows what it takes,
+"Takes 2 h" from the want's `make_hours`, as a customer's card shows "Takes 1 h", so the choice between them is on the
+counter before either is spent. When the slot has fewer hours left than that (`make_refused` is `not_enough_hours`, the
+code the `make` command gives), the line under says so instead, still naming the eels ("There isn't time left to salt
+the eels now.", the want's `short` line, chosen by the server), and the figure adds what is left: "Takes 2 h · 1 h left"
+(#431). The mortar sheet keeps such a recipe's card too (the recipe's `refused`), with the same figures and its Make
+stood down as End stands down (#413): greyed, its name giving the reason, a tap moving the focus to the sheet's close. A
+make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
@@ -216,7 +229,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
-  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. Letting a
+  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
+  says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
+  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
   0). Mastery is paid back in real time instead: a player who knows a family reads its two features and settles in
@@ -225,7 +241,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
-  saying why (the want's note only dropped its line); later mornings have two, and three once the keeping (the second
+  saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
+  player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an
+  empty counter, would come after the hours had ruled out its make (design ruling on #433); later mornings have two, and three once the keeping (the second
   working) is taught;
   afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
   working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,

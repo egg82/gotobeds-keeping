@@ -61,6 +61,8 @@
      "figures": [],
      "light": null
     },
+    "make_hours": 2,
+    "make_refused": null,
     "decline": "Leave them unsalted",
     "event": "carter",
     "event_name": "The carter",
@@ -118,6 +120,7 @@
     "author": "ebba",
     "forgotten": false,
     "hours": 2,
+    "refused": null,
     "owed_to": [],
     "preselected": null
    }
@@ -409,7 +412,7 @@
  "passed": [],
  "said": [
   {
-   "id": "amos_customer_goes_left",
+   "id": "ivy_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -418,12 +421,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"I've done without worse,\" Amos says, and he ",
+     "text": "\"Never mind, then,\" Ivy says. She ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes back across to the church",
+     "text": "goes out with nothing",
      "points_at": [],
      "cue": "door"
     },

@@ -27,7 +27,7 @@ const GUIDES: Record<string, MakeGuide> = {
 /** The guide now: only once the beat's lines are read, and only while its recipe can be made. */
 export function makeGuide(counter: Counter | null, ready: boolean): MakeGuide | null {
   const recipe = counter?.visit?.guides_make ?? null;
-  if (counter === null || !ready || recipe === null || !counter.recipes.some((r) => r.id === recipe)) return null;
+  if (counter === null || !ready || recipe === null || !counter.recipes.some((r) => r.id === recipe && r.refused === null)) return null;
   return GUIDES[recipe] ?? null;
 }
 

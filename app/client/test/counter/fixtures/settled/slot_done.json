@@ -64,6 +64,7 @@
     "author": "ebba",
     "forgotten": false,
     "hours": 2,
+    "refused": null,
     "owed_to": [],
     "preselected": null
    }
@@ -221,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_peat_cart",
+   "id": "idle_shutter",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A cart of cut peat creaks past. The driver lifts a hand to your window without looking up.",
+     "text": "A loose shutter over the road bangs for an hour before somebody comes out to tie it.",
      "points_at": [],
      "cue": null
     }
@@ -353,7 +354,7 @@
  "passed": [],
  "said": [
   {
-   "id": "amos_customer_goes_left",
+   "id": "hob_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -362,12 +363,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"I've done without worse,\" Amos says, and he ",
+     "text": "\"I'll manage without, then,\" Hob says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes back across to the church",
+     "text": "goes out to see to the cows",
      "points_at": [],
      "cue": "door"
     },

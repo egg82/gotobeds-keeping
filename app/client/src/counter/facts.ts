@@ -67,7 +67,7 @@ export interface Counter {
   wall: RingView[];
   /** What the shop holds, in the API's order. */
   stock: StockView[];
-  /** The recipes `make` accepts now; empty when nothing can be made. */
+  /** The recipes `make` accepts now, and those it would but for the hours (`refused`); empty when there are none. */
   recipes: RecipeView[];
   /** The afternoon's ways of bringing stock in that come today, each saying whether `source` accepts it now; empty
    * outside the afternoon. */
@@ -176,4 +176,19 @@ export function takesFigure(hours: number): Figure {
 /** "4 h left": the hours the slot has, or null for a slot the calendar closes (it has none). */
 export function hoursFigure(slot: SlotFacts): Figure | null {
   return slot.closed ? null : figure(`${slot.hoursLeft} h left`, `${plural(slot.hoursLeft, 'hour')} left`);
+}
+
+/** Why the hours refuse a commitment, as the API's code says it (`serve_refused`, a recipe's `refused`). */
+export type HoursRefusal = 'not_enough_hours' | 'slot_closed';
+
+/** What a commitment of `hours` costs and, when the API says the hours refuse it, what the slot has left: "Takes 2 h",
+ * then "1 h left". */
+export function costFigures(hours: number, refused: HoursRefusal | null, slot: SlotFacts | null): Figure[] {
+  const left = refused === null || slot === null ? null : hoursFigure(slot);
+  return left === null ? [takesFigure(hours)] : [takesFigure(hours), left];
+}
+
+/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it. */
+export function refusedName(label: string, hours: number, refused: HoursRefusal): string {
+  return `${label}: takes ${plural(hours, 'hour')}, ${refused === 'slot_closed' ? 'the slot is closed' : 'more than are left'}`;
 }
