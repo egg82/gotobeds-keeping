@@ -1232,6 +1232,10 @@ plays: its hand-over (results, trust, what the villager lets go) is made first, 
 after it, so a hand-over can move which ending is picked, and nothing is left to play after the freeze. On the marsh
 walk the return comes ahead of `marsh_dawn`; the years price line ("At dawn you walk into the marsh") stays true, the
 walk still being that morning's. The same holds on the ending day of any other ending.
+A walk morning that showed a return opens with its own dawn (`marsh_dawn_returned`: the visitor's bell still swinging,
+the front never bolted), picked by a `when` on `returned` (`State.returned`, set when a return scene goes: whether one
+was shown this day), so "nobody unbolts the front" never follows a villager who came in at it. Its lines fill the
+visitor's first name.
 
 **Every scene that waits on an ending comes in a steered run, nightly** (design ruling on #318). The nightly
 simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it

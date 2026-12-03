@@ -103,7 +103,9 @@ def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
     (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`."""
     state = replace(state, passed=tuple(b for b in state.passed if b != beat))
-    return taken(_go(meet(state, world, beat), world, beat), world, beat)
+    after = taken(_go(meet(state, world, beat), world, beat), world, beat)
+    own = world.content.returning.get(beat)
+    return after if own is None else replace(after, returned=(after.day, world.content.visit_by_id[own].villager))
 
 
 def meet(state: State, world: World, beat: str) -> State:

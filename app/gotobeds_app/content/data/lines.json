@@ -916,6 +916,10 @@
 {"id": "abner_years_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You took nothing for her years. Maud says I'm to stop saying sorry about it, so I'll only say it the once. I'm sorry."},
 {"id": "marsh_dawn_door", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "light": "dawn", "text": "At first light the back door is standing open, and the fog has come in as far as the brewing table."},
 {"id": "marsh_dawn_shop", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody unbolts the front. The kettle is cold, and the sign on the door still says open."},
+{"id": "marsh_dawn_returned_door", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "step", "light": "dawn", "spans": [
+  {"text": "The shop bell is still swinging behind "}, {"text": "They", "fills": "visitor"}, {"text": " when the back door opens onto the fog. The fog comes in as far as the brewing table."}
+]},
+{"id": "marsh_dawn_returned_shop", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody bolts the front after that. The kettle goes cold, and the sign on the door still says open."},
 {"id": "marsh_years_grey", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You had gone grey long before your time."},
 {"id": "marsh_sleep_lamp", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The lamp in the back room is still lit. You hadn't slept a whole night in weeks."},
 {"id": "marsh_memories_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The blank jar labels stay blank. Nobody left in Mardle can say what was in them."},
