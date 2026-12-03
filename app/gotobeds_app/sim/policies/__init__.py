@@ -22,7 +22,9 @@ policy: {"name": text,
          "walks"?: false (it never takes the working that brings the years to the limit), "stocks"?: true (it makes each
          recipe once, so a forgetting has memories), "lets_down"?: a patron (their asks promised and left to lapse, their
          diagnoses served so as to earn no trust), "seeds"?: how many seeds the pace check plays it with, "scene"?: a
-         scene on the back step the pace check holds it to bringing, "about"?: how it plays, in words}
+         scene on the back step the pace check holds it to bringing, "about"?: how it plays, in words,
+         "chooses"?: {visit: outcome} (served so, in place of what `serves` gives them), "stage"?: a stage of Cobb's
+         ladder (the Assessor check climbs to it with this policy's `chooses`, `scenes/assessor.py`)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every

@@ -1,6 +1,6 @@
 """Cobb's ladder is reachable (docs/decisions.md, "The Assessor reads the chalk"): each stage's scene comes in a run of
-the work-hard-write-nothing schedule (`workings.py`) paced to bring Cobb to that stage on one of his visits, played to
-past the morning that tells it (the visit's own when it is played, else the next played day's); and Wat's warning comes
+the work-hard-write-nothing schedule (`workings.py`), with the choices of a policy that names the stage taken ahead
+of it, paced to bring Cobb to that stage on one of his visits, played to past the morning that tells it (the visit's own when it is played, else the next played day's); and Wat's warning comes
 in such a run, steered into its own `when` too, paced to bring the stage he warns of to a visit whose day before is
 played, the morning it rides on. Each
 target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
@@ -18,6 +18,7 @@ from .held import judged, load_held
 from ..branches.pool import Forked
 from ..branches.steer import Aim
 from .workings import paced, working_aims
+from ..policies.load import load_policies
 
 HELD_FILE = Path(__file__).with_name("assessor_held.json")
 SEED = 1
@@ -36,7 +37,8 @@ class Target:
     """Cobb's visits to pace toward, earliest first, each with the day a run toward it plays to: past the morning that
     tells it, or past the day before for the warning."""
     ahead: tuple[Aim, ...] = ()
-    """Aims taken ahead of the schedule's: the warning's own `when`."""
+    """Aims taken ahead of the schedule's: the warning's own `when`, or the choices of the policy in `policies.json`
+    that names the stage."""
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,8 @@ def targets(world: World) -> tuple[Target, ...]:
         return ()
     played = sorted(d.day for d in world.content.days.played)
     told = tuple((v, t + 1) for v in cobb_visits(world) if (t := next((d for d in played if d >= v), None)) is not None)
-    out = [Target(s.scene, s.id, s.level, told) for s in law.stages]
+    chosen = {p.stage: p.chooses for p in load_policies() if p.stage is not None}
+    out = [Target(s.scene, s.id, s.level, told, chosen.get(s.id, ())) for s in law.stages]
     if law.warning is not None:
         when = when_of(world, law.warning)
         eves = tuple((v, v) for v in cobb_visits(world) if v - 1 in played)
@@ -82,8 +85,9 @@ Toward = tuple[Target, int, bool]
 """The run toward a target's visit, by its index in `Target.visits`, checked or not."""
 
 
-def _toward(library: Library, toward: Toward) -> Run:
-    target, i, checked = toward
+def toward(library: Library, run: Toward) -> Run:
+    """The run toward a target's visit, paced up the ladder from its aims taken ahead of the schedule's."""
+    target, i, checked = run
     world, (visit, day) = library.world(), target.visits[i]
     aims = (*target.ahead, *((v, s) for v, s in working_aims(world).items() if v not in dict(target.ahead)))
     return play(library, SEED, f"assessor:{target.stage}:{visit}", day, using=paced(aims, target.level, visit), checked=checked)
@@ -97,7 +101,7 @@ def _climbed(library: Library, pool: Forked, found: list[Target], width: int) ->
     tried, came, last = [0] * len(found), dict[int, int](), dict[int, Run]()
     while searching := [k for k, t in enumerate(found) if k not in came and tried[k] < len(t.visits)]:
         batch = [(k, i) for k in searching for i in range(tried[k], min(tried[k] + width, len(found[k].visits)))]
-        for (k, i), run in zip(batch, pool.map(_toward, [(found[k], i, False) for k, i in batch]), strict=True):
+        for (k, i), run in zip(batch, pool.map(toward, [(found[k], i, False) for k, i in batch]), strict=True):
             if k in came:
                 continue
             if _came(run, found[k].scene):
@@ -106,7 +110,7 @@ def _climbed(library: Library, pool: Forked, found: list[Target], width: int) ->
                 last[k] = run
         for k in searching:
             tried[k] += width
-    checked = dict(zip(came, pool.map(_toward, [(found[k], i, True) for k, i in came.items()]), strict=True))
+    checked = dict(zip(came, pool.map(toward, [(found[k], i, True) for k, i in came.items()]), strict=True))
     out: list[Branch] = []
     for k, t in enumerate(found):
         run = checked.get(k) or last.get(k) or play(library, SEED, f"assessor:{t.stage}", 1, checked=False)

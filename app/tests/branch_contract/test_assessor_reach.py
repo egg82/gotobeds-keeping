@@ -8,7 +8,9 @@ import pytest
 
 from gotobeds_app.api.views.assessor import assessor_view
 from gotobeds_app.engine import calls
+from gotobeds_app.engine.marsh.hold import readings
 from gotobeds_app.sim import play
+from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.scenes import assessor
 from gotobeds_app.sim.scenes.assessor import SEED, WARNING, Target, climb, targets
 from gotobeds_app.sim.scenes.held import judged
@@ -92,3 +94,26 @@ def test_the_schedule_takes_forbidden_work_and_writes_no_name():
     assert not any((v, o) in names for v, o in aims.items())
     worked = [v for v, o in aims.items() if o in visits[v].on_outcome and visits[v].on_outcome[o].works is not None]
     assert "bryony_keep_gran" in worked  # a keeping she asks for, which writes no name
+
+
+def test_the_policy_naming_a_stage_hands_its_choices_to_that_stage_s_target():
+    world = library().world()
+    law = world.content.assessor
+    assert law is not None
+    named = {p.stage: p.chooses for p in load_policies() if p.stage is not None}
+    assert named.get("seal") and set(named) <= {s.id for s in law.stages}
+    assert {t.stage: t.ahead for t in targets(world) if t.stage in named} == named
+
+
+@pytest.mark.parametrize("told_tom,stuck", [(True, [76, 83, 90]), (False, [83, 90])])
+def test_the_seal_comes_on_thursday_95_only_once_bryony_s_name_is_on_the_list_before_her_cottage_is_kept(
+        told_tom: bool, stuck: list[int]):
+    """The cottage keeping's week holds the day her name would be written (75), unless the policy that names the seal
+    had her refuse Tom herself (written on 54); then it, Wilf's forgetting and her own keeping stick 76, 83 and 90."""
+    world = library().world()
+    seal = next(t for t in targets(world) if t.stage == "seal")
+    ahead = tuple(a for a in seal.ahead if told_tom or a[0] != "bryony_tom_cough")
+    run = assessor.toward(library(), (replace(seal, visits=((95, 121),), ahead=ahead), 0, False))  # one run, not climb's two
+    every = readings(run.state, world)
+    assert every is not None and [r.day for r in every if r.stuck and 69 < r.day <= 90] == stuck
+    assert ("cobb_seals" in dict(run.state.results)) == told_tom
