@@ -233,12 +233,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
   accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
-  customer go is free. There is no saved-recipe discount: nothing ties a family to a recipe the player saves. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
+  customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
+  serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
+  0). Mastery is paid back in real time instead: a player who knows a family reads its two features and settles in
+  fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
+  makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
-  saying why (the want's note only dropped its line; it now shows the hours, #431, and whether day two goes back to two
-  is the design session's call); later mornings have two, and three once the keeping (the second
+  saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
+  player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an
+  empty counter, would come after the hours had ruled out its make (design ruling on #433); later mornings have two, and three once the keeping (the second
   working) is taught;
   afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
   working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,
