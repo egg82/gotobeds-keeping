@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app.engine import to_wire
 from gotobeds_app.sim import play
+from tests.content.customers.story_world import story_library
 from tests.sim_contract.lib import LATER, library
 
 W = {"Origin": "https://testserver"}
@@ -15,7 +16,7 @@ Maker = Callable[[int], TestClient]
 
 def test_the_preview_shows_the_skip_and_the_end_slot_passes_those_days(make_client: Maker,
                                                                        monkeypatch: pytest.MonkeyPatch) -> None:
-    lib = library()
+    lib = story_library(library())  # the sim's log is one seed's, and the save's seed is its own: no customer may differ
     monkeypatch.setattr("gotobeds_app.services.shipped", lambda: lib)
     client = make_client(1)
     save_id = client.post("/api/saves", headers=W).json()["save_id"]

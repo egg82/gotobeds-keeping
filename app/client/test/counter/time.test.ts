@@ -37,8 +37,10 @@ const morning = endMorning as EndSlotPreviewView;
 assert.deepEqual(letGoLines(morning).map(shown), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
   'The scene goes unread.',
+  `${morning.ahead[2]?.who[0]?.name ?? ''} leaves.`, // the day's ordinary customer, whoever the capture's seed brought
   '4 h unspent',
 ]);
+assert.equal(morning.ahead[2]?.effect, 'leaves');
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
 const callingBack = { ...morning.ahead[1]!, who: morning.ahead[0]!.who, takes: [{ id: 'sleep_tea', name: 'Sleep tea' }] };
 assert.deepEqual(letGoLines({ ...morning, ahead: [callingBack] })[0], 'Bryony Teale collects the sleep tea and leaves.',

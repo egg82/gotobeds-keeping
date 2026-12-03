@@ -8,10 +8,12 @@ from .test_counter_day_one import night
 
 
 def morning_after_the_cart(make_client: Maker) -> Play:
-    """Day two's morning with Wilf's eel in, the want up, and Josiah's salt just traded for."""
+    """Day two's morning with Wilf's eel in, the want up, Josiah's salt just traded for, and the customer after him let
+    go."""
     play = night(make_client)
     for kind, payload in (("trade", {"visit": "wilf_eels"}), ("next", {}), ("end_slot", {}), ("trade", {"visit": "josiah_cart"})):
         assert play.send(kind, payload).status_code == 200
+    play.let_customers_go()  # the morning's ordinary customer, after the cart
     return play
 
 

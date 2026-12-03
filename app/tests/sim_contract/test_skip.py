@@ -79,7 +79,8 @@ def test_an_engine_that_skips_with_work_open_fails_a_run(monkeypatch: pytest.Mon
         return ChapterSkip(tuple(range(night + 1, land)), land, None) if open_at_dawn and night + 1 < land else None
     monkeypatch.setattr("gotobeds_app.engine.end_slot.chapter_skip", careless)
     found = [f for seed in range(1, 8) for f in play(library(), seed, "random", LATER + 1).failures]
-    assert found and {f.violation.invariant for f in found} == {"chapter_skip"}
+    kinds = {f.violation.invariant for f in found}
+    assert found and "chapter_skip" in kinds and kinds <= {"chapter_skip", "not_collected"}  # a skip past a remedy set aside leaves it uncollected too
 
 
 def test_an_engine_that_offers_an_empty_slot_fails_a_run(monkeypatch: pytest.MonkeyPatch) -> None:

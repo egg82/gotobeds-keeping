@@ -10,8 +10,10 @@ from gotobeds_app.engine import (
 )
 from gotobeds_app.minigames import bottle
 
+from tests.content.customers.story_world import story_world
+
 LIB = shipped()
-WORLD = LIB.world()
+WORLD = story_world(LIB)
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 BOTTLE = ("sundew", "ditch", "honey")
 

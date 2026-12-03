@@ -8,6 +8,8 @@ from ..minigames.diagnosis import Case, check_case
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
+from .placement.checks import check_placement
+from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .returns.checks import check_returns
 from .source_checks import check_sourcing
@@ -183,36 +185,6 @@ def _cases(cases: Mapping[str, Case]) -> Iterator[Problem]:
             yield Problem(f"cases.{case_id}", "case_fails", verdict.failures)
 
 
-def _placement(content: Content) -> Iterator[Problem]:
-    placed: list[tuple[str, str]] = []
-    for i, d in enumerate(content.days.played):
-        placed += [(f"days.played[{i}].{slot.value}[{j}]", b) for slot, ids in d.beats.items() for j, b in enumerate(ids)]
-    placed += [(f"days.unplaced[{i}].beat", u.beat) for i, u in enumerate(content.days.unplaced)]
-    placed += [(f"days.riding[{i}].scene", r.scene) for i, r in enumerate(content.days.riding)]
-    placed += [(f"visits[{i}].returns", v.returns) for i, v in enumerate(content.visits) if v.returns is not None]
-    placed += [("book.opening.scene", content.book.opening.scene)] if content.book.opening is not None else []
-    if content.assessor is not None:
-        placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
-        placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
-    placed += [("figure.at_step", content.figure.at_step)] if content.figure is not None else []
-    if content.endings is not None:
-        placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
-                   for j, s in enumerate(e.scenes)]
-        placed += [(f"endings.endings[{i}].card", e.card) for i, e in enumerate(content.endings.endings) if e.card]
-    beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
-    beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
-    known = {b for _, b in beats}
-    times = Counter(b for _, b in placed)
-    yield from (Problem(w, "unknown_id") for w, b in placed if b not in known)
-    yield from (Problem(w, "placed_twice") for w, b in beats if times[b] > 1)
-    yield from (Problem(w, "unplaced") for w, b in beats if times[b] == 0)
-    for i, d in enumerate(content.days.played):
-        if d.ends_arc and d.skip_line is None:
-            yield Problem(f"days.played[{i}]", "missing_skip_line")
-        if not d.ends_arc and d.skip_line is not None:
-            yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
-
-
 def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
     law = content.assessor
     if law is None:
@@ -293,8 +265,8 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, shelves, riding, supply, sourcing, terms, exits, returns); empty means sound."""
+    Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns); empty means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *_shelves(content),
+            *_recipes(content), *_cases(cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content))

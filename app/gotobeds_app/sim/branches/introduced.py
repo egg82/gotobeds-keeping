@@ -14,10 +14,11 @@ from collections.abc import Callable
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Burn, CallBack, Command, EndSlot, FindClue, Introduce, Make, Name, Renew, State, StayUp, Thread, Unthread, WaitFor, World,
-    apply, blocked_wait, call_work, counter, forget_work, greyed, introduction_step, makeable, new_game, night_work,
+    Burn, CallBack, Command, EndSlot, FindClue, Introduce, Make, Name, Next, Renew, Serve, State, StayUp, Thread, Unthread, WaitFor,
+    World, apply, blocked_wait, call_work, counter, forget_work, greyed, introduction_step, makeable, new_game, night_work,
     release_work, renewals, slot_done, sourceable,
 )
+from gotobeds_app.minigames.diagnosis import winners
 
 from ..players import Player, diligent_player, obliging_player
 from ..run import Failure, play
@@ -73,10 +74,24 @@ def _introducing(base: Player, state: State, library: Library, world: World, rng
     if now is not None:
         return Introduce(now.id)
     want = next((r for r in makeable(state, world) if r.id in _wanted(state, world)), None)
-    if want is not None and counter(state, world) is None:
+    beat = counter(state, world)
+    if want is not None and beat is None:
         return Make(want.id)
     command = base(state, library, world, rng)
+    if beat is not None and isinstance(command, Make) and command.recipe in _wanted(state, world):
+        return _see_to(beat, library, world, rng)
     return EndSlot() if isinstance(command, WaitFor) else command
+
+
+def _see_to(beat: str, library: Library, world: World, rng: random.Random) -> Command:
+    """The visitor at the counter seen to before the want is made: a diagnosis served with a winning answer, anyone else
+    let go."""
+    visit = world.content.visit_by_id.get(beat)
+    case = None if visit is None or visit.kind != "diagnosis" else library.cases.get(visit.case or "")
+    if case is None:
+        return Next()
+    answer = rng.choice(winners(case))
+    return Serve(beat, answer.condition, answer.remedy)
 
 
 def ways(state: State, world: World) -> dict[str, bool]:

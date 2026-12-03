@@ -20,13 +20,13 @@ from ..state import State
 from ..world import World
 
 
-def _holds(state: State, world: World, learned: Learned) -> bool:
+def _holds(state: State, world: World, learned: Learned, logged: dict[str, set[str]]) -> bool:
     if isinstance(learned, Concluded):
-        return any(b == learned.visit for b, _ in state.results)
+        return learned.visit in logged["results"]
     if isinstance(learned, Used):
-        return any(x == learned.ingredient for x, _ in state.used)
+        return learned.ingredient in logged["used"]
     if isinstance(learned, Made):
-        return any(x == learned.recipe for x, _ in state.tried)
+        return learned.recipe in logged["tried"]
     if isinstance(learned, Paid):
         return paid(state, learned.term)
     if isinstance(learned, Found):
@@ -38,10 +38,12 @@ def write(state: State, world: World) -> State:
     """`state` with every entry whose `learned` holds and that is not yet written appended to `learned`, dated today, in
     data order; repeated until none is new, so an entry keyed on another's writing (a name on Ebba's list read through
     the hold's `names`) is written the same day."""
+    logged = {"results": {b for b, _ in state.results}, "used": {x for x, _ in state.used},
+              "tried": {x for x, _ in state.tried}}
     while True:
         done = {x for x, _ in state.learned}
         new = tuple((e.id, state.day) for e in world.content.grimoire.entries
-                    if e.learned is not None and e.id not in done and _holds(state, world, e.learned))
+                    if e.learned is not None and e.id not in done and _holds(state, world, e.learned, logged))
         if not new:
             return state
         state = replace(state, learned=state.learned + new)

@@ -1,8 +1,8 @@
 """The order beats come to the counter in (docs/systems.md, "Day and slots"; docs/decisions.md, "Every played day is
 worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
 
-The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day; a day that is not
-played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
+The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day, followed by the
+ordinary customers its `customers` brings (`customers.py`); a day that is not played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
 back later, ahead of the afternoon's own. `State.beat` counts the current slot's beats behind the player and is 0 on entering
 any slot. The beat at the counter is the first not behind whose scene `when` holds now (`passing/beat_state.py`; one
 that does not is passed over, records nothing, and may come later in the slot if it then holds); once none is left,
@@ -27,6 +27,7 @@ from ..passing.beat_state import comes
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
+from .customers import coming, taught_on
 from .riding import riding
 
 
@@ -36,11 +37,16 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
     return () if played is None else played.beats[slot]
 
 
+def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
+    """The placed beats, then the ordinary customers Chance brings to the slot (`customers.py`)."""
+    return placed(world, day, slot) + coming(world, state.seed, day, slot, taught_on(state, world))
+
+
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The placed beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the Assessor's
-    scenes and then the riding scenes, Ebba's reports among them, riding along after them (`marsh/assessor.py`,
-    `counter/riding.py`)."""
-    here = placed(world, day, slot)
+    """The slot's own beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the
+    Assessor's scenes and then the riding scenes, Ebba's reports among them, riding along after them
+    (`marsh/assessor.py`, `counter/riding.py`)."""
+    here = _own(state, world, day, slot)
     if slot is not Slot.MORNING:
         return here
     dawn = at_dawn(state, world, day)
@@ -69,7 +75,7 @@ def _slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, 
         return ()
     if slot is Slot.AFTERNOON and state.asleep(day, Slot.MORNING):
         return (beats_on(state, world, day, Slot.MORNING, _with_riders(state, world, day, Slot.MORNING))
-                + beats_on(state, world, day, slot, placed(world, day, slot)))
+                + beats_on(state, world, day, slot, _own(state, world, day, slot)))
     return beats_on(state, world, day, slot, _with_riders(state, world, day, slot))
 
 

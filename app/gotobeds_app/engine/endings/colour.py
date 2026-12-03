@@ -48,8 +48,10 @@ def heavier(state: State, pair: tuple[str, str]) -> str:
 
 
 def promises_kept(state: State, world: World) -> int:
-    """Diagnosis and ask visits concluded at the counter with one of their outcomes."""
-    visits = {v.id: v for v in world.content.visits if v.kind != "trade"}
+    """Diagnosis and ask visits concluded at the counter with one of their outcomes. An ordinary customer served on the
+    spot was never promised anything, so none counts (docs/decisions.md, "The front room's ordinary customers")."""
+    walk_ins = world.content.customers.visits if world.content.customers is not None else frozenset[str]()
+    visits = {v.id: v for v in world.content.visits if v.kind != "trade" and v.id not in walk_ins}
     kept = 0
     for beat, result in state.results:
         reply = visits[beat].on_outcome.get(result) if beat in visits else None

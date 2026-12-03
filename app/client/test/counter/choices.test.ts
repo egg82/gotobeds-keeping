@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
+import { choiceSpecs, drawChoices, drawWork, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
+import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
+import customerHere from './fixtures/customer/at_counter.json';
+import customerNoHours from './fixtures/customer/no_hours.json';
 import { talkFor } from '../../src/counter/talk/talk';
 import { wantUnder } from '../../src/counter/talk/ledger';
 import backMade from './fixtures/owing/made.json';
@@ -40,6 +43,11 @@ assert.equal(look?.label, 'Look into it');
 assert.equal(look?.lit, undefined, 'only the guided First lights it');
 assert.deepEqual(labels(choiceSpecs({ ...normal, declinable: false })), ['Keep it for later'], 'an offer the API says cannot be declined offers no decline');
 assert.equal(lookOffer({ ...normal, kind: 'trade' }, () => undefined), null, 'only a diagnosis has a case to open');
+// An ordinary customer: nothing keeps their case, so the API says it is not deferrable, and the quiet choice after the
+// case lets them go by name.
+const customer = choiceSpecs({ ...normal, declinable: false, deferrable: false });
+assert.deepEqual(labels(customer), ['Let Bryony go']);
+assert.deepEqual(customer.map((s) => [s.quiet, s.command]), [[true, { kind: 'next', payload: {} }]]);
 
 const wilfState = (wilfAfterNext as CommandResult).state;
 const wilf = counterFrom(wilfState);
@@ -129,3 +137,21 @@ assert.deepEqual(talkFor(bryony.visit, [], done.closing).items.length, bryony.vi
 assert.equal(counterFrom((emptyCounter as CommandResult).state).slotDone, false, 'an open case on the wall keeps the slot');
 assert.equal(bryony.slotDone, false);
 assert.equal(counterFrom(nightEmpty as StateView).closing, null, 'a night closes on no vignette');
+
+// An ordinary customer: the card says what serving takes before the case is opened ("1 h"), and with the hours gone the
+// serve stands down, greyed and saying why, while letting them go stays live. From real API output.
+const here = counterFrom(customerHere as StateView);
+const short = counterFrom(customerNoHours as StateView);
+assert.deepEqual([here.visit?.serve_hours, here.visit?.serve_refused], [1, null]);
+assert.deepEqual([short.visit?.serve_hours, short.visit?.serve_refused], [1, 'not_enough_hours']);
+const figures = (node: HTMLElement): string[] => asFake(node).all().filter((e: FakeElement) => e.attrs['role'] === 'img').map((e) => e.attrs['aria-label'] ?? '');
+assert.deepEqual(figures(drawWork(asDoc(new FakeDocument()), here.visit, true, here.slot)), ['Takes 1 hour']);
+assert.deepEqual(figures(drawWork(asDoc(new FakeDocument()), short.visit, true, short.slot)), ['Takes 1 hour', '0 hours left']);
+const actions = (node: HTMLElement): FakeElement[] => asFake(node).all().filter((e: FakeElement) => e.dataset['action'] !== undefined);
+const live = actions(drawChoices(asDoc(new FakeDocument()), here.visit, true, null, () => undefined));
+assert.deepEqual(live.map((b) => [b.dataset['action'], b.dataset['stoodDown']]), [['look_into_it', undefined], ['let_go', undefined]]);
+const doc = new FakeDocument();
+const down = actions(drawChoices(asDoc(doc), short.visit, true, null, () => undefined));
+assert.deepEqual(down.map((b) => [b.dataset['action'], b.dataset['stoodDown'], b.attrs['aria-disabled']]),
+  [['look_into_it', '', 'true'], ['let_go', undefined, undefined]], 'the serve stands down; letting them go stays');
+assert.equal(down[0]?.attrs['aria-label'], 'Look into it: takes 1 hour, more than are left');

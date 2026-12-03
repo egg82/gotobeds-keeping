@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 89,
+  "save_id": 38,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -101,7 +101,9 @@
    "declinable": false,
    "deferrable": false,
    "blank_list": null,
-   "owing": null
+   "owing": null,
+   "serve_hours": 0,
+   "serve_refused": null
   },
   "ledger": [
    {

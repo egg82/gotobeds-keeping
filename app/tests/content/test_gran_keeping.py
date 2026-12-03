@@ -10,6 +10,8 @@ from gotobeds_app.engine import (
 )
 from gotobeds_app.minigames.ring import check_case, winners
 
+from tests.content.customers.story_world import story_world
+
 LIB = shipped()
 VISIT = "bryony_keep_gran"
 
@@ -66,7 +68,7 @@ def test_grans_threading_adds_a_fourth_place_and_has_one_winner() -> None:
 
 @pytest.mark.parametrize(("pick", "asker", "untied"), [("bryony_asked", "bryony", False), ("you_asked", "shop", True)])
 def test_who_asked_is_recorded_and_gran_is_kept_for_the_usual_years(pick: str, asker: str, untied: bool) -> None:
-    world = LIB.world()
+    world = story_world(LIB)
     state = at_counter(world)
     assert never_asked(state, "bryony")
     chosen = apply(apply(state, Choose(VISIT, pick), world), Terms(VISIT, "bryony_nothing"), world)

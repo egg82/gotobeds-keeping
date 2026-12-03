@@ -4,6 +4,8 @@ import type { CounterView } from '../../api';
 import { el } from '../../counter/dom';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
+import { takesFigure } from '../../counter/facts';
+import { figureEl } from '../../counter/figure';
 import type { Script } from '../guide/engine';
 import { control, type Ui } from './control';
 import { drawDone, drawStep } from './guidebox';
@@ -24,16 +26,18 @@ function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean
   return walking ? drawDone(doc, script, () => leave.done()) : drawStep(doc, script, ui);
 }
 
-function foot(doc: Document, ui: Ui, walking: boolean, leave: Leave): HTMLElement {
+/** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"). */
+function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave: Leave): HTMLElement {
   const commit = commitControl('settle_on_it', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const leaving = !ui.guided && !ui.locked;
   if (walking) return el(doc, 'div', 'dx-foot');
   const back = leaveButton(doc, 'counter', leaving ? () => leave.back() : null);
-  return workingRegion(el(doc, 'div', 'dx-foot', back, commit));
+  const cost = visit.serve_hours > 0 ? [figureEl(doc, takesFigure(visit.serve_hours), 'cost')] : [];
+  return workingRegion(el(doc, 'div', 'dx-foot', back, ...cost, commit));
 }
 
 export function drawSurface(doc: Document, ui: Ui, visit: CounterView, script: Script | null, walking: boolean, leave: Leave): HTMLElement {
   const box = guideBox(doc, ui, script, walking, leave);
   const main = el(doc, 'div', 'dx-main', drawTable(doc, ui), drawReading(doc, ui), drawRemedies(doc, ui));
-  return decision(el(doc, 'div', 'dx', drawRequest(doc, visit, ui.step), ...(box === null ? [] : [box]), main, foot(doc, ui, walking, leave)));
+  return decision(el(doc, 'div', 'dx', drawRequest(doc, visit, ui.step), ...(box === null ? [] : [box]), main, foot(doc, ui, visit, walking, leave)));
 }

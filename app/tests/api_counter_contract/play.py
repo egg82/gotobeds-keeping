@@ -30,6 +30,19 @@ class Play:
     def state(self) -> Response:
         return self.client.get(f"/api/saves/{self.save_id}/state")
 
+    def let_customers_go(self) -> Response:
+        """Lets each ordinary customer at the counter go (`next`), however many the seed brought, and answers the state
+        after."""
+        while (beat := self.state().json()["counter"]) is not None and beat["beat"] in customer_visits():
+            assert self.send("next").status_code == 200
+        return self.state()
+
+
+def customer_visits() -> set[str]:
+    """The shipped pool of the front room's ordinary customers."""
+    pool = json.loads((DATA / "counter" / "customers.json").read_text())["pool"]
+    return {c["visit"] for c in pool}
+
 
 def start(make_client: Maker) -> Play:
     client = make_client(1)

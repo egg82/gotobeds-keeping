@@ -7,7 +7,8 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name,
                                  Next,
                                  Renew, Serve, SetAside, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
-                                 closing, ending, level_now, post_on, promises_kept, sealed_nights)
+                                 closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
+                                 slot_beats)
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
@@ -122,6 +123,14 @@ class Readout:
     ending: str | None = None
     """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`endings/`); None
     when it never reached one."""
+    customers: int = 0
+    """Of `diagnoses`, the front room's ordinary customers served."""
+    customer_minutes: float = 0.0
+    """Of `minutes`, those spent on ordinary customers: each one served or let go (`MINUTES`)."""
+    came: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    """Per season, the ordinary customers each slot reached brought, in the order they came (`engine/counter/customers.py`)."""
+    slots: set[tuple[int, str]] = field(default_factory=set[tuple[int, str]])
+    """The slots reached, so each one's customers are counted once."""
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
     """(visit, case) for each case a visit carries that the run took on: its diagnosis case once served, or the ring,
     releasing, calling back or forgetting a reply owes once promised (`branches/reached.py`)."""
@@ -129,6 +138,11 @@ class Readout:
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
             self.played_days.add(state.day)
+        if (state.day, state.slot.value) not in self.slots:
+            self.slots.add((state.day, state.slot.value))
+            here = [b for b in slot_beats(state, world, state.day, state.slot) if is_customer(world, b)]
+            if here:
+                self.came.setdefault(world.calendar.facts(state.day).season or "-", []).extend(here)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
@@ -145,8 +159,13 @@ class Readout:
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
-        self.minutes += MINUTES[beat_kind(command, before, after)]
+        kind = beat_kind(command, before, after)
+        self.minutes += MINUTES[kind]
         self.diagnoses += isinstance(command, Serve)
+        served = isinstance(command, Serve) and is_customer(world, command.visit)
+        self.customers += served
+        let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
+        self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
@@ -167,6 +186,10 @@ class Readout:
     def repeats(self) -> dict[str, tuple[int, int]]:
         """Per season, (slots closed on a vignette, closings that said a vignette already said that season)."""
         return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.closed.items())}
+
+    def customer_repeats(self) -> dict[str, tuple[int, int]]:
+        """Per season, (ordinary customers who came, those who brought a villager-and-problem pair already seen that season)."""
+        return {season: (len(came), len(came) - len(set(came))) for season, came in sorted(self.came.items())}
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()

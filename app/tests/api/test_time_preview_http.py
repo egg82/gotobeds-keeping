@@ -25,8 +25,10 @@ def test_the_end_slot_preview_names_each_beat_ahead_with_its_effect_and_changes_
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/end-slot-preview"
     body = client.get(url).json()
-    assert [(a["beat"], a["kind"], a["effect"], [p["name"] for p in a["who"]]) for a in body["ahead"]] == [
-        ("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"]), ("sleep_tea_label", "scene", "unseen", [])]
+    ahead = [(a["beat"], a["kind"], a["effect"], [p["name"] for p in a["who"]]) for a in body["ahead"]]
+    assert ahead[:2] == [("bryony_gran_tired", "diagnosis", "commission", ["Bryony Teale"]), ("sleep_tea_label", "scene", "unseen", [])]
+    customer = shipped().content.customers
+    assert len(ahead) == 3 and ahead[2][1:3] == ("diagnosis", "leaves") and customer is not None and ahead[2][0] in customer.visits
     due = body["ahead"][0]["due"]
     assert (due["weekday"], due["day_of_month"], due["month"]) == ("saturday", 14, 2)
     assert (body["hours_unspent"], body["next_slot"], body["arrives"]["day"], body["lapses"]) == (4, "afternoon", 1, [])

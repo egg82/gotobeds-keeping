@@ -1,6 +1,6 @@
 {
- "save_id": 39,
- "commands": 13,
+ "save_id": 41,
+ "commands": 14,
  "day": 4,
  "month": 2,
  "day_of_month": 5,
@@ -178,7 +178,9 @@
   "declinable": true,
   "deferrable": true,
   "blank_list": null,
-  "owing": null
+  "owing": null,
+  "serve_hours": 0,
+  "serve_refused": null
  },
  "ledger": [],
  "wants": [],

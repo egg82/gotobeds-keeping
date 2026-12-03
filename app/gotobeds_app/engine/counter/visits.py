@@ -5,11 +5,13 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
-  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"`; a trade or ask
+  `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
+  customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
-  `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot, and if
+  `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot (an
+  ordinary customer's serve takes `customers.SERVE_HOURS` of the slot, the remedy made up there and then), and if
   the visit was at the counter its beat goes behind the player; its `hangs` rings go on the wall; the condition and
   remedy go on `State.diagnosed`, for its case record. When the returned
   `outcome` id's `on_outcome` entry names neither `hands_over` nor `works`, it records the outcome as the result (cured
@@ -24,7 +26,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   `asker` is recorded as having asked for it (`standing/patrons.py`); a releasing it owes is done at night
   (`back_room/release.py`), and a forgetting it owes burnt at night (`back_room/forgetting.py`). Owing leaves stock untouched. When the reply has `terms`, they are asked (`terms.py`): a visit
   served at the counter stays there until a term is taken or it is let go (`Next` closes the asking on nothing). Refused: `not_here` (the visit is neither at the counter as a
-  diagnosis visit nor open on the ledger), `already_owed` (it is owed), the minigame's own code for a bad step
+  diagnosis visit nor open on the ledger), `already_owed` (it is owed), for an ordinary customer `slot_closed` and
+  `not_enough_hours` as a `Wait` of its hours would be, the minigame's own code for a bad step
   (`unknown_condition`, `unknown_remedy`), `fizzled` (the grimoire does not list that remedy for that condition:
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again).
@@ -63,6 +66,7 @@ from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
 from .wants import put_up
+from .customers import is_customer, serve_hours
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -134,7 +138,7 @@ def _go(state: State, world: World, beat: str) -> State:
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
-    return _record(state, beat, "left")
+    return state if is_customer(world, beat) else _record(state, beat, "left")
 
 
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
@@ -220,6 +224,8 @@ def serve(state: State, world: World, command: Serve) -> State:
         raise Refused("not_here")
     if opened is not None and opened.promised:
         raise Refused("already_owed")
+    hours = serve_hours(world, visit.id)
+    state = spend(state, world, hours) if hours else state
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
     reply = visit.on_outcome.get(outcome)
     after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))

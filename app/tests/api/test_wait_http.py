@@ -85,13 +85,15 @@ def test_a_done_slot_closes_on_its_vignette_and_ending_it_lands_where_its_previe
     served = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
     label = served.json()["state"]
     assert label["counter"]["beat"] == "sleep_tea_label" and label["slot_done"] is False, "nor while Ebba's label is read"
-    done = send(client, save_id, 1, "next", {}).json()["state"]
+    customer = send(client, save_id, 1, "next", {}).json()["state"]
+    assert customer["counter"]["kind"] == "diagnosis" and customer["slot_done"] is False, "nor while the day's customer waits"
+    done = send(client, save_id, 2, "next", {}).json()["state"]
     assert (done["counter"], done["ledger"], done["slot_done"], done["offered_wait"]) == (None, [], True, None)
     line = done["closing"]
     assert line["speaker"]["kind"] == "shop" and line["id"].startswith("idle_")
     shown = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
     assert shown["lets_go"] is False, "nothing to lose, so the page ends it without asking"
-    ended = send(client, save_id, 2, "end_slot", {}).json()
+    ended = send(client, save_id, 3, "end_slot", {}).json()
     assert (ended["state"]["slot"], ended["state"]["day"]) == (shown["next_slot"], shown["arrives"]["day"])
     assert ended["said"] == [] and ended["passed"] == shown["skipped"], "the vignette was the slot's last line, not said again"
 

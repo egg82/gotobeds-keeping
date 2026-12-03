@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (EndSlot, Introduce, IntroduceShop, Make, Name, Next, Refused, Serve, Slot, State, apply, from_wire, greyed,
+from gotobeds_app.engine import (EndSlot, Introduce, IntroduceShop, Make, Name, Next, Refused, Serve, Slot, State, apply, counter, from_wire, greyed,
                                  introduction_step, new_game, slot_done, to_wire)
 from gotobeds_app.sim.players import every_command
 from tests.sim_contract.lib import library
@@ -18,11 +18,14 @@ def _named(introduce: bool) -> State:
 
 
 def _morning_done(introduce: bool) -> State:
-    """Day 1's morning after Bryony has gone, her tea set aside: the first quiet moment."""
+    """Day 1's morning after Bryony has gone, her tea set aside, and the morning's ordinary customer let go: the first
+    quiet moment."""
     world = library().world()
     state = _named(introduce)
     for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next()):
         state = apply(state, command, world)
+    while counter(state, world) is not None:
+        state = apply(state, Next(), world)
     return state
 
 
@@ -57,6 +60,8 @@ def test_a_save_named_before_introductions_has_the_switch_on_nothing_greyed_and_
     assert (state.introducing, greyed(state, world)) == (True, ())
     for command in (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next()):
         state = apply(state, command, world)
+    while counter(state, world) is not None:
+        state = apply(state, Next(), world)
     assert _step_id(state) == "wall_notes"
     with pytest.raises(Refused, match="already_introduced"):
         apply(state, Introduce("grimoire"), world)

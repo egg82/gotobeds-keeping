@@ -436,17 +436,25 @@
      "kind": "fact",
      "text": "Bryony came in again the week before the wedding, with Tom as well as ever and her feet unable to find the church gate.",
      "written": {
-      "day": 59,
-      "month": 4,
-      "day_of_month": 1,
-      "weekday": "wednesday",
+      "day": 54,
+      "month": 3,
+      "day_of_month": 27,
+      "weekday": "friday",
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waxing_gibbous",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
-      "weather": "rain"
+      "weather": "fog"
      },
      "who": {
       "id": "bryony",

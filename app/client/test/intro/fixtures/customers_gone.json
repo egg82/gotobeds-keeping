@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 98,
-  "commands": 15,
+  "save_id": 51,
+  "commands": 17,
   "day": 2,
   "month": 2,
   "day_of_month": 3,
@@ -409,7 +409,7 @@
  "passed": [],
  "said": [
   {
-   "id": "josiah_goes_traded",
+   "id": "amos_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -418,17 +418,17 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Josiah carries the bottles out to his cart. ",
+     "text": "\"I've done without worse,\" Amos says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "The door bangs shut behind him",
+     "text": "goes back across to the church",
      "points_at": [],
      "cue": "door"
     },
     {
-     "text": ", and he drives off towards Coldhythe.",
+     "text": ".",
      "points_at": [],
      "cue": null
     }

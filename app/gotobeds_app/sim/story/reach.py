@@ -20,10 +20,13 @@ class Reach:
     light: int = 0
     minutes: list[float] = field(default_factory=list[float])
     """Each run's estimated minutes (`readout.py`), for the hours readout."""
+    customer_minutes: list[float] = field(default_factory=list[float])
+    """Of those, each run's minutes on the front room's ordinary customers."""
 
     def add(self, run: Run) -> None:
         self.runs += 1
         self.minutes.append(run.readout.minutes)
+        self.customer_minutes.append(run.readout.customer_minutes)
         reached = run.state.ending
         if reached is not None:
             self.endings[reached.id] += 1
@@ -44,6 +47,10 @@ class Reach:
             return None
         return (round(min(self.minutes) / 60, 1), round(sum(self.minutes) / len(self.minutes) / 60, 1),
                 round(max(self.minutes) / 60, 1))
+
+    def customer_hours(self) -> float | None:
+        """The mean estimated hours a run spends on ordinary customers, or None with no runs."""
+        return round(sum(self.customer_minutes) / len(self.customer_minutes) / 60, 1) if self.customer_minutes else None
 
     def _share(self, n: int) -> float:
         return round(100 * n / self.runs, 1)

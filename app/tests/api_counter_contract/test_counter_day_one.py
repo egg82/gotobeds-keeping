@@ -4,7 +4,7 @@ from typing import Any
 
 from gotobeds_app import engine
 
-from .play import CASE, SERVE, Maker, Play, start
+from .play import CASE, SERVE, Maker, Play, customer_visits, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": "wilf"}
@@ -164,7 +164,9 @@ def test_the_guided_day_plays_to_evening_and_no_guided_step_is_passed_by_a_done_
     made = play.send("make", {"recipe": "sleep_tea", "aside": preselected}).json()["state"]
     assert made["slot_done"] is False, "the label is still at the counter"
     assert [(e["set_aside"], e["calls_back"]["slot"]) for e in made["ledger"]] == [(True, "afternoon")]
-    done = play.send("next").json()["state"]
+    customer = play.send("next").json()["state"]
+    assert customer["counter"]["beat"] in customer_visits() and customer["slot_done"] is False, "the day's ordinary customer"
+    done = play.let_customers_go().json()
     assert (done["counter"], done["slot_done"], done["closing"] is not None) == (None, True, True), "her return hands it over"
     back = play.send("end_slot").json()["state"]
     assert (back["slot"], back["counter"]["beat"], back["counter"]["owing"]["set_aside"]) == ("afternoon", "bryony_back_for_tea", True)

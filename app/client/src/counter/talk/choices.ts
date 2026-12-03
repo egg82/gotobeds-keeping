@@ -9,9 +9,9 @@ import { sheet } from '../../grimoire/draw';
 import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { takesFigure } from '../facts';
+import { hoursFigure, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
-import { figureEl } from '../figure';
+import { figureEl, plural } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -30,8 +30,9 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
 
 /** The choices for the beat at the counter, by its kind, apart from a diagnosis's first, opening its case (`lookSpec`). A
  * trade the shop cannot take now offers only letting it go; an ask offers its picks, in order, as the API lists them, or
- * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later; a
- * declinable offer adds turning it down last. */
+ * letting it go when the seal leaves none; a diagnosis the API says is `deferrable` offers keeping it for later, and any
+ * other but the guided First letting the visitor go (an ordinary customer, whom nothing keeps); a declinable offer adds
+ * turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const letGo = spec('let_go', { who: firstName(visit) }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit);
@@ -46,7 +47,11 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     return [...(picks.length > 0 ? picks : [letGo]), ...decline];
   }
-  if (visit.kind === 'diagnosis') return [...(visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }] : []), ...decline];
+  if (visit.kind === 'diagnosis') {
+    const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]
+      : visit.guided === true ? [] : [{ ...letGo, quiet: true as const }];
+    return [...later, ...decline];
+  }
   return decline;
 }
 
@@ -96,6 +101,18 @@ function offerButton(doc: Document, o: Offer, className: string): HTMLButtonElem
   return actionButton(doc, o.action, o.fill, o.lit === true ? `${className} target` : className, (b) => o.open(b));
 }
 
+/** Looking into a case whose serve the API says the hours refuse (`serve_refused`): stood down as End is (#413), greyed,
+ * its name saying why in the figure's terms, and a tap that only moves the focus to letting the visitor go, which stays. */
+function stoodDownLook(doc: Document, o: Offer, visit: CounterView): HTMLButtonElement {
+  const toLetGo = (b: HTMLElement): void => b.closest('.choices')?.querySelector<HTMLElement>('[data-action="let_go"]')?.focus();
+  const button = actionButton(doc, o.action, o.fill, 'obj choice primary greyed', toLetGo);
+  button.dataset['stoodDown'] = '';
+  button.setAttribute('aria-disabled', 'true');
+  const why = visit.serve_refused === 'slot_closed' ? 'the slot is closed' : 'more than are left';
+  button.setAttribute('aria-label', `${o.label}: takes ${plural(visit.serve_hours, 'hour')}, ${why}`);
+  return button;
+}
+
 /** The choice buttons, and the shop's one plain line when something was refused. Empty until the lines are read, then a
  * diagnosis's opening its case first. With nobody at the counter, the only choice is the wait the API offers (`wait`),
  * quiet, since passing time is never the thing to do first. */
@@ -111,7 +128,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   const look = lookOffer(visit, openCase);
-  if (look !== null) box.append(offerButton(doc, look, 'obj choice primary'));
+  if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   return box;
 }
@@ -166,10 +183,20 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, or Ebba's
- * list. A diagnosis has none: its case opens from the choices row's "Look into it", the one control that does. */
-export function drawWork(doc: Document, visit: CounterView | null, ready: boolean): HTMLElement {
+/** A diagnosis whose serve takes hours: what it takes ("1 h"), and, when the slot has fewer, what is left ("0 h left"). */
+function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
+  const card = el(doc, 'div', 'case-slot trade-card cost-card', figureEl(doc, takesFigure(visit.serve_hours), 'cost'));
+  const left = visit.serve_refused === null || slot === null ? null : hoursFigure(slot);
+  if (left !== null) card.append(figureEl(doc, left, 'cost short'));
+  return card;
+}
+
+/** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, Ebba's
+ * list, or what serving an ordinary customer takes. Any other diagnosis has none: its case opens from the choices row's
+ * "Look into it", the one control that does. */
+export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, slot: SlotFacts | null = null): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
+  if (visit.kind === 'diagnosis' && visit.serve_hours > 0) return costCard(doc, visit, slot);
   if (visit.terms != null) return termsCard(doc, visit.terms);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.blank_list !== null) return listCard(doc, visit.blank_list);

@@ -1,5 +1,5 @@
 {
- "save_id": 108,
+ "save_id": 22,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -67,7 +67,9 @@
    },
    "set_aside": true,
    "asidable": false
-  }
+  },
+  "serve_hours": 0,
+  "serve_refused": null
  },
  "ledger": [
   {

@@ -87,7 +87,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
     slip: page !== null ? drawPage(doc, page, hands.closePage)
       : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish,
         passes ? { action: 'go_on_slot', lit: stepAt(intros, 'go_on_slot') !== null } : undefined),
-    work: drawWork(doc, shown, ready),
+    work: drawWork(doc, shown, ready, counter?.slot ?? null),
     choices,
   };
 }
