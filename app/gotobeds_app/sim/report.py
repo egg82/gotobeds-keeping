@@ -60,6 +60,12 @@ def print_reached(world: World, runs: int, unreached: tuple[Failure, ...]) -> No
         print_failure(failure)
 
 
+def print_history(entries: int, runs: int, unwritten: tuple[Failure, ...]) -> None:
+    logs.info(LOG, "sim.history", entries=entries, runs=runs, violations=len(unwritten))
+    for failure in unwritten:
+        print_failure(failure)
+
+
 def print_named(named: Named) -> None:
     logs.info(LOG, "sim.name", entry=named.entry, state=named.state, written=named.written,
               final_day=named.run.state.day, violations=len(named.failures))

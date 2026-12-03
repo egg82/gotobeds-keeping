@@ -49,7 +49,20 @@ class Concluded:
     visit: str
 
 
-Learned = When | Used | Made | Paid | Found | Concluded
+@dataclass(frozen=True)
+class Met:
+    """Learned once `villager` has been met at the counter (`standing/met.py`): what their arrival showed."""
+    villager: str
+
+
+@dataclass(frozen=True)
+class Shown:
+    """Learned once visit or scene `beat` has reached the counter and gone behind the player (`standing/met.py`,
+    `shown`), whatever it came to: what its lines showed."""
+    beat: str
+
+
+Learned = When | Used | Made | Paid | Found | Concluded | Met | Shown
 """What writes an entry."""
 
 

@@ -10,7 +10,7 @@ from tests.content_contract.build import Data, calendar, content, data, listing
 
 
 def page(villager: str, **extra: object) -> Data:
-    return {"villager": villager, "trades": "Mint for balm.", "history": ["Lives by the dyke."], "ebba": [], "source": "draft",
+    return {"villager": villager, "trades": "Mint for balm.", "ebba": [], "source": "draft",
             **extra}
 
 
@@ -39,7 +39,7 @@ def test_a_book_parses_with_its_opening_and_pages() -> None:
 
 @pytest.mark.parametrize(("raw", "where", "reason"), [
     ({"pages": [page("ann"), page("ann")]}, "pages[1].villager", "duplicate_id"),
-    ({"pages": [page("ann", history=[])]}, "pages[0].history", "bad_value"),
+    ({"pages": [page("ann", history=["Lives by the dyke."])]}, "pages[0].history", "unknown_field"),
     ({"pages": [{**page("ann"), "ebba": "one"}]}, "pages[0].ebba", "bad_type"),
     ({"pages": [], "opening": {**opening(), "ebba": []}}, "opening.ebba", "bad_value"),
     ({"pages": [], "opening": {**opening(), "ebba": ["5 March. Dated in its text."]}}, "opening.ebba[0]", "bad_type"),

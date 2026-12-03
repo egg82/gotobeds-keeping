@@ -34,11 +34,9 @@ async function stub(page, screen) {
 
 const settle = (page) => page.waitForTimeout(60);
 
-/** Goes on through the talk until its last line: the account book closed, "Go on" tapped while lines remain. */
+/** Goes on through the talk until its last line: "Go on" tapped while lines remain. */
 async function read(page) {
   for (let i = 0; i < 40; i++) {
-    const book = page.locator('[data-action="close_book"]');
-    if (await book.count() > 0) { await book.click(); await settle(page); continue; }
     const more = await page.evaluate(() => [...document.querySelectorAll('.slip .pips i')].some((p) => !p.classList.contains('on')));
     if (!more) return;
     await page.click('[data-action="go_on"]');

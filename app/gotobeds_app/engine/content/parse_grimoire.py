@@ -15,6 +15,8 @@ learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [ba
         | {"paid": term id}          (once a secret term is paid: what a patron told the shopkeeper as their terms)
         | {"clue": shelf id}         (the first time the player sees that arranging shelf's clue)
         | {"case": visit id}         (once that diagnosis visit has a result: its case record)
+        | {"met": villager id}       (once that villager has been met at the counter: what their arrival showed)
+        | {"shown": beat id}         (once that visit or scene has reached the counter, whatever it came to)
 ```
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
@@ -33,7 +35,7 @@ from typing import Any
 
 from ..fields import Fault, at, choice, faults_as, flag, listed, mapping, obj, text, unique
 from .error import ContentFormatError, source
-from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Concluded, Entry, Grimoire, Found, Learned, Made, Paid, RecordWords, Tag, Used
+from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Concluded, Entry, Grimoire, Found, Learned, Made, Met, Paid, RecordWords, Shown, Tag, Used
 from .parse_visits import when_from_data
 
 
@@ -48,7 +50,11 @@ def _about(data: Any, where: str) -> tuple[str, str]:
 def _learned(data: Any, where: str) -> Learned:
     if isinstance(data, list):
         return when_from_data(data, where)
-    head = obj(data, where, (), ("used", "recipe", "paid", "clue", "case", "beat", "trust", "hold", "asked", "is"))
+    head = obj(data, where, (), ("used", "recipe", "paid", "clue", "case", "met", "shown", "beat", "trust", "hold", "asked", "is"))
+    if "met" in head:
+        return Met(text(obj(data, where, ("met",))["met"], at(where, "met")))
+    if "shown" in head:
+        return Shown(text(obj(data, where, ("shown",))["shown"], at(where, "shown")))
     if "case" in head:
         o = obj(data, where, ("case",))
         return Concluded(text(o["case"], at(where, "case")))

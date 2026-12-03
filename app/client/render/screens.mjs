@@ -25,8 +25,8 @@ const tap = (action) => ({ do: 'tap', action });
 const walk = { do: 'walk' };
 
 export const SCREENS = [
-  { name: 'first visit, the account book', state: 'counter/fixtures/bryony_state', steps: [] },
-  { name: 'first visit, mid-lines', state: 'counter/fixtures/bryony_state', steps: [tap('close_book'), tap('go_on')] },
+  { name: 'first visit, she comes in', state: 'counter/fixtures/bryony_state', steps: [] },
+  { name: 'first visit, mid-lines', state: 'counter/fixtures/bryony_state', steps: [tap('go_on'), tap('go_on')] },
   { name: 'first visit, guided decision', state: 'counter/fixtures/bryony_state', steps: [read] },
   { name: 'diagnosis decision', state: 'source/fixtures/bryony_at_counter', steps: [read] },
   { name: 'trade decision', state: 'counter/fixtures/josiah_day_two', steps: [read] },
@@ -73,7 +73,7 @@ export const SCREENS = [
   { name: 'introduce: the first quiet moment, the notes on the wall lit', state: 'intro/fixtures/first_quiet', steps: [read] },
   { name: 'introduce: the wait for the cart, lit', state: 'intro/fixtures/waits', steps: [] },
   { name: 'introduce: a greyed calendar tapped early', state: 'intro/fixtures/opening', result: 'intro/fixtures/calendar_tapped',
-    steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
+    steps: [tap('go_on'), tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },  // past the arrival's picture
   { name: 'unthreading, walked through', state: 'unthreading/fixtures/release_night', result: 'unthreading/fixtures/released',
     steps: [tap('to_back_room'), tap('open_work'), walk] },
 ];

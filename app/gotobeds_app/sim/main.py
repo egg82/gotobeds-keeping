@@ -11,9 +11,10 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_branch, print_customers, print_failure, print_floor, print_held, print_introduced, print_named, print_not_checked,
+from .report import (LOG, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
+from .story.history import check_history, shown_entries
 from .story.pace import pace_failures, step_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
@@ -41,7 +42,8 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette and customer repeats,
     and with the player who never opens the back room (`branches/shop.py`), then the shop's introductions
     (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs (`branches/reached.py`); last, Cobb's stage
+    it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs (`branches/reached.py`), and every
+    entry a meeting or a beat shown writes, written in one of the policies' runs (`story/history.py`); last, Cobb's stage
     scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
     target = days if days is not None else target_day(library)
     world = library.world()
@@ -77,6 +79,9 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     unreached = check_reached(world, steered)
     print_reached(world, len(steered), unreached)
     failures += unreached
+    unwritten = check_history(world, paced)
+    print_history(len(shown_entries(world)), len(paced), unwritten)
+    failures += unwritten
     climbed = check_assessor(library, jobs)
     print_held(climbed.branches, climbed.failures)
     failures += climbed.failures

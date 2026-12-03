@@ -14,8 +14,8 @@ opening:  {"scene": scene id (its lines are the opening's, read after the player
            "blank": int >= 1 (how many dated lines follow her last entry, from the day she went, with nothing written
                     beside them: the ledger shows the news),
            "label": str (one of her jar labels, shown with the opening's last line), "source"}
-page:     {"villager": id, "trades": str (what they trade in kind), "history": [str, ...] (at least 1; the
-           shopkeeper's entries), "ebba": [str, ...] (Ebba's labels for them, in her hand), "source"}
+page:     {"villager": id, "trades": str (what they trade in kind), "ebba": [str, ...] (Ebba's labels for them, in her
+           hand), "source"}
 ```
 
 A second page for one villager is `duplicate_id` at `pages[i].villager`. Every string is display text only."""
@@ -65,10 +65,10 @@ class Opening:
 
 @dataclass(frozen=True)
 class Page:
-    """A villager's page in the account book, shown beside them the first time they come to the counter in a save."""
+    """A villager's page in the account book, read on their page in the grimoire once they are met: what they trade, and
+    Ebba's labels. What the shopkeeper learns of them is written there as entries (`grimoire.json`)."""
     villager: str
     trades: str
-    history: tuple[str, ...]
     ebba: tuple[str, ...]
     """Ebba's labels for this villager, in her hand; may be empty."""
     source: str
@@ -97,9 +97,9 @@ def _entry(data: Any, where: str) -> tuple[MonthDay, str]:
 
 
 def _page(data: Any, where: str) -> Page:
-    o = obj(data, where, ("villager", "trades", "history", "ebba", "source"))
+    o = obj(data, where, ("villager", "trades", "ebba", "source"))
     return Page(text(o["villager"], at(where, "villager")), text(o["trades"], at(where, "trades")),
-                texts(o["history"], at(where, "history"), 1), texts(o["ebba"], at(where, "ebba")), source(o, where))
+                texts(o["ebba"], at(where, "ebba")), source(o, where))
 
 
 @faults_as(ContentFormatError)

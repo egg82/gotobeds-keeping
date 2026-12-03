@@ -5,8 +5,7 @@ import { atEnd, cueOf, personOf, type Talk } from './talk';
 import { drawChoices, drawWork, goOnSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
-import { drawPage } from './page';
-import type { LineView, PageView } from '../../api';
+import type { LineView } from '../../api';
 import { drawBackdrop, fitBackdrop } from '../backdrop';
 import { dayText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
@@ -17,13 +16,11 @@ import { quietNow, stepAt, stepBox, stepOn, viaIntro, WALL, type Introducer } fr
 
 const IDLE_LINE = 'No one is at the counter.';
 
-/** What the player is reading now: the talk, how far in, the shop's line if the last command was refused, and the
- * account-book page open in the talk slot before the visit begins (null once closed, or for someone already met). */
+/** What the player is reading now: the talk, how far in, and the shop's line if the last command was refused. */
 export interface Reading {
   talk: Talk;
   index: number;
   message: string | null;
-  page: PageView | null;
 }
 
 export interface Hands {
@@ -31,8 +28,6 @@ export interface Hands {
   send: Send;
   /** Opens the visit's diagnosis; `control` is "Look into it", so a table that will not come can shake it. */
   openCase(control: HTMLElement): void;
-  /** Closes the account-book page, and the visit begins. */
-  closePage(): void;
   /** Opens the wait the settled counter offers (the state's `offered_wait`). */
   openWait(): void;
   /** Ends the slot: "Go on" at a done slot's closing line. */
@@ -60,11 +55,10 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const item = reading.talk.items[reading.index];
   traceLine(item?.line.id ?? null);
   if (item !== undefined) cueLine(doc, item.line, cueOf(item.line));
-  const page = reading.page;
-  const ready = counter !== null && page === null && atEnd(reading.talk, reading.index);
+  const ready = counter !== null && atEnd(reading.talk, reading.index);
   const shown = counter?.visit ?? null;
   const guide = makeGuide(counter, ready);
-  const quiet = ready && quietNow(counter, item, page !== null);
+  const quiet = ready && quietNow(counter, item);
   const intros = quiet ? counter?.introductions ?? null : counter === null ? null : { ...counter.introductions, step: null };
   const wait = shown === null ? counter?.offeredWait ?? null : null;
   const openWait = viaIntro(intros, 'wait_offer', () => hands.openWait(), hands.introduce) ?? (() => hands.openWait());
@@ -82,11 +76,10 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
       : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase);
   if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce));
   return {
-    scene: drawScene(doc, counter, page === null ? item?.line ?? null : null),
+    scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
-    slip: page !== null ? drawPage(doc, page, hands.closePage)
-      : drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish,
-        passes ? { action: 'go_on_slot', lit: stepAt(intros, 'go_on_slot') !== null } : undefined),
+    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish,
+      passes ? { action: 'go_on_slot', lit: stepAt(intros, 'go_on_slot') !== null } : undefined),
     work: drawWork(doc, shown, ready, counter?.slot ?? null),
     choices,
   };

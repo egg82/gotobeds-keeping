@@ -163,6 +163,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_reached", all_reached)
+    def all_written(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:  # its own test: book_contract/test_arrival.py
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_history", all_written)
     def no_climb(lib: Library, jobs: int) -> Climbed:  # its own test: branch_contract/test_assessor_reach.py
         return Climbed((), ())
 
@@ -174,7 +178,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.history", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 3 and "minutes=" in out  # each player
     assert "closed=" in out and "repeat_rate=" in out and "plain_pool=" in out
