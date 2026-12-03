@@ -14,10 +14,7 @@ def test_an_account_exactly_the_prune_age_old_is_not_unused_and_one_second_older
     assert (pgw.accounts.who(old.token) is None) is pruned
 
 
-EXPIRED_NOW = pytest.mark.xfail(strict=True, reason="W2-C5: a code that expired in the last week still spares its account")
-
-
-@pytest.mark.parametrize("age,pruned", [(CODE_TTL_S - 1, False), pytest.param(CODE_TTL_S, True, marks=EXPIRED_NOW)])
+@pytest.mark.parametrize("age,pruned", [(CODE_TTL_S - 1, False), (CODE_TTL_S, True)])
 def test_an_old_account_is_spared_while_its_code_is_live_and_pruned_once_it_has_expired(pgw: World, age: int, pruned: bool):
     old = pgw.accounts.create()
     pgw.clock.advance(PRUNE_AFTER_S + 1)
