@@ -18,7 +18,8 @@ from ..clock import Clock
 from ..db import accounts as account_rows
 from ..db import failover, unit
 from ..db import saves as rows
-from .interface import MAX_SAVES, Command, Info, Json, NotFound, Snapshot, Stale, Stored, TooManySaves, Unavailable
+from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Info, Json, LogFull, NotFound, Snapshot, Stale, Stored, TooManySaves,
+                        Unavailable)
 from .rules import rules_digest
 
 log = logging.getLogger("gotobeds.saves")
@@ -71,17 +72,23 @@ class PgSaves:
                                lambda rs: all(r.number is not None for r in rs))
         return [_info(r) for r in found]
 
-    def load(self, account_id: int, save_id: int) -> Stored:
-        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, self._rules),
+    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
+        record, commands, snap = self._read(account_id, save_id, None if whole else self._rules)
+        if snap is not None and snap.position > record.commands:
+            record, commands, snap = self._read(account_id, save_id, None)
+        if record.release > self._release:
+            raise Unavailable("newer_build")
+        return Stored(info=_info(record), seed=record.seed, tail=tuple(Command(c.kind, c.payload) for c in commands),
+                      snapshot=None if snap is None else Snapshot(snap.position, snap.state))
+
+    def _read(self, account_id: int, save_id: int, rules: str | None) -> rows.Loaded:
+        """The save, its snapshot under `rules` (none when None) and its commands from there. A snapshot past the log
+        is a defect `load` reads around, from the seed. NotFound."""
+        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, rules),
                                lambda f: f is None or f[0].number is not None)
         if found is None:
             raise NotFound()
-        record, commands, snap = found
-        if record.release > self._release:
-            raise Unavailable("newer_build")
-        snapshot = None if snap is None or snap.position > len(commands) else Snapshot(snap.position, snap.state)
-        return Stored(info=_info(record), seed=record.seed, commands=tuple(Command(c.kind, c.payload) for c in commands),
-                      snapshot=snapshot)
+        return found
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         if not commands:
@@ -97,6 +104,10 @@ class PgSaves:
                 raise Unavailable("newer_build")
             if held.commands != after:
                 raise Stale(held.commands)
+            if held.commands + len(commands) > MAX_COMMANDS:
+                logs.warning(log, "save.log_full", account=account_id, save=save_id, commands=held.commands,
+                             added=len(commands))
+                raise LogFull()
             previous, now = rows.last_committed(conn, save_id, held.commands), self._clock()
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
                                  now, self._release, None if snapshot is None else (self._rules, snapshot))

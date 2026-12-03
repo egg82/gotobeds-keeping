@@ -1056,14 +1056,14 @@
             }
           },
           "422": {
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            },
-            "description": "Unprocessable Entity"
+            }
           },
           "413": {
             "content": {

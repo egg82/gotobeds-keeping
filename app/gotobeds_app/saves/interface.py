@@ -18,6 +18,10 @@ type Json = dict[str, object]
 
 MAX_SAVES = 5
 """Live saves per account."""
+MAX_COMMANDS = 4120
+"""The longest a save's log may grow: ten times the longest log measured from play, 412 commands (seeds 1 to 300 of
+every simulator player and policy, each to day 430; docs/engineering.md, "Replay cost"). Past it a command is refused
+and the log is kept whole: it bounds the replay a request can be made to do."""
 
 
 @dataclass(frozen=True)
@@ -54,13 +58,15 @@ class Snapshot:
 
 @dataclass(frozen=True)
 class Stored:
-    """A whole save, for the engine to replay."""
+    """A save, for the engine to replay."""
 
     info: Info
     seed: int
     """Non-negative, below 2**63; chosen by the store when the save is made, never by the caller."""
-    commands: tuple[Command, ...]
-    """In the order they were appended."""
+    tail: tuple[Command, ...]
+    """The log's commands from the snapshot's position on (the whole log when there is no snapshot), in the order they
+    were appended: replay starts from the snapshot and plays these, and `info.commands` is the position plus their
+    count."""
     snapshot: Snapshot | None = None
     """The latest snapshot made under this build's rules, at most the log's length; None when there is none."""
 
@@ -71,6 +77,10 @@ class SaveError(Exception):
 
 class NotFound(SaveError):
     """No live save with that id belongs to that account (another account's save is NotFound too)."""
+
+
+class LogFull(SaveError):
+    """The log already holds MAX_COMMANDS commands, or would pass it; nothing was written."""
 
 
 class Stale(SaveError):
@@ -103,16 +113,18 @@ class Saves(Protocol):
         """The account's live saves, oldest first (by `number`)."""
         ...
 
-    def load(self, account_id: int, save_id: int) -> Stored:
-        """NotFound; Unavailable("newer_build")."""
+    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
+        """The save from its snapshot on, or with its whole log and no snapshot when `whole`. NotFound;
+        Unavailable("newer_build")."""
         ...
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
-        """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands.
-        NotFound; Stale; Unavailable("newer_build"). The save then records this build's release. `snapshot`, the state
-        the grown log gives in the engine's stored form, is written with them as the save's snapshot. Each command is
-        stamped with the clock's time and logged as `save.command` (its position, kind and the seconds since the save's
-        previous command, left out when that one's time is unknown), never with its payload."""
+        """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands and
+        stays within MAX_COMMANDS. NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
+        build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
+        the save's snapshot. Each command is stamped with the clock's time and logged as `save.command` (its position,
+        kind and the seconds since the save's previous command, left out when that one's time is unknown), never with
+        its payload."""
         ...
 
     def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:
@@ -139,7 +151,7 @@ class NullSaves:
     def list(self, account_id: int) -> list[Info]:
         raise Unavailable("database")
 
-    def load(self, account_id: int, save_id: int) -> Stored:
+    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
         raise Unavailable("database")
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:

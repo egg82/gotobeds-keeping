@@ -161,6 +161,7 @@ def measure(api: Api, db: Engine, world: engine.World, case: Case, samples: int,
         cut_back(db, save_id, case.at, start)
         status, body, got = api.call("GET", f"/api/saves/{save_id}/state")
         assert status == 200, (status, body)
+        cut_back(db, save_id, case.at, start)
         if i:
             posts.append(spent)
             gets.append(got)

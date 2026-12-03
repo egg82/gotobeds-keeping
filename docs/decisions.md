@@ -110,6 +110,15 @@ reads wrote snapshots; once the old pods are gone the save's next read settles i
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 
+A load reads only the commands after the snapshot, so once a snapshot covers a log its length costs a request nothing.
+The whole-log replay after a deploy still grows with the log, so each log has a cap, `MAX_COMMANDS`
+(`app/gotobeds_app/saves/interface.py`): ten times the longest log measured from play (docs/engineering.md, "Replay
+cost"). A command that would pass it is refused, 422 `log_full`, the shape every refused command has, and nothing is
+written.
+
+- **Rejected:** compacting or truncating a long log to make room. The log would stop being the truth, and a snapshot
+  made under rules a later deploy drops could no longer be rebuilt.
+
 - **Rejected:** recording the writing release on each snapshot so an older build's read never takes it back during a
   deploy. It needs a column every writer sets, and the turn-taking it prevents lasts only while both builds serve, at
   no more replay than every read paid before.

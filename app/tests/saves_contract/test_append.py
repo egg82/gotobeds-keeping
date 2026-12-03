@@ -4,15 +4,12 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.saves.interface import Command, SaveError, Saves, Stale
+from gotobeds_app.saves.interface import MAX_COMMANDS, Command, LogFull, Saves, Stale
 from tests.saves_contract.world import World, cmd
-
-CAP = 4120
-"""The cap the fix sets (saves/interface.py MAX_COMMANDS)."""
 
 
 def kinds(saves: Saves, account: int, save: int) -> list[str]:
-    return [c.kind for c in saves.load(account, save).commands]
+    return [c.kind for c in saves.load(account, save).tail]
 
 
 def test_append_adds_commands_in_order_and_reports_the_new_length(world: World):
@@ -33,7 +30,7 @@ def test_a_stale_after_is_refused_with_the_current_count_and_writes_nothing(worl
             world.saves.append(a, s, wrong, [cmd("late")])
         assert err.value.commands == 2
     loaded = world.saves.load(a, s)
-    assert [c.kind for c in loaded.commands] == ["a", "b"]
+    assert [c.kind for c in loaded.tail] == ["a", "b"]
     assert loaded.info.updated_at < world.clock()
 
 
@@ -54,7 +51,7 @@ def test_a_batch_that_cannot_be_stored_writes_none_of_it(world: World):
     with pytest.raises(Exception):
         world.saves.append(a, s, 1, [cmd("fine"), Command("bad", {"x": object()}), cmd("fine-too")])
     loaded = world.saves.load(a, s)
-    assert [c.kind for c in loaded.commands] == ["a"]
+    assert [c.kind for c in loaded.tail] == ["a"]
     assert loaded.info.commands == 1
     world.saves.append(a, s, 1, [cmd("b")])
     assert kinds(world.saves, a, s) == ["a", "b"]
@@ -112,15 +109,14 @@ def test_concurrent_creates_at_the_edge_of_the_cap_never_pass_it(world: World):
     assert len(made) == 2
 
 
-@pytest.mark.xfail(strict=True, reason="hunt S2: nothing bounds a save's log")
 def test_a_log_at_its_cap_refuses_another_command_and_is_left_alone(world: World):
     a = world.accounts.create().account_id
     s = world.saves.create(a).save_id
-    world.saves.append(a, s, 0, [cmd("go")] * (CAP - 1))
-    with pytest.raises(SaveError):
-        world.saves.append(a, s, CAP - 1, [cmd("over"), cmd("over")])
-    assert world.saves.append(a, s, CAP - 1, [cmd("last")]).commands == CAP
-    with pytest.raises(SaveError):
-        world.saves.append(a, s, CAP, [cmd("past")])
+    world.saves.append(a, s, 0, [cmd("go")] * (MAX_COMMANDS - 1))
+    with pytest.raises(LogFull):
+        world.saves.append(a, s, MAX_COMMANDS - 1, [cmd("over"), cmd("over")])
+    assert world.saves.append(a, s, MAX_COMMANDS - 1, [cmd("last")]).commands == MAX_COMMANDS
+    with pytest.raises(LogFull):
+        world.saves.append(a, s, MAX_COMMANDS, [cmd("past")])
     loaded = world.saves.load(a, s)
-    assert (loaded.info.commands, len(loaded.commands), loaded.commands[-1].kind) == (CAP, CAP, "last")
+    assert (loaded.info.commands, len(loaded.tail), loaded.tail[-1].kind) == (MAX_COMMANDS, MAX_COMMANDS, "last")

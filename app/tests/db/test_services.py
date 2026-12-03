@@ -39,7 +39,7 @@ def test_append_extends_the_log_forward_only_and_stamps_the_save(database: Datab
         saves.append(account, made.save_id, 0, [Command("c", {})])
     assert stale.value.commands == 2
     stored = saves.load(account, made.save_id)
-    assert [(c.kind, c.payload) for c in stored.commands] == [("a", {"n": 1}), ("b", {})]
+    assert [(c.kind, c.payload) for c in stored.tail] == [("a", {"n": 1}), ("b", {})]
     assert 0 <= stored.seed < 2**63 and scalar(database, "SELECT release FROM saves") == 3
     with pytest.raises(NotFound):
         saves.append(account + 1, made.save_id, 2, [Command("c", {})])

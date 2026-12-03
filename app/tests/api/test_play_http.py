@@ -10,16 +10,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.api.play_routes import replayed
+from gotobeds_app.api.save_views import replayed
 from gotobeds_app.content import load_calendar
-from gotobeds_app.saves.interface import Command, Info, Snapshot, Stored
+from gotobeds_app.saves.interface import MAX_COMMANDS, Command, Info, Snapshot, Stored
 from gotobeds_app.saves.rules import rules_digest
 from gotobeds_app.services import Services
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
-CAP = 4120
-"""The cap the fix sets (saves/interface.py MAX_COMMANDS)."""
 
 
 def start(make_client: Maker) -> tuple[TestClient, int]:
@@ -89,9 +87,9 @@ def test_someone_elses_save_and_no_session_are_not_found(make_client: Maker):
 def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
     at = datetime(2026, 1, 1, tzinfo=timezone.utc)
     stored = Stored(info=Info(save_id=1, number=1, created_at=at, updated_at=at, commands=1), seed=1,
-                    commands=(Command("wait", {"hours": 99}),))
+                    tail=(Command("wait", {"hours": 99}),))
     with pytest.raises(RuntimeError) as defect:
-        replayed(stored, engine.World(load_calendar()))
+        replayed(stored, engine.World(load_calendar()), lambda: stored)
     assert isinstance(defect.value.__cause__, engine.Refused)
 
 
@@ -127,10 +125,10 @@ def test_a_snapshot_and_the_log_after_it_replay_to_what_the_whole_log_gives():
     whole = engine.replay(7, log, world)
     for n in range(len(log) + 1):
         snapshot = Snapshot(n, engine.state_to_wire(engine.replay(7, log[:n], world)))
-        assert replayed(Stored(info=info, seed=7, commands=wire, snapshot=snapshot), world) == whole
+        stored = Stored(info=info, seed=7, tail=wire[n:], snapshot=snapshot)
+        assert replayed(stored, world, lambda: stored)[1] == whole
 
 
-@pytest.mark.xfail(strict=True, reason="hunt S2: nothing bounds a save's log")
 def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(make_client: Maker, db_url: str):
     client, save_id = start(make_client)
     svc: Services = getattr(client.app, "state").services
@@ -138,11 +136,11 @@ def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(
     begun = engine.replay(seed, [], svc.world)
     toggled = engine.apply(engine.apply(begun, engine.IntroduceShop(True), svc.world), engine.IntroduceShop(False), svc.world)
     assert toggled == replace(begun, turn=2)  # so the state after an even run of toggles is the first with its turn moved
-    toggles = [Command(*engine.to_wire(engine.IntroduceShop(i % 2 == 0))) for i in range(CAP)]
-    svc.saves.append(account, save_id, 0, toggles, snapshot=engine.state_to_wire(replace(begun, turn=CAP)))
+    toggles = [Command(*engine.to_wire(engine.IntroduceShop(i % 2 == 0))) for i in range(MAX_COMMANDS)]
+    svc.saves.append(account, save_id, 0, toggles, snapshot=engine.state_to_wire(replace(begun, turn=MAX_COMMANDS)))
     url = f"/api/saves/{save_id}/commands"
-    refused = client.post(url, headers=W, json={"after": CAP, "kind": "wait", "payload": {"hours": 1}})
+    refused = client.post(url, headers=W, json={"after": MAX_COMMANDS, "kind": "wait", "payload": {"hours": 1}})
     assert (refused.status_code, refused.json()) == (422, {"error": "log_full"})
     counted = ("SELECT s.commands, (SELECT count(*) FROM save_commands c WHERE c.save_id = s.id), p.position"
                " FROM saves s JOIN save_snapshots p ON p.save_id = s.id")
-    assert _snapshot_sql(db_url, counted) == [(CAP, CAP, CAP)]
+    assert _snapshot_sql(db_url, counted) == [(MAX_COMMANDS, MAX_COMMANDS, MAX_COMMANDS)]

@@ -33,10 +33,12 @@ def test_a_snapshot_is_written_with_its_commands_and_read_back_at_the_log_length
     assert saves.load(account, save_id).snapshot is None
     saves.append(account, save_id, 0, [Command("x", {}), Command("y", {})], snapshot={"turn": 2, "ids": ["p", "q"]})
     stored = saves.load(account, save_id)
-    assert stored.snapshot == Snapshot(2, {"turn": 2, "ids": ["p", "q"]}) and len(stored.commands) == 2
+    assert stored.snapshot == Snapshot(2, {"turn": 2, "ids": ["p", "q"]}) and len(stored.tail) == 0 and stored.info.commands == 2
     saves.append(account, save_id, 2, [Command("z", {})])
     stored = saves.load(account, save_id)
-    assert stored.snapshot == Snapshot(2, {"turn": 2, "ids": ["p", "q"]}) and len(stored.commands) == 3
+    assert stored.snapshot == Snapshot(2, {"turn": 2, "ids": ["p", "q"]}) and len(stored.tail) == 1 and stored.info.commands == 3
+    whole = saves.load(account, save_id, whole=True)
+    assert whole.snapshot is None and [c.kind for c in whole.tail] == ["x", "y", "z"]
 
 
 def test_only_the_rules_that_made_a_snapshot_read_it_and_other_rules_replace_it(database: Database, impl_clock: Stepped):
@@ -57,7 +59,8 @@ def test_a_snapshot_never_moves_back_and_one_past_the_log_is_not_served(database
     saves.append(account, save_id, 1, [Command("y", {})], snapshot={"at": 2})
     with database.engine.connect() as conn:
         assert conn.execute(text("SELECT position, state->>'at' FROM save_snapshots")).one() == (5, "1")
-    assert saves.load(account, save_id).snapshot is None
+    stored = saves.load(account, save_id)
+    assert stored.snapshot is None and [c.kind for c in stored.tail] == ["x", "y"]
 
 
 def _rows_read(database: Database, load: Callable[[], Stored]) -> tuple[Stored, list[int]]:
@@ -75,7 +78,6 @@ def _rows_read(database: Database, load: Callable[[], Stored]) -> tuple[Stored, 
         event.remove(database.engine, "after_cursor_execute", count)
 
 
-@pytest.mark.xfail(strict=True, reason="hunt S2: a load reads every command row, the ones its snapshot covers too")
 def test_a_load_with_a_current_snapshot_reads_only_the_commands_after_it(database: Database, impl_clock: Stepped):
     saves = PgSaves(database.engine, impl_clock, 1, "a")
     account, save_id = _save(database, impl_clock)

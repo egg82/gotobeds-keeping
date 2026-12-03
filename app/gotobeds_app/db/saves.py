@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Connection, Row, and_, delete, func, insert, literal, or_, select, update
+from sqlalchemy import Connection, Row, and_, case, delete, false, func, insert, literal, or_, select, update
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import insert as upsert
 
@@ -46,6 +46,10 @@ class TimedCommand:
 class SnapshotRecord:
     position: int
     state: Json
+
+
+type Loaded = tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None]
+"""A save, the commands from its snapshot's position on, and that snapshot."""
 
 
 def _record(row: Row[Any]) -> SaveRecord:
@@ -91,16 +95,18 @@ def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
     return [_record(r) for r in found]
 
 
-def with_commands(conn: Connection, account_id: int, save_id: int,
-                  rules: str) -> tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None] | None:
-    """One save, its whole log and its snapshot made under `rules`, from a single statement so they agree; None when the
-    account has no such save. The snapshot is joined to the first row only, so its state is sent once."""
-    first = func.coalesce(save_commands.c.position, 0) == 0
+def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None) -> Loaded | None:
+    """One save, its snapshot made under `rules` and the commands from the snapshot's position on (the whole log when it
+    has none, or `rules` is None), from a single statement so they agree; None when the account has no such save. The
+    snapshot's state is sent on the first row only."""
+    start = func.coalesce(save_snapshots.c.position, 0)
+    snapped = false() if rules is None else and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules)
+    first = or_(save_commands.c.position.is_(None), save_commands.c.position == start)
     rows = conn.execute(
         select(*saves.c, save_commands.c.kind, save_commands.c.payload, save_snapshots.c.position.label("snap_position"),
-               save_snapshots.c.state.label("snap_state"))
-        .select_from(saves.outerjoin(save_commands, save_commands.c.save_id == saves.c.id)
-                     .outerjoin(save_snapshots, and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules, first)))
+               case((first, save_snapshots.c.state)).label("snap_state"))
+        .select_from(saves.outerjoin(save_snapshots, snapped)
+                     .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id, save_commands.c.position >= start)))
         .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position)).all()
     if not rows:
         return None

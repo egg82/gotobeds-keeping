@@ -257,6 +257,15 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
+A save's log is capped at `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), ten times the longest log play makes.
+Measured 2026-12-03: seeds 1 to 300 of the random, diligent, obliging and shut-door players and of every policy
+variant, each played to day 430 with `checked=False`, gave a longest log of 412 commands (the `aims_one` policy aiming
+at `sent_home`, seed 51; 405 by the day after the ending). Raise the cap from a new measurement of the same kind, never
+by feel. At the cap, under the pod's memory limit on the same desktop, a GET of the state peaked at 75 MiB and took
+0.42 to 0.45 s with no snapshot (the first request after a deploy, replaying the whole log), and 69 MiB and 21 ms with
+one; the idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not grow
+with the log.
+
 ## Play time
 
 How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
