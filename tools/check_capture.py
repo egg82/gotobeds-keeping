@@ -1,10 +1,13 @@
-"""A recapture of unchanged code writes the same bytes (app/client/test/counter/fixtures/capture.py pins each save's seed).
+"""A recapture of unchanged code writes the same bytes (app/client/test/counter/fixtures/capture.py pins each save's seed),
+and those bytes are the committed fixtures.
 
     cd app && GOTOBEDS_TEST_PG=postgresql://postgres@127.0.0.1/postgres python ../tools/check_capture.py
 
 Starts the API over a scratch database, runs the counter capture twice into empty directories and compares every file
-with its `save_id` (the one field that differs on every capture) set to 0. The control runs it a third time from a
-copy of the script with another seed and requires a fixture to move, so a capture that ignored its seed cannot pass.
+with its `save_id` (the one field that differs on every capture) set to 0. Then the first capture is compared with the
+files committed under app/client/test, so a content or contract change that moves an answer fails here until the
+fixtures are recaptured (run capture.py as the CI job does, into app/client/test). The control runs it a third time from
+a copy of the script with another seed and requires a fixture to move, so a capture that ignored its seed cannot pass.
 A script, not a test: three captures take about half a minute, over the per-test ceiling."""
 
 import os
@@ -23,6 +26,7 @@ from psycopg import sql
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "app" / "client" / "test" / "counter" / "fixtures" / "capture.py"
 SAVE_ID = re.compile(r'"save_id": \d+')
+COMMITTED = ROOT / "app" / "client" / "test"
 SEED_LINE = re.compile(r"^SEED = (\d+)", re.M)
 MIN_FIXTURES = 50
 
@@ -71,6 +75,12 @@ def moved(a: dict[str, str], b: dict[str, str]) -> list[str]:
     return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
 
 
+def stale(fresh: dict[str, str]) -> list[str]:
+    """The captured files whose committed copy is missing or differs, save_id normalised."""
+    return sorted(k for k, text in fresh.items()
+                  if not (COMMITTED / k).exists() or SAVE_ID.sub('"save_id": 0', (COMMITTED / k).read_text()) != text)
+
+
 def main() -> int:
     admin = os.environ["GOTOBEDS_TEST_PG"]
     name = f"gb_capture_check_{os.getpid()}"
@@ -96,10 +106,14 @@ def main() -> int:
     if drift:
         print(f"two captures of one tree differ in {len(drift)} fixtures: {drift[:5]}")
         return 1
+    behind = stale(first)
+    if behind:
+        print(f"the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: {behind[:5]}; recapture them")
+        return 1
     if not moved(first, control):
         print("the control (another SEED) moved no fixture, so the capture does not use its seed")
         return 1
-    print(f"capture check ok: {len(first)} fixtures identical across two captures; the control moved {len(moved(first, control))}")
+    print(f"capture check ok: {len(first)} fixtures identical across two captures and the committed files; the control moved {len(moved(first, control))}")
     return 0
 
 
