@@ -13,7 +13,7 @@ def pooled() -> Data:
     d = data()
     d["lines"] += [line("bo_ask", "bo", "This cough."), line("bo_ta", "bo", "Ta.")]
     d["visits"].append({"id": "bo_cough", "villager": "bo", "kind": "diagnosis", "source": "draft", "case": "case_a",
-                        "request": ["bo_ask"], "on_outcome": {o: {"meets": m, "line": "bo_ta"} for o, m in
+                        "leaves": {"missed": "bo_ta"}, "request": ["bo_ask"], "on_outcome": {o: {"meets": m, "line": "bo_ta"} for o, m in
                                                              (("o_tea", "real_problem"), ("o_tonic", "request"), ("o_cordial", "neither"))}})
     d["customers"] = {"pool": [{"visit": "bo_cough", "source": "draft"}], "source": "design"}
     d["days"]["played"].append({"day": 2, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"})
@@ -93,3 +93,22 @@ def test_a_malformed_pool_or_count_is_refused_at_its_path(path: tuple[str | int,
     with pytest.raises(ContentFormatError) as raised:
         content(d)
     assert (raised.value.where, raised.value.reason) == (where, reason)
+
+
+def test_a_pool_visit_whose_real_problem_outcomes_are_not_its_winners_is_refused() -> None:
+    assert listing(pooled()) == []
+    for outcome in ("o_tonic", "o_cordial"):
+        d = pooled()
+        d["visits"][-1]["on_outcome"]["o_tea"]["meets"] = "request"
+        d["visits"][-1]["on_outcome"][outcome]["meets"] = "real_problem"
+        assert listing(d) == [("customers.pool[0].visit", "meets_not_winner", ())]
+    d = pooled()
+    d["visits"][-1]["on_outcome"]["o_tonic"]["meets"] = "real_problem"
+    assert listing(d) == [("customers.pool[0].visit", "meets_not_winner", ())]
+
+
+def test_a_pool_visit_with_no_missed_exit_is_refused() -> None:
+    assert listing(pooled()) == []
+    d = pooled()
+    del d["visits"][-1]["leaves"]
+    assert listing(d) == [("customers.pool[0].visit", "no_missed_exit", ())]

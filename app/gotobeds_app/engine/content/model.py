@@ -243,6 +243,9 @@ class Rumour:
     source: str
 
 
-LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded")
+LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded", "missed")
 """How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed a counter remedy they come
-back for, owed night work, let go, turned down, or traded with."""
+back for, owed night work, let go, turned down, traded with, or served wrongly (`missed`: a pool regular's reply that does
+not meet the real problem)."""
+OWN_ONLY_KINDS = ("traded", "missed")
+"""The kinds no shared exit stands in for: a visit authors its own, or shows none."""

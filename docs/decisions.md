@@ -254,7 +254,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   hour band.
 - **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
   April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
-  their own manner, so each has one served and one let-go exit shared by all their ordinary visits.
+  their own manner, so each has one served, one let-go and one missed exit shared by all their ordinary visits. A serve
+  whose reply does not meet the real problem (the request, or neither) leaves with the missed exit, picked by the
+  reply's `meets` field in `api/views/exits.py`, so the wrong pick most players make no longer gets the right one's
+  thanks; it costs no trust, stock or hours, since a miss that costs would make letting go the safe play. The load check
+  holds `meets` to the solver's verdict: a pool visit's `real_problem` outcomes are exactly its case's winners.
 - **The readings** come from four families that share a feature table (the design doc's "pick a domain with shared
   features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red), the
   stomach (does it come after eating, is there a fever) and an ache (is it swollen, is it worse in damp weather). Each

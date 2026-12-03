@@ -3,16 +3,20 @@ command sees them out of the shop, by how their visit ended, and what fills its 
 
 from ... import engine
 from ...engine.content.book import MONTHS
+from ...engine.content.model import OWN_ONLY_KINDS
 
 
 def ended(state: engine.State, visit: engine.Visit) -> str:
     """How `visit` ended, as a `leaves` key: a counter remedy owed, night work owed, or left open on the ledger, else
-    by its last result."""
+    by its last result: `missed` for a reply that does not meet the real problem when the visit authors that exit."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     if opened is not None:
         return "owed" if opened.owes is not None else "promised" if opened.promised else "left"
     result = next((r for b, r in reversed(state.results) if b == visit.id), "left")
-    return "served" if result in visit.on_outcome else result
+    reply = visit.on_outcome.get(result)
+    if reply is None:
+        return result
+    return "missed" if reply.meets != "real_problem" and "missed" in visit.leaves else "served"
 
 
 def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None:
@@ -64,5 +68,5 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
         return None if scene.leaves is None else (scene.leaves, {})
     visit = next(v for v in world.content.visits if v.id == here)
     kind = ended(after, visit)
-    line = visit.leaves.get(kind) if kind == "traded" else exit_line(world, visit, kind)
+    line = visit.leaves.get(kind) if kind in OWN_ONLY_KINDS else exit_line(world, visit, kind)
     return None if line is None else (line, _fills(after, world, visit))

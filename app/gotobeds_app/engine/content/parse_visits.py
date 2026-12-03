@@ -7,7 +7,7 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, Pick, Reply, Term, Visit, When
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
@@ -159,7 +159,7 @@ def _leaves(data: Any, where: str) -> Mapping[str, str]:
 def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, ...]]:
     """The shared exits for each way of ending but `traded`: {kind: [line id, ...] (at least 1)}."""
     o = mapping(data, where)
-    kinds = tuple(k for k in LEAVE_KINDS if k != "traded")
+    kinds = tuple(k for k in LEAVE_KINDS if k not in OWN_ONLY_KINDS)
     return MappingProxyType({choice(k, at(where, str(k)), kinds): texts(v, at(where, str(k)), 1) for k, v in o.items()})
 
 
