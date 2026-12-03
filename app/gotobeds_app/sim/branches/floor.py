@@ -21,6 +21,7 @@ The failures known today are held in `floor_held.json`, each with its follow-up 
 held failure that no longer fails is a failure too, until its line is removed."""
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,10 +29,12 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece, standing
 from gotobeds_app.engine.endings.fixed import fate_routes
 
-from ..run import Failure, Run, play
+from ..run import Failure, Run
 from ..violation import ROUTE_FLOOR, SQUEEZE_UNRULED, Violation
+from .floor_runs import Runs
 from .placed import LET_GO, placed_days
-from .routes import Route, bad_aims, load_routes, missing, route_player
+from .pool import Forked
+from .routes import Route, bad_aims, load_routes
 
 HELD_FILE = Path(__file__).with_name("floor_held.json")
 WAY = "way:"
@@ -185,38 +188,24 @@ def held(path: Path = HELD_FILE) -> dict[tuple[str, str], int]:
     return {(str(h["target"]), str(h["beat"])): int(h["issue"]) for h in json.loads(path.read_text())["held"]}
 
 
-class _Runs:
-    """Each route's run, and each route's run with one visit let go, played once and kept."""
-
-    def __init__(self, library: Library, day: int | None, checked: bool = True) -> None:
-        self.library, self.world, self.checked = library, library.world(), checked
-        self.kinds = {v.id: v.kind for v in self.world.content.visits}
-        self.day = day if day is not None else (self.world.content.endings.day if self.world.content.endings else 0) + 1
-        self.kept: dict[tuple[str, str | None], Run] = {}
-
-    def run(self, route: Route, beat: str | None) -> Run:
-        key = (f"{route.to}:{route.name}", beat)
-        if key not in self.kept:
-            played = route if beat is None else missing(route, beat, self.kinds[beat])
-            self.kept[key] = play(self.library, 1, f"route:{key[0]}:{beat or '-'}", self.day, using=route_player(played),
-                                   checked=self.checked)
-        return self.kept[key]
-
-
 def check_floor(library: Library, routes: tuple[Route, ...] | None = None,
                 holding: dict[tuple[str, str], int] | None = None, only: frozenset[str] | None = None,
-                day: int | None = None, checked: bool = True) -> Checked:
+                day: int | None = None, checked: bool = True, jobs: int = 1) -> Checked:
     """One `Floor` per target reached at all, then one per visit counting toward it; `only` limits it to those targets,
     and `day`, when given, ends every run on that day in place of the morning after the ending day. `checked=False`
-    plays the runs with no invariant checked (`play`), for a caller testing the floor's own rules."""
+    plays the runs with no invariant checked (`play`), for a caller testing the floor's own rules. The runs are played
+    across `jobs` processes."""
     world = library.world()
     routes = load_routes(world) if routes is None else routes
     holding = held() if holding is None else holding
     broken = [_failure(f"route {r.name} aims {bad}") for r in routes if (bad := bad_aims(world, r))]
-    runs = _Runs(library, day, checked)
+    wanted = [t for t in targets(world) if only is None or t in only]
     floors: list[Floor] = []
-    for target in (t for t in targets(world) if only is None or t in only):
-        floors += _target(runs, world, target, routes, holding)
+    with Forked(library, jobs) as pool:
+        runs = Runs(library, day, checked, pool)
+        _warm(runs, world, routes, wanted)
+        for target in wanted:
+            floors += _target(runs, world, target, routes, holding)
     seen = {(f.target, f.beat) for f in floors}
     broken += [_failure(f"held {t} without {b} (#{i}) is no longer checked; remove it")
                for (t, b), i in holding.items() if (only is None or t in only) and (t, b) not in seen]
@@ -231,10 +220,10 @@ def check_best_play(library: Library, routes: tuple[Route, ...] | None = None,
     """The mixes (of `only`, when given) their best-play route does not reach, one run per mix; `check_floor` makes this
     check among its others. `checked=False` plays the runs with no invariant checked (`play`)."""
     world = library.world()
-    return _unreached_best(_Runs(library, None, checked), world, load_routes(world) if routes is None else routes, only)
+    return _unreached_best(Runs(library, None, checked), world, load_routes(world) if routes is None else routes, only)
 
 
-def _unreached_best(runs: _Runs, world: World, routes: tuple[Route, ...], only: frozenset[str] | None) -> list[Failure]:
+def _unreached_best(runs: Runs, world: World, routes: tuple[Route, ...], only: frozenset[str] | None) -> list[Failure]:
     """Each mix (of `only`, when given) that its best-play route does not reach: the two patrons served for the most
     trust fall outside the mix's three-quarters rule, or a run broke an invariant."""
     return [_failure(f"{t} is not reached by its best-play route, {b.name}") for t in targets(world)
@@ -242,27 +231,53 @@ def _unreached_best(runs: _Runs, world: World, routes: tuple[Route, ...], only: 
             and not _reaches(runs, world, b, None, t)]
 
 
-def _target(runs: _Runs, world: World, target: str, routes: tuple[Route, ...],
-            holding: dict[tuple[str, str], int]) -> list[Floor]:
-    tried = routes if target.startswith(WAY) else tuple(r for r in routes if r.to == target)
-    base = [(r, runs.run(r, None)) for r in tried]
-    good = [r for r, run in base if not run.failures and reached(world, run.state, target)]
-    out = [Floor(target, None, good[0].name if good else None)]
+def _tried(world: World, routes: tuple[Route, ...], target: str) -> tuple[Route, ...]:
+    return routes if target.startswith(WAY) else tuple(r for r in routes if r.to == target)
+
+
+def _pools(get: Callable[[Route, str | None], Run], world: World, target: str, routes: tuple[Route, ...],
+           ) -> tuple[list[Route], list[tuple[str, list[Route]]]]:
+    """The routes that reach `target` unlet (`get` plays or reads each route's run), and each visit to let go with the
+    routes to try, in order, for one that still reaches it."""
+    good = [r for r in _tried(world, routes, target) if _ok(world, get(r, None), target)]
     best = best_play(world, routes, target)
     kept = {v.id: v for v in world.content.visits}
-    firm = () if best is None or best not in good else counting(world, runs.run(best, None).state, target)
+    firm = () if best is None or best not in good else counting(world, get(best, None).state, target)
     beats: dict[str, None] = {}
     for r in good:
-        state = runs.run(r, None).state
+        state = get(r, None).state
         counted = counting(world, state, target)
         beats.update(dict.fromkeys(counted + prerequisites(world, state, counted)))
-    for beat in beats:
-        pool = [best] if best is not None and beat in firm and not _chosen(best, kept[beat]) else good
+    return good, [(beat, [best] if best is not None and beat in firm and not _chosen(best, kept[beat]) else good)
+                  for beat in beats]
+
+
+def _target(runs: Runs, world: World, target: str, routes: tuple[Route, ...],
+            holding: dict[tuple[str, str], int]) -> list[Floor]:
+    for r in _tried(world, routes, target):
+        runs.run(r, None)
+    good, pools = _pools(runs.run, world, target, routes)
+    out = [Floor(target, None, good[0].name if good else None)]
+    for beat, pool in pools:
         saved = next((r.name for r in pool if _reaches(runs, world, r, beat, target)), None)
         out.append(Floor(target, beat, saved, holding.get((target, beat))))
     return out
 
 
-def _reaches(runs: _Runs, world: World, route: Route, beat: str | None, target: str) -> bool:
-    run = runs.run(route, beat)
+def _warm(runs: Runs, world: World, routes: tuple[Route, ...], wanted: list[str]) -> None:
+    """Play ahead, across the pool, the runs `_target` will ask for: every route's base run, then in rounds the next
+    route to try for each visit still unsaved. Each is a run a search one at a time plays too, so none is wasted."""
+    runs.warm([(r, None) for t in wanted for r in _tried(world, routes, t)])
+    open_ = [(t, beat, pool) for t in wanted for beat, pool in _pools(runs.peek, world, t, routes)[1]]
+    for k in range(max((len(pool) for _, _, pool in open_), default=0)):
+        open_ = [x for x in open_ if k < len(x[2])]
+        runs.warm([(pool[k], beat) for _, beat, pool in open_])
+        open_ = [(t, beat, pool) for t, beat, pool in open_ if not _ok(world, runs.peek(pool[k], beat), t)]
+
+
+def _ok(world: World, run: Run, target: str) -> bool:
     return not run.failures and reached(world, run.state, target)
+
+
+def _reaches(runs: Runs, world: World, route: Route, beat: str | None, target: str) -> bool:
+    return _ok(world, runs.run(route, beat), target)

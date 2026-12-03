@@ -11,7 +11,7 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_asked, check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_not_checked,
+from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_slept, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.history import check_history, shown_entries
@@ -62,6 +62,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
             for run in runs:
                 print_run(run, world)
                 print_nights(run)
+                print_slept(run)
                 print_repeats(run, plain_pools(library))
                 print_customers(run, customer_pools(library))
                 failures += run.failures
@@ -79,6 +80,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     for run in paced:
         print_pace(run)
         print_nights(run)
+        print_slept(run)
     failures += [*pace, *step_failures(world, paced)]
     for named in check_names(library, jobs=jobs):
         print_named(named)
@@ -119,9 +121,9 @@ def endings(library: Library, jobs: int) -> list[Failure]:
     return list(scenes.failures)
 
 
-def floor(library: Library) -> list[Failure]:
+def floor(library: Library, jobs: int = 1) -> list[Failure]:
     """The route floor (`branches/floor.py`), printing each target and visit let go, then every failure."""
-    checked = check_floor(library)
+    checked = check_floor(library, jobs=jobs)
     for f in checked.floors:
         print_floor(f)
     print_squeeze(checked.runs, checked.squeezed)
@@ -140,11 +142,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--jobs", type=int, default=1,
-                        help="processes the seeded, branch and reach runs are played across (CI passes its runner's cores)")
+                        help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     logs.setup()
     library = load_content()
-    failures = floor(library) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
+    failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
         endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))
