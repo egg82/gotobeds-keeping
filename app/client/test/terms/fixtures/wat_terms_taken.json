@@ -26,6 +26,54 @@
    ],
    "lines": [
     {
+     "id": "hob_arrives",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Hob Dunnage ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "stamps the yard off his boots",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": " on your mat as he comes in. He smells of the cowshed.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "hob_greets",
+     "speaker": {
+      "kind": "villager",
+      "id": "hob",
+      "name": "Hob Dunnage"
+     },
+     "mood": "glad",
+     "spans": [
+      {
+       "text": "The cows are in a mood today, the whole herd of them. I've come in here for a bit of peace.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
      "id": "hob_ache_rheumatism_ask",
      "speaker": {
       "kind": "villager",
@@ -127,22 +175,6 @@
    "guided": false,
    "trade": null,
    "picks": null,
-   "pages": [
-    {
-     "villager": {
-      "id": "hob",
-      "name": "Hob Dunnage",
-      "portrait": "hob"
-     },
-     "trades": "He pays for his chest syrup in butter from his dairy.",
-     "history": [
-      "He keeps the dairy, and his paddock runs beside Wat Fenner's."
-     ],
-     "ebba": [
-      "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
-     ]
-    }
-   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

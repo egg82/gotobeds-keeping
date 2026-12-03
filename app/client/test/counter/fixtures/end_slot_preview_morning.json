@@ -43,14 +43,14 @@
    "takes": []
   },
   {
-   "beat": "ivy_hands_chilblains",
+   "beat": "amos_ache_stiff",
    "kind": "diagnosis",
    "effect": "leaves",
    "who": [
     {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
     }
    ],
    "due": null,
