@@ -7,7 +7,7 @@ from datetime import datetime
 from pydantic import BaseModel
 
 from .. import engine, logs
-from ..saves.interface import Info, NotFound, Stored, Unavailable
+from ..saves.interface import Info, NotFound, Snapshot, Stored, Unavailable
 from ..services import Services
 from .day_views import MarkView, day_view
 
@@ -60,6 +60,17 @@ def replayed(stored: Stored, world: engine.World) -> engine.State:
         raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
 
 
+def current(svc: Services, account_id: int, save_id: int) -> tuple[Stored, engine.State]:
+    """The save and the state its log gives, for a read. One that replayed commands past its snapshot (it had none under
+    this build's rules, or one behind the log) leaves this build's snapshot at the log length it loaded, so the next read
+    starts there."""
+    stored = svc.saves.load(account_id, save_id)
+    state = replayed(stored, svc.world)
+    if len(stored.commands) > (0 if stored.snapshot is None else stored.snapshot.position):
+        svc.saves.keep(account_id, save_id, Snapshot(len(stored.commands), engine.state_to_wire(state)))
+    return stored, state
+
+
 def save_info(info: Info, summary: SaveSummary | None) -> SaveInfo:
     return SaveInfo(save_id=info.save_id, number=info.number, created_at=info.created_at, updated_at=info.updated_at,
                     commands=info.commands, summary=summary)
@@ -75,12 +86,12 @@ def summarised(svc: Services, account_id: int, info: Info) -> SaveInfo:
     """The save with its summary, replayed from its log. A save a newer build last wrote cannot be replayed here and
     has no summary; any other failure is the caller's."""
     try:
-        stored = svc.saves.load(account_id, info.save_id)
+        stored, state = current(svc, account_id, info.save_id)
     except Unavailable as unavailable:
         if unavailable.reason != "newer_build":
             raise
         return save_info(info, None)
-    return save_info(stored.info, summary_of(replayed(stored, svc.world), svc.world))
+    return save_info(stored.info, summary_of(state, svc.world))
 
 
 def account_infos(svc: Services, account_id: int) -> list[SaveInfo]:
