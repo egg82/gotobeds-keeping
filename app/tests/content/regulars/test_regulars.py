@@ -11,8 +11,10 @@ from gotobeds_app.content import check_content
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.services import shipped
 
+from tests.content.customers.story_world import story_world
+
 LIB = shipped()
-WORLD = LIB.world()
+WORLD = story_world(LIB)
 KIT = engine.Hung("kit", 240, ("wat",))
 
 

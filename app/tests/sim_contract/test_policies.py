@@ -21,6 +21,7 @@ from gotobeds_app.sim.policies.runs import ending_day, measure, policy_player
 from gotobeds_app.sim.scenes.workings import working_aims
 from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes
 from gotobeds_app.sim.violation import EBBA_PACE
+from tests.content.customers.story_world import story_library
 
 WORLD = shipped().world()
 POLICIES = {p.name: p for p in load_policies()}
@@ -207,7 +208,8 @@ ROUTES = {"amos_comes_by_front": "keeps_the_years", "bryony_comes_by_front": "le
 
 @pytest.fixture(scope="module")
 def routed() -> tuple[Run, ...]:
-    runs, found = pace_failures(shipped(), (YES, *(POLICIES[r] for r in ROUTES.values())), None, seeds=1)
+    # The routes are the story's: without the ordinary customers each year plays in about half the steps.
+    runs, found = pace_failures(story_library(shipped()), (YES, *(POLICIES[r] for r in ROUTES.values())), None, seeds=1)
     assert {f.violation.detail for f in found} == {"no policy leaves her partway"}
     return runs
 

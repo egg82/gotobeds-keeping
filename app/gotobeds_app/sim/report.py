@@ -96,7 +96,7 @@ def print_reach(measured: Measured, world: World) -> None:
     hours = reach.hours()
     if hours is not None:
         logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],
-                  most=hours[2], band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
+                  most=hours[2], customers=reach.customer_hours(), band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
     for failure in measured.failures:
         print_failure(failure)
 
@@ -117,6 +117,14 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
     for season, (closed, repeats) in run.readout.repeats().items():
         logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, closed=closed, repeats=repeats,
                   repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
+
+
+def print_customers(run: Run, pools: dict[str, int]) -> None:
+    """The ordinary customers' repeat readout, as the vignettes': per season, how many came, how many brought a
+    villager-and-problem pair already seen that season, and the season's pool. A readout, never a failure."""
+    for season, (came, repeats) in run.readout.customer_repeats().items():
+        logs.info(LOG, "sim.customers", seed=run.seed, player=run.player, season=season, came=came, repeats=repeats,
+                  repeat_rate=round(repeats / came, 2), pool=pools.get(season, 0))
 
 
 def print_pace(run: Run) -> None:
@@ -141,11 +149,11 @@ def print_run(run: Run, world: World) -> None:
         logs.info(LOG, "sim.day", seed=run.seed, player=run.player, day=day, **{k: v for k, v in sorted(out.beats[day].items())})
     logs.info(LOG, "sim.run", seed=run.seed, player=run.player, target_day=run.target_day, final_day=run.state.day,
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
-              makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
+              customers=out.customers, makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               forgettings=out.forgettings,
               years=years_spent(run.state),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
-              minutes=out.minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
+              minutes=out.minutes, customer_minutes=out.customer_minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
               ebba_post_martinmas=_post(out.martinmas_post), ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:
         print_failure(failure)

@@ -1,5 +1,6 @@
 """Snapshot contract: `state_to_wire` and `state_from_wire` carry any reachable state, exactly, as JSON; data of any other
 shape is refused (engine/__init__.py docstrings)."""
+import functools
 import json
 from dataclasses import fields
 from typing import Any
@@ -103,10 +104,15 @@ def wrong_for(value: Any) -> list[Any]:
     return ["x", 7]
 
 
-def rich_wire() -> dict[str, Any]:
+@functools.cache
+def rich_wire_text() -> str:
     wire = engine.state_to_wire(filled(walk(*WALKS[-1]).states[-1]))
     assert isinstance(wire, dict)
-    return json.loads(json.dumps(wire))
+    return json.dumps(wire)
+
+
+def rich_wire() -> dict[str, Any]:
+    return json.loads(rich_wire_text())
 
 
 def test_the_late_wire_has_enough_places_to_break_for_the_next_tests_to_mean_something():

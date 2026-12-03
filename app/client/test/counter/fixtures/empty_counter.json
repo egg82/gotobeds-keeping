@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 94,
-  "commands": 2,
+  "save_id": 6,
+  "commands": 3,
   "day": 1,
   "month": 2,
   "day_of_month": 2,
@@ -374,6 +374,36 @@
   }
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "nan_customer_goes_left",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "\"Ebba would have had something,\" Nan says, and she ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "goes out",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
+ ],
  "meets": null
 }

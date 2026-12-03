@@ -41,6 +41,20 @@
    "who": [],
    "due": null,
    "takes": []
+  },
+  {
+   "beat": "hob_hands_chapped",
+   "kind": "diagnosis",
+   "effect": "leaves",
+   "who": [
+    {
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
+    }
+   ],
+   "due": null,
+   "takes": []
   }
  ],
  "hours_unspent": 4,

@@ -4,6 +4,15 @@
   "plan": {
     "diagnosis": [
       {"case": "bryony_gran_tired", "pieces": 2},
+      {"case": "cough_chesty", "pieces": 2},
+      {"case": "cough_dry", "pieces": 2},
+      {"case": "cough_feverish", "pieces": 2},
+      {"case": "hands_chapped", "pieces": 2},
+      {"case": "hands_chilblains", "pieces": 2},
+      {"case": "hands_festered", "pieces": 2},
+      {"case": "stomach_indigestion", "pieces": 2},
+      {"case": "stomach_chill", "pieces": 2},
+      {"case": "stomach_bad", "pieces": 2},
       {"case": "bryony_tom_cough", "pieces": 2},
       {"case": "wat_kit_keeping", "pieces": 2},
       {"case": "lettice_dream", "pieces": 3},

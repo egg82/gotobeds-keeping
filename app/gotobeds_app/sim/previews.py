@@ -3,8 +3,8 @@ ending is fixed the ledger and the wall are frozen, so nothing past its day is o
 
 from dataclasses import replace
 
-from gotobeds_app.engine import (SLOT_HOURS, Due, EndSlotPreview, Open, Slot, State, WaitPreview, World, holds_through,
-                                 is_shut)
+from gotobeds_app.engine import (SLOT_HOURS, Due, EndSlotPreview, Next, Open, Slot, State, WaitPreview, World, apply, counter,
+                                 holds_through, is_customer, is_shut)
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
@@ -55,9 +55,19 @@ def _expected_results(before: State, preview: EndSlotPreview, world: World) -> l
     outcomes = {o.visit: o.outcome or "" for o in before.ledger}
     out: list[tuple[str, str]] = []
     for a in preview.ahead:
-        if a.effect not in ("commission", "asks_nothing"):
+        if a.effect not in ("commission", "asks_nothing") and not (a.effect == "leaves" and is_customer(world, a.beat)):
             out.append((a.beat, "seen" if a.effect == "unseen" else _settled(before, world, a.beat) if a.effect == "settles" else "left"))
         out += [(v, outcomes[v]) for v in a.takes]
+    return out
+
+
+def _walked(before: State, world: World) -> list[str]:
+    """The beats ahead in `before`, found by letting each go with `Next` in turn, as `EndSlot` lets them go: an ordinary
+    customer let go leaves no result, so the results alone cannot show one missing from the preview."""
+    out, state = list[str](), before
+    while (beat := counter(state, world)) is not None and len(out) < 64:
+        out.append(beat)
+        state = apply(state, Next(), world)
     return out
 
 
@@ -68,7 +78,8 @@ def check_end_slot(before: State, after: State, preview: EndSlotPreview, world: 
     if preview.hours_unspent != before.hours_left:
         found.append(Violation(END_SLOT_PREVIEW, f"{preview.hours_unspent} hours previewed unspent of {before.hours_left}"))
     new = after.results[len(before.results):]
-    if [r for r in new if r[1] != "none"] != _expected_results(before, preview, world):
+    if [r for r in new if r[1] != "none"] != _expected_results(before, preview, world) \
+            or [a.beat for a in preview.ahead] != _walked(before, world):
         found.append(Violation(END_SLOT_PREVIEW, "the beats let go are not the previewed ones, in order"))
     lapses = [d.ref for d in preview.lapses if d.kind == "commission"]
     if [b for b, r in new if r == "none"] != lapses:

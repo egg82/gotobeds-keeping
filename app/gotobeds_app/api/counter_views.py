@@ -100,12 +100,19 @@ class CounterView(BaseModel):
     a guided First's diagnosis visit, where only the guided action is offered (the engine would still accept it)."""
     deferrable: bool
     """A diagnosis visit may be let go for later (`next`), its commission staying on the wall: True for a diagnosis visit
-    that is not a guided First, False for the guided one, where only the guided action is offered, and for any other beat."""
+    with a due day that is not a guided First; False for the guided one, where only the guided action is offered, for an
+    ordinary customer, whom nothing keeps (letting them go is a plain `next`), and for any other beat."""
     blank_list: BlankListView | None
     """Ebba's list as her notes show it, the names in the shopkeeper's hand, for a scene that shows it beside its lines
     (the marsh ending's last); None for any other beat."""
     owing: OwingView | None
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
+    serve_hours: int
+    """The hours a `serve` of this visit takes: an ordinary customer's remedy is made up on the spot (the page shows
+    "Takes 1 h" before the commit); 0 when serving is free, and for any beat that is not a diagnosis."""
+    serve_refused: Literal["not_enough_hours", "slot_closed"] | None
+    """Why a `serve` of this visit would be refused for its hours now (the slot has fewer left, or is shut), so the page
+    stands its serve down beside letting the visitor go; None when the hours allow it or it takes none."""
 
 
 class CallBackView(BaseModel):
@@ -166,6 +173,17 @@ def _accepted(state: engine.State, command: engine.Command, world: engine.World)
     return True
 
 
+def _serve_refused(state: engine.State, world: engine.World, hours: int) -> Literal["not_enough_hours", "slot_closed"] | None:
+    """The refusal `spend` gives `hours` now, or None (or when `hours` is 0)."""
+    if hours == 0:
+        return None
+    try:
+        engine.spend(state, world, hours)
+    except engine.Refused as refused:
+        return "slot_closed" if refused.reason == "slot_closed" else "not_enough_hours"
+    return None
+
+
 def trade_view(state: engine.State, world: engine.World, visit: engine.Visit) -> TradeView:
     ingredients = {i.id: i for i in world.content.ingredients}
     remedies = {r.id: r for r in world.content.remedies}
@@ -200,7 +218,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False,
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            owing=_owing(state, world, beat, scene.cast), pages=pages_view(state, content, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
@@ -218,7 +236,9 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
-                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided,
+                       declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
+                       serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis else 0),
+                       serve_refused=_serve_refused(state, world, hours),
                        pages=pages_view(state, content, (visit.villager,)), blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
 

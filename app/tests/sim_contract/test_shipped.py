@@ -1,5 +1,4 @@
 from dataclasses import replace
-from functools import partial
 
 import pytest
 
@@ -10,7 +9,7 @@ from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.branches import Branch, Named, check_names, names
+from gotobeds_app.sim.branches import Branch, Named, check_names
 from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
 from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim import Failure, Readout, Run
@@ -70,7 +69,8 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
-    assert run.readout.diagnoses == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
+    assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
+    assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     assert (run.readout.makes, run.readout.hand_overs) == (5, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted
 
@@ -150,9 +150,8 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_branches(lib, frozenset({"bryony_slept"}), jobs=jobs)
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
-    def one_name(lib: Library) -> tuple[Named, ...]:
-        monkeypatch.setattr(names, "play", partial(play, checked=False))  # the printing is under test, not the run's checks
-        return check_names(lib, frozenset({"list_lettice_late"}))
+    def one_name(lib: Library, *, jobs: int) -> tuple[Named, ...]:
+        return check_names(lib, frozenset({"list_lettice_late"}), checked=False)  # the printing is under test, not the run's checks
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
     def no_term_bands(lib: Library, world: World) -> list[Branch]:
@@ -168,7 +167,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return Climbed((), ())
 
     monkeypatch.setattr(sim_main, "check_assessor", no_climb)
-    def no_pace(lib: Library) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:  # its own tests: test_policies.py
+    def no_pace(lib: Library, *, jobs: int) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:  # its own tests: test_policies.py
         return (), ()
 
     monkeypatch.setattr(sim_main, "pace_failures", no_pace)
@@ -188,7 +187,7 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
         world = lib.world()
         ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
         reach = Reach()
-        reach.add(Run(1, "p", 2, ended, (), (), Readout(minutes=750.0), 0))
+        reach.add(Run(1, "p", 2, ended, (), (), Readout(minutes=750.0, customer_minutes=300.0), 0))
         policy = next(p for p in load_policies() if p.name == "aims_one")
         return [Measured(policy, "nine_nights", reach, ())]
 
@@ -199,5 +198,5 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "ending=honest_prices target=- measured=0.0" in out and "ending=into_the_marsh target=- measured=0.0" in out
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
-    assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 band=10-14 runs=1" in out
+    assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1" in out
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out

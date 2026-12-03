@@ -27,6 +27,7 @@ def test_wats_terms_are_offered_taken_and_answered(make_client: Callable[[int], 
     said = [line["id"] for line in taken["said"]]
     [visit] = [v for v in WORLD.content.visits if v.id == VISIT]
     assert said == ["wat_pays_spirits", visit.leaves["promised"]]  # then he goes, on his own exit
-    assert taken["state"]["counter"] is None
+    after, customers = taken["state"]["counter"], WORLD.content.customers
+    assert after is None or (customers is not None and after["beat"] in customers.visits)  # he has gone; any after him are ordinary customers
     [owed] = [e for e in taken["state"]["ledger"] if e["visit"] == VISIT]
     assert owed["terms"] == [] and owed["taken"]["page"] == "Spirits"
