@@ -4,9 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name,
-                                 Next,
-                                 Renew, Serve, SetAside, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
+from gotobeds_app.engine import (Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
@@ -61,25 +59,6 @@ MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HA
            "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE,
            "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
 """Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
-
-KINDS: dict[type[Command], str] = {
-    Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
-    CallBack: "calling_back", Burn: "forgetting", Renew: "renew", Wait: "wait", Trade: "trade", Decline: "decline",
-    Choose: "choose", Terms: "terms", Source: "source", EndSlot: "end_slot", WaitFor: "wait_for", StayUp: "stay_up",
-    FindClue: "find_clue", Name: "name", Introduce: "introduce", IntroduceShop: "introduce"}
-"""The kind of every command but Next, whose kind depends on what it did; a night working by `State.workings`'s name."""
-
-
-def beat_kind(command: Command, before: State, after: State) -> str:
-    """The kind a command is priced as, from its type and the state fields applying it changed: a Next that closed a
-    terms asking (`State.terms` grew) is `closes_terms`, one that saw a scene (a `"seen"` result) is `scene`, and any
-    other lets a visit go."""
-    if not isinstance(command, Next):
-        return KINDS[type(command)]
-    if len(after.terms) > len(before.terms):
-        return "closes_terms"
-    return "scene" if any(r == "seen" for _, r in after.results[len(before.results):]) else "let_go"
-
 
 RUN_HOURS = (10.0, 14.0)
 """The hours a run to a first ending is expected to take (docs/decisions.md): printed beside each policy's estimate,

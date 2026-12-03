@@ -208,13 +208,13 @@ A new kind of condition or a new patron adds a class, and so one run per pull re
 class adds none.
 
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
-`app/gotobeds_app/sim/readout.py`), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
+`app/gotobeds_app/engine/beat.py`, the one classifier the `save.command` log line names too), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
 a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. Those prices are the model's, and `--reach` reads the 10 to 14 hour band on them (`hours_model`). Real play is
 measured apart, in `app/gotobeds_app/sim/story/measured.py`, never blended with them: the median gap before a command (with its
-quartiles and n) from the API's `save.command` log lines, which carry the command's kind and `seconds_since` and nothing
-about the player, gaps over `AWAY_SECONDS` dropped. A kind needs 5 commands to be priced there; a Next's kind (scene, let
-go, closes terms) is not in the log line, so those stay unmeasured. **The sample is two players, mostly days 1 and 2,
+quartiles and n) from the API's `save.command` log lines, which carry the command's kind, its `beat` and `seconds_since` and nothing
+about the player, gaps over `AWAY_SECONDS` dropped. A kind needs 5 commands to be priced there; a line from before `beat` was logged
+does not say a Next's kind (scene, let go, closes terms), so those stay unmeasured. **The sample is two players, mostly days 1 and 2,
 where cases are smallest, so measured minutes understate later play: read the band on `hours_model` until measured play
 covers more than the first week.** `--reach` prints that limit once as `sim.measured_sample`. Each `sim.hours` line carries
 `hours_model` and `hours_measured` side by side, the second over the measured kinds only with `unpriced_kinds` the kinds
@@ -362,7 +362,7 @@ The limit moves with play: a change that makes a whole game take many more comma
 
 How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
 (`committed_at`), and `tools/play_minutes.py` turns one or more saves into minutes per command, by the kinds the
-simulator's readout prices (it replays each log through the readout's `beat_kind`). The gap before a command is
+simulator's readout prices (it replays each log through `engine.beat_kind`). The gap before a command is
 charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away from the game and
 is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
 beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
@@ -402,8 +402,9 @@ reads a session a live harness played, with Loki's answer to the reader's query
 - **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
-  writer enforces. Each committed command writes `save.command`: the save, its position, its kind and the seconds since
-  the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
+  writer enforces. Each committed command writes `save.command`: the save, its position, its kind, its `beat` (what
+  `engine.beat_kind` says the command advanced: a scene, a let-go, a closing terms; a lookup on the command, no query)
+  and the seconds since the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
   the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
   The page's playthrough reports are `page.event` lines the api writes, never stored ("Tracing a playthrough").
 

@@ -2,8 +2,10 @@
 
 Source: the API's `save.command` log lines (`kind`, `seconds_since`: the gap before the command, nothing about the player),
 read from the near site's Loki for 2026-11-30 to 2026-12-03. Gaps over 900 s are dropped as time away, as
-`tools/play_minutes.py` drops them. A line's kind is the wire kind, mapped onto the readout's kinds as `beat_kind` does for
-every command but Next, whose kind (scene, let go, closes terms) is not in the line, so those stay unmeasured. A kind needs
+`tools/play_minutes.py` drops them. A line carries `beat`, the readout's kind (`engine.beat_kind`), Nexts included; a line from before `beat`
+was logged has only the wire kind, mapped onto the readout's kinds as `engine.BEAT_KINDS` does for every command but
+Next, whose kind (scene, let go, closes terms) it does not say, so those Nexts stay unmeasured. The figures below read
+only lines from before `beat`. A kind needs
 `MIN_N` commands to be priced here; it is priced at its median, with the quartiles (inclusive method) beside it."""
 
 from dataclasses import dataclass

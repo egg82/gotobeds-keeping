@@ -127,7 +127,7 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     state = engine.apply(before, command, svc.world)
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
-    svc.saves.append(account, save_id, body.after, [Command(kind, payload)], snapshot=engine.state_to_wire(state),
+    svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)))
     keep_earned(svc, account, state)
     said, meets = said_lines(before, state, command, svc.world)
