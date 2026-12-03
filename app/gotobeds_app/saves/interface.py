@@ -34,6 +34,8 @@ Past it a command is refused and the log is kept whole: it bounds the replay a r
 class Command:
     kind: str
     payload: Json
+    beat: str | None = None
+    """The kind of beat the command advanced (the engine's `beat_kind`), named on its `save.command` line and not stored."""
 
 
 @dataclass(frozen=True)
@@ -131,8 +133,8 @@ class Saves(Protocol):
         written). NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
         build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
         the save's snapshot. Each command is stamped with the clock's time and logged as `save.command` (its position,
-        kind and the seconds since the save's previous command, left out when that one's time is unknown), never with
-        its payload."""
+        kind, beat when the command names one, and the seconds since the save's previous command, left out when that
+        one's time is unknown), never with its payload."""
         ...
 
     def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:

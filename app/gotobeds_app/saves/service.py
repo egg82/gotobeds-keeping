@@ -139,7 +139,7 @@ class PgSaves:
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
         for i, c in enumerate(commands):
             since = (now - previous).total_seconds() if previous is not None else None
-            logs.info(log, "save.command", save=save_id, position=held.commands + i, kind=c.kind, seconds_since=since)
+            logs.info(log, "save.command", save=save_id, position=held.commands + i, kind=c.kind, beat=c.beat, seconds_since=since)
             previous = now
         return _info(record)
 

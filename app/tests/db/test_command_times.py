@@ -47,9 +47,9 @@ def test_each_command_is_stamped_by_the_clock_and_logged_with_the_gap_since_the_
     db.close()
     assert _times(impl_url, save_id) == [first, impl_clock.now, impl_clock.now]
     assert _lines(caplog) == [
-        {"save": save_id, "position": 0, "kind": "wait", "seconds_since": None},
-        {"save": save_id, "position": 1, "kind": "next", "seconds_since": 90.0},
-        {"save": save_id, "position": 2, "kind": "end_slot", "seconds_since": 0.0},
+        {"save": save_id, "position": 0, "kind": "wait", "beat": None, "seconds_since": None},
+        {"save": save_id, "position": 1, "kind": "next", "beat": None, "seconds_since": 90.0},
+        {"save": save_id, "position": 2, "kind": "end_slot", "beat": None, "seconds_since": 0.0},
     ]
 
 
@@ -77,4 +77,4 @@ def test_a_command_written_before_the_column_reads_null_and_the_next_gap_is_left
     PgSaves(db.engine, impl_clock, 1, "a").append(account[0], save[0], 1, [Command("next", {})])
     db.close()
     assert _times(impl_url, save[0]) == [None, impl_clock.now]
-    assert _lines(caplog) == [{"save": save[0], "position": 1, "kind": "next", "seconds_since": None}]
+    assert _lines(caplog) == [{"save": save[0], "position": 1, "kind": "next", "beat": None, "seconds_since": None}]
