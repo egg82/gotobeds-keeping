@@ -613,7 +613,9 @@ How it is built (#353 part D):
   step introduces.
 - **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
   `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
-  opens it. Each step has its own quiet "Skip" (outcome: declines), which marks it done.
+  opens it. Each step is passed with the shop's one "Go on" (the vocabulary's `go_on`, in the step's own foot), which
+  marks that step done and nothing else; the step that points at the slot's own "Go on" is passed by that control.
+  No control says "Skip": the switch below is the only way to turn the steps off.
 - **The switch** "Introduce the shop" is a field of the save, set by its `name` command and turned by `introduce_shop`
   from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice
   for the next new save, so a returning player can start a run with it off. Off ungreys everything and shows no
