@@ -7,6 +7,7 @@ from dataclasses import replace
 from ..day import ORDER
 from ..endings.pick import fix
 from ..passing.beat_state import comes
+from ..passing.kept import Kept
 from ..standing.known import write
 from ..state import State
 from ..world import World
@@ -29,6 +30,23 @@ def let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, Stat
         return None
     beat, after = one
     return beat, hold(state, fix(write(after if at_counter else _unreached(after, beat), world), world), world)
+
+
+_reaching = Kept[None, frozenset[str]]()
+
+
+def reaches_counter(state: State, world: World) -> frozenset[str]:
+    """The beats that come to the counter as the rest of the slot goes by the step `let_go_next` takes, each beat let
+    go once it comes, so nothing is served: what a beat waits on is what the ones before it leave. Kept per state."""
+    kept = _reaching.of(state, world)
+    if None not in kept:
+        out: set[str] = set()
+        gone, at_counter = state, True
+        while (one := let_go_next(gone, world, at_counter)) is not None:
+            out.add(one[0])
+            gone, at_counter = one[1], False
+        kept[None] = frozenset(out)
+    return kept[None]
 
 
 def let_go_slot(state: State, world: World) -> State:

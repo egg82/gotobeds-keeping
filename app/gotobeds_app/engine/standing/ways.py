@@ -17,7 +17,7 @@ The API, the page and the simulator all read this one function."""
 from dataclasses import dataclass
 
 from ..content import When
-from ..counter.order import counter
+from ..counter.let_go import reaches_counter
 from ..day import ORDER, Slot
 from ..make import COUNTER_SLOTS
 from ..passing.reach import here, placed_at, possible, to_come
@@ -45,16 +45,15 @@ class Reach:
 def on_calendar(state: State, world: World, visit: str) -> bool:
     """`visit` is on the calendar now: pinned on the ledger, or still to come on a day the calendar shows (today and
     the `WEEK_DAYS` from it) while its `when` holds, as the calendar expects visitors; or still to come later in this
-    slot, with another beat at the counter now and its `when` able to hold by then, since serving or letting go that
-    beat can lift what it waits on."""
+    slot and brought to the counter as the rest of the slot goes (`counter/let_go.py`, `reaches_counter`), so never a
+    visit whose `when` could hold in some play that does not happen."""
     if any(o.visit == visit for o in state.ledger):
         return True
     at = to_come(state, world, visit)
     v = world.content.visit_by_id.get(visit)
     if v is None or at is None or at[0] >= state.day + WEEK_DAYS:
         return False
-    return holds(state, world, v.when) or (at[:2] == here(state)[:2] and counter(state, world) not in (None, visit)
-                                           and possible(state, world, v.when, before=at))
+    return holds(state, world, v.when) or (at[:2] == here(state)[:2] and visit in reaches_counter(state, world))
 
 
 def _pending(state: State, world: World) -> list[tuple[int, str]]:

@@ -2,8 +2,6 @@
 slot leaves as it goes (`engine/standing/ways.py`, `on_calendar`), not an upper bound on what could ever hold."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import SLOT_HOURS, Slot, State, counter, on_calendar
 from gotobeds_app.services import shipped
 from tests.content.customers.story_world import story_world
@@ -19,7 +17,6 @@ def fair_morning() -> State:
     return replace(state, trust=(("bryony", 3),))
 
 
-@pytest.mark.xfail(strict=True, reason="the loose bound names a visit that never comes (#468)")
 def test_a_visit_waiting_on_what_the_slot_never_brings_is_not_on_the_calendar() -> None:
     state = fair_morning()
     assert counter(state, WORLD) == "bryony_offers_sundew"
