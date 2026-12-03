@@ -210,12 +210,12 @@
     {"text": ", so he could see his grandson learn the crossing."}
   ]},
   {"id": "wat_sedge_almswoman", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Tuesday's is an old woman in the almshouse there. "},
+    {"text": "Thursday's is an old woman in the almshouse there, the same night as the girl's. "},
     {"text": "Her nephew paid for it every spring, and he collects her bread money from the parish every week", "points_at": [{"kind": "feature", "id": "alms_for_her"}]},
     {"text": ". She hasn't known who he is for three winters."}
   ]},
   {"id": "wat_sedge_girl", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [
-    {"text": "Thursday's is the miller's girl. "},
+    {"text": "The girl is the miller's daughter. "},
     {"text": "She had the wasting fever at Martinmas, in mid-November, and it would be back in her inside a week", "points_at": [{"kind": "feature", "id": "girl_fever"}]},
     {"text": "."}
   ]},
