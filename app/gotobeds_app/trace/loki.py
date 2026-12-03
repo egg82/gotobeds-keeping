@@ -44,9 +44,14 @@ def query_for(save_id: int) -> str:
     return f'{SELECTOR} |= "event={EVENT} " |~ " save={save_id}( |$)"'
 
 
+def parse_pairs(line: str) -> dict[str, str]:
+    """A logfmt line's fields, unquoted."""
+    return {k: _unquote(v) for k, v in _PAIR.findall(line)}
+
+
 def parse(line: str) -> PageLine | None:
     """One logfmt line as a page event; None for any other line."""
-    pairs = {k: _unquote(v) for k, v in _PAIR.findall(line)}
+    pairs = parse_pairs(line)
     if pairs.get("event") != EVENT or "ts" not in pairs:
         return None
     at = datetime.fromisoformat(pairs["ts"].replace("Z", "+00:00"))
@@ -101,8 +106,8 @@ def _ns(at: datetime) -> int:
     return int(at.timestamp() * 1_000_000_000)
 
 
-def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) -> list[PageLine]:
-    """Every page event of `save_id` logged between `start` and `end` at any of `bases`, in time order. A full page
+def raw_lines(bases: Sequence[str], query: str, start: datetime, end: datetime) -> list[str]:
+    """Every line `query` matches between `start` and `end` at any of `bases`, once each, in time order. A full page
     resumes at its last line's time, read again and deduplicated, so a line sharing that time is not skipped; a full
     page all at one time cannot be paged past, so the rest of that time is skipped and said on stderr."""
     raw: dict[str, int] = {}
@@ -110,7 +115,7 @@ def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) ->
         for lo, hi in _windows(start, end):
             cursor, stop = _ns(lo), _ns(hi)
             while cursor < stop:
-                found = lines_of(_get(base, {"query": query_for(save_id), "start": str(cursor), "end": str(stop),
+                found = lines_of(_get(base, {"query": query, "start": str(cursor), "end": str(stop),
                                              "limit": str(LIMIT), "direction": "forward"}))
                 raw.update({line: ns for ns, line in found})
                 if len(found) < LIMIT:
@@ -120,5 +125,10 @@ def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) ->
                     print(f"{base}: {LIMIT} lines share one time ({cursor} ns); any more at that time are skipped",
                           file=sys.stderr)
                     cursor += 1
-    parsed = (parse(line) for line in raw)
+    return sorted(raw, key=raw.__getitem__)
+
+
+def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) -> list[PageLine]:
+    """Every page event of `save_id` logged between `start` and `end` at any of `bases`, in time order."""
+    parsed = (parse(line) for line in raw_lines(bases, query_for(save_id), start, end))
     return sorted((p for p in parsed if p is not None), key=lambda p: p.at)

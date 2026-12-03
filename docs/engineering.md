@@ -372,6 +372,13 @@ simulator's runs on the shipped content and stamps them from the seconds the run
 (`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale. The runs are
 steered to the commands the readout prices (`app/tests/tools/fixtures/minutes_runs.py`), never left to a seed that happens to reach them.
 
+The figures in `sim/story/measured.py` come from the api's `save.command` log lines instead, and `tools/measure_play.py`
+reproduces them from a site's Loki (`kubectl -n loki port-forward svc/loki 3100`): from `app/`,
+`PYTHONPATH=. python ../tools/measure_play.py --loki http://127.0.0.1:3100 --from 2026-11-30 [--to 2026-12-04]`. It reads each
+line's `seconds_since`, drops gaps over the same `AWAY_SECONDS`, and prints the median, quartiles (inclusive method) and n per
+kind and `beat`, with the counts dropped and unmeasured. A line from before the log named a `beat` is grouped under its kind
+alone. It reads and prints only ids, kinds and seconds.
+
 ## Tracing a playthrough
 
 `python -m gotobeds_app.trace <save>` prints one save's playthrough as a timeline, one line per entry: its committed
