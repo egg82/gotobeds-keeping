@@ -113,6 +113,7 @@
   {"id": "want_salt_come", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The salt has come."},
   {"id": "want_salt_now", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You can salt the eels now."},
   {"id": "want_salt_later", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You can salt them in the morning."},
+  {"id": "want_salt_short", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "There isn't time left to salt the eels now."},
   {"id": "want_salt_let_go", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The eels go unsalted today."},
   {"id": "bryony_slept", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "I slept right through till the cock crowed. Gran says I'm less of a misery already."},
   {"id": "gran_spurns_tonic", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Gran had one spoon of the tonic and said it was wasted on her. She says I'm the one nodding off at the table."},

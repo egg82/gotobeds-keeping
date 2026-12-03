@@ -29,8 +29,9 @@ class WantView(BaseModel):
     """The shop holds enough of every input of `recipe` the event brings: the arrival is no longer to come, so `arrives`
     is None and the note names no arrival."""
     under: LineView | None
-    """The line under `line` once `come` is true: that `recipe` can be made now, or, while it is known and the slot is
-    one where `make` is refused by slot (the night), that it can be made in the morning. None otherwise."""
+    """The line under `line` once `come` is true: that `recipe` can be made now; that there is too little time left
+    when `make_refused` is `not_enough_hours`; or, while it is known and the slot is one where `make` is refused by slot
+    (the night), that it can be made in the morning. None otherwise."""
     make_hours: int
     """The hours a `make` of `recipe` takes now (they fall as it is made more often)."""
     make_refused: Literal["not_enough_hours", "slot_closed"] | None
@@ -52,8 +53,8 @@ def _arrives(state: engine.State, world: engine.World, event: str) -> DayView | 
     return None if day is None else day_view(engine.day_facts(state, world, day))
 
 
-def _under(state: engine.State, world: engine.World, want: Want, come: bool, now: bool, later: bool) -> LineView | None:
-    line = want.now if now else want.later if come and later else None
+def _under(state: engine.State, world: engine.World, want: Want, come: bool, now: bool, later: bool, short: bool) -> LineView | None:
+    line = want.now if now else want.short if short else want.later if come and later else None
     return None if line is None else line_view(world.content, line, state)
 
 
@@ -66,10 +67,10 @@ def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
     for scene, want in standing(state, world):
         come = arrived(state, world, want)
         recipe = recipes[want.recipe]
-        out.append(WantView(scene=scene, recipe=want.recipe, come=come, make_hours=engine.hours_now(state, recipe),
-                            make_refused=engine.refused_for_hours(state, world, recipe),
+        refused = engine.refused_for_hours(state, world, recipe)
+        out.append(WantView(scene=scene, recipe=want.recipe, come=come, make_hours=engine.hours_now(state, recipe), make_refused=refused,
                             line=line_view(world.content, want.come if come else want.line, state),
-                            under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known),
+                            under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known, refused == "not_enough_hours"),
                             decline=want.decline, event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),
                             arrives=None if come else _arrives(state, world, want.event)))
     return out

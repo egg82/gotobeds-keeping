@@ -212,7 +212,7 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
 
 
 def _want(data: Any, where: str) -> Want:
-    keys = ("recipe", "event", "line", "come", "now", "later", "let_go", "decline")
+    keys = ("recipe", "event", "line", "come", "now", "later", "short", "let_go", "decline")
     o = obj(data, where, keys, ())
     return Want(*(text(o[k], at(where, k)) for k in keys))
 

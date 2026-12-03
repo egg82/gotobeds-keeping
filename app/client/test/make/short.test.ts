@@ -1,6 +1,6 @@
 // A make the hours can't cover (#431), from the API's captured answers: day two's morning with the salt in and 1 h left,
 // so the 2 h eels are refused. The mortar's card and the want's note each show "Takes 2 h" and "1 h left", and the card's
-// Make stands down as End does (#413); with the hours there, the same card and note show neither.
+// Make stands down as End does (#413); with the hours there, both show only "Takes 2 h".
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
@@ -41,8 +41,9 @@ assert.deepEqual(figures(live), ['Takes 2 hours'], 'with the hours there, no hou
 assert.deepEqual([makeOf(live).dataset['stoodDown'], makeOf(live).attrs['aria-disabled']], [undefined, undefined]);
 
 const note = (counter: typeof short): FakeElement =>
-  asFake(drawLedger(asDoc(new FakeDocument()), [], () => undefined, counter.wants, counter.day.number, counter.slot));
+  asFake(drawLedger(asDoc(new FakeDocument()), [], () => undefined, counter.wants, counter.day.number, counter.slot, counter.recipes.map((r) => r.id)));
 assert.deepEqual(figures(note(short)), ['Takes 2 hours', '1 hour left'], 'the want says what the eels take and what is left');
 assert.ok(!note(short).text.includes('You can salt'), 'and never that they can be salted now');
-assert.deepEqual(figures(note(ready)), [], 'a want the hours cover says it can be made instead');
+assert.equal(short.wants[0]?.under?.id, 'want_salt_short', 'the API gives the line for too little time');
+assert.deepEqual(figures(note(ready)), ['Takes 2 hours'], 'a want the hours cover says what it takes, and no hours left');
 assert.ok(note(ready).text.includes('You can salt the eels now.'));

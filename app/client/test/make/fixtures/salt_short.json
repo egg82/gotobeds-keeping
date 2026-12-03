@@ -1,5 +1,5 @@
 {
- "save_id": 55,
+ "save_id": 92,
  "commands": 8,
  "day": 2,
  "month": 2,
@@ -85,7 +85,25 @@
     "light": null
    },
    "come": true,
-   "under": null,
+   "under": {
+    "id": "want_salt_short",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "There isn't time left to salt the eels now.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
    "make_hours": 2,
    "make_refused": "not_enough_hours",
    "decline": "Leave them unsalted",
@@ -356,7 +374,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_butt",
+  "id": "idle_winter_skates",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -365,7 +383,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "The water butt by the door has a lid of ice. You break it with the ladle to fill the kettle.",
+    "text": "Three lads go by with skates hung round their necks, making for the frozen washes.",
     "points_at": [],
     "cue": null
    }

@@ -164,11 +164,14 @@ event and its lines) as the scene is seen. Its wall note reads from state. While
 says the want's line and the arrival ("You need salt for the eels." over "The carter comes on Tuesday.", or "today" on
 the day). Once the shop holds what the event brings it never names the arrival again: "The salt has come.", over "You
 can salt the eels now." while the recipe can be made, or "You can salt them in the morning." at night, when the
-recipe is known and the slot refuses making. When only the hours refuse the make (fewer left than it takes, or a shut
-slot), the note shows what it takes and what is left instead, "Takes 2 h · 1 h left", from the want's `make_hours` and
-`make_refused`, the code the `make` command gives (#431). The mortar sheet keeps such a recipe's card too (the recipe's
-`refused`), with the same figures and its Make stood down as End stands down (#413): greyed, its name giving the reason,
-a tap moving the focus to the sheet's close. A make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
+recipe is known and the slot refuses making. While the mortar offers the make, the note also shows what it takes,
+"Takes 2 h" from the want's `make_hours`, as a customer's card shows "Takes 1 h", so the choice between them is on the
+counter before either is spent. When the slot has fewer hours left than that (`make_refused` is `not_enough_hours`, the
+code the `make` command gives), the line under says so instead, still naming the eels ("There isn't time left to salt
+the eels now.", the want's `short` line, chosen by the server), and the figure adds what is left: "Takes 2 h · 1 h left"
+(#431). The mortar sheet keeps such a recipe's card too (the recipe's `refused`), with the same figures and its Make
+stood down as End stands down (#413): greyed, its name giving the reason, a tap moving the focus to the sheet's close. A
+make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
