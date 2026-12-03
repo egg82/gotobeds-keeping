@@ -85,7 +85,10 @@ The expected result, not a target, is roughly 10 to 14 hours to a first ending, 
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
 or trimming. The band is read on a policy's mean over its runs: a single run a little under 10 hours asks for nothing,
-a policy mean under 10 hours does (design session ruling on #457). It prices every command by its kind, and each price is set from real play, from the time each command
+a policy mean under 10 hours does (design session ruling on #457). A policy that pursues one way can fall a little
+under the band on `hours_model`, because it skips other story by choice; that is not a pacing fault (#528: in green,
+aims_one for nine_nights and sent_home ran 0.32-0.39 h under the others, all of it story serves, releasings, terms
+and call-backs, with customers identical). The simulator prices every command by its kind, and each price is set from real play, from the time each command
 was committed, never guessed once play has measured it (owner, on #308).
 
 - **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
