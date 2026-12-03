@@ -1,17 +1,19 @@
 """The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
 the ones that said a vignette already said that season; the ordinary customers' (`Readout.customer_shares`), which
 prints each season's share of repeats beside `REPEAT_TARGET` and whether it is over, never failing (#429); and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
-repeat, and stays quiet on the shipped day one."""
+repeat, and stays quiet on the shipped day one; and the customers' rounds (`sim/story/rounds.py`): a planted draw that jumps a round goes red, and the shipped draw holds it (#475)."""
 import logging
+from collections import defaultdict
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, closing, new_game
+from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, away_on, closing, new_game
 from gotobeds_app.sim import play
 from gotobeds_app.sim.main import plain_pools
 from gotobeds_app.sim.readout import REPEAT_TARGET, Readout
 from gotobeds_app.sim.report import print_customers
+from gotobeds_app.sim.story.rounds import Rounds
 from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import Violation
@@ -121,3 +123,56 @@ def test_the_same_beat_staying_at_the_counter_is_one_showing():
     showings = Showings()
     assert showings.record(state, world) == []
     assert showings.record(apply(state, Make("sleep_tea"), world), world) == []
+
+
+ROUND_SEASON = "winter"
+
+
+def _winter_visits() -> dict[str, list[str]]:
+    world = library().world()
+    pool = world.content.customers
+    assert pool is not None
+    out = defaultdict[str, list[str]](list)
+    for c in pool.of(ROUND_SEASON):
+        out[world.content.visit_by_id[c.visit].villager].append(c.visit)
+    assert len(out) >= 3 and any(len(v) >= 2 for v in out.values())
+    return out
+
+
+def _slots(*slots: tuple[int, list[str]]) -> Rounds:
+    world, rounds = library().world(), Rounds()
+    for day, visits in slots:
+        rounds.slot(world, ROUND_SEASON, day, visits)
+    return rounds
+
+
+def _free_day() -> int:
+    played = library().world().content.played_by_day
+    return next(d for d in range(1, 60) if d not in played)
+
+
+def test_a_villager_drawn_twice_while_another_who_could_have_come_has_not_is_a_jump() -> None:
+    by = _winter_visits()
+    twice = next(v for v, xs in by.items() if len(xs) >= 2)
+    day = _free_day()
+    planted = _slots((day, [by[twice][0]]), (day, [by[twice][1]]))
+    assert planted.jumped == 1 and planted.spread[ROUND_SEASON] == 2, "the control: a planted draw goes red"
+    fair = _slots((day, [xs[0] for xs in by.values()]), (day, [by[twice][1]]))
+    assert fair.jumped == 0 and fair.spread[ROUND_SEASON] <= 1
+
+
+def test_a_villager_away_that_day_does_not_make_a_second_visit_a_jump() -> None:
+    world, by = library().world(), _winter_visits()
+    played = world.content.played_by_day
+    day, gone = next((d, v) for d in played if world.calendar.facts(d).season == ROUND_SEASON
+                     for v in by if v in away_on(world.content, d, tuple(by), {k: tuple(x) for k, x in by.items()}, False))
+    others = [xs[0] for v, xs in by.items() if v != gone]
+    twice = next(v for v, xs in by.items() if v != gone and len(xs) >= 2)
+    rounds = _slots((day, others), (day, [by[twice][1]]))
+    assert rounds.jumped == 0 and gone in rounds.passed[ROUND_SEASON], "away is not owed a turn that slot"
+    assert _slots((_free_day(), others), (_free_day(), [by[twice][1]])).jumped == 1, "the same draw on a day they are free is a jump"
+
+
+def test_the_shipped_draw_never_jumps_a_round() -> None:
+    run = play(library(), 1, "obliging", EARLY)
+    assert run.readout.rounds.jumped == 0 and set(run.readout.rounds.spread) >= {"winter"}

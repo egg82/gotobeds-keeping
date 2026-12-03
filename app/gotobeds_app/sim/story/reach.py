@@ -23,14 +23,17 @@ class Reach:
     customer_minutes: list[float] = field(default_factory=list[float])
     """Of those, each run's minutes on the front room's ordinary customers."""
 
-    seasons: dict[str, list[tuple[int, int, int, int]]] = field(default_factory=dict[str, list[tuple[int, int, int, int]]])
-    """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats)."""
+    seasons: dict[str, list[tuple[int, int, int, int, int, int, int]]] = field(
+        default_factory=dict[str, list[tuple[int, int, int, int, int, int, int]]])
+    """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats, villagers who
+    came, spread between the villagers with visits left, and that spread leaving out those the days away explain)."""
 
     def add(self, run: Run) -> None:
         self.runs += 1
         for season, (came, repeats) in run.readout.customer_repeats().items():
             self.seasons.setdefault(season, []).append(
-                (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats))
+                (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats,
+                 len(run.readout.rounds.came.get(season, ())), run.readout.rounds.spread.get(season, 0), run.readout.rounds.spread_clear.get(season, 0)))
         self.minutes.append(run.readout.minutes)
         self.customer_minutes.append(run.readout.customer_minutes)
         reached = run.state.ending
@@ -60,13 +63,17 @@ class Reach:
 
     def customers(self) -> list[dict[str, str | int | float]]:
         """Per season, the ordinary customers over the runs, as `sim.customers_season` fields: runs, drawn and written
-        (mean, and least drawn), slots short of the written count (mean, most) and repeats (most). A readout, never a failure."""
+        (mean, and least drawn), slots short of the written count (mean, most), repeats (most), villagers who came (mean) and
+        the spread between those with visits left (mean, most), and the mean of it leaving out those the days away explain. A readout, never a failure."""
         out: list[dict[str, str | int | float]] = []
         for season, rows in sorted(self.seasons.items()):
             n = len(rows)
             out.append({"season": season, "runs": n, "drawn": round(sum(r[0] for r in rows) / n, 1), "drawn_least": min(r[0] for r in rows),
                         "written": round(sum(r[1] for r in rows) / n, 1), "short": round(sum(r[2] for r in rows) / n, 1),
-                        "short_most": max(r[2] for r in rows), "repeats_most": max(r[3] for r in rows)})
+                        "short_most": max(r[2] for r in rows), "repeats_most": max(r[3] for r in rows),
+                        "villagers": round(sum(r[4] for r in rows) / n, 1), "spread": round(sum(r[5] for r in rows) / n, 1),
+                        "spread_most": max(r[5] for r in rows),
+                        "spread_clear": round(sum(r[6] for r in rows) / n, 1)})
         return out
 
     def _share(self, n: int) -> float:
