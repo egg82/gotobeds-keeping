@@ -26,3 +26,8 @@ def test_the_night_before_the_morning_scene_can_still_do_the_work() -> None:
 def test_the_morning_scene_comes_before_the_work_is_done() -> None:
     r, _ = _bryony_on(89, Slot.MORNING)
     assert r is not None and (r.finished, r.open) == (False, False)
+
+
+def test_its_last_chance_is_the_day_before_the_scene_not_the_scenes_own() -> None:
+    r, _ = _bryony_on(85, Slot.MORNING)
+    assert r is not None and (r.open, r.risk, r.by, r.slot) == (True, "nan_undo_gran", 88, None)

@@ -195,7 +195,7 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
         return True
     reached = _records(world, beat)
     if now != "unmet":
-        return (not frozen(state) and given.first(beat, _settling_from(state, beat)) <= before
+        return (not frozen(state) and _settling(state, beat, given) <= before
                 and (reached is ANY or bool(states & reached)))
     at = to_come(state, world, beat)
     if at is None or at >= before or not _comes(state, world, beat, at, given, (*path, beat)):
@@ -205,11 +205,11 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
     return reached is ANY or bool(states & reached)
 
 
-def _settling_from(state: State, beat: str) -> Pos:
-    """Where `beat`, already open or owed, can settle from: night work owed is done at night, after the day's beats."""
-    if any(o.visit == beat and o.at_night for o in state.ledger):
-        return max(here(state), (state.day, ORDER.index(Slot.NIGHT), 0))
-    return here(state)
+def _settling(state: State, beat: str, given: Given) -> Pos:
+    """The earliest place `beat`, already open or owed, can settle: night work owed is done at night, so no earlier than
+    the night of the day it would settle on."""
+    at = given.first(beat, here(state))
+    return max(at, (at[0], ORDER.index(Slot.NIGHT), 0)) if any(o.visit == beat and o.at_night for o in state.ledger) else at
 
 
 def _after(at: Pos) -> Pos:
@@ -249,13 +249,12 @@ def _movers(world: World, patron: str) -> tuple[Visit, ...]:
 def _trust_range(state: State, world: World, patron: str, before: Pos, given: Given,
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
-    now = here(state)
     live: list[tuple[Visit, int]] = []
     for v in _movers(world, patron):
         if v.id in given.gone or v.id in path:
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and (settle := given.first(v.id, _settling_from(state, v.id))) <= before:
+        if at in ("open", "owed") and (settle := _settling(state, v.id, given)) <= before:
             live.append((v, gain_by(state, world, v, patron, settle, False, before)))
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None \
                 and (settle := given.first(v.id, _after(pos))) <= before \
