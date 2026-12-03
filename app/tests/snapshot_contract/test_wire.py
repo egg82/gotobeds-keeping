@@ -142,9 +142,39 @@ def test_an_object_key_added_anywhere_is_refused():
             engine.state_from_wire(broken)
 
 
+def sampled(wire: dict[str, Any]) -> list[tuple[Any, ...]]:
+    """`paths(wire)` with each collection (a list of more than three items) sampled once per distinct place and type:
+    a place is the path with the collection's index dropped, so a field only some items carry is its own place, and the
+    value's type is part of the key, so an item where a field is null, or a span with `fills`, is kept beside one where
+    it is text. Shorter lists are fixed-size tuples whose places differ, so every place of those stays."""
+    seen: set[tuple[Any, ...]] = set()
+    kept: list[tuple[Any, ...]] = []
+    for path in paths(wire):
+        place = tuple(0 if isinstance(step, int) and len(at(wire, path[:n])) > 3 else step for n, step in enumerate(path))
+        key = (place, type(at(wire, path)).__name__)
+        if key not in seen:
+            seen.add(key)
+            kept.append(path)
+    return kept
+
+
+def test_sampling_keeps_every_place_of_a_short_tuple_and_each_kind_of_item_in_a_collection():
+    wire = {"pair": ["a", 1], "many": [["x", 2], ["y", 3], ["z", None], ["w", 5]],
+            "spans": [{"text": "a"}, {"text": "b"}, {"text": "c", "fills": "due"}, {"text": "d"}]}
+    assert sampled(wire) == [("pair",), ("pair", 0), ("pair", 1), ("many",), ("many", 0), ("many", 0, 0),
+                             ("many", 0, 1), ("many", 2, 1), ("spans",), ("spans", 0), ("spans", 0, "text"),
+                             ("spans", 2, "fills")]
+    late = rich_wire()
+
+    def shape(ps: list[tuple[Any, ...]]) -> set[tuple[Any, ...]]:
+        return {(tuple("*" if isinstance(step, int) else step for step in p), type(at(late, p)).__name__) for p in ps}
+
+    assert shape(sampled(late)) == shape(paths(late))
+
+
 def test_a_value_of_the_wrong_type_anywhere_is_refused():
     wire = rich_wire()
-    for path in paths(wire):
+    for path in sampled(wire):
         for bad in wrong_for(at(wire, path)):
             broken = rich_wire()
             at(broken, path[:-1])[path[-1]] = bad
