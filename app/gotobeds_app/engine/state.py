@@ -167,6 +167,10 @@ class State:
     wants_passed: tuple[str, ...] = ()
     """The scenes whose want an `EndSlot` walked past while it held the slot, in order: it never holds a slot again
     (`counter/wants.py`, `walk_past`)."""
+    met: tuple[str, ...] = ()
+    """The villagers who have been at the counter, in order, each once: the one record of who is met
+    (`standing/met.py`). Written wherever a beat of theirs reaches the counter and goes or is acted on (`counter/visits.py`,
+    `meet`); a beat let go unreached leaves it alone."""
     introducing: bool = False
     """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`."""
     bar_introduced: bool = False

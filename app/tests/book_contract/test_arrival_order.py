@@ -43,14 +43,14 @@ def _worded(w: World, line: str, text: str) -> World:
 def test_wilf_arriving_at_the_dare_is_on_the_step_in_both_orders() -> None:
     w = shipped().world()
     assert _read(_wilf_passed(w), w, 3) == WILF_ON_STEP
-    met = replace(_wilf_passed(w), results=(("wilf_eels", "traded"),), passed=())
+    met = replace(_wilf_passed(w), results=(("wilf_eels", "traded"),), passed=(), met=("wilf",))
     assert _read(met, w, 1) == WILF_ON_STEP[2:], "met on day one, he does not arrive again"
 
 
 def test_abner_arriving_at_his_knock_waits_on_the_step_in_both_orders() -> None:
     w = shipped().world()
     assert _read(_abner_passed(w), w, 3) == ABNER_ON_STEP
-    met = replace(_abner_passed(w), results=(("abner_maud_sleep", "abner_tonic"),), passed=())
+    met = replace(_abner_passed(w), results=(("abner_maud_sleep", "abner_tonic"),), passed=(), met=("abner",))
     assert _read(met, w, 1) == ABNER_ON_STEP[2:]
 
 

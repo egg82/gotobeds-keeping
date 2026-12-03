@@ -1,6 +1,7 @@
 """What each showing at the counter reads (docs/decisions.md, "A line plays once per showing"; "Lines carry the scene in
 full sentences, and every name is introduced"). A showing is a beat at the counter, from when it arrives until the
-counter moves to another. No line id is shown twice in one day, unless the scene carrying it is `repeatable`. A
+counter moves to another. No line id is shown twice in one day, unless the scene carrying it is `repeatable`, and a
+villager's arrival lines play once in a game, whatever day it comes round to. A
 showing that is someone's first meeting opens on their arrival, with a line in their own voice, before the beat's own
 lines: never on the beat's ask alone."""
 
@@ -33,7 +34,7 @@ def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> lis
     """A violation for each of `beat`'s people met here for the first time whose arrival `ids` do not open on, or whose
     arrival has no line in their own voice; the keeper, whose page is open from the start, has none."""
     content, found = world.content, list[Violation]()
-    known, lines = met(state, content), {x.id: x for x in content.lines}
+    known, lines = met(state), {x.id: x for x in content.lines}
     at = 0
     for who in cast_of(world, beat):
         villager = next(v for v in content.villagers if v.id == who)
@@ -55,6 +56,8 @@ class Showings:
     day: int = 0
     shown: dict[str, str] = field(default_factory=lambda: dict[str, str]())
     """Line id to the beat that showed it, today."""
+    arrived: dict[str, str] = field(default_factory=lambda: dict[str, str]())
+    """Arrival line id to the beat that showed it, in the whole run."""
 
     def record(self, after: State, world: World) -> list[Violation]:
         """Note what `after` puts at the counter; a line already shown today by another showing, and a first meeting
@@ -71,5 +74,9 @@ class Showings:
         ids, repeatable = lines_of(world, beat, after)
         found = [Violation(LINE_TWICE, f"day {after.day}: {line} shown by {beat} and by {self.shown[line]}")
                  for line in ids if line in self.shown and not repeatable]
+        arrival = arriving(after, world.content, cast_of(world, beat))
+        found += [Violation(LINE_TWICE, f"day {after.day}: arrival {line} shown by {beat} and again, after {self.arrived[line]}")
+                  for line in arrival if line in self.arrived and line not in self.shown]
         self.shown.update({line: beat for line in ids})
+        self.arrived.update({line: beat for line in arrival})
         return [*found, *arrivals(after, world, beat, ids)]

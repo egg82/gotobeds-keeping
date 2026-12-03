@@ -19,7 +19,7 @@ from ..errors import Refused
 from ..state import State
 from ..world import World
 from .order import behind, counter
-from .visits import visit_of
+from .visits import meet, visit_of
 from .wants import turn_down
 
 DECLINED = "declined"
@@ -42,7 +42,7 @@ def decline(state: State, world: World, command: Decline) -> State:
         raise Refused("not_here")
     if opened is not None and opened.promised:
         raise Refused("already_owed")
-    after = hang(state, world, visit) if at_counter else state
+    after = meet(hang(state, world, visit), world, visit.id) if at_counter else state
     after = replace(after, ledger=tuple(o for o in after.ledger if o.visit != visit.id),
                     results=(*after.results, (visit.id, DECLINED)))
     return behind(after, state, world) if at_counter else after

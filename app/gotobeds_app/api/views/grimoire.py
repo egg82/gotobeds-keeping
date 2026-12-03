@@ -128,7 +128,7 @@ def _customer(state: engine.State, world: engine.World, villager: str, named: Na
 
 def grimoire_view(state: engine.State, world: engine.World, named: Named) -> GrimoireView:
     pages = [_ingredient(state, world, x, named) for x in world.content.ingredients]
-    met = engine.met(state, world.content)
+    met = engine.met(state)
     customers = [_customer(state, world, v.id, named) for v in world.content.villagers if v.id in met or v.role == "keeper"]
     ways = ways_view(state, world)
     return GrimoireView(

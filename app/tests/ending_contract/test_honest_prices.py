@@ -129,5 +129,5 @@ def test_the_freeze_lets_the_assessor_s_knock_write_his_first_meeting():
 def test_the_freeze_still_refuses_a_meeting_the_knock_did_not_bring():
     w, state = shipped_world(), _at_cobb()
     after = apply(state, Next(), w)
-    assert "ivy_widowed" not in {x for x, _ in after.learned}
+    assert "ivy_widowed" not in {x for x, _ in after.learned[len(state.learned):]}
     assert "learned" in changed_after(state, replace(after, learned=(*after.learned, ("ivy_widowed", after.day))), w)

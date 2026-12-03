@@ -16,8 +16,10 @@ from .order import hold, slot_beats
 from .visits import go, let_go_one
 
 
-def _unreached(state: State, beat: str) -> State:
-    return replace(state, passed=(*state.passed, beat))
+def _unreached(before: State, after: State, beat: str) -> State:
+    """`after`, the state `before` reached as `beat` went without reaching the counter: listed in `passed`, and nobody
+    of theirs met."""
+    return replace(after, passed=(*after.passed, beat), met=before.met)
 
 
 def followed(before: State, after: State, world: World) -> State:
@@ -36,7 +38,7 @@ def let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, Stat
     if one is None:
         return None
     beat, after = one
-    return beat, followed(state, after if at_counter else _unreached(after, beat), world)
+    return beat, followed(state, after if at_counter else _unreached(state, after, beat), world)
 
 
 _reaching = Kept[None, frozenset[str]]()
@@ -70,5 +72,5 @@ def let_go_day(state: State, world: World) -> State:
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
         for beat in slot_beats(state, world, state.day, slot):
-            state = _unreached(go(state, world, beat), beat) if comes(state, world, beat) else state
+            state = _unreached(state, go(state, world, beat), beat) if comes(state, world, beat) else state
     return state

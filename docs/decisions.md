@@ -307,7 +307,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
-  villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
+  villager's page records the case once. Meeting is a separate fact from a result: `State.met` is the one record
+  of who has been met, written wherever a beat of theirs reaches the counter (`meet` in `counter/visits.py`: a beat let
+  go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
+  their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
+  of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
+  only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
   toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
   (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
@@ -2474,7 +2479,7 @@ are read like any talk line, with their portrait and no picture: one line of nar
 voice, before they ask for anything. The narration says only what the shopkeeper's eye sees then (straw on a coat,
 widow's black, Mr Cobb stopping to read the church door); ages, trades and routines come out in their own greeting or a
 later visit, never as a stated fact. An arrival reads right before any beat that can follow it, the back step
-included. A villager is met once a visit with them has been at the counter, so letting the slot or the day end over a
+included. A villager is met once a beat of theirs has been at the counter (`State.met`), so letting the slot or the day end over a
 visit that never reached it leaves them unmet, and they arrive when they do come, once: a beat let go unreached that later reaches the counter meets them then, so a second scene of theirs the same day opens with no second arrival. Nothing opens beside them. What the
 shopkeeper knows of them is on their page in the grimoire, which the counter already opens, and their account-book page
 there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears

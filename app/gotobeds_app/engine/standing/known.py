@@ -45,7 +45,7 @@ def write(state: State, world: World) -> State:
     data order; repeated until none is new, so an entry keyed on another's writing (a name on Ebba's list read through
     the hold's `names`) is written the same day."""
     logged = {"results": {b for b, _ in state.results}, "used": {x for x, _ in state.used},
-              "tried": {x for x, _ in state.tried}, "met": set(met(state, world.content)), "shown": set(shown(state))}
+              "tried": {x for x, _ in state.tried}, "met": set(met(state)), "shown": set(shown(state))}
     while True:
         done = {x for x, _ in state.learned}
         new = tuple((e.id, state.day) for e in world.content.grimoire.entries

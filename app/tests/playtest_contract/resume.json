@@ -3,6 +3,56 @@
   {
    "book": {
     "ebba": [
+     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+    ],
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "villager": {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    }
+   },
+   "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "amos_sexton",
+     "kind": "fact",
+     "record": null,
+     "text": "He is the sexton. He rings the church bell, and every Saturday he chalks the water mark on the church door.",
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "written": {
+      "closed": [],
+      "day": 1,
+      "day_of_month": 2,
+      "events": [],
+      "feast": {
+       "hour": null,
+       "id": "candlemas",
+       "name": "Candlemas"
+      },
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [],
+      "weather": "fog",
+      "weekday": "monday"
+     }
+    }
+   ],
+   "villager": {
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
+   }
+  },
+  {
+   "book": {
+    "ebba": [
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
     ],
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
@@ -102,6 +152,58 @@
     "id": "ebba",
     "name": "Ebba",
     "portrait": null
+   }
+  },
+  {
+   "book": {
+    "ebba": [],
+    "trades": "She pays in eggs from her hens.",
+    "villager": {
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
+    }
+   },
+   "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "ivy_widowed",
+     "kind": "fact",
+     "record": null,
+     "text": "She lost her husband last year, after nursing him through a long illness.",
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "written": {
+      "closed": [],
+      "day": 2,
+      "day_of_month": 3,
+      "events": [
+       {
+        "hour": null,
+        "id": "carter",
+        "name": "The carter"
+       }
+      ],
+      "feast": null,
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [
+       "Carter"
+      ],
+      "weather": "fog",
+      "weekday": "tuesday"
+     }
+    }
+   ],
+   "villager": {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
    }
   },
   {
