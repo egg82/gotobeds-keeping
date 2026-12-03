@@ -52,8 +52,6 @@ export const ACTIONS = {
   pick: { label: named, outcome: 'commits', region: 'choices', content: true },
   ask_term: { label: named, outcome: 'commits', region: 'choices', content: true },
   wait_offer: { label: (f) => `${waitLabel(String(f['event']))}: ${String(f['day'])}`, outcome: 'spends_time', region: 'choices' },
-  // An introduction's step turned down: its control is ungreyed and the step never comes back (intro/intro.ts).
-  skip_intro: { label: fixed('Skip'), outcome: 'declines', region: 'choices' },
 
   note_term: { label: named, outcome: 'commits', region: 'wall', content: true, same: 'ask_term' },
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },

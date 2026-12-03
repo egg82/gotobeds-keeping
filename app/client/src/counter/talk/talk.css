@@ -18,7 +18,9 @@
 .slip.empty.narration .line { margin: 0; font-size: 1em; color: var(--g7); }
 .slip .who { display: block; font-weight: 400; font-size: .85em; letter-spacing: .04em; color: var(--g4); }
 .slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
-.slip.narration .line { color: var(--g3); }
+/* Narration reads apart from speech at a glance: italic and a lighter ink, as the diagnosis request sets it; speech
+   stays upright in the darkest ink under the speaker's name. */
+.slip.narration .line { color: var(--g4); font-style: italic; }
 .slip .foot { margin-top: auto; padding-top: .4em; display: flex; align-items: center; justify-content: space-between; gap: .6em; }
 .slip .go { margin-left: auto; font-size: 1.1em; min-height: 2.8em; }
 .pips { display: inline-flex; gap: calc(var(--u) * 1px); }
