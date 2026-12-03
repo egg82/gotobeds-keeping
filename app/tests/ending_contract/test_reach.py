@@ -95,4 +95,4 @@ def test_the_customers_readout_is_per_season_the_mean_and_worst_of_the_runs_draw
         run.readout.written["thaw"], run.readout.short["thaw"] = written, short
         reach.add(run)
     assert reach.customers() == [{"season": "thaw", "runs": 2, "drawn": 11.0, "drawn_least": 10, "written": 12.0, "short": 1.0,
-                                  "short_most": 2, "repeats_most": 0}]
+                                  "short_most": 2, "repeats_most": 0, "villagers": 0.0, "spread": 0.0, "spread_most": 0}]

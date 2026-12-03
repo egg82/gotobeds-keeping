@@ -294,6 +294,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
   regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
   none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
+- **A round of villagers within each season.** Within a season, every villager with visits left comes once before any
+  comes twice (design session ruling on #475, which the independent villager draw broke: one winter gave Ivy three
+  visits before Nan her only one). Each season deals a seeded, shuffled round of its villagers from the stream the draw
+  already uses, a slot takes the first in it, and when it empties the next is dealt, so the villagers with visits left
+  never stand more than one visit apart. A day's filter that skips a villager (day one's asked-wrong filter, a villager
+  the day's own beats bring, or one already in the slot) leaves them in the round for the next draw and never uses up
+  their turn; a spent bag drops them from it. The price is a slot that goes short when only skipped villagers are owed
+  a turn, which `sim.customers_season` shows beside the spread (largest count less smallest among the villagers with
+  visits left, `spread`, at most 1) and the simulator refuses any run that draws a villager twice while another with
+  visits left has not come (`customer_round`, `sim/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save
+  6's replay and resume view are unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never

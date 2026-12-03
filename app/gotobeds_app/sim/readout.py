@@ -10,6 +10,8 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
+from .rounds import Rounds
+
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
 # placeholder until real play measures it: what the readout charged before it priced by command (a kind it never
@@ -139,6 +141,8 @@ class Readout:
     """Per season, the ordinary customers the slots reached write down (the played days' `customers`)."""
     short: dict[str, int] = field(default_factory=dict[str, int])
     """Per season, the slots reached that brought fewer ordinary customers than they write down."""
+    rounds: Rounds = field(default_factory=Rounds)
+    """Who of the ordinary customers has come this season, for the rounds check and the spread readout (`rounds.py`)."""
     slots: set[tuple[int, str]] = field(default_factory=set[tuple[int, str]])
     """The slots reached, so each one's customers are counted once."""
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
@@ -160,6 +164,8 @@ class Readout:
             if here:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
+                for visit in here:
+                    self.rounds.draw(world, season, state.day, visit)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
