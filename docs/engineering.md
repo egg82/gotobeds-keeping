@@ -311,7 +311,14 @@ figures, all measured 2026-12-03:
 - **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (the first
   request after a deploy, replaying the whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and
   22 ms. The idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not
-  grow with the log. On the slowest nodes the whole-log case scales by the factors above, once per save per deploy.
+  grow with the log. On the slowest nodes the whole-log case scales by the factors above. It comes once per save per
+  deploy only when one build serves and reads come one at a time. While two builds serve (minutes per deploy, since the
+  sites roll independently) each build's read replaces the other's snapshot, so every read of a save served by both
+  replays the whole log, and right after any deploy that changes the package many saves' first reads arrive together.
+  What bounds both is a per-process limit on long loads, those with more than `PEEK` commands to fetch
+  (`app/gotobeds_app/saves/service.py`): each holds a permit of a gate sized to half the pool's connections
+  (`app/gotobeds_app/db/gate.py`) until its request ends, waits for one holding no connection, and answers 503
+  `save_unavailable` when none comes within the pool's checkout budget, so other requests always have the other half.
 
 Change the cap only by redoing this arithmetic, never by feel.
 
