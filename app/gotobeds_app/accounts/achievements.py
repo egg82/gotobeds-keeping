@@ -69,7 +69,7 @@ class PgAchievements:
     def record(self, account_id: int, ids: Sequence[str]) -> list[str]:
         if not ids:
             return []
-        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+        with failover.translating(_unavailable), unit.write_one(self._engine) as conn:
             added = set(rows.record(conn, account_id, ids, self._clock()))
         if added:
             logs.info(log, "achievements.earned", account=account_id, added=len(added))
