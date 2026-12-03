@@ -142,9 +142,33 @@ def test_an_object_key_added_anywhere_is_refused():
             engine.state_from_wire(broken)
 
 
+def sampled(wire: dict[str, Any]) -> list[tuple[Any, ...]]:
+    """`paths(wire)` with each collection (a list of more than three items, all read by one parser) sampled at its first
+    item; shorter lists are fixed-size tuples whose places differ, so every place of those stays."""
+    seen: set[tuple[Any, ...]] = set()
+    kept: list[tuple[Any, ...]] = []
+    for path in paths(wire):
+        key = tuple(0 if isinstance(step, int) and len(at(wire, path[:n])) > 3 else step for n, step in enumerate(path))
+        if key not in seen:
+            seen.add(key)
+            kept.append(path)
+    return kept
+
+
+def test_sampling_keeps_every_place_of_a_short_tuple_and_one_item_of_a_collection():
+    wire = {"pair": ["a", 1], "many": [["x", 2], ["y", 3], ["z", 4], ["w", 5]]}
+    assert sampled(wire) == [("pair",), ("pair", 0), ("pair", 1), ("many",), ("many", 0), ("many", 0, 0), ("many", 0, 1)]
+    late = rich_wire()
+
+    def shape(ps: list[tuple[Any, ...]]) -> set[tuple[Any, ...]]:
+        return {tuple("*" if isinstance(step, int) else step for step in p) for p in ps}
+
+    assert shape(sampled(late)) == shape(paths(late))
+
+
 def test_a_value_of_the_wrong_type_anywhere_is_refused():
     wire = rich_wire()
-    for path in paths(wire):
+    for path in sampled(wire):
         for bad in wrong_for(at(wire, path)):
             broken = rich_wire()
             at(broken, path[:-1])[path[-1]] = bad
