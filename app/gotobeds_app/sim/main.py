@@ -66,11 +66,11 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         print_branch(branch)
         failures += branch.failures
         steered.append(branch.run)
-    paced, pace = pace_failures(library)
+    paced, pace = pace_failures(library, jobs=jobs)
     for run in paced:
         print_pace(run)
     failures += [*pace, *step_failures(world, paced)]
-    for named in check_names(library):
+    for named in check_names(library, jobs=jobs):
         print_named(named)
         failures += named.failures
         steered.append(named.run)

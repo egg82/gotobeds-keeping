@@ -11,10 +11,10 @@ from dataclasses import dataclass
 from gotobeds_app.content import Library
 from gotobeds_app.engine import YOURS, When, World
 
-from ..run import Failure, Run, play
+from ..run import Failure, Run
 from ..violation import NOT_CHECKED, Violation
 from .check import SEED, aims
-from .steer import steered
+from .pool import Steer, play_steered
 
 NAME_WRITTEN = "name_written"
 """A name on Ebba's list that a run steered to its beat's state never wrote."""
@@ -45,10 +45,13 @@ def _day(world: World, beat: str) -> int | None:
     return next((d.day for d in world.content.days.played for beats in d.beats.values() if beat in beats), None)
 
 
-def check_names(library: Library, only: frozenset[str] | None = None) -> tuple[Named, ...]:
-    """One steered run per name entry and state its `learned` names; `only` limits it to those entries."""
+def check_names(library: Library, only: frozenset[str] | None = None, jobs: int = 1,
+                checked: bool = True) -> tuple[Named, ...]:
+    """One steered run per name entry and state its `learned` names, across `jobs` processes (`pool.py`); `only` limits
+    it to those entries, and `checked` is `play`'s."""
     world = library.world()
-    out: list[Named] = []
+    named: list[tuple[str, str]] = []
+    steers: list[Steer] = []
     for e in world.content.grimoire.entries:
         if e.about[0] != "list" or e.about[1] == YOURS or (only is not None and e.id not in only):
             continue
@@ -58,7 +61,7 @@ def check_names(library: Library, only: frozenset[str] | None = None) -> tuple[N
             NOT_CHECKED[NAMES_UNSTEERED] = f"no steered run reaches {e.id}"
             continue
         for state in learned.states:
-            run = play(library, SEED, f"name:{e.id}:{state}", day + SETTLE_DAYS,
-                       using=steered(aims(world, learned.beat, state), walks=False))
-            out.append(Named(e.id, state, run, any(x == e.id for x, _ in run.state.learned)))
-    return tuple(out)
+            named.append((e.id, state))
+            steers.append((SEED, f"name:{e.id}:{state}", day + SETTLE_DAYS, aims(world, learned.beat, state)))
+    runs = play_steered(library, steers, jobs, checked)
+    return tuple(Named(id, state, run, any(x == id for x, _ in run.state.learned)) for (id, state), run in zip(named, runs))
