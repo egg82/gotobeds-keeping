@@ -11,15 +11,18 @@ nothing, since each statement takes its own snapshot. Blocks do not nest."""
 from collections.abc import Generator
 from contextlib import AbstractContextManager, contextmanager, suppress
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import psycopg
 from sqlalchemy import Connection, Engine
+
+from .gate import Gate
 
 
 @dataclass
 class _Unit:
     conn: Connection | None = None
+    permits: list[Gate] = field(default_factory=list[Gate])
 
 
 _current: ContextVar[_Unit | None] = ContextVar("gotobeds_unit", default=None)
@@ -27,14 +30,19 @@ _current: ContextVar[_Unit | None] = ContextVar("gotobeds_unit", default=None)
 
 @contextmanager
 def scope() -> Generator[None]:
-    """A unit for the request running in this context; its connection goes back to the pool when it ends."""
+    """A unit for the request running in this context; its connection goes back to the pool when it ends, then any
+    permit it holds (`apart`)."""
     found = _Unit()
     token = _current.set(found)
     try:
         yield
     finally:
         _current.reset(token)
-        _close(found)
+        try:
+            _close(found)
+        finally:
+            for gate in found.permits:
+                gate.give_back()
 
 
 def begin(engine: Engine) -> AbstractContextManager[Connection]:
@@ -47,6 +55,20 @@ def read(engine: Engine) -> AbstractContextManager[Connection]:
     """`begin` for a block of plain reads: in a unit, its connection in autocommit, sending no BEGIN or COMMIT."""
     found = _current.get()
     return engine.begin() if found is None else _untransacted(found, engine)
+
+
+def apart(gate: Gate) -> bool:
+    """Whether the unit holds one of `gate`'s permits, taken now if it had none and kept until the unit ends; False
+    when none came. Before it waits, the unit gives its connection back, so a request waiting for a permit holds none.
+    Call it between blocks. Outside a unit, True with nothing taken: nothing there shares the pool with a request."""
+    found = _current.get()
+    if found is None or gate in found.permits:
+        return True
+    _close(found)
+    if not gate.take():
+        return False
+    found.permits.append(gate)
+    return True
 
 
 def discard() -> None:

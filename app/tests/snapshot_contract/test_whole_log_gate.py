@@ -75,7 +75,6 @@ def _unsnapshot(db_url: str, save_id: int) -> None:
         conn.execute("DELETE FROM save_snapshots WHERE save_id = %(s)s", {"s": save_id})
 
 
-@pytest.mark.xfail(strict=True, reason="whole-log loads are not bounded: each holds a pooled connection")
 def test_many_whole_log_loads_leave_another_players_read_a_connection(
         make_client: Callable[[int], TestClient], db_url: str, monkeypatch: pytest.MonkeyPatch,
         caplog: pytest.LogCaptureFixture):

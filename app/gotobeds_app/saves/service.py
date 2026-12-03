@@ -17,6 +17,7 @@ from .. import logs
 from ..clock import Clock
 from ..db import accounts as account_rows
 from ..db import failover, unit
+from ..db.gate import Gate
 from ..db import saves as rows
 from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Info, Json, LogFull, NotFound, Snapshot, Stale, Stored, TooManySaves,
                         Unavailable)
@@ -25,6 +26,10 @@ from .rules import rules_digest
 log = logging.getLogger("gotobeds.saves")
 KEEP_LOCK_WAIT = "1ms"
 """How long `keep` waits on a lock a command holds before it gives up: in effect never."""
+PEEK = 64
+"""The most commands a load fetches before it knows whether it is long. An ordinary read's tail is empty or a command
+or two, since each command and each read that replays leaves a snapshot at the log's end; a load with more to fetch (a
+whole log after a deploy, or while two builds take turns with the snapshot) is long and waits for `long_loads`."""
 
 
 def _info(record: rows.SaveRecord) -> Info:
@@ -38,9 +43,12 @@ def _unavailable() -> Unavailable:
 
 
 class PgSaves:
-    def __init__(self, engine: Engine, clock: Clock, release: int, rules: str | None = None) -> None:
-        """`rules` names the rules snapshots are made and read under; by default this build's (`rules_digest`)."""
+    def __init__(self, engine: Engine, clock: Clock, release: int, rules: str | None = None,
+                 long_loads: Gate | None = None) -> None:
+        """`rules` names the rules snapshots are made and read under; by default this build's (`rules_digest`).
+        `long_loads` bounds the requests loading more than PEEK commands at once; None leaves them unbounded."""
         self._engine = engine
+        self._long_loads = long_loads
         self._clock = clock
         self._release = release
         self._rules = rules_digest() if rules is None else rules
@@ -83,8 +91,21 @@ class PgSaves:
 
     def _read(self, account_id: int, save_id: int, rules: str | None) -> rows.Loaded:
         """The save, its snapshot under `rules` (none when None) and its commands from there. A snapshot past the log
-        is a defect `load` reads around, from the seed. NotFound."""
-        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, rules),
+        is a defect `load` reads around, from the seed. A load with more than PEEK commands to fetch holds a permit of
+        `long_loads` for the rest of its request, and waits for one holding no connection. NotFound; Unavailable("busy")
+        when no permit came."""
+        found = self._fetch(account_id, save_id, rules, PEEK)
+        record, _, snap = found
+        if record.commands - (0 if snap is None else snap.position) <= PEEK:
+            return found
+        logs.info(log, "save.long_load", save=save_id, commands=record.commands, snapshot=snap is not None)
+        if self._long_loads is not None and not unit.apart(self._long_loads):
+            logs.warning(log, "save.long_load_refused", save=save_id, commands=record.commands)
+            raise Unavailable("busy")
+        return self._fetch(account_id, save_id, rules, None)
+
+    def _fetch(self, account_id: int, save_id: int, rules: str | None, limit: int | None) -> rows.Loaded:
+        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, rules, limit),
                                lambda f: f is None or f[0].number is not None)
         if found is None:
             raise NotFound()

@@ -95,10 +95,11 @@ def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
     return [_record(r) for r in found]
 
 
-def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None) -> Loaded | None:
+def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,
+                  limit: int | None = None) -> Loaded | None:
     """One save, its snapshot made under `rules` and the commands from the snapshot's position on (the whole log when it
-    has none, or `rules` is None), from a single statement so they agree; None when the account has no such save. The
-    snapshot's state is sent on the first row only."""
+    has none, or `rules` is None), the first `limit` of them when given, from a single statement so they agree; None
+    when the account has no such save. The snapshot's state is sent on the first row only."""
     start = func.coalesce(save_snapshots.c.position, 0)
     snapped = false() if rules is None else and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules)
     first = or_(save_commands.c.position.is_(None), save_commands.c.position == start)
@@ -107,7 +108,7 @@ def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | 
                case((first, save_snapshots.c.state)).label("snap_state"))
         .select_from(saves.outerjoin(save_snapshots, snapped)
                      .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id, save_commands.c.position >= start)))
-        .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position)).all()
+        .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position).limit(limit)).all()
     if not rows:
         return None
     head = rows[0]

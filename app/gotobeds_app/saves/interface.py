@@ -96,8 +96,8 @@ class TooManySaves(SaveError):
 
 
 class Unavailable(SaveError):
-    """The save cannot be served by this process: `reason` is "newer_build" (a later release last wrote it) or
-    "database" (no database, or it failed)."""
+    """The save cannot be served by this process: `reason` is "newer_build" (a later release last wrote it),
+    "database" (no database, or it failed) or "busy" (as many long loads as the process allows are running)."""
 
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
