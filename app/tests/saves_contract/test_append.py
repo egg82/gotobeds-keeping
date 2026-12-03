@@ -4,8 +4,11 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.saves.interface import Command, Saves, Stale
+from gotobeds_app.saves.interface import Command, SaveError, Saves, Stale
 from tests.saves_contract.world import World, cmd
+
+CAP = 4120
+"""The cap the fix sets (saves/interface.py MAX_COMMANDS)."""
 
 
 def kinds(saves: Saves, account: int, save: int) -> list[str]:
@@ -107,3 +110,17 @@ def test_concurrent_creates_at_the_edge_of_the_cap_never_pass_it(world: World):
         t.join(timeout=3)
     assert len(world.saves.list(a)) == 5
     assert len(made) == 2
+
+
+@pytest.mark.xfail(strict=True, reason="hunt S2: nothing bounds a save's log")
+def test_a_log_at_its_cap_refuses_another_command_and_is_left_alone(world: World):
+    a = world.accounts.create().account_id
+    s = world.saves.create(a).save_id
+    world.saves.append(a, s, 0, [cmd("go")] * (CAP - 1))
+    with pytest.raises(SaveError):
+        world.saves.append(a, s, CAP - 1, [cmd("over"), cmd("over")])
+    assert world.saves.append(a, s, CAP - 1, [cmd("last")]).commands == CAP
+    with pytest.raises(SaveError):
+        world.saves.append(a, s, CAP, [cmd("past")])
+    loaded = world.saves.load(a, s)
+    assert (loaded.info.commands, len(loaded.commands), loaded.commands[-1].kind) == (CAP, CAP, "last")

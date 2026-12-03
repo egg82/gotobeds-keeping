@@ -1,5 +1,6 @@
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any, LiteralString
 
@@ -13,9 +14,12 @@ from gotobeds_app.api.play_routes import replayed
 from gotobeds_app.content import load_calendar
 from gotobeds_app.saves.interface import Command, Info, Snapshot, Stored
 from gotobeds_app.saves.rules import rules_digest
+from gotobeds_app.services import Services
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
+CAP = 4120
+"""The cap the fix sets (saves/interface.py MAX_COMMANDS)."""
 
 
 def start(make_client: Maker) -> tuple[TestClient, int]:
@@ -124,3 +128,21 @@ def test_a_snapshot_and_the_log_after_it_replay_to_what_the_whole_log_gives():
     for n in range(len(log) + 1):
         snapshot = Snapshot(n, engine.state_to_wire(engine.replay(7, log[:n], world)))
         assert replayed(Stored(info=info, seed=7, commands=wire, snapshot=snapshot), world) == whole
+
+
+@pytest.mark.xfail(strict=True, reason="hunt S2: nothing bounds a save's log")
+def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(make_client: Maker, db_url: str):
+    client, save_id = start(make_client)
+    svc: Services = getattr(client.app, "state").services
+    [(account, seed)] = _snapshot_sql(db_url, "SELECT account_id, seed FROM saves WHERE id = %(s)s", s=save_id)
+    begun = engine.replay(seed, [], svc.world)
+    toggled = engine.apply(engine.apply(begun, engine.IntroduceShop(True), svc.world), engine.IntroduceShop(False), svc.world)
+    assert toggled == replace(begun, turn=2)  # so the state after an even run of toggles is the first with its turn moved
+    toggles = [Command(*engine.to_wire(engine.IntroduceShop(i % 2 == 0))) for i in range(CAP)]
+    svc.saves.append(account, save_id, 0, toggles, snapshot=engine.state_to_wire(replace(begun, turn=CAP)))
+    url = f"/api/saves/{save_id}/commands"
+    refused = client.post(url, headers=W, json={"after": CAP, "kind": "wait", "payload": {"hours": 1}})
+    assert (refused.status_code, refused.json()) == (422, {"error": "log_full"})
+    counted = ("SELECT s.commands, (SELECT count(*) FROM save_commands c WHERE c.save_id = s.id), p.position"
+               " FROM saves s JOIN save_snapshots p ON p.save_id = s.id")
+    assert _snapshot_sql(db_url, counted) == [(CAP, CAP, CAP)]
