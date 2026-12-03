@@ -563,12 +563,12 @@ reports, per working, how often it is used and the longest gap between uses, as 
 
 Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
 work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
-they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
+they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/data/workings/ceilings.json`, counted in the
 pieces a case opens with:
 
 | Working | Ceiling | Counted as |
 |---|---|---|
-| Diagnosis | 5 | features |
+| Diagnosis | 5 | features, and at most 4 conditions (`diagnosis_conditions`) |
 | Witch bottle | 6 | items |
 | Threading | 6 | charms |
 | Unthreading | 5 | live charms with every earlier case on the ring released, and at each other start the case can meet |
@@ -603,6 +603,15 @@ row is over today: Maud's years after both earlier visits were missed (the reaso
 simulator's `--reach` prints the plan against what is built, per working (`sim.sizes`: how many built cases at each
 size, at the ceiling and over, and rows unbuilt; `sim.size`: each row, planned and built), a readout that never fails;
 a working whose cases bunch at the ceiling is raised in review.
+
+**Diagnosis ramps by the day a case comes** (owner, 2026-12-01, #303): 2 features in week one, 3 from about day 15,
+4 from about day 120, and 5 for a few autumn cases, with 3 conditions rising to 4 alongside the 4s and 5s. The ramp
+goes on the regulars' and patrons' own visits, never the ordinary customers: their readings keep two features all
+year, because chance decides which reading comes on which day, and a player who knows a family settles it in fewer
+looks. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
+a lucky guess. A fourth condition reuses one of the case's wrong
+remedies (a remedy may treat two conditions), so it adds a reading to rule out without adding a story outcome. The
+load check refuses a diagnosis case with more conditions than the plan's `diagnosis_conditions` (`too_many_conditions`).
 
 - **Rejected:** a list of exceptions over loose ceilings (#297's proposal). It records each extra as it arrives, which
   is how a size creeps; the plan records the ramp before the cases.

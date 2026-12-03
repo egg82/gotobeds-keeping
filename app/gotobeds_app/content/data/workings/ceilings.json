@@ -1,6 +1,7 @@
 {
-  "note": "Each working's size plan: its cases in the order the player meets them, each with the pieces it opens with (for a releasing, its live charms with every earlier case on its ring released; a row with `settled` names another start it can meet). The content check fails a built case whose size is not its row's. A size changes only by editing this plan in its own reviewed change, signed off by the design session, never one case at a time. The ceilings bound the plan: a row over its working's ceiling carries a `reason`, and so does any start of a releasing over it. Only the owner raises a ceiling, after playtest.",
+  "note": "Each working's size plan: its cases in the order the player meets them, each with the pieces it opens with (for a releasing, its live charms with every earlier case on its ring released; a row with `settled` names another start it can meet). The content check fails a built case whose size is not its row's. A size changes only by editing this plan in its own reviewed change, signed off by the design session, never one case at a time. The ceilings bound the plan: a row over its working's ceiling carries a `reason`, and so does any start of a releasing over it. A diagnosis case also has at most `diagnosis_conditions` conditions. Only the owner raises a ceiling, after playtest.",
   "ceilings": {"diagnosis": 5, "bottle": 6, "threading": 6, "unthreading": 5, "forgetting": 6},
+  "diagnosis_conditions": 4,
   "plan": {
     "diagnosis": [
       {"case": "bryony_gran_tired", "pieces": 2},
