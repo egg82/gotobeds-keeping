@@ -41,8 +41,9 @@ def test_zz_each_slow_one_ran_twice_and_the_fast_one_once():
 
 
 def test_a_test_over_the_ceiling_twice_fails_and_one_over_it_once_passes(
-        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch):
+        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     monkeypatch.setenv("TEST_CEILING_S", "0.08")
+    monkeypatch.setenv("RETIME_LOG", str(tmp_path / "retimes.log"))  # never the outer run's file: the nightly counts that
     pytester.makepyfile(test_inner=INNER)
     result = pytester.runpytest("-p", "tests.time_gate", "-p", "no:cacheprovider")
     result.assert_outcomes(passed=5, errors=2)  # a teardown failure reports beside the passed call
