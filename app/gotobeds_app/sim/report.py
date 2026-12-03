@@ -60,6 +60,13 @@ def print_reached(world: World, runs: int, unreached: tuple[Failure, ...]) -> No
         print_failure(failure)
 
 
+def print_asked(came: int, wrong: tuple[Failure, ...]) -> None:
+    """The customers who came on a day asking for customers who ask wrong, across the steered runs (`check_asked`)."""
+    logs.info(LOG, "sim.asked", customers=came, violations=len(wrong))
+    for failure in wrong:
+        print_failure(failure)
+
+
 def print_named(named: Named) -> None:
     logs.info(LOG, "sim.name", entry=named.entry, state=named.state, written=named.written,
               final_day=named.run.state.day, violations=len(named.failures))

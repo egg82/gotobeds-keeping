@@ -6,7 +6,9 @@ every one of them pays the same and moves no trust.
 The draws run through each season's played days in order, slot by slot, and each is a shuffle bag (`chance.py`, `nth`):
 stream `customers.<season>` picks the villager from those the season's pool holds, passing over (and spending) one who
 is already in the slot or whom the day's own beats bring; then `customers.<season>.<villager>` picks that villager's
-problem from their visits in the season's pool. So nobody comes twice in a slot, and no villager-and-problem pair comes
+problem from their visits in the season's pool. On a day whose `customers_ask` is `"wrong"`, a villager with no visit
+asking for the wrong remedy is passed over the same way, and the problem draw passes over (and spends) any they ask
+right (`asks_wrong`). So nobody comes twice in a slot, and no villager-and-problem pair comes
 again before that villager's bag for the season has come round. The count of every stream at any slot is fixed by the
 calendar, the content and the night the working was first taught, so no draw is kept on the state: the same seed brings
 the same customers to the same slot, and replay never sees a draw. The first doing is never undone, so the counts of the
@@ -15,7 +17,7 @@ slots before it read the same before and after."""
 from collections.abc import Mapping
 
 from ..chance import nth
-from ..content import Content, Customers
+from ..content import Content, Customers, Visit
 from ..day import Slot
 from ..passing.kept import Kept
 from ..state import State
@@ -52,6 +54,22 @@ def _villagers(content: Content, pool: Customers, season: str) -> tuple[str, ...
     return tuple(dict.fromkeys(content.visit_by_id[c.visit].villager for c in pool.of(season)))
 
 
+def asks_wrong(visit: Visit) -> bool:
+    """The remedy `visit` asks for is not the one it needs: a reply of it meets only the request."""
+    return any(r.meets == "request" for r in visit.on_outcome.values())
+
+
+def _problem(content: Content, seed: int, stream: str, drawn: dict[str, int], who: str, problems: tuple[str, ...],
+             wrong: bool) -> str:
+    """`who`'s next problem from their bag. On a day whose customers ask wrong it passes over (and spends) any they ask
+    right, so the bag comes round as before; `who` has one they ask wrong, so a round reaches it."""
+    while True:
+        visit = nth(seed, stream, drawn[who], problems)
+        drawn[who] += 1
+        if not wrong or asks_wrong(content.visit_by_id[visit]):
+            return visit
+
+
 def _season(world: World, pool: Customers, seed: int, season: str,
             since: int | None) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
@@ -62,7 +80,9 @@ def _season(world: World, pool: Customers, seed: int, season: str,
     for played in content.days.played:
         if world.calendar.facts(played.day).season != season:
             continue
-        away = theirs(content, played.day)
+        wrong = played.customers_ask == "wrong"
+        away = theirs(content, played.day) | (
+            {v for v in villagers if not any(asks_wrong(content.visit_by_id[x]) for x in problems[v])} if wrong else frozenset[str]())
         counts: Mapping[Slot, int] = played.customers_taught if since is not None and since < played.day else {}
         for slot in FRONT:
             came: list[str] = []
@@ -73,8 +93,7 @@ def _season(world: World, pool: Customers, seed: int, season: str,
                 n += 1
                 if who in away or any(content.visit_by_id[c].villager == who for c in came):
                     continue
-                came.append(nth(seed, f"customers.{season}.{who}", drawn[who], problems[who]))
-                drawn[who] += 1
+                came.append(_problem(content, seed, f"customers.{season}.{who}", drawn, who, problems[who], wrong))
             if came:
                 out[played.day, slot] = tuple(came)
     return out
