@@ -17,7 +17,7 @@ from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
-from .save_views import current, replayed
+from .save_views import current, loaded
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, SaveId, Svc
 from .views.achievements import keep_earned
@@ -110,16 +110,19 @@ def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,
-             responses={404: {"model": ErrorBody}, 409: {"model": ErrorBody}, 422: {"model": ErrorBody},
+             responses={404: {"model": ErrorBody}, 409: {"model": ErrorBody},
+                        422: {"model": ErrorBody, "description": "Refused, nothing written: `error` is the rules' reason, "
+                              "`log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or "
+                              "`bad_request` for a body that fails validation."},
                         503: {"model": ErrorBody}})
 def post_command(save_id: SaveId, body: CommandBody, account: Account, svc: Svc) -> CommandResult:
     if account is None:
         raise NotFound()
     command = engine.from_wire(body.kind, dict(body.payload))
     stored = svc.saves.load(account, save_id)
-    if body.after != len(stored.commands):
-        raise Stale(len(stored.commands))
-    before = replayed(stored, svc.world)
+    if body.after != stored.info.commands:
+        raise Stale(stored.info.commands)
+    before = loaded(svc, account, save_id, stored)[1]
     state = engine.apply(before, command, svc.world)
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)

@@ -41,7 +41,7 @@ def test_an_account_with_a_save_is_never_pruned_however_old(pgw: World):
     assert pgw.accounts.who(bare.token) is None
     assert pgw.accounts.who(kept.token) == kept.account_id
     assert [i.save_id for i in pgw.saves.list(kept.account_id)] == [save]
-    assert pgw.saves.load(kept.account_id, save).commands
+    assert pgw.saves.load(kept.account_id, save).tail
 
 
 def test_an_account_whose_saves_were_all_deleted_is_unused_again(pgw: World):

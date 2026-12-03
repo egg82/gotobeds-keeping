@@ -3055,7 +3055,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-            /** @description Unprocessable Entity */
+            /** @description Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. */
             422: {
                 headers: {
                     [name: string]: unknown;

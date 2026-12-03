@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused, RateLimited
 from ..engine import Refused
-from ..saves.interface import NotFound, Stale, TooManySaves, Unavailable
+from ..saves.interface import LogFull, NotFound, Stale, TooManySaves, Unavailable
 
 RETRY_AFTER_S = 5
 
@@ -77,6 +77,10 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(Stale)
     def stale(request: Request, ex: Stale) -> JSONResponse:
         return body(409, "stale")
+
+    @app.exception_handler(LogFull)
+    def log_full(request: Request, ex: LogFull) -> JSONResponse:
+        return body(422, "log_full")
 
     @app.exception_handler(Refused)
     def refused(request: Request, ex: Refused) -> JSONResponse:

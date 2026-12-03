@@ -117,7 +117,7 @@ def test_a_read_only_primary_leaves_the_read_answerable_and_writes_nothing(datab
     saves = PgSaves(demoted, impl_clock, 1, "new")
     stored = saves.load(account, save_id)
     saves.keep(account, save_id, Snapshot(3, {"by": "new"}))
-    assert len(stored.commands) == 3 and _row(database.engine) == (3, "old", "old")
+    assert stored.info.commands == 3 and _row(database.engine) == (3, "old", "old")
     demoted.dispose()
 
 

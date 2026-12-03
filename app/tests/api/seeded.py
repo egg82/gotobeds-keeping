@@ -26,13 +26,13 @@ def seed(save: Save, step: Step) -> engine.State:
     database: Database = app.state.database
     with database.engine.connect() as conn:
         account = conn.execute(select(saves.c.account_id).where(saves.c.id == save.id)).scalar_one()
-    stored = svc.saves.load(account, save.id)
-    state = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.commands], svc.world)
+    stored = svc.saves.load(account, save.id, whole=True)
+    state = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail], svc.world)
     played: list[Command] = []
     while (command := step(state)) is not None:
         state = engine.apply(state, command, svc.world)
         played.append(Command(*engine.to_wire(command)))
     if played:
-        svc.saves.append(account, save.id, len(stored.commands), played)
+        svc.saves.append(account, save.id, stored.info.commands, played)
         save.log += len(played)
     return state

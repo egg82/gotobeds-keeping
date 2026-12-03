@@ -2,6 +2,7 @@
 orders the list and nothing more. `feast` and `village_names` mean the same as on `StateView`."""
 
 import logging
+from collections.abc import Callable
 from datetime import datetime
 
 from pydantic import BaseModel
@@ -41,33 +42,38 @@ class SaveInfo(BaseModel):
     """None only when a newer build last wrote the save and this one cannot replay it; the page shows its number alone."""
 
 
-def replayed(stored: Stored, world: engine.World) -> engine.State:
-    """The state the stored log gives, replayed from its snapshot when it has one, and from the seed when the snapshot is
-    not the engine's stored form (the log is the truth). A log the current rules refuse is a defect in a rules change, not
-    the player's: it raises, and the request answers 500."""
-    snapshot = stored.snapshot
+def replayed(stored: Stored, world: engine.World, whole: Callable[[], Stored]) -> tuple[Stored, engine.State]:
+    """The state the stored log gives, from its snapshot over the commands after it, and with the save it was replayed
+    from. A snapshot that is not the engine's stored form is passed over: the save `whole` loads, its whole log and no
+    snapshot, is replayed from the seed (the log is the truth). A log the current rules refuse is a defect in a rules
+    change, not the player's: it raises, and the request answers 500."""
     start = None
-    if snapshot is not None:
+    if stored.snapshot is not None:
         try:
-            start = engine.state_from_wire(snapshot.state)
+            start = engine.state_from_wire(stored.snapshot.state)
         except ValueError:
-            logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=snapshot.position)
-            snapshot = None
-    tail = stored.commands[0 if snapshot is None else snapshot.position:]
+            logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=stored.snapshot.position)
+            stored = whole()
     try:
-        return engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in tail], world, start=start)
+        return stored, engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail], world,
+                                     start=start)
     except engine.Refused as refused:
         raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
+
+
+def loaded(svc: Services, account_id: int, save_id: int, stored: Stored) -> tuple[Stored, engine.State]:
+    """`replayed` for a save `stored` loaded from the store."""
+    return replayed(stored, svc.world, lambda: svc.saves.load(account_id, save_id, whole=True))
 
 
 def current(svc: Services, account_id: int, save_id: int) -> tuple[Stored, engine.State]:
     """The save and the state its log gives, for a read. One that replayed commands past its snapshot (it had none under
     this build's rules, or one behind the log) leaves this build's snapshot at the log length it loaded, so the next read
     starts there."""
-    stored = svc.saves.load(account_id, save_id)
-    state = replayed(stored, svc.world)
-    if len(stored.commands) > (0 if stored.snapshot is None else stored.snapshot.position):
-        svc.saves.keep(account_id, save_id, Snapshot(len(stored.commands), engine.state_to_wire(state)))
+    stored, state = loaded(svc, account_id, save_id, svc.saves.load(account_id, save_id))
+    if stored.tail:
+        start = 0 if stored.snapshot is None else stored.snapshot.position
+        svc.saves.keep(account_id, save_id, Snapshot(start + len(stored.tail), engine.state_to_wire(state)))
     return stored, state
 
 

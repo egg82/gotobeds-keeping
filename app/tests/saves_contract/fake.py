@@ -10,8 +10,8 @@ from datetime import datetime
 from gotobeds_app.accounts.interface import (CODE_TTL_S, CODES_PER_ACCOUNT, BadCode, Joined, JoinPreview, JoinRefused,
                                           NewAccount, NewCode, RateLimited)
 from gotobeds_app.clock import Clock
-from gotobeds_app.saves.interface import (MAX_SAVES, Command, Info, Json, NotFound, Snapshot, Stale, Stored, TooManySaves,
-                                          Unavailable)
+from gotobeds_app.saves.interface import (MAX_COMMANDS, MAX_SAVES, Command, Info, Json, LogFull, NotFound, Snapshot, Stale,
+                                          Stored, TooManySaves, Unavailable)
 
 ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -77,7 +77,7 @@ class FakeSaves:
         with self.s.lock:
             return [self._info(i) for i, r in self.s.saves.items() if r.account == account_id]
 
-    def load(self, account_id: int, save_id: int) -> Stored:
+    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
         with self.s.lock:
             r = self._own(account_id, save_id)
             if r.release > self.release:
@@ -93,6 +93,8 @@ class FakeSaves:
                 raise ValueError("at least one command")
             if after != len(r.commands):
                 raise Stale(len(r.commands))
+            if after + len(commands) > MAX_COMMANDS:
+                raise LogFull()
             for c in commands:
                 json.dumps(c.payload)
             r.commands.extend(commands)

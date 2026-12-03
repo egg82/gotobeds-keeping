@@ -21,9 +21,10 @@ def grow(saves: Saves, account: int, save: int, w: Walk, start: int, end: int, s
 
 
 def check_served(stored: Stored, w: Walk) -> None:
-    """The log is what was written, and a snapshot, when there is one, is at most the log's length and is the state
-    after the log's first `position` commands."""
-    assert [(c.kind, c.payload) for c in stored.commands] == [engine.to_wire(c) for c in w.log[:len(stored.commands)]]
+    """The log after the snapshot (all of it when there is none) is what was written, and a snapshot, when there is one,
+    is at most the log's length and is the state after the log's first `position` commands."""
+    start = 0 if stored.snapshot is None else stored.snapshot.position
+    assert [(c.kind, c.payload) for c in stored.tail] == [engine.to_wire(c) for c in w.log[start:stored.info.commands]]
     if stored.snapshot is not None:
-        assert 0 < stored.snapshot.position <= len(stored.commands)
+        assert 0 < stored.snapshot.position <= stored.info.commands
         assert stored.snapshot.state == wire(w, stored.snapshot.position)
