@@ -100,7 +100,8 @@ def _seen(state: State, world: World, beat: str) -> State:
 
 def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
-    (`taken`)."""
+    (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`."""
+    state = replace(state, passed=tuple(b for b in state.passed if b != beat))
     return taken(_go(state, world, beat), world, beat)
 
 

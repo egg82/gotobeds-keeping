@@ -3,14 +3,11 @@ only until it does): whoever it brought is met then, so a second scene of theirs
 (engine/standing/met.py)."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import arriving, met, new_game
 from gotobeds_app.engine.counter.visits import go
 from gotobeds_app.services import shipped
 
 
-@pytest.mark.xfail(strict=True, reason="a scene passed over once and shown later is still listed as passed, so unmet (#477)")
 def test_a_scene_passed_over_and_later_shown_meets_its_cast() -> None:
     w = shipped().world()
     start = new_game(1, w)
