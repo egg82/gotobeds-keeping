@@ -91,9 +91,9 @@ def missing(route: Route, beat: str, kind: str) -> Route:
     return Route(route.to, route.name, aims, route.harmless, route.best, route.late)
 
 
-def early(state: State, command: Command) -> bool:
+def early(state: State, world: World, command: Command) -> bool:
     """`command` renews a ring that would still hold unrenewed tomorrow."""
-    last = isinstance(command, Renew) and next((holds_through(h) for h in state.wall if h.ring == command.ring), None)
+    last = isinstance(command, Renew) and next((holds_through(world, h) for h in state.wall if h.ring == command.ring), None)
     return isinstance(last, int) and state.day < last
 
 
@@ -106,7 +106,7 @@ def route_player(route: Route) -> Player:
 
     def held(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
-        return EndSlot() if route.harmless and isinstance(command, HARMFUL) or route.late and early(state, command) \
+        return EndSlot() if route.harmless and isinstance(command, HARMFUL) or route.late and early(state, world, command) \
             else command
 
     return once_per_state(held)

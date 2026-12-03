@@ -111,7 +111,7 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
             return StayUp()
         command = player(state, library, world, rng)
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed \
-            or candidate.late and early(state, command)
+            or candidate.late and early(state, world, command)
         return EndSlot() if refused else command
 
     return once_per_state(chooser)

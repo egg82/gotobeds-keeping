@@ -31,9 +31,10 @@ def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: t
                if d > day or list(Slot).index(s) >= list(Slot).index(first))
 
 
-def ring_window(due: int) -> tuple[tuple[int, Slot], int]:
-    """A ring's slack window as `can_act` takes it: from its due day through `SLACK_DAYS` days in all."""
-    return (due, Slot.MORNING), due + SLACK_DAYS - 1
+def ring_window(due: int, slack: int | None) -> tuple[tuple[int, Slot], int]:
+    """A ring's slack window as `can_act` takes it: from its due day through `slack` days in all (`SLACK_DAYS` for
+    None)."""
+    return (due, Slot.MORNING), due + (SLACK_DAYS if slack is None else slack) - 1
 
 
 def ring_dues(calendar: Calendar, due: tuple[int, int]) -> Iterator[int]:
@@ -62,6 +63,6 @@ def _problems(content: Content, calendar: Calendar) -> Iterator[Problem]:
     for i, r in enumerate(content.rings):
         if r.due is None:
             continue
-        shut = next((d for d in ring_dues(calendar, r.due) if not can_act(calendar, *ring_window(d), (Slot.NIGHT,))), None)
+        shut = next((d for d in ring_dues(calendar, r.due) if not can_act(calendar, *ring_window(d, r.slack), (Slot.NIGHT,))), None)
         if shut is not None:
             yield Problem(f"rings[{i}].due", "ring_no_open_night", (str(shut),))

@@ -17,4 +17,4 @@ def dawn(state: State, world: World) -> State:
     """`state`, just entered on a new day, with what that day finds past due gone."""
     if frozen(state):
         return state
-    return fix(arrive(give_way(expire(state, world)), world), world)
+    return fix(arrive(give_way(expire(state, world), world), world), world)
