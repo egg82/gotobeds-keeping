@@ -119,9 +119,9 @@ def endings(library: Library, jobs: int) -> list[Failure]:
     return list(scenes.failures)
 
 
-def floor(library: Library) -> list[Failure]:
+def floor(library: Library, jobs: int = 1) -> list[Failure]:
     """The route floor (`branches/floor.py`), printing each target and visit let go, then every failure."""
-    checked = check_floor(library)
+    checked = check_floor(library, jobs=jobs)
     for f in checked.floors:
         print_floor(f)
     print_squeeze(checked.runs, checked.squeezed)
@@ -140,11 +140,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--jobs", type=int, default=1,
-                        help="processes the seeded, branch and reach runs are played across (CI passes its runner's cores)")
+                        help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     logs.setup()
     library = load_content()
-    failures = floor(library) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
+    failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
         endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))

@@ -174,10 +174,10 @@ Since that depends on tuning, the walk is also played under the same checks from
 `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings]` runs it; `--seeds 0` runs only the cases, every steered branch and
 every name, Cobb's stage scenes and Wat's warning on the work-hard schedule (`app/gotobeds_app/sim/scenes/assessor.py`), then checks that every visit in content comes, and every case it carries is taken on, in one of those steered
 runs (`app/gotobeds_app/sim/branches/reached.py`): the check to run before pushing content with a new `when` or a new
-visit. `--jobs` plays the seeded, branch, Assessor, pace, name and reach runs across that many processes
-(`app/gotobeds_app/sim/branches/pool.py`), with the same output; `sim-sweep` and the nightly's `simulate` and `reach`
+visit. `--jobs` plays the seeded, branch, Assessor, pace, name, floor and reach runs across that many processes
+(`app/gotobeds_app/sim/branches/pool.py`), with the same output; `sim-sweep`, `sim-floor` and the nightly's `simulate`, `floor` and `reach`
 pass the runner's cores, since played one by one they ran past their timeouts. A search that stops at its first hit
-(the Assessor's visits) tries `--jobs` candidates a round, so it finds the same run. What runs where:
+(the Assessor's visits; the floor's let-go routes, one more per unsaved visit a round) tries candidates in rounds, so it finds the same run. What runs where:
 
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
