@@ -1168,7 +1168,9 @@ blend the invariant runs. It plays named policies, each with seeded noise
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
   seeded.
 - **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
-  writes no name ("The Assessor reads the chalk"). No target.
+  writes no name ("The Assessor reads the chalk"). No target. Its sibling **works to the seal** (`works_to_the_seal`)
+  works the same, except that it tells Bryony to refuse Tom herself and turns down keeping Gran, the route to Cobb's
+  seal. No target.
 - **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
   targets. They show what the game does to a player who does not aim.
 
@@ -1545,10 +1547,19 @@ that tells it, and Wat's warning at his visits whose day before is played, with 
 Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
 the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
 notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
-meets the weighing on every one of 100 seeds and the notice on none. The seal needs three readings stuck running, and no content yet sticks three weeks running: the same limit as Amos's church
-clock ("A regular's sign points at one patron's work, and only once the shop has done it"). It is held in
-`app/gotobeds_app/sim/scenes/assessor_held.json` under #380 until content can, and no forbidden work is added to force
-it, since new content needs its own design.
+meets the weighing on every one of 100 seeds and the notice on none.
+
+The seal needs three readings stuck running, and one route in the year makes them: the cottage keeping (day 71),
+Wilf's forgetting (day 80) and Bryony's own keeping (day 89) stick the readings of days 76, 83 and 90, and Cobb seals
+the back room on Thursday 95, told on day 120. Keeping the cottage writes Bryony's name on day 75, in the cottage's own
+week, which moves that reading, unless her name is already on the list: a name is written once. So the route
+starts with telling Bryony to say no to Tom herself, which writes her name on day 54, and with turning down keeping
+Gran, since the cottage is asked for only when Gran was not kept. The sibling policy `works_to_the_seal` plays it: it
+`chooses` those two outcomes over what the schedule serves and names the `seal` as its `stage`, so the sweep's seal
+target takes them ahead of the schedule. Every other run of three weeks fails on the content's own rules: from
+Michaelmas, Kit's renewal (day 240), Wat's second teaching (246), Hob's forgetting (246 to 256) and Josiah's shawl (261)
+could fill four readings, and any three running need both the second teaching and Hob's forgetting; but the second
+teaching comes only when the first was not sealed, and Hob's forgetting only when it was, through Hob's dog on day 162. No forbidden work is added to make more routes, since new content needs its own design.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
@@ -1573,9 +1584,8 @@ picks none of them.
 
 - **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
   every save would see Hob's churn whatever the player did.
-- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
-  stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
-  Cobb's seal waits on the same limit ("The Assessor reads the chalk").
+- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. Only one route sticks the mark
+  three weeks running, the readings of days 76, 83 and 90 on the way to Cobb's seal ("The Assessor reads the chalk").
 
 ## Cobb counts the Saltcote children
 
