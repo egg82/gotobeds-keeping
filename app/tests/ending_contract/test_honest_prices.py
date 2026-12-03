@@ -119,7 +119,6 @@ def _at_cobb() -> State:
     return state
 
 
-@pytest.mark.xfail(strict=True, reason="#451: the freeze check knows only scenes keyed on `ending`, written by `when`")
 def test_the_freeze_lets_the_assessor_s_knock_write_his_first_meeting():
     w, state = shipped_world(), _at_cobb()
     after = apply(state, Next(), w)
