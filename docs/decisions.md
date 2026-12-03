@@ -689,7 +689,10 @@ Superseded 2026-12-01 (design ruling on #95): only scenes waited on a band, sinc
 
 The story bible's per-patron effects, as built (each a scene on a band unless it says otherwise):
 
-- **Bryony.** Close, she says "we" (day 7). Wary, she leaves her basket on the step and goes without coming in (days
+- **Bryony.** Close, she says "we" (day 7). Any other band, she gets the keeper home over the step and goes, with no
+  "we" (`bryony_sees_you_home`, after `bryony_never_asked`, in the slot `bryony_says_we` takes), so the walk to the third post
+  ends indoors in every band and day 7's morning has no customers: the counter opens in the afternoon with nobody at it
+  (owner, 2026-12-02, on #456). Wary, she leaves her basket on the step and goes without coming in (days
   15 and 40). She cannot be wary before day 13, so her day-10 gossip comes whatever her trust.
 - **Wat.** Close, he warns of the Assessor the day before a visit that serves a notice or seals ("The Assessor reads
   the chalk"). Wary, his

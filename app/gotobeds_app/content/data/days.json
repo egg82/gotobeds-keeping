@@ -3,7 +3,7 @@
     {"day": 1, "morning": ["bryony_gran_tired", "sleep_tea_label"], "afternoon": [], "night": ["wilf_eels", "salt_jar_empty"], "customers": {"morning": 1}, "customers_ask": "wrong", "source": "design"},
     {"day": 2, "morning": ["josiah_cart"], "afternoon": [], "night": ["wilf_eel_dare"], "customers": {"morning": 1}, "source": "design"},
     {"day": 4, "morning": ["bryony_slept", "gran_spurns_tonic", "gran_spills_cordial", "bryony_still_waiting", "bryony_tom_cough"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "design"},
-    {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "customers": {"morning": 3}, "source": "design"},
+    {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we", "bryony_sees_you_home"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "source": "design"},
     {"day": 10, "morning": ["wat_kit_renewal"], "afternoon": ["echo_bryony_tom_cough", "bryony_jory_gossip", "nan_in_for_linctus"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"day": 15, "morning": ["lettice_dream", "hob_sweet_churn"], "afternoon": ["bryony_basket_on_step"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"after": {"beat": "walk_to_third_post", "days": 15}, "morning": ["echo_bryony_gran_tired", "bryony_keep_gran"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "design"},
