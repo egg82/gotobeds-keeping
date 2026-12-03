@@ -22,7 +22,7 @@ from ..errors import Refused
 from ..state import State
 from . import terms
 from .order import behind, counter
-from .visits import owe, visit_of
+from .visits import meet, owe, visit_of
 from ..world import World
 
 
@@ -35,7 +35,7 @@ def choose(state: State, world: World, command: Choose) -> State:
     reply = visit.on_outcome.get(command.pick)
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
-    after = owe(hang(state, world, visit), world, visit, reply, command.pick)
+    after = owe(hang(meet(state, world, visit.id), world, visit), world, visit, reply, command.pick)
     return after if reply.terms else behind(after, state, world)
 
 
