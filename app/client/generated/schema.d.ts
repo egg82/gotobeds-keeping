@@ -1483,7 +1483,7 @@ export interface components {
         };
         /**
          * RecipeView
-         * @description A recipe the `make` command accepts now.
+         * @description A recipe the `make` command accepts now, or would but for the hours (`refused`).
          */
         RecipeView: {
             /** Id */
@@ -1500,6 +1500,8 @@ export interface components {
             forgotten: boolean;
             /** Hours */
             hours: number;
+            /** Refused */
+            refused: ("not_enough_hours" | "slot_closed") | null;
             /** Owed To */
             owed_to: components["schemas"]["ForView"][];
             /** Preselected */
@@ -2131,6 +2133,10 @@ export interface components {
             /** Come */
             come: boolean;
             under: components["schemas"]["LineView"] | null;
+            /** Make Hours */
+            make_hours: number;
+            /** Make Refused */
+            make_refused: ("not_enough_hours" | "slot_closed") | null;
             /** Decline */
             decline: string;
             /** Event */

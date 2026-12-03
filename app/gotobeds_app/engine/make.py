@@ -27,6 +27,7 @@ a want for the recipe leaves the ledger (`counter/wants.py`).
 """
 
 from dataclasses import replace
+from typing import Literal
 
 from .commands import Make
 from .counter.aside import aside, asidable
@@ -112,3 +113,26 @@ def accepts(state: State, world: World, recipe: Recipe) -> bool:
     except Refused:
         return False
     return True
+
+
+HoursRefusal = Literal["slot_closed", "not_enough_hours"]
+
+
+def refused_for_hours(state: State, world: World, recipe: Recipe) -> HoursRefusal | None:
+    """The code `Make(recipe)` is refused with now when only the hours refuse it (`slot_closed`, `not_enough_hours`):
+    every check before the hours passes and the shop holds the inputs. None when it is accepted or refused otherwise."""
+    if frozen(state):
+        return None
+    try:
+        make(state, world, Make(recipe.id))
+    except Refused as refused:
+        reason = refused.reason
+    else:
+        return None
+    if reason not in ("slot_closed", "not_enough_hours"):
+        return None
+    try:
+        take(state, recipe.inputs)
+    except Refused:
+        return None
+    return "slot_closed" if reason == "slot_closed" else "not_enough_hours"

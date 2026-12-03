@@ -1,7 +1,7 @@
-// What the mortar sheet says of each recipe the API lists as makeable now: what it makes, what it uses, its hours, and
-// the command that makes it. The page lists what it is given and works nothing out.
+// What the mortar sheet says of each recipe the API lists: what it makes, what it uses, its hours (and the hours left when
+// the API says they refuse it), and the command that makes it. The page lists what it is given and works nothing out.
 import type { RecipeView, StockView } from '../../api';
-import { takesFigure } from '../facts';
+import { costFigures, type HoursRefusal, type SlotFacts } from '../facts';
 import type { Figure } from '../figure';
 
 export interface Use {
@@ -14,7 +14,11 @@ export interface Use {
 export interface Row {
   makes: string;
   uses: Use[];
-  cost: Figure;
+  /** "Takes 2 h", then "1 h left" when the hours refuse it. */
+  cost: Figure[];
+  /** Why the hours refuse the make now (the API's `refused`): the card's Make stands down. Null when it can be made. */
+  refused: HoursRefusal | null;
+  hours: number;
   /** Whose hand the recipe is in: Ebba's slanted violet, or the shopkeeper's own upright ink. */
   author: 'ebba' | 'you';
   /** Its memory is spent: the card shows a blank label, and making it again relearns it at the hours shown. */
@@ -32,7 +36,8 @@ export function makePayload(row: Row, aside: string | null): Record<string, stri
   return aside === null ? { ...row.command.payload } : { ...row.command.payload, aside };
 }
 
-export function rowOf(recipe: RecipeView): Row {
+/** `slot`: the slot now, for the hours left beside a make the hours refuse. */
+export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
   return {
     makes: recipe.makes.name,
     uses: recipe.inputs.map((input) => ({
@@ -40,7 +45,9 @@ export function rowOf(recipe: RecipeView): Row {
       icon: input.ingredient.icon,
       text: input.count === 1 ? input.ingredient.name : `${input.ingredient.name} ×${input.count}`,
     })),
-    cost: takesFigure(recipe.hours),
+    cost: costFigures(recipe.hours, recipe.refused, slot),
+    refused: recipe.refused,
+    hours: recipe.hours,
     author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },

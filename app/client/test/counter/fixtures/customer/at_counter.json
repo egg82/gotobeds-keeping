@@ -18,32 +18,32 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "ivy_stomach_chill",
+  "beat": "hob_stomach_chill",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "ivy",
-    "name": "Ivy Pask",
-    "portrait": "ivy"
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
    }
   ],
   "lines": [
    {
-    "id": "ivy_stomach_chill_ask",
+    "id": "hob_stomach_chill_ask",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "My stomach has been bad. I thought ",
+      "text": "My stomach has been churning all week. Could you make me up ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "a drop of peppermint water",
+      "text": "some peppermint water",
       "points_at": [
        {
         "kind": "condition",
@@ -53,7 +53,7 @@
       "cue": null
      },
      {
-      "text": " might settle it.",
+      "text": "?",
       "points_at": [],
       "cue": null
      }
@@ -63,16 +63,16 @@
     "light": null
    },
    {
-    "id": "ivy_stomach_chill_signs",
+    "id": "hob_stomach_chill_signs",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It isn't anything I've eaten",
+      "text": "It's the same whether I've eaten or not",
       "points_at": [
        {
         "kind": "feature",
@@ -82,12 +82,12 @@
       "cue": null
      },
      {
-      "text": ". It's the same whether I eat or not. And ",
+      "text": ". And ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "I've a bit of a fever",
+      "text": "I've had a bit of a fever",
       "points_at": [
        {
         "kind": "feature",
@@ -97,7 +97,7 @@
       "cue": null
      },
      {
-      "text": " with it.",
+      "text": " with it, mind.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "ivy_stomach_chill_news",
+    "id": "hob_stomach_chill_news",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Josiah the carter brought a bolt of blue cloth up on his cart. Half the street came out to look at it.",
+      "text": "The drove has flooded at the low end again. I had to bring the cows round by the church.",
       "points_at": [],
       "cue": null
      }
@@ -133,15 +133,17 @@
   "pages": [
    {
     "villager": {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     },
-    "trades": "She pays in eggs from her hens.",
+    "trades": "He pays for his chest syrup in butter from his dairy.",
     "history": [
-     "She lost her husband last year, at the end of a long illness."
+     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
     ],
-    "ebba": []
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
    }
   ],
   "guides_make": null,

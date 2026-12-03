@@ -80,7 +80,7 @@ it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it
 whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`); `SetAside(visit)`, or `Make(recipe, aside)`, sets one aside for it, and
 its villager calls back for it at the next front-room slot (`counter/aside.py`; `calls_back(state, world, visit)`, `owed(state, visit)`). `HandOver(visit)` is kept for logs that hold it.
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
-`makeable(state, world)`). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
+`makeable(state, world)`; `refused_for_hours(state, world, recipe)` when only the hours stand in the way). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
 page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str[, "aside": str]})`, `("set_aside", {"visit": str})`, `("hand_over", {"visit": str})`.
 
 # The back room, costs and trust
@@ -238,7 +238,7 @@ from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colou
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
 from .passing.beat_state import holds, standing, when_of
-from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, stopped
+from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -266,7 +266,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "frozen", "has_scenes", "scene_step",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",

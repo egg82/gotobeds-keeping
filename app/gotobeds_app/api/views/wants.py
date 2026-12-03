@@ -2,6 +2,8 @@
 nothing more in it closes on a vignette"): each with its lines in the shop's voice and the arrival it waits on until its
 goods have come."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from ... import engine
@@ -29,6 +31,12 @@ class WantView(BaseModel):
     under: LineView | None
     """The line under `line` once `come` is true: that `recipe` can be made now, or, while it is known and the slot is
     one where `make` is refused by slot (the night), that it can be made in the morning. None otherwise."""
+    make_hours: int
+    """The hours a `make` of `recipe` takes now (they fall as it is made more often)."""
+    make_refused: Literal["not_enough_hours", "slot_closed"] | None
+    """Why a `make` of `recipe` would be refused now for the hours alone, the code the `make` command gives (the slot has
+    fewer left than `make_hours`, or is shut): the note shows the hours it takes and the hours left in place of `under`.
+    None when the make is accepted or something else refuses it."""
     decline: str
     """The label of the note's button that turns it down: what the player gives up."""
     event: str
@@ -53,10 +61,13 @@ def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
     ready = {r.id for r in engine.makeable(state, world)}
     later = state.slot not in engine.COUNTER_SLOTS
     known = {r.id for r in engine.known_recipes(state, world)}
+    recipes = {r.id: r for r in world.content.recipes}
     out: list[WantView] = []
     for scene, want in standing(state, world):
         come = arrived(state, world, want)
-        out.append(WantView(scene=scene, recipe=want.recipe, come=come,
+        recipe = recipes[want.recipe]
+        out.append(WantView(scene=scene, recipe=want.recipe, come=come, make_hours=engine.hours_now(state, recipe),
+                            make_refused=engine.refused_for_hours(state, world, recipe),
                             line=line_view(world.content, want.come if come else want.line, state),
                             under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known),
                             decline=want.decline, event=want.event, event_name=next(e.name for e in world.calendar.events if e.id == want.event),

@@ -111,6 +111,9 @@ eel = (SLEEP_TEA, END, END, WILF, END, ('trade', {'visit': 'josiah_cart'}), END)
 save('make/fixtures/eel_afternoon', play(*eel).get('state'))
 save('make/fixtures/made_kept_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).last)
 save('counter/fixtures/want/end_slot_preview', play(*eel[:-1], NEXT).get('end-slot-preview'))  # the salt in on Tuesday morning and the customer let go: ending lets the want go
+short = play(*eel[:-1], NEXT, ('wait', {'hours': 2})).get('state')  # the salt in, but 1 h left of the morning: the 2 h eels are refused
+assert short['hours_left'] == 1 and short['wants'][0]['make_refused'] == 'not_enough_hours', short['hours_left']
+save('make/fixtures/salt_short', short)
 # Josiah's Go on takes the bottles on Tuesday morning; the valerian still held makes a tea for the cart to take instead
 cart = (SLEEP_TEA, END, END, WILF, END, NEXT, FOR_SHELF, END)
 save('source/fixtures/cart_afternoon', play(*cart).get('state'))

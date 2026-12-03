@@ -165,6 +165,7 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
+   "refused": null,
    "owed_to": [
     {
      "visit": "bryony_gran_tired",

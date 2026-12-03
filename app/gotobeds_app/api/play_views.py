@@ -114,7 +114,8 @@ class StateView(BaseModel):
     stock: list[StockView]
     """What the shop holds, sorted by id."""
     recipes: list[RecipeView]
-    """The recipes `make` accepts now, each with its hours, in content order; empty when none can be made."""
+    """The recipes `make` accepts now, and those it refuses for the hours alone (`refused`), each with its hours, in
+    content order; empty when there are none."""
     sourcing: list[SourcingView]
     """The afternoon's ways of bringing stock in whose supply comes today, in content order, each with its hours, what it
     brings and takes, and whether `source` accepts it now; empty outside the afternoon."""

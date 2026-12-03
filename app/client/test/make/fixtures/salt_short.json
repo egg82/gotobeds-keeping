@@ -1,0 +1,487 @@
+{
+ "save_id": 55,
+ "commands": 8,
+ "day": 2,
+ "month": 2,
+ "day_of_month": 3,
+ "weekday": "tuesday",
+ "feast": null,
+ "village_names": [
+  "Carter"
+ ],
+ "moon": "waning_gibbous",
+ "season": "winter",
+ "weather": "fog",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 1,
+ "counter": null,
+ "ledger": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "owes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "works": null,
+   "releases": null,
+   "calls": null,
+   "forgets": null,
+   "set_aside": false,
+   "asidable": false,
+   "calls_back": null,
+   "terms": [],
+   "taken": null,
+   "declinable": false
+  }
+ ],
+ "wants": [
+  {
+   "scene": "salt_jar_empty",
+   "recipe": "salt_eel",
+   "line": {
+    "id": "want_salt_come",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "The salt has come.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   "come": true,
+   "under": null,
+   "make_hours": 2,
+   "make_refused": "not_enough_hours",
+   "decline": "Leave them unsalted",
+   "event": "carter",
+   "event_name": "The carter",
+   "arrives": null
+  }
+ ],
+ "stock": [
+  {
+   "id": "cold_eel",
+   "kind": "ingredient",
+   "name": "Eel",
+   "icon": "fish",
+   "count": 1
+  },
+  {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_enough_hours",
+   "owed_to": [
+    {
+     "visit": "bryony_gran_tired",
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "due": {
+      "day": 13,
+      "month": 2,
+      "day_of_month": 14,
+      "weekday": "saturday",
+      "feast": null,
+      "village_names": [
+       "Chalk"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "chalk",
+        "name": "The chalk",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     }
+    }
+   ],
+   "preselected": "bryony_gran_tired"
+  },
+  {
+   "id": "salt_eel",
+   "makes": {
+    "id": "salted_eel",
+    "name": "Salted eel"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_enough_hours",
+   "owed_to": [],
+   "preselected": null
+  }
+ ],
+ "sourcing": [],
+ "wall": [],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": null,
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": null
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 3,
+  "room_after_next": null,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null,
+  "forgot_ebba": false,
+  "kept_label": null
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 52,
+    "stuck": false
+   },
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0
+ },
+ "figures": [],
+ "assessor": {
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": null,
+  "next_visit": {
+   "on": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "known": true,
+   "stage": null,
+   "if_stuck": null,
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": null
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": true,
+ "closing": {
+  "id": "idle_winter_butt",
+  "speaker": {
+   "kind": "shop",
+   "id": null,
+   "name": null
+  },
+  "mood": "neutral",
+  "spans": [
+   {
+    "text": "The water butt by the door has a lid of ice. You break it with the ladle to fill the kettle.",
+    "points_at": [],
+    "cue": null
+   }
+  ],
+  "backdrop": null,
+  "figures": [],
+  "light": null
+ },
+ "offered_wait": null,
+ "shelves": [
+  {
+   "id": "front",
+   "name": "The shelf by the door",
+   "jars": [
+    {
+     "id": "coltsfoot",
+     "label": "Coltsfoot",
+     "icon": "jar_flask_gold",
+     "mark": 3
+    },
+    {
+     "id": "goose_grease",
+     "label": "Goose fat",
+     "icon": "jar_flask_grey",
+     "mark": 0
+    },
+    {
+     "id": "feverfew",
+     "label": "Feverfew",
+     "icon": "jar_vial",
+     "mark": 4
+    },
+    {
+     "id": "horehound",
+     "label": "Horehound",
+     "icon": "jar_flask_red",
+     "mark": 1
+    },
+    {
+     "id": "elder_rob",
+     "label": "Elder rob",
+     "icon": "jar_flask_blue",
+     "mark": 2
+    }
+   ],
+   "clue": [],
+   "found": false
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba's shelf",
+   "jars": [
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "icon": "jar_pink",
+     "mark": 4
+    },
+    {
+     "id": "tansy",
+     "label": "Tansy",
+     "icon": "jar_tall_green",
+     "mark": 1
+    },
+    {
+     "id": "henbane",
+     "label": "Henbane",
+     "icon": "jar_squat",
+     "mark": 5
+    },
+    {
+     "id": "rue",
+     "label": "Rue",
+     "icon": "jar_tall_red",
+     "mark": 0
+    },
+    {
+     "id": "vervain",
+     "label": "Vervain",
+     "icon": "jar_wide_blue",
+     "mark": 3
+    },
+    {
+     "id": "mugwort",
+     "label": "Mugwort",
+     "icon": "jar_capped",
+     "mark": 2
+    }
+   ],
+   "clue": [
+    {
+     "id": "shelf_ebba_clue",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    }
+   ],
+   "found": false
+  }
+ ],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": []
+ }
+}

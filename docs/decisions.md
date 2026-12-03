@@ -164,7 +164,11 @@ event and its lines) as the scene is seen. Its wall note reads from state. While
 says the want's line and the arrival ("You need salt for the eels." over "The carter comes on Tuesday.", or "today" on
 the day). Once the shop holds what the event brings it never names the arrival again: "The salt has come.", over "You
 can salt the eels now." while the recipe can be made, or "You can salt them in the morning." at night, when the
-recipe is known and the slot refuses making. A want never lapses and moves no trust. While its recipe can be made now
+recipe is known and the slot refuses making. When only the hours refuse the make (fewer left than it takes, or a shut
+slot), the note shows what it takes and what is left instead, "Takes 2 h · 1 h left", from the want's `make_hours` and
+`make_refused`, the code the `make` command gives (#431). The mortar sheet keeps such a recipe's card too (the recipe's
+`refused`), with the same figures and its Make stood down as End stands down (#413): greyed, its name giving the reason,
+a tap moving the focus to the sheet's close. A make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
@@ -221,7 +225,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
-  saying why (the want's note only dropped its line); later mornings have two, and three once the keeping (the second
+  saying why (the want's note only dropped its line; it now shows the hours, #431, and whether day two goes back to two
+  is the design session's call); later mornings have two, and three once the keeping (the second
   working) is taught;
   afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
   working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,

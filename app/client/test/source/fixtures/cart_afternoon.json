@@ -104,6 +104,8 @@
     "figures": [],
     "light": null
    },
+   "make_hours": 2,
+   "make_refused": null,
    "decline": "Leave them unsalted",
    "event": "carter",
    "event_name": "The carter",
@@ -161,6 +163,7 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
+   "refused": null,
    "owed_to": [],
    "preselected": null
   }

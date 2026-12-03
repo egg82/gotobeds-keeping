@@ -308,7 +308,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_cat",
+   "id": "idle_peat_cart",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -317,7 +317,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A cat walks the length of the outside sill, stopping at each pane to look in.",
+     "text": "A cart of cut peat creaks past. The driver lifts a hand to your window without looking up.",
      "points_at": [],
      "cue": null
     }

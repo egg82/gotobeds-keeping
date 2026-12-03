@@ -4694,6 +4694,21 @@
             "type": "integer",
             "title": "Hours"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_enough_hours",
+                  "slot_closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "owed_to": {
             "items": {
               "$ref": "#/components/schemas/ForView"
@@ -4721,11 +4736,12 @@
           "author",
           "forgotten",
           "hours",
+          "refused",
           "owed_to",
           "preselected"
         ],
         "title": "RecipeView",
-        "description": "A recipe the `make` command accepts now."
+        "description": "A recipe the `make` command accepts now, or would but for the hours (`refused`)."
       },
       "RefusedEvent": {
         "properties": {
@@ -6598,6 +6614,25 @@
               }
             ]
           },
+          "make_hours": {
+            "type": "integer",
+            "title": "Make Hours"
+          },
+          "make_refused": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_enough_hours",
+                  "slot_closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Make Refused"
+          },
           "decline": {
             "type": "string",
             "title": "Decline"
@@ -6628,6 +6663,8 @@
           "line",
           "come",
           "under",
+          "make_hours",
+          "make_refused",
           "decline",
           "event",
           "event_name",
