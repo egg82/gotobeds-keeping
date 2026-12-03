@@ -20,6 +20,13 @@ def _unreached(state: State, beat: str) -> State:
     return replace(state, passed=(*state.passed, beat))
 
 
+def followed(before: State, after: State, world: World) -> State:
+    """`after`, the state a command reached from `before`, with its grimoire written, the ending fixed and a beat it
+    made come held for next, in that order: a beat that waits on what the one before it writes comes. Every command's
+    step ends here."""
+    return hold(before, fix(write(after, world), world), world)
+
+
 def let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, State] | None:
     """The beat at the counter and the state once it has gone as a command lets it (`play.py`, `apply`): the grimoire
     written, the ending fixed and a beat it made come held for next, so a beat that waits on what the one before it
@@ -29,7 +36,7 @@ def let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, Stat
     if one is None:
         return None
     beat, after = one
-    return beat, hold(state, fix(write(after if at_counter else _unreached(after, beat), world), world), world)
+    return beat, followed(state, after if at_counter else _unreached(after, beat), world)
 
 
 _reaching = Kept[None, frozenset[str]]()
