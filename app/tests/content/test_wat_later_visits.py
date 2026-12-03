@@ -7,11 +7,13 @@ has called back for the sleep tea an easy end set aside for him. Each test start
 since walking there costs the whole spring."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.content.offers.second_chance import check_second_chances
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, Hung, Next, Serve, Slot, State, Terms, Unthread, When, apply,
-    call_work, counter, holds, release_work, when_of,
+    SLOT_HOURS, CallBack, Choose, EndSlot, Hung, Next, Serve, SetAside, Slot, State, Terms, Unthread, When, apply,
+    call_work, counter, holds, on_calendar, release_work, when_of,
 )
 from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.engine.endings.fixed import fate_written
@@ -139,6 +141,16 @@ def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes
     for wat in (2, -1):
         assert beats_at_counter(noon(246, trust=(("wat", wat),))) == []
         assert not way_open(morning(247, trust=(("wat", wat),)))
+
+
+@pytest.mark.xfail(strict=True, reason="#464: a visit that comes later in the slot once an earlier beat settles is not on the calendar, yet closes the way")
+def test_the_way_closes_through_the_second_offer_only_once_the_calendar_shows_it_with_the_tea_called_back_for_that_afternoon() -> None:
+    owed = serve(morning(246, trust=(("wat", 1),), results=(("wat_kit_grow", "none"),)), "wat_kit_cough", "easy_end_kit")
+    afternoon = apply(apply(replace(owed, stock=(("sleep_tea", 1),)), SetAside("wat_kit_cough"), WORLD), EndSlot(), WORLD)
+    assert counter(afternoon, WORLD) == "wat_back_for_tea"
+    closed = apply(afternoon, EndSlot(), WORLD)
+    assert way_open(afternoon) and not way_open(closed) and stands(closed, WORLD, AGAIN) == "left"
+    assert on_calendar(afternoon, WORLD, AGAIN)
 
 
 def test_trust_lost_since_day_150_loses_it_as_before() -> None:
