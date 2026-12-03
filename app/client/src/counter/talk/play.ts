@@ -9,7 +9,7 @@ export const DOWN_LINE = 'The shop is closed for now.';
 
 /** What the shop says when this client has sent the most commands a day allows: nothing was written, and play goes on
  * at midnight UTC, when the count starts again. No player at play's pace reaches it, so it names no time. */
-export const FULL_DAY_LINE = 'The shop has kept all it can for today. Your game is safe. Come back tomorrow.';
+export const FULL_DAY_LINE = "The shop can't take any more today. Your game is saved. Come back tomorrow.";
 
 export type Step =
   /** The counter changed: draw `counter`, reading `replies` before its own lines. `passed` is the days a wait or a chapter
