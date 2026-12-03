@@ -1236,9 +1236,10 @@ each visit that offers it), any ring it waits on lapsed left unrenewed, and the 
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
 stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
-route on file with the back room never opened. A route may renew each ring only on the last night it holds
-(`renews_late`), a real way to play: Spread thin's late route renews Mother Sedge's three rings on nights 45, 47 and 49,
-so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
+route on file with the back room never opened. A route may renew each ring only on the last night it holds and burn
+each forgetting only on its due night (`works_late`), a real way to play, since the screen offers both every night until
+then: Spread thin's late route with Lettice's forgetting renews Mother Sedge's rings on nights 42 and 46 and burns the
+forgetting on night 51, so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
 sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
 CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
 can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
@@ -1370,8 +1371,8 @@ them through the game's own rules once the patron arcs exist.
 ## A keeping slackens, then gives way
 
 A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until
-the day its paid year ends, the ring's own date, then slack for four days, its due day first; renewed in those days, it
-is due when its date next comes round, and left unrenewed it gives way as the fifth day begins. A ring hung by a visit
+the day its paid year ends, the ring's own date, then slack for four days, its due day first, unless the ring's content names its own `slack`; renewed in those days,
+it is due when its date next comes round, and left unrenewed it gives way as the day after its last begins. A ring hung by a visit
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
@@ -1382,14 +1383,22 @@ one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Moth
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
-ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
+ingredient for the renewal can always arrive in time. It is still a tuning number, set by play. Mother Sedge's three
+rings hang slack for one night each (`slack` in `rings.json`): they are renewed in one tap with nothing to make, so
+their one night needs no cart day. A stay-up is deliberately left as the way out of their crowded night: a night bought
+with the next morning's sleep, the counter slot slept through, stated before the player commits. Day 47 is played for
+that reason, with its ordinary morning, so the morning a stay-up on night 46 costs holds customers (design ruling on
+#166).
 
-The bible has Wat's second ask bring more keepings than the nights allow. Mother Sedge's rings, falling due two days
-apart, don't crowd the nights on their own; the squeeze is meant to come from the rest of that week's night work,
-Lettice's forgetting among it. The rings all hanging slack at once is not a goal, and staggered slack is fine.
-Whether nights 40 to 46 hold more night work than nights is a readout, never a threshold (design ruling, 2026-12-01):
-the simulator prints it (`docs/engineering.md`, "Simulator"), and placements move only once the design session has read
-the numbers.
+The bible has Wat's second ask bring more keepings than the nights allow: of Mother Sedge's three rings, one falls due
+in 2 days and the other two on the same night in 6 (owner, 2026-12-03). That is the ferryman's on day 42 and the
+almswoman's and the miller's girl's on day 46, each slack for one night, so day 46 holds two renewals and one night.
+The almswoman's is in the pair because hers is the ring kept for the wrong reason, and the bible has letting the wrong
+one lapse free "the night you need for the other two": the diagnosis is what settles the crowd, and a pair without her
+would leave the right answer no help (design ruling on #166). Every crowded night of a villager's rings is held to that
+by a content test (`app/tests/content_contract/test_crowded_rings.py`): the pair holds the ring whose release meets the
+real problem, and dropping any ring of the pair leaves the others finishable. How crowded a run of nights is stays a readout, never a threshold (design ruling,
+2026-12-01): the simulator prints it (`docs/engineering.md`, "Simulator").
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
