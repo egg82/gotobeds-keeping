@@ -187,7 +187,7 @@ the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixe
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending.
+ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day, and `about_ending(world, beat, ending)` whether a beat is one of them. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -233,7 +233,7 @@ from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_ca
                               sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
-from .endings.after import frozen, has_scenes, scene_step
+from .endings.after import about_ending, frozen, has_scenes, scene_step
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
@@ -268,7 +268,7 @@ __all__ = [
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
-    "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "frozen", "has_scenes", "scene_step",
+    "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "about_ending", "frozen", "has_scenes", "scene_step",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",

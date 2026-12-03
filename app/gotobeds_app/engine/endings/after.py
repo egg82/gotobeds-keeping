@@ -68,7 +68,8 @@ def _fixed_on(state: State, world: World) -> int | None:
     return walk_day(state) if state.ending.kind == "marsh" else None if endings is None else endings.day
 
 
-def _names(world: World, beat: str, ending_id: str) -> bool:
+def about_ending(world: World, beat: str, ending_id: str) -> bool:
+    """`beat`'s `when` is about ending `ending_id` (`names_ending`): one of that ending's own scenes."""
     when = when_of(world, beat)
     return when is not None and any(c.on_ending and names_ending(world.content, c, ending_id) for c in when.conditions)
 
@@ -103,4 +104,4 @@ def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str,
         fixed, fixing = _fixed_on(state, world), None if state.ending is None else state.ending.id
     if fixing is None or fixed is None or day <= fixed:
         return beats + _card(state, world, day, slot)
-    return tuple(b for b in beats if _names(world, b, fixing))
+    return tuple(b for b in beats if about_ending(world, b, fixing))
