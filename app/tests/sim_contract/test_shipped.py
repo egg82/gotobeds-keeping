@@ -25,10 +25,12 @@ MAY_FAIR_ENDS = 90
 GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
 """Day 22's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
 pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
+ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
+"""Day 40's winning answer that frees Mother Sedge's almswoman rather than letting her ring lapse: named for the same reason."""
 
 
-def _playing(seed: int, player: str, asked_by: str):
-    return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], GRAN_ASKED_BY[asked_by]))
+def _playing(seed: int, player: str, asked_by: str, *aims: tuple[str, str]):
+    return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], (*GRAN_ASKED_BY[asked_by], *aims)))
 
 
 def per_pr_day(lib: Library) -> int:
@@ -76,7 +78,7 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
-    told = _playing(3, "diligent", "bryony_asked")
+    told = _playing(3, "diligent", "bryony_asked", ALMSWOMAN_FREED)
     assert told.failures == ()
     assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
 

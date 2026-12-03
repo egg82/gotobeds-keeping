@@ -246,11 +246,15 @@ played morning brings ordinary customers after its story beats, each with a smal
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
   saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
   player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an
-  empty counter, would come after the hours had ruled out its make (design ruling on #433); later mornings have two, and three once the keeping (the second
-  working) is taught;
-  afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
-  working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,
-  never on a day number, since a player who turns Wat down learns the keeping later, or never (design ruling on #428).
+  empty counter, would come after the hours had ruled out its make (design ruling on #433). From day 4 to day 41 every
+  morning has three, keeping or not: with two, a player who never does the keeping, or first does it on night 42 as
+  most do, ran 9 to 10 hours, under the band (design ruling on #432). Later mornings have two, and three once the
+  keeping (the second working) is taught; afternoons have none. Those later days write both counts, `customers` and
+  `customers_taught`, and the pool names the working that switches between them (`"taught": "keeping"`): the rise keys
+  on the first keeping on `State.workings`, never on a day number, since a player who turns Wat down learns the keeping
+  later, or never (design ruling on #428). A day whose count is the same either way writes only `customers`. The early
+  threes bring repeats: in a run that first keeps on night 42, about one thaw customer in five has come before, as in
+  a run that keeps on night 10, under the quarter target below.
   A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a day: the check
   refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
   hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
