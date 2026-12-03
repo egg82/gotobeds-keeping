@@ -19,10 +19,16 @@ class ErrorBody(BaseModel):
     error: str
 
 
+RETRY_AFTER = {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
+                                "schema": {"type": "integer", "minimum": 1}}}
 RATE_LIMITED: dict[int | str, dict[str, Any]] = {
-    429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).",
-          "headers": {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
-                                      "schema": {"type": "integer", "minimum": 1}}}}}
+    429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).", "headers": RETRY_AFTER}}
+COMMANDS_LIMITED: dict[int | str, dict[str, Any]] = {
+    429: {"model": ErrorBody, "headers": RETRY_AFTER,
+          "description": "`too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands in the last COMMAND_WINDOW_S "
+                         "(accounts/interface.py); nothing was written."}}
+LIMIT_CODES = {"command": "too_many_commands"}
+"""The error code of each limit with its own; every other limit answers `rate_limited`."""
 
 
 class ApiError(Exception):
@@ -64,7 +70,7 @@ def install(app: FastAPI) -> None:
 
     @app.exception_handler(RateLimited)
     def rate_limited(request: Request, ex: RateLimited) -> JSONResponse:
-        return body(429, "rate_limited", {"Retry-After": str(ex.retry_after_s)})
+        return body(429, LIMIT_CODES.get(ex.scope, "rate_limited"), {"Retry-After": str(ex.retry_after_s)})
 
     @app.exception_handler(Unavailable)
     def unavailable(request: Request, ex: Unavailable) -> JSONResponse:

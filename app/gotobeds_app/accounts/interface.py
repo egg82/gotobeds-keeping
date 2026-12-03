@@ -7,7 +7,7 @@ Limits (the numbers are the constants below; limits.py has the mechanism). A cli
 passes: an IPv4 address is one client, an IPv6 address is its /64 (one household holds a whole /64, so a single
 address would be no limit), and an IPv4-mapped IPv6 address is that IPv4 address. A client is stored only as a keyed
 hash. Each limit counts tries of its own kind in the last WINDOW seconds, up to now: a try made exactly WINDOW
-seconds ago no longer counts. Clients do not share a count and the two kinds do not share one. A refused call counts
+seconds ago no longer counts. Clients do not share a count and no two kinds share one. A refused call counts
 nothing and changes nothing.
 
 - New accounts: `create` called with a client may make at most ACCOUNTS_PER_CLIENT accounts in any ACCOUNT_WINDOW_S;
@@ -18,6 +18,10 @@ nothing and changes nothing.
   is a guess at a code like any other, so it cannot be used to test codes for free.
 - New codes: an account may make at most CODES_PER_ACCOUNT in any CODE_WINDOW_S, counted under the account, not the
   client; the next is RateLimited("code_made"). A refused `code` leaves the account's live code working.
+- Commands: every `command` counts one try under its client, for one command the caller is about to append to a
+  save, whichever of the client's accounts and saves it is for. At most COMMANDS_PER_CLIENT in any COMMAND_WINDOW_S;
+  the next is RateLimited("command"), and the caller appends nothing. It bounds the command rows one client can store,
+  since nothing prunes a save (the number against measured play: docs/engineering.md, "Replay cost").
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
 and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
@@ -40,6 +44,9 @@ GUESS_WINDOW_S = 3600
 
 CODES_PER_ACCOUNT = 10
 CODE_WINDOW_S = 3600
+
+COMMANDS_PER_CLIENT = 5000
+COMMAND_WINDOW_S = 24 * 3600
 
 PRUNE_AFTER_S = 7 * 24 * 3600
 PRUNE_BATCH = 100
@@ -97,13 +104,14 @@ class AccountsUnavailable(AccountError):
 
 
 class RateLimited(AccountError):
-    """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account", "code_guess" or "code_made");
+    """A client is past a limit above; nothing was changed. `.scope` names the limit ("new_account", "code_guess",
+    "code_made" or "command");
     `.retry_after_s` is whole seconds, at least one, until the client's earliest try still counted leaves its window."""
 
     def __init__(self, scope: str, retry_after_s: int) -> None:
         super().__init__(scope)
         self.scope = scope
-        """Which limit: "new_account", "code_guess" or "code_made"."""
+        """Which limit: "new_account", "code_guess", "code_made" or "command"."""
         self.retry_after_s = retry_after_s
         """Whole seconds, at least one, until the client's earliest try still counted leaves its window: the least wait
         after which the same call would no longer be refused for this limit."""
@@ -140,6 +148,11 @@ class Accounts(Protocol):
         browser is already in is allowed and has `here == there`."""
         ...
 
+    def command(self, client: str) -> None:
+        """Counts one command `client` is about to append (see COMMANDS_PER_CLIENT), in its own transaction, so it stays
+        counted whatever the append then does. RateLimited("command"), counting nothing."""
+        ...
+
 
 class NullAccounts:
     """No database: who is asking cannot be told, and no account can be made or joined."""
@@ -157,4 +170,7 @@ class NullAccounts:
         raise AccountsUnavailable()
 
     def preview(self, token: str | None, code: str, client: str | None = None) -> JoinPreview:
+        raise AccountsUnavailable()
+
+    def command(self, client: str) -> None:
         raise AccountsUnavailable()

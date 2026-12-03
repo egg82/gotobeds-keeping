@@ -21,7 +21,7 @@ N = 3
 @pytest.fixture
 def shrunk(make_client: Maker, monkeypatch: pytest.MonkeyPatch) -> None:
     make_client(1)  # sets the database the browsers below reach
-    monkeypatch.setattr(limits, "COMMAND", limits.Limit("command", N, timedelta(days=1)), raising=False)
+    monkeypatch.setattr(limits, "COMMAND", limits.Limit("command", N, timedelta(days=1)))
 
 
 def toggle(browser: TestClient, save_id: int, after: int):
@@ -36,7 +36,6 @@ def played(browser: TestClient, times: int) -> int:
     return save_id
 
 
-@pytest.mark.xfail(strict=True, reason="no limit on commands yet (hunt wave 2, W2-S3)")
 def test_the_command_past_the_limit_is_a_429_too_many_commands_and_the_log_is_unchanged(shrunk: None):
     with at_address(A) as browser:
         save_id = played(browser, N)
@@ -47,7 +46,6 @@ def test_the_command_past_the_limit_is_a_429_too_many_commands_and_the_log_is_un
         assert after["commands"] == N and after == before
 
 
-@pytest.mark.xfail(strict=True, reason="no limit on commands yet (hunt wave 2, W2-S3)")
 def test_another_client_is_not_refused_and_the_count_spans_one_clients_saves(shrunk: None):
     with at_address(A) as first:
         played(first, N - 1)
@@ -57,7 +55,6 @@ def test_another_client_is_not_refused_and_the_count_spans_one_clients_saves(shr
         played(second, N)
 
 
-@pytest.mark.xfail(strict=True, reason="no limit on commands yet (hunt wave 2, W2-S3)")
 def test_a_refusal_is_logged_with_the_clients_tag_and_counts_never_its_address(
         shrunk: None, capsys: pytest.CaptureFixture[str], caplog: pytest.LogCaptureFixture):
     logs.setup({"LOG_LEVEL": "debug"})
@@ -69,5 +66,5 @@ def test_a_refusal_is_logged_with_the_clients_tag_and_counts_never_its_address(
     seen = out + "\n".join(f"{r.getMessage()} {getattr(r, 'fields', '')}" for r in caplog.records)
     refusals = [line for line in out.splitlines() if "event=limit.refused" in line and "kind=command" in line]
     assert refusals, out[-2000:]
-    assert all("client=" in line and f"count={N}" in line and f"limit={N}" in line for line in refusals)
+    assert all("who=" in line and f"count={N}" in line and f"limit={N}" in line for line in refusals)
     assert A not in seen and "198.51.100" not in seen

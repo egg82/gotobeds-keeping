@@ -285,6 +285,27 @@ figures, all measured 2026-12-03:
 
 Change the cap only by redoing this arithmetic, never by feel.
 
+The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account is the browser"), so without a limit
+on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
+process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
+`postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
+(`app/gotobeds_app/accounts/interface.py`), 5,000, in any day, counted under the same keyed hash as the account and
+code limits. Set against:
+
+- **Real play: 30 and 37.** The most commands any client sent in one UTC day in Loki's history, which holds lines from
+  2026-11-30: 30 on the busiest day across all clients, and 37 for the busiest single save in a day (measured
+  2026-12-03).
+- **The simulator's fastest whole game: 124.** The shortest log of seeds 1 to 300 of the random, diligent and obliging
+  players and of every policy variant, each played to the morning after the ending day with
+  `checked=False`: the random player, seed 228 (measured 2026-12-03). 5,000 is about 40 such games a day, and about
+  12 of the longest (403 by then).
+- **Storage: about 0.56 MiB a client a day.** A command row with its indexes is about 117 bytes, so a client held at
+  the limit every day would take about 25 years to fill an empty 5 GiB volume, and a hundred such clients about three
+  months. A client with many addresses is that many clients (an IPv6 /64 counts once); the rate makes filling the
+  volume slow and visible, not impossible.
+
+The limit moves with play: a change that makes a whole game take many more commands must check it against this again.
+
 ## Play time
 
 How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed

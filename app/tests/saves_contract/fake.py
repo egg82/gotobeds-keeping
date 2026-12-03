@@ -168,3 +168,6 @@ class FakeAccounts:
                     + sum(r.account == entry.account for r in self.s.saves.values()) > MAX_SAVES):
                 raise JoinRefused()
             return JoinPreview(here, entry.account)
+
+    def command(self, client: str) -> None:
+        """Counts nothing: the fake keeps no limits."""

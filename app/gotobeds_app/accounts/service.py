@@ -84,6 +84,10 @@ class PgAccounts:
         logs.info(log, "join.previewed", account=there, same=here == there)
         return JoinPreview(here=here, there=there)
 
+    def command(self, client: str) -> None:
+        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            limits.take(conn, limits.COMMAND, limits.client_key(self._rate_key, client), self._clock())
+
     def _counted_guess(self, code: str, client: str | None) -> str:
         """Counts the try (when there is a client), then the code as stored; BadCode for one that cannot be a code."""
         if client is not None:
