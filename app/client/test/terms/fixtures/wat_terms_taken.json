@@ -15,42 +15,42 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "wilf_cough_dry",
+   "beat": "hob_hands_festered",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "wilf",
-     "name": "Wilf Saberton",
-     "portrait": "wilf"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     }
    ],
    "lines": [
     {
-     "id": "wilf_cough_dry_ask",
+     "id": "hob_hands_festered_ask",
      "speaker": {
       "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "Mum says I've got ",
+       "text": "I caught my hand on a nail in the dairy door. I only want ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "a cold on my chest",
+       "text": "a bit of goose fat",
        "points_at": [
         {
          "kind": "condition",
-         "id": "chest_fever"
+         "id": "chapped"
         }
        ],
        "cue": null
       },
       {
-       "text": " and I'm to have elderberry syrup.",
+       "text": " on it.",
        "points_at": [],
        "cue": null
       }
@@ -60,41 +60,41 @@
      "light": null
     },
     {
-     "id": "wilf_cough_dry_signs",
+     "id": "hob_hands_festered_signs",
      "speaker": {
       "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "It's a dry cough. It doesn't rattle",
+       "text": "The skin's split",
        "points_at": [
         {
          "kind": "feature",
-         "id": "rattles"
+         "id": "split"
         }
        ],
        "cue": null
       },
       {
-       "text": " or anything. ",
+       "text": " where the nail went in, and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "I've got a fever",
+       "text": "it's gone hot and red",
        "points_at": [
         {
          "kind": "feature",
-         "id": "feverish"
+         "id": "hot"
         }
        ],
        "cue": null
       },
       {
-       "text": ", though. I'm hot all over.",
+       "text": " all round it.",
        "points_at": [],
        "cue": null
       }
@@ -104,16 +104,16 @@
      "light": null
     },
     {
-     "id": "wilf_cough_dry_news",
+     "id": "hob_hands_festered_news",
      "speaker": {
       "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "Josiah the carter says a man upriver has a pig that can count. I'm going to ask him to bring it on the cart.",
+       "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck.",
        "points_at": [],
        "cue": null
       }
@@ -123,11 +123,26 @@
      "light": null
     }
    ],
-   "case": "cough_dry",
+   "case": "hands_festered",
    "guided": false,
    "trade": null,
    "picks": null,
-   "pages": [],
+   "pages": [
+    {
+     "villager": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "trades": "He pays for his chest syrup in butter from his dairy.",
+     "history": [
+      "He keeps the dairy, and his paddock runs beside Wat Fenner's."
+     ],
+     "ebba": [
+      "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+     ]
+    }
+   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

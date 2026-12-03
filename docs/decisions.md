@@ -261,7 +261,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   family's three conditions are met in readings whose truth differs, so the same table asks a different answer of a
   different visitor, and the remedies are shelf preparations made up on the spot (a goose-fat rub, horehound syrup,
   coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, warmed ginger, peppermint water,
-  willow-bark tea, a mustard plaster, a witch-hazel compress): no line has a jar taken down. Each reading has two features, a size plan row and the solver's check, and is reached in a steered
+  willow-bark tea, a mustard plaster, a witch-hazel compress): no line has a jar taken down. **About a third of them
+  ask for the right remedy** (design session ruling on #437), spread so every family and every regular has one: if the
+  ask were always wrong, "never give what's asked" would be a rule the player could learn instead of reading the
+  features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
+  `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
+  Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
+  between a quarter and two fifths). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
   run like every case ("Every visit and case is reached").
 - **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
   and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season

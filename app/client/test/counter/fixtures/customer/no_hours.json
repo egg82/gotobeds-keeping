@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "nan_cough_chesty",
+  "beat": "hob_hands_chapped",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "nan",
-    "name": "Nan Teale",
-    "portrait": "nan"
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
    }
   ],
   "lines": [
    {
-    "id": "nan_cough_chesty_ask",
+    "id": "hob_hands_chapped_ask",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
-    "mood": "cross",
+    "mood": "worried",
     "spans": [
      {
-      "text": "I'll have ",
+      "text": "My hands are sore from the milking. Can you make me up a goose-fat rub for ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "coltsfoot",
+      "text": "chapped skin",
       "points_at": [
        {
         "kind": "condition",
-        "id": "dry_cough"
+        "id": "chapped"
        }
       ],
       "cue": null
      },
      {
-      "text": " for my chest, the way Ebba used to give it me.",
+      "text": "?",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_signs",
+    "id": "hob_hands_chapped_signs",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles",
+      "text": "The skin's split across the knuckles",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "split"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I can hear it myself. And ",
+      "text": ", mind, but ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "there's no fever",
+      "text": "it isn't hot or red",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "hot"
        }
       ],
       "cue": null
      },
      {
-      "text": ", before you ask. I'm not in my bed, am I?",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_news",
+    "id": "hob_hands_chapped_news",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Our Bryony has been out on the marsh since before it was light. I don't hold with it.",
+      "text": "Josiah the carter says the road upriver is all ruts again. He'll have the cart in a ditch one of these days.",
       "points_at": [],
       "cue": null
      }
@@ -126,23 +126,23 @@
     "light": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "hands_chapped",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "nan",
-     "name": "Nan Teale",
-     "portrait": "nan"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     },
-    "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
+    "trades": "He pays for his chest syrup in butter from his dairy.",
     "history": [
-     "She is Bryony's gran, and she is eighty-four."
+     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
     ],
     "ebba": [
-     "Nan Teale, chest linctus. She will tell you how to make it. Let her."
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
     ]
    }
   ],

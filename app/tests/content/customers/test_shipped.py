@@ -7,8 +7,8 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Wait, apply, counter, is_customer, new_game,
-                                 promises_kept, replay, slot_beats)
+from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Visit, Wait, apply, counter, is_customer,
+                                 new_game, promises_kept, replay, slot_beats)
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
 
@@ -93,3 +93,36 @@ def test_the_pool_draws_from_four_families_of_two_feature_readings_the_villagers
     by_case = {c: {WORLD.content.visit_by_id[x.visit].villager for x in POOL.pool if WORLD.content.visit_by_id[x.visit].case == c}
                for c in cases}
     assert any(len(v) > 1 for v in by_case.values()), "a reading comes from more than one villager"
+
+
+def _asks_right(visit: Visit) -> bool:
+    """The remedy `visit` asks for is the right one: no reply of it only meets the request."""
+    return all(r.meets != "request" for r in visit.on_outcome.values())
+
+
+def _spread(visits: list[Visit]) -> list[str]:
+    """What keeps "never give what's asked" from being a rule the player can learn: between a quarter and two fifths of
+    the visits ask for the right remedy, among them every family and every villager the visits come from."""
+    right = [v for v in visits if _asks_right(v)]
+    family = {v.id: tuple(f.id for f in LIB.cases[v.case or ""].features) for v in visits}
+    out = [] if 0.25 <= len(right) / len(visits) <= 0.40 else [f"{len(right)} of {len(visits)} ask right"]
+    out += [f"no family {f} asks right" for f in sorted(set(family.values()) - {family[v.id] for v in right})]
+    return out + [f"{w} never asks right" for w in sorted({v.villager for v in visits} - {v.villager for v in right})]
+
+
+def test_about_a_third_of_the_pool_asks_for_the_right_remedy_across_every_family_and_villager() -> None:
+    assert POOL is not None
+    visits = [WORLD.content.visit_by_id[c.visit] for c in POOL.pool]
+    assert _spread(visits) == []
+    assert _spread([v for v in visits if not _asks_right(v)])[0].startswith("0 of "), "a pool where none ask right is red"
+
+
+def test_an_ask_for_the_right_remedy_points_at_the_condition_that_remedy_treats() -> None:
+    assert POOL is not None
+    lines = {x.id: x for x in WORLD.content.lines}
+    for visit in (WORLD.content.visit_by_id[c.visit] for c in POOL.pool):
+        case = LIB.cases[visit.case or ""]
+        asked = next(p.id for s in lines[visit.request[0]].spans for p in s.points_at if p.kind == "condition")
+        meets = {o: r.meets for o, r in visit.on_outcome.items()}
+        named = [meets[case.remedy(r).outcome] for r in case.treats[asked]]
+        assert named == ["real_problem" if _asks_right(visit) else "request"], visit.id
