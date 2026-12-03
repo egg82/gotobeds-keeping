@@ -33,7 +33,8 @@ if (step.kind === 'moved') {
   assert.equal(step.counter.you.gender, 'she');
   assert.equal(needsName(step.counter), false, 'a named save is not asked again');
   assert.equal(step.counter.opening, null, 'a named save has no opening');
-  assert.deepEqual(step.counter.visit?.pages.map((p) => p.villager.id), ['bryony'], "the first visitor's page comes with her");
+  assert.deepEqual(step.counter.visit?.lines.slice(0, 2).map((l) => l.id), ['bryony_arrives', 'bryony_greets'],
+    'the first visitor arrives and greets you before she asks for anything');
 }
 assert.equal(namedResult.state.commands, 1, 'naming is the first command');
 

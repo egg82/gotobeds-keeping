@@ -1,6 +1,6 @@
 /* The account book's two hands, after the screen mock-up's grimoire (game-design/ui-v2, section 4): the shopkeeper's
    is upright ink, Ebba's is slanted and violet (--ebba, the mock-up's value). Palette and frames are counter.css's and
-   room/frames.css's; this file is shared by the opening's ledger and a villager's page beside them. */
+   room/frames.css's; this file is shared by the opening's ledger, the grimoire and the jar labels. */
 .counter-layer, .sheet-layer { --ebba: #4b3f5e; }
 /* Pixelify Sans has no italic, and base styles turn synthesis off: Ebba's hand is the one place a slant is drawn.
    Label text has a floor of 11px, the smallest size where every letter stays distinct (I/l/1, rn/m). */
@@ -8,9 +8,3 @@
 .jar-label { --fr: var(--f-paper); justify-self: start; max-width: 22em; padding: .3em .6em; margin: .3em 0 0; font-size: max(11px, 1em);
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated;
   box-shadow: var(--lift); }
-
-/* A villager's page in the talk slot: the slip's paper, with the book's entries in place of a line of speech. */
-.book-leaf { gap: .35em; overflow-y: auto; }
-.book-leaf p, .book-leaf .leaf-name { margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
-.book-leaf .leaf-name { font: 400 1.2em / 1.1 var(--pixel); color: var(--g1); }
-.book-leaf .entry { color: var(--g2); }

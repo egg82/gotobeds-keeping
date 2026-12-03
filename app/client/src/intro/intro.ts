@@ -69,8 +69,8 @@ export function stepOn(intros: IntroductionsView | null, targets: readonly strin
   return step !== null && targets.includes(step.points_at) ? step : null;
 }
 
-/** A quiet moment on screen: nobody at the counter, no account-book page open, and nothing on the slip but the slot's
- * closing line (or nothing at all), so no beat's person is there. A step is drawn, and lights its control, only then. */
-export function quietNow(counter: Counter | null, item: Item | undefined, pageOpen: boolean): boolean {
-  return counter !== null && counter.visit === null && !pageOpen && (item === undefined || item.line.id === counter.closing?.id);
+/** A quiet moment on screen: nobody at the counter, and nothing on the slip but the slot's closing line (or nothing at
+ * all), so no beat's person is there. A step is drawn, and lights its control, only then. */
+export function quietNow(counter: Counter | null, item: Item | undefined): boolean {
+  return counter !== null && counter.visit === null && (item === undefined || item.line.id === counter.closing?.id);
 }

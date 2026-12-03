@@ -17,15 +17,17 @@ def test_a_new_save_opens_on_bryonys_guided_diagnosis(make_client: Maker):
     assert counter["who"] == [BRYONY]
 
 
-def test_her_lines_come_in_order_with_the_yawn_in_the_shops_voice(make_client: Maker):
+def test_she_arrives_and_greets_you_before_her_lines_come_in_order_with_the_yawn_in_the_shops_voice(make_client: Maker):
     lines = start(make_client).state().json()["counter"]["lines"]
-    assert [line["id"] for line in lines] == ["bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"]
-    assert [line["speaker"]["kind"] for line in lines] == ["villager", "shop", "villager", "villager"]
-    assert [line["mood"] for line in lines] == ["sheepish", "neutral", "sheepish", "neutral"]
+    assert [line["id"] for line in lines] == [
+        "bryony_arrives", "bryony_greets", "bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"]
+    assert [line["speaker"]["kind"] for line in lines] == ["shop", "villager", "villager", "shop", "villager", "villager"]
+    assert [line["mood"] for line in lines] == ["neutral", "neutral", "sheepish", "neutral", "sheepish", "neutral"]
+    assert (lines[0]["backdrop"], lines[0]["figures"]) == (None, []), "an arrival plays like any talk line, with no picture"
 
 
 def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_client: Maker):
-    first, yawn, again, second = start(make_client).state().json()["counter"]["lines"]
+    _, _, first, yawn, again, second = start(make_client).state().json()["counter"]["lines"]
     assert [("".join(span["text"] for span in line["spans"])) for line in (first, yawn, again)] == [
         "Have you got something for Gran? She's getting...", "Bryony yawns behind her hand, halfway through the word.", "Sorry. She's getting tired."]
     pointing = {span["text"]: (span["points_at"], span["cue"]) for span in [*first["spans"], *yawn["spans"], *again["spans"]]}
@@ -61,9 +63,9 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
     assert (state["slot"], counter["beat"], counter["kind"], counter["case"], counter["guided"]) == (
         "night", "wilf_eels", "trade", None, None)
     assert counter["who"] == [WILF]
-    assert [line["id"] for line in counter["lines"]] == ["wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
-    assert {line["speaker"]["id"] for line in counter["lines"]} == {"wilf"}
-    assert counter["lines"][0]["spans"] == [{"text": "I've got you some eels. The pail's out on the step.", "points_at": [], "cue": None}]
+    assert [line["id"] for line in counter["lines"]] == ["wilf_arrives", "wilf_greets", "wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
+    assert [line["speaker"].get("id") for line in counter["lines"]] == [None, "wilf", "wilf", "wilf", "wilf"]
+    assert counter["lines"][2]["spans"] == [{"text": "I've got you some eels. The pail's out on the step.", "points_at": [], "cue": None}]
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
                                 "hours": engine.TRADE_HOURS, "takeable": True, "settles": False,

@@ -18,7 +18,7 @@ assert.notEqual(counter.introductions.step, null, 'a step is waiting, so the tes
 const replies = result.said.map((line) => ({ line, people: [] }));
 let cleared = 0;
 const hands = {
-  advance: () => undefined, send: () => undefined, openCase: () => undefined, closePage: () => undefined,
+  advance: () => undefined, send: () => undefined, openCase: () => undefined,
   openWait: () => undefined, endSlot: () => undefined, introduce: () => undefined, clearTalk: () => { cleared += 1; },
 } satisfies Hands;
 
@@ -29,7 +29,7 @@ function parts(withReplies: boolean) {
 }
 
 const exit = parts(true);
-assert.equal(quietNow(counter, exit.item, false), false, 'the exit line is on the slip');
+assert.equal(quietNow(counter, exit.item), false, 'the exit line is on the slip');
 assert.equal(asFake(exit.drawn.choices).querySelector('div.intro-step'), null, 'no step under the exit line');
 const goOn = asFake(exit.drawn.slip).all().find((e: FakeElement) => e.dataset['action'] === 'go_on');
 assert.ok(goOn !== undefined, 'Go on clears the slip');
@@ -37,5 +37,5 @@ goOn.click();
 assert.equal(cleared, 1);
 
 const after = parts(false);
-assert.ok(quietNow(counter, after.item, false));
+assert.ok(quietNow(counter, after.item));
 assert.notEqual(asFake(after.drawn.choices).querySelector('div.intro-step'), null, 'once the slip is clear, the step shows');

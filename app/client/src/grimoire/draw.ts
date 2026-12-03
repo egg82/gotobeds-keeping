@@ -96,7 +96,7 @@ function pageLeaf(doc: Document, page: PageLeaf): HTMLElement {
   box.dataset['page'] = page.id;
   if (page.tags !== null) box.append(el(doc, 'p', 'g-tags', el(doc, 'span', 'who', 'Tags '), page.tags));
   if (page.book !== null) {
-    box.append(el(doc, 'p', 'g-trades', page.book.trades), ...page.book.history.map((h) => el(doc, 'p', 'g-history', h)));
+    box.append(el(doc, 'p', 'g-trades', page.book.trades));
     box.append(...page.book.ebba.map((label) => el(doc, 'p', 'jar-label ebba', label)));
   }
   if (page.lines.length > 0) box.append(el(doc, 'ul', 'hyp', ...page.lines.map((l) => line(doc, l))));

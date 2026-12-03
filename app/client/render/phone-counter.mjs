@@ -115,7 +115,6 @@ async function stoveClear(browser, size, plant) {
   await page.goto('http://gb.test/');
   await page.click('[data-plate="door"]');
   await page.waitForSelector('.portrait .face img');
-  await page.getByText('Close the book').click();
   await page.waitForTimeout(300);
   if (plant) await page.addStyleTag({ content: plant });
   const got = await page.evaluate(() => {

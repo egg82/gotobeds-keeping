@@ -1,9 +1,8 @@
 """A villager is met once a visit with them began at the counter: a beat let go before it reached the counter (the rest
-of a slot's beats when the slot ends) leaves them unmet, so their account-book page shows when they do come."""
+of a slot's beats when the slot ends) leaves them unmet, so their arrival is read when they do come."""
 from dataclasses import replace
 
-from gotobeds_app.api.counter_views import pages_view
-from gotobeds_app.engine import EndSlot, Next, Slot, State, World, apply, content_from_data, counter, met, new_game
+from gotobeds_app.engine import EndSlot, Next, Slot, State, World, apply, arriving, content_from_data, counter, met, new_game
 from gotobeds_app.services import shipped
 
 from tests.visits_contract import build as b
@@ -28,11 +27,11 @@ def test_ending_the_slot_meets_only_the_beat_at_the_counter() -> None:
     assert people(after, w) == {"wilf"}
 
 
-def test_a_villager_let_go_on_their_first_visit_has_their_page_on_the_next() -> None:
+def test_a_villager_let_go_on_their_first_visit_arrives_on_the_next() -> None:
     w = shipped().world()
     afternoon = replace(new_game(1, w), day=10, slot=Slot.AFTERNOON, hours_left=4)
     after = apply(afternoon, EndSlot(), w)
-    assert counter(afternoon, w) == "bryony_jory_gossip" and [p.villager.id for p in pages_view(after, w.content, ("nan",))] == ["nan"]
+    assert counter(afternoon, w) == "bryony_jory_gossip" and arriving(after, w.content, ("nan",)) == ("nan_arrives", "nan_greets")
 
 
 def test_a_beat_the_player_lets_go_by_next_was_at_the_counter() -> None:

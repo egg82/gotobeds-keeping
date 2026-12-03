@@ -18,6 +18,9 @@ class Villager:
     portrait: str | None
     """A sprite id among the cut faces, or None when no owned face fits yet."""
     source: str
+    arrival: tuple[str, ...] = ()
+    """The line ids read before the first beat that brings them to the counter: they come in and greet the shopkeeper
+    (`standing/met.py`, `arriving`). Empty for the keeper."""
 
 
 @dataclass(frozen=True)

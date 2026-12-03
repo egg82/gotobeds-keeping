@@ -19,10 +19,13 @@ assert.ok(talk.items.length >= 2, 'Bryony has several lines to read one at a tim
 assert.equal(atEnd(talk, 0), false);
 assert.equal(atEnd(talk, talk.items.length - 1), true, 'choices come up on the last line');
 
-const first = talk.items[0] as Item;
+const byId = (id: string): Item => talk.items.find((i) => i.line.id === id) as Item;
+assert.deepEqual(talk.items.slice(0, 2).map((i) => i.line.id), ['bryony_arrives', 'bryony_greets'], 'she comes in and greets you first');
+assert.equal(cueOf((talk.items[0] as Item).line), 'door', 'the bell rings as she comes in');
+const first = byId('bryony_asks_for_gran');
 assert.equal(personOf(first)?.portrait, 'bryony');
 assert.equal(cueOf(first.line), null);
-const yawn = talk.items[1] as Item;
+const yawn = byId('bryony_yawns');
 assert.equal(yawn.line.speaker.kind, 'shop', 'the yawn is a beat in the shop voice');
 assert.equal(cueOf(yawn.line), 'yawn', 'the yawn beat carries the cue');
 assert.equal(personOf(yawn)?.portrait, 'bryony', 'a shop line keeps her portrait, so the cue plays on it');
@@ -31,7 +34,7 @@ assert.ok(linked.length === 1 && linked.every((s) => s.points_at.length > 0), 'l
 assert.deepEqual(first.line.spans.filter((s) => pointsOf(s) === null).every((s) => s.points_at.length === 0), true);
 assert.equal(pointsOf({ text: 'tired', points_at: [], cue: null }), null, 'the words alone link nothing');
 assert.equal(pointsOf({ text: 'x', points_at: [{ kind: 'feature', id: 'a' }, { kind: 'condition', id: 'b' }], cue: null }), 'feature:a condition:b');
-const second = talk.items[2] as Item;
+const second = byId('bryony_asks_again');
 assert.equal(cueOf(second.line), null);
 
 assert.equal(cueClass('yawn'), 'cue-yawn');

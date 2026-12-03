@@ -3,7 +3,7 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import { postCommand, type Outcome, type PageView, type StateView } from '../api';
+import { postCommand, type Outcome, type StateView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { CalendarSheet } from './sheet';
@@ -44,8 +44,6 @@ export class CounterState implements PageState {
   private message: string | null = null;
   /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
   private sending = false;
-  /** How many account-book pages the player has closed for the beat at the counter. */
-  private closed: { beat: string; count: number } | null = null;
 
   /** `home` makes the title, for the edge shelf's way back to it. */
   constructor(private readonly stack: StateStack, private readonly home: () => PageState) {}
@@ -75,27 +73,12 @@ export class CounterState implements PageState {
   }
 
   private reading(): Reading {
-    return { talk: this.talk(), index: this.index, message: this.message, page: this.page() };
+    return { talk: this.talk(), index: this.index, message: this.message };
   }
 
   private talk(): Talk {
     const shown = this.shown();
     return talkFor(shown?.visit ?? null, this.replies, shown?.closing ?? null);
-  }
-
-  /** The account-book page open beside the visitor: after any reply to the last command is read, until it is closed. */
-  private page(): PageView | null {
-    const visit = this.shown()?.visit ?? null;
-    if (visit === null || this.index < this.replies.length) return null;
-    const read = this.closed?.beat === visit.beat ? this.closed.count : 0;
-    return visit.pages[read] ?? null;
-  }
-
-  private closePage(): void {
-    const visit = this.shown()?.visit ?? null;
-    if (visit === null) return;
-    this.closed = { beat: visit.beat, count: (this.closed?.beat === visit.beat ? this.closed.count : 0) + 1 };
-    this.redrawVisitor();
   }
 
   private hands() {
@@ -115,7 +98,6 @@ export class CounterState implements PageState {
       endSlot: (control: HTMLElement) => this.endSlot(control),
       openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
       advance: () => this.advance(),
-      closePage: () => this.closePage(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, line: string | null, then: () => void) => this.introduce(intro, line, then),

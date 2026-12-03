@@ -25,8 +25,8 @@ const tap = (action) => ({ do: 'tap', action });
 const walk = { do: 'walk' };
 
 export const SCREENS = [
-  { name: 'first visit, the account book', state: 'counter/fixtures/bryony_state', steps: [] },
-  { name: 'first visit, mid-lines', state: 'counter/fixtures/bryony_state', steps: [tap('close_book'), tap('go_on')] },
+  { name: 'first visit, she comes in', state: 'counter/fixtures/bryony_state', steps: [] },
+  { name: 'first visit, mid-lines', state: 'counter/fixtures/bryony_state', steps: [tap('go_on'), tap('go_on')] },
   { name: 'first visit, guided decision', state: 'counter/fixtures/bryony_state', steps: [read] },
   { name: 'diagnosis decision', state: 'source/fixtures/bryony_at_counter', steps: [read] },
   { name: 'trade decision', state: 'counter/fixtures/josiah_day_two', steps: [read] },

@@ -34,22 +34,25 @@ assert.deepEqual(eel.lines.map((l) => [l.id, l.state, l.note]),
   [['eel_step', 'held', 'Wilf, Mon'], ['eel_why', 'open', 'open'], ['eel_salted', 'held', 'Tue']],
   'salting the eel writes its entry, dated, with nobody to name');
 const bryony = page(salted[1]!.pages.find((p) => p.id === 'bryony'));
-assert.ok(bryony.book !== null && bryony.book.history.length > 0, 'the account-book page is on her grimoire page');
+assert.ok(bryony.book !== null && bryony.book.trades.length > 0 && bryony.book.ebba.length > 0, 'the account-book page is on her grimoire page');
 assert.equal(bryony.art?.kind, 'faces');
 
 const wat = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'wat'));
 assert.deepEqual(wat.lines.map((l) => [l.id, l.state]),
-  [['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'], ['wat_kit_wants', 'held'], ['case_wat_kit_renewal', 'held']],
-  'the gap stays, answered below it, and the case is recorded last');
-assert.ok(wat.lines.slice(0, 3).every((l) => l.record === undefined), 'only a case record carries record lines');
+  [['wat_horses', 'held'], ['wat_age', 'held'], ['wat_sedge_kit', 'held'], ['wat_michaelmas', 'held'], ['wat_nonsense', 'answered'],
+    ['wat_kit_wants', 'held'], ['case_wat_kit_renewal', 'held']],
+  'what meeting him showed, then the gap, answered below it, and the case is recorded last');
+assert.ok(wat.lines.slice(0, 6).every((l) => l.record === undefined), 'only a case record carries record lines');
 const sent = (villager: string, id: string): string[] | undefined =>
   (watTold as GrimoireView).customers.find((p) => p.villager.id === villager)?.entries.find((e) => e.id === id)?.record?.lines;
 const watSent = sent('wat', 'case_wat_kit_renewal');
 assert.ok(watSent !== undefined && watSent.length === 4, 'found, what was done, how it went, the real trouble');
-assert.deepEqual(wat.lines[3]!.record, watSent, 'the record draws the lines the API sends, in order');
+assert.deepEqual(wat.lines[6]!.record, watSent, 'the record draws the lines the API sends, in order');
 const toms = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'bryony'));
-assert.deepEqual(toms.lines.map((l) => [l.id, l.record]), [['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]]);
-assert.equal(toms.lines[0]!.record?.length, 1, 'lapsed: one line, and nothing more');
+assert.deepEqual(toms.lines.map((l) => [l.id, l.record]),
+  [['bryony_tom_lady_day', undefined], ['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]],
+  'what her asking showed, then the case');
+assert.equal(toms.lines[1]!.record?.length, 1, 'lapsed: one line, and nothing more');
 
 // Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.
 const at = { section: 0, page: 0 };

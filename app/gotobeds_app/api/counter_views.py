@@ -30,13 +30,11 @@ class TradeView(BaseModel):
 
 
 class PageView(BaseModel):
-    """A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand."""
+    """A villager's page in the account book: what they trade, and Ebba's labels for them in her hand."""
 
     villager: PersonView
     trades: str
     """What they trade in kind."""
-    history: list[str]
-    """The shopkeeper's entries, in order."""
     ebba: list[str]
     """Ebba's labels for them, in her hand; may be empty."""
 
@@ -71,9 +69,9 @@ class CounterView(BaseModel):
     who: list[PersonView]
     """Who is there: the visit's villager, or a scene's cast."""
     lines: list[LineView]
-    """The lines to show now, in order: a diagnosis visit's opening then request, a trade's or ask's opening, a scene's
-    lines; while a visit's terms are asked, the lines that promised its work (the command that promised it said them
-    too)."""
+    """The lines to show now, in order: the arrival of each of `who` the save has not met at the counter before, then a
+    diagnosis visit's opening then request, a trade's or ask's opening, a scene's lines; while a visit's terms are asked,
+    the lines that promised its work (the command that promised it said them too)."""
     case: str | None
     """A diagnosis visit's case id, for `GET /api/cases/{case_id}`; None for any other beat."""
     guided: bool | None
@@ -82,9 +80,6 @@ class CounterView(BaseModel):
     """A trade visit's offer; None for any other beat."""
     picks: list[PickView] | None
     """An ask visit's picks, in order, each taken by a `choose` command; None for any other beat, and once one is taken."""
-    pages: list[PageView]
-    """The account-book pages to open beside the visitor before the visit begins: one for each of `who` the save has
-    not met at the counter before, in `who` order; empty once everyone here has been met."""
     guides_make: str | None
     """A scene's recipe id whose making the page guides while the scene is here and the recipe is in `recipes` (making's
     guided First); None for any other beat."""
@@ -158,13 +153,6 @@ class LedgerView(BaseModel):
     """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
 
 
-def pages_view(state: engine.State, content: engine.Content, who: tuple[str, ...]) -> list[PageView]:
-    met = engine.met(state, content)
-    pages = {p.villager: p for p in content.book.pages}
-    return [PageView(villager=person(content, v), trades=pages[v].trades, history=list(pages[v].history), ebba=list(pages[v].ebba))
-            for v in who if v not in met and v in pages]
-
-
 def _accepted(state: engine.State, command: engine.Command, world: engine.World) -> bool:
     try:
         engine.apply(state, command, world)
@@ -217,14 +205,15 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln, state) for ln in scene.lines], case=None, guided=None, trade=None,
+                           lines=[line_view(content, ln, state) for ln in (*engine.arriving(state, content, scene.cast), *scene.lines)],
+                           case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
-                           owing=_owing(state, world, beat, scene.cast), pages=pages_view(state, content, scene.cast),
+                           owing=_owing(state, world, beat, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
     guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
-    ids = (*visit.opening, *visit.request) if diagnosis else visit.opening
+    ids = (*engine.arriving(state, content, (visit.villager,)), *visit.opening, *(visit.request if diagnosis else ()))
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
@@ -239,7 +228,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        declinable=not guided and _accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
                        serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis else 0),
                        serve_refused=_serve_refused(state, world, hours),
-                       pages=pages_view(state, content, (visit.villager,)), blank_list=None,
+                       blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
 
 

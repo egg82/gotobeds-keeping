@@ -81,9 +81,11 @@ def _who(world: engine.World, learned: engine.Learned | None) -> PersonView | No
         teller = next((v.villager for v in world.content.visits for r in v.on_outcome.values() for t in r.terms
                        if t.id == learned.term), None)
         return None if teller is None else person(world.content, teller)
-    if not isinstance(learned, engine.When):
+    if isinstance(learned, engine.Met):
+        return person(world.content, learned.villager)
+    if not isinstance(learned, (engine.When, engine.Shown)):
         return None
-    if learned.trust is not None:
+    if isinstance(learned, engine.When) and learned.trust is not None:
         return person(world.content, learned.trust)
     visit = next((v for v in world.content.visits if v.id == learned.beat), None)
     if visit is not None:
@@ -119,8 +121,7 @@ def _ingredient(state: engine.State, world: engine.World, x: engine.Ingredient, 
 
 def _customer(state: engine.State, world: engine.World, villager: str, named: Named) -> CustomerPageView:
     page = next((p for p in world.content.book.pages if p.villager == villager), None)
-    book = None if page is None else PageView(villager=person(world.content, villager), trades=page.trades,
-                                              history=list(page.history), ebba=list(page.ebba))
+    book = None if page is None else PageView(villager=person(world.content, villager), trades=page.trades, ebba=list(page.ebba))
     return CustomerPageView(villager=person(world.content, villager), book=book,
                             entries=_entries(state, world, ("villager", villager), named))
 

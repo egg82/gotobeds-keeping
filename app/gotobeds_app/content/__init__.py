@@ -108,7 +108,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `.finishes` unless the entry is on a way's page with a `learned` on a beat, trust, the hold or asking, and
   `duplicate_finish` there for a second finishing entry on the same page; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
   there for one that is kept or that no recipe takes; for a `learned` on `recipe`, `unknown_id` at `.learned.recipe`
-  for no recipe (it cannot hold at the start: nothing has been made yet); for a `learned` on a beat, trust or the hold, the `when` checks above as
+  for no recipe (it cannot hold at the start: nothing has been made yet); `unknown_id` at `.learned.met` for no villager
+  and at `.learned.shown` for no visit or scene; for a `learned` on a beat, trust or the hold, the `when` checks above as
   for a scene, each condition of a list at `.learned[j]` (`unknown_id` at `.learned.beat` for no beat), and, for a lone
   condition, `holds_at_start` at `.learned.is[j]` for `unmet`, `never` asked, or
   the band trust or the hold starts in (its reading's first band), since that entry would be on the page from the start; `unknown_id` at `.closes` for no
@@ -209,6 +210,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      forgetting's outcome.
   13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
      in the cast and no `when`, and only such a visit names one.
+  14. Arrivals (`arrivals/checks.py`): `unknown_id` and `arrival_unvoiced`, as it says; an arrival's
+     lines count as heard, said in the shop's voice or the villager's own.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

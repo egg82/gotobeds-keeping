@@ -10,11 +10,11 @@ import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 const none = () => undefined;
 const actions = {
   openCalendar: none, openWindow: none, openShelves: none, openGrimoire: none, openMortar: none, openSupplies: none,
-  endSlot: none, toTitle: none, openBackRoom: none, advance: none, send: none, openCase: none, closePage: none,
+  endSlot: none, toTitle: none, openBackRoom: none, advance: none, send: none, openCase: none,
   openWait: none, introduce: none, clearTalk: none,
 } satisfies Actions;
 
-const room = asFake(drawCounter(asDoc(new FakeDocument()), null, { talk: talkFor(null, []), index: 0, message: null, page: null }, actions));
+const room = asFake(drawCounter(asDoc(new FakeDocument()), null, { talk: talkFor(null, []), index: 0, message: null }, actions));
 const bar = room.all().filter((e: FakeElement) => e.tag === 'button' && e.dataset['action'] !== undefined && e.parent?.className.includes('shelf'));
 assert.ok(bar.length > 0, 'the bar was drawn');
 const live = bar.filter((b) => b.attrs['aria-disabled'] !== 'true').map((b) => b.dataset['action']);
