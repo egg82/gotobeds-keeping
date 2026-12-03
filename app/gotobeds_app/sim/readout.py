@@ -11,6 +11,7 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  slot_beats)
 
 from .story.nights import Nights
+from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
@@ -151,6 +152,8 @@ class Readout:
     releasing, calling back or forgetting a reply owes once promised (`branches/reached.py`)."""
     nights: Nights = field(default_factory=Nights)
     """Night work against open nights over each named window of days (`story/nights.py`)."""
+    slept: SleptMornings = field(default_factory=SleptMornings)
+    """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -186,6 +189,7 @@ class Readout:
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
         self.nights.record(before, command)
+        self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
         self.minutes += MINUTES[kind]
         self.diagnoses += isinstance(command, Serve)

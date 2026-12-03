@@ -222,6 +222,10 @@ forgetting, or a ring on the wall from its due day until it gives way. Each take
 a stay-up's extra hours are not counted as a night. A new window is a row in the data file, with no code. A readout,
 never a failure (`app/gotobeds_app/sim/story/nights.py`).
 
+Beside it each run prints one `sim.slept_mornings` line: how many mornings its stay-ups and night releasings slept
+through, how many of those fall on a day with no played-day entry in the content, and each of those as `night:day`. A
+readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
+
 ## Replay cost
 
 Every request rebuilds the save's state by replay, from the snapshot its last command or last replaying read left
