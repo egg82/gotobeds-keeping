@@ -7,7 +7,7 @@ import { said, shown } from '../figures';
 import { play } from '../../src/counter/talk/play';
 import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
 import { SHOP_LINES, shopLine } from '../../src/counter/time/passed';
-import { lapseText, loadOptions, passText, passingText } from '../../src/counter/time/waits';
+import { lapseText, loadDetail, loadOptions, passText, passingText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
 import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
@@ -79,7 +79,17 @@ const options = await loadOptions(7, fetcher);
 assert.deepEqual(asked, ['/api/saves/7/waitable']);
 assert.deepEqual(options.map((o) => [o.id, o.label]), [['carter', 'The carter']], 'on day one only the carter can be waited for; refused waits are not offered');
 const later = await loadOptions(7, async () => json(waitableThirtyFive));
-assert.ok(later.some((o) => o.preview.due.length > 0), 'a wait that lets a commission lapse is offered with it');
+assert.ok(later.length > 0 && later.every((o) => o.arrives.day > 0), 'each offered wait names the day it lands on');
+const waitableBodies = JSON.stringify([waitableOne, waitableThirtyFive]);
+assert.ok(!waitableBodies.includes('"days"') && !waitableBodies.includes('"preview"'), 'the list carries no preview: the days come with the row opened');
+
+// The opened row asks for its own preview, by target, and a preview that cannot be had opens nothing.
+const carter = options[0]!;
+const askedFor: string[] = [];
+const detail = await loadDetail(7, carter, async (input) => { askedFor.push(String(input)); return json(previewCarter); });
+assert.deepEqual(askedFor, ['/api/saves/7/wait-preview?target=carter']);
+assert.deepEqual(detail?.preview, previewCarter);
+assert.equal(await loadDetail(7, carter, async () => json({ error: 'played_day_between' }, 422)), null);
 const unreachable: typeof fetch = async () => { throw new TypeError('offline'); };
 assert.deepEqual(await loadOptions(7, unreachable), [], 'a list that cannot be had offers nothing');
 assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailable' }, 503)), []);

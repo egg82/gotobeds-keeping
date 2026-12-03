@@ -43,6 +43,8 @@ def test_a_ring_parses_with_its_due_date_and_the_visit_that_hangs_it() -> None:
     (("rings", 0, "due"), "9-29", "rings[0].due", "bad_value"),
     (("rings", 0, "extra"), 1, "rings[0].extra", "unknown_field"),
     (("rings", 0, "source"), "guess", "rings[0].source", "bad_value"),
+    (("rings", 0, "slack"), 0, "rings[0].slack", "bad_value"),
+    (("rings", 0, "slack"), True, "rings[0].slack", "bad_type"),
     (("visits", 0, "hangs"), [], "visits[0].hangs", "bad_value"),
     (("visits", 0, "on_outcome", "o_tonic", "hands_over"), "balm", "visits[0].on_outcome.o_tonic", "conflicting_fields"),
 ])
@@ -51,6 +53,12 @@ def test_malformed_ring_data_is_refused_at_its_path(path: tuple[Any, ...], value
     with pytest.raises(ContentFormatError) as e:
         content(d)
     assert (e.value.where, e.value.reason) == (where, reason)
+
+
+def test_a_ring_names_its_own_slack_or_takes_the_shared_days() -> None:
+    d = with_ring()
+    d["rings"].append(ring(id="rg2", slack=1))
+    assert [(r.id, r.slack) for r in content(d).rings] == [("rg", None), ("rg2", 1)]
 
 
 def test_a_duplicate_ring_id_is_refused() -> None:
@@ -97,6 +105,8 @@ def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
     ({}, ("threading",), []),
     ({"unhung": True}, (), [("rings[0].due", "dated_unhung")]),
     ({"unhung": True}, ("due",), []),
+    ({"calling_back": True, "slack": 1}, ("due", "threading"), [("rings[0].slack", "calling_back_slack")]),
+    ({"slack": 1}, (), []),
     ({"unhung": True}, ("due", "threading"), [("rings[0].threading", "missing_threading")]),
 ])
 def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, Any], drop: tuple[str, ...],

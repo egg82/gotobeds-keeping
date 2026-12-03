@@ -103,7 +103,7 @@ def _when(o: Any, where: str) -> When | None:
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
 
 
-_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate")
+_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned")
 
 
 def _condition(data: Any, here: str) -> When:
@@ -133,6 +133,8 @@ def _condition(data: Any, here: str) -> When:
         return When(None, states, ring=on)
     if named[0] == "fate":
         return When(None, states, fate=on)
+    if named[0] == "returned":
+        return When(None, states, returned=on)
     return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
 
 
@@ -145,7 +147,7 @@ def when_from_data(data: Any, here: str) -> When:
         return _condition(data, here)
     first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
     return When(first.beat, first.states, first.trust, first.hold, first.asked, first.terms, tuple(rest), first.ending,
-                first.door, first.fiction, first.way, first.ring, first.heavier, first.fate)
+                first.door, first.fiction, first.way, first.ring, first.heavier, first.fate, first.returned)
 
 
 def _leaves(data: Any, where: str) -> Mapping[str, str]:

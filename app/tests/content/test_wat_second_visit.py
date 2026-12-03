@@ -43,13 +43,13 @@ def served(outcome: str) -> engine.State:
     return engine.apply(wat_at_counter(), engine.Serve(VISIT, condition, outcome), WORLD)
 
 
-def test_wat_brings_three_rings_on_day_forty_that_give_way_on_days_46_to_50():
+def test_wat_brings_three_rings_on_day_forty_one_due_in_two_days_and_two_on_one_night_in_six():
     [day] = [d.day for d in LIB.content.days.played if VISIT in d.beats[engine.Slot.MORNING]]
     assert (day, visit().hangs, visit().due_in_days) == (40, RINGS, 3)
     rings = {r.id: r for r in LIB.content.rings}
     falls_due = [WORLD.calendar.next_on(day, *(rings[r].due or (0, 0))) for r in RINGS]
-    assert falls_due == [42, 44, 46]
-    assert [d + engine.SLACK_DAYS for d in falls_due] == [46, 48, 50]
+    assert falls_due == [42, 46, 46]
+    assert [engine.holds_through(WORLD, engine.Hung(r, d)) for r, d in zip(RINGS, falls_due)] == [42, 46, 46]
 
 
 def test_the_chart_reads_to_the_almswoman_and_both_verbs_answer_it():
@@ -75,11 +75,11 @@ def test_letting_the_almswomans_ring_go_hangs_all_three_and_earns_the_most_trust
     after = served("alms_lapse")
     assert dict(after.results)[VISIT] == "alms_lapse"
     assert engine.trust(after, "wat") == engine.trust(wat_at_counter(), "wat") + 2
-    assert [(h.ring, h.due) for h in after.wall if h.ring in RINGS] == [(r, d) for r, d in zip(RINGS, (42, 44, 46))]
+    assert [(h.ring, h.due) for h in after.wall if h.ring in RINGS] == [(r, d) for r, d in zip(RINGS, (42, 46, 46))]
 
 
-def test_left_unrenewed_her_ring_gives_way_as_day_48_begins():
-    state = until(served("alms_lapse"), lambda s: s.day == 47 and s.slot is engine.Slot.NIGHT)
+def test_left_unrenewed_her_ring_gives_way_as_day_47_begins():
+    state = until(served("alms_lapse"), lambda s: s.day == 46 and s.slot is engine.Slot.NIGHT)
     assert on_wall(state, "sedge_alms")
     after = engine.apply(state, engine.EndSlot(), WORLD)
     assert not on_wall(after, "sedge_alms") and ("sedge_alms", "lapsed") in after.released
@@ -97,6 +97,6 @@ def test_releasing_her_takes_the_night_and_the_next_morning_and_ends_her_keeping
 
 
 def test_a_releasing_promised_and_not_done_breaks_wats_trust():
-    state = until(served("alms_release"), lambda s: s.day == 44)
+    state = until(served("alms_release"), lambda s: s.day >= 44)
     assert dict(state.results)[VISIT] == "none"
     assert engine.trust(state, "wat") == engine.trust(wat_at_counter(), "wat") - 1

@@ -21,7 +21,7 @@ from gotobeds_app.engine import (
 )
 
 from ..branches.placed import placed_days
-from ..branches.routes import early
+from ..branches.routes import on_its_last_night
 from ..branches.shop import BACK_ROOM
 from ..branches.steer import Aim, once_per_state, steered
 from ..players import Player
@@ -110,8 +110,9 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         if _stays(state, world, candidate.stays, last):
             return StayUp()
         command = player(state, library, world, rng)
-        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed \
-            or candidate.late and early(state, command)
-        return EndSlot() if refused else command
+        refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed
+        if refused:
+            return EndSlot()
+        return on_its_last_night(state, world, command) if candidate.late else command
 
     return once_per_state(chooser)

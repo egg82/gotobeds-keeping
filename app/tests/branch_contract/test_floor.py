@@ -179,13 +179,24 @@ def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_r
     assert "A promised remedy is set aside, and collected" in squeeze
 
 
-def test_a_route_that_renews_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
+def test_a_route_that_works_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
     from gotobeds_app.sim.branches.routes import route_player
     from gotobeds_app.sim.run import play
     lib = shipped()
     late = next(r for r in load_routes(lib.world()) if r.late)
     on_time = replace(late, late=False)
-    renewals = [[d for d, kind in play(lib, 1, "late", 50, using=route_player(r), checked=False).state.workings
+    renewals = [[d for d, kind in play(lib, 1, "late", 246, using=route_player(r), checked=False).state.workings
                  if kind == "keeping" and d > 40] for r in (on_time, late)]
-    assert renewals == [[42, 44, 46], [45, 47, 49]]
+    assert renewals == [[42, 46, 240], [42, 46, 243]], "Mother Sedge's rings hold one night; Kit's holds four"
     assert missing(late, "wat_kit_renewal", "diagnosis").late
+
+
+def test_a_route_that_works_late_burns_a_forgetting_on_its_due_night_and_still_renews_a_ring_due_before_it():
+    from gotobeds_app.sim.branches.routes import route_player
+    from gotobeds_app.sim.run import play
+    lib = shipped()
+    late = next(r for r in load_routes(lib.world()) if r.late and ("lettice_forget", "lettice_forget_owed") in r.aims)
+    nights = [[(d, kind) for d, kind in play(lib, 1, "late", 53, using=route_player(r), checked=False).state.workings
+               if d > 40] for r in (replace(late, late=False), late)]
+    assert nights == [[(41, "forgetting"), (42, "keeping"), (46, "keeping")],
+                      [(42, "keeping"), (46, "keeping"), (51, "forgetting")]]

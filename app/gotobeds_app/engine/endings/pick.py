@@ -102,10 +102,18 @@ def ending(state: State, world: World) -> Reached | None:
     return Reached(chosen.id, chosen.kind, colouring, door)
 
 
+def _return_waiting(state: State, world: World) -> bool:
+    """A return scene queued on `State.next_up` still has its remedy set aside, so it plays before anything is fixed."""
+    returning = world.content.returning
+    return any(b in returning and any(o.visit == returning[b] and o.set_aside for o in state.ledger) for b in state.next_up)
+
+
 def fix(state: State, world: World) -> State:
     """`state` with the ending fixed on `State.ending` the first time one is reached, so nothing done after the ending
-    day changes what was shown; unchanged otherwise. Run after every command (`play.py`)."""
-    if state.ending is not None:
+    day changes what was shown; unchanged otherwise, and while a return queued for the morning it is reached on has yet
+    to play (its hand-over writes the save, so the ending is picked from the save after it). Run after every command
+    (`play.py`)."""
+    if state.ending is not None or _return_waiting(state, world):
         return state
     reached = ending(state, world)
     return state if reached is None else replace(state, ending=reached)

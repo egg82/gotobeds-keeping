@@ -46,13 +46,13 @@ class WaitPreview:
     """The line ids for what rides along on played days and goes unseen as `days` pass (`marsh/figure.py`: `passed`)."""
 
 
-def due_on(state: State, first: int, last: int) -> tuple[Due, ...]:
+def due_on(state: State, world: World, first: int, last: int) -> tuple[Due, ...]:
     """The open commissions with nothing set aside whose `due` is on days `first` to `last`, and the rings whose last day is, by day; within a
     day commissions in ledger order, then rings in wall order. None once an ending is fixed (`endings/after.py`)."""
     if frozen(state):
         return ()
     owed = [Due(o.due, "commission", o.visit) for o in state.ledger if not o.set_aside]
-    rings = [Due(through, "ring", h.ring) for h in state.wall if (through := holds_through(h)) is not None]
+    rings = [Due(through, "ring", h.ring) for h in state.wall if (through := holds_through(world, h)) is not None]
     return tuple(d for d in sorted(owed + rings, key=lambda d: (d.day, d.kind != "commission")) if first <= d.day <= last)
 
 
@@ -82,4 +82,4 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),
-                       due_on(gone, state.day, arrival - 1), passed(state, world, range(state.day + 1, arrival)))
+                       due_on(gone, world, state.day, arrival - 1), passed(state, world, range(state.day + 1, arrival)))

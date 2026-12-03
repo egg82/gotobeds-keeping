@@ -5,7 +5,7 @@ terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the 
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
@@ -30,7 +30,13 @@ def holds(state: State, world: World, when: When | None) -> bool:
                for c in when.conditions)
 
 
+RETURNED_STATES = ("shown", "none")
+"""Where a `when` on `returned` stands: a return scene was shown this day (`State.returned`), or none was."""
+
+
 def _at(state: State, world: World, c: When) -> str:
+    if c.returned is not None:
+        return "shown" if state.returned is not None and state.returned[0] == state.day else "none"
     if c.ending is not None:
         return ending_state(state, world, c.ending)
     if c.door is not None:

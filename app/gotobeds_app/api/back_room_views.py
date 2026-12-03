@@ -152,7 +152,7 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingV
     ring = next(r for r in world.content.rings if r.id == h.ring)
     sticks = engine.sticks_next(state, world, 1)
     renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
-    through, due = (None, None) if engine.frozen(state) else (engine.holds_through(h), h.due)
+    through, due = (None, None) if engine.frozen(state) else (engine.holds_through(world, h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     due=None if due is None else day_view(engine.day_facts(state, world, due)), is_due=due is not None and engine.is_due(state, h),
                     holds_through=None if through is None else day_view(engine.day_facts(state, world, through)), renewal=renewal)

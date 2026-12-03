@@ -124,7 +124,7 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterS
     skip = chapter_skip(world, state.day, open_at_dawn, gone.wall, stop_day(gone))
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in lapsing)
-    lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, arrives))
+    lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, world, arrives))
     return dawn(enter(gone, world, arrives, slot), world), lapses, skip
 
 

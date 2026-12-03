@@ -12,6 +12,7 @@ from fastapi.routing import APIRoute
 from starlette.types import Message
 
 from ..errors import ErrorBody
+from .declared import can_fail_validation
 
 MAX_BODY = 16 * 1024
 WRITES = {"POST", "PUT", "PATCH", "DELETE"}
@@ -48,13 +49,18 @@ async def within(request: Request, limit: int) -> Request | Response:
 
 
 class CappedRoute(APIRoute):
-    """A route whose body is refused with 413 once it passes `limit` bytes; its write methods document the 413."""
+    """A route whose body is refused with 413 once it passes `limit` bytes; its write methods document the 413, and a
+    route that can fail validation documents the 422 (declared.py)."""
 
     limit = MAX_BODY
 
     def __init__(self, path: str, endpoint: Callable[..., Any], **kwargs: Any) -> None:
+        declared: dict[int | str, dict[str, Any]] = kwargs.get("responses") or {}
         if WRITES & {m.upper() for m in kwargs.get("methods") or ()}:
-            kwargs["responses"] = {413: {"model": ErrorBody}, **(kwargs.get("responses") or {})}
+            declared = {413: {"model": ErrorBody}, **declared}
+        if can_fail_validation(path, endpoint):
+            declared = {422: {"model": ErrorBody}, **declared}
+        kwargs["responses"] = declared
         super().__init__(path, endpoint, **kwargs)
 
     def get_route_handler(self) -> Handler:
