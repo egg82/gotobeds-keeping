@@ -11,7 +11,9 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
+from psycopg.errors import ForeignKeyViolation
 from sqlalchemy import Engine
+from sqlalchemy.exc import IntegrityError
 
 from .. import logs
 from ..clock import Clock
@@ -32,7 +34,7 @@ class Held:
 class Achievements(Protocol):
     def record(self, account_id: int, ids: Sequence[str]) -> list[str]:
         """Keeps each of `ids` on the account, earned now unless it already held it; the ids new to it, in `ids` order.
-        AccountsUnavailable."""
+        An account a join has deleted keeps nothing: logged, and none are new. AccountsUnavailable."""
         ...
 
     def earned(self, account_id: int) -> dict[str, Held]:
@@ -69,8 +71,14 @@ class PgAchievements:
     def record(self, account_id: int, ids: Sequence[str]) -> list[str]:
         if not ids:
             return []
-        with failover.translating(_unavailable), unit.write_one(self._engine) as conn:
-            added = set(rows.record(conn, account_id, ids, self._clock()))
+        try:
+            with failover.translating(_unavailable), unit.write_one(self._engine) as conn:
+                added = set(rows.record(conn, account_id, ids, self._clock()))
+        except IntegrityError as ex:
+            if not isinstance(ex.orig, ForeignKeyViolation):
+                raise
+            logs.warning(log, "achievements.not_kept", account=account_id, reason="account_gone")
+            return []
         if added:
             logs.info(log, "achievements.earned", account=account_id, added=len(added))
         return [i for i in ids if i in added]

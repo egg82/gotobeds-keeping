@@ -72,7 +72,7 @@ def number_unnumbered(conn: Connection, account_id: int) -> None:
     """Numbers, oldest first, the account's saves that have none; hold the account's row first."""
     ids = conn.execute(select(saves.c.id).where(saves.c.account_id == account_id, saves.c.number.is_(None))
                        .order_by(saves.c.created_at, saves.c.id)).scalars().all()
-    renumber(conn, [int(i) for i in ids], account_id)
+    number_into(conn, [int(i) for i in ids], account_id)
 
 
 def ids_of_account(conn: Connection, account_id: int) -> list[int]:
@@ -82,10 +82,12 @@ def ids_of_account(conn: Connection, account_id: int) -> list[int]:
     return [int(i) for i in found.scalars()]
 
 
-def renumber(conn: Connection, save_ids: list[int], account_id: int) -> None:
-    """Gives each save, in order, the next number of the account it now belongs to; hold that account's row first."""
+def number_into(conn: Connection, save_ids: list[int], account_id: int) -> None:
+    """Each save, in order, becomes the account's with the account's next number, so no save is ever without one; hold
+    that account's row first."""
     for save_id in save_ids:
-        conn.execute(update(saves).where(saves.c.id == save_id).values(number=account_rows.take_number(conn, account_id)))
+        conn.execute(update(saves).where(saves.c.id == save_id)
+                     .values(account_id=account_id, number=account_rows.take_number(conn, account_id)))
 
 
 def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
