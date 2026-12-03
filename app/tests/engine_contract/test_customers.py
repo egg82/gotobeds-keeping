@@ -86,6 +86,15 @@ def test_a_villagers_problem_never_comes_again_before_their_bag_for_the_season_h
     assert Counter(WHO[v] for v in cold).keys() == set(PROBLEMS), "every villager the cold pool holds comes"
 
 
+@pytest.mark.xfail(strict=True, reason="a villager whose bag is spent is still drawn, so cy (one problem, as Nan has) comes again (#457)")
+@pytest.mark.parametrize("seed", range(12))
+def test_a_villager_whose_bag_is_spent_is_out_of_the_draw_until_the_season_turns(seed: int) -> None:
+    for days in ([d for d in DAYS if d < 182], [d for d in DAYS if d >= 182]):
+        came = [v for d in days for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
+        assert came and len(came) == len(set(came)), "no villager-and-problem pair twice in a season"
+        assert sum(WHO[v] == "cy" for v in came) == 1, "cy has one problem, so comes once"
+
+
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:
     items = ("x", "y", "z", "w")
     state, drawn = State(seed=9, day=1, slot=Slot.MORNING, hours_left=4, turn=0), list[str]()
