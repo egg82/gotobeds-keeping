@@ -1,6 +1,6 @@
 {
   "played": [
-    {"day": 1, "morning": ["bryony_gran_tired", "sleep_tea_label"], "afternoon": [], "night": ["wilf_eels", "salt_jar_empty"], "customers": {"morning": 1}, "source": "design"},
+    {"day": 1, "morning": ["bryony_gran_tired", "sleep_tea_label"], "afternoon": [], "night": ["wilf_eels", "salt_jar_empty"], "customers": {"morning": 1}, "customers_ask": "wrong", "source": "design"},
     {"day": 2, "morning": ["josiah_cart"], "afternoon": [], "night": ["wilf_eel_dare"], "customers": {"morning": 1}, "customers_taught": {"morning": 3}, "source": "design"},
     {"day": 4, "morning": ["bryony_slept", "gran_spurns_tonic", "gran_spills_cordial", "bryony_still_waiting", "bryony_tom_cough"], "afternoon": [], "night": [], "customers": {"morning": 2}, "customers_taught": {"morning": 3}, "source": "design"},
     {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "customers": {"morning": 2}, "customers_taught": {"morning": 3}, "source": "design"},

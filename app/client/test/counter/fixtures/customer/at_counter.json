@@ -18,90 +18,42 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "amos_ache_rheumatism",
+  "beat": "ivy_hands_chilblains",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "amos",
-    "name": "Amos Rook",
-    "portrait": "amos"
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
    }
   ],
   "lines": [
    {
-    "id": "amos_arrives",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Amos Rook, the sexton, ",
-      "points_at": [],
-      "cue": null
-     },
-     {
-      "text": "comes across from the church",
-      "points_at": [],
-      "cue": "door"
-     },
-     {
-      "text": " with chalk on his fingers. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": "front",
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "amos_greets",
+    "id": "ivy_hands_chilblains_ask",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "I'll be quick. The bell rope's fraying again, and nobody else will climb the tower to see to it.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "amos_ache_rheumatism_ask",
-    "speaker": {
-     "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "I believe I've ",
+      "text": "My fingers are bad again with the cold. Could you make me up ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "sprained my knee",
+      "text": "a goose-fat rub",
       "points_at": [
        {
         "kind": "condition",
-        "id": "sprain"
+        "id": "chapped"
        }
       ],
       "cue": null
      },
      {
-      "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
+      "text": "?",
       "points_at": [],
       "cue": null
      }
@@ -111,41 +63,41 @@
     "light": null
    },
    {
-    "id": "amos_ache_rheumatism_signs",
+    "id": "ivy_hands_chilblains_signs",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It has swollen round the joint",
+      "text": "They're hot and red",
       "points_at": [
        {
         "kind": "feature",
-        "id": "swollen"
+        "id": "hot"
        }
       ],
       "cue": null
      },
      {
-      "text": ", and ",
+      "text": " and they itch something terrible, but ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it's always worse when the weather is damp",
+      "text": "the skin hasn't split",
       "points_at": [
        {
         "kind": "feature",
-        "id": "damp"
+        "id": "split"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I can tell when rain is coming a day ahead.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -155,16 +107,16 @@
     "light": null
    },
    {
-    "id": "amos_ache_rheumatism_news",
+    "id": "ivy_hands_chilblains_news",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
+      "text": "The duck-shooters were out on the mere before it was light. I heard the guns from my bed.",
       "points_at": [],
       "cue": null
      }
@@ -174,10 +126,24 @@
     "light": null
    }
   ],
-  "case": "ache_rheumatism",
+  "case": "hands_chilblains",
   "guided": false,
   "trade": null,
   "picks": null,
+  "pages": [
+   {
+    "villager": {
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
+    },
+    "trades": "She pays in eggs from her hens.",
+    "history": [
+     "She lost her husband last year, at the end of a long illness."
+    ],
+    "ebba": []
+   }
+  ],
   "guides_make": null,
   "terms": null,
   "sealed_until": null,

@@ -133,6 +133,8 @@ class Readout:
     """Of `minutes`, those spent on ordinary customers: each one served or let go (`MINUTES`)."""
     came: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the ordinary customers each slot reached brought, in the order they came (`engine/counter/customers.py`)."""
+    came_on: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
+    """The same customers by the day they came."""
     slots: set[tuple[int, str]] = field(default_factory=set[tuple[int, str]])
     """The slots reached, so each one's customers are counted once."""
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
@@ -147,6 +149,7 @@ class Readout:
             here = [b for b in slot_beats(state, world, state.day, state.slot) if is_customer(world, b)]
             if here:
                 self.came.setdefault(world.calendar.facts(state.day).season or "-", []).extend(here)
+                self.came_on.setdefault(state.day, []).extend(here)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)

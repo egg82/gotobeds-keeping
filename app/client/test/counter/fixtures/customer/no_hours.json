@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "hob_cough_chesty",
+  "beat": "hob_ache_rheumatism",
   "kind": "diagnosis",
   "who": [
    {
@@ -29,55 +29,7 @@
   ],
   "lines": [
    {
-    "id": "hob_arrives",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Hob Dunnage, the dairyman, ",
-      "points_at": [],
-      "cue": null
-     },
-     {
-      "text": "stamps the yard off his boots",
-      "points_at": [],
-      "cue": "door"
-     },
-     {
-      "text": " on your mat as he comes in.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": "front",
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "hob_greets",
-    "speaker": {
-     "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
-    },
-    "mood": "glad",
-    "spans": [
-     {
-      "text": "The cows are in a mood today, the whole herd of them. I've come in here for a bit of peace.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "hob_cough_chesty_ask",
+    "id": "hob_ache_rheumatism_ask",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -91,17 +43,17 @@
       "cue": null
      },
      {
-      "text": "a cold going to my chest",
+      "text": "sprained my knee",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chest_fever"
+        "id": "sprain"
        }
       ],
       "cue": null
      },
      {
-      "text": ". Ebba used to give me elderberry syrup for it.",
+      "text": " getting the cows in. Could you make me up a cold compress for it?",
       "points_at": [],
       "cue": null
      }
@@ -111,7 +63,7 @@
     "light": null
    },
    {
-    "id": "hob_cough_chesty_signs",
+    "id": "hob_ache_rheumatism_signs",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -120,32 +72,32 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles in my chest",
+      "text": "It's swollen up round the joint",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": " of a morning, but ",
+      "text": ", mind, and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "there's no fever with it",
+      "text": "it's always worse in wet weather",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I've been out with the cows the same as ever.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -155,7 +107,7 @@
     "light": null
    },
    {
-    "id": "hob_cough_chesty_news",
+    "id": "hob_ache_rheumatism_news",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -164,7 +116,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Wat Fenner, the horse-dealer next door, has been at me again to buy a pony off him. I've told him I've cows enough to feed.",
+      "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
       "points_at": [],
       "cue": null
      }
@@ -174,10 +126,26 @@
     "light": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "ache_rheumatism",
   "guided": false,
   "trade": null,
   "picks": null,
+  "pages": [
+   {
+    "villager": {
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
+    },
+    "trades": "He pays for his chest syrup in butter from his dairy.",
+    "history": [
+     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
+    ],
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
+   }
+  ],
   "guides_make": null,
   "terms": null,
   "sealed_until": null,

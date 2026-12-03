@@ -112,3 +112,15 @@ def test_a_pool_visit_with_no_missed_exit_is_refused() -> None:
     d = pooled()
     del d["visits"][-1]["leaves"]
     assert listing(d) == [("customers.pool[0].visit", "no_missed_exit", ())]
+
+
+def test_a_day_asking_for_customers_who_ask_wrong_needs_one_in_its_season_s_pool() -> None:
+    d = pooled()
+    d["days"]["played"][1]["customers_ask"] = "wrong"
+    assert listing(d) == [] and content(d).days.played[1].customers_ask == "wrong"
+    d["visits"][-1]["on_outcome"]["o_tonic"]["meets"] = "neither"  # Bo now asks for the right remedy
+    assert listing(d) == [("days.played[1].customers_ask", "no_asked_wrong", ())]
+    d = put(pooled(), ("days", "played", 1, "customers_ask"), "right")
+    with pytest.raises(ContentFormatError) as raised:
+        content(d)
+    assert (raised.value.where, raised.value.reason) == ("days.played[1].customers_ask", "bad_value")
