@@ -6,7 +6,7 @@ import { drawChoices, drawWork, goOnSpec, offer, type Send } from './choices';
 import { el } from '../dom';
 import { drawSlip } from './slip';
 import type { LineView } from '../../api';
-import { drawBackdrop, fitBackdrop } from '../backdrop';
+import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
 import { dayText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
@@ -74,7 +74,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const choices = counter === null ? el(doc, 'div', 'choices')
     : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
       : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase);
-  if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce));
+  if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce, step.points_at !== 'go_on_slot'));
   return {
     scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
@@ -103,6 +103,7 @@ export function refresh(room: HTMLElement, parts: Parts): void {
   const focused = room.contains(room.ownerDocument.activeElement);
   const shown = room.querySelector<HTMLElement>('.scene-pane');
   if (shown?.dataset['key'] !== parts.scene.dataset['key']) {
+    takeOver(parts.scene, shown);
     shown?.replaceWith(parts.scene);
     fitBackdrop(parts.scene);
   }

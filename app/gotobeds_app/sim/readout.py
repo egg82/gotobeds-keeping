@@ -135,6 +135,10 @@ class Readout:
     """Per season, the ordinary customers each slot reached brought, in the order they came (`engine/counter/customers.py`)."""
     came_on: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
     """The same customers by the day they came."""
+    written: dict[str, int] = field(default_factory=dict[str, int])
+    """Per season, the ordinary customers the slots reached write down (the played days' `customers`)."""
+    short: dict[str, int] = field(default_factory=dict[str, int])
+    """Per season, the slots reached that brought fewer ordinary customers than they write down."""
     slots: set[tuple[int, str]] = field(default_factory=set[tuple[int, str]])
     """The slots reached, so each one's customers are counted once."""
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
@@ -147,8 +151,14 @@ class Readout:
         if (state.day, state.slot.value) not in self.slots:
             self.slots.add((state.day, state.slot.value))
             here = [b for b in slot_beats(state, world, state.day, state.slot) if is_customer(world, b)]
+            season = world.calendar.facts(state.day).season or "-"
+            played = world.content.played_by_day.get(state.day)
+            want = 0 if played is None else played.customers.get(state.slot, 0)
+            if want:
+                self.written[season] = self.written.get(season, 0) + want
+                self.short[season] = self.short.get(season, 0) + (len(here) < want)
             if here:
-                self.came.setdefault(world.calendar.facts(state.day).season or "-", []).extend(here)
+                self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:

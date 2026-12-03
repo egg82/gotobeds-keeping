@@ -110,6 +110,8 @@ def print_reach(measured: Measured, world: World) -> None:
     if hours is not None:
         logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],
                   most=hours[2], customers=reach.customer_hours(), band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
+    for row in reach.customers():
+        logs.info(LOG, "sim.customers_season", policy=policy.name, aim=measured.aim or "-", **row)
     for failure in measured.failures:
         print_failure(failure)
 

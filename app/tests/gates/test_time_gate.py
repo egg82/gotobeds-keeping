@@ -1,6 +1,9 @@
 """The per-test time gate (tests/time_gate.py) fails a test that is over the ceiling on both of its runs, counting setup
 and teardown, and passes one that is under it or over it only once. Run in a nested pytest with a tiny ceiling so the
 proof costs a fraction of a second."""
+import re
+from pathlib import Path
+
 import pytest
 
 INNER = """
@@ -38,8 +41,9 @@ def test_zz_each_slow_one_ran_twice_and_the_fast_one_once():
 
 
 def test_a_test_over_the_ceiling_twice_fails_and_one_over_it_once_passes(
-        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch):
+        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     monkeypatch.setenv("TEST_CEILING_S", "0.08")
+    monkeypatch.setenv("RETIME_LOG", str(tmp_path / "retimes.log"))  # never the outer run's file: the nightly counts that
     pytester.makepyfile(test_inner=INNER)
     result = pytester.runpytest("-p", "tests.time_gate", "-p", "no:cacheprovider")
     result.assert_outcomes(passed=5, errors=2)  # a teardown failure reports beside the passed call
@@ -47,3 +51,19 @@ def test_a_test_over_the_ceiling_twice_fails_and_one_over_it_once_passes(
     result.stdout.fnmatch_lines(["*test_slow_in_teardown took * on two runs, over the 0.08s per-test ceiling*"])
     result.stdout.no_fnmatch_line("*test_fast took*")
     result.stdout.no_fnmatch_line("*test_slow_once took*")
+
+
+def test_a_retime_is_logged_once_with_both_timings_and_a_fast_test_logs_nothing(
+        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    log = tmp_path / "retimes.log"
+    monkeypatch.setenv("TEST_CEILING_S", "0.08")
+    monkeypatch.setenv("RETIME_LOG", str(log))
+    pytester.makepyfile(test_inner=INNER)
+    pytester.runpytest("-p", "tests.time_gate", "-p", "no:cacheprovider")
+    lines = log.read_text().splitlines()
+    once = [line for line in lines if "test_slow_once" in line]
+    assert len(once) == 1 and len(lines) == 3  # once, call and teardown; the fast test and the checker log none
+    fields = dict(re.findall(r"(\w+)=(\S+)", once[0]))
+    assert fields["event"] == "test.retimed" and fields["passed"] == "true" and fields["ceiling_s"] == "0.08"
+    assert float(fields["first_s"]) > 0.08 and float(fields["second_s"]) < 0.08
+    assert [dict(re.findall(r"(\w+)=(\S+)", line))["passed"] for line in lines if "test_slow_call" in line] == ["false"]
