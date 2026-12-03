@@ -6,13 +6,14 @@ import json
 import re
 import typing
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
 from gotobeds_app.db.saves import TimedCommand
 from gotobeds_app.trace.__main__ import follow, settings
+from gotobeds_app.trace import loki
 from gotobeds_app.trace.loki import PageLine, lines_of, parse, query_for
 from gotobeds_app.trace.timeline import line, merge
 
@@ -91,3 +92,26 @@ def test_follow_prints_the_whole_timeline_then_only_what_is_new(monkeypatch: pyt
     printed: list[str] = []
     follow(read, lambda _start: current[0][1], printed.append, polls=2)
     assert printed == [line(e) for e in merge(COMMANDS[:1], EVENTS[:half])] + [line(e) for e in merge(COMMANDS[1:], EVENTS[half:])]
+
+
+def serve(monkeypatch: pytest.MonkeyPatch, lines: list[tuple[int, str]], limit: int) -> None:
+    """Loki's query_range over `lines`: start inclusive, end exclusive, forward, at most `limit` lines a page."""
+    def get(base: str, params: dict[str, str]) -> object:
+        lo, hi = int(params["start"]), int(params["end"])
+        page = [(str(ns), raw) for ns, raw in lines if lo <= ns < hi][:int(params["limit"])]
+        return {"data": {"result": [{"values": page}]}}
+    monkeypatch.setattr(loki, "_get", get)
+    monkeypatch.setattr(loki, "LIMIT", limit)
+
+
+def fetch_all(lines: list[tuple[int, str]]) -> list[PageLine]:
+    at = [datetime.fromtimestamp(ns / 1e9, timezone.utc) for ns, _ in lines]
+    return loki.fetch(["http://loki"], SESSION["save"], at[0] - timedelta(seconds=1), at[-1] + timedelta(seconds=1))
+
+
+@pytest.mark.xfail(strict=True, reason="W2-C6: paging resumes past the last line's ns and drops the line tied with it")
+def test_a_full_page_ending_inside_a_tie_loses_no_line(monkeypatch: pytest.MonkeyPatch):
+    lines = lines_of(SESSION["loki"])
+    tied = next(i for i, (a, b) in enumerate(zip(lines, lines[1:])) if a[0] == b[0])
+    serve(monkeypatch, lines, tied + 1)
+    assert sorted(p.raw for p in fetch_all(lines)) == sorted(raw for _, raw in lines)
