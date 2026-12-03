@@ -11,6 +11,7 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  slot_beats)
 
 from .story.nights import Nights
+from .story.pacing import Pacing
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
@@ -154,6 +155,8 @@ class Readout:
     """Night work against open nights over each named window of days (`story/nights.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
+    pacing: Pacing = field(default_factory=Pacing)
+    """The estimated minutes by season and kind of command (`story/pacing.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -197,6 +200,7 @@ class Readout:
         self.customers += served
         let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
         self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
+        self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, MINUTES[kind])
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)

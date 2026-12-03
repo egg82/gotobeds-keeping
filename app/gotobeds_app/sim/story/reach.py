@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import World
 
 from ..run import Run
+from .pacing import Pacing
 
 LIGHT = "light"
 
@@ -23,6 +24,9 @@ class Reach:
     customer_minutes: list[float] = field(default_factory=list[float])
     """Of those, each run's minutes on the front room's ordinary customers."""
 
+    pacing: list[Pacing] = field(default_factory=list[Pacing])
+    """Each run's minutes by season and kind of command, for the pacing readout."""
+
     seasons: dict[str, list[tuple[int, int, int, int, int, int, int]]] = field(
         default_factory=dict[str, list[tuple[int, int, int, int, int, int, int]]])
     """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats, villagers who
@@ -35,6 +39,7 @@ class Reach:
                 (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats,
                  len(run.readout.rounds.came.get(season, ())), run.readout.rounds.spread.get(season, 0), run.readout.rounds.spread_clear.get(season, 0)))
         self.minutes.append(run.readout.minutes)
+        self.pacing.append(run.readout.pacing)
         self.customer_minutes.append(run.readout.customer_minutes)
         reached = run.state.ending
         if reached is not None:
@@ -60,6 +65,22 @@ class Reach:
     def customer_hours(self) -> float | None:
         """The mean estimated hours a run spends on ordinary customers, or None with no runs."""
         return round(sum(self.customer_minutes) / len(self.customer_minutes) / 60, 1) if self.customer_minutes else None
+
+    def pacing_rows(self) -> list[dict[str, str | float]]:
+        """Per (season, kind) over the runs: the mean hours and mean commands a run, then per season a `total` row summing
+        its kinds. A run that never reached the pair counts as none. A readout, never a failure."""
+        keys = sorted({k for p in self.pacing for k in p.commands})
+        n = len(self.pacing)
+        out: list[dict[str, str | float]] = []
+        for season, kind in keys:
+            out.append({"season": season, "kind": kind,
+                        "hours": round(sum(p.minutes.get((season, kind), 0.0) for p in self.pacing) / n / 60, 2),
+                        "commands": round(sum(p.commands[season, kind] for p in self.pacing) / n, 1)})
+        for season in sorted({s for s, _ in keys}):
+            rows = [r for r in out if r["season"] == season]
+            out.append({"season": season, "kind": "total", "hours": round(sum(float(r["hours"]) for r in rows), 2),
+                        "commands": round(sum(float(r["commands"]) for r in rows), 1)})
+        return out
 
     def customers(self) -> list[dict[str, str | int | float]]:
         """Per season, the ordinary customers over the runs, as `sim.customers_season` fields: runs, drawn and written

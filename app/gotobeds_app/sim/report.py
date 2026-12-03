@@ -112,6 +112,8 @@ def print_reach(measured: Measured, world: World) -> None:
                   most=hours[2], customers=reach.customer_hours(), band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
     for row in reach.customers():
         logs.info(LOG, "sim.customers_season", policy=policy.name, aim=measured.aim or "-", **row)
+    for row in reach.pacing_rows():
+        logs.info(LOG, "sim.hours_kind", policy=policy.name, aim=measured.aim or "-", **row)
     for failure in measured.failures:
         print_failure(failure)
 
