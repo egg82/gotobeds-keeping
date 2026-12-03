@@ -2,7 +2,9 @@
 // figures stand at, and its light. The counter is the room itself, so a counter line draws only its light over it, or
 // nothing; a window line is the window sheet's causeway view; a step line is that causeway from the back door, its step in
 // the foreground; a front line is the shop seen from outside, as the front page draws it, its door standing open. The light
-// sets the view's hour (room/hour.ts) in place of the slot's, and a lamp stands on the sill. Each pane fades in once.
+// sets the view's hour (room/hour.ts) in place of the slot's, and a lamp stands on the sill. A pane fades in once over
+// the room; one that takes over from a picture outside (window, step, front) shows at once, so the room never shows
+// through between two pictures outside it.
 import './backdrop.css';
 import type { LineView } from '../api';
 import { sprite } from './art';
@@ -16,6 +18,13 @@ import { laneFor } from '../front/geometry';
 import { drawLane } from '../front/lane';
 
 export type Picture = Pick<LineView, 'backdrop' | 'figures' | 'light'>;
+
+const OUTSIDE: readonly string[] = ['window', 'step', 'front'];
+
+/** Marks `next` to show without fading in when the pane it takes over from, `shown`, is a picture outside the room. */
+export function takeOver(next: HTMLElement | null, shown: HTMLElement | null | undefined): void {
+  if (next !== null && OUTSIDE.includes(shown?.dataset['backdrop'] ?? '')) next.classList.add('scene-held');
+}
 
 /** The pane for `line`'s picture, carrying `cls` beside its own classes; null when the line names none. */
 export function drawBackdrop(doc: Document, counter: Counter, line: Picture | null, cls: string): HTMLElement | null {
