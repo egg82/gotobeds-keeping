@@ -15,7 +15,7 @@ from .errors import ErrorBody
 from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
 from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
-from .replay import ReplayRoute
+from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
 from .save_views import replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
