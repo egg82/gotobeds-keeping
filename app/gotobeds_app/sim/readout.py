@@ -10,76 +10,57 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
+from .story.measured import MEASURED
 from .story.nights import Nights
 from .story.pacing import Pacing
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
-# Minutes of player time per command, by the kind `beat_kind` gives it: the kinds, and the unit, that
-# tools/play_minutes.py measures. A price is the mean gap before the command in real play, from the API's `save.command`
-# log lines (`seconds_since`, gaps over 900 s dropped as time away, as the tool drops them), 2026-11-30 to 2026-12-03, a
-# handful of saves. A kind with fewer than 5 such commands is None, unpriced; a Next has no kind of its own in that line,
-# so scene, let_go and closes_terms are unpriced. The readout never charges an unpriced kind as 0 (`Readout.unpriced`).
-# One measured price covers both kinds the readout splits (a serve at a customer's counter and at a story visit).
+# Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
+# that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
+# placeholder until real play measures it: what the readout charged before it priced by command (a kind it never
+# charged is 0).
+MINUTES_SERVE = 6.0
+"""A diagnosis served: reading the table, pencilling, committing."""
+MINUTES_MAKE = 0.0
+MINUTES_HAND_OVER = 6.0
+MINUTES_SET_ASIDE = 0.0
+MINUTES_KEEPING = 6.0
+"""A ring threaded at night."""
+MINUTES_RELEASING = 6.0
+"""A keeping released at night."""
+MINUTES_CALLING_BACK = 6.0
+"""A bottle sealed at night."""
+MINUTES_FORGETTING = 6.0
+"""A bundle burnt at night."""
+MINUTES_RENEW = 0.0
+MINUTES_WAIT = 0.0
+MINUTES_SCENE = 2.0
+"""A scene seen at the counter."""
+MINUTES_LET_GO = 1.0
+"""A visit let go: its opening, read."""
+MINUTES_CLOSES_TERMS = 0.0
+"""A served visit let go while its terms are asked, taking none."""
+MINUTES_TRADE = 2.0
+MINUTES_DECLINE = 6.0
+MINUTES_CHOOSE = 0.0
+MINUTES_TERMS = 0.0
+MINUTES_SOURCE = 0.0
+MINUTES_END_SLOT = 0.0
+MINUTES_WAIT_FOR = 0.0
+MINUTES_STAY_UP = 0.0
+MINUTES_FIND_CLUE = 0.0
+MINUTES_NAME = 0.0
+MINUTES_INTRODUCE = 0.0
 
-MINUTES_SERVE = 1.66
-"""Measured: mean 1.66 min over n=21 commands."""
-
-MINUTES_MAKE = 0.94
-"""Measured: mean 0.94 min over n=5 commands."""
-
-MINUTES_HAND_OVER: float | None = None
-
-MINUTES_SET_ASIDE: float | None = None
-
-MINUTES_KEEPING: float | None = None
-
-MINUTES_RELEASING: float | None = None
-
-MINUTES_CALLING_BACK: float | None = None
-
-MINUTES_FORGETTING: float | None = None
-
-MINUTES_RENEW: float | None = None
-
-MINUTES_WAIT = 1.75
-"""Measured: mean 1.75 min over n=6 commands."""
-
-MINUTES_SCENE: float | None = None
-
-MINUTES_LET_GO: float | None = None
-
-MINUTES_CLOSES_TERMS: float | None = None
-
-MINUTES_TRADE: float | None = None
-
-MINUTES_DECLINE: float | None = None
-
-MINUTES_CHOOSE: float | None = None
-
-MINUTES_TERMS: float | None = None
-
-MINUTES_SOURCE: float | None = None
-
-MINUTES_END_SLOT = 0.6
-"""Measured: mean 0.6 min over n=15 commands."""
-
-MINUTES_WAIT_FOR: float | None = None
-
-MINUTES_STAY_UP: float | None = None
-
-MINUTES_FIND_CLUE: float | None = None
-
-MINUTES_NAME: float | None = None
-
-MINUTES_INTRODUCE = 0.33
-"""Measured: mean 0.33 min over n=10 commands."""
-
-MINUTES: dict[str, float | None] = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING, "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING, "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO, "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE, "choose": MINUTES_CHOOSE, "terms": MINUTES_TERMS, "source": MINUTES_SOURCE, "end_slot": MINUTES_END_SLOT, "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE, "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
-"""Each kind's price in minutes, None when unpriced, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
-
-MEASURED_N = {"serve": 21, "make": 5, "wait": 6, "end_slot": 15, "introduce": 10}
-"""The commands each priced kind's mean was taken over; a kind in MINUTES with no entry here is unpriced."""
+MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING,
+           "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING,
+           "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO,
+           "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE,
+           "choose": MINUTES_CHOOSE, "terms": MINUTES_TERMS, "source": MINUTES_SOURCE, "end_slot": MINUTES_END_SLOT,
+           "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE,
+           "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
+"""Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
 
 KINDS: dict[type[Command], str] = {
     Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
@@ -143,10 +124,12 @@ class Readout:
     assessor_level: int = 0
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
-    """Estimated minutes of player time: every command applied that has a price (`MINUTES`); partial while `unpriced`
-    is not empty."""
-    unpriced: Counter[str] = field(default_factory=Counter[str])
-    """The commands applied whose kind has no price, by kind: their time is in no total, never counted as 0."""
+    """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`, the model)."""
+    measured_minutes: float = 0.0
+    """The same commands priced by what real play measured (`measured.py`): only kinds it covers, so partial while
+    `unmeasured` is not empty. Never blended with `minutes`."""
+    unmeasured: Counter[str] = field(default_factory=Counter[str])
+    """The commands applied whose kind real play has not measured, by kind: their time is in no `measured_minutes`."""
     closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the vignettes done front-room slots closed on, in the order said."""
     martinmas_post: int | None = None
@@ -179,7 +162,7 @@ class Readout:
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
     pacing: Pacing = field(default_factory=Pacing)
-    """The estimated minutes by season and kind of command (`story/pacing.py`)."""
+    """The minutes by season and kind of command, model and measured (`story/pacing.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -217,16 +200,17 @@ class Readout:
         self.nights.record(before, command)
         self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
-        price = MINUTES[kind]
-        self.minutes += price or 0.0
-        if price is None:
-            self.unpriced[kind] += 1
+        self.minutes += MINUTES[kind]
+        real = MEASURED.get(kind)
+        self.measured_minutes += real.median if real else 0.0
+        if real is None:
+            self.unmeasured[kind] += 1
         self.diagnoses += isinstance(command, Serve)
         served = isinstance(command, Serve) and is_customer(world, command.visit)
         self.customers += served
         let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
-        self.customer_minutes += (price or 0.0) if served or let_go else 0.0
-        self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, price)
+        self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
+        self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, MINUTES[kind], real)
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)

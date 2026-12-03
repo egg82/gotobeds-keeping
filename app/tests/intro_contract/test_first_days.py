@@ -47,9 +47,9 @@ def test_every_step_of_the_first_days_arrives_none_at_a_visit_and_none_costs_tim
                and by_id[a.introduced[-1][0]].when not in AT_NEED), "and only where no step came before it"
 
 
-def test_the_readout_prices_an_introduction_by_its_measured_minutes():
+def test_the_readout_prices_an_introduction_at_nothing():
     before, command, after = next(s for s in _walk("introduced_diligent") if isinstance(s[1], Introduce))
-    assert beat_kind(command, before, after) == "introduce" and MINUTES["introduce"] is not None
+    assert MINUTES[beat_kind(command, before, after)] == 0
 
 
 def test_making_the_salt_eels_for_their_want_uses_the_mortar_for_both_its_steps():

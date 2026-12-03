@@ -124,9 +124,7 @@ def test_the_suggestion_is_each_kinds_mean_beside_the_constant_pricing_it_and_th
     serve = [g for m in measured for g in m.seconds.get("serve", [])]
     assert rows["serve"].commands == len(serve)
     assert rows["serve"].minutes == round(sum(serve) / len(serve) / 60, 2)
-    assert rows["serve"].current == ("MINUTES_SERVE", readout.MINUTES_SERVE) and rows["make"].current == ("MINUTES_MAKE", readout.MINUTES_MAKE)
-    assert rows["scene"].current == ("MINUTES_SCENE", None), "a kind with no measured price is listed as unpriced"
-    assert " unpriced" in next(line for line in pm.report(measured) if line.startswith("scene"))
+    assert rows["serve"].current == ("MINUTES_SERVE", 6.0) and rows["make"].current == ("MINUTES_MAKE", 0.0)
     assert all(r.current is not None for r in rows.values())  # every kind the tool measured, the readout prices
     doubled = {r.kind: r.commands for r in pm.suggest([*measured, replace(measured[0], save_id=9)])}
     assert doubled["end_slot"] == rows["end_slot"].commands + len(measured[0].seconds["end_slot"])
