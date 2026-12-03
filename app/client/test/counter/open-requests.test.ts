@@ -11,10 +11,7 @@ const recording: typeof fetch = async (input, init) => {
   return routes(input, init);
 };
 
-// xfail (strict): the wanted count is one request; today the saves list is fetched too, so this must throw.
-await assert.rejects(async () => {
-  chooseSave(2);
-  const loaded = await loadCounter(recording);
-  assert.equal(loaded.kind, 'counter');
-  assert.deepEqual(calls, ['GET /api/saves/2/state']);
-});
+chooseSave(2);
+const loaded = await loadCounter(recording);
+assert.equal(loaded.kind, 'counter');
+assert.deepEqual(calls, ['GET /api/saves/2/state']);
