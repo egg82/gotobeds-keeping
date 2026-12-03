@@ -156,7 +156,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_names(lib, frozenset({"list_lettice_late"}), checked=False)  # the printing is under test, not the run's checks
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
-    def no_term_bands(lib: Library, world: World) -> list[Branch]:
+    def no_term_bands(lib: Library, world: World, *, jobs: int) -> list[Branch]:
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
