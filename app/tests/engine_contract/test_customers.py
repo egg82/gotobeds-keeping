@@ -95,7 +95,7 @@ def test_a_villager_whose_bag_is_spent_is_out_of_the_draw_until_the_season_turns
 
 
 @pytest.mark.parametrize("seed", range(12))
-def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spent(seed: int) -> None:
+def test_a_slot_has_the_written_count_unless_every_villager_left_is_in_it_or_away(seed: int) -> None:
     for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
         used = Counter[str]()
         bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
@@ -105,9 +105,10 @@ def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spen
                 want = _day(d)["customers"].get(slot.value, 0)
                 away = {"bo"} if d == 2 else set[str]()
                 assert len(coming(W, seed, d, slot)) <= want, "never more than the day writes"
-                if len(got) < want:
-                    assert all(used[v] == bag[v] for v in bag if v not in got | away), "short only when nobody is left to draw"
                 used.update(got)
+                if len(got) < want:
+                    left = [v for v in bag if used[v] < bag[v]]
+                    assert all(v in away | got for v in left), "an away villager never holds a slot: short only when everyone left is in it or away"
 
 
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:
@@ -119,3 +120,19 @@ def test_nth_is_the_draw_a_kept_count_would_make() -> None:
     assert drawn == [nth(9, "s", n, items) for n in range(10)]
     with pytest.raises(ValueError):
         nth(9, "s", 0, ())
+
+
+def test_no_villager_comes_twice_while_another_with_visits_left_who_could_have_come_that_slot_has_not_come_once() -> None:
+    """Day 2's story brings Bo, who is passed over that day, keeps their place and comes first once they can."""
+    for seed in range(40):
+        for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
+            bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
+            came = Counter[str]()
+            for d in days:
+                for slot in (Slot.MORNING, Slot.AFTERNOON):
+                    here = set[str]()
+                    for who in (WHO[v] for v in coming(W, seed, d, slot)):
+                        can = [u for u in bag if came[u] < bag[u] and u not in here and not (d == 2 and u == "bo")]
+                        assert all(came[u] >= came[who] for u in can), f"seed {seed} {season} day {d}: {who} again before {can}"
+                        came[who] += 1
+                        here.add(who)

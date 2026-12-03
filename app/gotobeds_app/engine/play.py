@@ -4,7 +4,6 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from .counter import let_go, visits
-from .counter.order import hold
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
 from .counter.introduce import introduce, switch, used
@@ -50,9 +49,9 @@ def _wait_for(state: State, world: World, target: str) -> State:
 
 
 def apply(state: State, command: Command, world: World) -> State:
-    """The state after `command`, its turn advanced by one, the beat at the counter still there unless it went
-    (`counter/order.py`, `hold`), any grimoire entry it makes true written
-    (`standing/known.py`) and the ending fixed once reached (`endings/pick.py`); Refused leaves `state` as it was. Once an
+    """The state after `command`, its turn advanced by one, any grimoire entry it makes true written
+    (`standing/known.py`), the ending fixed once reached (`endings/pick.py`) and the beat at the counter still there
+    unless it went (`counter/order.py`, `hold`), in that order (`counter/let_go.py`, `followed`); Refused leaves `state` as it was. Once an
     ending is fixed only its scenes and the days passing are accepted (`endings/after.py`, `refusal`)."""
     refused = refusal(state, command)
     if refused is not None:
@@ -104,7 +103,7 @@ def apply(state: State, command: Command, world: World) -> State:
             after = introduce(state, world, command)
         case IntroduceShop():
             after = switch(state, command)
-    return fix(write(replace(used(state, hold(state, after, world), command, world), turn=state.turn + 1), world), world)
+    return replace(used(state, let_go.followed(state, after, world), command, world), turn=state.turn + 1)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World, start: State | None = None) -> State:

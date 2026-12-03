@@ -294,6 +294,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
   regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
   none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
+- **A round of villagers within each season.** Within a season, no villager comes twice while another with visits left
+  who could have come that slot hasn't come once (design session ruling on #475, which the independent villager draw
+  broke: one winter gave Ivy three visits before Nan her only one). A season deals its villagers in seeded, shuffled
+  rounds from the stream the draw already uses, and a slot takes, of those who can come, the one with the fewest turns,
+  earliest in that round's shuffle. A villager a filter passes over (day one's asked-wrong filter, a villager the day's own
+  beats bring, or one already in the slot) keeps their turns, comes first once they can, and never holds the slot; a spent
+  bag drops them. The simulator prints beside `sim.customers_season` the spread (largest count less smallest among the
+  villagers with visits left, `spread`, and `spread_clear` without those the days away explain) and refuses any run that
+  draws a villager twice while another available one with visits left has not come (`customer_round`,
+  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view are
+  unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
@@ -396,7 +407,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
   over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
   `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
-  chapter skip passes it, and a wait that would pass the slot it calls back in is refused. It costs no hours.
+  chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
   ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
@@ -457,6 +468,10 @@ came round again once it went (#352). When the same command also lets the beat a
 come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
+Every command ends in one function (`followed`, `engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
+the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
+beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
+it writes comes in the same `Next()` (#471).
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
@@ -759,7 +774,11 @@ visit is due on day 250, but handing over the tea lifts Wat's trust in time only
 comes that afternoon, so the page says day 246 (#313). A chance can end within its day, as Wat's ends with that
 morning once the tea is owed, so the reading also gives the last slot of that day that keeps the way open (none when the whole day does,
 #321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". A commission
-with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
+with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. A visit
+placed later in the slot the player is in counts as on the calendar when it comes to the counter as the rest of the slot
+goes, each beat before it let go, by the step the end of the slot takes (`let_go_next`, walked by `reaches_counter`), never on the strength of a `when` that could hold in some play that does not happen: on Wat's fourth visit's afternoon, with Kit's sleep tea set aside, his call-back comes first
+and settling it brings his trust to close, so his second offer of the calling is the last chance that afternoon, and the
+way no longer closes there while the page says "Still open" (#464, #468). Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still
 open once a slot past its end begins with that visit unserved, a way that closes with time alone (no visit's standing,
 trust or asking changed, and no working done) in or before the last slot that keeps it open, and a way that closes through a visit that was not on the calendar the
@@ -1235,7 +1254,7 @@ on the ledger passes on its own. The simulator fails any command, once an ending
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
 their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
-their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). An ending's own
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
 scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
 its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
@@ -2445,7 +2464,7 @@ voice, before they ask for anything. The narration says only what the shopkeeper
 widow's black, Mr Cobb stopping to read the church door); ages, trades and routines come out in their own greeting or a
 later visit, never as a stated fact. An arrival reads right before any beat that can follow it, the back step
 included. A villager is met once a visit with them has been at the counter, so letting the slot or the day end over a
-visit that never reached it leaves them unmet, and they arrive when they do come. Nothing opens beside them. What the
+visit that never reached it leaves them unmet, and they arrive when they do come, once: a beat let go unreached that later reaches the counter meets them then, so a second scene of theirs the same day opens with no second arrival. Nothing opens beside them. What the
 shopkeeper knows of them is on their page in the grimoire, which the counter already opens, and their account-book page
 there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears
 it (`learned` by `met` for what the arrival showed, or by `shown` for a beat's lines), so the page fills in over their

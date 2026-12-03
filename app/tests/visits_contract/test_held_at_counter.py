@@ -6,7 +6,8 @@ handing the tea over ends no scene (`counter/hand_over.py`), except where a test
 from dataclasses import replace
 from typing import Any
 
-from gotobeds_app.engine import EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter
+from gotobeds_app.engine import (EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter,
+                                 preview_end_slot)
 
 from tests.visits_contract import build as b
 from tests.visits_contract import stocked as s
@@ -90,3 +91,55 @@ def test_one_queued_that_does_not_come_goes_behind_with_the_beat_after_it() -> N
     queued = replace(b.owing(b.start(w), w, CURED, "tea"), next_up=("s_two",))  # s_two waits on the cure
     gone = apply(queued, Next(), w)  # t_one goes, and s_two with it
     assert at_counter(apply(gone, HandOver("d_three"), w), w) == ["s_one"]
+
+
+def test_ending_the_slot_lets_go_a_beat_the_one_before_it_makes_come_as_next_does() -> None:
+    """`s_two` is placed first and waits on `s_one` being seen: it comes once `s_one` goes, by `Next` or by `EndSlot`."""
+    data: dict[str, Any] = s.content_data([(1, b.day_of(["s_two", "s_one", "t_one"]))])
+    data["villagers"].append({"id": "nell", "name": "Nell", "role": "patron", "source": "draft"})
+    for scene in data["scenes"]:
+        scene["cast"] = ["nell"]
+        if scene["id"] == "s_two":
+            scene["when"] = {"beat": "s_one", "is": ["seen"]}
+    w = World(b.calendar(), content_from_data(data), b.cases())
+    start = b.start(w)
+    assert at_counter(start, w) == ["s_one", "s_two", "t_one"]
+    preview = preview_end_slot(start, w)
+    assert [a.beat for a in preview.ahead] == ["s_one", "s_two", "t_one"]
+    assert [r for r in apply(start, EndSlot(), w).results if r[1] == "seen"] == [("s_one", "seen"), ("s_two", "seen")]
+
+
+def test_ending_the_slot_writes_the_grimoire_between_beats_as_next_does() -> None:
+    """`s_two` is placed after `s_one` and waits on a name written on Ebba's list once `s_one` is seen: the entry is written after
+    `s_one` goes, so `s_two` comes, whichever way `s_one` goes."""
+    data: dict[str, Any] = s.content_data([(1, b.day_of(["s_one", "s_two", "t_one"]))])
+    data["villagers"].append({"id": "nell", "name": "Nell", "role": "patron", "source": "draft"})
+    data["grimoire"] = {"tags": [], "entries": [{"id": "list_nell", "about": {"list": "nell"}, "hand": "mine", "kind": "fact",
+                                        "text": "Nell", "learned": {"beat": "s_one", "is": ["seen"]}, "source": "draft"}]}
+    for scene in data["scenes"]:
+        scene["cast"] = ["nell"]
+        if scene["id"] == "s_two":
+            scene["when"] = {"hold": "names", "is": ["one"]}
+    w = World(b.calendar(), content_from_data(data), b.cases())
+    start = b.start(w)
+    assert at_counter(start, w) == ["s_one", "s_two", "t_one"]
+    assert [a.beat for a in preview_end_slot(start, w).ahead] == ["s_one", "s_two", "t_one"]
+    assert [r for r in apply(start, EndSlot(), w).results if r[1] == "seen"] == [("s_one", "seen"), ("s_two", "seen")]
+
+
+def test_next_brings_a_beat_placed_before_that_waits_on_the_entry_the_beat_at_the_counter_writes() -> None:
+    """`s_two` is placed first and waits on a name written on Ebba's list once `s_one` is seen: the one `Next` that lets
+    `s_one` go brings it, as the end of the slot does."""
+    data: dict[str, Any] = s.content_data([(1, b.day_of(["s_two", "s_one", "t_one"]))])
+    data["villagers"].append({"id": "nell", "name": "Nell", "role": "patron", "source": "draft"})
+    data["grimoire"] = {"tags": [], "entries": [{"id": "list_nell", "about": {"list": "nell"}, "hand": "mine", "kind": "fact",
+                                        "text": "Nell", "learned": {"beat": "s_one", "is": ["seen"]}, "source": "draft"}]}
+    for scene in data["scenes"]:
+        scene["cast"] = ["nell"]
+        if scene["id"] == "s_two":
+            scene["when"] = {"hold": "names", "is": ["one"]}
+    w = World(b.calendar(), content_from_data(data), b.cases())
+    start = b.start(w)
+    assert counter(start, w) == "s_one"
+    assert [a.beat for a in preview_end_slot(start, w).ahead] == ["s_one", "s_two", "t_one"]
+    assert counter(apply(start, Next(), w), w) == "s_two"

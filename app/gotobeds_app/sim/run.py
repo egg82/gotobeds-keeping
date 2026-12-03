@@ -13,7 +13,7 @@ from .replay import check_replay
 from .collected import Collected
 from .showings import Showings
 from .step import attempt, plain
-from .violation import NO_SOFTLOCK, Violation
+from .violation import CUSTOMER_ROUND, NO_SOFTLOCK, Violation
 
 MAX_STEPS = 4000
 """Accepted commands a run may take before it is called stuck."""
@@ -87,6 +87,8 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
             found = [*found, *seen] if on else found
             state = after
             readout.reach(state, world)
+    if not found and readout.rounds.jumped:
+        found = [Violation(CUSTOMER_ROUND, f"{readout.rounds.jumped} customers came again before a villager with visits left came once")]
     if not found and state.day < target_day:
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
     if not found and checked is True:
