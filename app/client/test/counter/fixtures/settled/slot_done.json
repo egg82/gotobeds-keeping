@@ -222,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_scales",
+   "id": "idle_winter_candle",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -231,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You polish the brass pan of the scales until the window shows in it.",
+     "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
      "points_at": [],
      "cue": null
     }
@@ -354,7 +354,7 @@
  "passed": [],
  "said": [
   {
-   "id": "ivy_customer_goes_left",
+   "id": "amos_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -363,12 +363,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"Never mind, then,\" Ivy says. She ",
+     "text": "\"I've done without worse,\" Amos says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes out with nothing",
+     "text": "goes back across to the church",
      "points_at": [],
      "cue": "door"
     },

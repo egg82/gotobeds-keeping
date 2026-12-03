@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "ivy_hands_chilblains",
+  "beat": "amos_ache_stiff",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "ivy",
-    "name": "Ivy Pask",
-    "portrait": "ivy"
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
    }
   ],
   "lines": [
    {
-    "id": "ivy_hands_chilblains_ask",
+    "id": "amos_ache_stiff_ask",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "My fingers are bad again with the cold. Could you make me up ",
+      "text": "I'd like some willow-bark tea, if you'd be so good. I think ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "a goose-fat rub",
+      "text": "the rheumatism",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chapped"
+        "id": "rheumatism"
        }
       ],
       "cue": null
      },
      {
-      "text": "?",
+      "text": " has got into my shoulders.",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "ivy_hands_chilblains_signs",
+    "id": "amos_ache_stiff_signs",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "They're hot and red",
+      "text": "There's no swelling",
       "points_at": [
        {
         "kind": "feature",
-        "id": "hot"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": " and they itch something terrible, but ",
+      "text": ". I've looked. But ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "the skin hasn't split",
+      "text": "they ache in wet weather",
       "points_at": [
        {
         "kind": "feature",
-        "id": "split"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": ".",
+      "text": ", and they stiffen up in the cold church.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "ivy_hands_chilblains_news",
+    "id": "amos_ache_stiff_news",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "The duck-shooters were out on the mere before it was light. I heard the guns from my bed.",
+      "text": "I found a heron standing in the church porch this morning, as if it was waiting for the service.",
       "points_at": [],
       "cue": null
      }
@@ -126,22 +126,24 @@
     "light": null
    }
   ],
-  "case": "hands_chilblains",
+  "case": "ache_stiff",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
     },
-    "trades": "She pays in eggs from her hens.",
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
     "history": [
-     "She lost her husband last year, at the end of a long illness."
+     "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
     ],
-    "ebba": []
+    "ebba": [
+     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+    ]
    }
   ],
   "guides_make": null,

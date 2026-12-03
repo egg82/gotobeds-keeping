@@ -7,7 +7,7 @@ import json, os, sys, urllib.request, urllib.error
 import psycopg
 
 EDGE, OUT, DATABASE = sys.argv[1], sys.argv[2], sys.argv[3]
-SEED = 3  # every scenario's save is dealt from this seed unless it names its own
+SEED = 7  # every scenario's save is dealt from this seed unless it names its own
 HOST = EDGE.split('://', 1)[1]
 
 
