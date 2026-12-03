@@ -8,7 +8,7 @@ import yaml
 
 CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
 BUDGET_MIN = 5
-PULL_REQUEST = {"changes", "docs", "tests", "pyright", "client", "render", "sim-sweep", "sim-floor", "app-image", "ci-ok"}
+PULL_REQUEST = {"changes", "docs", "tests", "capture", "pyright", "client", "render", "sim-sweep", "sim-floor", "app-image", "ci-ok"}
 MAIN_ONLY = {"release"}
 Jobs = dict[str, dict[str, Any]]
 Chain = tuple[int, list[str]]

@@ -1,9 +1,13 @@
-"""Captures the API's real answers for the counter, diagnosis and make tests: python capture.py <edge> <test dir>. Needs a
-running instance with a database; each fixture is played from a new save and written as the bare response body. Run
+"""Captures the API's real answers for the counter, diagnosis and make tests: python capture.py <edge> <test dir>
+<database url>. Needs a running instance over that database; each fixture is played from a new save, set to SEED before
+its first command, and written as the bare response body, so a recapture of unchanged code writes the same bytes. Run
 again to refresh the fixtures after the contract or the content changes."""
-import json, sys, urllib.request, urllib.error
+import json, os, sys, urllib.request, urllib.error
 
-EDGE, OUT = sys.argv[1], sys.argv[2]
+import psycopg
+
+EDGE, OUT, DATABASE = sys.argv[1], sys.argv[2], sys.argv[3]
+SEED = 3  # every scenario's save is dealt from this seed unless it names its own
 HOST = EDGE.split('://', 1)[1]
 
 
@@ -31,12 +35,14 @@ B = Browser()
 
 
 class Save:
-    def __init__(self):
+    def __init__(self, seed=SEED):
         for old in B.call('GET', '/api/saves')[1]['saves']:  # an account holds only a few saves
             B.call('DELETE', f"/api/saves/{old['save_id']}")
         status, made = B.call('POST', '/api/saves')
         assert status in (200, 201), status
         self.id, self.n, self.last = made['save_id'], 0, None
+        with psycopg.connect(DATABASE, autocommit=True) as db:  # the API deals a random seed and has no field to name one
+            assert db.execute('UPDATE saves SET seed = %s WHERE id = %s AND commands = 0', (seed, self.id)).rowcount == 1
 
     def do(self, kind, **payload):
         status, self.last = B.call('POST', f'/api/saves/{self.id}/commands', {'after': self.n, 'kind': kind, 'payload': payload})
@@ -50,6 +56,7 @@ class Save:
 
 
 def save(path, body):
+    os.makedirs(os.path.dirname(f'{OUT}/{path}'), exist_ok=True)
     json.dump(body, open(f'{OUT}/{path}.json', 'w'), indent=1)
     print(path)
 
@@ -64,8 +71,8 @@ EMPTY = (NEXT, NEXT, NEXT)  # Bryony let go, Ebba's label read, the morning's or
 TONIC = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})
 
 
-def play(*commands):
-    s = Save()
+def play(*commands, seed=SEED):
+    s = Save(seed)
     for c in commands:
         status, _ = s.do(c[0], **(c[1] if len(c) > 1 else {}))
         assert status == 200, (c, status)

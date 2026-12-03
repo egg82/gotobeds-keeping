@@ -38,13 +38,17 @@ its build in a header, the page loads only its own build's bundle, a save is wri
 forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
 
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
-the running API (`app/client/test/counter/fixtures/`), never shapes written by hand.
+the running API (`app/client/test/counter/fixtures/`), never shapes written by hand. The API deals every new save a random
+seed and has no field to name one, so the capture writes its `SEED` into the save's row before the first command (as
+`app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code writes the same bytes: a fixture moves
+only when the game's answer for its seed moves. A scenario that needs another draw passes `seed=` to `play`. Changing
+`SEED` moves fixtures by design; recapture them all together. `tools/check_capture.py` is the check (the `capture` job).
 
 ## The pipeline
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version), strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
+service, production's version), a recapture of the counter fixtures that must write the same bytes (`capture`), strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
