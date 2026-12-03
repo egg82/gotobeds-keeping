@@ -102,18 +102,34 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     return next(_serves(library, visit, None if aim == "owed" else aim), None)
 
 
+def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, ...]) -> Command | None:
+    """The move toward the first aim that has one now, or None to leave the choice to the diligent player."""
+    for beat, aim in aims:
+        visit = next((v for v in world.content.visits if v.id == beat), None)
+        command = _toward(state, library, world, visit, aim) if visit is not None else None
+        if command is not None:
+            return command
+    return None
+
+
 def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> Player:
     """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
     a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
     years to the limit: the walk into the marsh at dawn leaves no later beat to come."""
     avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
+    last: list[tuple[State, World, Library, Command | None]] = []
+
+    def aimed(state: State, library: Library, world: World) -> Command | None:
+        """The first aim's move now, kept for the state asked about last: it draws nothing from the run's `rng`, and a
+        step asks the same state once per retry."""
+        if not last or last[0][0] is not state or last[0][1] is not world or last[0][2] is not library:
+            last[:] = [(state, world, library, _first_aimed(state, library, world, aims))]
+        return last[0][3]
 
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        for beat, aim in aims:
-            visit = next((v for v in world.content.visits if v.id == beat), None)
-            command = _toward(state, library, world, visit, aim) if visit is not None else None
-            if command is not None:
-                return command
+        command = aimed(state, library, world)
+        if command is not None:
+            return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state)):
