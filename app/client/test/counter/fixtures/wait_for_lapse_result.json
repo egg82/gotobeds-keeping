@@ -114,7 +114,17 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "She's lain awake since Candlemas, at the start of February, counting on her fingers the days to Lady Day, when she's to be married.",
+       "text": "She's lain awake since Candlemas",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "friend_lies_awake"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ", at the start of February, counting on her fingers the days to Lady Day, when she's to be married.",
        "points_at": [],
        "cue": null
       }
