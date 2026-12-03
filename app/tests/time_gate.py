@@ -6,12 +6,23 @@ give the code an injected clock or a tiny timeout. pytest.ini's `timeout` stays 
 A passing test over the ceiling is run once more and fails only if it is over again: a shared runner's slow moment is not
 a slow test, and one that is slow every time is. The second run counts, whichever way it falls.
 
+Every second run is logged as one `test.retimed` line (tools/retimes.py reads them): to the file RETIME_LOG names when it
+is set, else to stderr. A test that keeps passing on its retime is creeping toward the ceiling, and the nightly turns
+red when one is retimed on three nights.
+
 The ceiling is 4 s (Ostmere's, measured there). TEST_CEILING_S overrides it only for a deliberately slow run or this
 gate's own test; never raise it to let a test through: speed the test up or split it."""
+import logging
 import os
+import sys
 
 import pytest
 from _pytest.runner import runtestprotocol
+
+from gotobeds_app import logs
+
+LOG = logging.getLogger("gotobeds.tests")
+OUTER = pytest.StashKey[list[logging.Handler]]()
 
 
 def ceiling() -> float:
@@ -26,11 +37,31 @@ def over(reports: list[pytest.TestReport]) -> bool:
     return all(r.passed for r in reports) and spent(reports) > ceiling()
 
 
+def pytest_configure(config: pytest.Config) -> None:
+    """A nested pytest (this gate's own test) swaps the handler in and puts the outer one back on unconfigure."""
+    path = os.environ.get("RETIME_LOG")
+    handler: logging.Handler = logging.FileHandler(path) if path else logging.StreamHandler(sys.__stderr__)
+    handler.setFormatter(logs.Logfmt())
+    config.stash[OUTER] = LOG.handlers[:]
+    LOG.handlers[:] = [handler]
+    LOG.setLevel(logging.INFO)
+    LOG.propagate = False
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    for handler in LOG.handlers:
+        handler.close()
+    LOG.handlers[:] = config.stash[OUTER]
+
+
 def pytest_runtest_protocol(item: pytest.Item, nextitem: pytest.Item | None) -> bool:
     item.ihook.pytest_runtest_logstart(nodeid=item.nodeid, location=item.location)
     reports = runtestprotocol(item, nextitem=nextitem, log=False)
     if over(reports):
+        first = spent(reports)
         reports = runtestprotocol(item, nextitem=nextitem, log=False)
+        logs.info(LOG, "test.retimed", test=item.nodeid, first_s=first, second_s=spent(reports), ceiling_s=ceiling(),
+                  passed=all(r.passed for r in reports) and not over(reports))
     if over(reports):
         teardown = reports[-1]
         teardown.outcome = "failed"

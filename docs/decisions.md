@@ -613,7 +613,9 @@ How it is built (#353 part D):
   step introduces.
 - **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
   `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
-  opens it. Each step has its own quiet "Skip" (outcome: declines), which marks it done.
+  opens it. Each step is passed with the shop's one "Go on" (the vocabulary's `go_on`, in the step's own foot), which
+  marks that step done and nothing else; the step that points at the slot's own "Go on" is passed by that control.
+  No control says "Skip": the switch below is the only way to turn the steps off.
 - **The switch** "Introduce the shop" is a field of the save, set by its `name` command and turned by `introduce_shop`
   from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice
   for the next new save, so a returning player can start a run with it off. Off ungreys everything and shows no
@@ -2299,6 +2301,9 @@ text). Ebba's hand is the same face slanted. A glyph that reads as another lette
 and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
 Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
+Every villager who speaks a line or visits has a face in the faces spec, the same pack and style as the rest and
+distinct from every other: Wat from the military sheet (a worn, grey-streaked face for a man of thirty-four who looks
+fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, who speaks no line, has none.
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
@@ -2385,7 +2390,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room; on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
