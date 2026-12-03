@@ -12,14 +12,14 @@ from tests.sim_contract.lib import library
 
 def test_content_that_forces_a_working_turns_the_check_red(monkeypatch: pytest.MonkeyPatch):
     """A scene that records a keeping on the third day stands in for any content that forces one."""
-    from gotobeds_app.engine import play as engine_play
-    real = engine_play.write
+    from gotobeds_app.engine.counter import let_go
+    real = let_go.write
 
     def forcing(state: State, world: World) -> State:
         after = real(state, world)
         return after if after.day < 3 or after.workings else replace(after, workings=((after.day, "keeping"),))
 
     assert check_shop(library(), 1, 4) == ()
-    monkeypatch.setattr(engine_play, "write", forcing)
+    monkeypatch.setattr(let_go, "write", forcing)
     found = check_shop(library(), 1, 4)
     assert [f.violation.invariant for f in found] == [SHOP_REACHED] and found[0].violation.detail.startswith("1 workings")
