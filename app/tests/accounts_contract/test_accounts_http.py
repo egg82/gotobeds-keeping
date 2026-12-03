@@ -14,7 +14,7 @@ def begin(client: TestClient, saves: int = 1) -> list[int]:
 
 def test_the_session_cookie_is_http_only_secure_and_lax(make_client: Maker):
     response = make_client(1).post("/api/saves", headers=W)
-    cookies = [c for c in response.headers.get_list("set-cookie") if c.startswith("gotobeds_session=")]
+    cookies = [c for c in response.headers.get_list("set-cookie") if c.startswith("__Host-gotobeds_session=")]
     assert len(cookies) == 1
     attrs = cookies[0].lower()
     assert "httponly" in attrs and "secure" in attrs and "samesite=lax" in attrs
@@ -75,3 +75,31 @@ def test_a_bad_code_is_a_400_and_a_join_past_the_cap_is_a_409(make_client: Maker
     assert (refused.status_code, refused.json()) == (409, {"error": "join_refused"})
     assert [s["save_id"] for s in guest.get("/api/saves").json()["saves"]] == guest_ids
     assert len(host.get("/api/saves").json()["saves"]) == 3
+
+
+def made_token(client: TestClient) -> tuple[str, int]:
+    """A new account's session token and its first save, read off the Set-Cookie the first game answers with."""
+    response = client.post("/api/saves", headers=W)
+    return response.headers["set-cookie"].split(";", 1)[0].split("=", 1)[1], response.json()["save_id"]
+
+
+def test_a_same_named_cookie_from_a_sibling_subdomain_cannot_switch_accounts(make_client: Maker):
+    victim, attacker = made_token(make_client(1)), made_token(make_client(1))
+    tossed = make_client(1).get("/api/saves", headers={
+        "Cookie": f"__Host-gotobeds_session={victim[0]}; gotobeds_session={attacker[0]}"})
+    assert [s["save_id"] for s in tossed.json()["saves"]] == [victim[1]]
+    assert tossed.headers.get_list("set-cookie") == [tossed.headers["set-cookie"]]
+    assert tossed.headers["set-cookie"].startswith(f"__Host-gotobeds_session={victim[0]};")
+
+
+def test_a_session_under_the_old_name_moves_to_the_host_only_name(make_client: Maker):
+    token, save_id = made_token(make_client(1))
+    moved = make_client(1).get("/api/saves", headers={"Cookie": f"gotobeds_session={token}"})
+    assert [s["save_id"] for s in moved.json()["saves"]] == [save_id]
+    new, old = sorted(moved.headers.get_list("set-cookie"))
+    assert new.startswith(f"__Host-gotobeds_session={token};")
+    assert all(a in new.lower() for a in ("httponly", "secure", "samesite=lax", "path=/", f"max-age={400 * 24 * 3600}"))
+    assert old.startswith("gotobeds_session=") and "max-age=0" in old.lower() and "path=/" in old.lower()
+    assert "domain" not in old.lower()
+    after = make_client(1).get("/api/saves", headers={"Cookie": f"__Host-gotobeds_session={token}"})
+    assert [s["save_id"] for s in after.json()["saves"]] == [save_id]

@@ -1,14 +1,16 @@
-"""A recapture of unchanged code writes the same bytes (app/client/test/counter/fixtures/capture.py pins each save's seed),
+"""A recapture of unchanged code writes the same bytes (each capture.py in tools/capture_sets.py pins its saves' seed),
 and those bytes are the committed fixtures.
 
     cd app && GOTOBEDS_TEST_PG=postgresql://postgres@127.0.0.1/postgres python ../tools/check_capture.py
 
-Starts the API over a scratch database, runs the counter capture twice into empty directories and compares every file
-with its `save_id` (the one field that differs on every capture) set to 0. Then the first capture is compared with the
-files committed under app/client/test, so a content or contract change that moves an answer fails here until the
-fixtures are recaptured (run capture.py as the CI job does, into app/client/test). The control runs it a third time from
-a copy of the script with another seed and requires a fixture to move, so a capture that ignored its seed cannot pass.
-A script, not a test: three captures take about half a minute, over the per-test ceiling."""
+For every capture set it runs the capture twice into empty directories, each over its own empty database (and its own
+API, for a set that talks to one), and compares every file once the fields the set lets vary are normalised. Then the
+first capture is compared with the files committed under app/client/test, so a content or contract change that moves
+an answer fails here until the fixtures are recaptured (run each capture.py into app/client/test). The control runs it
+a third time from a copy of the script with another seed: for a set whose answers read the seed a fixture must move, so
+a capture that ignored its seed cannot pass; for the others none may, so a set that starts to read it is said.
+Each capture starts from an empty database because the front's answers carry the rate limits' counts and the save ids.
+A script, not a test: the captures take about a minute, over the per-test ceiling."""
 
 import os
 import re
@@ -18,17 +20,21 @@ import sys
 import tempfile
 import time
 import urllib.request
+from collections.abc import Generator
+from contextlib import contextmanager
 from pathlib import Path
 
 import psycopg
 from psycopg import sql
 
+from capture_sets import SETS, TEST, CaptureSet, normalise
+
 ROOT = Path(__file__).resolve().parents[1]
-CAPTURE = ROOT / "app" / "client" / "test" / "counter" / "fixtures" / "capture.py"
-SAVE_ID = re.compile(r'"save_id": \d+')
-COMMITTED = ROOT / "app" / "client" / "test"
 SEED_LINE = re.compile(r"^SEED = (\d+)", re.M)
-MIN_FIXTURES = 50
+
+
+class CaptureFailed(Exception):
+    pass
 
 
 def drop_database(admin: str, name: str) -> None:
@@ -43,14 +49,16 @@ def scratch_database(admin: str, name: str) -> str:
     return admin.rsplit("/", 1)[0] + "/" + name
 
 
+def environment(database: str) -> dict[str, str]:
+    return {**os.environ, "DATABASE_URL": database, "BUILD_VERSION": "capture-check", "PYTHONPATH": str(ROOT / "app")}
+
+
 def start_api(database: str) -> tuple[subprocess.Popen[bytes], str]:
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
-    env = {**os.environ, "DATABASE_URL": database, "BUILD_VERSION": "capture-check"}
-    subprocess.run([sys.executable, "-m", "gotobeds_app.db", "migrate"], cwd=ROOT / "app", env=env, check=True, capture_output=True)
     server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gotobeds_app.api.app:create_app", "--factory", "--port", str(port)],
-                              cwd=ROOT / "app", env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                              cwd=ROOT / "app", env=environment(database), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     edge = f"http://127.0.0.1:{port}"
     for _ in range(60):
         try:
@@ -62,59 +70,94 @@ def start_api(database: str) -> tuple[subprocess.Popen[bytes], str]:
     raise SystemExit("the API did not come up")
 
 
-def capture(script: Path, edge: str, database: str) -> dict[str, str]:
-    """Every fixture a run of `script` writes, by path, with the save id normalised."""
-    with tempfile.TemporaryDirectory() as out:
-        subprocess.run([sys.executable, str(script), edge, out, database], check=True, capture_output=True)
-        found = {str(p.relative_to(out)): SAVE_ID.sub('"save_id": 0', p.read_text()) for p in Path(out).rglob("*.json")}
-    assert len(found) >= MIN_FIXTURES, f"only {len(found)} fixtures captured"
-    return found
+@contextmanager
+def empty_database(admin: str, serve: bool) -> Generator[tuple[str, str]]:
+    """A migrated database nothing has written to, and the edge of an API over it when `serve` (else "")."""
+    name = f"gb_capture_check_{os.getpid()}"
+    database = scratch_database(admin, name)
+    server = None
+    try:
+        subprocess.run([sys.executable, "-m", "gotobeds_app.db", "migrate"], cwd=ROOT / "app", env=environment(database),
+                       check=True, capture_output=True)
+        edge = ""
+        if serve:
+            server, edge = start_api(database)
+        yield database, edge
+    finally:
+        if server is not None:
+            server.terminate()
+            server.wait()
+        drop_database(admin, name)
+
+
+def capture(cset: CaptureSet, script: Path, admin: str) -> dict[str, str]:
+    """Every fixture a run of `script` writes, by path under the test directory, normalised."""
+    with tempfile.TemporaryDirectory() as out, empty_database(admin, cset.kind == "edge") as (database, edge):
+        for d in {p.parent.relative_to(TEST) for p in TEST.glob("*/fixtures/")}:
+            (Path(out) / d / "fixtures").mkdir(parents=True)
+        argv = {"edge": [edge, out, database], "process": [database, out], "engine": [out]}[cset.kind]
+        run = subprocess.run([sys.executable, str(script), *argv], cwd=ROOT / "app", env=environment(database), capture_output=True, text=True)
+        if run.returncode:
+            raise CaptureFailed(f"{cset.name}: {script.name} failed: {run.stderr[-600:]}")
+        found = {str(p.relative_to(out)): p.read_text() for p in Path(out).rglob("*.json")}
+    if len(found) < cset.fewest:
+        raise CaptureFailed(f"{cset.name}: only {len(found)} fixtures captured")
+    return normalise(cset, found)
+
+
+def control(cset: CaptureSet, admin: str) -> dict[str, str]:
+    """A capture from a copy of the set's script dealt from another seed, at the script's depth (it finds app/ by that)."""
+    source = cset.script.read_text()
+    found = SEED_LINE.search(source)
+    assert found, f"{cset.name}: capture.py names no SEED"
+    with tempfile.TemporaryDirectory() as other:
+        changed = Path(other) / cset.script.relative_to(ROOT)
+        changed.parent.mkdir(parents=True)
+        changed.write_text(SEED_LINE.sub(f"SEED = {int(found.group(1)) + 1}", source, count=1))
+        return capture(cset, changed, admin)
 
 
 def moved(a: dict[str, str], b: dict[str, str]) -> list[str]:
     return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
 
 
-def stale(fresh: dict[str, str]) -> list[str]:
-    """The captured files whose committed copy is missing or differs, save_id normalised."""
-    return sorted(k for k, text in fresh.items()
-                  if not (COMMITTED / k).exists() or SAVE_ID.sub('"save_id": 0', (COMMITTED / k).read_text()) != text)
+def stale(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
+    """The captured files whose committed copy is missing or differs, both normalised."""
+    missing = sorted(k for k in fresh if not (TEST / k).exists())
+    committed = normalise(cset, {k: (TEST / k).read_text() for k in fresh if k not in missing})
+    return missing + sorted(k for k, text in committed.items() if text != fresh[k])
+
+
+def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
+    first, second = capture(cset, cset.script, admin), capture(cset, cset.script, admin)
+    drift = moved(first, second)
+    if drift:
+        return False, f"{cset.name}: two captures of one tree differ in {len(drift)} fixtures: {drift[:5]}"
+    behind = stale(cset, first)
+    if behind:
+        return False, (f"{cset.name}: the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: "
+                       f"{behind[:5]}; recapture them")
+    shifted = moved(first, control(cset, admin))
+    if cset.seeded and not shifted:
+        return False, f"{cset.name}: the control (another SEED) moved no fixture, so the capture does not use its seed"
+    if not cset.seeded and shifted:
+        return False, (f"{cset.name}: the control (another SEED) moved {shifted[:5]}, so its answers read the seed: "
+                       "mark the set seeded in tools/capture_sets.py")
+    return True, (f"{cset.name}: {len(first)} fixtures identical across two captures and the committed files; "
+                  f"the control moved {len(shifted)}" + ("" if cset.seeded else ", as a set whose answers do not read the seed"))
 
 
 def main() -> int:
     admin = os.environ["GOTOBEDS_TEST_PG"]
-    name = f"gb_capture_check_{os.getpid()}"
-    database = scratch_database(admin, name)
-    server = None
-    try:
-        server, edge = start_api(database)
-        with tempfile.TemporaryDirectory() as other:
-            first, second = capture(CAPTURE, edge, database), capture(CAPTURE, edge, database)
-            source = CAPTURE.read_text()
-            found = SEED_LINE.search(source)
-            assert found, "capture.py names no SEED"
-            seed = int(found.group(1))
-            changed = Path(other) / "capture.py"
-            changed.write_text(SEED_LINE.sub(f"SEED = {seed + 1}", source, count=1))
-            control = capture(changed, edge, database)
-    finally:
-        if server is not None:
-            server.terminate()
-            server.wait()
-        drop_database(admin, name)
-    drift = moved(first, second)
-    if drift:
-        print(f"two captures of one tree differ in {len(drift)} fixtures: {drift[:5]}")
-        return 1
-    behind = stale(first)
-    if behind:
-        print(f"the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: {behind[:5]}; recapture them")
-        return 1
-    if not moved(first, control):
-        print("the control (another SEED) moved no fixture, so the capture does not use its seed")
-        return 1
-    print(f"capture check ok: {len(first)} fixtures identical across two captures and the committed files; the control moved {len(moved(first, control))}")
-    return 0
+    failed = 0
+    for cset in SETS:
+        try:
+            ok, line = check(cset, admin)
+        except CaptureFailed as ex:
+            ok, line = False, str(ex)
+        print(("capture check ok: " if ok else "") + line, flush=True)
+        failed += not ok
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

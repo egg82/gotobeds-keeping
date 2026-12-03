@@ -1,12 +1,15 @@
 """Every error the API answers is JSON `{"error": "<code>"}`. The services raise their own errors (saves.interface,
 accounts.interface); this maps each to its status and code, so a route never repeats the mapping."""
 
+from http import HTTPStatus
+from collections.abc import Mapping
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException
 
 from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused, RateLimited
 from ..engine import Refused
@@ -38,7 +41,7 @@ class ApiError(Exception):
         self.code = code
 
 
-def body(status: int, code: str, headers: dict[str, str] | None = None) -> JSONResponse:
+def body(status: int, code: str, headers: Mapping[str, str] | None = None) -> JSONResponse:
     return JSONResponse({"error": code}, status_code=status, headers=headers)
 
 
@@ -95,3 +98,11 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     def invalid(request: Request, ex: RequestValidationError) -> JSONResponse:
         return body(422, "bad_request")
+
+    @app.exception_handler(HTTPException)
+    def framework(request: Request, ex: HTTPException) -> JSONResponse:
+        """The framework's own: an unknown path (404 `not_found`), a method no route takes (405 `method_not_allowed`), and
+        FastAPI's 400 for a body the JSON parser refuses past its syntax check, which is invalid JSON like any other."""
+        if ex.status_code == 400:
+            return body(422, "bad_request")
+        return body(ex.status_code, HTTPStatus(ex.status_code).phrase.lower().replace(" ", "_"), ex.headers)
