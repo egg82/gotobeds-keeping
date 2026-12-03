@@ -84,6 +84,9 @@ class ReleaseWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    one_tap: bool
+    """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
+    with `charms` empty does it."""
 
 
 class StayUpView(BaseModel):
@@ -178,7 +181,7 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_view(engine.day_facts(state, world, w.due)),
                             hours=w.hours, sleeps=day_view(engine.day_facts(state, world, w.sleeps)),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
-                            sticks_mark=engine.sticks_next(state, world, -1))
+                            sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap)
             for w in engine.release_work(state, world)]
 
 

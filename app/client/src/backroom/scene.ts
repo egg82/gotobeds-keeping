@@ -10,13 +10,15 @@ import { candle, endButton, introducedButton, plaque, shelfBar, shelfButton, win
 import { mark, stepBox, stepOn, viaIntro, type Introducer } from '../intro/intro';
 import { actionButton, decision, region, type ActionId } from '../actions/vocabulary';
 import type { Kind } from '../counter/art';
-import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, StayUpFacts, WorkFacts } from './facts';
+import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 
 export interface RoomActions {
   /** Lays the threading surface for one piece of night work, the releasing surface for an owed releasing, the bottle
    * surface for an owed calling back, or the hearth for an owed forgetting, over the room. */
   openWork(work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void;
+  /** Unthreads a releasing that plays in one tap, from the choices row: no surface, nothing to choose. */
+  unthreadNow(work: ReleaseFacts, control: HTMLElement): void;
   /** Renews a slack ring on the wall: one tap, no threading. */
   renew(renew: RenewFacts, control: HTMLElement): void;
   /** Stays up the night: another night's hours for tomorrow's morning. */
@@ -39,8 +41,9 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   const years = el(doc, 'p', 'years', figureEl(doc, room.years));
   years.setAttribute('aria-label', `The workings so far: ${room.years.say}`);
   const wall = el(doc, 'div', 'band-top region wall');
-  wall.append(winSlot(doc, counter), plaque(doc, counter), years,
-    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, counter, room.stayUp, actions));
+  const column = el(doc, 'div', 'wall-col', drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)),
+    choices(doc, counter, room, actions));
+  wall.append(winSlot(doc, counter), plaque(doc, counter), years, column);
   return wall;
 }
 
@@ -56,13 +59,25 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   return slip;
 }
 
-/** The back room's choices row: staying up, which spends time (the front room's wait, at night). Its price is said on
- * it, and it asks once. */
-function choices(doc: Document, counter: Counter, stay: StayUpFacts | null, actions: RoomActions): HTMLElement {
+/** A releasing with nothing to decide, unthreaded from the choices row in one tap, with the slip's price and note. */
+function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
+  const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
+    ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)])];
+  const button = actionButton(doc, 'unthread_now', { name: work.title, visit: work.visit }, 'obj choice unthread-now',
+    work.workable ? (b) => actions.unthreadNow(work, b) : null, ...parts);
+  button.dataset['visit'] = work.visit;
+  return button;
+}
+
+/** The back room's choices row: each releasing that plays in one tap, and staying up, which spends time (the front
+ * room's wait, at night). Each price is said on its control, and staying up asks once. */
+function choices(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
   const row = decision(region(el(doc, 'div', 'choices'), 'choices'));
   const intros = counter.introductions;
   const step = stepOn(intros, ON_BACK);
   if (step !== null) row.append(stepBox(doc, step, actions.introduce));
+  row.append(...room.releases.filter((r) => r.oneTap).map((r) => unthreadNow(doc, r, actions)));
+  const stay = room.stayUp;
   if (stay === null) return row;
   const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
   const tap = viaIntro(intros, 'stay_up', stay.workable ? (b) => actions.stayUp(b) : null, actions.introduce);
@@ -82,7 +97,8 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 
 function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const table = region(el(doc, 'div', 'surface region planks'), 'surface');
-  table.append(...[...room.work, ...room.releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
+  const releases = room.releases.filter((r) => !r.oneTap);
+  table.append(...[...room.work, ...releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
     ...said(doc, lines), el(doc, 'span', 'spacer'),
     candle(doc, hourOf(counter.slot)));
   return table;

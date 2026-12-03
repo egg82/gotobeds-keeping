@@ -18,6 +18,10 @@ cord solves and taking charms off blindly does not, and an hour wasted shows.
 
 `fewest_hours(case)` is the fewest charms any winning plan takes off, whatever `case.hours` says: the hours a case
 starting from that cord can be given without one to spare.
+
+`one_tap(case)` is the plan a releasing plays in one tap, with no minigame: a case whose winning plans all take off one
+charm set (`Check.sets` is 1) has nothing to decide, so it is played for the player, unless it carries a guided First,
+which always plays (docs/decisions.md, "A release with one winning charm set plays as one tap").
 """
 from dataclasses import dataclass, replace
 
@@ -35,11 +39,13 @@ HOURS_TO_SPARE = "hours_to_spare"
 @dataclass(frozen=True)
 class Check:
     """What `check_case` measured. `plans` is every plan, as charm ids in the order taken; `winners` those that release;
-    `win_share` winners over plans. `failures` holds the codes above, in that order; empty means the case passes."""
+    `win_share` winners over plans; `sets` how many different charm sets the winners take off, whatever the order.
+    `failures` holds the codes above, in that order; empty means the case passes."""
     plans: tuple[tuple[str, ...], ...]
     winners: tuple[tuple[str, ...], ...]
     win_share: float
     failures: tuple[str, ...]
+    sets: int
 
     @property
     def ok(self) -> bool:
@@ -79,7 +85,16 @@ def check_case(case: Case) -> Check:
         (HOURS_TO_SPARE, bool(won) and case.hours > min(len(p) for p in won)),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
-    return Check(every, won, share, failures + guided)
+    return Check(every, won, share, failures + guided, len({frozenset(p) for p in won}))
+
+
+def one_tap(case: Case) -> tuple[str, ...] | None:
+    """The winning plan `case` plays in one tap (module docstring), or None when it plays its minigame: it has a guided
+    First, or its winners take off no charm set or more than one."""
+    if case.guide is not None:
+        return None
+    check = check_case(case)
+    return check.winners[0] if check.sets == 1 else None
 
 
 def fewest_hours(case: Case) -> int | None:

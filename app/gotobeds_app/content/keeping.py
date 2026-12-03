@@ -2,6 +2,7 @@
 two meet."""
 
 from dataclasses import dataclass
+from functools import cache
 
 from ..engine import Refused, Released
 from ..minigames import ring
@@ -37,11 +38,17 @@ class RingRelease:
     def outcome(self) -> str:
         return self.case.outcome
 
+    def one_tap(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> bool:
+        """The releasing plays in one tap from the ring as it hangs (`unthread.one_tap`)."""
+        return _one_tap(self.case, off, settled) is not None
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         """The releasing done on the ring as it hangs (`unthreadings.hanging`): its `outcome` id, whether it is partial
-        and the subjects it leaves freed. The minigame's refusal codes pass through as the engine's; a plan that does
-        not release is refused `unreleased`, so it costs nothing."""
+        and the subjects it leaves freed. No charms, on a releasing that plays in one tap, take off its one winning
+        set. The minigame's refusal codes pass through as the engine's; a plan that does not release is refused
+        `unreleased`, so it costs nothing."""
         case = hanging(self.case, off, settled)
+        charms = charms or _one_tap(self.case, off, settled) or ()
         try:
             plan = unthread.start(case)
             for charm in charms:
@@ -51,4 +58,9 @@ class RingRelease:
             raise Refused(refused.reason) from None
         if result.outcome is None:
             raise Refused("unreleased")
-        return Released(result.outcome, result.partial, case.frees)
+        return Released(result.outcome, result.partial, case.frees, plan.taken)
+
+
+@cache  # the back room lists it on every state the releasing is owed in
+def _one_tap(case: unthread.Case, off: tuple[str, ...], settled: tuple[str, ...]) -> tuple[str, ...] | None:
+    return unthread.one_tap(hanging(case, off, settled))

@@ -64,6 +64,7 @@ export const ACTIONS = {
   open_mortar: { label: fixed('Mortar'), outcome: 'opens_sheet', region: 'surface' },
   open_work: { label: named, outcome: 'opens_working', region: 'surface', content: true },
   stay_up: { label: fixed("Stay up: costs a night's sleep"), outcome: 'spends_time', region: 'choices' },
+  unthread_now: { label: (f) => `Unthread ${String(f['name']).replace(/^The /, 'the ')}`, outcome: 'commits', region: 'choices', content: true },
 
   open_grimoire: { label: fixed('Grimoire'), outcome: 'opens_sheet', region: 'bar' },
   open_calendar: { label: fixed('Calendar'), outcome: 'opens_sheet', region: 'bar' },

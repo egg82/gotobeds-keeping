@@ -35,10 +35,11 @@ class Keeping(Protocol):
 @dataclass(frozen=True)
 class Released:
     """A releasing done: the case's authored `outcome` id, `partial` when the keeping still holds someone, and `frees`,
-    the subjects now freed for good (those settled before included)."""
+    the subjects now freed for good (those settled before included); `taken`, the charms taken off, in order."""
     outcome: str
     partial: bool
     frees: tuple[str, ...] = ()
+    taken: tuple[str, ...] = ()
 
 
 class Release(Protocol):
@@ -50,6 +51,11 @@ class Release(Protocol):
     @property
     def outcome(self) -> str:
         """The `outcome` id every releasing of this case records."""
+        ...
+
+    def one_tap(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> bool:
+        """From the ring as it hangs, the releasing has one winning charm set and no guided First, so it plays in one
+        tap: `unthread` with no charms takes that set off. Pure."""
         ...
 
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
