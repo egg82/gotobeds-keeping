@@ -40,13 +40,6 @@ def move_sessions(conn: Connection, from_id: int, to_id: int) -> None:
     conn.execute(update(sessions).where(sessions.c.account_id == from_id).values(account_id=to_id))
 
 
-def move_saves(conn: Connection, from_id: int, to_id: int) -> int:
-    """Every save of one account becomes the other's, ids unchanged and numbers cleared (db/saves.py `renumber` gives
-    them the new account's); how many moved."""
-    return conn.execute(update(saves).where(saves.c.account_id == from_id)
-                        .values(account_id=to_id, number=None)).rowcount
-
-
 def delete_account(conn: Connection, account_id: int) -> None:
     """Its sessions and codes go with it."""
     conn.execute(delete(accounts).where(accounts.c.id == account_id))

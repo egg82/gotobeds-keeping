@@ -53,7 +53,7 @@ jobs:
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "code=$code"
 
-  # A docs-only pull request: every test that reads docs/ (app/tests/gates/test_docs_job.py), and the household-names guard, which reads every tracked file.
+  # A docs-only pull request: every test that reads docs/, the tracked tree included (app/tests/gates/test_docs_job.py).
   docs:
     needs: changes
     if: needs.changes.outputs.code == 'false'
@@ -70,7 +70,10 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt -r app/requirements-dev.txt
       - working-directory: app
-        run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_household_names.py tests/content/test_year_plan.py tests/gates/test_docs_job.py
+        run: >-
+          python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_household_names.py tests/content/test_year_plan.py
+          tests/gates/test_docs_job.py tests/gates/test_dir_width.py tests/gates/test_file_size.py tests/gates/test_function_size.py
+          tests/gates/test_suppressions.py
 
   # The whole suite, the structural gates in it (app/tests/gates/), in three shards dealt by measured time
   # (app/tests/shards.py); the last runs everything the others don't. `tests-cover` proves they add up to the suite.
