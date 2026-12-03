@@ -5,11 +5,11 @@ import { traceSave } from '../telemetry';
 
 export type Loaded = { kind: 'counter'; counter: Counter } | { kind: 'no-save' } | { kind: 'closed' };
 
-/** The most recently played save, or undefined when there is none. */
+/** The most recently played save, or undefined when there is none. Timestamps are compared as instants: their text varies in fraction and offset. */
 export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
   let best: SaveInfo | undefined;
   for (const save of saves) {
-    if (best === undefined || save.updated_at > best.updated_at) best = save;
+    if (best === undefined || Date.parse(save.updated_at) > Date.parse(best.updated_at)) best = save;
   }
   return best;
 }
@@ -22,15 +22,16 @@ async function counterOf(saveId: number, fetcher: typeof fetch): Promise<Loaded>
 
 let chosen: number | null = null;
 
-/** The save the next counter opens, picked on the title or the saves screen; null means the newest. */
+/** The save the next counter opens, picked on the title or the saves screen; null means the newest. A chosen save is opened without listing the saves again; one deleted meanwhile shows the closed shop. */
 export function chooseSave(saveId: number | null): void {
   chosen = saveId;
 }
 
 export async function loadCounter(fetcher: typeof fetch = fetch): Promise<Loaded> {
+  if (chosen !== null) return counterOf(chosen, fetcher);
   const list = await listSaves(fetcher);
   if (!list.ok) return { kind: 'closed' };
-  const save = list.value.saves.find((s) => s.save_id === chosen) ?? newestSave(list.value.saves);
+  const save = newestSave(list.value.saves);
   return save === undefined ? { kind: 'no-save' } : counterOf(save.save_id, fetcher);
 }
 

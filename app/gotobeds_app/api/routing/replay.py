@@ -10,11 +10,12 @@ from collections.abc import Callable, Coroutine
 from typing import Any
 
 from fastapi import Request, Response
-from fastapi.routing import APIRoute
 
-from .. import logs
-from ..db import failover, unit
-from ..saves.interface import Unavailable
+from ... import logs
+from ...db import failover, unit
+from ...saves.interface import Unavailable
+from ..errors import ErrorBody
+from .body_cap import CappedRoute
 
 log = logging.getLogger("gotobeds.db")
 Handler = Callable[[Request], Coroutine[Any, Any, Response]]
@@ -51,13 +52,13 @@ async def _attempt(handler: Handler, request: Request, may_replay: bool) -> Resp
             raise Unavailable("database") from ex
 
 
-class ReplayRoute(APIRoute):
-    """The route class of every route that touches the database."""
+class ReplayRoute(CappedRoute):
+    """The route class of every route that touches the database: the body is capped (body_cap.py) and read once, then
+    the handler runs under `once`. It documents the 503 a second failover answers."""
 
-    def get_route_handler(self) -> Handler:
-        original = super().get_route_handler()
+    def __init__(self, path: str, endpoint: Callable[..., Any], **kwargs: Any) -> None:
+        kwargs["responses"] = {503: {"model": ErrorBody}, **(kwargs.get("responses") or {})}
+        super().__init__(path, endpoint, **kwargs)
 
-        async def handler(request: Request) -> Response:
-            return await once(original, request)
-
-        return handler
+    async def run(self, handler: Handler, request: Request) -> Response:
+        return await once(handler, request)

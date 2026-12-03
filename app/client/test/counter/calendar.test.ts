@@ -14,6 +14,7 @@ import emptyCounter from './fixtures/empty_counter.json';
 import scheduleOne from './fixtures/schedule/day_one.json';
 import scheduleThirtyFive from './fixtures/schedule/day_thirty_five.json';
 import waitableOne from './fixtures/waitable_day_one.json';
+import previewCarter from './fixtures/wait_preview_carter.json';
 
 const json = (body: unknown): typeof fetch => async () => new Response(JSON.stringify(body), { status: 200 });
 const options = await loadOptions(1, json(waitableOne));
@@ -78,4 +79,15 @@ const walkToday = { ...scheduleThirtyFive, certain: scheduleThirtyFive.certain.m
 assert.deepEqual(weekOf(counterFrom(dueToday as StateView), [], walkToday)[0]?.pins, []);
 
 // With no wait on offer the panel has no heading either.
-assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), [], [], [], async () => undefined as never)).kids.length, 0);
+assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), 1, [], [], [], async () => undefined as never)).kids.length, 0);
+
+// A row draws its day from the list; opening it asks for the days that pass, and a preview that cannot be had leaves the list.
+const askedFor: string[] = [];
+const panel = asFake(drawWaits(asDoc(new FakeDocument()), 1, options, [], [], async () => undefined as never,
+  async (input) => { askedFor.push(String(input)); return new Response(JSON.stringify(previewCarter), { status: 200 }); }));
+assert.deepEqual(askedFor, [], 'listing the rows asks for no preview');
+const row = panel.all().find((e) => e.clickers.length > 0)!;
+row.click();
+await new Promise((resolve) => setTimeout(resolve, 0));
+assert.deepEqual(askedFor, ['/api/saves/1/wait-preview?target=carter']);
+assert.ok(panel.text.includes('Days that pass') && panel.text.includes('Monday 2 February'), 'the opened row lists the days the preview names');

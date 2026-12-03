@@ -22,6 +22,6 @@ assert.equal(await opened(), 3, 'nothing chosen opens the newest');
 chooseSave(2);
 assert.equal(await opened(), 2, 'a chosen save opens');
 chooseSave(99);
-assert.equal(await opened(), 3, 'a save that is gone falls back to the newest');
+assert.equal(await loadCounter(serving({ 'GET /api/saves/99/state': { status: 404, body: { error: 'gone' } } })).then((l) => l.kind), 'closed', 'a save that is gone is not drawn');
 chooseSave(null);
 assert.equal(await opened(), 3);

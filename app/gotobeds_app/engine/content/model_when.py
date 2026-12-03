@@ -21,9 +21,9 @@ class When:
     ring stands (`back_room/wall.py`, `RING_STATES`). With `heavier` set, `states` name which cost of that pair was paid
     more often (`endings/colour.py`, `heavier`). With `fate` set, `states` name list entries that meet that patron's
     fate in Everyone else is all right, or `"unmet"`: it holds once one named is written, or, for `"unmet"`, while none
-    is (`endings/fixed.py`, `fate_holds`): which way they let go. Exactly
-    one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`, `fiction`, `way`, `ring`, `heavier` and `fate` is
-    set; `also` holds further conditions, all of which must hold too."""
+    is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
+    was shown this day (`RETURNED_STATES`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
+    `fiction`, `way`, `ring`, `heavier`, `fate` and `returned` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -50,6 +50,8 @@ class When:
     """The two costs (`COSTS`) whose heavier one `states` names, in tie order, or None."""
     fate: str | None = None
     """The patron whose fate `states` reads by the entries that meet it, or None."""
+    returned: str | None = None
+    """`"today"` when `states` name whether a return scene was shown this day (`RETURNED_STATES`), or None."""
 
     @property
     def on_ending(self) -> bool:
@@ -61,4 +63,4 @@ class When:
         """This condition without `also`, then each of `also`; worked out once, since a `when` never changes."""
         return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
                      door=self.door, fiction=self.fiction, way=self.way,
-                     ring=self.ring, heavier=self.heavier, fate=self.fate), *self.also)
+                     ring=self.ring, heavier=self.heavier, fate=self.fate, returned=self.returned), *self.also)

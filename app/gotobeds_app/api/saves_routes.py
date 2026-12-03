@@ -5,9 +5,9 @@ from pydantic import BaseModel
 
 from ..saves.interface import MAX_SAVES, NotFound
 from .errors import RATE_LIMITED, ErrorBody
-from .replay import ReplayRoute
+from .routing.replay import ReplayRoute
 from .save_views import SaveInfo, account_infos, summarised
-from .session import Account, Svc, client_address, set_cookie
+from .session import Account, SaveId, Svc, client_address, set_cookie
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["saves"])
 
@@ -36,7 +36,7 @@ def create_save(account: Account, svc: Svc, request: Request, response: Response
 
 
 @router.get("/saves/{save_id}", response_model=SaveInfo, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_save(save_id: int, account: Account, svc: Svc) -> SaveInfo:
+def get_save(save_id: SaveId, account: Account, svc: Svc) -> SaveInfo:
     """Through `load`, so a save a newer build last wrote answers 503 here as it will for its commands."""
     if account is None:
         raise NotFound()
@@ -44,7 +44,7 @@ def get_save(save_id: int, account: Account, svc: Svc) -> SaveInfo:
 
 
 @router.delete("/saves/{save_id}", status_code=204, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def delete_save(save_id: int, account: Account, svc: Svc) -> None:
+def delete_save(save_id: SaveId, account: Account, svc: Svc) -> None:
     """Removes the save for good, the account's last one included: the account stays (docs/decisions.md, "The account
     is the browser")."""
     if account is None:

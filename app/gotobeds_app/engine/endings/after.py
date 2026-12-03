@@ -6,7 +6,8 @@ lapses no commission, gives no ring way and brings no sourcing (`passing/dawn.py
 they stood when the ending was fixed.
 
 Which beats come (`beats_on`): on the walk's dawn (`standing/costs.py`, `walk_day`) the marsh ending's `scenes` come in
-the morning and nothing else comes that day, the shop being empty; on any day after the one the ending was fixed on,
+the morning and nothing else comes that day, the shop being empty (bar a return already queued, which plays first,
+`pick.py`, `fix`); on any day after the one the ending was fixed on,
 only the beats whose `when` is about that ending (`names_ending`: its `ending`, its `door`, or a `fiction` it
 carries); before then, every beat placed. Once the last years are paid the walk is certain, so the days after its dawn
 read as the marsh's from that night on, before the dawn fixes it: what looks ahead (the calendar, `passing/reach.py`)

@@ -14,7 +14,7 @@ from ...accounts.interface import AccountsUnavailable
 from ...db import failover, unit
 from ...services import Services
 from ..errors import ErrorBody
-from ..replay import ReplayRoute
+from ..routing.replay import ReplayRoute
 from ..session import Account, Svc
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["account"])

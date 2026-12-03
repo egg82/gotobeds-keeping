@@ -123,6 +123,7 @@ with a planted violation proving it can fail.
 | per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
+| docs job | the `docs` job runs every test that reads a file under `docs/` (`app/tests/gates/test_docs_job.py`) |
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report.**
@@ -223,10 +224,10 @@ never a failure (`app/gotobeds_app/sim/story/nights.py`).
 
 ## Replay cost
 
-Every request rebuilds the save's state by replay, from the snapshot its last command left (`decisions.md`, "The game
-is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
+Every request rebuilds the save's state by replay, from the snapshot its last command or last replaying read left
+(`decisions.md`, "The game is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
 stores each simulator log as a real save, cut at the first command on days 30, 150, 284 and 417, and sends the next
-Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first command after a deploy
+Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first request after a deploy
 that changed the package) and with one. The bound is 100 ms, past which a response stops feeling instant.
 
 To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
