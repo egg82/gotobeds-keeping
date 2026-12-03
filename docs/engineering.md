@@ -224,10 +224,10 @@ never a failure (`app/gotobeds_app/sim/story/nights.py`).
 
 ## Replay cost
 
-Every request rebuilds the save's state by replay, from the snapshot its last command left (`decisions.md`, "The game
-is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
+Every request rebuilds the save's state by replay, from the snapshot its last command or last replaying read left
+(`decisions.md`, "The game is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
 stores each simulator log as a real save, cut at the first command on days 30, 150, 284 and 417, and sends the next
-Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first command after a deploy
+Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first request after a deploy
 that changed the package) and with one. The bound is 100 ms, past which a response stops feeling instant.
 
 To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
