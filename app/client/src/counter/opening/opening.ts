@@ -13,7 +13,7 @@ import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { play } from '../talk/play';
 import { currentPrefs } from '../../shell/prefs';
-import { drawBackdrop, fitBackdrop } from '../backdrop';
+import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
 import { drawBook, type News } from './book';
 import { drawPage } from './page';
 import { OPENING } from './text';
@@ -54,6 +54,7 @@ export class OpeningState implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const doc = layer.ownerDocument;
     const backdrop = drawBackdrop(doc, this.counter, this.shownLine(), 'opening-view');
+    takeOver(backdrop, layer.querySelector<HTMLElement>('.scene-pane'));
     layer.replaceChildren(...(backdrop === null ? [] : [backdrop]), el(doc, 'div', `opening at-${this.step}`, this.bookScene(doc)));
     fitBackdrop(backdrop);
     layer.querySelector<HTMLElement>('.field, .go, .open')?.focus({ preventScroll: true });
