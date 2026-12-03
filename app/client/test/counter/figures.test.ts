@@ -8,7 +8,9 @@ import { plaque } from '../../src/counter/scene';
 import { drawWork, itemBlock } from '../../src/counter/talk/choices';
 import { drawLedger } from '../../src/counter/talk/ledger';
 import { letGoLines } from '../../src/counter/time/letgo';
+import { readFileSync } from 'node:fs';
 import { FakeDocument, FakeElement, asDoc, asFake } from '../dom';
+import customerHere from './fixtures/customer/at_counter.json';
 import endNight from './fixtures/end_slot_preview_night_lapse.json';
 import eelAfternoon from '../make/fixtures/eel_afternoon.json';
 import carterCame from './fixtures/wait_for_carter_result.json';
@@ -71,3 +73,18 @@ assert.deepEqual([waiting.wants.length, waiting.recipes.map((r) => r.id), kinds(
 // The control: a note with an offered make drawn as if nothing were offered has no cost, and the check catches it.
 const costless = asFake(drawLedger(doc, [], () => undefined, counterFrom(eelAfternoon as StateView).wants, 2, null, []));
 assert.throws(() => assert.deepEqual(kinds(costless), ['Takes 2 hours']), 'an offered make with no cost on its note fails');
+
+// One cost style (#350): the want note's cost and the customer card's cost each sit in a `.cost`, and one rule styles
+// every `.cost` the page draws, so the two cannot drift apart.
+const styled = (node: FakeElement): boolean => labelled(node).filter((f) => (f.attrs['aria-label'] ?? '').startsWith('Takes'))
+  .every((f) => f.closest('.cost') !== null) && labelled(node).length > 0;
+const here = counterFrom(customerHere as StateView);
+assert.ok(styled(asFake(drawWork(doc, here.visit, true, here.slot))), 'the customer card draws its cost in .cost');
+assert.ok(styled(wall(counterFrom(eelAfternoon as StateView))), 'the want note draws its cost in .cost');
+const rule = readFileSync('src/counter/talk/talk.css', 'utf8').split('\n').find((l) => l.includes('.note .cost')) ?? '';
+assert.ok(['.trade-card .cost', '.recipe .cost', '.note .cost'].every((s) => rule.includes(s)) && rule.includes('{'), 'one rule styles them all');
+// The control: a note whose cost is drawn as the note's plain date line (`.due`) fails the same check.
+const plain = new FakeElement('li', new FakeDocument());
+plain.append(asFake(partsEl(doc, [figure('2 h', 'Takes 2 hours', 'Takes')])[0] as HTMLElement));
+plain.className = 'note';
+assert.equal(styled(plain), false, 'a note cost outside .cost fails');

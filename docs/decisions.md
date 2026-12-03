@@ -223,7 +223,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
-  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. Letting a
+  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
+  says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
+  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  mortar recipe and a want's note share one style rule. Letting a
   customer go is free. There is no saved-recipe discount: nothing ties a family to a recipe the player saves. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day

@@ -101,7 +101,7 @@ function drawWant(doc: Document, want: WantView, send: Send, today: number, slot
   li.dataset['visit'] = want.scene;
   const under = wantUnder(want, today);
   if (under !== null) li.append(el(doc, 'span', 'due', under));
-  if (offered.includes(want.recipe)) li.append(priceEl(doc, costFigures(want.make_hours, want.make_refused, slot), 'due'));
+  if (offered.includes(want.recipe)) li.append(priceEl(doc, costFigures(want.make_hours, want.make_refused, slot), 'cost'));
   li.append(actionButton(doc, 'note_decline', { name: want.decline, visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
   return li;
 }

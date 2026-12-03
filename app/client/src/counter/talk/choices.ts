@@ -182,9 +182,16 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** A diagnosis whose serve takes hours: what it takes ("1 h"), and, when the slot has fewer, what is left ("0 h left"). */
+/** A diagnosis whose serve takes hours: whose serve it is and what it takes ("Serving Ivy · Takes 1 h", the name from
+ * the visit's `who`), and, when the slot has fewer, what is left ("0 h left"). Its accessible name is whose it is. */
 function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
-  return el(doc, 'div', 'case-slot trade-card cost-card', ...costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot)));
+  const whose = `Serving ${firstName(visit)}`;
+  const [takes, ...left] = costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot));
+  const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', whose), ' · ', ...(takes === undefined ? [] : [takes]));
+  const card = el(doc, 'div', 'case-slot trade-card cost-card', row, ...left);
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-label', whose);
+  return card;
 }
 
 /** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, Ebba's

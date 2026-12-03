@@ -22,7 +22,6 @@
 .recipe .k { color: var(--g4); font-size: .85em; }
 .recipe .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
 .recipe .item { display: inline-flex; align-items: center; gap: .3em; }
-.recipe .cost { font-weight: 400; color: #7a4d0b; }
 .recipe .make-go { justify-self: end; min-width: 7em; margin-top: .2em; }
 .recipe .make-go:disabled { opacity: .5; cursor: default; }
 /* Who a remedy someone is owed is for: each owed commission, then the shelf, as radio buttons on one wrapping row. */
