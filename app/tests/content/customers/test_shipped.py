@@ -1,7 +1,7 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
 after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from one of four
-shared families; three come each morning from day 4 until the keeping is usually first done, and later mornings rise
-from two to three once it has been. Letting one go is free and leaves no record at all;
+shared families; from day 4 every played morning before the ending brings three, keeping or not, or as many as the
+day's own beats leave free. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
 from dataclasses import replace
@@ -10,6 +10,7 @@ import pytest
 
 from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Visit, Wait, apply, counter, is_customer,
                                  new_game, promises_kept, replay, slot_beats)
+from gotobeds_app.engine.counter.customers import theirs
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
 
@@ -20,24 +21,23 @@ DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sl
 """Bryony served, her tea made for her (making's First), Ebba's label read."""
 
 
-def test_every_played_day_before_the_endings_writes_its_morning_count_and_no_afternoon_has_any() -> None:
-    written = {d.day: (dict(d.customers), dict(d.customers_taught)) for d in LIB.content.days.played}
-    assert written[1] == ({Slot.MORNING: 1}, {}) and written[4] == written[41] == ({Slot.MORNING: 3}, {})
-    assert written[46] == ({Slot.MORNING: 2}, {Slot.MORNING: 3})
-    assert all(Slot.AFTERNOON not in c and Slot.AFTERNOON not in t for c, t in written.values())
-    assert POOL is not None and POOL.taught == "keeping", "the rise waits on the second working, the keeping"
+def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free() -> None:
+    assert POOL is not None and LIB.content.endings is not None
+    written = {d.day: dict(d.customers) for d in LIB.content.days.played}
+    assert written[1] == written[2] == {Slot.MORNING: 1}
+    for day, counts in written.items():
+        if 4 <= day < LIB.content.endings.day:
+            season = WORLD.calendar.facts(day).season
+            free = {WORLD.content.visit_by_id[c.visit].villager for c in POOL.of(season)} - theirs(LIB.content, day)
+            assert counts == {Slot.MORNING: min(3, len(free))}, day
+    assert all(Slot.AFTERNOON not in c for c in written.values())
 
 
-def test_mornings_rise_to_three_only_after_the_night_the_keeping_was_first_done() -> None:
+def test_a_keeping_done_changes_nobody_who_comes() -> None:
     day = replace(new_game(1, WORLD), day=46)
-    untaught = [b for b in slot_beats(day, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]
     kept = replace(day, workings=((10, "keeping"),))
-    taught = [b for b in slot_beats(kept, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]
-    released = replace(day, workings=((10, "releasing"),))
-    assert (len(untaught), len(taught)) == (2, 3)
-    assert len([b for b in slot_beats(released, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]) == 2, "only the keeping"
-    late = replace(day, workings=((46, "keeping"),))
-    assert len([b for b in slot_beats(late, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]) == 2, "a night after the morning"
+    assert [b for b in slot_beats(day, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)] == \
+        [b for b in slot_beats(kept, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]
 
 
 def test_a_customer_served_is_no_promise_kept_for_the_shops_colouring() -> None:
