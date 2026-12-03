@@ -115,6 +115,15 @@ class Saves(Protocol):
         previous command, left out when that one's time is unknown), never with its payload."""
         ...
 
+    def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:
+        """Writes `snapshot`, the state the save's first `position` commands give, as its snapshot under this build's
+        rules, for a read that replayed past the snapshot it loaded. Best effort: it never raises, never waits on a lock
+        and never holds the save's row, so a read answers whether or not it was written. Nothing is written when the save
+        holds a snapshot at a later position, or one at that position under these rules, or a later build last wrote it.
+        During a deploy two builds share the save's one snapshot, and each read that replayed takes it at the same
+        position for its own build; once the older build is gone the save's next read takes it for good."""
+        ...
+
     def delete(self, account_id: int, save_id: int) -> None:
         """Removes the save for good, the account's last one too: an account with no save stays (docs/decisions.md, "The
         account is the browser"). NotFound."""
@@ -135,6 +144,9 @@ class NullSaves:
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
         raise Unavailable("database")
+
+    def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:
+        pass
 
     def delete(self, account_id: int, save_id: int) -> None:
         raise Unavailable("database")

@@ -1,4 +1,4 @@
-"""The route class replays a failover once, or answers 503 (api/replay.py), against a real database and a real
+"""The route class replays a failover once, or answers 503 (api/routing/replay.py), against a real database and a real
 read-only primary."""
 from collections.abc import Generator
 
@@ -10,7 +10,7 @@ from psycopg import errors, sql
 from sqlalchemy import text
 
 from gotobeds_app.api import errors as api_errors
-from gotobeds_app.api.replay import ReplayRoute
+from gotobeds_app.api.routing.replay import ReplayRoute
 from gotobeds_app.db import unit
 from gotobeds_app.db.engine import Database, connect
 from gotobeds_app.saves.interface import Info

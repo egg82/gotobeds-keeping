@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from ..saves.interface import MAX_SAVES
 from .errors import RATE_LIMITED, ApiError, ErrorBody
-from .replay import ReplayRoute
+from .routing.replay import ReplayRoute
 from .save_views import SaveInfo, account_infos
 from .session import COOKIE, Account, Svc, client_address, set_cookie
 

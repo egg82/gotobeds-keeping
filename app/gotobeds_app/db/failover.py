@@ -4,7 +4,7 @@ A failover error is SQLSTATE 25006 (read-only transaction), SQLSTATE class 08 (c
 intervention), a psycopg OperationalError with no SQLSTATE (the client lost the connection), or the pool timing out
 with no writable connection. Whether a request that met one may be replayed turns on whether anything it wrote could
 have committed: one whose COMMIT was sent after a write cannot be told from one that took effect, so a replay could
-apply it twice. `track` watches that on an engine; the request's route class (api/replay.py) reads it.
+apply it twice. `track` watches that on an engine; the request's route class (api/routing/replay.py) reads it.
 
 A service turns a failover into its own "unavailable" error with `translating`, keeping the original as `__cause__`;
 `classify` follows that chain, so the route class still sees what happened."""
@@ -83,6 +83,17 @@ def start_attempt() -> Attempt:
     found = Attempt()
     _current.set(found)
     return found
+
+
+@contextmanager
+def untracked() -> Generator[None]:
+    """Leaves the block's transactions off the current Attempt: for a write that running the request again repeats
+    harmlessly, so a failover later in the request may still replay it."""
+    token = _current.set(None)
+    try:
+        yield
+    finally:
+        _current.reset(token)
 
 
 def replayable(attempt: Attempt, failure: Failure) -> bool:

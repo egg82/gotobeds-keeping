@@ -100,10 +100,19 @@ player's commands, so any save can be replayed exactly.
 Replay starts from the save's snapshot: the state after its latest command, written beside the log in the same
 statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
 digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
-request replay the whole log once, and no build ever reads a state another build's rules produced. Without it a
+request replay the whole log once, and no build ever reads a state another build's rules produced. A read that replayed
+past its snapshot leaves one at the log length it loaded, so the next read does not replay again. That write is a cache
+fill and never costs the read: it never holds the save's row, gives up rather than wait on a lock a command holds,
+writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
+While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
+build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
+reads wrote snapshots; once the old pods are gone the save's next read settles it. Without it a
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 
+- **Rejected:** recording the writing release on each snapshot so an older build's read never takes it back during a
+  deploy. It needs a column every writer sets, and the turn-taking it prevents lasts only while both builds serve, at
+  no more replay than every read paid before.
 - **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
   page; the digest drops them exactly when the code or content replay reads changes.
 - **Rejected:** pickling the state. The stored form is JSON the engine writes and reads back field by field, so a
@@ -759,7 +768,7 @@ simulator checks. It reads the finishing piece's `when` against where the calend
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
 counting once the visits only one of which can move trust, and a remedy owed at the counter moving it only from the
 first place it can be handed over (as the villager is served, else at the next beat of theirs or their call-back,
-`engine/passing/handed.py`). It is an upper bound, so "too late" is always true. The
+`engine/passing/handed.py`), and night work owed (a threading, releasing, calling back or forgetting) moving it only from that day's night, after the day's beats. It is an upper bound, so "too late" is always true. The
 order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
 visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
 one earlier in it. On Wat's fourth visit's day, Kit's sleep tea handed over as he is served, or set aside by noon so he

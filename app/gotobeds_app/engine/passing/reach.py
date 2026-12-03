@@ -3,7 +3,7 @@ read from where the calendar places the beats still to come, the ledger, the rec
 
 It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the
-engine cannot list, so any state); trust can rise by at most each still-possible visit's best `meets` for that patron
+engine cannot list, so any state, and night work records it only from that day's night); trust can rise by at most each still-possible visit's best `meets` for that patron
 (`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's; a remedy owed at the counter
 moves it only once it can be handed over, `handed.py`) and fall by one per promise that can still break, never below the bond once
 reached; asking cannot be unsaid, nor a way's piece unwritten, nor an entry meeting a fate unwritten, and one not
@@ -195,7 +195,7 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
         return True
     reached = _records(world, beat)
     if now != "unmet":
-        return (not frozen(state) and given.first(beat, here(state)) <= before
+        return (not frozen(state) and _settling(state, beat, given) <= before
                 and (reached is ANY or bool(states & reached)))
     at = to_come(state, world, beat)
     if at is None or at >= before or not _comes(state, world, beat, at, given, (*path, beat)):
@@ -203,6 +203,13 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
     if not states & {"open", "owed"} and given.first(beat, _after(at)) > before:
         return False
     return reached is ANY or bool(states & reached)
+
+
+def _settling(state: State, beat: str, given: Given) -> Pos:
+    """The earliest place `beat`, already open or owed, can settle: night work owed is done at night, so no earlier than
+    the night of the day it would settle on."""
+    at = given.first(beat, here(state))
+    return max(at, (at[0], ORDER.index(Slot.NIGHT), 0)) if any(o.visit == beat and o.at_night for o in state.ledger) else at
 
 
 def _after(at: Pos) -> Pos:
@@ -242,13 +249,12 @@ def _movers(world: World, patron: str) -> tuple[Visit, ...]:
 def _trust_range(state: State, world: World, patron: str, before: Pos, given: Given,
                  path: tuple[str, ...]) -> tuple[int, int]:
     """The lowest and highest trust `patron` can stand at before `before`."""
-    now = here(state)
     live: list[tuple[Visit, int]] = []
     for v in _movers(world, patron):
         if v.id in given.gone or v.id in path:
             continue
         at = standing(state, v.id)
-        if at in ("open", "owed") and (settle := given.first(v.id, now)) <= before:
+        if at in ("open", "owed") and (settle := _settling(state, v.id, given)) <= before:
             live.append((v, gain_by(state, world, v, patron, settle, False, before)))
         elif at == "unmet" and (pos := to_come(state, world, v.id)) is not None \
                 and (settle := given.first(v.id, _after(pos))) <= before \
