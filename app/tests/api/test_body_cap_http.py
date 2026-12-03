@@ -1,0 +1,35 @@
+"""A write route refuses a body over the cap with 413 before it is parsed or any session or limit runs, whether the
+length is declared or the body is chunked."""
+import json
+from collections.abc import Iterator
+
+import pytest
+from fastapi.testclient import TestClient
+
+W = {"Origin": "https://testserver", "Content-Type": "application/json"}
+OVER = 64 * 1024
+WRITES = ["/api/join", "/api/join-preview", "/api/saves/1/commands", "/api/achievements/seen", "/api/saves", "/api/transfer-code"]
+
+
+def padded() -> bytes:
+    return json.dumps({"code": "x", "pad": "z" * OVER}).encode()
+
+
+def chunked() -> Iterator[bytes]:
+    yield b'{"code": "x", "pad": "'
+    yield b"z" * OVER
+    yield b'"}'
+
+
+@pytest.mark.xfail(strict=True, reason="no cap on write bodies yet")
+@pytest.mark.parametrize("path", WRITES)
+def test_an_oversized_body_is_refused_before_it_is_parsed(app_client: TestClient, path: str):
+    sent = app_client.post(path, content=padded(), headers=W)
+    assert (sent.status_code, sent.json()) == (413, {"error": "too_large"})
+
+
+@pytest.mark.xfail(strict=True, reason="no cap on write bodies yet")
+@pytest.mark.parametrize("path", WRITES)
+def test_an_oversized_chunked_body_is_refused(app_client: TestClient, path: str):
+    sent = app_client.post(path, content=chunked(), headers=W)
+    assert (sent.status_code, sent.json()) == (413, {"error": "too_large"})
