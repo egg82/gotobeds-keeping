@@ -48,7 +48,7 @@ only when the game's answer for its seed moves. A scenario that needs another dr
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version), strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
+service, production's version) in three shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
@@ -120,7 +120,9 @@ with a planted violation proving it can fail.
 | doc citations | backticked paths in this file and `systems.md` resolve, or carry `<!--planned-->` |
 | OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
-| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`) |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again |
+| test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
+| render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report.**
@@ -132,8 +134,10 @@ a docs-only one about a minute; each job's `timeout-minutes` is its budget. A un
 and in every subagent, run the tests a change touches plus the gates; CI runs the rest, spread over the runner's
 cores (`-n auto`), so no test may depend on another's state or order.
 
-The `tests` job's limit is 3 minutes and it aims at about half that, setup included, so new content has room before
-the limit. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
+Each `tests` shard's limit is 3 minutes and it aims at about half that, setup included, so new content has room before
+the limit. The shards are dealt by measured time: `app/tests/shards.py` names the directories of the first two, and the
+last runs everything they don't, so a new test directory lands in it without a list to edit; re-deal when one shard's
+measured time drifts well off the others'. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
 the shipped content once, through `gotobeds_app.services.shipped()`; a test calls `load_content` itself only to load
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
 representative of each class and nightly for all ("Simulator").

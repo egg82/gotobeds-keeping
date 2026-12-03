@@ -72,12 +72,17 @@ jobs:
       - working-directory: app
         run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_household_names.py
 
-  # The whole suite, the structural gates in it (app/tests/gates/).
+  # The whole suite, the structural gates in it (app/tests/gates/), in three shards dealt by measured time
+  # (app/tests/shards.py); the last runs everything the others don't. `tests-cover` proves they add up to the suite.
   tests:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [sim, branch, rest]
     env:
       # app/tests/gates/test_household_names.py: the names, held only as this secret; unset (forks), it skips.
       GOTOBEDS_HOUSEHOLD_NAMES: ${{ secrets.GOTOBEDS_HOUSEHOLD_NAMES }}
@@ -107,7 +112,24 @@ jobs:
           docker logs pg
           exit 1
       - working-directory: app
-        run: python -m pytest -q -rs -n auto --durations=30
+        run: python -m pytest -q -rs -n auto --durations=30 $(python -m tests.shards args ${{ matrix.shard }})
+
+  # Every test id collected by exactly one shard: a gap or an overlap fails here, not as a test that never ran.
+  tests-cover:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - run: pip install -r app/requirements.txt -r app/requirements-dev.txt
+      - working-directory: app
+        run: python -m tests.shards cover
 
   pyright:
     needs: changes
@@ -154,7 +176,8 @@ jobs:
 
   # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, and every screen's
   # controls held to the action vocabulary, against the built bundle with its API and art stubbed, so it needs neither
-  # the server nor the bought art. Two legs side by side, since the browser's setup alone takes a minute.
+  # the server nor the bought art. Three legs side by side, since the browser's setup alone takes a minute; each is a
+  # `test:render:<part>` script, and app/tests/gates/test_render_legs.py holds every render check to exactly one.
   render:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -163,7 +186,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [layout, actions]
+        part: [phone, story, actions]
     defaults:
       run:
         working-directory: app/client
@@ -270,7 +293,7 @@ jobs:
   # unless every job this run was meant to run succeeded and every other one was skipped.
   ci-ok:
     if: always()
-    needs: [changes, docs, tests, pyright, client, render, sim-sweep, sim-floor, app-image]
+    needs: [changes, docs, tests, tests-cover, pyright, client, render, sim-sweep, sim-floor, app-image]
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -280,7 +303,7 @@ jobs:
         run: |
           echo "$NEEDS" | jq -c 'map_values(.result)'
           echo "$NEEDS" | jq -e --arg code "$CODE" '
-            (["changes"] + (if $code == "true" then ["tests", "pyright", "client", "render", "sim-sweep", "sim-floor", "app-image"] else ["docs"] end)) as $wanted
+            (["changes"] + (if $code == "true" then ["tests", "tests-cover", "pyright", "client", "render", "sim-sweep", "sim-floor", "app-image"] else ["docs"] end)) as $wanted
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null
