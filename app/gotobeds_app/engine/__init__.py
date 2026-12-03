@@ -237,7 +237,7 @@ from .endings.after import about_ending, frozen, has_scenes, scene_step
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import holds, standing, when_of
+from .passing.beat_state import RETURNED_STATES, holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -272,7 +272,7 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "RING_STATES", "ring_state",
+    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "RING_STATES", "RETURNED_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",
