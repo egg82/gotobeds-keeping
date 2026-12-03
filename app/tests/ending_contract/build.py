@@ -65,6 +65,9 @@ class Rel:
         self.outcome = outcome
         self.ring = "ring"
 
+    def one_tap(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> bool:
+        return False
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         return Released(self.outcome, False)
 

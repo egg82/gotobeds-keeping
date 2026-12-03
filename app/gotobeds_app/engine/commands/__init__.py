@@ -30,7 +30,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Source(sourcing)  ("source", {"sourcing": str}): bring stock in by the afternoon's sourcing with that id
                  (`supply/source.py`).
     Unthread(visit, charms)  ("unthread", {"visit": str, "charms": [str, ...]}): release the keeping a commission owes
-                 at night, taking `charms` off in that order, and unthread it (`back_room/release.py`).
+                 at night, taking `charms` off in that order, and unthread it (`back_room/release.py`); no charms, on a
+                 releasing that plays in one tap (`ReleaseWork.one_tap`), take off its one winning set.
     CallBack(visit, layers)  ("call_back", {"visit": str, "layers": [str, ...]}): call back what a commission owes at
                  night, sealing a bottle of `layers`, bottom first (`back_room/call.py`).
     Terms(visit, term)  ("terms", {"visit": str, "term": str}): take a term for the night job `visit` while its terms are

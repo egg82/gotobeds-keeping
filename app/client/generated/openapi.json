@@ -4955,6 +4955,10 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "one_tap": {
+            "type": "boolean",
+            "title": "One Tap"
           }
         },
         "type": "object",
@@ -4967,7 +4971,8 @@
           "sleeps",
           "later",
           "workable",
-          "sticks_mark"
+          "sticks_mark",
+          "one_tap"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."

@@ -27,7 +27,8 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   the back step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`, on their first visit after). Once an ending is
   fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `figures`), and on the marsh walk's dawn the window draws the shopkeeper's own figure and Ebba's side by side at the third post, she having come to her nearest holder.
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
-  day 41), calling back (Wat's offer, summer).
+  day 41), calling back (Wat's offer, summer). A releasing after Abner's guided First is one tap unless the solver finds
+  two winning charm sets (`decisions.md`, "A release with one winning charm set plays as one tap").
 - **Ordinary customers have no rows.** Each played morning before the ending day writes how many come after its beats
   (`customers` in `days.json`): one on days 1 and 2, then three, fewer on a day whose own beats bring most of the regulars they are drawn from. Who comes is the seed's (`decisions.md`, "The front room's ordinary
   customers").

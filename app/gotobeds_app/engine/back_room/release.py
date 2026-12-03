@@ -17,7 +17,7 @@ subjects settled (`Hung.off`, `Hung.settled`), which the next releasing on it op
 `release_work(state, world)` lists every commission owed a releasing, in ledger order, with how its ring hangs now
 (the charms off it and the subjects settled by earlier releasings), what it costs (its hours,
 and the morning it sleeps through with the beats that morning would bring, which come in the afternoon instead) and
-why `Unthread` would be refused before the ring is read. It is the listing the page offers and the unthread's commit
+why `Unthread` would be refused before the ring is read, and whether it plays in one tap. It is the listing the page offers and the unthread's commit
 preview: what it shows is what `Unthread` does."""
 
 from dataclasses import dataclass, replace
@@ -54,6 +54,8 @@ class ReleaseWork:
     """The charms earlier releasings took off the ring's cord (`Hung.off`): the case opens without them."""
     settled: tuple[str, ...] = ()
     """The subjects earlier releasings freed for good (`Hung.settled`): the case opens with them settled."""
+    one_tap: bool = False
+    """From the ring as it hangs, it plays in one tap (`Release.one_tap`): `Unthread` with no charms does it."""
 
 
 def _owed(state: State, visit: str) -> Open | None:
@@ -80,9 +82,10 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 def _work(state: State, world: World, entry: Open, release: str) -> ReleaseWork:
     ring = world.releases[release].ring
     current = hung(state, ring)
+    off, settled = ((), ()) if current is None else (current.off, current.settled)
     return ReleaseWork(entry.visit, release, ring, entry.due, NIGHT_WORK_HOURS, state.day + 1,
                        placed(world, state.day + 1, Slot.MORNING), _refusal(state, world, entry.visit),
-                       () if current is None else current.off, () if current is None else current.settled)
+                       off, settled, world.releases[release].one_tap(off, settled))
 
 
 def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
@@ -117,7 +120,7 @@ def unthread(state: State, world: World, command: Unthread) -> State:
     case = world.releases[entry.releases or ""]
     ring = hung(state, case.ring)
     done: Released = case.unthread(command.charms, *((ring.off, ring.settled) if ring else ((), ())))
-    after = (_let_out(_sleep(after), case.ring, command.charms, done.frees) if done.partial
+    after = (_let_out(_sleep(after), case.ring, done.taken, done.frees) if done.partial
              else _end_keeping(_sleep(after), case.ring))
     visit = visit_of(world, entry.visit)
     if visit is not None and entry.outcome is not None:

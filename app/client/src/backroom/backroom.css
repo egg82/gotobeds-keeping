@@ -59,9 +59,9 @@
 .keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
 .keep .renew .price { font-size: .85em; color: var(--g7); }
 
-/* Staying up: the back room's one choice, priced in the morning it costs. */
-.choices .stay-up { flex-direction: column; align-items: flex-start; gap: .15em; }
-.choices .stay-up .price, .choices .stay-up .k { font-size: .85em; color: var(--g7); }
+/* Staying up and a one-tap releasing: the back room's choices, each priced in the morning it costs. */
+.choices .stay-up, .choices .unthread-now { flex-direction: column; align-items: flex-start; gap: .15em; }
+.choices .stay-up .price, .choices .stay-up .k, .choices .unthread-now .price, .choices .unthread-now .k { font-size: .85em; color: var(--g7); }
 /* A jar lit since the shelf was last opened: the shelf's button glints, a still frame (no animation, so reduced motion
    loses nothing), with its jar drawn warm instead of graded. */
 .shelf .obj.glint { --fr: var(--f-live_hi); outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }

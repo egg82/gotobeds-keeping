@@ -177,7 +177,8 @@
     }
    ],
    "workable": true,
-   "sticks_mark": null
+   "sticks_mark": null,
+   "one_tap": false
   }
  ],
  "call_work": [],

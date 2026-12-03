@@ -86,6 +86,7 @@ export class BackRoomState implements PageState {
     return {
       openWork: (work, control) => this.openWork(view, work, control),
       renew: (renew, control) => void this.send(view, control, 'renew', { ring: renew.ring }),
+      unthreadNow: (work, control) => void this.send(view, control, 'unthread', { visit: work.visit, charms: [] }),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
@@ -145,9 +146,10 @@ export class BackRoomState implements PageState {
       });
   }
 
-  /** Staying up and renewing a ring are one tap each: the command is sent here, and the room redraws from the state it
-   * returns. */
-  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew', payload: Record<string, string>): Promise<void> {
+  /** Staying up, renewing a ring and a releasing with one winning charm set are one tap each: the command is sent here,
+   * and the room redraws from the state it returns. */
+  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew' | 'unthread',
+    payload: Record<string, string | readonly string[]>): Promise<void> {
     if (this.sending) return;
     this.sending = true;
     const outcome = await postCommand(view.save_id, view.commands, kind, payload);

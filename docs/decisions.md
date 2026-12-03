@@ -586,6 +586,16 @@ ones come more often, the less fun or harder ones less often, and the easier one
 grow most; threading and the forgetting grow slowly; unthreading stays flat and varies its structure. This sits inside
 what the story allows, and under the ceilings above.
 
+**A release with one winning charm set plays as one tap; the guided First always plays** (design session, 2026-12-03,
+#305). A releasing whose winning plans all take off the same charms, in whatever order, has nothing to decide, and it
+already fails the solver's rule that the answers that win differ. So it is done from the back room's choices row in one
+tap, with the price and note its slip would have shown, and no surface opens; the engine takes that set off. The count
+is the solver's (`Check.sets`, read from the ring as it hangs, so a missed visit can change it), never a list of cases:
+Abner's served-in-turn releases are one tap until his cord gives them two answers, which needs no code change. A case
+with a guided First plays its surface whatever the count, since that is where the working is taught. The content checks
+are unchanged: every case still passes the solver from every start, so a case that later gains a second answer is
+already a sound puzzle.
+
 Only the owner raises a
 ceiling, after playtest, never to fit one case.
 

@@ -1534,6 +1534,8 @@ export interface components {
             workable: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            /** One Tap */
+            one_tap: boolean;
         };
         /** RemedyView */
         RemedyView: {
