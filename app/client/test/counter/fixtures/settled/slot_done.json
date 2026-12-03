@@ -222,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_cat",
+   "id": "idle_winter_candle",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -231,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A cat walks the length of the outside sill, stopping at each pane to look in.",
+     "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
      "points_at": [],
      "cue": null
     }

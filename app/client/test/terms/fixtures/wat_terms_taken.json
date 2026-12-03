@@ -15,90 +15,42 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "amos_hands_chilblains",
+   "beat": "hob_ache_rheumatism",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "amos",
-     "name": "Amos Rook",
-     "portrait": "amos"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     }
    ],
    "lines": [
     {
-     "id": "amos_arrives",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Amos Rook ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "comes over from the church across the street",
-       "points_at": [],
-       "cue": "door"
-      },
-      {
-       "text": " with chalk dust on his fingers.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "amos_greets",
+     "id": "hob_ache_rheumatism_ask",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "amos_hands_chilblains_ask",
-     "speaker": {
-      "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "The cold in that church has got into my fingers. I'd like ",
+       "text": "I think I've ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "a poultice",
+       "text": "sprained my knee",
        "points_at": [
         {
          "kind": "condition",
-         "id": "festered"
+         "id": "sprain"
         }
        ],
        "cue": null
       },
       {
-       "text": " on them, if you'd be so good.",
+       "text": " getting the cows in. Could you make me up a cold compress for it?",
        "points_at": [],
        "cue": null
       }
@@ -108,41 +60,41 @@
      "light": null
     },
     {
-     "id": "amos_hands_chilblains_signs",
+     "id": "hob_ache_rheumatism_signs",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "They burn and they've gone red",
+       "text": "It's swollen up round the joint",
        "points_at": [
         {
          "kind": "feature",
-         "id": "hot"
+         "id": "swollen"
         }
        ],
        "cue": null
       },
       {
-       "text": ", but ",
+       "text": ", mind, and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "the skin's whole",
+       "text": "it's always worse in wet weather",
        "points_at": [
         {
          "kind": "feature",
-         "id": "split"
+         "id": "damp"
         }
        ],
        "cue": null
       },
       {
-       "text": ". I looked.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }
@@ -152,16 +104,16 @@
      "light": null
     },
     {
-     "id": "amos_hands_chilblains_news",
+     "id": "hob_ache_rheumatism_news",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "hob",
+      "name": "Hob Dunnage"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "I've been asked to dig a new drain along the churchyard wall, at my age.",
+       "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
        "points_at": [],
        "cue": null
       }
@@ -171,10 +123,26 @@
      "light": null
     }
    ],
-   "case": "hands_chilblains",
+   "case": "ache_rheumatism",
    "guided": false,
    "trade": null,
    "picks": null,
+   "pages": [
+    {
+     "villager": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "trades": "He pays for his chest syrup in butter from his dairy.",
+     "history": [
+      "He keeps the dairy, and his paddock runs beside Wat Fenner's."
+     ],
+     "ebba": [
+      "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+     ]
+    }
+   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

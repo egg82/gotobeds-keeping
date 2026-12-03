@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "amos_ache_rheumatism",
+  "beat": "amos_ache_stiff",
   "kind": "diagnosis",
   "who": [
    {
@@ -29,55 +29,7 @@
   ],
   "lines": [
    {
-    "id": "amos_arrives",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Amos Rook ",
-      "points_at": [],
-      "cue": null
-     },
-     {
-      "text": "comes over from the church across the street",
-      "points_at": [],
-      "cue": "door"
-     },
-     {
-      "text": " with chalk dust on his fingers.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "amos_greets",
-    "speaker": {
-     "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "amos_ache_rheumatism_ask",
+    "id": "amos_ache_stiff_ask",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -86,22 +38,22 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "I believe I've ",
+      "text": "I'd like some willow-bark tea, if you'd be so good. I think ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "sprained my knee",
+      "text": "the rheumatism",
       "points_at": [
        {
         "kind": "condition",
-        "id": "sprain"
+        "id": "rheumatism"
        }
       ],
       "cue": null
      },
      {
-      "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
+      "text": " has got into my shoulders.",
       "points_at": [],
       "cue": null
      }
@@ -111,7 +63,7 @@
     "light": null
    },
    {
-    "id": "amos_ache_rheumatism_signs",
+    "id": "amos_ache_stiff_signs",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -120,7 +72,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It has swollen round the joint",
+      "text": "There's no swelling",
       "points_at": [
        {
         "kind": "feature",
@@ -130,12 +82,12 @@
       "cue": null
      },
      {
-      "text": ", and ",
+      "text": ". I've looked. But ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it's always worse when the weather is damp",
+      "text": "they ache in wet weather",
       "points_at": [
        {
         "kind": "feature",
@@ -145,7 +97,7 @@
       "cue": null
      },
      {
-      "text": ". I can tell when rain is coming a day ahead.",
+      "text": ", and they stiffen up in the cold church.",
       "points_at": [],
       "cue": null
      }
@@ -155,7 +107,7 @@
     "light": null
    },
    {
-    "id": "amos_ache_rheumatism_news",
+    "id": "amos_ache_stiff_news",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -164,7 +116,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
+      "text": "I found a heron standing in the church porch this morning, as if it was waiting for the service.",
       "points_at": [],
       "cue": null
      }
@@ -174,10 +126,26 @@
     "light": null
    }
   ],
-  "case": "ache_rheumatism",
+  "case": "ache_stiff",
   "guided": false,
   "trade": null,
   "picks": null,
+  "pages": [
+   {
+    "villager": {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    },
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "history": [
+     "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
+    ],
+    "ebba": [
+     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+    ]
+   }
+  ],
   "guides_make": null,
   "terms": null,
   "sealed_until": null,

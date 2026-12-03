@@ -18,90 +18,42 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "hob_cough_chesty",
+  "beat": "amos_ache_stiff",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "hob",
-    "name": "Hob Dunnage",
-    "portrait": "hob"
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
    }
   ],
   "lines": [
    {
-    "id": "hob_arrives",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Hob Dunnage ",
-      "points_at": [],
-      "cue": null
-     },
-     {
-      "text": "stamps the yard off his boots",
-      "points_at": [],
-      "cue": "door"
-     },
-     {
-      "text": " on your mat as he comes in. He smells of the cowshed.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "hob_greets",
+    "id": "amos_ache_stiff_ask",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
-    },
-    "mood": "glad",
-    "spans": [
-     {
-      "text": "The cows are in a mood today, the whole herd of them. I've come in here for a bit of peace.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null
-   },
-   {
-    "id": "hob_cough_chesty_ask",
-    "speaker": {
-     "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "I think I've ",
+      "text": "I'd like some willow-bark tea, if you'd be so good. I think ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "a cold going to my chest",
+      "text": "the rheumatism",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chest_fever"
+        "id": "rheumatism"
        }
       ],
       "cue": null
      },
      {
-      "text": ". Ebba used to give me elderberry syrup for it.",
+      "text": " has got into my shoulders.",
       "points_at": [],
       "cue": null
      }
@@ -111,41 +63,41 @@
     "light": null
    },
    {
-    "id": "hob_cough_chesty_signs",
+    "id": "amos_ache_stiff_signs",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles in my chest",
+      "text": "There's no swelling",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": " of a morning, but ",
+      "text": ". I've looked. But ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "there's no fever with it",
+      "text": "they ache in wet weather",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I've been out with the cows the same as ever.",
+      "text": ", and they stiffen up in the cold church.",
       "points_at": [],
       "cue": null
      }
@@ -155,16 +107,16 @@
     "light": null
    },
    {
-    "id": "hob_cough_chesty_news",
+    "id": "amos_ache_stiff_news",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Wat Fenner, the horse-dealer next door, has been at me again to buy a pony off him. I've told him I've cows enough to feed.",
+      "text": "I found a heron standing in the church porch this morning, as if it was waiting for the service.",
       "points_at": [],
       "cue": null
      }
@@ -174,10 +126,26 @@
     "light": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "ache_stiff",
   "guided": false,
   "trade": null,
   "picks": null,
+  "pages": [
+   {
+    "villager": {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    },
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "history": [
+     "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
+    ],
+    "ebba": [
+     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+    ]
+   }
+  ],
   "guides_make": null,
   "terms": null,
   "sealed_until": null,
