@@ -21,12 +21,14 @@ DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sl
 """Bryony served, her tea made for her (making's First), Ebba's label read."""
 
 
-def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free() -> None:
+def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free_but_the_walk_home_day() -> None:
     assert POOL is not None and LIB.content.endings is not None
     written = {d.day: dict(d.customers) for d in LIB.content.days.played}
     assert written[1] == written[2] == {Slot.MORNING: 1}
     for day, counts in written.items():
-        if 4 <= day < LIB.content.endings.day:
+        if day == 7:
+            assert counts == {}, "the walk to the third post comes home before the counter opens (#456)"
+        elif 4 <= day < LIB.content.endings.day:
             season = WORLD.calendar.facts(day).season
             free = {WORLD.content.visit_by_id[c.visit].villager for c in POOL.of(season)} - theirs(LIB.content, day)
             assert counts == {Slot.MORNING: min(3, len(free))}, day

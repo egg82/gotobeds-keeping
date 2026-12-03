@@ -1,6 +1,9 @@
 """The rest of week one in the shipped content, through the engine: Wilf's eel dare on day two's night, and Bryony's
-second visit on day four, after the scene that says what her first remedy came to."""
+second visit on day four, after the scene that says what her first remedy came to, and day seven's walk home (#456)."""
 from collections.abc import Callable
+from dataclasses import replace
+
+import pytest
 
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
@@ -63,3 +66,27 @@ def test_the_honest_answer_closes_her_visit_and_owes_nothing() -> None:
     served = engine.apply(state, engine.Serve("bryony_tom_cough", "bryony_unwilling", "tonic_told"), WORLD)
     assert served.results[-1] == ("bryony_tom_cough", "bryony_told")
     assert all(o.visit != "bryony_tom_cough" for o in served.ledger)
+
+
+DAY7 = next(d for d in LIB.content.days.played if d.day == 7)
+
+
+def last_line_backdrop(scenes: tuple[engine.Scene, ...], lines: tuple[engine.Line, ...], band: str) -> str | None:
+    """The backdrop of the last line the day's morning plays for a Bryony in `band`."""
+    by_id = {s.id: s for s in scenes}
+    played = [s for s in (by_id[b] for b in DAY7.beats[engine.Slot.MORNING])
+              if s.when is None or (s.when.trust == "bryony" and band in s.when.states)]
+    assert played and played[0].id == "walk_to_third_post"
+    return next(ln.backdrop for ln in lines if ln.id == played[-1].lines[-1])
+
+
+@pytest.mark.parametrize("band", engine.BANDS)
+def test_every_band_ends_the_walk_indoors(band: str) -> None:
+    assert last_line_backdrop(LIB.content.scenes, LIB.content.lines, band) == "counter"
+
+
+def test_a_band_whose_walk_ends_on_the_window_is_caught() -> None:
+    lines = tuple(replace(ln, backdrop="window") if ln.id == "bryony_walks_you_home" else ln for ln in LIB.content.lines)
+    assert last_line_backdrop(LIB.content.scenes, lines, "even") == "window"
+    assert last_line_backdrop(LIB.content.scenes, lines, "close") == "counter"
+
