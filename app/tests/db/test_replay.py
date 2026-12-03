@@ -20,9 +20,17 @@ from tests.db.impl_fixture import Stepped
 Calls = list[str]
 
 
+def quick(url: str) -> Database:
+    """A pool opened within the usual budget, whose checkouts then give up within 0.3 s: opening under a loaded CI runner
+    can take longer than that."""
+    db = connect(url)
+    db.pool.timeout = 0.3
+    return db
+
+
 @pytest.fixture
 def database(impl_url: str) -> Generator[Database]:
-    db = connect(impl_url, timeout_s=0.3)
+    db = quick(impl_url)
     yield db
     db.close()
 
@@ -92,7 +100,7 @@ def test_a_read_only_primary_answers_503_and_the_pool_recovers(impl_url: str, im
     name = admin.execute("SELECT current_database()").fetchone()
     assert name is not None
     admin.execute(sql.SQL("ALTER DATABASE {} SET default_transaction_read_only = on").format(sql.Identifier(name[0])))
-    db = connect(impl_url, timeout_s=0.3)
+    db = quick(impl_url)
     try:
         saves = PgSaves(db.engine, impl_clock, 0)
         calls: Calls = []
