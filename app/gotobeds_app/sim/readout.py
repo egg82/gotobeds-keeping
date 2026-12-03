@@ -10,7 +10,7 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
-from .rounds import Rounds
+from .story.rounds import Rounds
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning

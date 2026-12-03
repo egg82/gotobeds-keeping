@@ -303,7 +303,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   their turn; a spent bag drops them from it. The price is a slot that goes short when only skipped villagers are owed
   a turn, which `sim.customers_season` shows beside the spread (largest count less smallest among the villagers with
   visits left, `spread`, at most 1) and the simulator refuses any run that draws a villager twice while another with
-  visits left has not come (`customer_round`, `sim/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save
+  visits left has not come (`customer_round`, `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save
   6's replay and resume view are unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its

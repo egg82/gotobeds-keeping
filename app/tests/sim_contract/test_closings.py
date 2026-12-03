@@ -1,8 +1,9 @@
 """The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
 the ones that said a vignette already said that season; the ordinary customers' (`Readout.customer_shares`), which
 prints each season's share of repeats beside `REPEAT_TARGET` and whether it is over, never failing (#429); and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
-repeat, and stays quiet on the shipped day one."""
+repeat, and stays quiet on the shipped day one; and the customers' rounds (`sim/story/rounds.py`): a planted draw that jumps a round goes red, and the shipped draw holds it (#475)."""
 import logging
+from collections import defaultdict
 from dataclasses import replace
 
 import pytest
@@ -12,6 +13,7 @@ from gotobeds_app.sim import play
 from gotobeds_app.sim.main import plain_pools
 from gotobeds_app.sim.readout import REPEAT_TARGET, Readout
 from gotobeds_app.sim.report import print_customers
+from gotobeds_app.sim.story.rounds import Rounds
 from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import Violation
@@ -121,3 +123,40 @@ def test_the_same_beat_staying_at_the_counter_is_one_showing():
     showings = Showings()
     assert showings.record(state, world) == []
     assert showings.record(apply(state, Make("sleep_tea"), world), world) == []
+
+
+ROUND_SEASON = "winter"
+
+
+def _winter_visits() -> dict[str, list[str]]:
+    world = library().world()
+    pool = world.content.customers
+    assert pool is not None
+    out = defaultdict[str, list[str]](list)
+    for c in pool.of(ROUND_SEASON):
+        out[world.content.visit_by_id[c.visit].villager].append(c.visit)
+    assert len(out) >= 3 and any(len(v) >= 2 for v in out.values())
+    return out
+
+
+def _drawn(order: list[str]) -> Rounds:
+    world, rounds = library().world(), Rounds()
+    for visit in order:
+        rounds.draw(world, ROUND_SEASON, 3, visit)
+    return rounds
+
+
+def test_a_villager_drawn_twice_while_another_with_visits_left_has_not_come_is_a_jump() -> None:
+    by = _winter_visits()
+    twice = next(v for v, xs in by.items() if len(xs) >= 2)
+    planted = _drawn([by[twice][0], by[twice][1]])
+    assert planted.jumped == 1 and planted.spread[ROUND_SEASON] == 2, "the control: a planted draw goes red"
+    round_one = [xs[0] for xs in by.values()]
+    fair = _drawn([*round_one, by[twice][1]])
+    assert fair.jumped == 0 and fair.spread[ROUND_SEASON] <= 1
+
+
+def test_the_shipped_draw_never_jumps_a_round_and_stays_within_one() -> None:
+    run = play(library(), 1, "obliging", EARLY)
+    assert run.readout.rounds.jumped == 0 and set(run.readout.rounds.spread) >= {"winter"}
+    assert all(s <= 1 for s in run.readout.rounds.spread.values())

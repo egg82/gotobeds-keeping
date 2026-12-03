@@ -72,7 +72,8 @@ def _season(world: World, pool: Customers, seed: int, season: str) -> dict[tuple
     villagers = _villagers(content, pool, season)
     problems = {v: tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v) for v in villagers}
     drawn = {v: 0 for v in villagers}
-    ahead, block = list[str](), 0
+    ahead: list[str] = []
+    block = 0
     out = dict[tuple[int, Slot], tuple[str, ...]]()
     for played in content.days.played:
         if world.calendar.facts(played.day).season != season:
