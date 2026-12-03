@@ -1164,6 +1164,25 @@
               }
             },
             "description": "Conflict"
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds until the same call is no longer refused for this limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": "`too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands this UTC day (accounts/interface.py); nothing was written.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
           }
         }
       }

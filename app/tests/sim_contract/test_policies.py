@@ -32,7 +32,7 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 
 def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
     assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
-                            "lets_bryony_down"]
+                            "lets_bryony_down", "works_to_the_seal"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
@@ -43,6 +43,12 @@ def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
 def test_the_hard_worker_aims_every_visit_as_its_schedule_does():
     sure = replace(POLICIES["works_hard"], miss=0.0)
     assert dict(policy_aims(WORLD, sure, None, 1)) == working_aims(WORLD)
+
+
+def test_a_policy_s_own_choices_replace_what_its_schedule_serves_those_visits():
+    seal = replace(POLICIES["works_to_the_seal"], miss=0.0)
+    assert seal.chooses and all(working_aims(WORLD)[v] != o for v, o in seal.chooses)
+    assert dict(policy_aims(WORLD, seal, None, 1)) == {**working_aims(WORLD), **dict(seal.chooses)}
 
 
 def test_a_policy_without_noise_aims_as_the_route_to_that_ending_does():

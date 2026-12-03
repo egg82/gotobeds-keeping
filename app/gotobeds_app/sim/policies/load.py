@@ -53,6 +53,10 @@ class Policy:
     """A scene that waits on the back step which `story/pace.py` holds this route to bringing."""
     about: str | None = None
     """How it plays, in words."""
+    chooses: tuple[tuple[str, str], ...] = ()
+    """Visits it serves with its own outcome, in place of the one `serves` gives them."""
+    stage: str | None = None
+    """A stage of Cobb's ladder that the Assessor check (`scenes/assessor.py`) climbs to with this policy's choices."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -75,7 +79,8 @@ def _policy(data: dict[str, Any]) -> Policy:
                   _chance(data, "neglect"), _chance(data, "diagnosis_error"), bool(data.get("harmless", False)),
                   bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"),
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
-                  data.get("scene"), data.get("about"))
+                  data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
+                  data.get("stage"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

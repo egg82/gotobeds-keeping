@@ -73,7 +73,7 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
     assert endings is not None, "policies need endings content"
     rng = random.Random(f"{seed}:{policy.name}:{aim}")
     slips = random.Random(f"{seed}:{policy.name}:{aim}:diagnosis")
-    aimed, days = _aimed(world, policy, aim, endings.day), placed_days(world)
+    aimed, days = {**_aimed(world, policy, aim, endings.day), **dict(policy.chooses)}, placed_days(world)
     out: list[Aim] = []
     for visit in world.content.visits:
         roll = rng.random()

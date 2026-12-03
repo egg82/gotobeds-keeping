@@ -31,7 +31,7 @@ def create_save(account: Account, svc: Svc, request: Request, response: Response
     if account is None:
         new = svc.accounts.create(client_address(request))
         account = new.account_id
-        set_cookie(response, new.token)
+        set_cookie(request, response, new.token)
     return summarised(svc, account, svc.saves.create(account))
 
 

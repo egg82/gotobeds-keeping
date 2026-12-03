@@ -38,11 +38,16 @@ its build in a header, the page loads only its own build's bundle, a save is wri
 forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
 
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
-the running API (`app/client/test/counter/fixtures/`), never shapes written by hand. The API deals every new save a random
-seed and has no field to name one, so the capture writes its `SEED` into the save's row before the first command (as
-`app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code writes the same bytes: a fixture moves
-only when the game's answer for its seed moves. A scenario that needs another draw passes `seed=` to `play`. Changing
-`SEED` moves fixtures by design; recapture them all together. `tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an issue for. It also requires the committed counter-capture files to equal a fresh capture (save_id aside), so a content or contract change that moves an answer is recaptured in its own PR, with the client expectations it moves.
+the running API (each set's `capture.py` under `app/client/test/*/fixtures/`), never shapes written by hand. The API
+deals every new save a random seed and has no field to name one, so each capture writes its `SEED` into the save's row
+before the first command (as `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code
+writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
+another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
+`tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an
+issue for. For every set in `tools/capture_sets.py` it captures twice, each over an empty database, and requires the two
+and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
+by rank, and transfer codes), so a content or contract change that moves an answer is recaptured in its own PR, with the
+client expectations it moves. The sound set is outside it: it reads a cut asset set, which CI does not hold.
 
 ## The pipeline
 
@@ -268,16 +273,17 @@ round trip. Round trips are counted at the socket by `app/tests/db/wire.py`, and
 | Request | Round trips (before 2026-12-03) | What they are |
 |---|---|---|
 | GET of the state | 3 (3) | the pool's check (`SHOW transaction_read_only`), the session, the load |
-| POST command, save holding a jar | 9 (12) | those 3; BEGIN, the lock (which reads the last command's time), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
-| POST command, no jar yet | 8 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
+| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
+| POST command, no jar yet | 9 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
 
 The per-round-trip cost from the database's far site is `app/gotobeds_app/db/unit.py`'s figure of about 11 ms, the
 repo's claim and never measured. At that figure a GET waits about 33 ms, and a command on a save holding a jar about
-99 ms (132 ms before), 88 ms without a jar. **The far site's commands do not meet the 100 ms bound after this change:**
-99 ms of waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
-What remains is the nine round trips by name: the pool's check, kept on every checkout so a failover's read-only
-connection is never lent; the session lookup; the load; BEGIN; the lock; the command's insert; the count and
-snapshot; COMMIT; and the jars' insert.
+110 ms (132 ms before), 99 ms without a jar. **The far site's commands do not meet the 100 ms bound:** 110 ms of
+waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
+What remains is the ten round trips by name: the pool's check, kept on every checkout so a failover's read-only
+connection is never lent; the session lookup; the load; BEGIN; the lock; the daily count of commands; the command's
+insert; the count and snapshot; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
+trim of old daily counts.
 
 Real waits, from each site's api access lines (`http.request`, the `ms` field, status 200), over everything its Loki
 held on 2026-12-03, before this change:
@@ -311,9 +317,39 @@ figures, all measured 2026-12-03:
 - **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (the first
   request after a deploy, replaying the whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and
   22 ms. The idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not
-  grow with the log. On the slowest nodes the whole-log case scales by the factors above, once per save per deploy.
+  grow with the log. On the slowest nodes the whole-log case scales by the factors above. It comes once per save per
+  deploy only when one build serves and reads come one at a time. While two builds serve (minutes per deploy, since the
+  sites roll independently) each build's read replaces the other's snapshot, so every read of a save served by both
+  replays the whole log, and right after any deploy that changes the package many saves' first reads arrive together.
+  What bounds both is a per-process limit on long loads, those with more than `PEEK` commands to fetch
+  (`app/gotobeds_app/saves/service.py`): each holds a permit of a gate sized to half the pool's connections
+  (`app/gotobeds_app/db/gate.py`) until its request ends, waits for one holding no connection, and answers 503
+  `save_unavailable` when none comes within the pool's checkout budget, so other requests always have the other half.
 
 Change the cap only by redoing this arithmetic, never by feel.
+
+The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account is the browser"), so without a limit
+on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
+process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
+`postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
+(`app/gotobeds_app/accounts/interface.py`), 5,000, in one UTC day, counted under the same keyed hash as the account
+and code limits. The count is one row per client and day (`daily_tries`), bumped by one statement inside the append's
+own transaction, so a command pays one round trip for it and a refused one is rolled back uncounted; a client's first
+command of a day also deletes every count from before yesterday, so the table holds at most two days. Set against:
+
+- **Real play: 30 and 37.** The most commands any client sent in one UTC day in Loki's history, which holds lines from
+  2026-11-30: 30 on the busiest day across all clients, and 37 for the busiest single save in a day (measured
+  2026-12-03).
+- **The simulator's fastest whole game: 124.** The shortest log of seeds 1 to 300 of the random, diligent and obliging
+  players and of every policy variant, each played to the morning after the ending day with
+  `checked=False`: the random player, seed 228 (measured 2026-12-03). 5,000 is about 40 such games a day, and about
+  12 of the longest (403 by then).
+- **Storage: about 0.56 MiB a client a day.** A command row with its indexes is about 117 bytes, so a client held at
+  the limit every day would take about 25 years to fill an empty 5 GiB volume, and a hundred such clients about three
+  months. A client with many addresses is that many clients (an IPv6 /64 counts once); the rate makes filling the
+  volume slow and visible, not impossible.
+
+The limit moves with play: a change that makes a whole game take many more commands must check it against this again.
 
 ## Play time
 

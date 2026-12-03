@@ -54,6 +54,14 @@ def test_a_diagnosis_case_grown_past_its_row_is_refused_at_its_path() -> None:
     assert check(grown) == [(f"cases.{key}", "off_plan", (f"{n + 1}!={n}",))]
 
 
+def test_a_diagnosis_case_with_more_conditions_than_the_ceiling_is_refused() -> None:
+    most = shipped()["diagnosis_conditions"]
+    key, case = max(LIB.cases.items(), key=lambda kc: len(kc[1].conditions))
+    assert len(case.conditions) == most, "the shipped ramp reaches the ceiling"
+    grown = replace(LIB, cases={**LIB.cases, key: replace(case, conditions=padded(case.conditions))})
+    assert check(grown) == [(f"cases.{key}", "too_many_conditions", (f"{most + 1}>{most}",))]
+
+
 def test_the_other_workings_are_held_to_their_rows_too() -> None:
     key, calling = next(iter(LIB.callings.items()))
     tkey, thread = next(iter(LIB.threadings.items()))
@@ -129,7 +137,7 @@ def test_the_loader_checks_a_plan_in_the_data_and_none_without_one(tmp_path: Pat
     d = write(data(), tmp_path)
     loaded = load_content(d, calendar())
     (d / "workings").mkdir()
-    law = {"ceilings": shipped()["ceilings"], "plan": {
+    law = {"ceilings": shipped()["ceilings"], "diagnosis_conditions": shipped()["diagnosis_conditions"], "plan": {
         "diagnosis": [{"case": k, "pieces": len(c.features) + 1} for k, c in loaded.cases.items()],
         "threading": [{"case": k, "pieces": len(c.charms)} for k, c in loaded.threadings.items()]}}
     (d / "workings" / "ceilings.json").write_text(json.dumps(law))

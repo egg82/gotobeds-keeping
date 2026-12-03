@@ -106,7 +106,10 @@ fill and never costs the read: it never holds the save's row, gives up rather th
 writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
 While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
 build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
-reads wrote snapshots; once the old pods are gone the save's next read settles it. Without it a
+reads wrote snapshots; once the old pods are gone the save's next read settles it. Those whole-log loads, and the
+first reads that arrive together after a deploy, take turns in each process, at most half its pooled connections at
+once, so they never take the connections other players' requests need; one that waits past the pool's checkout budget
+answers 503 and the page retries (docs/engineering.md, "Replay cost"). Without it a
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 
@@ -563,12 +566,12 @@ reports, per working, how often it is used and the longest gap between uses, as 
 
 Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
 work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
-they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
+they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/data/workings/ceilings.json`, counted in the
 pieces a case opens with:
 
 | Working | Ceiling | Counted as |
 |---|---|---|
-| Diagnosis | 5 | features |
+| Diagnosis | 5 | features, and at most 4 conditions (`diagnosis_conditions`) |
 | Witch bottle | 6 | items |
 | Threading | 6 | charms |
 | Unthreading | 5 | live charms with every earlier case on the ring released, and at each other start the case can meet |
@@ -613,6 +616,14 @@ row is over today: Maud's years after both earlier visits were missed (the reaso
 simulator's `--reach` prints the plan against what is built, per working (`sim.sizes`: how many built cases at each
 size, at the ceiling and over, and rows unbuilt; `sim.size`: each row, planned and built), a readout that never fails;
 a working whose cases bunch at the ceiling is raised in review.
+
+**Diagnosis ramps by the day a case comes** (owner, 2026-12-01, #303): 2 features in week one, 3 from about day 15,
+4 from about day 120, and 5 for a few autumn cases, with 3 conditions rising to 4 alongside the 4s and 5s. The ramp
+goes on the regulars' and patrons' own visits. The pool readings stay at 2 features until #520, which ramps them by
+season bag: chance decides which reading comes on which day, so a day ramp cannot reach them. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
+a lucky guess. A fourth condition reuses one of the case's wrong
+remedies (a remedy may treat two conditions), so it adds a reading to rule out without adding a story outcome. The
+load check refuses a diagnosis case with more conditions than the plan's `diagnosis_conditions` (`too_many_conditions`).
 
 - **Rejected:** a list of exceptions over loose ceilings (#297's proposal). It records each extra as it arrives, which
   is how a size creeps; the plan records the ramp before the cases.
@@ -1178,7 +1189,9 @@ blend the invariant runs. It plays named policies, each with seeded noise
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
   seeded.
 - **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
-  writes no name ("The Assessor reads the chalk"). No target.
+  writes no name ("The Assessor reads the chalk"). No target. Its sibling **works to the seal** (`works_to_the_seal`)
+  works the same, except that it tells Bryony to refuse Tom herself and turns down keeping Gran, the route to Cobb's
+  seal. No target.
 - **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
   targets. They show what the game does to a player who does not aim.
 
@@ -1555,10 +1568,19 @@ that tells it, and Wat's warning at his visits whose day before is played, with 
 Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
 the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
 notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
-meets the weighing on every one of 100 seeds and the notice on none. The seal needs three readings stuck running, and no content yet sticks three weeks running: the same limit as Amos's church
-clock ("A regular's sign points at one patron's work, and only once the shop has done it"). It is held in
-`app/gotobeds_app/sim/scenes/assessor_held.json` under #380 until content can, and no forbidden work is added to force
-it, since new content needs its own design.
+meets the weighing on every one of 100 seeds and the notice on none.
+
+The seal needs three readings stuck running, and one route in the year makes them: the cottage keeping (day 71),
+Wilf's forgetting (day 80) and Bryony's own keeping (day 89) stick the readings of days 76, 83 and 90, and Cobb seals
+the back room on Thursday 95, told on day 120. Keeping the cottage writes Bryony's name on day 75, in the cottage's own
+week, which moves that reading, unless her name is already on the list: a name is written once. So the route
+starts with telling Bryony to say no to Tom herself, which writes her name on day 54, and with turning down keeping
+Gran, since the cottage is asked for only when Gran was not kept. The sibling policy `works_to_the_seal` plays it: it
+`chooses` those two outcomes over what the schedule serves and names the `seal` as its `stage`, so the sweep's seal
+target takes them ahead of the schedule. Every other run of three weeks fails on the content's own rules: from
+Michaelmas, Kit's renewal (day 240), Wat's second teaching (246), Hob's forgetting (246 to 256) and Josiah's shawl (261)
+could fill four readings, and any three running need both the second teaching and Hob's forgetting; but the second
+teaching comes only when the first was not sealed, and Hob's forgetting only when it was, through Hob's dog on day 162. No forbidden work is added to make more routes, since new content needs its own design.
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
@@ -1583,9 +1605,8 @@ picks none of them.
 
 - **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
   every save would see Hob's churn whatever the player did.
-- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. No content yet lets the mark
-  stick three weeks running: the March crunch can stick the readings of days 48 and 55, and the one before them moves.
-  Cobb's seal waits on the same limit ("The Assessor reads the chalk").
+- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. Only one route sticks the mark
+  three weeks running, the readings of days 76, 83 and 90 on the way to Cobb's seal ("The Assessor reads the chalk").
 
 ## Cobb counts the Saltcote children
 
@@ -2322,8 +2343,19 @@ hour, each counted under a keyed hash of its address, never the address itself. 
 no session or code from the last week is deleted by the next new account's writer. Holding an achievement spares an
 account too, or deleting a last save would take them with it; so deleting a last save is allowed.
 Before a join commits, the page shows what will move; that preview counts as a code guess, so it cannot be used to
-guess codes. An account may make ten codes an hour, and a new code ends the old one.
+guess codes. An account may make ten codes an hour, and a new code ends the old one. A client may send 5,000 commands
+in a UTC day, under the same keyed hash: far above any play measured, and the bound on what one client can store,
+since nothing prunes a save (the numbers: `engineering.md`, "Replay cost"). The command past it is refused with a
+reason the page shows, and nothing is written; nothing on the page counts down to when play goes on.
+The cookie is `__Host-gotobeds_session`: browsers refuse a cookie under that prefix from any other subdomain, so a
+sibling site cannot set a same-named cookie that moves the browser into another account. A browser still holding the
+name from before the prefix, `gotobeds_session`, is read whenever the prefixed cookie is missing or names no session,
+with no end date, so a returning player is never handed a fresh account; that request sets the prefixed one, expires
+the old, and logs `session.cookie_moved` by account tag. A live prefixed cookie always wins, and a different old one
+beside it is logged as `session.cookie_conflict` and left alone.
 
+- **Rejected:** pruning saves to bound what a client stores. A save is earned history, kept until its player deletes
+  it; pruning old or idle saves would end that, so the bound is the rate above.
 - **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
   elsewhere to keep their saves.
 
