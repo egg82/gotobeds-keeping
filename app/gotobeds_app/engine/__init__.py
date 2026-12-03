@@ -196,6 +196,7 @@ from .chance import draw
 from .commands import (
     Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor)
+from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
@@ -261,7 +262,7 @@ from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",

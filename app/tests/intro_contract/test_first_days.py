@@ -6,7 +6,8 @@ import pytest
 from gotobeds_app.engine import Command, Introduce, Slot, State, apply, counter, new_game
 from gotobeds_app.engine.content import AT_NEED
 from gotobeds_app.sim.branches.introduced import PLAYERS
-from gotobeds_app.sim.readout import MINUTES, beat_kind
+from gotobeds_app.engine import beat_kind
+from gotobeds_app.sim.readout import MINUTES
 from gotobeds_app.sim.run import play
 from tests.sim_contract.lib import library
 
