@@ -27,7 +27,8 @@ def docs_job_tests() -> set[str]:
 
 
 def test_the_docs_job_runs_every_test_that_reads_a_doc():
-    readers = {p.relative_to(TESTS.parent).as_posix() for p in TESTS.rglob("test_*.py") if reads_docs(p.read_text())}
+    texts = {p: p.read_text() for p in TESTS.rglob("test_*.py")}
+    readers = {p.relative_to(TESTS.parent).as_posix() for p, text in texts.items() if "docs" in text and reads_docs(text)}
     assert "tests/content/test_year_plan.py" in readers, "the scan found no reader it knows of"
     assert readers <= docs_job_tests(), f"add to the docs job: {sorted(readers - docs_job_tests())}"
 
