@@ -72,8 +72,6 @@ def through_wire(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Generator[tupl
             client.__exit__(None, None, None)
 
 
-@pytest.mark.xfail(strict=True, reason="12 today: the jars' insert has a transaction of its own, and the last command's "
-                   "time is a SELECT of its own")
 def test_a_command_on_a_save_holding_a_jar_costs_nine_round_trips(through_wire: tuple[Wire, Maker]) -> None:
     """The pool's check, the session, the load; BEGIN, the lock, the command, the count and snapshot, COMMIT; the jars."""
     wire, make = through_wire
