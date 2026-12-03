@@ -95,7 +95,7 @@ function marked(squares: Square[], ledger: LedgerView[]): Square[] {
 
 function loading(counter: Counter, options: Option[]): Square[] {
   const named = new Map<number, DayView>();
-  for (const day of options.flatMap((o) => [...o.preview.days, o.preview.arrives])) named.set(day.day, day);
+  for (const day of options.flatMap((o) => [o.arrives])) named.set(day.day, day);
   for (const entry of counter.ledger) named.set(entry.due.day, entry.due);
   named.delete(counter.day.number);
   const later = [...named.values()].filter((d) => d.day > counter.day.number).sort((a, b) => a.day - b.day);

@@ -4,119 +4,75 @@
    "id": "candlemas",
    "name": "Candlemas",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "plough_monday",
    "name": "Plough Monday",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "lady_day",
    "name": "Lady Day",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "may_day",
    "name": "May Day",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "lammas",
    "name": "Lammas",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "michaelmas",
    "name": "Michaelmas",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "martinmas",
    "name": "Martinmas",
    "kind": "feast",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "carter",
    "name": "The carter",
    "kind": "event",
-   "preview": {
-    "target": "carter",
-    "days": [
+   "arrives": {
+    "day": 37,
+    "month": 3,
+    "day_of_month": 10,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
      {
-      "day": 35,
-      "month": 3,
-      "day_of_month": 8,
-      "weekday": "sunday",
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_gibbous",
-      "events": [],
-      "closed": [],
-      "season": "thaw",
-      "weather": "fog"
-     },
-     {
-      "day": 36,
-      "month": 3,
-      "day_of_month": 9,
-      "weekday": "monday",
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_gibbous",
-      "events": [],
-      "closed": [],
-      "season": "thaw",
-      "weather": null
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
      }
     ],
-    "arrives": {
-     "day": 37,
-     "month": 3,
-     "day_of_month": 10,
-     "weekday": "tuesday",
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "fog"
-    },
-    "due": [
-     {
-      "day": 35,
-      "kind": "commission",
-      "ref": "lettice_son_walks"
-     },
-     {
-      "day": 35,
-      "kind": "commission",
-      "ref": "abner_maud_sleep"
-     }
-    ],
-    "passing": []
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
    },
    "refused": null
   },
@@ -124,28 +80,28 @@
    "id": "cobb",
    "name": "Cobb",
    "kind": "event",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "chalk",
    "name": "The chalk",
    "kind": "event",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "nine_nights",
    "name": "The nine nights",
    "kind": "event",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   },
   {
    "id": "may_fair",
    "name": "The May fair",
    "kind": "event",
-   "preview": null,
+   "arrives": null,
    "refused": "played_day_between"
   }
  ]

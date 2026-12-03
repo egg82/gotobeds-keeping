@@ -1,10 +1,10 @@
-// The "wait for" part of the calendar sheet: a row per event the rules allow, and for the one picked the preview (the
-// days that pass, what lapses) before the button that commits it. A wait the rules refuse is never offered.
+// The "wait for" part of the calendar sheet: a row per event the rules allow, and for the one picked the preview, asked for
+// when it is opened (the days that pass, what lapses) before the button that commits it. A wait the rules refuse is never offered.
 import { dayText } from '../facts';
 import { el } from '../dom';
 import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
-import { lapseText, passText, passingText, type Option } from './waits';
+import { lapseText, loadDetail, passText, passingText, type Detail, type Option } from './waits';
 import { actionButton } from '../../actions/vocabulary';
 
 function list(doc: Document, heading: string, rows: string[]): HTMLElement {
@@ -15,7 +15,7 @@ function list(doc: Document, heading: string, rows: string[]): HTMLElement {
 
 /** One wait's preview (the days that pass, what lapses) and its button, with "Back" before it. */
 export function drawWaitDetail(
-  doc: Document, option: Option, ledger: LedgerView[], wall: RingView[], send: Send, back: () => void,
+  doc: Document, option: Detail, ledger: LedgerView[], wall: RingView[], send: Send, back: () => void,
 ): HTMLElement {
   const preview = option.preview;
   const box = el(doc, 'div', 'wait-detail');
@@ -34,19 +34,22 @@ export function drawWaitDetail(
 }
 
 function row(doc: Document, option: Option, open: () => void): HTMLButtonElement {
-  const preview = option.preview;
-  return actionButton(doc, 'wait_for', { name: option.label }, 'obj wait-row', open, el(doc, 'span', 'when', dayText(preview.arrives)));
+  return actionButton(doc, 'wait_for', { name: option.label }, 'obj wait-row', open, el(doc, 'span', 'when', dayText(option.arrives)));
 }
 
-export function drawWaits(doc: Document, options: Option[], ledger: LedgerView[], wall: RingView[], send: Send): HTMLElement {
+export function drawWaits(
+  doc: Document, saveId: number, options: Option[], ledger: LedgerView[], wall: RingView[], send: Send, fetcher: typeof fetch = fetch,
+): HTMLElement {
   const box = el(doc, 'section', 'waits');
   box.setAttribute('aria-label', 'Wait for');
   const showList = (): void => {
-    const rows = options.map((o) => row(doc, o, () => showDetail(o)));
+    const rows = options.map((o) => row(doc, o, () => void showDetail(o)));
     box.replaceChildren(...(rows.length === 0 ? [] : [el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows)]));
   };
-  const showDetail = (option: Option): void => {
-    box.replaceChildren(drawWaitDetail(doc, option, ledger, wall, send, showList));
+  const showDetail = async (option: Option): Promise<void> => {
+    const detail = await loadDetail(saveId, option, fetcher);
+    if (detail === null) return;
+    box.replaceChildren(drawWaitDetail(doc, detail, ledger, wall, send, showList));
     box.querySelector<HTMLElement>('.obj')?.focus();
   };
   showList();

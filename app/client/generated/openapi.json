@@ -6539,10 +6539,10 @@
             ],
             "title": "Kind"
           },
-          "preview": {
+          "arrives": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/WaitPreviewView"
+                "$ref": "#/components/schemas/DayView"
               },
               {
                 "type": "null"
@@ -6566,7 +6566,7 @@
           "id",
           "name",
           "kind",
-          "preview",
+          "arrives",
           "refused"
         ],
         "title": "WaitableView",

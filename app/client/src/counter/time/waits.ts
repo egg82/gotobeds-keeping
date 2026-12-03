@@ -1,10 +1,17 @@
-// The waits the calendar offers and what each would do. Which feasts and events can be waited for, their names, which days
+// The waits the calendar offers: the day each lands on, and for the one opened what it would do. Which feasts and events can be waited for, their names, which days
 // pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
 // worded").
-import { getWaitable, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
+import { getWaitable, getWaitPreview, type DayView, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
 
 export interface Option {
+  id: string;
+  label: string;
+  arrives: DayView;
+}
+
+/** An option opened: what waiting for it passes and what lapses. */
+export interface Detail {
   id: string;
   label: string;
   preview: WaitPreviewView;
@@ -14,7 +21,13 @@ export interface Option {
 export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch): Promise<Option[]> {
   const got = await getWaitable(saveId, fetcher);
   if (!got.ok) return [];
-  return got.value.flatMap((w): Option[] => (w.preview === null ? [] : [{ id: w.id, label: w.name, preview: w.preview }]));
+  return got.value.flatMap((w): Option[] => (w.arrives === null ? [] : [{ id: w.id, label: w.name, arrives: w.arrives }]));
+}
+
+/** The preview of the one option opened, as the API has it now; null when it cannot be had. */
+export async function loadDetail(saveId: number, option: Option, fetcher: typeof fetch = fetch): Promise<Detail | null> {
+  const got = await getWaitPreview(saveId, option.id, fetcher);
+  return got.ok ? { id: option.id, label: option.label, preview: got.value } : null;
 }
 
 /** The days a wait passes, as the calendar names them. */
