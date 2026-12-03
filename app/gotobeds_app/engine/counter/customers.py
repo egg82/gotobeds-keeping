@@ -4,11 +4,12 @@ them pays the same and moves no trust.
 
 The draws run through each season's played days in order, slot by slot, and each is a shuffle bag (`chance.py`, `nth`):
 stream `customers.<season>` picks the villager from those the season's pool holds, passing over (and spending) one who
-is already in the slot or whom the day's own beats bring; then `customers.<season>.<villager>` picks that villager's
+is already in the slot, whom the day's own beats bring, or whose bag for the season is spent; then `customers.<season>.<villager>` picks that villager's
 problem from their visits in the season's pool. On a day whose `customers_ask` is `"wrong"`, a villager with no visit
 asking for the wrong remedy is passed over the same way, and the problem draw passes over (and spends) any they ask
 right (`asks_wrong`). So nobody comes twice in a slot, and no villager-and-problem pair comes
-again before that villager's bag for the season has come round. The count of every stream at any slot is fixed by the
+again in a season: a villager whose bag is spent stays out of the draw until the season turns, and a slot with nobody
+left to draw has fewer than its written count. The count of every stream at any slot is fixed by the
 calendar and the content, so no draw is kept on the state: the same seed brings the same customers to the same slot, and
 replay never sees a draw."""
 
@@ -48,14 +49,15 @@ def asks_wrong(visit: Visit) -> bool:
 
 
 def _problem(content: Content, seed: int, stream: str, drawn: dict[str, int], who: str, problems: tuple[str, ...],
-             wrong: bool) -> str:
-    """`who`'s next problem from their bag. On a day whose customers ask wrong it passes over (and spends) any they ask
-    right, so the bag comes round as before; `who` has one they ask wrong, so a round reaches it."""
-    while True:
+             wrong: bool) -> str | None:
+    """`who`'s next problem from their bag, or None once it is spent. On a day whose customers ask wrong it passes over
+    (and spends) any they ask right."""
+    while drawn[who] < len(problems):
         visit = nth(seed, stream, drawn[who], problems)
         drawn[who] += 1
         if not wrong or asks_wrong(content.visit_by_id[visit]):
             return visit
+    return None
 
 
 def _season(world: World, pool: Customers, seed: int, season: str) -> dict[tuple[int, Slot], tuple[str, ...]]:
@@ -77,9 +79,11 @@ def _season(world: World, pool: Customers, seed: int, season: str) -> dict[tuple
                     break
                 who = nth(seed, f"customers.{season}", n, villagers)
                 n += 1
-                if who in away or any(content.visit_by_id[c].villager == who for c in came):
+                if who in away or drawn[who] >= len(problems[who]) or any(content.visit_by_id[c].villager == who for c in came):
                     continue
-                came.append(_problem(content, seed, f"customers.{season}.{who}", drawn, who, problems[who], wrong))
+                visit = _problem(content, seed, f"customers.{season}.{who}", drawn, who, problems[who], wrong)
+                if visit is not None:
+                    came.append(visit)
             if came:
                 out[played.day, slot] = tuple(came)
     return out
