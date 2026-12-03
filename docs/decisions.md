@@ -606,9 +606,8 @@ a working whose cases bunch at the ceiling is raised in review.
 
 **Diagnosis ramps by the day a case comes** (owner, 2026-12-01, #303): 2 features in week one, 3 from about day 15,
 4 from about day 120, and 5 for a few autumn cases, with 3 conditions rising to 4 alongside the 4s and 5s. The ramp
-goes on the regulars' and patrons' own visits, never the ordinary customers: their readings keep two features all
-year, because chance decides which reading comes on which day, and a player who knows a family settles it in fewer
-looks. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
+goes on the regulars' and patrons' own visits. The pool readings stay at 2 features until #520, which ramps them by
+season bag: chance decides which reading comes on which day, so a day ramp cannot reach them. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
 a lucky guess. A fourth condition reuses one of the case's wrong
 remedies (a remedy may treat two conditions), so it adds a reading to rule out without adding a story outcome. The
 load check refuses a diagnosis case with more conditions than the plan's `diagnosis_conditions` (`too_many_conditions`).
