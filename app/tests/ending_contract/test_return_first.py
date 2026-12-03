@@ -30,7 +30,6 @@ def _morning_of_the_ending_day() -> State:
     return apply(replace(state, ledger=(SET_ASIDE,)), EndSlot(), w)
 
 
-@pytest.mark.xfail(strict=True, reason="#487: the ending is fixed at dawn, before the queued return plays")
 @pytest.mark.parametrize(("morning", "kind"), [(_morning_of_the_walk, "marsh"), (_morning_of_the_ending_day, "shop")])
 def test_a_queued_return_plays_before_the_ending_is_fixed(morning, kind) -> None:
     w, state = shipped_world(), morning()
