@@ -1,11 +1,10 @@
 """The `docs` job runs every test that reads a file under docs/ (.github/workflows/ci.yml), so a documentation-only pull
-request cannot merge green and turn main red. A reader is found by what it opens: a path built with `/ "docs"` or a
-"docs/..." string outside a docstring."""
+request cannot merge green and turn main red. A reader is found by what it opens: a path built with `/ "docs"`, a
+"docs/..." string outside a docstring, or the tracked tree through tests.gates.tree, which lists docs/ with the rest."""
 import ast
 import re
 from pathlib import Path
 
-import pytest
 import yaml
 
 TESTS = Path(__file__).resolve().parents[1]
@@ -14,6 +13,8 @@ CI = TESTS.parents[1] / ".github" / "workflows" / "ci.yml"
 
 def reads_docs(source: str) -> bool:
     tree = ast.parse(source)
+    if any(isinstance(n, ast.ImportFrom) and n.module == "tests.gates.tree" for n in ast.walk(tree)):
+        return True
     docstrings = {id(n.body[0].value) for n in ast.walk(tree)
                   if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and n.body
                   and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
@@ -28,9 +29,9 @@ def docs_job_tests() -> set[str]:
 
 
 def test_the_docs_job_runs_every_test_that_reads_a_doc():
-    texts = {p: p.read_text() for p in TESTS.rglob("test_*.py")}
-    readers = {p.relative_to(TESTS.parent).as_posix() for p, text in texts.items() if "docs" in text and reads_docs(text)}
+    readers = {p.relative_to(TESTS.parent).as_posix() for p in TESTS.rglob("test_*.py") if reads_docs(p.read_text())}
     assert "tests/content/test_year_plan.py" in readers, "the scan found no reader it knows of"
+    assert "tests/gates/test_dir_width.py" in readers, "the scan found no tree reader it knows of"
     assert readers <= docs_job_tests(), f"add to the docs job: {sorted(readers - docs_job_tests())}"
 
 
@@ -40,9 +41,6 @@ def test_a_docs_reader_is_found_by_its_path_and_not_by_its_docstring():
     assert not reads_docs('"""Reads docs/year.md."""\nJOBS = {"docs"}\n')
 
 
-@pytest.mark.xfail(strict=True, reason="a test that reads the whole tracked tree is not yet counted as a docs reader")
 def test_a_test_that_reads_the_tracked_tree_is_a_docs_reader():
     assert reads_docs('from tests.gates.tree import tracked\n\ndef test_x():\n    assert tracked()\n')
-    readers = {p.relative_to(TESTS.parent).as_posix() for p in TESTS.rglob("test_*.py") if reads_docs(p.read_text())}
-    assert "tests/gates/test_household_names.py" in readers
-    assert readers <= docs_job_tests(), f"add to the docs job: {sorted(readers - docs_job_tests())}"
+    assert not reads_docs('from tests.gates.test_dir_width import LIMIT\n')
