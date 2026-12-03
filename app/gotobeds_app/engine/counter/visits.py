@@ -65,6 +65,8 @@ from ..slots import is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
+from ..endings.pick import fix
+from ..standing.known import write
 from .wants import put_up
 from .customers import is_customer, serve_hours
 from .order import behind, counter, gone, hold, showing
@@ -142,9 +144,10 @@ def _go(state: State, world: World, beat: str) -> State:
 
 
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
-    """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
+    """The beat at the counter and the state once it has gone as by `Next()` (the grimoire written and the ending fixed as
+    after any command: a beat may wait on what that writes), or None when the counter is empty."""
     at = showing(state, world)
-    return None if at is None else (at[1], hold(state, gone(go(state, world, at[1]), at), world))
+    return None if at is None else (at[1], hold(state, fix(write(gone(go(state, world, at[1]), at), world), world), world))
 
 
 def next_beat(state: State, world: World) -> State:
