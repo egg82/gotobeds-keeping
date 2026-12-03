@@ -166,6 +166,14 @@ def print_nights(run: Run) -> None:
                   tightest=tight, tightest_days=tight_days)
 
 
+def print_slept(run: Run) -> None:
+    """The mornings the run slept through (`story/slept.py`): how many, and those on a day nobody plays, each as
+    night:day. A readout, never a failure."""
+    slept = run.readout.slept
+    logs.info(LOG, "sim.slept_mornings", seed=run.seed, player=run.player, slept=slept.total, unplayed=len(slept.unplayed),
+              nights=",".join(f"{s.night}:{s.day}" for s in slept.unplayed) or "-")
+
+
 def print_squeeze(runs: int, squeezed: int) -> None:
     """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for. Any
     is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
