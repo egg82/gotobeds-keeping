@@ -9,9 +9,9 @@ import { sheet } from '../../grimoire/draw';
 import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { hoursFigure, takesFigure, type SlotFacts } from '../facts';
+import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
-import { figureEl, plural } from '../figure';
+import { costEls, figureEl } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -108,8 +108,7 @@ function stoodDownLook(doc: Document, o: Offer, visit: CounterView): HTMLButtonE
   const button = actionButton(doc, o.action, o.fill, 'obj choice primary greyed', toLetGo);
   button.dataset['stoodDown'] = '';
   button.setAttribute('aria-disabled', 'true');
-  const why = visit.serve_refused === 'slot_closed' ? 'the slot is closed' : 'more than are left';
-  button.setAttribute('aria-label', `${o.label}: takes ${plural(visit.serve_hours, 'hour')}, ${why}`);
+  button.setAttribute('aria-label', refusedName(o.label, visit.serve_hours, visit.serve_refused ?? 'not_enough_hours'));
   return button;
 }
 
@@ -185,10 +184,7 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
 
 /** A diagnosis whose serve takes hours: what it takes ("1 h"), and, when the slot has fewer, what is left ("0 h left"). */
 function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
-  const card = el(doc, 'div', 'case-slot trade-card cost-card', figureEl(doc, takesFigure(visit.serve_hours), 'cost'));
-  const left = visit.serve_refused === null || slot === null ? null : hoursFigure(slot);
-  if (left !== null) card.append(figureEl(doc, left, 'cost short'));
-  return card;
+  return el(doc, 'div', 'case-slot trade-card cost-card', ...costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot)));
 }
 
 /** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, Ebba's
