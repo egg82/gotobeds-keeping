@@ -222,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_winter_butt",
+   "id": "idle_cat",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -231,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The water butt by the door has a lid of ice. You break it with the ladle to fill the kettle.",
+     "text": "A cat walks the length of the outside sill, stopping at each pane to look in.",
      "points_at": [],
      "cue": null
     }
@@ -354,7 +354,7 @@
  "passed": [],
  "said": [
   {
-   "id": "hob_customer_goes_left",
+   "id": "amos_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -363,12 +363,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"I'll manage without, then,\" Hob says, and he ",
+     "text": "\"I've done without worse,\" Amos says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes out to see to the cows",
+     "text": "goes back across to the church",
      "points_at": [],
      "cue": "door"
     },

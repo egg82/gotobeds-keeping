@@ -408,7 +408,7 @@
      "id": "josiah_cart_river",
      "hand": "mine",
      "kind": "fact",
-     "text": "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "text": "He brings his cart down from Coldhythe, and everything Mardle sends away goes back up the road on it.",
      "written": {
       "day": 2,
       "month": 2,
@@ -527,10 +527,10 @@
    },
    "entries": [
     {
-     "id": "wilf_twelve",
+     "id": "wilf_bets",
      "hand": "mine",
      "kind": "fact",
-     "text": "He is twelve, and he will bet you on anything.",
+     "text": "He will bet you on anything.",
      "written": {
       "day": 1,
       "month": 2,

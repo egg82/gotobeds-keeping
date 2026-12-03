@@ -374,7 +374,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_knock",
+  "id": "idle_hymn",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -383,7 +383,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "A woman raps twice on your door frame as she passes. Half the village does it, for luck.",
+    "text": "In the house opposite, a woman sings the first verse of a hymn three times over and never gets to the second.",
     "points_at": [],
     "cue": null
    }

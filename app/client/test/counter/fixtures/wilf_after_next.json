@@ -49,12 +49,12 @@
        "cue": "door"
       },
       {
-       "text": ", wet to the elbow from the dyke. He is twelve.",
+       "text": " with his sleeves wet to the elbow.",
        "points_at": [],
        "cue": null
       }
      ],
-     "backdrop": "front",
+     "backdrop": null,
      "figures": [],
      "light": null
     },

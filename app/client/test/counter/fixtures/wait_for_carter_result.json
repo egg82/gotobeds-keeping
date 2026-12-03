@@ -37,7 +37,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Josiah Thurlow, the carter, ",
+       "text": "Josiah Thurlow ",
        "points_at": [],
        "cue": null
       },
@@ -47,12 +47,12 @@
        "cue": "door"
       },
       {
-       "text": " with the cold on his coat. On Tuesdays and Fridays he brings his cart down from Coldhythe, the next town upriver, and everything Mardle sends away goes back up the river on it.",
+       "text": " from his cart with the cold on his coat.",
        "points_at": [],
        "cue": null
       }
      ],
-     "backdrop": "front",
+     "backdrop": null,
      "figures": [],
      "light": null
     },

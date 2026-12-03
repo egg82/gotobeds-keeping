@@ -15,7 +15,7 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "amos_ache_rheumatism",
+   "beat": "amos_hands_chilblains",
    "kind": "diagnosis",
    "who": [
     {
@@ -35,22 +35,22 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Amos Rook, the sexton, ",
+       "text": "Amos Rook ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "comes across from the church",
+       "text": "comes over from the church across the street",
        "points_at": [],
        "cue": "door"
       },
       {
-       "text": " with chalk on his fingers. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door.",
+       "text": " with chalk dust on his fingers.",
        "points_at": [],
        "cue": null
       }
      ],
-     "backdrop": "front",
+     "backdrop": null,
      "figures": [],
      "light": null
     },
@@ -64,7 +64,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "I'll be quick. The bell rope's fraying again, and nobody else will climb the tower to see to it.",
+       "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it.",
        "points_at": [],
        "cue": null
       }
@@ -74,7 +74,7 @@
      "light": null
     },
     {
-     "id": "amos_ache_rheumatism_ask",
+     "id": "amos_hands_chilblains_ask",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -83,22 +83,22 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "I believe I've ",
+       "text": "The cold in that church has got into my fingers. I'd like ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "sprained my knee",
+       "text": "a poultice",
        "points_at": [
         {
          "kind": "condition",
-         "id": "sprain"
+         "id": "festered"
         }
        ],
        "cue": null
       },
       {
-       "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
+       "text": " on them, if you'd be so good.",
        "points_at": [],
        "cue": null
       }
@@ -108,7 +108,7 @@
      "light": null
     },
     {
-     "id": "amos_ache_rheumatism_signs",
+     "id": "amos_hands_chilblains_signs",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -117,32 +117,32 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "It has swollen round the joint",
+       "text": "They burn and they've gone red",
        "points_at": [
         {
          "kind": "feature",
-         "id": "swollen"
+         "id": "hot"
         }
        ],
        "cue": null
       },
       {
-       "text": ", and ",
+       "text": ", but ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "it's always worse when the weather is damp",
+       "text": "the skin's whole",
        "points_at": [
         {
          "kind": "feature",
-         "id": "damp"
+         "id": "split"
         }
        ],
        "cue": null
       },
       {
-       "text": ". I can tell when rain is coming a day ahead.",
+       "text": ". I looked.",
        "points_at": [],
        "cue": null
       }
@@ -152,7 +152,7 @@
      "light": null
     },
     {
-     "id": "amos_ache_rheumatism_news",
+     "id": "amos_hands_chilblains_news",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -161,7 +161,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
+       "text": "I've been asked to dig a new drain along the churchyard wall, at my age.",
        "points_at": [],
        "cue": null
       }
@@ -171,7 +171,7 @@
      "light": null
     }
    ],
-   "case": "ache_rheumatism",
+   "case": "hands_chilblains",
    "guided": false,
    "trade": null,
    "picks": null,

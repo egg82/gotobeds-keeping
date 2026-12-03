@@ -5,10 +5,6 @@
     "ebba": [
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
     ],
-    "history": [
-     "She is seventeen and lives with her gran, Nan Teale.",
-     "She is to marry Tom Reeder at Lady Day."
-    ],
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
     "villager": {
      "id": "bryony",
@@ -94,9 +90,6 @@
   {
    "book": {
     "ebba": [],
-    "history": [
-     "The shop was hers until the morning she left, three years ago."
-    ],
     "trades": "She kept this shop and traded with the whole village.",
     "villager": {
      "id": "ebba",
@@ -116,10 +109,6 @@
     "ebba": [
      "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
     ],
-    "history": [
-     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
-     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
-    ],
     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
     "villager": {
      "id": "josiah",
@@ -128,6 +117,74 @@
     }
    },
    "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "josiah_cart_river",
+     "kind": "fact",
+     "record": null,
+     "text": "He brings his cart down from Coldhythe, and everything Mardle sends away goes back up the road on it.",
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "written": {
+      "closed": [],
+      "day": 2,
+      "day_of_month": 3,
+      "events": [
+       {
+        "hour": null,
+        "id": "carter",
+        "name": "The carter"
+       }
+      ],
+      "feast": null,
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [
+       "Carter"
+      ],
+      "weather": "fog",
+      "weekday": "tuesday"
+     }
+    },
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "josiah_calls_sedge",
+     "kind": "fact",
+     "record": null,
+     "text": "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe went to her for the old work, the way Mardle came here to Ebba.",
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "written": {
+      "closed": [],
+      "day": 2,
+      "day_of_month": 3,
+      "events": [
+       {
+        "hour": null,
+        "id": "carter",
+        "name": "The carter"
+       }
+      ],
+      "feast": null,
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [
+       "Carter"
+      ],
+      "weather": "fog",
+      "weekday": "tuesday"
+     }
+    },
     {
      "closed_by": null,
      "hand": "mine",
@@ -174,10 +231,6 @@
     "ebba": [
      "Wilf, for his hands. Look at the cuts yourself, he'll say they've heeled."
     ],
-    "history": [
-     "He is twelve, and he will bet you on anything.",
-     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
-    ],
     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
     "villager": {
      "id": "wilf",
@@ -185,7 +238,68 @@
      "portrait": "wilf"
     }
    },
-   "entries": [],
+   "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "wilf_bets",
+     "kind": "fact",
+     "record": null,
+     "text": "He will bet you on anything.",
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "written": {
+      "closed": [],
+      "day": 1,
+      "day_of_month": 2,
+      "events": [],
+      "feast": {
+       "hour": null,
+       "id": "candlemas",
+       "name": "Candlemas"
+      },
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [],
+      "weather": "fog",
+      "weekday": "monday"
+     }
+    },
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "wilf_trap",
+     "kind": "fact",
+     "record": null,
+     "text": "He sets his eel trap behind Abner Thew's cottage.",
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "written": {
+      "closed": [],
+      "day": 1,
+      "day_of_month": 2,
+      "events": [],
+      "feast": {
+       "hour": null,
+       "id": "candlemas",
+       "name": "Candlemas"
+      },
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [],
+      "weather": "fog",
+      "weekday": "monday"
+     }
+    }
+   ],
    "villager": {
     "id": "wilf",
     "name": "Wilf Saberton",

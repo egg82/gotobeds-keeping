@@ -308,7 +308,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_scales",
+   "id": "idle_winter_stove",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -317,7 +317,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You polish the brass pan of the scales until the window shows in it.",
+     "text": "You darn a stocking by the stove. Whenever the wind gets under the door, the flame lies flat.",
      "points_at": [],
      "cue": null
     }

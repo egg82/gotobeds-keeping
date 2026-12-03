@@ -43,7 +43,7 @@ def test_an_entry_no_run_writes_is_caught_and_a_written_one_is_not() -> None:
     run = play(library(), 1, "diligent", 3, checked=False)
     written = {x for x, _ in run.state.learned}
     entries = shown_entries(world)
-    assert "tom_bryony_no" not in written and "wilf_twelve" in written  # Tom's visit is in the autumn; Wilf is met on day 1
+    assert "tom_bryony_no" not in written and "wilf_bets" in written  # Tom's visit is in the autumn; Wilf is met on day 1
     missed = [f.violation.detail for f in check_history(world, [run])]
-    assert "tom_bryony_no was written in no run" in missed and "wilf_twelve was written in no run" not in missed
+    assert "tom_bryony_no was written in no run" in missed and "wilf_bets was written in no run" not in missed
     assert len(missed) == len([e for e in entries if e not in written])
