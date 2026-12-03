@@ -3,16 +3,19 @@ branch, term-band and name runs): content nobody can reach fails the build inste
 "Every visit and case is reached"). The list is the content's own: each visit, its diagnosis case, and the ring,
 releasing, calling back or forgetting each of its replies owes. A visit comes once it has a result or stands on the
 ledger; a case is taken on once the run serves the visit's diagnosis or promises the reply's night work
-(`Readout.taken`)."""
+(`Readout.taken`). In the same runs, every customer who comes on a day asking for customers who ask wrong does
+(`check_asked`)."""
 
 from collections.abc import Iterable
 
 from gotobeds_app.engine import Visit, World
+from gotobeds_app.engine.counter.customers import asks_wrong
 
 from ..run import Failure, Run
 from ..violation import Violation
 
 CONTENT_REACHED = "content_reached"
+CUSTOMERS_ASK = "customers_ask"
 
 
 def carried(visit: Visit) -> tuple[str, ...]:
@@ -40,3 +43,14 @@ def check_reached(world: World, runs: Iterable[Run]) -> tuple[Failure, ...]:
             continue
         out += [f"{case} on {v.id} was taken on in no steered run" for case in carried(v) if (v.id, case) not in taken]
     return tuple(Failure(0, "reached", Violation(CONTENT_REACHED, d), ()) for d in out)
+
+
+def check_asked(world: World, runs: Iterable[Run]) -> tuple[int, tuple[Failure, ...]]:
+    """How many customers came on a played day whose `customers_ask` is `"wrong"` across `runs`, and one failure per
+    customer among them who asks for the right remedy (`asks_wrong`), so the day's lesson that the ask isn't the need
+    holds for whoever comes."""
+    days = {d.day for d in world.content.days.played if d.customers_ask == "wrong"}
+    came = [(r, day, v) for r in runs for day, vs in r.readout.came_on.items() if day in days for v in vs]
+    out = [Failure(r.seed, r.player, Violation(CUSTOMERS_ASK, f"day {day}: {v} asks for the right remedy"), ())
+           for r, day, v in came if not asks_wrong(world.content.visit_by_id[v])]
+    return len(came), tuple(out)

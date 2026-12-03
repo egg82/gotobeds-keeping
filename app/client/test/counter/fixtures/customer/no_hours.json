@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "hob_hands_chapped",
+  "beat": "hob_ache_rheumatism",
   "kind": "diagnosis",
   "who": [
    {
@@ -29,7 +29,7 @@
   ],
   "lines": [
    {
-    "id": "hob_hands_chapped_ask",
+    "id": "hob_ache_rheumatism_ask",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -38,22 +38,22 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "My hands are sore from the milking. Can you make me up a goose-fat rub for ",
+      "text": "I think I've ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "chapped skin",
+      "text": "sprained my knee",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chapped"
+        "id": "sprain"
        }
       ],
       "cue": null
      },
      {
-      "text": "?",
+      "text": " getting the cows in. Could you make me up a cold compress for it?",
       "points_at": [],
       "cue": null
      }
@@ -63,7 +63,7 @@
     "light": null
    },
    {
-    "id": "hob_hands_chapped_signs",
+    "id": "hob_ache_rheumatism_signs",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -72,26 +72,26 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "The skin's split across the knuckles",
+      "text": "It's swollen up round the joint",
       "points_at": [
        {
         "kind": "feature",
-        "id": "split"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": ", mind, but ",
+      "text": ", mind, and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it isn't hot or red",
+      "text": "it's always worse in wet weather",
       "points_at": [
        {
         "kind": "feature",
-        "id": "hot"
+        "id": "damp"
        }
       ],
       "cue": null
@@ -107,7 +107,7 @@
     "light": null
    },
    {
-    "id": "hob_hands_chapped_news",
+    "id": "hob_ache_rheumatism_news",
     "speaker": {
      "kind": "villager",
      "id": "hob",
@@ -116,7 +116,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Josiah the carter says the road upriver is all ruts again. He'll have the cart in a ditch one of these days.",
+      "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
       "points_at": [],
       "cue": null
      }
@@ -126,7 +126,7 @@
     "light": null
    }
   ],
-  "case": "hands_chapped",
+  "case": "ache_rheumatism",
   "guided": false,
   "trade": null,
   "picks": null,

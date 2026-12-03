@@ -239,7 +239,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
   makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
-- **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone; day
+- **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone,
+  and that customer always asks for the wrong remedy (`"customers_ask": "wrong"` on day one in `days.json`; design
+  session ruling on #429): Bryony's guided First teaches that the ask isn't the need, so the first customer read alone
+  backs it, and one handed what they asked for leaves on the missed exit that same morning; day
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
   saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
   player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an

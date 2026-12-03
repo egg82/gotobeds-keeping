@@ -14,14 +14,16 @@ count can be met.
 - `no_customers` at `days.played[i].customers` for a day whose season has no pool to draw from (or no pool at all);
   `too_many_customers` at `days.played[i].customers.<slot>` (or `customers_taught.<slot>`) for more than the season's pool
   has villagers, less those the day's own beats bring (`engine/counter/customers.py`, `theirs`); `never_taught` at
-  `days.played[i].customers_taught` when the pool names no `taught` working, so the counts could never rise.
+  `days.played[i].customers_taught` when the pool names no `taught` working, so the counts could never rise;
+  `no_asked_wrong` at `days.played[i].customers_ask` for a day asking for customers who ask wrong whose season's pool
+  has none (and `too_many_customers` then counts only the villagers who have one).
 
 A pool visit counts as placed (`content/placement/checks.py`)."""
 
 from collections.abc import Iterator, Mapping
 
 from ...engine import WORKING_KINDS, Calendar, Content, Customers, Visit
-from ...engine.counter.customers import theirs
+from ...engine.counter.customers import asks_wrong, theirs
 from ...minigames.diagnosis import Case, winners
 from ..problem import Problem
 
@@ -68,6 +70,11 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
         if not here:
             yield Problem(f"days.played[{i}].customers", "no_customers")
             continue
+        if d.customers_ask == "wrong":
+            here = [c for c in here if asks_wrong(content.visit_by_id[c.visit])]
+            if not here:
+                yield Problem(f"days.played[{i}].customers_ask", "no_asked_wrong")
+                continue
         free = {content.visit_by_id[c.visit].villager for c in here} - theirs(content, d.day)
         yield from (Problem(f"days.played[{i}].{field}.{slot.value}", "too_many_customers")
                     for field, counts in (("customers", d.customers), ("customers_taught", d.customers_taught))
