@@ -37,6 +37,24 @@ def test_two_keepings_and_a_slack_ring_over_two_nights_are_more_work_than_nights
     count = nights.count(Window("w", 40, 41))
     assert (count.work, count.open, count.jobs, count.due, count.nights) == ((3, 3), (True, True), 3, 2, 2)
     assert count.more_work is True
+    assert count.tightest == (0, 40, 41), "the ring can wait past the window, so the two keepings fit its two nights"
+
+
+def test_three_keepings_due_within_two_nights_are_a_crowd_of_one() -> None:
+    owed = replace(NIGHT_40, ledger=(_owed("a", 40), _owed("b", 41), _owed("c", 41)))
+    nights = _walk(Nights(windows=(Window("w", 40, 42),)), owed, replace(owed, day=41, ledger=owed.ledger[1:]),
+                   replace(owed, day=42, ledger=()))
+    assert nights.count(Window("w", 40, 42)).tightest == (1, 40, 41)
+
+
+def test_work_done_early_still_spans_every_night_it_could_have_been_done() -> None:
+    owed = replace(NIGHT_40, ledger=(_owed("a", 42), _owed("b", 42)))
+    nights = _walk(Nights(windows=(Window("w", 40, 42),)), owed)
+    nights.record(owed, Thread("a", ()))
+    nights.record(owed, Thread("b", ()))
+    done = replace(owed, ledger=())
+    _walk(nights, done, replace(done, day=41), replace(done, day=42))
+    assert nights.count(Window("w", 40, 42)).tightest == (-1, 40, 40)
 
 
 def test_a_keeping_threaded_on_its_second_night_and_a_ring_let_go_are_fewer_than_three_nights() -> None:
@@ -61,6 +79,7 @@ def test_a_sealed_night_is_not_an_open_night_and_as_much_work_as_nights_is_not_m
     count = nights.count(Window("w", 35, 37))
     assert (count.work, count.open, count.jobs, count.nights) == ((1, 1, 1), (False, False, True), 1, 1)
     assert count.more_work is False
+    assert count.tightest == (0, 35, 35), "a tie goes to the shortest run, the earliest first"
 
 
 def test_a_night_never_reached_is_unknown_not_empty(caplog: pytest.LogCaptureFixture) -> None:
@@ -72,7 +91,8 @@ def test_a_night_never_reached_is_unknown_not_empty(caplog: pytest.LogCaptureFix
         print_nights(run)
     fields = [getattr(r, "fields") for r in caplog.records if r.getMessage() == "sim.night_window"]
     assert fields == [{"seed": 1, "player": "p", "window": "w", "days": "40-42", "work": "1,-,-", "open": "1,-,-",
-                       "jobs": 1, "due_inside": 1, "nights": 1, "unreached": 2, "more_work_than_nights": "-"}]
+                       "jobs": 1, "due_inside": 1, "nights": 1, "unreached": 2, "more_work_than_nights": "-",
+                       "tightest": "-", "tightest_days": "-"}]
 
 
 def test_once_an_ending_is_fixed_no_night_work_is_open() -> None:

@@ -56,17 +56,27 @@ class Span:
     def open_on(self, night: int) -> bool:
         return self.first <= night <= min(d for d in (self.due, self.gone, self.done) if d is not None)
 
+    def inside(self, a: int, b: int) -> bool:
+        """Every night it could be worked lies in `a`..`b`: from its first day to its last, whenever it was worked."""
+        last = self.due if self.gone is None else min(self.due, self.gone)
+        return a <= self.first <= last <= b
+
 
 @dataclass(frozen=True)
 class Count:
     """One window of one run: per night the jobs open and whether the night is open (None for a night never reached),
-    the distinct jobs open on any night reached, those of them whose last day falls in the window, and the open nights."""
+    the distinct jobs open on any night reached, those of them whose last day falls in the window, the open nights, and
+    the tightest run of nights inside it."""
     window: Window
     work: tuple[int | None, ...]
     open: tuple[bool | None, ...]
     jobs: int
     due: int
     nights: int
+    tightest: tuple[int, int, int] | None = None
+    """(jobs that must be done inside a..b less its open nights, a, b) at its largest over every a <= b in the window,
+    the shortest run first on a tie; above 0, no way of playing finishes every job in it. None when a night was never
+    reached."""
 
     @property
     def unreached(self) -> int:
@@ -129,7 +139,16 @@ class Nights:
         return Count(window, tuple(sum(s.open_on(n) for s in self.spans.values()) if n in self.opened else None
                                    for n in window.nights),
                      tuple(self.opened.get(n) for n in window.nights), len(jobs),
-                     sum(s.due <= window.last for s in jobs), sum(self.opened[n] for n in reached))
+                     sum(s.due <= window.last for s in jobs), sum(self.opened[n] for n in reached),
+                     self.tightest(window) if len(reached) == len(window.nights) else None)
+
+    def tightest(self, window: Window) -> tuple[int, int, int]:
+        """The run of nights a..b in `window` whose jobs that must be done inside it most outnumber its open nights:
+        (that excess, a, b), the shortest run first on a tie, then the earliest."""
+        runs = [(a, b) for a in window.nights for b in range(a, window.last + 1)]
+        scored = [(sum(s.inside(a, b) for s in self.spans.values()) - sum(self.opened[n] for n in range(a, b + 1)), a, b)
+                  for a, b in runs]
+        return max(scored, key=lambda t: (t[0], t[1] - t[2], -t[1]))
 
     def counts(self) -> tuple[Count, ...]:
         return tuple(self.count(w) for w in self.windows)

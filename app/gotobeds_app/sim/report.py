@@ -154,13 +154,16 @@ def _each(values: tuple[int | bool | None, ...]) -> str:
 
 def print_nights(run: Run) -> None:
     """Each named window's night work against its open nights (`story/nights.py`): per night the jobs open and whether
-    the night is open (1 or 0, `-` never reached), the distinct jobs, those due inside it, and the open nights. A
-    readout, never a failure."""
+    the night is open (1 or 0, `-` never reached), the distinct jobs, those due inside it, the open nights, and the
+    tightest run of nights inside it (`Count.tightest`, signed, with its days). A readout, never a failure."""
     for c in run.readout.nights.counts():
         more = "-" if c.more_work is None else str(c.more_work).lower()
+        tight = "-" if c.tightest is None else f"{c.tightest[0]:+d}"
+        tight_days = "-" if c.tightest is None else f"{c.tightest[1]}-{c.tightest[2]}"
         logs.info(LOG, "sim.night_window", seed=run.seed, player=run.player, window=c.window.id,
                   days=f"{c.window.first}-{c.window.last}", work=_each(c.work), open=_each(c.open), jobs=c.jobs,
-                  due_inside=c.due, nights=c.nights, unreached=c.unreached, more_work_than_nights=more)
+                  due_inside=c.due, nights=c.nights, unreached=c.unreached, more_work_than_nights=more,
+                  tightest=tight, tightest_days=tight_days)
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:
