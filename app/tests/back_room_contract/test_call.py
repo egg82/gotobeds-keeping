@@ -86,7 +86,7 @@ def test_it_hangs_its_ring_held_by_the_water_with_the_case_and_night_on_it() -> 
     after = apply(owed(w), CallBack("v_pat", BAND), w)
     assert after.wall == (Hung("band", None, ("pat",), called=("first", 1)),)
     assert not is_due(replace(after, day=400), after.wall[0])
-    assert give_way(replace(after, day=400)).wall == after.wall
+    assert give_way(replace(after, day=400), w).wall == after.wall
 
 
 def test_a_bottle_that_calls_the_wrong_thing_is_refused_and_costs_nothing() -> None:

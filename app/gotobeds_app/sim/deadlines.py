@@ -53,9 +53,13 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
             found.append(Violation(SEALED_WORK_TAKEN, f"{o.visit} owes night work due day {o.due} with every night sealed"))
     before = {h.ring: h.due for h in state.wall}
     for h in after.wall:
-        if h.due is not None and before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due), (Slot.NIGHT,), unsealed):
+        if h.due is not None and before.get(h.ring) != h.due and not can_act(world.calendar, *ring_window(h.due, _slack(world, h.ring)), (Slot.NIGHT,), unsealed):
             found.append(Violation(DEADLINE_CLOSED, f"ring {h.ring} has no open night from day {h.due} through its slack"))
     return found
+
+
+def _slack(world: World, ring_id: str) -> int | None:
+    return next(r.slack for r in world.content.rings if r.id == ring_id)
 
 
 def check_offer(state: State, after: State, world: World) -> list[Violation]:

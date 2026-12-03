@@ -230,6 +230,8 @@ class Ring:
     """Villager ids of everyone who can't let go of the kept thing when the ring is hung; never empty."""
     source: str
     calling_back: bool = False
+    slack: int | None = None
+    """Days it hangs slack from its due day before it gives way; None for the shared `back_room/wall.py` `SLACK_DAYS`."""
 
 
 @dataclass(frozen=True)

@@ -213,10 +213,10 @@ def _payable(state: State, world: World, choose: Choose) -> bool:
     return len(memories_at_stake(state, n)) >= n
 
 
-def ring_horizon(state: State) -> int:
+def ring_horizon(state: State, world: World) -> int:
     """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
     wall gives way (a ring with no due date never does)."""
-    lasts = (last for h in state.wall if (last := holds_through(h)) is not None and last >= state.day)
+    lasts = (last for h in state.wall if (last := holds_through(world, h)) is not None and last >= state.day)
     return min(lasts, default=state.day + 10**6)
 
 
@@ -264,7 +264,7 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     if any(w.visit not in avoid for w in night) or renewals(state, world):
         return _Plan(command=EndSlot())  # a wait would give up the nights the owed threading or renewal needs
-    later = tuple(w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state))
+    later = tuple(w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state, world))
     lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
     return _Plan(later=later, lacking=lacking)  # lacking: a wait would give up the afternoon that sources it
 
