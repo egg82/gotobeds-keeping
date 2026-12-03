@@ -9,6 +9,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.order import slot_beats
+from gotobeds_app.sim.story.endings import changed_after, check_ending
 from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"
@@ -108,3 +109,25 @@ def test_another_ending_shows_none_of_it():
     ours = {s.id for s in shipped_world().content.scenes
             if s.when is not None and any(c.ending == "honest_prices" for c in s.when.conditions)}
     assert "honest_step" in ours and not ours & {b for _, _, b in _seen(walk())}
+
+
+def _at_cobb() -> State:
+    """The walked save, years-coloured, at the Assessor's Christmas knock: the first time it meets him."""
+    w, state = shipped_world(), _in("years", "bryony")
+    while counter(state, w) != "cobb_back_door":
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    return state
+
+
+def test_the_freeze_lets_the_assessor_s_knock_write_his_first_meeting():
+    w, state = shipped_world(), _at_cobb()
+    after = apply(state, Next(), w)
+    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_church_door"]
+    assert check_ending(state, after, w) == []
+
+
+def test_the_freeze_still_refuses_a_meeting_the_knock_did_not_bring():
+    w, state = shipped_world(), _at_cobb()
+    after = apply(state, Next(), w)
+    assert "ivy_widowed" not in {x for x, _ in after.learned}
+    assert "learned" in changed_after(state, replace(after, learned=(*after.learned, ("ivy_widowed", after.day))), w)

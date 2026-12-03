@@ -25,7 +25,7 @@ import { OpeningState } from './opening/opening';
 import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { atEnd, keptIndex, talkFor, type Item, type Talk } from './talk/talk';
-import { fitBackdrop } from './backdrop';
+import { fitBackdrop, takeOver } from './backdrop';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
 
@@ -182,7 +182,9 @@ export class CounterState implements PageState {
 
   /** Draws the whole room from the current counter and reading. */
   private show(doc: Document, layer: HTMLElement): void {
+    const shown = this.room?.querySelector<HTMLElement>('.scene-pane');
     this.room = drawCounter(doc, this.shown(), this.reading(), this.hands());
+    takeOver(this.room.querySelector<HTMLElement>('.scene-pane'), shown);
     layer.replaceChildren(this.room);
     fitBackdrop(this.room.querySelector<HTMLElement>('.scene-pane:not(.none)'));
     this.stack.retune(); // the day, and with it the weather outside, may have moved

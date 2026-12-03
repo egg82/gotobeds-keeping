@@ -84,3 +84,15 @@ def test_the_hours_readout_is_the_least_mean_and_most_of_the_runs_estimated_minu
     for minutes in (540.0, 600.0, 900.0):
         reach.add(replace(_run(None), readout=Readout(minutes=minutes)))
     assert reach.hours() == (9.0, 11.3, 15.0)
+
+
+def test_the_customers_readout_is_per_season_the_mean_and_worst_of_the_runs_drawn_against_written():
+    reach = Reach()
+    assert reach.customers() == []
+    for came, written, short in ((10, 12, 2), (12, 12, 0)):
+        run = _run(None)
+        run.readout.came["thaw"] = [f"v{i}" for i in range(came)]
+        run.readout.written["thaw"], run.readout.short["thaw"] = written, short
+        reach.add(run)
+    assert reach.customers() == [{"season": "thaw", "runs": 2, "drawn": 11.0, "drawn_least": 10, "written": 12.0, "short": 1.0,
+                                  "short_most": 2, "repeats_most": 0}]
