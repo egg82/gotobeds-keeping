@@ -87,7 +87,7 @@ def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
     renewed = _playing(1, "obliging", "you_asked")
     assert renewed.failures == ()
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 5  # Kit's, Gran's, and all three of Mother Sedge's renewed
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 4  # Kit's, Gran's, and two of Mother Sedge's: two share night 46
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
@@ -209,10 +209,11 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def test_seed_25_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
-    """Two of Cobb's visits fell on unplayed days and used to be told on one played morning (#478)."""
+def test_seed_71_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+    """Two of Cobb's visits (his notice and his weighing) fall on unplayed days before day 261 and used to be told on
+    one played morning (#478)."""
     world = library().world()
-    run = play(library(), 25, "random", 263)
+    run = play(library(), 71, "random", 263)
     assert run.failures == ()
     law = world.content.assessor
     assert law is not None

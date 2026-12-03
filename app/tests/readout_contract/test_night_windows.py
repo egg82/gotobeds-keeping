@@ -31,7 +31,7 @@ def _walk(nights: Nights, *states: State) -> Nights:
 
 
 def test_two_keepings_and_a_slack_ring_over_two_nights_are_more_work_than_nights() -> None:
-    owed = replace(NIGHT_40, ledger=(_owed("a", 41), _owed("b", 41)), wall=(Hung("sedge_ferry", 40),))
+    owed = replace(NIGHT_40, ledger=(_owed("a", 41), _owed("b", 41)), wall=(Hung("kit", 40),))
     nights = _walk(Nights(windows=(Window("w", 40, 41),)), owed, replace(owed, day=41),
                    replace(owed, day=42, slot=Slot.MORNING, ledger=()))
     count = nights.count(Window("w", 40, 41))
@@ -58,7 +58,7 @@ def test_work_done_early_still_spans_every_night_it_could_have_been_done() -> No
 
 
 def test_a_keeping_threaded_on_its_second_night_and_a_ring_let_go_are_fewer_than_three_nights() -> None:
-    owed = replace(NIGHT_40, ledger=(_owed("a", 42),), wall=(Hung("sedge_ferry", 40),))
+    owed = replace(NIGHT_40, ledger=(_owed("a", 42),), wall=(Hung("kit", 40),))
     nights = Nights(windows=(Window("w", 40, 42),))
     let_go = replace(owed, wall=())
     _walk(nights, owed, replace(let_go, day=41, slot=Slot.MORNING), replace(let_go, day=41))
@@ -96,7 +96,7 @@ def test_a_night_never_reached_is_unknown_not_empty(caplog: pytest.LogCaptureFix
 
 
 def test_once_an_ending_is_fixed_no_night_work_is_open() -> None:
-    owed = replace(NIGHT_40, ledger=(_owed("a", 41),), wall=(Hung("sedge_ferry", 40),))
+    owed = replace(NIGHT_40, ledger=(_owed("a", 41),), wall=(Hung("kit", 40),))
     ended = replace(owed, day=41, ending=Reached("the_shop", "shop", "few"))
     count = _walk(Nights(windows=(Window("w", 40, 41),)), owed, ended).count(Window("w", 40, 41))
     assert (count.work, count.jobs) == ((2, 0), 2)
