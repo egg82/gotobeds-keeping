@@ -5,6 +5,7 @@ import ast
 import re
 from pathlib import Path
 
+import pytest
 import yaml
 
 TESTS = Path(__file__).resolve().parents[1]
@@ -37,3 +38,11 @@ def test_a_docs_reader_is_found_by_its_path_and_not_by_its_docstring():
     assert reads_docs('from pathlib import Path\nP = Path(__file__).parents[3] / "docs" / "year.md"\n')
     assert reads_docs('open("docs/year.md")\n')
     assert not reads_docs('"""Reads docs/year.md."""\nJOBS = {"docs"}\n')
+
+
+@pytest.mark.xfail(strict=True, reason="a test that reads the whole tracked tree is not yet counted as a docs reader")
+def test_a_test_that_reads_the_tracked_tree_is_a_docs_reader():
+    assert reads_docs('from tests.gates.tree import tracked\n\ndef test_x():\n    assert tracked()\n')
+    readers = {p.relative_to(TESTS.parent).as_posix() for p in TESTS.rglob("test_*.py") if reads_docs(p.read_text())}
+    assert "tests/gates/test_household_names.py" in readers
+    assert readers <= docs_job_tests(), f"add to the docs job: {sorted(readers - docs_job_tests())}"
