@@ -6,19 +6,19 @@ only for a patron whose way is finished, and never with one of its own patrons a
 patrons' trust above 0, the ways its row requires finished, or unfinished, and the results its row's `when` names
 standing so; the marsh only from the walk's
 dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn), the scenes it
-records seen, and what that ending's own scenes write: the grimoire entries they write, and their steps exactly as
-`scene_step` writes them (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
+records seen, and what that ending's own scenes write: the grimoire entries learned on them, by their being shown or by
+meeting their cast, and their steps exactly as `scene_step` writes them (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
 
 from dataclasses import fields, replace
 
-from gotobeds_app.engine import (Reached, State, When, World, ending, finishing_piece, holds, scene_step, trust, walk_day,
-                                 when_of)
+from gotobeds_app.engine import (Met, Reached, Shown, State, When, World, about_ending, ending, finishing_piece, holds,
+                                 scene_step, trust, walk_day)
 
 from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
 
 TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results", "learned"})
 """The fields a command may change once an ending is fixed; `results` only by scenes recorded seen, `learned` only by
-entries written by a scene of the fixed ending; `passed` too, but only by the beats `results` recorded."""
+entries a scene of the fixed ending writes; `passed` too, but only by the beats `results` recorded."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
 
@@ -82,23 +82,26 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
     moved = [f.name for f in fields(State) if f.name not in TIME and getattr(stepped, f.name) != getattr(after, f.name)]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
         moved.append("results")
+    cast = {v for b, _ in new if b in scenes and _ending_scene(world, state, b) for v in scenes[b].cast}
     if after.learned[:len(state.learned)] != state.learned or \
-            not all(_by_ending(world, state, x) for x, _ in after.learned[len(state.learned):]):
+            not all(_by_ending(world, state, x, cast) for x, _ in after.learned[len(state.learned):]):
         moved.append("learned")
     return moved
 
 
-def _by_ending(world: World, state: State, entry: str) -> bool:
-    """`entry` is written by a scene of the save's fixed ending."""
-    e = next(e for e in world.content.grimoire.entries if e.id == entry)
-    beat = e.learned.beat if isinstance(e.learned, When) else None
+def _by_ending(world: World, state: State, entry: str, cast: set[str]) -> bool:
+    """`entry` is written by a scene of the save's fixed ending: learned on it or by its being shown, or by meeting one
+    of `cast`, the cast of the ending's scenes this command recorded seen."""
+    learned = next(e for e in world.content.grimoire.entries if e.id == entry).learned
+    if isinstance(learned, Met):
+        return learned.villager in cast
+    beat = learned.beat if isinstance(learned, (When, Shown)) else None
     return beat is not None and _ending_scene(world, state, beat)
 
 
 def _ending_scene(world: World, state: State, beat: str) -> bool:
-    """`beat` waits on the save's fixed ending: one of that ending's own scenes, the only ones that write the save."""
-    when = when_of(world, beat)
-    return state.ending is not None and when is not None and any(c.ending == state.ending.id for c in when.conditions)
+    """`beat` is one of the save's fixed ending's own scenes (`about_ending`), the only ones that write the save."""
+    return state.ending is not None and about_ending(world, beat, state.ending.id)
 
 
 def check_ending(state: State, after: State, world: World) -> list[Violation]:

@@ -84,7 +84,8 @@ piece and the fog and light from them, and the turning pages name the season.
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
-or trimming. It prices every command by its kind, and each price is set from real play, from the time each command
+or trimming. The band is read on a policy's mean over its runs: a single run a little under 10 hours asks for nothing,
+a policy mean under 10 hours does (design session ruling on #457). It prices every command by its kind, and each price is set from real play, from the time each command
 was committed, never guessed once play has measured it (owner, on #308).
 
 - **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
@@ -278,18 +279,21 @@ played morning brings ordinary customers after its story beats, each with a smal
   Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
   between a quarter and two fifths). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
   run like every case ("Every visit and case is reached").
-- **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
-  and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
-  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes, and the pool grows from that
-  readout. **In steered runs no season goes over a quarter repeats** (design session ruling on #429): the line prints
-  each season's share beside `REPEAT_TARGET` (`sim/readout.py`) with `over=`, a taste number read out, never a failure.
+- **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
+  turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
+  problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
+  they were; a slot with nobody left to draw brings fewer customers than it writes down. A "back again" opening is ruled
+  out. Short mornings are the accepted price of no repeats within a season: `sim.customers_season` keeps each season's
+  slots short in the readout, so a season that thins further shows. Nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
+  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes; the repeats are now 0, and
+  `--reach` prints per policy and season the customers drawn against the written count, the slots short of it and the
+  repeats over the runs (`sim.customers_season`), readouts and never failures. The pool grows from those readouts.
   The fourth family (the ache) was added for this rather than more faces: the only regulars with a face and no pool
   visits yet are Josiah, whom the bible brings on Tuesdays and Fridays, and Cobb, who comes on Thursdays and is the law,
   so at most a handful of thaw's mornings could take them; Agnes comes only once Nan is gone, which the seed cannot
   know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
   regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
-  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. That holds thaw to about one in
-  eight. Hob already had the largest bag.
+  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
@@ -392,7 +396,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
   over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
   `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
-  chapter skip passes it, and a wait that would pass the slot it calls back in is refused. It costs no hours.
+  chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
   ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
@@ -615,7 +619,9 @@ How it is built (#353 part D):
   step introduces.
 - **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
   `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
-  opens it. Each step has its own quiet "Skip" (outcome: declines), which marks it done.
+  opens it. Each step is passed with the shop's one "Go on" (the vocabulary's `go_on`, in the step's own foot), which
+  marks that step done and nothing else; the step that points at the slot's own "Go on" is passed by that control.
+  No control says "Skip": the switch below is the only way to turn the steps off.
 - **The switch** "Introduce the shop" is a field of the save, set by its `name` command and turned by `introduce_shop`
   from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice
   for the next new save, so a returning player can start a run with it off. Off ungreys everything and shows no
@@ -1230,8 +1236,11 @@ the skip after the ending only the rule that it stops on a ring's slack window (
 skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
-grimoire entries learned on them (the shopkeeper's line on Ebba's list) and their `step`, exactly as the engine's
-`scene_step` writes it (Sent home's forgetting and labels). A scene's `step` is one of a closed list in code, and the
+grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
+their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). An ending's own
+scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
+its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
 whose beats all wait on another ending has nothing that comes, so its slots pass on their own and the skip shown runs
 on past it: one ending's days never stop another's skip. The page shows no commission and no shelf to put
@@ -2302,6 +2311,9 @@ text). Ebba's hand is the same face slanted. A glyph that reads as another lette
 and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
 Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
+Every villager who speaks a line or visits has a face in the faces spec, the same pack and style as the rest and
+distinct from every other: Wat from the military sheet (a worn, grey-streaked face for a man of thirty-four who looks
+fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, who speaks no line, has none.
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
@@ -2388,7 +2400,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  behind the talk while its line is read, fading in once and then holding still, and a line with none shows the room; on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture

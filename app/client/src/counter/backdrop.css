@@ -2,6 +2,7 @@
    opening's whole layer (opening.css). It fades in once and then holds still. The view, the step and the lane are
    window.css's and front.css's; what is new here is the pane over the room, the light over the counter, and the lamp. */
 .scene-pane { animation: scene-in .6s ease both; }
+.scene-pane.scene-held { animation: none; }
 @keyframes scene-in { from { opacity: 0; } }
 :root[data-motion="off"] .scene-pane { animation: none; }
 

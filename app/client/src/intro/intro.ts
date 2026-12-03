@@ -7,7 +7,7 @@ import type { IntroductionView, IntroductionsView } from '../api';
 import type { Counter } from '../counter/facts';
 import type { Item } from '../counter/talk/talk';
 import { el } from '../counter/dom';
-import { actionButton, labelOf, type ActionId, type Fill } from '../actions/vocabulary';
+import { actionButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
 
 /** Sends `introduce` for a step, shows `line` if given (a greyed control tapped early), then runs `then`, whatever the
  * answer: an introduction never stands between the player and the control. */
@@ -54,12 +54,15 @@ export function mark<T extends HTMLElement>(button: T, intros: IntroductionsView
   return button;
 }
 
-/** The step's line and its quiet skip, at the top of the choices row; a status, so a screen reader hears it. */
-export function stepBox(doc: Document, step: IntroductionView, introduce: Introducer): HTMLElement {
+/** The step's line and its "Go on", at the top of the choices row; a status, so a screen reader hears it. "Go on" passes
+ * the pointer and nothing else: the control it points at is ungreyed, and the other steps are as they were. The step
+ * that points at the slot's own "Go on" has none of its own, since that one is the way past it (`continues` false). */
+export function stepBox(doc: Document, step: IntroductionView, introduce: Introducer, continues = true): HTMLElement {
   const line = el(doc, 'p', 'intro-line', step.line);
   line.setAttribute('role', 'status');
-  const skip = actionButton(doc, 'skip_intro', {}, 'obj choice quiet', () => introduce(step.id, null, () => undefined));
-  return el(doc, 'div', 'intro-step', line, skip);
+  const box = el(doc, 'div', 'intro-step', line);
+  if (continues) box.append(region(el(doc, 'div', 'foot', actionButton(doc, 'go_on', {}, 'obj choice quiet', () => introduce(step.id, null, () => undefined))), 'foot'));
+  return box;
 }
 
 /** The step now, if what it points at is one of `targets` (the controls the screen draws); else null, and the screen
