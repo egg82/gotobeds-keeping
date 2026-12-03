@@ -2,14 +2,15 @@
 import threading
 from typing import Any
 
+import psycopg
 import pytest
 
-from gotobeds_app.saves.interface import Command, Saves, Stale
+from gotobeds_app.saves.interface import MAX_COMMANDS, Command, LogFull, Saves, Stale
 from tests.saves_contract.world import World, cmd
 
 
 def kinds(saves: Saves, account: int, save: int) -> list[str]:
-    return [c.kind for c in saves.load(account, save).commands]
+    return [c.kind for c in saves.load(account, save).tail]
 
 
 def test_append_adds_commands_in_order_and_reports_the_new_length(world: World):
@@ -30,7 +31,7 @@ def test_a_stale_after_is_refused_with_the_current_count_and_writes_nothing(worl
             world.saves.append(a, s, wrong, [cmd("late")])
         assert err.value.commands == 2
     loaded = world.saves.load(a, s)
-    assert [c.kind for c in loaded.commands] == ["a", "b"]
+    assert [c.kind for c in loaded.tail] == ["a", "b"]
     assert loaded.info.updated_at < world.clock()
 
 
@@ -51,7 +52,7 @@ def test_a_batch_that_cannot_be_stored_writes_none_of_it(world: World):
     with pytest.raises(Exception):
         world.saves.append(a, s, 1, [cmd("fine"), Command("bad", {"x": object()}), cmd("fine-too")])
     loaded = world.saves.load(a, s)
-    assert [c.kind for c in loaded.commands] == ["a"]
+    assert [c.kind for c in loaded.tail] == ["a"]
     assert loaded.info.commands == 1
     world.saves.append(a, s, 1, [cmd("b")])
     assert kinds(world.saves, a, s) == ["a", "b"]
@@ -107,3 +108,29 @@ def test_concurrent_creates_at_the_edge_of_the_cap_never_pass_it(world: World):
         t.join(timeout=3)
     assert len(world.saves.list(a)) == 5
     assert len(made) == 2
+
+
+def _fill(world: World, account: int, save: int, n: int) -> None:
+    """The save's empty log grown to `n` commands of kind "go": in one SQL statement on Postgres, where an append of
+    that many rows is too slow for a test."""
+    if world.url is None:
+        world.saves.append(account, save, 0, [cmd("go")] * n)
+        return
+    with psycopg.connect(world.url, autocommit=True) as conn:
+        conn.execute("INSERT INTO save_commands (save_id, position, kind, payload) "
+                     "SELECT %(s)s, g, 'go', '{}'::jsonb FROM generate_series(0, %(n)s - 1) AS g", {"s": save, "n": n})
+        conn.execute("UPDATE saves SET commands = %(n)s WHERE id = %(s)s", {"s": save, "n": n})
+
+
+def test_a_log_at_its_cap_refuses_another_command_and_is_left_alone(world: World):
+    a = world.accounts.create().account_id
+    s = world.saves.create(a).save_id
+    _fill(world, a, s, MAX_COMMANDS - 1)
+    with pytest.raises(LogFull):
+        world.saves.append(a, s, MAX_COMMANDS - 1, [cmd("over"), cmd("over")])
+    assert world.saves.load(a, s).info.commands == MAX_COMMANDS - 1
+    assert world.saves.append(a, s, MAX_COMMANDS - 1, [cmd("last")]).commands == MAX_COMMANDS
+    with pytest.raises(LogFull):
+        world.saves.append(a, s, MAX_COMMANDS, [cmd("past")])
+    loaded = world.saves.load(a, s)
+    assert (loaded.info.commands, len(loaded.tail), loaded.tail[-1].kind) == (MAX_COMMANDS, MAX_COMMANDS, "last")

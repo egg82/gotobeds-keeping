@@ -21,7 +21,7 @@ def test_an_older_build_cannot_load_or_append_to_a_newer_builds_save(world: Worl
     with pytest.raises(Unavailable) as appended:
         old.append(a, s, 1, [cmd("old-build")])
     assert appended.value.reason == "newer_build"
-    assert [c.kind for c in world.make_saves(5).load(a, s).commands] == ["by-newer-build"]
+    assert [c.kind for c in world.make_saves(5).load(a, s).tail] == ["by-newer-build"]
 
 
 def test_the_same_or_a_newer_build_can_read_and_write(world: World):

@@ -75,8 +75,8 @@ def test_load_returns_the_whole_save_with_commands_in_order_and_payloads_intact(
     loaded = world.saves.load(a, made.save_id)
     assert loaded.info.save_id == made.save_id
     assert loaded.info.commands == 3
-    assert [c.kind for c in loaded.commands] == ["one", "brew", "three"]
-    assert loaded.commands[1] == odd
+    assert [c.kind for c in loaded.tail] == ["one", "brew", "three"]
+    assert loaded.tail[1] == odd
 
 
 def test_another_accounts_save_is_not_found_for_every_method_and_is_untouched(world: World):
@@ -89,7 +89,7 @@ def test_another_accounts_save_is_not_found_for_every_method_and_is_untouched(wo
         world.saves.append(other, mine.save_id, 1, [cmd("intruder")])
     with pytest.raises(NotFound):
         world.saves.delete(other, mine.save_id)
-    assert [c.kind for c in world.saves.load(owner, mine.save_id).commands] == ["keep"]
+    assert [c.kind for c in world.saves.load(owner, mine.save_id).tail] == ["keep"]
     assert world.saves.list(other) == []
 
 
