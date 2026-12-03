@@ -8,7 +8,10 @@ before the command; a gap over `play_minutes.AWAY_SECONDS` is time away and is d
 `seconds_since` (a save's first command) is unmeasured, never zero. A line carries `beat` (`engine.beat_kind`) from
 build #533 on; an older line has only the wire kind, grouped under that kind alone with `beat` shown as `-`, and an old
 `next` is unmappable. Per (kind, beat) it prints the median, quartiles (inclusive method) and n, in minutes. Only ids,
-kinds and seconds are read or written, never player text."""
+kinds and seconds are read or written, never player text.
+
+Loki keeps 60 days (`retention_period: 1440h`); save.command lines start 2026-12-02. For older play, or past 60 days,
+use play_minutes against the database."""
 
 import argparse
 import logging
