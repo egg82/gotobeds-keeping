@@ -1445,8 +1445,10 @@ county's form under the ledger, the notice pinned inside the door and the shelf 
 back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
 number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
 the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
-stale. Each visit that acted is
-told once: the morning tells every stage read since the played day before, each scene once, in the order they came.
+stale. The morning tells the
+highest stage read since the played day before and no lower one (design ruling on #478): a weighing told beside the
+notice would warn of what has already happened, so the lower stage's scene is dropped, whichever order the visits
+came in. Its effects still happened on its Thursday, and `cobb_inspector` is learned on meeting him, not on the weighing.
 Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
 effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
 

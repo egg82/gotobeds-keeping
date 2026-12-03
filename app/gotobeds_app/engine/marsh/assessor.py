@@ -157,18 +157,19 @@ def warns_of(world: World, stage: Stage | None) -> bool:
 
 
 def riders(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The scenes that ride along on `day`'s morning when it is a played day: the scene of each stage his visits read
-    since the played day before, today's included, once each in the order they first came, then Wat's warning the day
-    before a visit he warns of (its own `when` decides whether he gives it). A visit on a day nobody played is told on
-    the next played morning; nothing is stored, since which morning that is follows from the calendar."""
+    """The scenes that ride along on `day`'s morning when it is a played day: the scene of the highest stage his visits
+    read since the played day before, today's included (a lower one told with it would come on or after the day the
+    higher does), then Wat's warning the day before a visit he warns of (its own `when` decides whether he gives it). A
+    visit on a day nobody played is told on the next played morning; nothing is stored, since which morning that is
+    follows from the calendar."""
     law = world.content.assessor
     if law is None or not _could_act(state, world):
         return ()
     acting = {c.day: c.stage for c in calls(state, world) if c.stage is not None}
     warn = (law.warning,) if law.warning is not None and warns_of(world, acting.get(day + 1)) else ()
     since = max((d.day for d in world.content.days.played if d.day < day), default=0)
-    told = dict.fromkeys(s.scene for d, s in sorted(acting.items()) if since < d <= day)
-    return (*told, *warn)
+    news = [s for d, s in sorted(acting.items()) if since < d <= day]
+    return (*((max(news, key=lambda s: s.level).scene,) if news else ()), *warn)
 
 
 @dataclass(frozen=True)
