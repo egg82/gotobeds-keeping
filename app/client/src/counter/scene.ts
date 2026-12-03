@@ -227,7 +227,7 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const read = atEnd(reading.talk, reading.index);
   const guide = makeGuide(counter, read);
   // An introduction's step lights its control only in a quiet moment, when its line is up (intro/intro.ts, `quietNow`).
-  const quiet = read && quietNow(counter, reading.talk.items[reading.index], reading.page !== null);
+  const quiet = read && quietNow(counter, reading.talk.items[reading.index]);
   const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
   room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),

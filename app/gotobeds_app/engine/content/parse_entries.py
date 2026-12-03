@@ -32,10 +32,11 @@ YOU = ("address", "subject", "object", "possessive")
 
 @faults_as(ContentFormatError)
 def villager_from_data(data: Any, where: str = "") -> Villager:
-    o = obj(data, where, ("id", "name", "role", "source"), ("portrait",))
+    o = obj(data, where, ("id", "name", "role", "source"), ("portrait", "arrival"))
     portrait = text(o["portrait"], at(where, "portrait")) if "portrait" in o else None
+    arrival = texts(o["arrival"], at(where, "arrival"), 1) if "arrival" in o else ()
     return Villager(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")),
-                    choice(o["role"], at(where, "role"), ROLES), portrait, source(o, where))
+                    choice(o["role"], at(where, "role"), ROLES), portrait, source(o, where), arrival)
 
 
 def _supply(data: Any, where: str) -> Supply:

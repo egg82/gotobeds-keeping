@@ -31,7 +31,7 @@ export interface PageLeaf {
   /** An ingredient's tags as written, or "not known yet"; null on a villager's page. */
   tags: string | null;
   /** A villager's account-book page, copied in. */
-  book: { trades: string; history: string[]; ebba: string[] } | null;
+  book: { trades: string; ebba: string[] } | null;
   lines: Line[];
   /** A way's page in Ebba's notes: whether it can still be finished, said at its foot (the date as the calendar and
    * the ledger write one); null elsewhere, and while the way's end is not known (`reach` null). */
@@ -131,7 +131,7 @@ export function sectionsOf(view: GrimoireView): Section[] {
   const customers: PageLeaf[] = view.customers.map((p) => ({
     kind: 'page', section: 'customers', id: p.villager.id, title: p.villager.name,
     art: p.villager.portrait === null ? null : { kind: 'faces', id: p.villager.portrait }, tags: null,
-    book: p.book === null ? null : { trades: p.book.trades, history: p.book.history, ebba: p.book.ebba },
+    book: p.book === null ? null : { trades: p.book.trades, ebba: p.book.ebba },
     lines: p.entries.map(lineOf), reach: null,
   }));
   const all: Section[] = [{ id: 'ingredients', label: 'Ingredients', pages: ingredients }, { id: 'customers', label: 'Customers', pages: customers },

@@ -3,7 +3,7 @@ reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Slot, State, Used, When, band
+from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Met, Shown, Slot, State, Used, When, band
 from ..minigames import diagnosis, forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
@@ -57,6 +57,12 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
     elif isinstance(e.learned, Found):
         if all(s.id != e.learned.shelf or not s.clue for s in content.shelves):
             yield Problem(f"{where}.learned.clue", "unknown_id")
+    elif isinstance(e.learned, Met):
+        if all(v.id != e.learned.villager for v in content.villagers):
+            yield Problem(f"{where}.learned.met", "unknown_id")
+    elif isinstance(e.learned, Shown):
+        if e.learned.beat not in content.visit_by_id and e.learned.beat not in content.scene_by_id:
+            yield Problem(f"{where}.learned.shown", "unknown_id")
     elif isinstance(e.learned, When):
         yield from _when(content, cases, f"{where}.learned", e.learned)
     if e.closes is not None:

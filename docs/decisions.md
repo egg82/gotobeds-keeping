@@ -2419,15 +2419,32 @@ read is a defect, however much character it has.
 
 No person or place the player hasn't met goes in a line without a phrase saying who or what it is. The shopkeeper has
 kept the shop's books for nine years and knows everyone; only the player is new. So the phrase comes through what the
-shopkeeper knows: the villager's page in the account book (shown beside them the first time they come to the counter: a villager is met once a
-visit with them has been at the counter, so letting the slot or the day end over a visit that never reached it leaves them unmet
-and their page shows when they do come),
-the opening, or the shopkeeper's own recall. A villager never explains themselves, and no line tells the shopkeeper
-what they would already know.
+shopkeeper knows: the opening, or the shopkeeper's own recall, at most one line of it in narration where a line would
+otherwise name someone unexplained. A villager never explains themselves, and no line tells the shopkeeper what they
+would already know.
+
+**A first meeting is an arrival** (design ruling on #336: the page shown at first sight "feels like homework rather than
+storytelling"). Before the first beat that brings a villager to the counter, whichever beat it is, their `arrival` lines
+are read like any talk line, with their portrait and no picture: one line of narration, then their greeting in their own
+voice, before they ask for anything. The narration says only what the shopkeeper's eye sees then (straw on a coat,
+widow's black, Mr Cobb stopping to read the church door); ages, trades and routines come out in their own greeting or a
+later visit, never as a stated fact. An arrival reads right before any beat that can follow it, the back step
+included. A villager is met once a visit with them has been at the counter, so letting the slot or the day end over a
+visit that never reached it leaves them unmet, and they arrive when they do come. Nothing opens beside them. What the
+shopkeeper knows of them is on their page in the grimoire, which the counter already opens, and their account-book page
+there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears
+it (`learned` by `met` for what the arrival showed, or by `shown` for a beat's lines), so the page fills in over their
+visits, never all at once; a fact no visit shows is cut. The simulator fails a first meeting that does not open on the
+arrival (`sim/showings.py`) and an entry no policy's run writes (`sim/story/history.py`).
 
 - **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
 - **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
   them for years.
+- **Rejected:** the villager's account-book page opened beside them before their first visit. It read as a profile
+  handed over before anyone had said hello.
+- **Rejected:** a counter control for the account book. The grimoire's villager page already holds it.
+- **Rejected:** a picture behind the arrival (the shop's front with its door open). It showed an empty doorway, needed
+  an exception for an arrival at the back step, and covered the room's controls while it was read.
 
 ## A quantity, or a change in one, is a figure, never a sentence
 

@@ -23,7 +23,7 @@
 .g-leaf p { margin: 0; line-height: 1.3; }
 .g-tags { color: var(--g3); }
 .g-leaf .who { font-size: .66em; letter-spacing: .06em; text-transform: uppercase; color: var(--g5); }
-.g-trades, .g-history { color: var(--g2); }
+.g-trades { color: var(--g2); }
 .hyp { list-style: none; margin: 0; padding: 0; display: grid; gap: .45em; }
 .hyp li { display: grid; gap: .05em; line-height: 1.25; }
 .hyp .st { font-size: .66em; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--g5); }

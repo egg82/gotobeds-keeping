@@ -5,17 +5,19 @@ An entry with no `learned` is on its page from the start. Any other is written, 
 the first command (or the new game) that leaves its `learned` holding: a `when` on a beat, a trust band or the hold, read as a
 scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making something has used that ingredient up
 (`State.used`); or `Made(recipe)`, true once a `Make` of that recipe has been committed, stopped by a kept input or not
-(`State.tried`), `make.py` recording both; or `Paid(term)`, true once that secret term is paid (`counter/terms.py`); or `Found(shelf)`, true once the shelf's clue is seen (`counter/clue.py`); or `Concluded(visit)`, true once that diagnosis visit has a result (`State.results`), served or let go. A written entry is never removed, whatever happens after.
+(`State.tried`), `make.py` recording both; or `Paid(term)`, true once that secret term is paid (`counter/terms.py`); or `Found(shelf)`, true once the shelf's clue is seen (`counter/clue.py`); or `Met(villager)`, true once they are met, and
+`Shown(beat)`, true once that beat has reached the counter (`met.py`); or `Concluded(visit)`, true once that diagnosis visit has a result (`State.results`), served or let go. A written entry is never removed, whatever happens after.
 
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
 from dataclasses import replace
 
-from ..content import Concluded, Found, Ingredient, Learned, Made, Paid, Used
+from ..content import Concluded, Found, Ingredient, Learned, Made, Met, Paid, Shown, Used
 from ..counter.clue import seen
 from ..counter.terms import paid
 from ..passing.beat_state import holds
+from .met import met, shown
 from ..state import State
 from ..world import World
 
@@ -31,6 +33,10 @@ def _holds(state: State, world: World, learned: Learned, logged: dict[str, set[s
         return paid(state, learned.term)
     if isinstance(learned, Found):
         return seen(state, learned.shelf)
+    if isinstance(learned, Met):
+        return learned.villager in logged["met"]
+    if isinstance(learned, Shown):
+        return learned.beat in logged["shown"]
     return holds(state, world, learned)
 
 
@@ -39,7 +45,7 @@ def write(state: State, world: World) -> State:
     data order; repeated until none is new, so an entry keyed on another's writing (a name on Ebba's list read through
     the hold's `names`) is written the same day."""
     logged = {"results": {b for b, _ in state.results}, "used": {x for x, _ in state.used},
-              "tried": {x for x, _ in state.tried}}
+              "tried": {x for x, _ in state.tried}, "met": set(met(state, world.content)), "shown": set(shown(state))}
     while True:
         done = {x for x, _ in state.learned}
         new = tuple((e.id, state.day) for e in world.content.grimoire.entries

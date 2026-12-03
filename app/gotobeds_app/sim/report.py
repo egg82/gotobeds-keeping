@@ -60,6 +60,12 @@ def print_reached(world: World, runs: int, unreached: tuple[Failure, ...]) -> No
         print_failure(failure)
 
 
+def print_history(entries: int, runs: int, unwritten: tuple[Failure, ...]) -> None:
+    logs.info(LOG, "sim.history", entries=entries, runs=runs, violations=len(unwritten))
+    for failure in unwritten:
+        print_failure(failure)
+
+
 def print_asked(came: int, wrong: tuple[Failure, ...]) -> None:
     """The customers who came on a day asking for customers who ask wrong, across the steered runs (`check_asked`)."""
     logs.info(LOG, "sim.asked", customers=came, violations=len(wrong))

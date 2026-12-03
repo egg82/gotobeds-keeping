@@ -41,7 +41,6 @@ export const ACTIONS = {
   go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
   // A done slot's last line: its "Go on" passes the slot, so the bar's End stands down meanwhile (`passes`).
   go_on_slot: { label: fixed('Go on'), outcome: 'next_line', region: 'foot', passes: true },
-  close_book: { label: fixed('Close the book'), outcome: 'next_line', region: 'foot' },
 
   look_into_it: { label: fixed('Look into it'), outcome: 'opens_working', region: 'choices' },
   keep_for_later: { label: fixed('Keep it for later'), outcome: 'visitor_leaves', region: 'choices' },
