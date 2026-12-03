@@ -71,7 +71,6 @@ def test_an_old_account_holding_only_a_jar_is_not_pruned(database: Database, imp
     assert kept in left and empty not in left
 
 
-@pytest.mark.xfail(strict=True, reason="W2-C4: record's foreign key violation reaches the client as a 500")
 def test_a_join_between_the_append_and_keeping_the_jars_is_logged_not_raised(
         database: Database, impl_clock: Stepped, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture):
     accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)

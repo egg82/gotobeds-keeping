@@ -70,4 +70,4 @@ def keep_earned(svc: Services, account: int, state: engine.State) -> None:
     except AccountsUnavailable as ex:
         if failover.classify(ex) is not None:
             unit.discard()
-        logs.warning(log, "achievements.not_kept", account=account)
+        logs.warning(log, "achievements.not_kept", account=account, reason="unavailable")
