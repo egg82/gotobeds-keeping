@@ -122,7 +122,7 @@ def _at_cobb() -> State:
 def test_the_freeze_lets_the_assessor_s_knock_write_his_first_meeting():
     w, state = shipped_world(), _at_cobb()
     after = apply(state, Next(), w)
-    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_church_door"]
+    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
     assert check_ending(state, after, w) == []
 
 
