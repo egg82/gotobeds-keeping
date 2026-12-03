@@ -308,6 +308,56 @@
   },
   {
    "villager": {
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
+   },
+   "book": {
+    "villager": {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    },
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "ebba": [
+     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+    ]
+   },
+   "entries": [
+    {
+     "id": "amos_sexton",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He is the sexton. He rings the church bell, and every Saturday he chalks the water mark on the church door.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
+  },
+  {
+   "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
     "portrait": "bryony"
@@ -538,6 +588,112 @@
     "ebba": []
    },
    "entries": []
+  },
+  {
+   "villager": {
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
+   },
+   "book": {
+    "villager": {
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
+    },
+    "trades": "He pays for his chest syrup in butter from his dairy.",
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
+   },
+   "entries": [
+    {
+     "id": "hob_dairy",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He keeps the dairy.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
+   },
+   "book": {
+    "villager": {
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
+    },
+    "trades": "She pays in eggs from her hens.",
+    "ebba": []
+   },
+   "entries": [
+    {
+     "id": "ivy_widowed",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She lost her husband last year, after nursing him through a long illness.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
   },
   {
    "villager": {
@@ -961,13 +1117,13 @@
    "villager": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "book": {
     "villager": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
     "ebba": [
@@ -996,7 +1152,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -1022,7 +1178,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -1048,7 +1204,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -1074,7 +1230,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": {
@@ -1089,20 +1245,20 @@
      "kind": "fact",
      "text": "Wat brought down Mother Sedge's three Coldhythe rings and asked which one should go: the ferryman, the almswoman or the miller's girl.",
      "written": {
-      "day": 44,
+      "day": 46,
       "month": 3,
-      "day_of_month": 17,
-      "weekday": "tuesday",
+      "day_of_month": 19,
+      "weekday": "thursday",
       "feast": null,
       "village_names": [
-       "Carter"
+       "Cobb"
       ],
-      "moon": "waning_crescent",
+      "moon": "new",
       "events": [
        {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
        },
        {
         "id": "nine_nights",
@@ -1112,12 +1268,12 @@
       ],
       "closed": [],
       "season": "thaw",
-      "weather": "rain"
+      "weather": "fog"
      },
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": {
@@ -1297,7 +1453,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "pieces": [
     {

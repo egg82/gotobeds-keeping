@@ -42,7 +42,7 @@ the running API (`app/client/test/counter/fixtures/`), never shapes written by h
 seed and has no field to name one, so the capture writes its `SEED` into the save's row before the first command (as
 `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code writes the same bytes: a fixture moves
 only when the game's answer for its seed moves. A scenario that needs another draw passes `seed=` to `play`. Changing
-`SEED` moves fixtures by design; recapture them all together. `tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an issue for.
+`SEED` moves fixtures by design; recapture them all together. `tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an issue for. It also requires the committed counter-capture files to equal a fresh capture (save_id aside), so a content or contract change that moves an answer is recaptured in its own PR, with the client expectations it moves.
 
 ## The pipeline
 

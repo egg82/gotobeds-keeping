@@ -113,14 +113,22 @@
      "kind": "fact",
      "text": "Three of Ebba's sleeping drops, and the eel stayed awake while a finger of candle burned down.",
      "written": {
-      "day": 3,
+      "day": 2,
       "month": 2,
-      "day_of_month": 4,
-      "weekday": "wednesday",
+      "day_of_month": 3,
+      "weekday": "tuesday",
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_gibbous",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -457,13 +465,13 @@
    "villager": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "book": {
     "villager": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
     "ebba": [
@@ -492,7 +500,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -518,7 +526,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -544,7 +552,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -570,7 +578,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -596,7 +604,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": "wat_kit_wants",
      "record": null
@@ -622,7 +630,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": null
@@ -648,7 +656,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
-      "portrait": null
+      "portrait": "wat"
      },
      "closed_by": null,
      "record": {
@@ -686,22 +694,18 @@
      "kind": "fact",
      "text": "He will bet you on anything.",
      "written": {
-      "day": 2,
+      "day": 1,
       "month": 2,
-      "day_of_month": 3,
-      "weekday": "tuesday",
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
       "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
+      "events": [],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -720,22 +724,18 @@
      "kind": "fact",
      "text": "He sets his eel trap behind Abner Thew's cottage.",
      "written": {
-      "day": 2,
+      "day": 1,
       "month": 2,
-      "day_of_month": 3,
-      "weekday": "tuesday",
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
       "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
+      "events": [],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -827,7 +827,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "pieces": [
     {
