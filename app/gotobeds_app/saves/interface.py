@@ -18,10 +18,10 @@ type Json = dict[str, object]
 
 MAX_SAVES = 5
 """Live saves per account."""
-MAX_COMMANDS = 4120
-"""The longest a save's log may grow: ten times the longest log measured from play, 412 commands (seeds 1 to 300 of
-every simulator player and policy, each to day 430; docs/engineering.md, "Replay cost"). Past it a command is refused
-and the log is kept whole: it bounds the replay a request can be made to do."""
+MAX_COMMANDS = 15000
+"""The longest a save's log may grow: above the most commands a year's open hours allow, taken one hour at a time, and
+far below where a whole-log replay runs the pod out of memory (the arithmetic: docs/engineering.md, "Replay cost").
+Past it a command is refused and the log is kept whole: it bounds the replay a request can be made to do."""
 
 
 @dataclass(frozen=True)

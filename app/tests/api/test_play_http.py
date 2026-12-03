@@ -132,15 +132,23 @@ def test_a_snapshot_and_the_log_after_it_replay_to_what_the_whole_log_gives():
 def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(make_client: Maker, db_url: str):
     client, save_id = start(make_client)
     svc: Services = getattr(client.app, "state").services
-    [(account, seed)] = _snapshot_sql(db_url, "SELECT account_id, seed FROM saves WHERE id = %(s)s", s=save_id)
+    [(seed,)] = _snapshot_sql(db_url, "SELECT seed FROM saves WHERE id = %(s)s", s=save_id)
     begun = engine.replay(seed, [], svc.world)
     toggled = engine.apply(engine.apply(begun, engine.IntroduceShop(True), svc.world), engine.IntroduceShop(False), svc.world)
     assert toggled == replace(begun, turn=2)  # so the state after an even run of toggles is the first with its turn moved
-    toggles = [Command(*engine.to_wire(engine.IntroduceShop(i % 2 == 0))) for i in range(MAX_COMMANDS)]
-    svc.saves.append(account, save_id, 0, toggles, snapshot=engine.state_to_wire(replace(begun, turn=MAX_COMMANDS)))
-    url = f"/api/saves/{save_id}/commands"
-    refused = client.post(url, headers=W, json={"after": MAX_COMMANDS, "kind": "wait", "payload": {"hours": 1}})
-    assert (refused.status_code, refused.json()) == (422, {"error": "log_full"})
+    on, off = (json.dumps(engine.to_wire(engine.IntroduceShop(v))[1]) for v in (True, False))
+    _snapshot_sql(db_url, "INSERT INTO save_commands (save_id, position, kind, payload) SELECT %(s)s, g, 'introduce_shop',"
+                  " CASE WHEN g %% 2 = 0 THEN %(on)s::jsonb ELSE %(off)s::jsonb END FROM generate_series(0, %(n)s - 1) AS g",
+                  s=save_id, n=MAX_COMMANDS, on=on, off=off)
+    _snapshot_sql(db_url, "UPDATE saves SET commands = %(n)s WHERE id = %(s)s", s=save_id, n=MAX_COMMANDS)
+    _snapshot_sql(db_url, "INSERT INTO save_snapshots (save_id, position, rules, state) VALUES (%(s)s, %(n)s, %(r)s, %(w)s::jsonb)",
+                  s=save_id, n=MAX_COMMANDS, r=rules_digest(),
+                  w=json.dumps(engine.state_to_wire(replace(begun, turn=MAX_COMMANDS))))
     counted = ("SELECT s.commands, (SELECT count(*) FROM save_commands c WHERE c.save_id = s.id), p.position"
                " FROM saves s JOIN save_snapshots p ON p.save_id = s.id")
     assert _snapshot_sql(db_url, counted) == [(MAX_COMMANDS, MAX_COMMANDS, MAX_COMMANDS)]
+    refused = client.post(f"/api/saves/{save_id}/commands", headers=W,
+                          json={"after": MAX_COMMANDS, "kind": "wait", "payload": {"hours": 1}})
+    assert (refused.status_code, refused.json()) == (422, {"error": "log_full"})
+    assert _snapshot_sql(db_url, counted) == [(MAX_COMMANDS, MAX_COMMANDS, MAX_COMMANDS)]
+    assert client.get(f"/api/saves/{save_id}").json()["commands"] == MAX_COMMANDS

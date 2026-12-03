@@ -257,14 +257,29 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
-A save's log is capped at `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), ten times the longest log play makes.
-Measured 2026-12-03: seeds 1 to 300 of the random, diligent, obliging and shut-door players and of every policy
-variant, each played to day 430 with `checked=False`, gave a longest log of 412 commands (the `aims_one` policy aiming
-at `sent_home`, seed 51; 405 by the day after the ending). Raise the cap from a new measurement of the same kind, never
-by feel. At the cap, under the pod's memory limit on the same desktop, a GET of the state peaked at 75 MiB and took
-0.42 to 0.45 s with no snapshot (the first request after a deploy, replaying the whole log), and 69 MiB and 21 ms with
-one; the idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not grow
-with the log.
+A save's log is capped at `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), 15000 commands, set between these
+figures, all measured 2026-12-03:
+
+- **Play: 412.** The longest log of seeds 1 to 300 of the random, diligent, obliging and shut-door players and of every
+  policy variant, each played to day 430 with `checked=False`: the `aims_one` policy aiming at `sent_home`, seed 51
+  (405 by the day after the ending).
+- **Time: about 7,300.** The most commands a year's open hours allow when every command spends the least time one can.
+  Across days 1 to 429, summing `SLOT_HOURS` (morning 4, afternoon 4, night 6) over every slot `is_shut` leaves open
+  gives 6,006 open hours in 1,287 open slots. One `wait` of one hour per hour, plus one `end_slot` per slot, is
+  6,006 + 1,287 = 7,293. Staying up every night adds `NIGHT_WORK_HOURS` (6) and the `stay_up` itself, 7 a night, for
+  about 10,300. `is_shut` was asked of a new game's state, so a slot that later state shuts or opens is not counted.
+  **The bound moves with the shortest time a command can spend:** a change that adds a command spending no time, or
+  steps shorter than an hour, raises it, and the cap must be checked against it again. Commands that spend no time and
+  can repeat (`introduce_shop` toggles) are what the cap exists to stop.
+- **Memory: about 95,000.** Before a load read only the tail, a GET of a save with a current snapshot peaked at
+  132 MiB at 50,000 commands, and at 100,000 the pod was OOM-killed under its 192 MiB limit; the hunt that found it
+  put the line at about 95,000.
+- **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (the first
+  request after a deploy, replaying the whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and
+  22 ms. The idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not
+  grow with the log. On the slowest nodes the whole-log case scales by the factors above, once per save per deploy.
+
+Change the cap only by redoing this arithmetic, never by feel.
 
 ## Play time
 

@@ -112,8 +112,8 @@ read (the wrong shape) is skipped and the whole log replayed.
 
 A load reads only the commands after the snapshot, so once a snapshot covers a log its length costs a request nothing.
 The whole-log replay after a deploy still grows with the log, so each log has a cap, `MAX_COMMANDS`
-(`app/gotobeds_app/saves/interface.py`): ten times the longest log measured from play (docs/engineering.md, "Replay
-cost"). A command that would pass it is refused, 422 `log_full`, the shape every refused command has, and nothing is
+(`app/gotobeds_app/saves/interface.py`), set above the most commands a year's open hours allow and far below where a
+whole-log replay runs the pod out of memory (the arithmetic: docs/engineering.md, "Replay cost"). A command that would pass it is refused, 422 `log_full`, the shape every refused command has, and nothing is
 written.
 
 - **Rejected:** compacting or truncating a long log to make room. The log would stop being the truth, and a snapshot
