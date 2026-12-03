@@ -102,7 +102,15 @@ def error_body_declared(op: Spec, status: str) -> bool:
     return declared is not None and declared["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ErrorBody"}
 
 
-@pytest.mark.xfail(strict=True, reason="the Origin check's 403 is not yet in the contract")
+def test_413_is_declared_on_exactly_the_capped_writes(app_client: TestClient) -> None:
+    seen = 0
+    for method, path, op in operations(app_client.get("/openapi.json").json()):
+        writes = method in WRITES
+        assert ("413" in op["responses"]) == writes and error_body_declared(op, "413") == writes, (method, path)
+        seen += writes
+    assert seen > 5  # control: the spec carries the write operations
+
+
 def test_403_origin_is_declared_on_exactly_the_api_writes(app_client: TestClient) -> None:
     seen = 0
     for method, path, op in operations(app_client.get("/openapi.json").json()):
@@ -112,7 +120,6 @@ def test_403_origin_is_declared_on_exactly_the_api_writes(app_client: TestClient
     assert seen > 5  # control: the spec carries the write operations
 
 
-@pytest.mark.xfail(strict=True, reason="a GET body over the cap is still answered 413, which no GET declares")
 def test_a_get_with_a_body_over_the_cap_answers_a_declared_status(app_client: TestClient) -> None:
     spec = app_client.get("/openapi.json").json()
     for path in ["/api/saves", "/api/me"]:
