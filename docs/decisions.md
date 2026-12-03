@@ -257,7 +257,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
-  0). Mastery is paid back in real time instead: a player who knows a family reads its two features and settles in
+  0). Mastery is paid back in real time instead: a player who knows a family reads its features and settles in
   fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
   makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
@@ -298,8 +298,21 @@ played morning brings ordinary customers after its story beats, each with a smal
   features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
   `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
   Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
-  between a quarter and two fifths). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
-  run like every case ("Every visit and case is reached").
+  between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
+  the named seeds ("Every visit and case is reached").
+- **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
+  harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw keep the readings and bags
+  they had, in the same order, so their draws are unchanged. Every visit drawn before green comes in winter and
+  thaw only (`seasons` in `customers.json`); green and harvest each draw a grown copy of every one of them
+  (`<visit>_green`, `<visit>_harvest`), in the same order, so each grown bag holds as many visits per regular as the
+  old all-season bag did and draws as many customers. A grown visit says its first visit's lines plus one new line
+  per added feature, stated outright, before the village news, on a grown case (`<case>_green`, `<case>_harvest`) that
+  keeps the family's features and adds its own: the chest asks whether it leaves them short of breath and whether it
+  keeps them awake at night, the hands whether there's pus in it and whether it itches, the stomach whether they've
+  been sick and whether it comes in cramps, the ache whether they've had it before and whether it eases once they're
+  moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
+  family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
+  bags need two. The second winter's played days write no customers, so no reading is grown for it.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
@@ -619,8 +632,9 @@ a working whose cases bunch at the ceiling is raised in review.
 
 **Diagnosis ramps by the day a case comes** (owner, 2026-12-01, #303): 2 features in week one, 3 from about day 15,
 4 from about day 120, and 5 for a few autumn cases, with 3 conditions rising to 4 alongside the 4s and 5s. The ramp
-goes on the regulars' and patrons' own visits. The pool readings stay at 2 features until #520, which ramps them by
-season bag: chance decides which reading comes on which day, so a day ramp cannot reach them. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
+goes on the regulars' and patrons' own visits. Chance decides which pool reading comes on which day, so the pool ramps
+by season bag instead (#520): 2 features in winter and thaw, 3 in green and 4 with a fourth condition in harvest ("The
+front room's ordinary customers"). A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
 a lucky guess. A fourth condition reuses one of the case's wrong
 remedies (a remedy may treat two conditions), so it adds a reading to rule out without adding a story outcome. The
 load check refuses a diagnosis case with more conditions than the plan's `diagnosis_conditions` (`too_many_conditions`).
