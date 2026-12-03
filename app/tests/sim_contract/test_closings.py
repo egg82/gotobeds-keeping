@@ -8,7 +8,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, closing, new_game
+from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, away_on, closing, new_game
 from gotobeds_app.sim import play
 from gotobeds_app.sim.main import plain_pools
 from gotobeds_app.sim.readout import REPEAT_TARGET, Readout
@@ -139,24 +139,40 @@ def _winter_visits() -> dict[str, list[str]]:
     return out
 
 
-def _drawn(order: list[str]) -> Rounds:
+def _slots(*slots: tuple[int, list[str]]) -> Rounds:
     world, rounds = library().world(), Rounds()
-    for visit in order:
-        rounds.draw(world, ROUND_SEASON, 3, visit)
+    for day, visits in slots:
+        rounds.slot(world, ROUND_SEASON, day, visits)
     return rounds
 
 
-def test_a_villager_drawn_twice_while_another_with_visits_left_has_not_come_is_a_jump() -> None:
+def _free_day() -> int:
+    played = library().world().content.played_by_day
+    return next(d for d in range(1, 60) if d not in played)
+
+
+def test_a_villager_drawn_twice_while_another_who_could_have_come_has_not_is_a_jump() -> None:
     by = _winter_visits()
     twice = next(v for v, xs in by.items() if len(xs) >= 2)
-    planted = _drawn([by[twice][0], by[twice][1]])
+    day = _free_day()
+    planted = _slots((day, [by[twice][0]]), (day, [by[twice][1]]))
     assert planted.jumped == 1 and planted.spread[ROUND_SEASON] == 2, "the control: a planted draw goes red"
-    round_one = [xs[0] for xs in by.values()]
-    fair = _drawn([*round_one, by[twice][1]])
+    fair = _slots((day, [xs[0] for xs in by.values()]), (day, [by[twice][1]]))
     assert fair.jumped == 0 and fair.spread[ROUND_SEASON] <= 1
 
 
-def test_the_shipped_draw_never_jumps_a_round_and_stays_within_one() -> None:
+def test_a_villager_away_that_day_does_not_make_a_second_visit_a_jump() -> None:
+    world, by = library().world(), _winter_visits()
+    played = world.content.played_by_day
+    day, gone = next((d, v) for d in played if world.calendar.facts(d).season == ROUND_SEASON
+                     for v in by if v in away_on(world.content, d, tuple(by), {k: tuple(x) for k, x in by.items()}, False))
+    others = [xs[0] for v, xs in by.items() if v != gone]
+    twice = next(v for v, xs in by.items() if v != gone and len(xs) >= 2)
+    rounds = _slots((day, others), (day, [by[twice][1]]))
+    assert rounds.jumped == 0 and gone in rounds.passed[ROUND_SEASON], "away is not owed a turn that slot"
+    assert _slots((_free_day(), others), (_free_day(), [by[twice][1]])).jumped == 1, "the same draw on a day they are free is a jump"
+
+
+def test_the_shipped_draw_never_jumps_a_round() -> None:
     run = play(library(), 1, "obliging", EARLY)
     assert run.readout.rounds.jumped == 0 and set(run.readout.rounds.spread) >= {"winter"}
-    assert all(s <= 1 for s in run.readout.rounds.spread.values())

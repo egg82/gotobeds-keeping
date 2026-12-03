@@ -164,8 +164,7 @@ class Readout:
             if here:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
-                for visit in here:
-                    self.rounds.draw(world, season, state.day, visit)
+                self.rounds.slot(world, season, state.day, here)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
