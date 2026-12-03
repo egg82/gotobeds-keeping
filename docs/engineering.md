@@ -273,16 +273,17 @@ round trip. Round trips are counted at the socket by `app/tests/db/wire.py`, and
 | Request | Round trips (before 2026-12-03) | What they are |
 |---|---|---|
 | GET of the state | 3 (3) | the pool's check (`SHOW transaction_read_only`), the session, the load |
-| POST command, save holding a jar | 9 (12) | those 3; BEGIN, the lock (which reads the last command's time), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
-| POST command, no jar yet | 8 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
+| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
+| POST command, no jar yet | 9 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
 
 The per-round-trip cost from the database's far site is `app/gotobeds_app/db/unit.py`'s figure of about 11 ms, the
 repo's claim and never measured. At that figure a GET waits about 33 ms, and a command on a save holding a jar about
-99 ms (132 ms before), 88 ms without a jar. **The far site's commands do not meet the 100 ms bound after this change:**
-99 ms of waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
-What remains is the nine round trips by name: the pool's check, kept on every checkout so a failover's read-only
-connection is never lent; the session lookup; the load; BEGIN; the lock; the command's insert; the count and
-snapshot; COMMIT; and the jars' insert.
+110 ms (132 ms before), 99 ms without a jar. **The far site's commands do not meet the 100 ms bound:** 110 ms of
+waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
+What remains is the ten round trips by name: the pool's check, kept on every checkout so a failover's read-only
+connection is never lent; the session lookup; the load; BEGIN; the lock; the daily count of commands; the command's
+insert; the count and snapshot; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
+trim of old daily counts.
 
 Real waits, from each site's api access lines (`http.request`, the `ms` field, status 200), over everything its Loki
 held on 2026-12-03, before this change:
@@ -326,6 +327,29 @@ figures, all measured 2026-12-03:
   `save_unavailable` when none comes within the pool's checkout budget, so other requests always have the other half.
 
 Change the cap only by redoing this arithmetic, never by feel.
+
+The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account is the browser"), so without a limit
+on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
+process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
+`postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
+(`app/gotobeds_app/accounts/interface.py`), 5,000, in one UTC day, counted under the same keyed hash as the account
+and code limits. The count is one row per client and day (`daily_tries`), bumped by one statement inside the append's
+own transaction, so a command pays one round trip for it and a refused one is rolled back uncounted; a client's first
+command of a day also deletes every count from before yesterday, so the table holds at most two days. Set against:
+
+- **Real play: 30 and 37.** The most commands any client sent in one UTC day in Loki's history, which holds lines from
+  2026-11-30: 30 on the busiest day across all clients, and 37 for the busiest single save in a day (measured
+  2026-12-03).
+- **The simulator's fastest whole game: 124.** The shortest log of seeds 1 to 300 of the random, diligent and obliging
+  players and of every policy variant, each played to the morning after the ending day with
+  `checked=False`: the random player, seed 228 (measured 2026-12-03). 5,000 is about 40 such games a day, and about
+  12 of the longest (403 by then).
+- **Storage: about 0.56 MiB a client a day.** A command row with its indexes is about 117 bytes, so a client held at
+  the limit every day would take about 25 years to fill an empty 5 GiB volume, and a hundred such clients about three
+  months. A client with many addresses is that many clients (an IPv6 /64 counts once); the rate makes filling the
+  volume slow and visible, not impossible.
+
+The limit moves with play: a change that makes a whole game take many more commands must check it against this again.
 
 ## Play time
 

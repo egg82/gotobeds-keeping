@@ -2315,12 +2315,17 @@ hour, each counted under a keyed hash of its address, never the address itself. 
 no session or code from the last week is deleted by the next new account's writer. Holding an achievement spares an
 account too, or deleting a last save would take them with it; so deleting a last save is allowed.
 Before a join commits, the page shows what will move; that preview counts as a code guess, so it cannot be used to
-guess codes. An account may make ten codes an hour, and a new code ends the old one.
+guess codes. An account may make ten codes an hour, and a new code ends the old one. A client may send 5,000 commands
+in a UTC day, under the same keyed hash: far above any play measured, and the bound on what one client can store,
+since nothing prunes a save (the numbers: `engineering.md`, "Replay cost"). The command past it is refused with a
+reason the page shows, and nothing is written; nothing on the page counts down to when play goes on.
 The cookie is `__Host-gotobeds_session`: browsers refuse a cookie under that prefix from any other subdomain, so a
 sibling site cannot set a same-named cookie that moves the browser into another account. A browser still holding the
 name from before the prefix, `gotobeds_session`, is read under it only while it holds no prefixed cookie; that request
 sets the prefixed one and expires the old.
 
+- **Rejected:** pruning saves to bound what a client stores. A save is earned history, kept until its player deletes
+  it; pruning old or idle saves would end that, so the bound is the rate above.
 - **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
   elsewhere to keep their saves.
 
