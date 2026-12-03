@@ -17,9 +17,10 @@ The API, the page and the simulator all read this one function."""
 from dataclasses import dataclass
 
 from ..content import When
+from ..counter.order import counter
 from ..day import ORDER, Slot
 from ..make import COUNTER_SLOTS
-from ..passing.reach import placed_at, possible, to_come
+from ..passing.reach import here, placed_at, possible, to_come
 from ..passing.beat_state import holds, standing
 from ..supply.schedule import WEEK_DAYS
 from ..state import State
@@ -43,12 +44,17 @@ class Reach:
 
 def on_calendar(state: State, world: World, visit: str) -> bool:
     """`visit` is on the calendar now: pinned on the ledger, or still to come on a day the calendar shows (today and
-    the `WEEK_DAYS` from it) while its `when` holds, as the calendar expects visitors."""
+    the `WEEK_DAYS` from it) while its `when` holds, as the calendar expects visitors; or still to come later in this
+    slot, with another beat at the counter now and its `when` able to hold by then, since serving or letting go that
+    beat can lift what it waits on."""
     if any(o.visit == visit for o in state.ledger):
         return True
     at = to_come(state, world, visit)
     v = world.content.visit_by_id.get(visit)
-    return v is not None and at is not None and at[0] < state.day + WEEK_DAYS and holds(state, world, v.when)
+    if v is None or at is None or at[0] >= state.day + WEEK_DAYS:
+        return False
+    return holds(state, world, v.when) or (at[:2] == here(state)[:2] and counter(state, world) not in (None, visit)
+                                           and possible(state, world, v.when, before=at))
 
 
 def _pending(state: State, world: World) -> list[tuple[int, str]]:
