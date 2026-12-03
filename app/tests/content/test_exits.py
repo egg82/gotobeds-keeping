@@ -12,7 +12,7 @@ WORLD = LIB.world()
 
 def test_the_shipped_content_names_a_shared_exit_for_every_ending_but_a_trade():
     assert LIB.content.exits is not None
-    assert set(LIB.content.exits) == set(engine.content.model.LEAVE_KINDS) - {"traded"}
+    assert set(LIB.content.exits) == set(engine.content.model.LEAVE_KINDS) - set(engine.content.model.OWN_ONLY_KINDS)
 
 
 def test_every_way_every_visit_can_end_has_an_exit_with_the_door():

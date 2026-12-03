@@ -1774,6 +1774,11 @@
     {"text": "goes out to see to the cows", "cue": "door"},
     {"text": "."}
   ]},
+  {"id": "hob_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Hob winces as he "},
+    {"text": "lifts the latch", "cue": "door"},
+    {"text": ". You read him wrong, and he'll keep at it all the same."}
+  ]},
   {"id": "ivy_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Ivy puts it in her basket and "},
     {"text": "goes quietly out", "cue": "door"},
@@ -1783,6 +1788,11 @@
     {"text": "\"Never mind, then,\" Ivy says. She "},
     {"text": "goes out with nothing", "cue": "door"},
     {"text": "."}
+  ]},
+  {"id": "ivy_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "At the door Ivy presses a hand to where it hurts, and "},
+    {"text": "she's gone", "cue": "door"},
+    {"text": " before you can tell her you made a mistake."}
   ]},
   {"id": "amos_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Amos nods his thanks and "},
@@ -1794,6 +1804,11 @@
     {"text": "goes back across to the church", "cue": "door"},
     {"text": "."}
   ]},
+  {"id": "amos_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "From the window you watch Amos "},
+    {"text": "stop halfway to the church", "cue": "door"},
+    {"text": " to rest. You chose wrong for him."}
+  ]},
   {"id": "wilf_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wilf grins and "},
     {"text": "is off out of the door", "cue": "door"},
@@ -1804,6 +1819,11 @@
     {"text": "goes off down the step", "cue": "door"},
     {"text": "."}
   ]},
+  {"id": "wilf_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "You got it wrong for Wilf. He "},
+    {"text": "goes down the step", "cue": "door"},
+    {"text": " hunched over, with no grin for anyone."}
+  ]},
   {"id": "nan_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Nan looks it over, says nothing, and "},
     {"text": "goes out", "cue": "door"},
@@ -1813,6 +1833,11 @@
     {"text": "\"Ebba would have had something,\" Nan says, and she "},
     {"text": "goes out", "cue": "door"},
     {"text": "."}
+  ]},
+  {"id": "nan_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Nan has to "},
+    {"text": "stop on the step", "cue": "door"},
+    {"text": ", eyes shut, until it passes. You gave her the wrong thing, and Ebba never would have."}
   ]},
   {"id": "hob_hands_chapped_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "My hands are sore from the milking. Can you make me up something for "},
