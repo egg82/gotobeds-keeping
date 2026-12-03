@@ -1226,6 +1226,13 @@ offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
 `when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
+**A return queued for the morning an ending is reached plays first** (design ruling on #487). A set-aside remedy's return
+scene is queued on entering the morning, before the dawn reaches the ending. The ending is not fixed while one still
+plays: its hand-over (results, trust, what the villager lets go) is made first, and the ending is picked from the save
+after it, so a hand-over can move which ending is picked, and nothing is left to play after the freeze. On the marsh
+walk the return comes ahead of `marsh_dawn`; the years price line ("At dawn you walk into the marsh") stays true, the
+walk still being that morning's. The same holds on the ending day of any other ending.
+
 **Every scene that waits on an ending comes in a steered run, nightly** (design ruling on #318). The nightly
 simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
 carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim/scenes/endings.py`). The search tries
