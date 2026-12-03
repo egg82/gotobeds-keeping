@@ -1379,6 +1379,13 @@ First and stays a threading. Four days because the bible's "within days" is shor
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play.
 
+The bible has Wat's second ask bring more keepings than the nights allow. Mother Sedge's rings, falling due two days
+apart, don't crowd the nights on their own; the squeeze is meant to come from the rest of that week's night work,
+Lettice's forgetting among it. The rings all hanging slack at once is not a goal, and staggered slack is fine.
+Whether nights 40 to 46 hold more night work than nights is a readout, never a threshold (design ruling, 2026-12-01):
+the simulator prints it (`docs/engineering.md`, "Simulator"), and placements move only once the design session has read
+the numbers.
+
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
