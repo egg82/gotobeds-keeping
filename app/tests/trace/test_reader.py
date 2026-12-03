@@ -109,9 +109,16 @@ def fetch_all(lines: list[tuple[int, str]]) -> list[PageLine]:
     return loki.fetch(["http://loki"], SESSION["save"], at[0] - timedelta(seconds=1), at[-1] + timedelta(seconds=1))
 
 
-@pytest.mark.xfail(strict=True, reason="W2-C6: paging resumes past the last line's ns and drops the line tied with it")
 def test_a_full_page_ending_inside_a_tie_loses_no_line(monkeypatch: pytest.MonkeyPatch):
     lines = lines_of(SESSION["loki"])
     tied = next(i for i, (a, b) in enumerate(zip(lines, lines[1:])) if a[0] == b[0])
     serve(monkeypatch, lines, tied + 1)
     assert sorted(p.raw for p in fetch_all(lines)) == sorted(raw for _, raw in lines)
+
+
+def test_a_full_page_all_at_one_time_moves_on_and_says_so(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    ns = lines_of(SESSION["loki"])[0][0]
+    lines = sorted((ns, raw) for _, raw in lines_of(SESSION["loki"]))
+    serve(monkeypatch, lines, 5)
+    assert len(fetch_all(lines)) == 5
+    assert f"5 lines share one time ({ns} ns)" in capsys.readouterr().err
