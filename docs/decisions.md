@@ -2339,8 +2339,10 @@ since nothing prunes a save (the numbers: `engineering.md`, "Replay cost"). The 
 reason the page shows, and nothing is written; nothing on the page counts down to when play goes on.
 The cookie is `__Host-gotobeds_session`: browsers refuse a cookie under that prefix from any other subdomain, so a
 sibling site cannot set a same-named cookie that moves the browser into another account. A browser still holding the
-name from before the prefix, `gotobeds_session`, is read under it only while it holds no prefixed cookie; that request
-sets the prefixed one and expires the old.
+name from before the prefix, `gotobeds_session`, is read whenever the prefixed cookie is missing or names no session,
+with no end date, so a returning player is never handed a fresh account; that request sets the prefixed one, expires
+the old, and logs `session.cookie_moved` by account tag. A live prefixed cookie always wins, and a different old one
+beside it is logged as `session.cookie_conflict` and left alone.
 
 - **Rejected:** pruning saves to bound what a client stores. A save is earned history, kept until its player deletes
   it; pruning old or idle saves would end that, so the bound is the rate above.
