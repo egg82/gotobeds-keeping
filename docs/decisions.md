@@ -106,7 +106,10 @@ fill and never costs the read: it never holds the save's row, gives up rather th
 writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
 While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
 build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
-reads wrote snapshots; once the old pods are gone the save's next read settles it. Without it a
+reads wrote snapshots; once the old pods are gone the save's next read settles it. Those whole-log loads, and the
+first reads that arrive together after a deploy, take turns in each process, at most half its pooled connections at
+once, so they never take the connections other players' requests need; one that waits past the pool's checkout budget
+answers 503 and the page retries (docs/engineering.md, "Replay cost"). Without it a
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 
@@ -2313,6 +2316,10 @@ no session or code from the last week is deleted by the next new account's write
 account too, or deleting a last save would take them with it; so deleting a last save is allowed.
 Before a join commits, the page shows what will move; that preview counts as a code guess, so it cannot be used to
 guess codes. An account may make ten codes an hour, and a new code ends the old one.
+The cookie is `__Host-gotobeds_session`: browsers refuse a cookie under that prefix from any other subdomain, so a
+sibling site cannot set a same-named cookie that moves the browser into another account. A browser still holding the
+name from before the prefix, `gotobeds_session`, is read under it only while it holds no prefixed cookie; that request
+sets the prefixed one and expires the old.
 
 - **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
   elsewhere to keep their saves.

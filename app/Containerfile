@@ -16,7 +16,9 @@ FROM docker.io/library/python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements.txt .
+# Nothing at run time calls pip, so it goes once the requirements are in, before its bytecode would be compiled below.
 RUN pip install --no-cache-dir -r requirements.txt \
+ && pip uninstall -y pip \
  && useradd --uid 1000 --user-group --no-create-home gotobeds
 # The root filesystem is read-only at run time, so nothing can write bytecode then: the stdlib and site-packages are
 # compiled here, before the app is copied, so this layer is rebuilt only when the requirements change.

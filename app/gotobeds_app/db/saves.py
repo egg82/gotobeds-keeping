@@ -72,7 +72,7 @@ def number_unnumbered(conn: Connection, account_id: int) -> None:
     """Numbers, oldest first, the account's saves that have none; hold the account's row first."""
     ids = conn.execute(select(saves.c.id).where(saves.c.account_id == account_id, saves.c.number.is_(None))
                        .order_by(saves.c.created_at, saves.c.id)).scalars().all()
-    renumber(conn, [int(i) for i in ids], account_id)
+    number_into(conn, [int(i) for i in ids], account_id)
 
 
 def ids_of_account(conn: Connection, account_id: int) -> list[int]:
@@ -82,10 +82,12 @@ def ids_of_account(conn: Connection, account_id: int) -> list[int]:
     return [int(i) for i in found.scalars()]
 
 
-def renumber(conn: Connection, save_ids: list[int], account_id: int) -> None:
-    """Gives each save, in order, the next number of the account it now belongs to; hold that account's row first."""
+def number_into(conn: Connection, save_ids: list[int], account_id: int) -> None:
+    """Each save, in order, becomes the account's with the account's next number, so no save is ever without one; hold
+    that account's row first."""
     for save_id in save_ids:
-        conn.execute(update(saves).where(saves.c.id == save_id).values(number=account_rows.take_number(conn, account_id)))
+        conn.execute(update(saves).where(saves.c.id == save_id)
+                     .values(account_id=account_id, number=account_rows.take_number(conn, account_id)))
 
 
 def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
@@ -95,10 +97,11 @@ def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
     return [_record(r) for r in found]
 
 
-def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None) -> Loaded | None:
+def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,
+                  limit: int | None = None) -> Loaded | None:
     """One save, its snapshot made under `rules` and the commands from the snapshot's position on (the whole log when it
-    has none, or `rules` is None), from a single statement so they agree; None when the account has no such save. The
-    snapshot's state is sent on the first row only."""
+    has none, or `rules` is None), the first `limit` of them when given, from a single statement so they agree; None
+    when the account has no such save. The snapshot's state is sent on the first row only."""
     start = func.coalesce(save_snapshots.c.position, 0)
     snapped = false() if rules is None else and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules)
     first = or_(save_commands.c.position.is_(None), save_commands.c.position == start)
@@ -107,7 +110,7 @@ def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | 
                case((first, save_snapshots.c.state)).label("snap_state"))
         .select_from(saves.outerjoin(save_snapshots, snapped)
                      .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id, save_commands.c.position >= start)))
-        .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position)).all()
+        .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position).limit(limit)).all()
     if not rows:
         return None
     head = rows[0]
@@ -115,11 +118,23 @@ def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | 
     return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot
 
 
-def lock(conn: Connection, account_id: int, save_id: int) -> SaveRecord | None:
+@dataclass(frozen=True)
+class Locked:
+    record: SaveRecord
+    last_at: datetime | None
+    """When its last command was committed: None when it has none or it predates the column. Read in the locking
+    statement, from the snapshot taken before any wait for the row: if another request moved the log meanwhile, the
+    count the caller checks has moved too, and it refuses before using this."""
+
+
+def lock(conn: Connection, account_id: int, save_id: int) -> Locked | None:
     """The save's row, held until the transaction ends; None when the account has no such save."""
-    row = conn.execute(select(*saves.c).where(saves.c.id == save_id, saves.c.account_id == account_id)
-                       .with_for_update()).one_or_none()
-    return None if row is None else _record(row)
+    last = select(save_commands.c.committed_at).where(save_commands.c.save_id == saves.c.id,
+                                                      save_commands.c.position == saves.c.commands - 1)
+    row = conn.execute(select(*saves.c, last.scalar_subquery().label("last_at"))
+                       .where(saves.c.id == save_id, saves.c.account_id == account_id)
+                       .with_for_update(of=saves)).one_or_none()
+    return None if row is None else Locked(_record(row), row.last_at)
 
 
 def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int,
@@ -157,14 +172,6 @@ def keep_snapshot(conn: Connection, account_id: int, save_id: int, release: int,
         where=or_(save_snapshots.c.position < new.excluded.position,
                   and_(save_snapshots.c.position == new.excluded.position, save_snapshots.c.rules != new.excluded.rules)))
     return conn.execute(new).rowcount == 1
-
-
-def last_committed(conn: Connection, save_id: int, commands: int) -> datetime | None:
-    """When the save's last command was committed: None when it has none or it predates the column."""
-    if commands < 1:
-        return None
-    return conn.execute(select(save_commands.c.committed_at).where(save_commands.c.save_id == save_id,
-                                                                    save_commands.c.position == commands - 1)).scalar_one_or_none()
 
 
 def timed_log(conn: Connection, save_id: int) -> tuple[SaveRecord, list[TimedCommand]] | None:
