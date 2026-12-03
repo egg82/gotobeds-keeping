@@ -15,7 +15,7 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "hob_hands_festered",
+   "beat": "hob_ache_rheumatism",
    "kind": "diagnosis",
    "who": [
     {
@@ -26,7 +26,7 @@
    ],
    "lines": [
     {
-     "id": "hob_hands_festered_ask",
+     "id": "hob_ache_rheumatism_ask",
      "speaker": {
       "kind": "villager",
       "id": "hob",
@@ -35,22 +35,22 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "I caught my hand on a nail in the dairy door. I only want ",
+       "text": "I think I've ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "a bit of goose fat",
+       "text": "sprained my knee",
        "points_at": [
         {
          "kind": "condition",
-         "id": "chapped"
+         "id": "sprain"
         }
        ],
        "cue": null
       },
       {
-       "text": " on it.",
+       "text": " getting the cows in. Could you make me up a cold compress for it?",
        "points_at": [],
        "cue": null
       }
@@ -60,7 +60,7 @@
      "light": null
     },
     {
-     "id": "hob_hands_festered_signs",
+     "id": "hob_ache_rheumatism_signs",
      "speaker": {
       "kind": "villager",
       "id": "hob",
@@ -69,32 +69,32 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The skin's split",
+       "text": "It's swollen up round the joint",
        "points_at": [
         {
          "kind": "feature",
-         "id": "split"
+         "id": "swollen"
         }
        ],
        "cue": null
       },
       {
-       "text": " where the nail went in, and ",
+       "text": ", mind, and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "it's gone hot and red",
+       "text": "it's always worse in wet weather",
        "points_at": [
         {
          "kind": "feature",
-         "id": "hot"
+         "id": "damp"
         }
        ],
        "cue": null
       },
       {
-       "text": " all round it.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }
@@ -104,7 +104,7 @@
      "light": null
     },
     {
-     "id": "hob_hands_festered_news",
+     "id": "hob_ache_rheumatism_news",
      "speaker": {
       "kind": "villager",
       "id": "hob",
@@ -113,7 +113,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck.",
+       "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
        "points_at": [],
        "cue": null
       }
@@ -123,7 +123,7 @@
      "light": null
     }
    ],
-   "case": "hands_festered",
+   "case": "ache_rheumatism",
    "guided": false,
    "trade": null,
    "picks": null,

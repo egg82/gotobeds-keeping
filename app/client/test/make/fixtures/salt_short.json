@@ -374,7 +374,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_skates",
+  "id": "idle_winter_candle",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -383,7 +383,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "Three lads go by with skates hung round their necks, making for the frozen washes.",
+    "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
     "points_at": [],
     "cue": null
    }
