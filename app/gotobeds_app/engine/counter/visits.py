@@ -6,7 +6,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
-  customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes); a trade or ask
+  customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes, and their villager goes on
+  `State.customers`); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
@@ -102,7 +103,15 @@ def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
     (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`."""
     state = replace(state, passed=tuple(b for b in state.passed if b != beat))
-    return taken(_go(state, world, beat), world, beat)
+    return taken(_go(met_as_customer(state, world, beat), world, beat), world, beat)
+
+
+def met_as_customer(state: State, world: World, beat: str) -> State:
+    """`state` with the villager of the ordinary customer `beat` listed in `State.customers`, once."""
+    visit = visit_of(world, beat)
+    if visit is None or not is_customer(world, beat) or visit.villager in state.customers:
+        return state
+    return replace(state, customers=(*state.customers, visit.villager))
 
 
 def give(state: State, world: World, entry: Open) -> State:

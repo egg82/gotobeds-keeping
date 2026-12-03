@@ -1,6 +1,6 @@
 """Who the shopkeeper has met at the counter in this save (docs/systems.md, "Commands"): the villager of every visit and
 the cast of every scene that has reached the counter and gone behind the player, by a recorded result or a commission on
-the ledger. A beat the slot or the day ending took before it reached the counter (`State.passed`) meets no one, unless
+the ledger, and each villager who came as an ordinary customer and was let go (`State.customers`). A beat the slot or the day ending took before it reached the counter (`State.passed`) meets no one, unless
 work with it was done since: a diagnosis served, or a result other than going unseen. Derived from the state, never
 stored, so replay gives the same answer. A villager not yet met arrives before the beat that first brings them to the
 counter: their `arrival` lines are read first (`arriving`)."""
@@ -26,7 +26,7 @@ def shown(state: State) -> frozenset[str]:
 
 def met(state: State, content: Content) -> frozenset[str]:
     here = shown(state)
-    people = {v.villager for v in content.visits if v.id in here}
+    people = {v.villager for v in content.visits if v.id in here} | set(state.customers)
     for scene in content.scenes:
         if scene.id in here:
             people.update(scene.cast)

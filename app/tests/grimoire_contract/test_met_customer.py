@@ -10,7 +10,6 @@ W = shipped().world()
 POOL = sorted(W.content.customers.visits if W.content.customers else ())
 
 
-@pytest.mark.xfail(strict=True, reason="a customer let go records nothing, so their villager stays unmet (#482)")
 @pytest.mark.parametrize("beat", POOL)
 def test_a_customer_let_go_meets_their_villager(beat: str) -> None:
     villager = W.content.visit_by_id[beat].villager
