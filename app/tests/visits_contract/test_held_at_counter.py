@@ -6,8 +6,6 @@ handing the tea over ends no scene (`counter/hand_over.py`), except where a test
 from dataclasses import replace
 from typing import Any
 
-import pytest
-
 from gotobeds_app.engine import (EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter,
                                  preview_end_slot)
 
@@ -95,7 +93,6 @@ def test_one_queued_that_does_not_come_goes_behind_with_the_beat_after_it() -> N
     assert at_counter(apply(gone, HandOver("d_three"), w), w) == ["s_one"]
 
 
-@pytest.mark.xfail(strict=True, reason="#462: the end of a slot drops a beat the one before it brings")
 def test_ending_the_slot_lets_go_a_beat_the_one_before_it_makes_come_as_next_does() -> None:
     """`s_two` is placed first and waits on `s_one` being seen: it comes once `s_one` goes, by `Next` or by `EndSlot`."""
     data: dict[str, Any] = s.content_data([(1, b.day_of(["s_two", "s_one", "t_one"]))])

@@ -67,7 +67,7 @@ from ..content import Reply, Visit
 from ..endings.after import scene_step
 from .wants import put_up
 from .customers import is_customer, serve_hours
-from .order import behind, counter, gone, showing
+from .order import behind, counter, gone, hold, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State
@@ -144,7 +144,7 @@ def _go(state: State, world: World, beat: str) -> State:
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
     """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
     at = showing(state, world)
-    return None if at is None else (at[1], gone(go(state, world, at[1]), at))
+    return None if at is None else (at[1], hold(state, gone(go(state, world, at[1]), at), world))
 
 
 def next_beat(state: State, world: World) -> State:
