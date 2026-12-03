@@ -7,10 +7,11 @@ from pydantic import BaseModel
 
 from ..saves.interface import NotFound
 from .errors import ErrorBody
+from .routing.replay import ReplayRoute
 from .views.bottle import BottleView, bottle_view
 from .session import Account, Svc
 
-router = APIRouter(prefix="/api", tags=["play"])
+router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
 
 class FeatureView(BaseModel):

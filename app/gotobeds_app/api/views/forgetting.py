@@ -8,9 +8,10 @@ from ... import engine
 from ...saves.interface import NotFound
 from ..day_views import DayView, day_view
 from ..errors import ErrorBody
+from ..routing.replay import ReplayRoute
 from ..session import Account, Svc
 
-router = APIRouter(prefix="/api", tags=["play"])
+router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
 
 class HerbView(BaseModel):

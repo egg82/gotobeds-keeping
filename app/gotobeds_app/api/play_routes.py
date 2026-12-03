@@ -19,7 +19,7 @@ from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
 from .save_views import current, replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
-from .session import Account, Svc
+from .session import Account, SaveId, Svc
 from .views.achievements import keep_earned
 from .views.grimoire import GrimoireView, grimoire_view
 
@@ -34,7 +34,7 @@ class CommandBody(BaseModel):
 
 @router.get("/saves/{save_id}/state", response_model=StateView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_state(save_id: int, account: Account, svc: Svc) -> StateView:
+def get_state(save_id: SaveId, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
     stored, state = current(svc, account, save_id)
@@ -43,7 +43,7 @@ def get_state(save_id: int, account: Account, svc: Svc) -> StateView:
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
             responses={404: {"model": ErrorBody}, 422: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_wait_preview(save_id: int, target: str, account: Account, svc: Svc) -> WaitPreviewView:
+def get_wait_preview(save_id: SaveId, target: str, account: Account, svc: Svc) -> WaitPreviewView:
     """What a `wait_for` command naming `target` (a feast or event id) would pass, from the save's current state."""
     if account is None:
         raise NotFound()
@@ -53,7 +53,7 @@ def get_wait_preview(save_id: int, target: str, account: Account, svc: Svc) -> W
 
 @router.get("/saves/{save_id}/end-slot-preview", response_model=EndSlotPreviewView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_end_slot_preview(save_id: int, account: Account, svc: Svc) -> EndSlotPreviewView:
+def get_end_slot_preview(save_id: SaveId, account: Account, svc: Svc) -> EndSlotPreviewView:
     """What an `end_slot` command would let go and where it lands, from the save's current state. Never refused."""
     if account is None:
         raise NotFound()
@@ -62,7 +62,7 @@ def get_end_slot_preview(save_id: int, account: Account, svc: Svc) -> EndSlotPre
 
 @router.get("/saves/{save_id}/waitable", response_model=WaitablesView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_waitable(save_id: int, account: Account, svc: Svc) -> WaitablesView:
+def get_waitable(save_id: SaveId, account: Account, svc: Svc) -> WaitablesView:
     """Every feast and event a `wait_for` could name from the save's current state, each with its preview or why not."""
     if account is None:
         raise NotFound()
@@ -71,7 +71,7 @@ def get_waitable(save_id: int, account: Account, svc: Svc) -> WaitablesView:
 
 @router.get("/saves/{save_id}/schedule", response_model=ScheduleView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_schedule(save_id: int, account: Account, svc: Svc) -> ScheduleView:
+def get_schedule(save_id: SaveId, account: Account, svc: Svc) -> ScheduleView:
     """The wall calendar's week from the save's current state: certain supply for today and the next two days, rumours
     beyond, and who is expected each day."""
     if account is None:
@@ -81,7 +81,7 @@ def get_schedule(save_id: int, account: Account, svc: Svc) -> ScheduleView:
 
 @router.get("/saves/{save_id}/grimoire", response_model=GrimoireView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
+def get_grimoire(save_id: SaveId, account: Account, svc: Svc) -> GrimoireView:
     """The grimoire from the save's current state: its ingredient and customer pages and what is written on them.
     Reading it is free and changes nothing."""
     if account is None:
@@ -91,7 +91,7 @@ def get_grimoire(save_id: int, account: Account, svc: Svc) -> GrimoireView:
 
 @router.get("/saves/{save_id}/unthreadings/{case_id}", response_model=UnthreadingView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> UnthreadingView:
+def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -> UnthreadingView:
     """A releasing case opened on its keeping as the save's wall holds it: the whole cord with the charms earlier
     releasings took off or freed marked gone, the other visits' charms marked inert, the subjects they freed settled,
     and the hours a releasing from there needs."""
@@ -112,7 +112,7 @@ def get_unthreading(save_id: int, case_id: str, account: Account, svc: Svc) -> U
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,
              responses={404: {"model": ErrorBody}, 409: {"model": ErrorBody}, 422: {"model": ErrorBody},
                         503: {"model": ErrorBody}})
-def post_command(save_id: int, body: CommandBody, account: Account, svc: Svc) -> CommandResult:
+def post_command(save_id: SaveId, body: CommandBody, account: Account, svc: Svc) -> CommandResult:
     if account is None:
         raise NotFound()
     command = engine.from_wire(body.kind, dict(body.payload))
