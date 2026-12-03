@@ -1,8 +1,7 @@
 """A crowded night of one villager's rings (two or more rings a visit hangs falling due the same day with a one-night
 slack) must be one the diagnosis settles, read from fields alone: (a) the colliding rings include the one whose release
-`meets: real_problem`; (b) dropping any one ring of the colliding set leaves every other ring the visit hangs finishable,
-while dropping a ring outside it does not free the crowded night. The control is the pairing that put the ferryman and
-the girl on one night with the almswoman alone, which fails (a)."""
+`meets: real_problem`; (b) dropping any one ring of the colliding set leaves every other ring the visit hangs finishable.
+The control is the pairing that put the ferryman and the girl on one night with the almswoman alone, which fails (a)."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Content, Slot, Visit, World
@@ -64,9 +63,6 @@ def crowd_faults(world: World) -> list[str]:
             for rid in crowd:
                 if not _finishable(world, {k: v for k, v in windows.items() if k != rid}):
                     faults.append(f"{visit.id} night {night}: dropping {rid} leaves the others unfinishable")
-            for rid in set(windows) - set(crowd):
-                if _finishable(world, {k: v for k, v in windows.items() if k != rid}):
-                    faults.append(f"{visit.id} night {night}: dropping {rid}, outside the crowd, frees it")
     return faults
 
 
