@@ -222,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_shutter",
+   "id": "idle_scales",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -231,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A loose shutter over the road bangs for an hour before somebody comes out to tie it.",
+     "text": "You polish the brass pan of the scales until the window shows in it.",
      "points_at": [],
      "cue": null
     }
@@ -354,7 +354,7 @@
  "passed": [],
  "said": [
   {
-   "id": "hob_customer_goes_left",
+   "id": "ivy_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -363,12 +363,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"I'll manage without, then,\" Hob says, and he ",
+     "text": "\"Never mind, then,\" Ivy says. She ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes out to see to the cows",
+     "text": "goes out with nothing",
      "points_at": [],
      "cue": "door"
     },

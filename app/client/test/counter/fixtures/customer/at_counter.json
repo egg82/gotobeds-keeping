@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "hob_stomach_chill",
+  "beat": "ivy_hands_festered",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "hob",
-    "name": "Hob Dunnage",
-    "portrait": "hob"
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
    }
   ],
   "lines": [
    {
-    "id": "hob_stomach_chill_ask",
+    "id": "ivy_hands_festered_ask",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "My stomach has been churning all week. Could you make me up ",
+      "text": "I cut my thumb on the bread knife. I thought ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "some peppermint water",
+      "text": "some comfrey ointment",
       "points_at": [
        {
         "kind": "condition",
-        "id": "indigestion"
+        "id": "chilblains"
        }
       ],
       "cue": null
      },
      {
-      "text": "?",
+      "text": " would heal it.",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "hob_stomach_chill_signs",
+    "id": "ivy_hands_festered_signs",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It's the same whether I've eaten or not",
+      "text": "The cut has split open again",
       "points_at": [
        {
         "kind": "feature",
-        "id": "after_food"
+        "id": "split"
        }
       ],
       "cue": null
      },
      {
-      "text": ". And ",
+      "text": ", and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "I've had a bit of a fever",
+      "text": "it's gone hot and red",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "hot"
        }
       ],
       "cue": null
      },
      {
-      "text": " with it, mind.",
+      "text": " all round it.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "hob_stomach_chill_news",
+    "id": "ivy_hands_festered_news",
     "speaker": {
      "kind": "villager",
-     "id": "hob",
-     "name": "Hob Dunnage"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "The drove has flooded at the low end again. I had to bring the cows round by the church.",
+      "text": "Amos Rook, the sexton, asked me to help with the church flowers on Sunday. I said I would, if my hand is better.",
       "points_at": [],
       "cue": null
      }
@@ -126,24 +126,22 @@
     "light": null
    }
   ],
-  "case": "stomach_chill",
+  "case": "hands_festered",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "hob",
-     "name": "Hob Dunnage",
-     "portrait": "hob"
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
     },
-    "trades": "He pays for his chest syrup in butter from his dairy.",
+    "trades": "She pays in eggs from her hens.",
     "history": [
-     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
+     "She lost her husband last year, at the end of a long illness."
     ],
-    "ebba": [
-     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
-    ]
+    "ebba": []
    }
   ],
   "guides_make": null,

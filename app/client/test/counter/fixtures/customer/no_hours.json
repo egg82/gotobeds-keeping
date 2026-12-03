@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "nan_cough_chesty",
+  "beat": "ivy_hands_festered",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "nan",
-    "name": "Nan Teale",
-    "portrait": "nan"
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
    }
   ],
   "lines": [
    {
-    "id": "nan_cough_chesty_ask",
+    "id": "ivy_hands_festered_ask",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
-    "mood": "cross",
+    "mood": "worried",
     "spans": [
      {
-      "text": "I'll have ",
+      "text": "I cut my thumb on the bread knife. I thought ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "coltsfoot",
+      "text": "some comfrey ointment",
       "points_at": [
        {
         "kind": "condition",
-        "id": "dry_cough"
+        "id": "chilblains"
        }
       ],
       "cue": null
      },
      {
-      "text": " for my chest, the way Ebba used to give it me.",
+      "text": " would heal it.",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_signs",
+    "id": "ivy_hands_festered_signs",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles",
+      "text": "The cut has split open again",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "split"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I can hear it myself. And ",
+      "text": ", and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "there's no fever",
+      "text": "it's gone hot and red",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "hot"
        }
       ],
       "cue": null
      },
      {
-      "text": ", before you ask. I'm not in my bed, am I?",
+      "text": " all round it.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_news",
+    "id": "ivy_hands_festered_news",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "ivy",
+     "name": "Ivy Pask"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Our Bryony has been out on the marsh since before it was light. I don't hold with it.",
+      "text": "Amos Rook, the sexton, asked me to help with the church flowers on Sunday. I said I would, if my hand is better.",
       "points_at": [],
       "cue": null
      }
@@ -126,24 +126,22 @@
     "light": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "hands_festered",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "nan",
-     "name": "Nan Teale",
-     "portrait": "nan"
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
     },
-    "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
+    "trades": "She pays in eggs from her hens.",
     "history": [
-     "She is Bryony's gran, and she is eighty-four."
+     "She lost her husband last year, at the end of a long illness."
     ],
-    "ebba": [
-     "Nan Teale, chest linctus. She will tell you how to make it. Let her."
-    ]
+    "ebba": []
    }
   ],
   "guides_make": null,
