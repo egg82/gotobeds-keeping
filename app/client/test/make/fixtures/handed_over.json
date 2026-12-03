@@ -308,7 +308,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_peat_cart",
+   "id": "idle_winter_candle",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -317,7 +317,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A cart of cut peat creaks past. The driver lifts a hand to your window without looking up.",
+     "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
      "points_at": [],
      "cue": null
     }
