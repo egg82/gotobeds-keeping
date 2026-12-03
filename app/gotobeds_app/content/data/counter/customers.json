@@ -24,6 +24,16 @@
     {"visit": "amos_cough_feverish", "source": "draft"},
     {"visit": "amos_hands_chapped", "source": "draft"},
     {"visit": "wilf_cough_chesty", "source": "draft"},
-    {"visit": "wilf_stomach_indigestion", "source": "draft"}
+    {"visit": "wilf_stomach_indigestion", "source": "draft"},
+    {"visit": "hob_ache_rheumatism", "source": "draft"},
+    {"visit": "hob_ache_stiff", "source": "draft"},
+    {"visit": "hob_ache_sprain", "source": "draft"},
+    {"visit": "ivy_ache_rheumatism", "source": "draft"},
+    {"visit": "ivy_ache_sprain", "source": "draft"},
+    {"visit": "amos_ache_rheumatism", "source": "draft"},
+    {"visit": "amos_ache_stiff", "source": "draft"},
+    {"visit": "amos_ache_sprain", "source": "draft"},
+    {"visit": "wilf_ache_stiff", "source": "draft"},
+    {"visit": "wilf_ache_sprain", "source": "draft"}
   ]
 }

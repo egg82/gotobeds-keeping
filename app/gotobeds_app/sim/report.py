@@ -9,7 +9,7 @@ from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, yea
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
 from .policies import Measured
-from .readout import RUN_HOURS
+from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
 from .story.pace import counted
 from .violation import CHECKED_NIGHTLY, NOT_CHECKED
@@ -121,10 +121,11 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
 
 def print_customers(run: Run, pools: dict[str, int]) -> None:
     """The ordinary customers' repeat readout, as the vignettes': per season, how many came, how many brought a
-    villager-and-problem pair already seen that season, and the season's pool. A readout, never a failure."""
-    for season, (came, repeats) in run.readout.customer_repeats().items():
+    villager-and-problem pair already seen that season, their share against `REPEAT_TARGET` and whether it is over,
+    and the season's pool. A readout, never a failure."""
+    for season, (came, repeats, share, over) in run.readout.customer_shares().items():
         logs.info(LOG, "sim.customers", seed=run.seed, player=run.player, season=season, came=came, repeats=repeats,
-                  repeat_rate=round(repeats / came, 2), pool=pools.get(season, 0))
+                  repeat_rate=round(share, 2), target=REPEAT_TARGET, over=over, pool=pools.get(season, 0))
 
 
 def print_pace(run: Run) -> None:

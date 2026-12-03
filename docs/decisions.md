@@ -255,21 +255,33 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
   April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
   their own manner, so each has one served, one let-go and one missed exit shared by all their ordinary visits. A serve
-  whose reply does not meet the real problem (the asked remedy, or neither) leaves with the missed exit, picked by the
+  whose reply does not meet the real problem (the request, or neither) leaves with the missed exit, picked by the
   reply's `meets` field in `api/views/exits.py`, so the wrong pick most players make no longer gets the right one's
   thanks; it costs no trust, stock or hours, since a miss that costs would make letting go the safe play. The load check
   holds `meets` to the solver's verdict: a pool visit's `real_problem` outcomes are exactly its case's winners.
-- **The readings** come from three families that share a feature table (the design doc's "pick a domain with shared
-  features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red) and the
-  stomach (does it come after eating, is there a fever). Each family's three conditions are met in readings whose truth
-  differs, so the same table asks a different answer of a different visitor, and the remedies are shelf preparations
-  made up on the spot (a goose-fat rub, horehound syrup, coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey
-  ointment, barley water, warmed ginger, peppermint water): no line has a jar taken down. Each reading has two features, a size plan row and the solver's check, and is reached in a steered
+- **The readings** come from four families that share a feature table (the design doc's "pick a domain with shared
+  features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red), the
+  stomach (does it come after eating, is there a fever) and an ache (is it swollen, is it worse in damp weather). Each
+  family's three conditions are met in readings whose truth differs, so the same table asks a different answer of a
+  different visitor, and the remedies are shelf preparations made up on the spot (a goose-fat rub, horehound syrup,
+  coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, warmed ginger, peppermint water,
+  willow-bark tea, a mustard plaster, a witch-hazel compress): no line has a jar taken down. **About a third of them
+  ask for the right remedy** (design session ruling on #437), spread so every family and every regular has one: if the
+  ask were always wrong, "never give what's asked" would be a rule the player could learn instead of reading the
+  features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
+  `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
+  Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
+  between a quarter and two fifths). Each reading has two features, a size plan row and the solver's check, and is reached in a steered
   run like every case ("Every visit and case is reached").
 - **No pair comes again early.** A villager's problem never repeats before their bag for the season has come round,
   and nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
   how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes, and the pool grows from that
-  readout.
+  readout. **In steered runs no season goes over a quarter repeats** (design session ruling on #429): the line prints
+  each season's share beside `REPEAT_TARGET` (`sim/readout.py`) with `over=`, a taste number read out, never a failure.
+  The fourth family (the ache) was added for this rather than more faces: the only regulars with a face and no pool
+  visits yet are Josiah, whom the bible brings on Tuesdays and Fridays, and Cobb, who comes on Thursdays and is the law,
+  so at most a handful of thaw's mornings could take them; Agnes comes only once Nan is gone, which the seed cannot
+  know. Wilf, at twelve, has no rheumatism.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
