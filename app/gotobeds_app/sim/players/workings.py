@@ -50,7 +50,8 @@ _threads_of: list[tuple[State, World, bool, tuple[Working, ...]]] = []
 
 
 def threads(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
-    """A `Thread` per ring of each night's work listed, then an `Unthread` per plan of each releasing listed, then a
+    """A `Thread` per ring of each night's work listed, then an `Unthread` per plan of each releasing listed (the one
+    tap alone for a releasing that plays in one tap), then a
     `CallBack` per bottle of each calling back listed, then a `Burn` per plan of each forgetting listed, then a `Renew`
     of each slack ring listed: the ones that hold, release, call or forget first, or only those. Worked out
     once for the state and `holding_only` asked about last, as `waits` is."""
@@ -66,7 +67,8 @@ def _working(state: State, library: Library, world: World, holding_only: bool) -
     for work in night_work(state, world):
         out += [Thread(work.visit, c) for c in _tried(library, work.threading, holding_only)]
     for release in release_work(state, world):
-        out += [Unthread(release.visit, p) for p in _plans(library, release, holding_only)]
+        out += ([Unthread(release.visit, ())] if release.one_tap
+                else [Unthread(release.visit, p) for p in _plans(library, release, holding_only)])
     for calling in call_work(state, world):
         case = library.callings[calling.calling].case
         tried = bottle.winners(case) if holding_only else (*bottle.winners(case), *bottle.bottles(case))

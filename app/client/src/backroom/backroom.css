@@ -7,15 +7,22 @@
 
 .back .band-top {
   grid-template-columns: 21% minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas: "win wall" "plaque wall" "years wall" ". choices";
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "win wall" "plaque wall" "years wall";
 }
-.back .band-top > .choices { grid-area: choices; align-self: start; }
+/* The wall gets more of the room than the front's band: the table below it holds only the night's slips, and the band
+   holds the rings with the choices row under them (window sizes down to 1024 by 768). */
+[data-layout="wide"] .counter.back { grid-template-rows: 62% 26% 12%; }
+/* The wall and the choices row stack in their own column, so the row takes the height its cards need under the wall and
+   the wall keeps the rest, whatever the stack of window, date and years at the left comes to. */
+.back .wall-col { grid-area: wall; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); min-width: 0; min-height: 0; }
+.back .wall-col > .keepings { flex: 1 1 auto; }
+.back .wall-col > .choices { flex: 0 0 auto; }
 .back .years { grid-area: years; margin: 0; align-self: start; justify-self: start; padding: .3em .6em;
   background: rgba(17, 23, 21, .72); border-left: calc(var(--u) * 1px) solid var(--g5); color: var(--g7); font-size: .9em; }
 
 /* The wall: a planked rail with the rings hung under it, each in its own dark frame; a slack one gets amber corners. */
-.keepings { grid-area: wall; list-style: none; margin: 0; padding: calc(var(--iu) * 9px) 0 0; display: flex; align-items: flex-start;
+.keepings { list-style: none; margin: 0; padding: calc(var(--iu) * 9px) 0 0; display: flex; align-items: flex-start;
   gap: calc(var(--iu) * 3px); position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .keepings .rail { position: absolute; left: 0; right: 0; top: calc(var(--iu) * 3px); height: calc(var(--iu) * 6px); z-index: 0;
   background: var(--art-planks) 0 0 / calc(32px * var(--iu)) calc(16px * var(--iu)); image-rendering: pixelated;
@@ -43,8 +50,8 @@
 
 [data-layout="tall"] .back .band-top {
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto auto auto;
-  grid-template-areas: "plaque win" "years win" "wall wall" "choices choices";
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "plaque win" "years win" "wall wall";
 }
 [data-layout="tall"] .keepings { padding-top: calc(var(--iu) * 9px); }
 /* A phone's wall holds the rings at their own width and scrolls sideways, and the band grows to the tallest frame, so the
@@ -59,9 +66,9 @@
 .keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
 .keep .renew .price { font-size: .85em; color: var(--g7); }
 
-/* Staying up: the back room's one choice, priced in the morning it costs. */
-.choices .stay-up { flex-direction: column; align-items: flex-start; gap: .15em; }
-.choices .stay-up .price, .choices .stay-up .k { font-size: .85em; color: var(--g7); }
+/* Staying up and a one-tap releasing: the back room's choices, each priced in the morning it costs. */
+.choices .stay-up, .choices .unthread-now { flex-direction: column; align-items: flex-start; gap: .15em; }
+.choices .stay-up .price, .choices .stay-up .k, .choices .unthread-now .price, .choices .unthread-now .k { font-size: .85em; color: var(--g7); }
 /* A jar lit since the shelf was last opened: the shelf's button glints, a still frame (no animation, so reduced motion
    loses nothing), with its jar drawn warm instead of graded. */
 .shelf .obj.glint { --fr: var(--f-live_hi); outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }

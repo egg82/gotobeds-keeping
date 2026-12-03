@@ -144,6 +144,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
 export interface ReleaseFacts extends ReleaseJob {
   kind: 'release';
   workable: boolean;
+  /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
+  oneTap: boolean;
 }
 
 /** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
@@ -160,6 +162,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     price: priced(['Takes the night', "You'll sleep through tomorrow morning", markText(work.sticks_mark, true)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
+    oneTap: work.one_tap,
   };
 }
 

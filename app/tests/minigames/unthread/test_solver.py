@@ -1,9 +1,11 @@
 """The releasing solver: each case's plans and winners, and each check failing on a case built to break it. The
 mock-up's three rings are the differential: its own solver found exactly these winning orders."""
+from dataclasses import replace
 from typing import Any
 
-from gotobeds_app.minigames.ring.unthread import case_from_data, check_case, plans, winners
-from tests.minigames.unthread.sample import charm, first, first_data, maud, practice, practice_data
+from gotobeds_app.minigames.ring.unthread import case_from_data, check_case, one_tap, plans, winners
+from tests.minigames.unthread.sample import (charm, first, first_data, maud, one_set_two_orders, practice, practice_data,
+                                             two_sets)
 
 
 def test_the_mock_ups_rings_have_the_winners_its_solver_found() -> None:
@@ -58,3 +60,27 @@ def test_an_unsound_guide_fails_the_case() -> None:
     data = first_data()
     data["guide"]["steps"][0]["act"] = {"kind": "take", "charm": "thread"}
     assert failures(data) == ("guide_unreleased",)
+
+
+def test_one_winning_set_plays_in_one_tap() -> None:
+    check = check_case(practice())
+    assert (len(check.winners), check.sets) == (1, 1)
+    assert one_tap(practice()) == ("lead", "grass")
+
+
+def test_two_winning_sets_play_the_minigame() -> None:
+    assert check_case(two_sets()).sets == 2
+    assert one_tap(two_sets()) is None
+
+
+def test_one_set_taken_in_two_orders_counts_once() -> None:
+    check = check_case(one_set_two_orders())
+    assert sorted(check.winners) == [("grass", "sedge"), ("sedge", "grass")]
+    assert check.sets == 1
+    assert one_tap(one_set_two_orders()) in check.winners
+
+
+def test_a_guided_first_plays_the_minigame_at_one_winning_set() -> None:
+    assert first().guide is not None and check_case(first()).sets == 1
+    assert one_tap(first()) is None
+    assert one_tap(replace(first(), guide=None)) == ("lead",)
