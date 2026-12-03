@@ -72,7 +72,7 @@ class PgAchievements:
         if not ids:
             return []
         try:
-            with failover.translating(_unavailable), unit.begin(self._engine) as conn:
+            with failover.translating(_unavailable), unit.write_one(self._engine) as conn:
                 added = set(rows.record(conn, account_id, ids, self._clock()))
         except IntegrityError as ex:
             if not isinstance(ex.orig, ForeignKeyViolation):

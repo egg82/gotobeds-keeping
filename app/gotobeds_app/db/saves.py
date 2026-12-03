@@ -117,11 +117,23 @@ def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | 
     return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot
 
 
-def lock(conn: Connection, account_id: int, save_id: int) -> SaveRecord | None:
+@dataclass(frozen=True)
+class Locked:
+    record: SaveRecord
+    last_at: datetime | None
+    """When its last command was committed: None when it has none or it predates the column. Read in the locking
+    statement, from the snapshot taken before any wait for the row: if another request moved the log meanwhile, the
+    count the caller checks has moved too, and it refuses before using this."""
+
+
+def lock(conn: Connection, account_id: int, save_id: int) -> Locked | None:
     """The save's row, held until the transaction ends; None when the account has no such save."""
-    row = conn.execute(select(*saves.c).where(saves.c.id == save_id, saves.c.account_id == account_id)
-                       .with_for_update()).one_or_none()
-    return None if row is None else _record(row)
+    last = select(save_commands.c.committed_at).where(save_commands.c.save_id == saves.c.id,
+                                                      save_commands.c.position == saves.c.commands - 1)
+    row = conn.execute(select(*saves.c, last.scalar_subquery().label("last_at"))
+                       .where(saves.c.id == save_id, saves.c.account_id == account_id)
+                       .with_for_update(of=saves)).one_or_none()
+    return None if row is None else Locked(_record(row), row.last_at)
 
 
 def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int,
@@ -159,14 +171,6 @@ def keep_snapshot(conn: Connection, account_id: int, save_id: int, release: int,
         where=or_(save_snapshots.c.position < new.excluded.position,
                   and_(save_snapshots.c.position == new.excluded.position, save_snapshots.c.rules != new.excluded.rules)))
     return conn.execute(new).rowcount == 1
-
-
-def last_committed(conn: Connection, save_id: int, commands: int) -> datetime | None:
-    """When the save's last command was committed: None when it has none or it predates the column."""
-    if commands < 1:
-        return None
-    return conn.execute(select(save_commands.c.committed_at).where(save_commands.c.save_id == save_id,
-                                                                    save_commands.c.position == commands - 1)).scalar_one_or_none()
 
 
 def timed_log(conn: Connection, save_id: int) -> tuple[SaveRecord, list[TimedCommand]] | None:
