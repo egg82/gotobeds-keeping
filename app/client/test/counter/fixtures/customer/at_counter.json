@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "ivy_stomach_chill",
+  "beat": "hob_ache_stiff",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "ivy",
-    "name": "Ivy Pask",
-    "portrait": "ivy"
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
    }
   ],
   "lines": [
    {
-    "id": "ivy_stomach_chill_ask",
+    "id": "hob_ache_stiff_ask",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "My stomach has been bad. I thought ",
+      "text": "I think ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "a drop of peppermint water",
+      "text": "the rheumatism",
       "points_at": [
        {
         "kind": "condition",
-        "id": "indigestion"
+        "id": "rheumatism"
        }
       ],
       "cue": null
      },
      {
-      "text": " might settle it.",
+      "text": " has got into my back at last. Could you make me up some willow-bark tea?",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "ivy_stomach_chill_signs",
+    "id": "hob_ache_stiff_signs",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It isn't anything I've eaten",
+      "text": "It isn't swollen anywhere that I can see",
       "points_at": [
        {
         "kind": "feature",
-        "id": "after_food"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": ". It's the same whether I eat or not. And ",
+      "text": ". But ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "I've a bit of a fever",
+      "text": "it's worse every time the weather turns damp",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": " with it.",
+      "text": ", mind.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "ivy_stomach_chill_news",
+    "id": "hob_ache_stiff_news",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Josiah the carter brought a bolt of blue cloth up on his cart. Half the street came out to look at it.",
+      "text": "One of my cows calved in the night, a little bull calf. I was up with her until it was light.",
       "points_at": [],
       "cue": null
      }
@@ -126,22 +126,24 @@
     "light": null
    }
   ],
-  "case": "stomach_chill",
+  "case": "ache_stiff",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     },
-    "trades": "She pays in eggs from her hens.",
+    "trades": "He pays for his chest syrup in butter from his dairy.",
     "history": [
-     "She lost her husband last year, at the end of a long illness."
+     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
     ],
-    "ebba": []
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
    }
   ],
   "guides_make": null,

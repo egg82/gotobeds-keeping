@@ -43,14 +43,14 @@
    "takes": []
   },
   {
-   "beat": "hob_hands_chapped",
+   "beat": "amos_ache_sprain",
    "kind": "diagnosis",
    "effect": "leaves",
    "who": [
     {
-     "id": "hob",
-     "name": "Hob Dunnage",
-     "portrait": "hob"
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
     }
    ],
    "due": null,

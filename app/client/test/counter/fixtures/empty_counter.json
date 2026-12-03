@@ -376,7 +376,7 @@
  "passed": [],
  "said": [
   {
-   "id": "nan_customer_goes_left",
+   "id": "ivy_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -385,12 +385,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"Ebba would have had something,\" Nan says, and she ",
+     "text": "\"Never mind, then,\" Ivy says. She ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes out",
+     "text": "goes out with nothing",
      "points_at": [],
      "cue": "door"
     },

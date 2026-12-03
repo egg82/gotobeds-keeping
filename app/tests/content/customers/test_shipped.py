@@ -1,6 +1,6 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
-after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from a shared
-family; mornings rise to three once the keeping has first been done. Letting one go is free and leaves no record at all;
+after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from one of four
+shared families; mornings rise to three once the keeping has first been done. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
 from dataclasses import replace
@@ -84,12 +84,12 @@ def test_letting_a_customer_go_records_nothing_and_serving_one_records_only_its_
     assert replay(1, log, WORLD) == served
 
 
-def test_the_pool_draws_from_three_families_of_two_feature_readings_the_villagers_share() -> None:
+def test_the_pool_draws_from_four_families_of_two_feature_readings_the_villagers_share() -> None:
     assert POOL is not None
     cases = {WORLD.content.visit_by_id[c.visit].case for c in POOL.pool}
     assert all(len(LIB.cases[c or ""].features) == 2 for c in cases)
     features = {tuple(f.id for f in LIB.cases[c or ""].features) for c in cases}
-    assert len(features) == 3 < len(cases), "each family's feature table is met in several readings"
+    assert len(features) == 4 < len(cases), "each family's feature table is met in several readings"
     by_case = {c: {WORLD.content.visit_by_id[x.visit].villager for x in POOL.pool if WORLD.content.visit_by_id[x.visit].case == c}
                for c in cases}
     assert any(len(v) > 1 for v in by_case.values()), "a reading comes from more than one villager"

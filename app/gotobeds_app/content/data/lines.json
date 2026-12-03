@@ -2157,5 +2157,156 @@
   {"id": "wilf_stomach_indigestion_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Amos the sexton chased me out of the churchyard for climbing the yew. I only went up a little way."},
   {"id": "wilf_stomach_indigestion_other", "speaker": "wilf", "mood": "cross", "source": "draft", "text": "Barley water all day? I'd rather have the bellyache."},
   {"id": "wilf_stomach_indigestion_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's the ginger Mum wanted. Thanks."},
-  {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."}
+  {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."},
+  {"id": "hob_ache_rheumatism_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've "},
+    {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
+    {"text": " getting the cows in. Could you make me up a cold compress for it?"}
+  ]},
+  {"id": "hob_ache_rheumatism_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's swollen up round the joint", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ", mind, and "},
+    {"text": "it's always worse in wet weather", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": "."}
+  ]},
+  {"id": "hob_ache_rheumatism_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning."},
+  {"id": "hob_ache_rheumatism_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A mustard plaster? It's swollen, not stiff, but I'll put it on."},
+  {"id": "hob_ache_rheumatism_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the compress I asked for. I'll keep it on tonight."},
+  {"id": "hob_ache_rheumatism_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Willow-bark tea, is it? My mother had rheumatism. I suppose it was coming to me."},
+  {"id": "hob_ache_stiff_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think "},
+    {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " has got into my back at last. Could you make me up some willow-bark tea?"}
+  ]},
+  {"id": "hob_ache_stiff_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It isn't swollen anywhere that I can see", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". But "},
+    {"text": "it's worse every time the weather turns damp", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ", mind."}
+  ]},
+  {"id": "hob_ache_stiff_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "One of my cows calved in the night, a little bull calf. I was up with her until it was light."},
+  {"id": "hob_ache_stiff_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A cold compress? I haven't sprained anything, but I'll try it."},
+  {"id": "hob_ache_stiff_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Willow-bark tea's what I asked for. Thank you."},
+  {"id": "hob_ache_stiff_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "A mustard plaster to warm it through? That sounds more like it. I'll put it on tonight."},
+  {"id": "hob_ache_sprain_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I've done my wrist in lifting a churn. Could you make me up a mustard plaster for "},
+    {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": "?"}
+  ]},
+  {"id": "hob_ache_sprain_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's swollen up like a pudding", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ", but "},
+    {"text": "the weather makes no difference to it", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ". Wet or dry, it's the same."}
+  ]},
+  {"id": "hob_ache_sprain_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "My cheese has come out well this year. I'll bring you a piece when it's ready."},
+  {"id": "hob_ache_sprain_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Willow-bark tea? It's not rheumatism, it's my wrist, but I'll drink it."},
+  {"id": "hob_ache_sprain_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the mustard plaster I asked for. I'll put it on tonight."},
+  {"id": "hob_ache_sprain_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "You want me to rest it? I'll rest it when the cows learn to milk themselves. But I'll put the compress on."},
+  {"id": "ivy_ache_rheumatism_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My fingers are "},
+    {"text": "stiff in the mornings", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": ". I thought a mustard plaster might loosen them."}
+  ]},
+  {"id": "ivy_ache_rheumatism_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "The knuckles have swollen, look", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". And "},
+    {"text": "they're always worse when it's damp", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ", which is most of the time here."}
+  ]},
+  {"id": "ivy_ache_rheumatism_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The landlady at the inn has a new girl helping in the kitchen. She dropped a whole tray of cups on her first day."},
+  {"id": "ivy_ache_rheumatism_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "A cold compress? I haven't hurt them, but thank you."},
+  {"id": "ivy_ache_rheumatism_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's what I came for."},
+  {"id": "ivy_ache_rheumatism_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "So it's rheumatism. I'd hoped it was something that would pass. I'll drink the tea morning and night."},
+  {"id": "ivy_ache_sprain_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My ankle has been aching. I thought it might be "},
+    {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": ". Could you make me up some willow-bark tea?"}
+  ]},
+  {"id": "ivy_ache_sprain_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "I turned it on the step at the inn, and "},
+    {"text": "it's swollen up since", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". "},
+    {"text": "The damp doesn't make it any worse", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": "."}
+  ]},
+  {"id": "ivy_ache_sprain_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The landlady says the inn's ale has gone up a penny. There was nearly a fight about it."},
+  {"id": "ivy_ache_sprain_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "A mustard plaster? It isn't stiff, but thank you."},
+  {"id": "ivy_ache_sprain_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. That's the tea I asked for."},
+  {"id": "ivy_ache_sprain_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'm to keep off it with a cold compress on. I'll try, though the stairs at home won't make it easy."},
+  {"id": "amos_ache_rheumatism_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I believe I've "},
+    {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
+    {"text": " on the tower stair. A cold compress would set it right, if you'd make one up."}
+  ]},
+  {"id": "amos_ache_rheumatism_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It has swollen round the joint", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ", and "},
+    {"text": "it's always worse when the weather is damp", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ". I can tell when rain is coming a day ahead."}
+  ]},
+  {"id": "amos_ache_rheumatism_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands."},
+  {"id": "amos_ache_rheumatism_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "A mustard plaster? It's swollen, not stiff, but very well."},
+  {"id": "amos_ache_rheumatism_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the compress I asked for."},
+  {"id": "amos_ache_rheumatism_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "Rheumatism, is it? Well, I've dug in wet ground all my life. I'll take the willow-bark tea."},
+  {"id": "amos_ache_stiff_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'd like some willow-bark tea, if you'd be so good. I think "},
+    {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " has got into my shoulders."}
+  ]},
+  {"id": "amos_ache_stiff_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "There's no swelling", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". I've looked. But "},
+    {"text": "they ache in wet weather", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ", and they stiffen up in the cold church."}
+  ]},
+  {"id": "amos_ache_stiff_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I found a heron standing in the church porch this morning, as if it was waiting for the service."},
+  {"id": "amos_ache_stiff_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "A cold compress? I haven't sprained anything, but I'll take it home."},
+  {"id": "amos_ache_stiff_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the willow-bark tea I asked for."},
+  {"id": "amos_ache_stiff_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I can manage a mustard plaster. I'll put it on tonight and see how they are by Sunday."},
+  {"id": "amos_ache_sprain_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My wrist has gone stiff since I rang the bell on Sunday. I'd like a mustard plaster for "},
+    {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": "."}
+  ]},
+  {"id": "amos_ache_sprain_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's swollen, I'll grant you", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". The bell rope pulled it right round. But "},
+    {"text": "the damp makes no difference to it", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": "."}
+  ]},
+  {"id": "amos_ache_sprain_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Someone has carved their name in the back pew. I've a good idea who."},
+  {"id": "amos_ache_sprain_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Willow-bark tea? It isn't rheumatism, but very well."},
+  {"id": "amos_ache_sprain_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the plaster I asked for."},
+  {"id": "amos_ache_sprain_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "So I'm to rest it under a cold compress. Then somebody else will have to ring the bell on Sunday."},
+  {"id": "wilf_ache_stiff_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says it's "},
+    {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " and I'm to ask for willow-bark tea."}
+  ]},
+  {"id": "wilf_ache_stiff_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "My back's not swollen or anything", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". "},
+    {"text": "It just aches when it's wet out", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ", from bending over the eel traps."}
+  ]},
+  {"id": "wilf_ache_stiff_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "I saw an otter by the landing stage yesterday. It looked right at me and then it went under."},
+  {"id": "wilf_ache_stiff_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "A cold compress? I haven't sprained it, but all right."},
+  {"id": "wilf_ache_stiff_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's what Mum said to get. Thanks."},
+  {"id": "wilf_ache_stiff_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "A mustard plaster? Does it sting? All right, I'll put it on."},
+  {"id": "wilf_ache_sprain_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I jumped off the landing stage and now my ankle's "},
+    {"text": "gone stiff", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": ". Can I have a mustard plaster for it?"}
+  ]},
+  {"id": "wilf_ache_sprain_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It's all swollen up, look, bigger than the other one", "points_at": [{"kind": "feature", "id": "swollen"}]},
+    {"text": ". "},
+    {"text": "Wet weather doesn't make it worse", "points_at": [{"kind": "feature", "id": "damp"}]},
+    {"text": ". It just hurts all the time."}
+  ]},
+  {"id": "wilf_ache_sprain_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Mum's hens have started laying in our boat. I have to climb in every morning to find the eggs."},
+  {"id": "wilf_ache_sprain_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Willow-bark tea? That's for old people. All right."},
+  {"id": "wilf_ache_sprain_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Thanks. That's the plaster I wanted."},
+  {"id": "wilf_ache_sprain_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "So I have to keep still with a cold compress on it? All day? All right, I'll try, honest."}
 ]

@@ -15,42 +15,42 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "amos_cough_chesty",
+   "beat": "wilf_cough_dry",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "amos",
-     "name": "Amos Rook",
-     "portrait": "amos"
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
     }
    ],
    "lines": [
     {
-     "id": "amos_cough_chesty_ask",
+     "id": "wilf_cough_dry_ask",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "wilf",
+      "name": "Wilf Saberton"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I'd like some ",
+       "text": "Mum says I've got ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "coltsfoot",
+       "text": "a cold on my chest",
        "points_at": [
         {
          "kind": "condition",
-         "id": "dry_cough"
+         "id": "chest_fever"
         }
        ],
        "cue": null
       },
       {
-       "text": " for this cough, if you'd make some up.",
+       "text": " and I'm to have elderberry syrup.",
        "points_at": [],
        "cue": null
       }
@@ -60,16 +60,16 @@
      "light": null
     },
     {
-     "id": "amos_cough_chesty_signs",
+     "id": "wilf_cough_dry_signs",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "wilf",
+      "name": "Wilf Saberton"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "It rattles in my chest",
+       "text": "It's a dry cough. It doesn't rattle",
        "points_at": [
         {
          "kind": "feature",
@@ -79,12 +79,12 @@
        "cue": null
       },
       {
-       "text": " when I climb the tower stair. ",
+       "text": " or anything. ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "I've no fever",
+       "text": "I've got a fever",
        "points_at": [
         {
          "kind": "feature",
@@ -94,7 +94,7 @@
        "cue": null
       },
       {
-       "text": ". I'd know if I had.",
+       "text": ", though. I'm hot all over.",
        "points_at": [],
        "cue": null
       }
@@ -104,16 +104,16 @@
      "light": null
     },
     {
-     "id": "amos_cough_chesty_news",
+     "id": "wilf_cough_dry_news",
      "speaker": {
       "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
+      "id": "wilf",
+      "name": "Wilf Saberton"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "I swept the church on Saturday and found three hymn books nobody has opened since Michaelmas.",
+       "text": "Josiah the carter says a man upriver has a pig that can count. I'm going to ask him to bring it on the cart.",
        "points_at": [],
        "cue": null
       }
@@ -123,26 +123,11 @@
      "light": null
     }
    ],
-   "case": "cough_chesty",
+   "case": "cough_dry",
    "guided": false,
    "trade": null,
    "picks": null,
-   "pages": [
-    {
-     "villager": {
-      "id": "amos",
-      "name": "Amos Rook",
-      "portrait": "amos"
-     },
-     "trades": "He brings a pear every autumn, because Ebba liked them.",
-     "history": [
-      "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
-     ],
-     "ebba": [
-      "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
-     ]
-    }
-   ],
+   "pages": [],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

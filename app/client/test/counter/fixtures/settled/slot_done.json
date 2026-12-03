@@ -221,7 +221,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_winter_sledge",
+   "id": "idle_peat_cart",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -230,7 +230,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A man drags a sledge of cut reed past the window. Its runners squeal on the frozen ruts.",
+     "text": "A cart of cut peat creaks past. The driver lifts a hand to your window without looking up.",
      "points_at": [],
      "cue": null
     }
@@ -353,7 +353,7 @@
  "passed": [],
  "said": [
   {
-   "id": "ivy_customer_goes_left",
+   "id": "amos_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -362,12 +362,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"Never mind, then,\" Ivy says. She ",
+     "text": "\"I've done without worse,\" Amos says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes out with nothing",
+     "text": "goes back across to the church",
      "points_at": [],
      "cue": "door"
     },
