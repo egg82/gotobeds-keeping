@@ -44,9 +44,14 @@ def query_for(save_id: int) -> str:
     return f'{SELECTOR} |= "event={EVENT} " |~ " save={save_id}( |$)"'
 
 
+def parse_pairs(line: str) -> dict[str, str]:
+    """A logfmt line's fields, unquoted."""
+    return {k: _unquote(v) for k, v in _PAIR.findall(line)}
+
+
 def parse(line: str) -> PageLine | None:
     """One logfmt line as a page event; None for any other line."""
-    pairs = {k: _unquote(v) for k, v in _PAIR.findall(line)}
+    pairs = parse_pairs(line)
     if pairs.get("event") != EVENT or "ts" not in pairs:
         return None
     at = datetime.fromisoformat(pairs["ts"].replace("Z", "+00:00"))
