@@ -1,6 +1,6 @@
 """One pool checkout per request (docs/decisions.md, "A database failover is replayed once, or answered 503"): each check
 is a round trip, and from the second site that is ~11 ms. The route class opens a unit around each request
-(api/replay.py); every `begin` or `read` inside it runs on the unit's connection, taken from the pool at the first and
+(api/routing/replay.py); every `begin` or `read` inside it runs on the unit's connection, taken from the pool at the first and
 held to the end. Outside a unit (startup, tools, tests) each is a plain `engine.begin()`, its own checkout.
 
 A `begin` block commits when it ends and rolls back when it raises, as `engine.begin()` does, so every write commits

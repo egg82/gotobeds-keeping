@@ -4,7 +4,7 @@ A failover error is SQLSTATE 25006 (read-only transaction), SQLSTATE class 08 (c
 intervention), a psycopg OperationalError with no SQLSTATE (the client lost the connection), or the pool timing out
 with no writable connection. Whether a request that met one may be replayed turns on whether anything it wrote could
 have committed: one whose COMMIT was sent after a write cannot be told from one that took effect, so a replay could
-apply it twice. `track` watches that on an engine; the request's route class (api/replay.py) reads it.
+apply it twice. `track` watches that on an engine; the request's route class (api/routing/replay.py) reads it.
 
 A service turns a failover into its own "unavailable" error with `translating`, keeping the original as `__cause__`;
 `classify` follows that chain, so the route class still sees what happened."""
