@@ -7,6 +7,10 @@ count can be met.
 - `not_plain` at `customers.pool[i].visit` for a visit that is not a diagnosis, or carries anything that would put it on
   the ledger, come back, or make its draw matter: a due day, a `when`, `guided`, `hangs`, `returns`, an offer, or a reply
   that owes work, pays, asks terms, credits a patron, sets its own trust or lets go of a keeping.
+- `no_missed_exit` at `customers.pool[i].visit` for a visit with no `missed` exit of its own: a wrong serve of a pool
+  visit would otherwise leave with the served one.
+- `meets_not_winner` at `customers.pool[i].visit` for a visit whose `real_problem` outcomes are not exactly the outcomes
+  of its case's winning answers, since a wrong serve's exit (`missed`) keys on `meets` as the solver's verdict.
 - `no_customers` at `days.played[i].customers` for a day whose season has no pool to draw from (or no pool at all);
   `too_many_customers` at `days.played[i].customers.<slot>` (or `customers_taught.<slot>`) for more than the season's pool
   has villagers, less those the day's own beats bring (`engine/counter/customers.py`, `theirs`); `never_taught` at
@@ -14,10 +18,11 @@ count can be met.
 
 A pool visit counts as placed (`content/placement/checks.py`)."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 from ...engine import WORKING_KINDS, Calendar, Content, Customers, Visit
 from ...engine.counter.customers import theirs
+from ...minigames.diagnosis import Case, winners
 from ..problem import Problem
 
 
@@ -28,22 +33,31 @@ def _plain(v: Visit) -> bool:
             and not any(r.owes_work or r.pays or r.terms or r.credits or r.trust is not None or r.lets_go for r in replies))
 
 
-def _pool(content: Content, calendar: Calendar, pool: Customers) -> Iterator[Problem]:
+def _verdict(v: Visit, case: Case) -> bool:
+    won = {case.remedy(a.remedy).outcome for a in winners(case)}
+    return won == {o for o, r in v.on_outcome.items() if r.meets == "real_problem"}
+
+
+def _pool(content: Content, calendar: Calendar, pool: Customers, cases: Mapping[str, Case]) -> Iterator[Problem]:
     seasons = {s.id for s in calendar.seasons}
     for i, c in enumerate(pool.pool):
         w = f"customers.pool[{i}]"
         visit = content.visit_by_id.get(c.visit)
         if visit is not None and not _plain(visit):
             yield Problem(f"{w}.visit", "not_plain")
+        if visit is not None and "missed" not in visit.leaves:
+            yield Problem(f"{w}.visit", "no_missed_exit")
+        if visit is not None and visit.case is not None and visit.case in cases and not _verdict(visit, cases[visit.case]):
+            yield Problem(f"{w}.visit", "meets_not_winner")
         yield from (Problem(f"{w}.seasons[{j}]", "unknown_id") for j, s in enumerate(c.seasons or ()) if s not in seasons)
     if pool.taught is not None and pool.taught not in WORKING_KINDS:
         yield Problem("customers.taught", "unknown_id")
 
 
-def check_customers(content: Content, calendar: Calendar) -> Iterator[Problem]:
+def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
     pool = content.customers
     if pool is not None:
-        yield from _pool(content, calendar, pool)
+        yield from _pool(content, calendar, pool, cases)
     for i, d in enumerate(content.days.played):
         if d.customers_taught and (pool is None or pool.taught is None):
             yield Problem(f"days.played[{i}].customers_taught", "never_taught")

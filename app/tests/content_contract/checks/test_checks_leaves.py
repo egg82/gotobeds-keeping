@@ -79,3 +79,10 @@ def test_a_named_villager_missing_an_exit_of_their_own_is_red_and_anyone_else_ta
     assert found(d) == [("visits[0].leaves.declined", "missing_own_exit")]
     unnamed = put(put(with_rule(), ("visits", 1, "leaves"), {"traded": "bo_out"}), ("villagers", 1, "role"), "keeper")
     assert found(unnamed) == []
+
+
+def test_a_missed_exit_is_the_visits_own_needs_no_shared_one_and_is_unreachable_with_no_wrong_reply() -> None:
+    d = put(with_rule(), ("visits", 0, "leaves", "missed"), "ann_out")
+    assert found(d) == [] and "missed" not in (d["exits"])
+    right_only = put(d, ("visits", 0, "on_outcome"), {o: {**r, "meets": "real_problem"} for o, r in d["visits"][0]["on_outcome"].items()})
+    assert found(right_only) == [("visits[0].leaves.missed", "unreachable_exit")]

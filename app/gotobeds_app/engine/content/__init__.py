@@ -61,7 +61,7 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              span refers to the player, and says `text` until the player has earned their name ("address") or has a
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
-visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded": line id}
+visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded" | "missed": line id}
             (at least 1; the line showing the visitor go, by how the visit ended), ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
