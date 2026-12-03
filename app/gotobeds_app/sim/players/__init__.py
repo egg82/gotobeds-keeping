@@ -187,10 +187,15 @@ def source_for(state: State, world: World, lacking: set[str | None], needed: set
 
 
 def _asked(library: Library, visit: Visit) -> Serve | None:
-    """A serve of `visit` with a remedy whose reply meets the request, from a condition the grimoire says it treats."""
+    """A serve of `visit` with the remedy it asks for, from a condition the grimoire says it treats: the one whose reply
+    meets the request, or, for an ordinary customer none of whose replies does (they asked for the right remedy), the
+    one that meets the real problem."""
     case = library.cases[visit.case or ""]
+    pool = library.content.customers
+    right = pool is not None and visit.id in pool.visits and all(r.meets != "request" for r in visit.on_outcome.values())
+    meets = "real_problem" if right else "request"
     return next((Serve(visit.id, c, r) for c, remedies in case.treats.items() for r in remedies
-                 if (reply := visit.on_outcome.get(case.remedy(r).outcome)) is not None and reply.meets == "request"), None)
+                 if (reply := visit.on_outcome.get(case.remedy(r).outcome)) is not None and reply.meets == meets), None)
 
 
 def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -> Serve:
