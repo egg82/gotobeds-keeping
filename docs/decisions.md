@@ -307,9 +307,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
-  villager's page records the case once. Meeting is a separate fact from a result: the villager of a customer let go goes on
-  `State.customers`, so `met` counts them, their arrival plays once in the game and a story beat of theirs later opens
-  with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
+  villager's page records the case once. Meeting is a separate fact from a result: a villager whose beat went for the
+  counter goes on `State.arrived` (a customer let go included, a beat that went unreached not), so `met` counts them,
+  their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat of
+  theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
   toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
   (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the

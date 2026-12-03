@@ -167,9 +167,10 @@ class State:
     wants_passed: tuple[str, ...] = ()
     """The scenes whose want an `EndSlot` walked past while it held the slot, in order: it never holds a slot again
     (`counter/wants.py`, `walk_past`)."""
-    customers: tuple[str, ...] = ()
-    """The villagers met at the counter as ordinary customers, in order, each once: a customer let go records no result
-    (docs/decisions.md, "The front room's ordinary customers"), so this is what `standing/met.py` reads for them."""
+    arrived: tuple[str, ...] = ()
+    """The villagers who have been at the counter, in order, each once, written when a beat of theirs goes (`go`). A
+    customer let go records no result (docs/decisions.md, "The front room's ordinary customers") and a repeating scene
+    can be listed in `passed` again after it was shown, so `standing/met.py` reads this beside the results."""
     introducing: bool = False
     """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`."""
     bar_introduced: bool = False
