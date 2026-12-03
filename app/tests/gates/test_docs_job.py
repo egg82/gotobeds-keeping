@@ -5,7 +5,6 @@ import ast
 import re
 from pathlib import Path
 
-import pytest
 import yaml
 
 TESTS = Path(__file__).resolve().parents[1]
@@ -27,7 +26,6 @@ def docs_job_tests() -> set[str]:
     return {t for s in steps for t in re.findall(r"tests/\S+\.py", s.get("run", ""))}
 
 
-@pytest.mark.xfail(strict=True, reason="test_year_plan reads docs/year.md and the docs job skips it")
 def test_the_docs_job_runs_every_test_that_reads_a_doc():
     readers = {p.relative_to(TESTS.parent).as_posix() for p in TESTS.rglob("test_*.py") if reads_docs(p.read_text())}
     assert "tests/content/test_year_plan.py" in readers, "the scan found no reader it knows of"
