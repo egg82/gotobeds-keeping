@@ -23,7 +23,7 @@ def test_she_arrives_and_greets_you_before_her_lines_come_in_order_with_the_yawn
         "bryony_arrives", "bryony_greets", "bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again", "bryony_gran_sharp"]
     assert [line["speaker"]["kind"] for line in lines] == ["shop", "villager", "villager", "shop", "villager", "villager"]
     assert [line["mood"] for line in lines] == ["neutral", "neutral", "sheepish", "neutral", "sheepish", "neutral"]
-    assert (lines[0]["backdrop"], lines[0]["figures"]) == ("front", [])
+    assert (lines[0]["backdrop"], lines[0]["figures"]) == (None, []), "an arrival plays like any talk line, with no picture"
 
 
 def test_the_spans_of_a_line_rebuild_its_text_and_say_what_each_points_at(make_client: Maker):

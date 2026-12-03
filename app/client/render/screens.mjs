@@ -73,7 +73,7 @@ export const SCREENS = [
   { name: 'introduce: the first quiet moment, the notes on the wall lit', state: 'intro/fixtures/first_quiet', steps: [read] },
   { name: 'introduce: the wait for the cart, lit', state: 'intro/fixtures/waits', steps: [] },
   { name: 'introduce: a greyed calendar tapped early', state: 'intro/fixtures/opening', result: 'intro/fixtures/calendar_tapped',
-    steps: [tap('go_on'), tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },  // past the arrival's picture
+    steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
   { name: 'unthreading, walked through', state: 'unthreading/fixtures/release_night', result: 'unthreading/fixtures/released',
     steps: [tap('to_back_room'), tap('open_work'), walk] },
 ];

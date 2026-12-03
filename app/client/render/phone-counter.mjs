@@ -89,8 +89,6 @@ async function windowWith(browser, [width, height], figures, plant) {
   await page.goto('http://gb.test/');
   await page.click('[data-plate="door"]');
   await page.waitForSelector('.win .view .fog');
-  await page.click('[data-action="go_on"]');  // past her arrival's picture of the shop's front, which covers the room
-  await page.waitForSelector('.scene-pane.none', { state: 'attached' });
   await page.addStyleTag({ content: `*{animation:none !important;transition:none !important}${plant ?? ''}` });
   await page.waitForFunction(() => [...document.querySelectorAll('.win .figure img')].every((i) => i.complete));
   const drawn = await page.locator('.win .figure').count();
