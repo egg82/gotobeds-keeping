@@ -261,6 +261,37 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
+Those figures ran against a local database, so they leave out the network: a request also waits once per database
+round trip. Round trips are counted at the socket by `app/tests/db/wire.py`, and a command's count is pinned by
+`app/tests/achievements_contract/test_keep_http.py`:
+
+| Request | Round trips (before 2026-12-03) | What they are |
+|---|---|---|
+| GET of the state | 3 (3) | the pool's check (`SHOW transaction_read_only`), the session, the load |
+| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
+| POST command, no jar yet | 9 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
+
+The per-round-trip cost from the database's far site is `app/gotobeds_app/db/unit.py`'s figure of about 11 ms, the
+repo's claim and never measured. At that figure a GET waits about 33 ms, and a command on a save holding a jar about
+110 ms (132 ms before), 99 ms without a jar. **The far site's commands do not meet the 100 ms bound:** 110 ms of
+waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
+What remains is the ten round trips by name: the pool's check, kept on every checkout so a failover's read-only
+connection is never lent; the session lookup; the load; BEGIN; the lock; the daily count of commands; the command's
+insert; the count and snapshot; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
+trim of old daily counts.
+
+Real waits, from each site's api access lines (`http.request`, the `ms` field, status 200), over everything its Loki
+held on 2026-12-03, before this change:
+
+| Site | POST command: n, p50 / p95 / max | GET state: n, p50 / p95 / max |
+|---|---|---|
+| site-a | 97, 29 / 37 / 48 ms | 14, 12 / 36 / 41 ms |
+| site-b | none | none |
+
+At 8 to 12 round trips a command, site-a's p50 of 29 ms rules out 11 ms a round trip there: site-a is the database's
+near site, and real play has gone through it. site-b served no command or state request (7 POSTs in 7 days, none of
+them commands), so the far site's real wait is unmeasured.
+
 A save's log is capped at `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), 15000 commands, set between these
 figures, all measured 2026-12-03:
 

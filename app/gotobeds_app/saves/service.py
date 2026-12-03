@@ -95,12 +95,13 @@ class PgSaves:
         if not commands:
             raise ValueError("append takes at least one command")
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
-            held = rows.lock(conn, account_id, save_id)
-            if held is None:
+            locked = rows.lock(conn, account_id, save_id)
+            if locked is None:
                 raise NotFound()
-            if held.number is None:
+            if locked.record.number is None:
                 rows.number_unnumbered(conn, account_id)
-                held = rows.lock(conn, account_id, save_id) or held
+                locked = rows.lock(conn, account_id, save_id) or locked
+            held = locked.record
             if held.release > self._release:
                 raise Unavailable("newer_build")
             if held.commands != after:
@@ -109,7 +110,7 @@ class PgSaves:
                 logs.warning(log, "save.log_full", account=account_id, save=save_id, commands=held.commands,
                              added=len(commands))
                 raise LogFull()
-            previous, now = rows.last_committed(conn, save_id, held.commands), self._clock()
+            previous, now = locked.last_at, self._clock()
             if count is not None:
                 count(conn, now)
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],

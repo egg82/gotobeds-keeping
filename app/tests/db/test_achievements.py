@@ -2,6 +2,7 @@
 shows them, outliving the save that earned them, carried by a join, and sparing their account from the prune."""
 import logging
 from collections.abc import Generator
+from contextlib import nullcontext
 
 import pytest
 from sqlalchemy import text
@@ -10,6 +11,7 @@ from gotobeds_app.accounts.achievements import PgAchievements
 from gotobeds_app.accounts.interface import PRUNE_AFTER_S
 from gotobeds_app.accounts.service import PgAccounts
 from gotobeds_app.api.views import achievements as view
+from gotobeds_app.db import unit
 from gotobeds_app.db.engine import Database, connect
 from gotobeds_app.engine import State, World, new_game
 from gotobeds_app.saves.interface import Command
@@ -71,8 +73,11 @@ def test_an_old_account_holding_only_a_jar_is_not_pruned(database: Database, imp
     assert kept in left and empty not in left
 
 
+@pytest.mark.parametrize("in_unit", [False, True])
 def test_a_join_between_the_append_and_keeping_the_jars_is_logged_not_raised(
-        database: Database, impl_clock: Stepped, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture):
+        database: Database, impl_clock: Stepped, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture,
+        in_unit: bool):
+    """In a request's unit the jars' insert is autocommitted (`unit.write_one`); outside one it has its own transaction."""
     accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)
     here, there = accounts.create(), accounts.create()
     save = saves.create(here.account_id).save_id
@@ -84,7 +89,8 @@ def test_a_join_between_the_append_and_keeping_the_jars_is_logged_not_raised(
     monkeypatch.setattr(view.engine, "earned", one_jar)
     caplog.set_level(logging.WARNING)
     svc = Services(achievements=PgAchievements(database.engine, impl_clock))
-    view.keep_earned(svc, here.account_id, new_game(0, svc.world))
+    with unit.scope() if in_unit else nullcontext():
+        view.keep_earned(svc, here.account_id, new_game(0, svc.world))
     with database.engine.connect() as conn:
         rows = conn.execute(text("SELECT count(*) FROM achievements WHERE account_id = :a"), {"a": here.account_id})
         assert rows.scalar() == 0
