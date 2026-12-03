@@ -33,7 +33,7 @@ jobs:
       - working-directory: app
         env:
           SEEDS: ${{ inputs.seeds || '300' }}
-        run: python -m gotobeds_app.sim --seeds "$SEEDS"
+        run: python -m gotobeds_app.sim --seeds "$SEEDS" --jobs "$(nproc)"
   floor:
     # Every ending and way keeps two routes (docs/decisions.md, "Every way and ending has two routes").
     runs-on: ubuntu-latest
@@ -63,7 +63,7 @@ jobs:
       - working-directory: app
         env:
           SEEDS: ${{ inputs.reach_seeds || '100' }}
-        run: python -m gotobeds_app.sim --reach --seeds "$SEEDS"
+        run: python -m gotobeds_app.sim --reach --seeds "$SEEDS" --jobs "$(nproc)"
   endings:
     # Every scene that waits on an ending, steered to it (docs/decisions.md, "Once an ending is fixed, play is its own
     # scenes"); the pull request's sweep checks only that each ending is reached.
