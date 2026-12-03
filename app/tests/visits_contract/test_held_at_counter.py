@@ -110,9 +110,9 @@ def test_ending_the_slot_lets_go_a_beat_the_one_before_it_makes_come_as_next_doe
 
 
 def test_ending_the_slot_writes_the_grimoire_between_beats_as_next_does() -> None:
-    """`s_two` is placed first and waits on a name written on Ebba's list once `s_one` is seen: the entry is written after
+    """`s_two` is placed after `s_one` and waits on a name written on Ebba's list once `s_one` is seen: the entry is written after
     `s_one` goes, so `s_two` comes, whichever way `s_one` goes."""
-    data: dict[str, Any] = s.content_data([(1, b.day_of(["s_two", "s_one", "t_one"]))])
+    data: dict[str, Any] = s.content_data([(1, b.day_of(["s_one", "s_two", "t_one"]))])
     data["villagers"].append({"id": "nell", "name": "Nell", "role": "patron", "source": "draft"})
     data["grimoire"] = {"tags": [], "entries": [{"id": "list_nell", "about": {"list": "nell"}, "hand": "mine", "kind": "fact",
                                         "text": "Nell", "learned": {"beat": "s_one", "is": ["seen"]}, "source": "draft"}]}
