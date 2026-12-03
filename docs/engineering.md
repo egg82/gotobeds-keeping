@@ -43,9 +43,9 @@ deals every new save a random seed and has no field to name one, so each capture
 before the first command (as `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code
 writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
 another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
-`tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an
-issue for. For every set in `tools/capture_sets.py` it captures twice, each over an empty database, and requires the two
-and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
+`tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
+opens an issue). A set's three captures run side by side, about 25 s locally for every set. For every set in
+`tools/capture_sets.py` it captures twice, each over an empty database, and requires the two and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
 by rank, and transfer codes), so a content or contract change that moves an answer is recaptured in its own PR, with the
 client expectations it moves. The sound set is outside it: it reads a cut asset set, which CI does not hold.
 
@@ -53,7 +53,7 @@ client expectations it moves. The sound set is outside it: it reads a cut asset 
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version) in three shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
+service, production's version) in three shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the capture check (`capture`, every set), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in

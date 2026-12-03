@@ -10,7 +10,8 @@ an answer fails here until the fixtures are recaptured (run each capture.py into
 a third time from a copy of the script with another seed: for a set whose answers read the seed a fixture must move, so
 a capture that ignored its seed cannot pass; for the others none may, so a set that starts to read it is said.
 Each capture starts from an empty database because the front's answers carry the rate limits' counts and the save ids.
-A script, not a test: the captures take about a minute, over the per-test ceiling."""
+The three captures of a set run side by side, each over its own database. A script, not a test: the captures take
+about a minute, over the per-test ceiling."""
 
 import os
 import re
@@ -20,7 +21,9 @@ import sys
 import tempfile
 import time
 import urllib.request
+import uuid
 from collections.abc import Generator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -73,7 +76,7 @@ def start_api(database: str) -> tuple[subprocess.Popen[bytes], str]:
 @contextmanager
 def empty_database(admin: str, serve: bool) -> Generator[tuple[str, str]]:
     """A migrated database nothing has written to, and the edge of an API over it when `serve` (else "")."""
-    name = f"gb_capture_check_{os.getpid()}"
+    name = f"gb_capture_check_{os.getpid()}_{uuid.uuid4().hex[:8]}"
     database = scratch_database(admin, name)
     server = None
     try:
@@ -129,7 +132,10 @@ def stale(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
 
 
 def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
-    first, second = capture(cset, cset.script, admin), capture(cset, cset.script, admin)
+    with ThreadPoolExecutor(3) as pool:
+        runs = [pool.submit(capture, cset, cset.script, admin), pool.submit(capture, cset, cset.script, admin),
+                pool.submit(control, cset, admin)]
+        first, second, other = (run.result() for run in runs)
     drift = moved(first, second)
     if drift:
         return False, f"{cset.name}: two captures of one tree differ in {len(drift)} fixtures: {drift[:5]}"
@@ -137,7 +143,7 @@ def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
     if behind:
         return False, (f"{cset.name}: the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: "
                        f"{behind[:5]}; recapture them")
-    shifted = moved(first, control(cset, admin))
+    shifted = moved(first, other)
     if cset.seeded and not shifted:
         return False, f"{cset.name}: the control (another SEED) moved no fixture, so the capture does not use its seed"
     if not cset.seeded and shifted:
