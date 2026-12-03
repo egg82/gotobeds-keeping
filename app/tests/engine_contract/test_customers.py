@@ -1,6 +1,6 @@
 """Who of the front room's ordinary customers comes (`engine/counter/customers.py`): as many as the played day writes, after
 its placed beats, drawn by the seed through two shuffle bags a season, nobody twice in a slot, nobody the day's own beats
-bring, and no villager's problem again before their bag for the season has come round. The calendar runs from 1 January
+bring, and no villager's problem again in a season. The calendar runs from 1 January
 with a cold half and a warm half."""
 from collections import Counter
 from typing import Any
@@ -69,7 +69,7 @@ def test_nobody_comes_twice_in_a_slot_nor_on_a_day_their_own_beat_is_placed(seed
     for d in DAYS:
         for slot in (Slot.MORNING, Slot.AFTERNOON):
             who = [WHO[v] for v in coming(W, seed, d, slot)]
-            assert len(who) == len(set(who)) == _day(d)["customers"].get(slot.value, 0)
+            assert len(who) == len(set(who)) <= _day(d)["customers"].get(slot.value, 0)
             assert d != 2 or "bo" not in who, "Bo is in day 2's story beat"
 
 
@@ -84,6 +84,30 @@ def test_a_villagers_problem_never_comes_again_before_their_bag_for_the_season_h
             theirs = [v for v in came if WHO[v] == villager]
             assert all(len(set(theirs[i:i + bag])) == len(theirs[i:i + bag]) for i in range(0, len(theirs), bag))
     assert Counter(WHO[v] for v in cold).keys() == set(PROBLEMS), "every villager the cold pool holds comes"
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_a_villager_whose_bag_is_spent_is_out_of_the_draw_until_the_season_turns(seed: int) -> None:
+    for days in ([d for d in DAYS if d < 182], [d for d in DAYS if d >= 182]):
+        came = [v for d in days for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
+        assert came and len(came) == len(set(came)), "no villager-and-problem pair twice in a season"
+        assert sum(WHO[v] == "cy" for v in came) == 1, "cy has one problem, so comes once"
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spent(seed: int) -> None:
+    for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
+        used = Counter[str]()
+        bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
+        for d in days:
+            for slot in (Slot.MORNING, Slot.AFTERNOON):
+                got = {WHO[v] for v in coming(W, seed, d, slot)}
+                want = _day(d)["customers"].get(slot.value, 0)
+                away = {"bo"} if d == 2 else set[str]()
+                assert len(coming(W, seed, d, slot)) <= want, "never more than the day writes"
+                if len(got) < want:
+                    assert all(used[v] == bag[v] for v in bag if v not in got | away), "short only when nobody is left to draw"
+                used.update(got)
 
 
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:

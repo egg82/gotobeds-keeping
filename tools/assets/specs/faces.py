@@ -17,6 +17,8 @@ PORTRAITS: dict[str, tuple[str, int]] = {
     "ivy": ("char8", 4),  # a grey headcloth: the widow
     "amos": ("char8", 2),  # grey hair and beard under a hood: the old sexton
     "agnes": ("char8", 0),  # the roundest, youngest face in the set: Nan's daughter, nine for forty years
+    "wat": ("military1", 0),  # grey at the temples, a heavy-browed, worn face: thirty-four looking fifty, the horse-dealer
+    "tom": ("char1", 0),  # young, brown hair under a headband: Bryony's own age, working the reed beds
 }
 
 

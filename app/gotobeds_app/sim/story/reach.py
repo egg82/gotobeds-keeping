@@ -23,8 +23,14 @@ class Reach:
     customer_minutes: list[float] = field(default_factory=list[float])
     """Of those, each run's minutes on the front room's ordinary customers."""
 
+    seasons: dict[str, list[tuple[int, int, int, int]]] = field(default_factory=dict[str, list[tuple[int, int, int, int]]])
+    """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats)."""
+
     def add(self, run: Run) -> None:
         self.runs += 1
+        for season, (came, repeats) in run.readout.customer_repeats().items():
+            self.seasons.setdefault(season, []).append(
+                (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats))
         self.minutes.append(run.readout.minutes)
         self.customer_minutes.append(run.readout.customer_minutes)
         reached = run.state.ending
@@ -51,6 +57,17 @@ class Reach:
     def customer_hours(self) -> float | None:
         """The mean estimated hours a run spends on ordinary customers, or None with no runs."""
         return round(sum(self.customer_minutes) / len(self.customer_minutes) / 60, 1) if self.customer_minutes else None
+
+    def customers(self) -> list[dict[str, str | int | float]]:
+        """Per season, the ordinary customers over the runs, as `sim.customers_season` fields: runs, drawn and written
+        (mean, and least drawn), slots short of the written count (mean, most) and repeats (most). A readout, never a failure."""
+        out: list[dict[str, str | int | float]] = []
+        for season, rows in sorted(self.seasons.items()):
+            n = len(rows)
+            out.append({"season": season, "runs": n, "drawn": round(sum(r[0] for r in rows) / n, 1), "drawn_least": min(r[0] for r in rows),
+                        "written": round(sum(r[1] for r in rows) / n, 1), "short": round(sum(r[2] for r in rows) / n, 1),
+                        "short_most": max(r[2] for r in rows), "repeats_most": max(r[3] for r in rows)})
+        return out
 
     def _share(self, n: int) -> float:
         return round(100 * n / self.runs, 1)

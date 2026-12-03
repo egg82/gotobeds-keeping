@@ -2,6 +2,7 @@
 load-time check goes red on a planted fault, so a clean load means something."""
 import copy
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -65,8 +66,25 @@ def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
     assert visit.on_outcome[case.remedy(verdict.winners[0].remedy).outcome].meets == "real_problem"
 
 
-def test_every_portrait_is_a_cut_face_and_every_icon_a_cut_icon() -> None:
-    assert {v.portrait for v in LIB.content.villagers if v.portrait} <= set(PORTRAITS)
+def faceless(content: engine.Content, cut: set[str]) -> list[str]:
+    """Villagers with a spoken line or a visit whose `portrait` is missing or not cut."""
+    appear = {ln.speaker for ln in content.lines} | {v.villager for v in content.visits}
+    return sorted(v.id for v in content.villagers if v.id in appear and v.portrait not in cut)
+
+
+def test_every_villager_who_speaks_or_visits_has_a_cut_face() -> None:
+    assert faceless(LIB.content, set(PORTRAITS)) == []
+
+
+def test_a_missing_or_uncut_face_is_a_fault() -> None:
+    villagers = LIB.content.villagers
+    wat = next(v for v in villagers if v.id == "wat")
+    bare = replace(LIB.content, villagers=tuple(replace(v, portrait=None) if v is wat else v for v in villagers))
+    assert faceless(bare, set(PORTRAITS)) == ["wat"]
+    assert faceless(LIB.content, set(PORTRAITS) - {"wat"}) == ["wat"]
+
+
+def test_every_icon_is_a_cut_icon() -> None:
     assert {i.icon for i in (*LIB.content.ingredients, *LIB.content.remedies) if i.icon} <= set(PICKS)
 
 
