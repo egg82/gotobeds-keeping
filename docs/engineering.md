@@ -120,7 +120,7 @@ with a planted violation proving it can fail.
 | doc citations | backticked paths in this file and `systems.md` resolve, or carry `<!--planned-->` |
 | OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
-| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
