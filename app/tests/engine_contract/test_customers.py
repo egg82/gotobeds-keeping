@@ -51,7 +51,7 @@ WHO = {x: v for v, xs in PROBLEMS.items() for x in xs}
 def test_the_written_count_comes_after_the_placed_beats_and_none_at_night() -> None:
     at = State(seed=5, day=2, slot=Slot.MORNING, hours_left=4, turn=0)
     beats = slot_beats(at, W, 2, Slot.MORNING)
-    assert beats[0] == "story" and len(beats) == 4 and all(b in WHO for b in beats[1:])
+    assert beats[0] == "story" and 2 <= len(beats) <= 4 and all(b in WHO for b in beats[1:]), "short when only Bo, who is away, is owed"
     assert len(coming(W, 5, 1, Slot.MORNING)) == 1 and len(coming(W, 5, 3, Slot.AFTERNOON)) == 1
     assert coming(W, 5, 3, Slot.NIGHT) == () and coming(W, 5, 7, Slot.MORNING) == (), "nobody at night or on a day not played"
 
@@ -95,7 +95,7 @@ def test_a_villager_whose_bag_is_spent_is_out_of_the_draw_until_the_season_turns
 
 
 @pytest.mark.parametrize("seed", range(12))
-def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spent(seed: int) -> None:
+def test_a_slot_has_the_written_count_unless_the_villagers_owed_a_turn_are_in_it_or_away(seed: int) -> None:
     for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
         used = Counter[str]()
         bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
@@ -105,9 +105,10 @@ def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spen
                 want = _day(d)["customers"].get(slot.value, 0)
                 away = {"bo"} if d == 2 else set[str]()
                 assert len(coming(W, seed, d, slot)) <= want, "never more than the day writes"
-                if len(got) < want:
-                    assert all(used[v] == bag[v] for v in bag if v not in got | away), "short only when nobody is left to draw"
                 used.update(got)
+                if len(got) < want:
+                    left = [v for v in bag if used[v] < bag[v]]
+                    assert all(v in away | got for v in left if used[v] == min(used[u] for u in left)), "short only when the villagers owed a turn are in the slot or away"
 
 
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:
@@ -125,7 +126,6 @@ def _season_draws(seed: int, days: list[int]) -> list[str]:
     return [WHO[v] for d in days for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
 
 
-@pytest.mark.xfail(strict=True, reason="#475: the villager draw is independent per slot, so a villager can come twice before another comes once")
 def test_every_villager_with_visits_left_comes_once_before_any_comes_twice_across_a_filter_skip() -> None:
     """Day 2's story brings Bo, so Bo is skipped for that day and must keep their turn."""
     for seed in range(40):
