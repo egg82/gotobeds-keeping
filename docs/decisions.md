@@ -705,6 +705,8 @@ wasted). The list comes from the content, never a hand list, so a visit added wi
 on a fate entry nobody can write before its day, fails `sim-sweep` naming it; there is no separate too-soon gate. The
 steered runs are the branch, term-band and name runs, so a gated visit is reached through the branch run its `when`
 already gets.
+An ordinary customer's day is chance by design and never decides progress, so a pool visit is also reached when the
+real draw brings it on any of seeds 1 to 50 (`DRAW_SEEDS`, a fixed set of draws read, not runs played; design session on #520).
 
 ## Per-patron trust, no global meter
 
