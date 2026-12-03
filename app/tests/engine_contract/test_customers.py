@@ -119,3 +119,20 @@ def test_nth_is_the_draw_a_kept_count_would_make() -> None:
     assert drawn == [nth(9, "s", n, items) for n in range(10)]
     with pytest.raises(ValueError):
         nth(9, "s", 0, ())
+
+
+def _season_draws(seed: int, days: list[int]) -> list[str]:
+    return [WHO[v] for d in days for s in (Slot.MORNING, Slot.AFTERNOON) for v in coming(W, seed, d, s)]
+
+
+@pytest.mark.xfail(strict=True, reason="#475: the villager draw is independent per slot, so a villager can come twice before another comes once")
+def test_every_villager_with_visits_left_comes_once_before_any_comes_twice_across_a_filter_skip() -> None:
+    """Day 2's story brings Bo, so Bo is skipped for that day and must keep their turn."""
+    for seed in range(40):
+        for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
+            bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
+            came = Counter[str]()
+            for who in _season_draws(seed, days):
+                left = [u for u in bag if came[u] < bag[u]]
+                assert all(came[u] >= came[who] for u in left), f"seed {seed} {season}: {who} comes again before {left}"
+                came[who] += 1
