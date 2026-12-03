@@ -47,7 +47,8 @@ async function stub(page, states) {
   });
 }
 
-/** Runs in the page: on every frame, records the outdoor picture shown at full strength, or "room" when there is none. */
+/** Runs in the page: on every frame, records the outdoor picture shown at full strength over the whole room, or "room"
+ * when there is none. */
 function record(outdoorNames) {
   const frames = (window.__frames = []);
   const strength = (node) => {
@@ -55,10 +56,15 @@ function record(outdoorNames) {
     for (let n = node; n instanceof Element; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
     return o;
   };
+  const covers = (pane) => {
+    const [r, room] = [pane.getBoundingClientRect(), pane.parentElement.getBoundingClientRect()];
+    return Math.abs(r.width - room.width) < 2 && Math.abs(r.height - room.height) < 2;
+  };
   const frame = () => {
     const pane = document.querySelector('.counter > .scene-pane');
     const name = pane?.dataset.backdrop ?? null;
-    const shown = pane !== null && getComputedStyle(pane).display !== 'none' && outdoorNames.includes(name) && strength(pane) > 0.99;
+    const shown = pane !== null && getComputedStyle(pane).display !== 'none' && outdoorNames.includes(name) && strength(pane) > 0.99
+      && covers(pane);
     frames.push(shown ? name : 'room');
     requestAnimationFrame(frame);
   };
