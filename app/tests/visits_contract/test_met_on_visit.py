@@ -2,7 +2,7 @@
 of a slot's beats when the slot ends) leaves them unmet, so their arrival is read when they do come."""
 from dataclasses import replace
 
-from gotobeds_app.engine import EndSlot, Next, Slot, State, World, apply, arriving, content_from_data, counter, met, new_game
+from gotobeds_app.engine import EndSlot, Next, Serve, Slot, State, World, apply, arriving, content_from_data, counter, met, new_game
 from gotobeds_app.services import shipped
 
 from tests.visits_contract import build as b
@@ -18,7 +18,7 @@ def two_people() -> World:
 
 
 def people(state: State, w: World) -> frozenset[str]:
-    return met(state, w.content)
+    return met(state)
 
 
 def test_ending_the_slot_meets_only_the_beat_at_the_counter() -> None:
@@ -45,5 +45,5 @@ def test_a_commission_opened_as_the_slot_ended_is_met_once_it_is_diagnosed() -> 
     afternoon = apply(apply(new_game(1, w), EndSlot(), w), EndSlot(), w)
     after = apply(afternoon, EndSlot(), w)
     assert {o.visit for o in after.ledger} >= {"d_two"} and people(after, w) == {"wilf"} and "d_two" in after.passed
-    diagnosed = replace(after, diagnosed=(("d_two", "c1", "r1"),))
-    assert people(diagnosed, w) == {"wilf", "bo"}
+    condition, remedy = next(iter(b.cases()["case_a"].table))
+    assert people(apply(after, Serve("d_two", condition, remedy), w), w) == {"wilf", "bo"}

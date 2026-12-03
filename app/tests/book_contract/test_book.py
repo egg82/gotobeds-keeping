@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app.services import shipped
 from gotobeds_app.content.book_checks import check_book
-from gotobeds_app.engine import ContentFormatError, Open, Slot, State, book_from_data, endings_from_data, met
+from gotobeds_app.engine import ContentFormatError, Slot, State, book_from_data, endings_from_data, met
 from tests.content_contract.build import Data, calendar, content, data, listing
 
 
@@ -126,13 +126,10 @@ def test_a_scene_in_the_shops_voice_alone_needs_no_cast() -> None:
     assert listing(d) == []
 
 
-def test_a_villager_is_met_once_a_beat_with_them_has_gone_behind() -> None:
-    c = content(data())
+def test_a_villager_is_met_once_they_are_listed_on_the_state() -> None:
     fresh = State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=1)
-    assert met(fresh, c) == frozenset()
-    assert met(State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=2, ledger=(Open("ann_visit", 6),)), c) == {"ann"}
-    assert met(State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=2, results=(("bo_visit", "left"),)), c) == {"bo"}
-    assert met(State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=2, results=(("dusk", "seen"),)), c) == {"ann", "bo"}
+    assert met(fresh) == frozenset()
+    assert met(replace(fresh, met=("ann", "bo"))) == {"ann", "bo"}
 
 
 def test_the_shipped_book_has_a_page_for_every_villager_and_an_opening_in_the_shops_voice() -> None:

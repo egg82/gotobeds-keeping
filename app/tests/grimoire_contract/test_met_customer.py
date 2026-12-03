@@ -14,5 +14,5 @@ POOL = sorted(W.content.customers.visits if W.content.customers else ())
 def test_a_customer_let_go_meets_their_villager(beat: str) -> None:
     villager = W.content.visit_by_id[beat].villager
     gone = go(new_game(1, W), W, beat)
-    assert villager in met(gone, W.content)
+    assert villager in met(gone)
     assert arriving(gone, W.content, (villager,)) == ()

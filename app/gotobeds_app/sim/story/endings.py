@@ -12,13 +12,15 @@ meeting their cast, and their steps exactly as `scene_step` writes them (docs/de
 from dataclasses import fields, replace
 
 from gotobeds_app.engine import (Met, Reached, Shown, State, When, World, about_ending, ending, finishing_piece, holds,
-                                 scene_step, trust, walk_day)
+                                 scene_step, trust, walk_day, counter)
 
+from ..showings import cast_of
 from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
 
 TIME = frozenset({"day", "slot", "hours_left", "beat", "turn", "results", "learned"})
 """The fields a command may change once an ending is fixed; `results` only by scenes recorded seen, `learned` only by
-entries a scene of the fixed ending writes; `passed` too, but only by the beats `results` recorded."""
+entries a scene of the fixed ending writes; `passed` too, but only by the beats `results` recorded; `met` too,
+but only by the cast of the beats the command showed (the one at the counter and those it recorded)."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
 
@@ -79,6 +81,10 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
         stepped = scene_step(stepped, world, scenes[b]) if b in scenes and _ending_scene(world, state, b) else stepped
     if set(state.passed) ^ set(after.passed) <= {b for b, _ in new}:
         stepped = replace(stepped, passed=after.passed)
+    here = counter(state, world)
+    showed = {w for b in (*(b for b, _ in new), *(() if here is None else (here,))) for w in cast_of(world, b)}
+    if after.met[:len(state.met)] == state.met and set(after.met[len(state.met):]) <= showed:
+        stepped = replace(stepped, met=after.met)
     moved = [f.name for f in fields(State) if f.name not in TIME and getattr(stepped, f.name) != getattr(after, f.name)]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
         moved.append("results")

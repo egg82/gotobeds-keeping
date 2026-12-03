@@ -75,7 +75,7 @@ def _page(state: engine.State, world: engine.World, patron: str) -> WayPageView:
 
 def ways_view(state: engine.State, world: engine.World) -> list[WayPageView]:
     """A page for each patron the save has met or has written a piece for, in content order."""
-    met = engine.met(state, world.content)
+    met = engine.met(state)
     days = dict(state.learned)
     shown = [p for p in engine.way_patrons(world)
              if p in met or any(e.id in days for e in engine.pieces(world, p))]

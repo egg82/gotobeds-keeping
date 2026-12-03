@@ -18,8 +18,8 @@ from .visits import go, let_go_one
 
 def _unreached(before: State, after: State, beat: str) -> State:
     """`after`, the state `before` reached as `beat` went without reaching the counter: listed in `passed`, and nobody
-    of theirs arrived."""
-    return replace(after, passed=(*after.passed, beat), arrived=before.arrived)
+    of theirs met."""
+    return replace(after, passed=(*after.passed, beat), met=before.met)
 
 
 def followed(before: State, after: State, world: World) -> State:

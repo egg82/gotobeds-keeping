@@ -7,7 +7,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
   customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes, and their villager goes on
-  `State.arrived`); a trade or ask
+  `State.met`); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
@@ -103,14 +103,14 @@ def go(state: State, world: World, beat: str) -> State:
     """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
     (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`."""
     state = replace(state, passed=tuple(b for b in state.passed if b != beat))
-    return taken(_go(arrived_at(state, world, beat), world, beat), world, beat)
+    return taken(_go(meet(state, world, beat), world, beat), world, beat)
 
 
-def arrived_at(state: State, world: World, beat: str) -> State:
-    """`state` with the villager of `beat`, or its scene's cast, listed in `State.arrived`, each once."""
+def meet(state: State, world: World, beat: str) -> State:
+    """`state` with the villager of `beat`, or its scene's cast, listed in `State.met`, each once."""
     visit, scene = visit_of(world, beat), world.content.scene_by_id.get(beat)
     who = (visit.villager,) if visit is not None else scene.cast if scene is not None else ()
-    return replace(state, arrived=(*state.arrived, *(w for w in dict.fromkeys(who) if w not in state.arrived)))
+    return replace(state, met=(*state.met, *(w for w in dict.fromkeys(who) if w not in state.met)))
 
 
 def give(state: State, world: World, entry: Open) -> State:
@@ -234,7 +234,7 @@ def serve(state: State, world: World, command: Serve) -> State:
     if opened is not None and opened.promised:
         raise Refused("already_owed")
     hours = serve_hours(world, visit.id)
-    state = spend(state, world, hours) if hours else state
+    state = meet(spend(state, world, hours) if hours else state, world, visit.id)
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
     reply = visit.on_outcome.get(outcome)
     after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))
@@ -258,7 +258,7 @@ def trade(state: State, world: World, command: Trade) -> State:
     visit = visit_of(world, command.visit)
     if visit is None or visit.kind != "trade" or counter(state, world) != command.visit:
         raise Refused("not_here")
-    after = spend(state, world, TRADE_HOURS)
+    after = meet(spend(state, world, TRADE_HOURS), world, visit.id)
     price = next((r for r in visit.wants if state.held(r) > 0), None)
     if price is None:
         raise Refused("not_in_stock")
