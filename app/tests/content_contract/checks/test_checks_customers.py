@@ -69,19 +69,6 @@ def test_a_count_with_no_pool_is_no_customers_and_one_past_the_free_villagers_is
     assert listing(d) == [("days.played[0].customers.morning", "too_many_customers", ())]
 
 
-def test_taught_counts_need_a_known_working_to_wait_on_and_the_villagers_to_meet_them() -> None:
-    d = pooled()
-    d["days"]["played"][1]["customers_taught"] = {"morning": 1}
-    assert listing(d) == [("days.played[1].customers_taught", "never_taught", ())]
-    d["customers"]["taught"] = "keeping"
-    assert listing(d) == []
-    d["customers"]["taught"] = "dancing"
-    assert listing(d) == [("customers.taught", "unknown_id", ())]
-    d["customers"]["taught"] = "keeping"
-    d["days"]["played"][1]["customers_taught"] = {"morning": 2}
-    assert listing(d) == [("days.played[1].customers_taught.morning", "too_many_customers", ())]
-
-
 @pytest.mark.parametrize(("path", "value", "where", "reason"), [
     (("customers", "pool"), [{"visit": "bo_cough", "source": "draft"}] * 2, "customers.pool[1].visit", "duplicate_id"),
     (("customers", "pool"), [], "customers.pool", "bad_value"),

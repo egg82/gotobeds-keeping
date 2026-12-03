@@ -1,6 +1,5 @@
 {
   "source": "design",
-  "taught": "keeping",
   "pool": [
     {"visit": "hob_hands_chapped", "seasons": ["winter", "thaw"], "source": "draft"},
     {"visit": "hob_cough_chesty", "source": "draft"},
@@ -8,6 +7,7 @@
     {"visit": "hob_hands_festered", "source": "draft"},
     {"visit": "ivy_cough_feverish", "source": "draft"},
     {"visit": "ivy_stomach_chill", "source": "draft"},
+    {"visit": "ivy_stomach_bad", "source": "draft"},
     {"visit": "ivy_hands_chilblains", "seasons": ["winter", "thaw"], "source": "draft"},
     {"visit": "ivy_cough_dry", "source": "draft"},
     {"visit": "amos_hands_chilblains", "seasons": ["winter", "thaw"], "source": "draft"},
@@ -25,6 +25,8 @@
     {"visit": "amos_hands_chapped", "source": "draft"},
     {"visit": "wilf_cough_chesty", "source": "draft"},
     {"visit": "wilf_stomach_indigestion", "source": "draft"},
+    {"visit": "amos_hands_festered", "source": "draft"},
+    {"visit": "wilf_stomach_chill", "source": "draft"},
     {"visit": "hob_ache_rheumatism", "source": "draft"},
     {"visit": "hob_ache_stiff", "source": "draft"},
     {"visit": "hob_ache_sprain", "source": "draft"},

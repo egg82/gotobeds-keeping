@@ -27,7 +27,7 @@ from ..passing.beat_state import comes
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
-from .customers import coming, taught_on
+from .customers import coming
 from .riding import riding
 
 
@@ -39,7 +39,7 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
     """The placed beats, then the ordinary customers Chance brings to the slot (`customers.py`)."""
-    return placed(world, day, slot) + coming(world, state.seed, day, slot, taught_on(state, world))
+    return placed(world, day, slot) + coming(world, state.seed, day, slot)
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:

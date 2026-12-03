@@ -4,8 +4,7 @@ is that day's `customers` (`model_days.py`), never this file. Format, in `counte
 kind; without it nobody comes but the story's beats):
 
 ```
-customers: {"pool": [customer, ...] (at least 1), "taught"?: working kind (the working whose first doing brings a played
-            day's `customers_taught` in place of its `customers`), "source"}
+customers: {"pool": [customer, ...] (at least 1), "source"}
 customer:  {"visit": visit id (a diagnosis visit that nothing else places), "seasons"?: [calendar season id, ...]
             (at least 1; default: every season), "source"}
 ```
@@ -33,8 +32,6 @@ class Customer:
 class Customers:
     pool: tuple[Customer, ...]
     source: str
-    taught: str | None = None
-    """A `State.workings` kind: once one has been done, later played days count their `customers_taught`."""
 
     def of(self, season: str | None) -> tuple[Customer, ...]:
         """The entries that may come in `season` (None: a day no season covers), in content order."""
@@ -54,7 +51,7 @@ def _customer(data: Any, where: str) -> Customer:
 
 @faults_as(ContentFormatError)
 def customers_from_data(data: Any, where: str = "") -> Customers:
-    o = obj(data, where, ("pool", "source"), ("taught",))
+    o = obj(data, where, ("pool", "source"))
     pw = at(where, "pool")
     pool = tuple(_customer(c, f"{pw}[{i}]") for i, c in enumerate(listed(o["pool"], pw, 1)))
     seen: set[str] = set()
@@ -62,4 +59,4 @@ def customers_from_data(data: Any, where: str = "") -> Customers:
         if c.visit in seen:
             raise Fault(f"{pw}[{i}].visit", "duplicate_id")
         seen.add(c.visit)
-    return Customers(pool, source(o, where), text(o["taught"], at(where, "taught")) if "taught" in o else None)
+    return Customers(pool, source(o, where))

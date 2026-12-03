@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "amos_ache_stiff",
+  "beat": "amos_cough_chesty",
   "kind": "diagnosis",
   "who": [
    {
@@ -77,7 +77,7 @@
     "light": null
    },
    {
-    "id": "amos_ache_stiff_ask",
+    "id": "amos_cough_chesty_ask",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -86,22 +86,22 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "I'd like some willow-bark tea, if you'd be so good. I think ",
+      "text": "I'd like some ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "the rheumatism",
+      "text": "coltsfoot",
       "points_at": [
        {
         "kind": "condition",
-        "id": "rheumatism"
+        "id": "dry_cough"
        }
       ],
       "cue": null
      },
      {
-      "text": " has got into my shoulders.",
+      "text": " for this cough, if you'd make some up.",
       "points_at": [],
       "cue": null
      }
@@ -111,7 +111,7 @@
     "light": null
    },
    {
-    "id": "amos_ache_stiff_signs",
+    "id": "amos_cough_chesty_signs",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -120,32 +120,32 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "There's no swelling",
+      "text": "It rattles in my chest",
       "points_at": [
        {
         "kind": "feature",
-        "id": "swollen"
+        "id": "rattles"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I've looked. But ",
+      "text": " when I climb the tower stair. ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "they ache in wet weather",
+      "text": "I've no fever",
       "points_at": [
        {
         "kind": "feature",
-        "id": "damp"
+        "id": "feverish"
        }
       ],
       "cue": null
      },
      {
-      "text": ", and they stiffen up in the cold church.",
+      "text": ". I'd know if I had.",
       "points_at": [],
       "cue": null
      }
@@ -155,7 +155,7 @@
     "light": null
    },
    {
-    "id": "amos_ache_stiff_news",
+    "id": "amos_cough_chesty_news",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -164,7 +164,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "I found a heron standing in the church porch this morning, as if it was waiting for the service.",
+      "text": "I swept the church on Saturday and found three hymn books nobody has opened since Michaelmas.",
       "points_at": [],
       "cue": null
      }
@@ -174,7 +174,7 @@
     "light": null
    }
   ],
-  "case": "ache_stiff",
+  "case": "cough_chesty",
   "guided": false,
   "trade": null,
   "picks": null,
