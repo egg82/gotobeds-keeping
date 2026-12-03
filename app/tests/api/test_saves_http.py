@@ -18,7 +18,7 @@ def test_the_first_game_makes_the_account_and_sets_the_cookie(app_client: TestCl
     made = app_client.post("/api/saves", headers=ORIGIN)
     assert made.status_code == 201
     cookie = made.headers["set-cookie"].lower()
-    assert "gotobeds_session=" in cookie and "httponly" in cookie and "secure" in cookie
+    assert cookie.startswith("__host-gotobeds_session=") and "httponly" in cookie and "secure" in cookie
     assert "samesite=lax" in cookie and "path=/" in cookie and f"max-age={400 * 24 * 3600}" in cookie
     info = made.json()
     assert set(info) == {"save_id", "number", "created_at", "updated_at", "commands", "summary"} and info["commands"] == 0
@@ -60,7 +60,7 @@ def test_a_second_browser_joins_with_a_transfer_code(app_client: TestClient):
     other = second_browser(app_client)
     joined = other.post("/api/join", json={"code": code.json()["code"].lower()}, headers=ORIGIN)
     assert joined.status_code == 200 and joined.json() == {"moved": 0}
-    assert "gotobeds_session=" in joined.headers["set-cookie"]
+    assert "__Host-gotobeds_session=" in joined.headers["set-cookie"]
     assert [s["save_id"] for s in other.get("/api/saves").json()["saves"]] == [save_id]
     again = second_browser(app_client).post("/api/join", json={"code": code.json()["code"]}, headers=ORIGIN)
     assert (again.status_code, again.json()) == (400, {"error": "bad_code"})

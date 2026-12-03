@@ -72,12 +72,13 @@ def through_wire(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Generator[tupl
             client.__exit__(None, None, None)
 
 
-def test_a_command_on_a_save_holding_a_jar_costs_nine_round_trips(through_wire: tuple[Wire, Maker]) -> None:
-    """The pool's check, the session, the load; BEGIN, the lock, the command, the count and snapshot, COMMIT; the jars."""
+def test_a_command_on_a_save_holding_a_jar_costs_ten_round_trips(through_wire: tuple[Wire, Maker]) -> None:
+    """The pool's check, the session, the load; BEGIN, the lock, the client's daily count of commands, the command, the
+    count and snapshot, COMMIT; the jars."""
     wire, make = through_wire
     save = jarred(make)
     _earn(save)
     wire.take()
     assert save.send("end_slot").status_code == 200
     trips = wire.take()
-    assert len(trips) == 9, trips
+    assert len(trips) == 10, trips  # 9, plus the limit on commands' daily_tries upsert inside the append (accounts/limits.py)

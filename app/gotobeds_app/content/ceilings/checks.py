@@ -11,7 +11,9 @@ Problems, at `<kind>.<case id>` (`cases`, `callings`, `threadings`, `unthreading
 built case with no row; `off_plan` for a case or named start whose size is not its row's, detail `<built>!=<planned>`
 (`-` when a named start can't be met) and, for a named start, `settled=<subject ids>`; `over_ceiling` for a row over
 the ceiling with no `reason`, or a start a releasing can meet that no row names over the ceiling, detail
-`<count>><ceiling>` and `settled=<subject ids>`; `duplicate_id` for a second row naming the same case and start."""
+`<count>><ceiling>` and `settled=<subject ids>`; `duplicate_id` for a second row naming the same case and start;
+`too_many_conditions` for a diagnosis case with more conditions than the plan's `diagnosis_conditions`, detail
+`<count>><ceiling>`."""
 
 import json
 from collections.abc import Iterator, Mapping
@@ -92,4 +94,7 @@ def check_ceilings(content: Content, cases: Mapping[str, diagnosis.Case], callin
             found.append(Problem(where, "unplanned"))
         elif key[2] is not None and key not in planned and n > law["ceilings"][key[0]]:
             found.append(Problem(where, "over_ceiling", (f"{n}>{law['ceilings'][key[0]]}", *start)))
+    most = law["diagnosis_conditions"]
+    found += [Problem(f"cases.{k}", "too_many_conditions", (f"{len(c.conditions)}>{most}",))
+              for k, c in cases.items() if len(c.conditions) > most]
     return tuple(found)

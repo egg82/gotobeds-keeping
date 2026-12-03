@@ -106,7 +106,10 @@ fill and never costs the read: it never holds the save's row, gives up rather th
 writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
 While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
 build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
-reads wrote snapshots; once the old pods are gone the save's next read settles it. Without it a
+reads wrote snapshots; once the old pods are gone the save's next read settles it. Those whole-log loads, and the
+first reads that arrive together after a deploy, take turns in each process, at most half its pooled connections at
+once, so they never take the connections other players' requests need; one that waits past the pool's checkout budget
+answers 503 and the page retries (docs/engineering.md, "Replay cost"). Without it a
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 
@@ -563,12 +566,12 @@ reports, per working, how often it is used and the longest gap between uses, as 
 
 Each working's piece count has a ceiling past which more pieces stop being fun ("No need to end with 100 pieces to
 work through", owner, 2026-12-01). Past it, later cases vary structure at the same size: which herbs or charms, how
-they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/ceilings/ceilings.json`, counted in the
+they are tied, what must stay. The ceilings are data in `app/gotobeds_app/content/data/workings/ceilings.json`, counted in the
 pieces a case opens with:
 
 | Working | Ceiling | Counted as |
 |---|---|---|
-| Diagnosis | 5 | features |
+| Diagnosis | 5 | features, and at most 4 conditions (`diagnosis_conditions`) |
 | Witch bottle | 6 | items |
 | Threading | 6 | charms |
 | Unthreading | 5 | live charms with every earlier case on the ring released, and at each other start the case can meet |
@@ -603,6 +606,14 @@ row is over today: Maud's years after both earlier visits were missed (the reaso
 simulator's `--reach` prints the plan against what is built, per working (`sim.sizes`: how many built cases at each
 size, at the ceiling and over, and rows unbuilt; `sim.size`: each row, planned and built), a readout that never fails;
 a working whose cases bunch at the ceiling is raised in review.
+
+**Diagnosis ramps by the day a case comes** (owner, 2026-12-01, #303): 2 features in week one, 3 from about day 15,
+4 from about day 120, and 5 for a few autumn cases, with 3 conditions rising to 4 alongside the 4s and 5s. The ramp
+goes on the regulars' and patrons' own visits. The pool readings stay at 2 features until #520, which ramps them by
+season bag: chance decides which reading comes on which day, so a day ramp cannot reach them. A grown case passes the same solver check as every case, so the bigger table asks for more marks read, never
+a lucky guess. A fourth condition reuses one of the case's wrong
+remedies (a remedy may treat two conditions), so it adds a reading to rule out without adding a story outcome. The
+load check refuses a diagnosis case with more conditions than the plan's `diagnosis_conditions` (`too_many_conditions`).
 
 - **Rejected:** a list of exceptions over loose ceilings (#297's proposal). It records each extra as it arrives, which
   is how a size creeps; the plan records the ramp before the cases.
@@ -2322,8 +2333,17 @@ hour, each counted under a keyed hash of its address, never the address itself. 
 no session or code from the last week is deleted by the next new account's writer. Holding an achievement spares an
 account too, or deleting a last save would take them with it; so deleting a last save is allowed.
 Before a join commits, the page shows what will move; that preview counts as a code guess, so it cannot be used to
-guess codes. An account may make ten codes an hour, and a new code ends the old one.
+guess codes. An account may make ten codes an hour, and a new code ends the old one. A client may send 5,000 commands
+in a UTC day, under the same keyed hash: far above any play measured, and the bound on what one client can store,
+since nothing prunes a save (the numbers: `engineering.md`, "Replay cost"). The command past it is refused with a
+reason the page shows, and nothing is written; nothing on the page counts down to when play goes on.
+The cookie is `__Host-gotobeds_session`: browsers refuse a cookie under that prefix from any other subdomain, so a
+sibling site cannot set a same-named cookie that moves the browser into another account. A browser still holding the
+name from before the prefix, `gotobeds_session`, is read under it only while it holds no prefixed cookie; that request
+sets the prefixed one and expires the old.
 
+- **Rejected:** pruning saves to bound what a client stores. A save is earned history, kept until its player deletes
+  it; pruning old or idle saves would end that, so the bound is the rate above.
 - **Rejected:** an external sign-in. The game is a public browser game, and a player should never need an account
   elsewhere to keep their saves.
 

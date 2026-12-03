@@ -4,14 +4,15 @@ what scales").
 
 A command names `after`, the log length the page last saw; a log that has moved on (another tab, a retried request
 that already landed) answers 409 `stale` and writes nothing, and the page reloads the state. A command the rules
-refuse answers 422 with the engine's reason code. The world is the app's (`Services.world`)."""
+refuse answers 422 with the engine's reason code. A client past its limit on commands (accounts/interface.py) answers
+429 `too_many_commands`, and nothing is written. The world is the app's (`Services.world`)."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel, JsonValue
 
 from .. import engine
 from ..saves.interface import Command, NotFound, Stale
-from .errors import ErrorBody
+from .errors import COMMANDS_LIMITED, ErrorBody
 from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
 from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
@@ -19,7 +20,7 @@ from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
 from .save_views import current, loaded
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
-from .session import Account, SaveId, Svc
+from .session import Account, SaveId, Svc, client_address
 from .views.achievements import keep_earned
 from .views.grimoire import GrimoireView, grimoire_view
 
@@ -114,8 +115,8 @@ def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -
                         422: {"model": ErrorBody, "description": "Refused, nothing written: `error` is the rules' reason, "
                               "`log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or "
                               "`bad_request` for a body that fails validation."},
-                        503: {"model": ErrorBody}})
-def post_command(save_id: SaveId, body: CommandBody, account: Account, svc: Svc) -> CommandResult:
+                        503: {"model": ErrorBody}, **COMMANDS_LIMITED})
+def post_command(save_id: SaveId, body: CommandBody, request: Request, account: Account, svc: Svc) -> CommandResult:
     if account is None:
         raise NotFound()
     command = engine.from_wire(body.kind, dict(body.payload))
@@ -126,7 +127,8 @@ def post_command(save_id: SaveId, body: CommandBody, account: Account, svc: Svc)
     state = engine.apply(before, command, svc.world)
     passed, skip_said = passing(before, command, svc.world)
     kind, payload = engine.to_wire(command)
-    svc.saves.append(account, save_id, body.after, [Command(kind, payload)], snapshot=engine.state_to_wire(state))
+    svc.saves.append(account, save_id, body.after, [Command(kind, payload)], snapshot=engine.state_to_wire(state),
+                     count=svc.accounts.command_count(client_address(request)))
     keep_earned(svc, account, state)
     said, meets = said_lines(before, state, command, svc.world)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
