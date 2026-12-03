@@ -1400,6 +1400,9 @@ Whether nights 40 to 46 hold more night work than nights is a readout, never a t
 the simulator prints it (`docs/engineering.md`, "Simulator"), and placements move only once the design session has read
 the numbers.
 
+How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
+per run (`docs/engineering.md`, "Simulator"), and the design session takes the numbers to the owner.
+
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
