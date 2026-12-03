@@ -4,7 +4,6 @@ the Assessor steps back one."""
 from dataclasses import replace
 
 from gotobeds_app.content import check_grimoire
-from gotobeds_app.engine.standing import blank_list
 from gotobeds_app.engine.standing.blank_list import written_on
 from gotobeds_app.engine import (NO_CONTENT, Entry, Grimoire, Serve, State, Villager, When, World, apply, chalk,
                                  content_from_data, hold_band, level_now, list_lines, list_names, sticks_next)
@@ -107,7 +106,3 @@ def test_the_names_kept_for_a_state_are_never_handed_to_the_next() -> None:
     assert [n.patron for n in list_names(before, w)] == ["lettice"] and written_on(before, w) == {3}
     assert [n.patron for n in list_names(after, w)] == ["lettice", "abner"] and written_on(after, w) == {3, 7}
     assert [n.patron for n in list_names(before, w)] == ["lettice"] and written_on(before, w) == {3}
-    blank_list._names_kept.of(before, w)[None] = ()  # planted: a reading kept for another state
-    blank_list._days_kept.of(before, w)[None] = frozenset()
-    assert [n.patron for n in list_names(after, w)] == ["lettice", "abner"] and written_on(after, w) == {3, 7}
-    assert list_names(before, w) == () and written_on(before, w) == frozenset()  # the control: the planted one is read

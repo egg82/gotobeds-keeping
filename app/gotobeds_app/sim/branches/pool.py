@@ -6,7 +6,7 @@ CI passes `--jobs` to fit its timeouts; locally the default plays them in this p
 import multiprocessing
 from collections.abc import Callable, Iterator
 from multiprocessing.pool import Pool
-from typing import TypeVar, cast
+from typing import Any, TypeVar
 
 from gotobeds_app.content import Library
 
@@ -30,11 +30,11 @@ def _play(steer: Steer) -> Run:
     return play(_LIBRARY[0], seed, name, day, using=steered(aims, walks=False), checked=_CHECKED[0])
 
 
-_JUDGED: list[tuple[Steer, Callable[[Run], object]]] = []
+_JUDGED: list[tuple[Steer, Callable[[Run], Any]]] = []
 """Each steer with its judge, inherited by the forked workers like the library: only an index is sent to them."""
 
 
-def _judged(i: int) -> object:
+def _judged(i: int) -> Any:
     steer, judge = _JUDGED[i]
     return judge(_play(steer))
 
@@ -49,7 +49,7 @@ def play_judged(library: Library, steers: list[Steer], judges: list[Callable[[Ru
     if jobs <= 1 or len(steers) < 2:
         return [judge(_play(s)) for s, judge in zip(steers, judges)]
     with multiprocessing.get_context("fork").Pool(jobs) as pool:
-        return cast(list[J], pool.map(_judged, range(len(steers)), chunksize=4))
+        return pool.map(_judged, range(len(steers)), chunksize=4)
 
 
 def _itself(run: Run) -> Run:

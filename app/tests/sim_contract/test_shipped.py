@@ -189,7 +189,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
 def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(
         capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch):
     """The runs themselves are the nightly job's; one hand-built run stands in to keep under the ceiling."""
-    def one_run(lib: Library, seeds: int) -> list[Measured]:
+    def one_run(lib: Library, seeds: int, *, jobs: int) -> list[Measured]:
         world = lib.world()
         ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
         reach = Reach()
