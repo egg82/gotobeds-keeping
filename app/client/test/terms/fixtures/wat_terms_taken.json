@@ -15,42 +15,90 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "hob_hands_festered",
+   "beat": "amos_ache_rheumatism",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "hob",
-     "name": "Hob Dunnage",
-     "portrait": "hob"
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
     }
    ],
    "lines": [
     {
-     "id": "hob_hands_festered_ask",
+     "id": "amos_arrives",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Amos Rook, the sexton, ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "comes across from the church",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": " with chalk on his fingers. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "front",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_greets",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "I'll be quick. The bell rope's fraying again, and nobody else will climb the tower to see to it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_ache_rheumatism_ask",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I caught my hand on a nail in the dairy door. I only want ",
+       "text": "I believe I've ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "a bit of goose fat",
+       "text": "sprained my knee",
        "points_at": [
         {
          "kind": "condition",
-         "id": "chapped"
+         "id": "sprain"
         }
        ],
        "cue": null
       },
       {
-       "text": " on it.",
+       "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
        "points_at": [],
        "cue": null
       }
@@ -60,41 +108,41 @@
      "light": null
     },
     {
-     "id": "hob_hands_festered_signs",
+     "id": "amos_ache_rheumatism_signs",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "amos",
+      "name": "Amos Rook"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "The skin's split",
+       "text": "It has swollen round the joint",
        "points_at": [
         {
          "kind": "feature",
-         "id": "split"
+         "id": "swollen"
         }
        ],
        "cue": null
       },
       {
-       "text": " where the nail went in, and ",
+       "text": ", and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "it's gone hot and red",
+       "text": "it's always worse when the weather is damp",
        "points_at": [
         {
          "kind": "feature",
-         "id": "hot"
+         "id": "damp"
         }
        ],
        "cue": null
       },
       {
-       "text": " all round it.",
+       "text": ". I can tell when rain is coming a day ahead.",
        "points_at": [],
        "cue": null
       }
@@ -104,16 +152,16 @@
      "light": null
     },
     {
-     "id": "hob_hands_festered_news",
+     "id": "amos_ache_rheumatism_news",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "amos",
+      "name": "Amos Rook"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck.",
+       "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
        "points_at": [],
        "cue": null
       }
@@ -123,26 +171,10 @@
      "light": null
     }
    ],
-   "case": "hands_festered",
+   "case": "ache_rheumatism",
    "guided": false,
    "trade": null,
    "picks": null,
-   "pages": [
-    {
-     "villager": {
-      "id": "hob",
-      "name": "Hob Dunnage",
-      "portrait": "hob"
-     },
-     "trades": "He pays for his chest syrup in butter from his dairy.",
-     "history": [
-      "He keeps the dairy, and his paddock runs beside Wat Fenner's."
-     ],
-     "ebba": [
-      "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
-     ]
-    }
-   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

@@ -829,8 +829,6 @@ export interface components {
             trade: components["schemas"]["TradeView"] | null;
             /** Picks */
             picks: components["schemas"]["PickView"][] | null;
-            /** Pages */
-            pages: components["schemas"]["PageView"][];
             /** Guides Make */
             guides_make: string | null;
             /** Terms */
@@ -1419,14 +1417,12 @@ export interface components {
         };
         /**
          * PageView
-         * @description A villager's page in the account book: the shopkeeper's entries, and Ebba's labels for them in her hand.
+         * @description A villager's page in the account book: what they trade, and Ebba's labels for them in her hand.
          */
         PageView: {
             villager: components["schemas"]["PersonView"];
             /** Trades */
             trades: string;
-            /** History */
-            history: string[];
             /** Ebba */
             ebba: string[];
         };

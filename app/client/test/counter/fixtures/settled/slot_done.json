@@ -222,7 +222,7 @@
   "opening": null,
   "slot_done": true,
   "closing": {
-   "id": "idle_shutter",
+   "id": "idle_winter_butt",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -231,7 +231,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A loose shutter over the road bangs for an hour before somebody comes out to tie it.",
+     "text": "The water butt by the door has a lid of ice. You break it with the ladle to fill the kettle.",
      "points_at": [],
      "cue": null
     }

@@ -251,10 +251,6 @@
      "portrait": "abner"
     },
     "trades": "He thatches roofs, and he pays whatever we ask and says sorry as he pays it.",
-    "history": [
-     "He is sixty-two, and he lives in the cottage by the dyke where Wilf sets his eel trap.",
-     "His wife Maud walked into the marsh with dropsy five winters ago, and came home the autumn after."
-    ],
     "ebba": [
      "Abner, for his knees after a day up a ladder. Comfrey, warmed, and he is to sit down while it works."
     ]
@@ -323,15 +319,45 @@
      "portrait": "bryony"
     },
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
-    "history": [
-     "She is seventeen and lives with her gran, Nan Teale.",
-     "She is to marry Tom Reeder at Lady Day."
-    ],
     "ebba": [
      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
     ]
    },
    "entries": [
+    {
+     "id": "bryony_tom_lady_day",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She is to marry Tom Reeder at Lady Day.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null,
+     "record": null
+    },
     {
      "id": "case_bryony_tom_cough",
      "hand": "mine",
@@ -361,6 +387,32 @@
        "Not seen to."
       ]
      }
+    },
+    {
+     "id": "bryony_gran_nan",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Her gran is Nan Teale.",
+     "written": {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "nan",
+      "name": "Nan Teale",
+      "portrait": "nan"
+     },
+     "closed_by": null,
+     "record": null
     },
     {
      "id": "case_bryony_gran_tired",
@@ -445,9 +497,6 @@
      "portrait": null
     },
     "trades": "She kept this shop and traded with the whole village.",
-    "history": [
-     "The shop was hers until the morning she left, three years ago."
-    ],
     "ebba": []
    },
    "entries": []
@@ -465,15 +514,79 @@
      "portrait": "josiah"
     },
     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
-    "history": [
-     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
-     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
-    ],
     "ebba": [
      "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
     ]
    },
    "entries": [
+    {
+     "id": "josiah_cart_river",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "josiah_calls_sedge",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe went to her for the old work, the way Mardle came here to Ebba.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null,
+     "record": null
+    },
     {
      "id": "josiah_sedge",
      "hand": "mine",
@@ -561,15 +674,37 @@
      "portrait": "lettice"
     },
     "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
-    "history": [
-     "She keeps the Five Bells, the inn at the end of the street.",
-     "Her boy is named Jory, after her brother."
-    ],
     "ebba": [
      "Lettice, bitters for the Bells. Her ale needs them more than she will admit."
     ]
    },
    "entries": [
+    {
+     "id": "lettice_bells",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She keeps the Five Bells, the inn at the end of the street.",
+     "written": {
+      "day": 15,
+      "month": 2,
+      "day_of_month": 16,
+      "weekday": "monday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "lettice",
+      "name": "Lettice Crane",
+      "portrait": "lettice"
+     },
+     "closed_by": null,
+     "record": null
+    },
     {
      "id": "case_lettice_dream",
      "hand": "mine",
@@ -691,14 +826,64 @@
      "portrait": "nan"
     },
     "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
-    "history": [
-     "She is Bryony's gran, and she is eighty-four."
-    ],
     "ebba": [
      "Nan Teale, chest linctus. She will tell you how to make it. Let her."
     ]
    },
-   "entries": []
+   "entries": [
+    {
+     "id": "nan_bryony_gran",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She is Bryony's gran.",
+     "written": {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "nan",
+      "name": "Nan Teale",
+      "portrait": "nan"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "nan_eighty_four",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She is eighty-four.",
+     "written": {
+      "day": 31,
+      "month": 3,
+      "day_of_month": 4,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     },
+     "who": {
+      "id": "nan",
+      "name": "Nan Teale",
+      "portrait": "nan"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
   },
   {
    "villager": {
@@ -713,16 +898,63 @@
      "portrait": null
     },
     "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
-    "history": [
-     "He deals in horses from the paddock next to Hob Dunnage's dairy. He is thirty-four; you would guess fifty.",
-     "His boy, Kit, is nine.",
-     "For two years he has taken Kit to Mother Sedge in Coldhythe, who does the old work there, and not to us."
-    ],
     "ebba": [
      "Kit Fenner, for his chest. One spoon at night, and Wat is not to give him two."
     ]
    },
    "entries": [
+    {
+     "id": "wat_horses",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He deals in horses. He is thirty-four, and anyone would guess fifty.",
+     "written": {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": null
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "wat_sedge_kit",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He took Kit to Mother Sedge in Coldhythe for his keeping, not to us, until she shut her door on him.",
+     "written": {
+      "day": 10,
+      "month": 2,
+      "day_of_month": 11,
+      "weekday": "wednesday",
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": null
+     },
+     "closed_by": null,
+     "record": null
+    },
     {
      "id": "case_wat_kit_renewal",
      "hand": "mine",
@@ -768,15 +1000,72 @@
      "portrait": "wilf"
     },
     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
-    "history": [
-     "He is twelve, and he will bet you on anything.",
-     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
-    ],
     "ebba": [
      "Wilf, for his hands. Look at the cuts yourself, he'll say they've heeled."
     ]
    },
-   "entries": []
+   "entries": [
+    {
+     "id": "wilf_twelve",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He is twelve, and he will bet you on anything.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "wilf_trap",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He sets his eel trap behind Abner Thew's cottage.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
   }
  ],
  "ways": [

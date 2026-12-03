@@ -30,6 +30,54 @@
    ],
    "lines": [
     {
+     "id": "bryony_arrives",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Bryony Teale ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "comes in out of the fog",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": " with her basket on her arm, and stamps the frost off her boots on the mat.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "front",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "bryony_greets",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "It's bitter out, and the fog's right down over the posts. Gran said I'd catch my death coming out in it, but I've never caught anything yet.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
      "id": "bryony_asks_for_gran",
      "speaker": {
       "kind": "villager",
@@ -174,23 +222,6 @@
    "guided": true,
    "trade": null,
    "picks": null,
-   "pages": [
-    {
-     "villager": {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
-     },
-     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
-     "history": [
-      "She is seventeen and lives with her gran, Nan Teale.",
-      "She is to marry Tom Reeder at Lady Day."
-     ],
-     "ebba": [
-      "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
-     ]
-    }
-   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,

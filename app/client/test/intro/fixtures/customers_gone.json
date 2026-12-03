@@ -412,7 +412,7 @@
  "passed": [],
  "said": [
   {
-   "id": "amos_customer_goes_left",
+   "id": "hob_customer_goes_left",
    "speaker": {
     "kind": "shop",
     "id": null,
@@ -421,12 +421,12 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "\"I've done without worse,\" Amos says, and he ",
+     "text": "\"I'll manage without, then,\" Hob says, and he ",
      "points_at": [],
      "cue": null
     },
     {
-     "text": "goes back across to the church",
+     "text": "goes out to see to the cows",
      "points_at": [],
      "cue": "door"
     },

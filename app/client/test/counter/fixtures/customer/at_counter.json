@@ -18,42 +18,90 @@
  "slot_closed": false,
  "hours_left": 2,
  "counter": {
-  "beat": "nan_cough_chesty",
+  "beat": "amos_ache_rheumatism",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "nan",
-    "name": "Nan Teale",
-    "portrait": "nan"
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
    }
   ],
   "lines": [
    {
-    "id": "nan_cough_chesty_ask",
+    "id": "amos_arrives",
     "speaker": {
-     "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "kind": "shop",
+     "id": null,
+     "name": null
     },
-    "mood": "cross",
+    "mood": "neutral",
     "spans": [
      {
-      "text": "I'll have horehound for ",
+      "text": "Amos Rook, the sexton, ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "this chesty cough",
+      "text": "comes across from the church",
+      "points_at": [],
+      "cue": "door"
+     },
+     {
+      "text": " with chalk on his fingers. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": "front",
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_greets",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I'll be quick. The bell rope's fraying again, and nobody else will climb the tower to see to it.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_ache_rheumatism_ask",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "I believe I've ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "sprained my knee",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chesty_cough"
+        "id": "sprain"
        }
       ],
       "cue": null
      },
      {
-      "text": ", the way Ebba used to give it me.",
+      "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +111,41 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_signs",
+    "id": "amos_ache_rheumatism_signs",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles",
+      "text": "It has swollen round the joint",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I can hear it myself. And ",
+      "text": ", and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "there's no fever",
+      "text": "it's always worse when the weather is damp",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": ", before you ask. I'm not in my bed, am I?",
+      "text": ". I can tell when rain is coming a day ahead.",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +155,16 @@
     "light": null
    },
    {
-    "id": "nan_cough_chesty_news",
+    "id": "amos_ache_rheumatism_news",
     "speaker": {
      "kind": "villager",
-     "id": "nan",
-     "name": "Nan Teale"
+     "id": "amos",
+     "name": "Amos Rook"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Our Bryony has been out on the marsh since before it was light. I don't hold with it.",
+      "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
       "points_at": [],
       "cue": null
      }
@@ -126,26 +174,10 @@
     "light": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "ache_rheumatism",
   "guided": false,
   "trade": null,
   "picks": null,
-  "pages": [
-   {
-    "villager": {
-     "id": "nan",
-     "name": "Nan Teale",
-     "portrait": "nan"
-    },
-    "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
-    "history": [
-     "She is Bryony's gran, and she is eighty-four."
-    ],
-    "ebba": [
-     "Nan Teale, chest linctus. She will tell you how to make it. Let her."
-    ]
-   }
-  ],
   "guides_make": null,
   "terms": null,
   "sealed_until": null,

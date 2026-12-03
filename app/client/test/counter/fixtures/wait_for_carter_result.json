@@ -28,6 +28,54 @@
    ],
    "lines": [
     {
+     "id": "josiah_arrives",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Josiah Thurlow, the carter, ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "comes in",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": " with the cold on his coat. On Tuesdays and Fridays he brings his cart down from Coldhythe, the next town upriver, and everything Mardle sends away goes back up the river on it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "front",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "josiah_greets",
+     "speaker": {
+      "kind": "villager",
+      "id": "josiah",
+      "name": "Josiah Thurlow"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "There you are, then. The road down from Coldhythe is ruts the whole way, and I've been shaken about like a sack of turnips.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
      "id": "josiah_salt_in",
      "speaker": {
       "kind": "villager",
@@ -152,23 +200,6 @@
     ]
    },
    "picks": null,
-   "pages": [
-    {
-     "villager": {
-      "id": "josiah",
-      "name": "Josiah Thurlow",
-      "portrait": "josiah"
-     },
-     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
-     "history": [
-      "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
-      "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
-     ],
-     "ebba": [
-      "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
-     ]
-    }
-   ],
    "guides_make": null,
    "terms": null,
    "sealed_until": null,
