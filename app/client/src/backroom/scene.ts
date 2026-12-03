@@ -41,8 +41,9 @@ function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   const years = el(doc, 'p', 'years', figureEl(doc, room.years));
   years.setAttribute('aria-label', `The workings so far: ${room.years.say}`);
   const wall = el(doc, 'div', 'band-top region wall');
-  wall.append(winSlot(doc, counter), plaque(doc, counter), years,
-    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)), choices(doc, counter, room, actions));
+  const column = el(doc, 'div', 'wall-col', drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)),
+    choices(doc, counter, room, actions));
+  wall.append(winSlot(doc, counter), plaque(doc, counter), years, column);
   return wall;
 }
 
