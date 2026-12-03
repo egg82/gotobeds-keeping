@@ -150,7 +150,7 @@ export function getEndSlotPreview(saveId: number, fetcher: typeof fetch = fetch)
   return call(fetcher, `/api/saves/${saveId}/end-slot-preview`);
 }
 
-/** Every feast and event a wait could name now, in the calendar's order, each with its preview or the rules' refusal. */
+/** Every feast and event a wait could name now, in the calendar's order, each with the day it lands on or the rules' refusal. */
 /** The wall calendar's week: certain supply for today and the next two days, rumours beyond, who is expected. */
 export function getSchedule(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<ScheduleView>> {
   return call(fetcher, `/api/saves/${saveId}/schedule`);
@@ -171,6 +171,11 @@ export function seeJars(ids: string[], fetcher: typeof fetch = fetch): Promise<A
   return call(fetcher, '/api/achievements/seen', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }),
   });
+}
+
+/** What waiting for a feast or event would pass, from the save's current state: every day, what lapses, what rides along. */
+export function getWaitPreview(saveId: number, target: string, fetcher: typeof fetch = fetch): Promise<Answer<WaitPreviewView>> {
+  return call(fetcher, `/api/saves/${saveId}/wait-preview?target=${encodeURIComponent(target)}`);
 }
 
 export async function getWaitable(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<WaitableView[]>> {

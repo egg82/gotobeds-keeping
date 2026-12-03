@@ -8,7 +8,6 @@ from pydantic import BaseModel
 from .. import engine
 from .day_views import DayView, day_view
 from .line_views import LineView, line_view
-from .play_views import WaitPreviewView, preview_view
 from .views.end_slot import EndSlotPreviewView, end_slot_view
 
 __all__ = ["EndSlotPreviewView", "WaitableView", "WaitablesView", "end_slot_view", "passing", "waitables_view"]
@@ -20,10 +19,11 @@ class WaitableView(BaseModel):
     id: str
     name: str
     kind: Literal["feast", "event"]
-    preview: WaitPreviewView | None
-    """What `wait_for` this id would do; None when the rules refuse it, and `refused` says why."""
+    arrives: DayView | None
+    """The day `wait_for` this id would land on; None when the rules refuse it, and `refused` says why. The days it
+    passes are `wait-preview`'s, asked for the one row opened."""
     refused: str | None
-    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `lands_empty`); None when `preview` is there."""
+    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `lands_empty`); None when `arrives` is there."""
 
 
 class WaitablesView(BaseModel):
@@ -48,5 +48,5 @@ def passing(before: engine.State, command: engine.Command, world: engine.World) 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
     return WaitablesView(items=[WaitableView(id=w.id, name=w.name, kind=w.kind, refused=w.refused,
-                                             preview=None if w.preview is None else preview_view(w.preview, state, world))
+                                             arrives=None if w.preview is None else day_view(w.preview.arrives))
                                 for w in engine.waitable(state, world)])

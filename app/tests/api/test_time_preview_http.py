@@ -70,8 +70,9 @@ def test_waitable_lists_every_feast_and_event_with_its_preview_or_refusal(make_c
     assert [(w["id"], w["kind"]) for w in items][:2] == [("candlemas", "feast"), ("plough_monday", "feast")]
     by_id = {w["id"]: w for w in items}
     assert by_id["carter"]["name"] == "The carter" and by_id["carter"]["refused"] is None
-    assert by_id["carter"]["preview"] == client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "carter"}).json()
-    assert (by_id["cobb"]["preview"], by_id["cobb"]["refused"]) == (None, "played_day_between")
+    assert by_id["carter"]["arrives"] == client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "carter"}).json()["arrives"]
+    assert (by_id["cobb"]["arrives"], by_id["cobb"]["refused"]) == (None, "played_day_between")
+    assert all("preview" not in w for w in items)
     assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
     assert send(client, save_id, 0, "wait_for", {"target": "cobb"}).json() == {"error": "played_day_between"}
     assert send(client, save_id, 0, "wait_for", {"target": "carter"}).status_code == 200
