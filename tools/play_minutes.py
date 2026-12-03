@@ -92,7 +92,8 @@ class Row:
     commands: int
     minutes: float
     """Mean minutes per command of the kind: the suggested constant."""
-    current: tuple[str, float] | None
+    current: tuple[str, float | None] | None
+    """The readout constant pricing the kind and its minutes, None inside when the kind is unpriced."""
 
 
 def suggest(measured: Sequence[SaveTimes]) -> list[Row]:
@@ -111,11 +112,11 @@ def report(measured: Sequence[SaveTimes], away: float = AWAY_SECONDS) -> list[st
     for s in measured:
         lines.append(f"save {s.save_id}: {s.commands} commands, {s.commands - s.unmeasured} measured, "
                      f"{s.unmeasured} unmeasured, {s.dropped} gaps dropped as away ({s.away / 60:.1f} min)")
-    lines.append(f"{'kind':<16} {'commands':>8} {'suggested_min':>13}  {'readout constant':<22} {'current':>7}")
+    lines.append(f"{'kind':<16} {'commands':>8} {'suggested_min':>13}  {'readout constant':<22} {'current':>8}")
     for r in suggest(measured):
         name, value = r.current if r.current is not None else ("-", None)
-        lines.append(f"{r.kind:<16} {r.commands:>8} {r.minutes:>13.2f}  {name:<22} "
-                     f"{'-' if value is None else f'{value:g}':>7}")
+        shown = "-" if r.current is None else "unpriced" if value is None else f"{value:g}"
+        lines.append(f"{r.kind:<16} {r.commands:>8} {r.minutes:>13.2f}  {name:<22} {shown:>8}")
     return lines
 
 

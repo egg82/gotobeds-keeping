@@ -210,13 +210,17 @@ class adds none.
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
 `app/gotobeds_app/sim/readout.py`), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
-a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. The prices are meant
-to come from real play ("Play time", below); until then each keeps what the readout charged before it priced by
-command, and a kind it never charged is 0. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
-beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`: a readout, never a
-failure. `sim.hours_kind` splits the same hours per policy and variant by season and kind (the pricing kinds above, with
-a serve or let-go at an ordinary customer's counter as `customer_<kind>`), with the mean commands beside each so a kind
-priced at 0 still shows, and a `total` row per season (`app/gotobeds_app/sim/story/pacing.py`); its kinds add up to the run's hours.
+a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. A price is the mean gap before the command in real play ("Play time", below), read from the API's `save.command`
+log lines, which carry the command's kind and `seconds_since` and nothing about the player; a gap over `AWAY_SECONDS`
+is dropped. A kind with fewer than 5 such commands is `None`, unpriced, and so are the Next kinds (scene, let go, closes
+terms), since a Next's kind is not in the log line; a readout never charges an unpriced kind as 0 (`Readout.unpriced`),
+so its hours are partial. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
+beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`, with `unpriced_kinds`
+the kinds the run applied that no price covers: a readout, never a failure. `sim.hours_kind` splits the same hours per
+policy and variant by season and kind (the pricing kinds above, with a serve or let-go at an ordinary customer's
+counter as `customer_<kind>`), with the mean commands beside each and the price's `source=measured n=<commands>` or
+`hours=unpriced source=unpriced`, and a `total` row per season (`app/gotobeds_app/sim/story/pacing.py`) that adds the
+priced kinds and says how many it left out as `unpriced_kinds`.
 
 Each seeded run and each policy run in the sweep (beside its `sim.run` or `sim.pace` line) reads out night work against
 open nights over every window of days in `app/gotobeds_app/sim/story/night_windows.json`, one `sim.night_window` line a
