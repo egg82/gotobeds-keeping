@@ -74,7 +74,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const choices = counter === null ? el(doc, 'div', 'choices')
     : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
       : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase);
-  if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce));
+  if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce, step.points_at !== 'go_on_slot'));
   return {
     scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),

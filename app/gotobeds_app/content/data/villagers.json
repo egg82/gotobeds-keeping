@@ -2,7 +2,7 @@
   {"id": "bryony", "name": "Bryony Teale", "role": "patron", "portrait": "bryony", "arrival": ["bryony_arrives", "bryony_greets"], "source": "bible"},
   {"id": "wilf", "name": "Wilf Saberton", "role": "regular", "portrait": "wilf", "arrival": ["wilf_arrives", "wilf_greets"], "source": "bible"},
   {"id": "josiah", "name": "Josiah Thurlow", "role": "regular", "portrait": "josiah", "arrival": ["josiah_arrives", "josiah_greets"], "source": "bible"},
-  {"id": "wat", "name": "Wat Fenner", "role": "patron", "arrival": ["wat_arrives", "wat_greets"], "source": "bible"},
+  {"id": "wat", "name": "Wat Fenner", "role": "patron", "portrait": "wat", "arrival": ["wat_arrives", "wat_greets"], "source": "bible"},
   {"id": "lettice", "name": "Lettice Crane", "role": "patron", "portrait": "lettice", "arrival": ["lettice_arrives", "lettice_greets"], "source": "bible"},
   {"id": "abner", "name": "Abner Thew", "role": "patron", "portrait": "abner", "arrival": ["abner_arrives", "abner_greets"], "source": "bible"},
   {"id": "nan", "name": "Nan Teale", "role": "regular", "portrait": "nan", "arrival": ["nan_arrives", "nan_greets"], "source": "bible"},
@@ -12,5 +12,5 @@
   {"id": "amos", "name": "Amos Rook", "role": "regular", "portrait": "amos", "arrival": ["amos_arrives", "amos_greets"], "source": "bible"},
   {"id": "agnes", "name": "Agnes Teale", "role": "regular", "portrait": "agnes", "arrival": ["agnes_up_causeway", "agnes_asks_mam"], "source": "bible"},
   {"id": "ebba", "name": "Ebba", "role": "keeper", "source": "draft"},
-  {"id": "tom", "name": "Tom Reeder", "role": "regular", "arrival": ["tom_arrives", "tom_greets"], "source": "draft"}
+  {"id": "tom", "name": "Tom Reeder", "role": "regular", "portrait": "tom", "arrival": ["tom_arrives", "tom_greets"], "source": "draft"}
 ]
