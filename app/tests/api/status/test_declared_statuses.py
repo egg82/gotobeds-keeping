@@ -94,6 +94,39 @@ def test_422_is_the_apis_error_body_on_exactly_the_operations_that_can_fail_vali
     assert seen > 10  # control: the spec carries the operations that answer 422
 
 
+WRITES = {"post", "put", "patch", "delete"}
+
+
+def error_body_declared(op: Spec, status: str) -> bool:
+    declared = op["responses"].get(status)
+    return declared is not None and declared["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ErrorBody"}
+
+
+def test_413_is_declared_on_exactly_the_capped_writes(app_client: TestClient) -> None:
+    seen = 0
+    for method, path, op in operations(app_client.get("/openapi.json").json()):
+        writes = method in WRITES
+        assert ("413" in op["responses"]) == writes and error_body_declared(op, "413") == writes, (method, path)
+        seen += writes
+    assert seen > 5  # control: the spec carries the write operations
+
+
+def test_403_origin_is_declared_on_exactly_the_api_writes(app_client: TestClient) -> None:
+    seen = 0
+    for method, path, op in operations(app_client.get("/openapi.json").json()):
+        writes = method in WRITES and path.startswith("/api/")
+        assert ("403" in op["responses"]) == writes and error_body_declared(op, "403") == writes, (method, path)
+        seen += writes
+    assert seen > 5  # control: the spec carries the write operations
+
+
+def test_a_get_with_a_body_over_the_cap_answers_a_declared_status(app_client: TestClient) -> None:
+    spec = app_client.get("/openapi.json").json()
+    for path in ["/api/saves", "/api/me"]:
+        r = app_client.request("GET", path, content="x" * (16 * 1024 + 1))
+        assert str(r.status_code) in spec["paths"][path]["get"]["responses"], (path, r.status_code)
+
+
 def test_a_validation_failure_answers_bad_request(app_client: TestClient) -> None:
     bad: list[tuple[str, str, Any]] = [("GET", "/api/saves/abc", None), ("GET", "/api/saves/abc/state", None),
                                        ("POST", "/api/join", {"nope": 1}), ("POST", "/api/achievements/seen", [])]
