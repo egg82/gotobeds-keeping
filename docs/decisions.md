@@ -392,7 +392,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
   over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
   `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
-  chapter skip passes it, and a wait that would pass the slot it calls back in is refused. It costs no hours.
+  chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
   ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.

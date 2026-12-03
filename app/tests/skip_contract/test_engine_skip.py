@@ -3,8 +3,6 @@ day's morning, and `preview_end_slot` says so first; after an arc's end it ends 
 ends as any night. Empty slots on the way pass on their own, so a skip can follow a morning or afternoon too."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import EndSlot, Next, Open, Slot, State, World, apply, preview_end_slot, replay
 
 from tests.skip_contract.worlds import LINE, arc_world, quiet
@@ -102,7 +100,6 @@ def test_a_log_through_a_skip_replays_exactly() -> None:
     assert (live.day, live.slot) == (10, Slot.MORNING) and replay(7, log, w) == live
 
 
-@pytest.mark.xfail(strict=True, reason="#463: the skip ignores a set-aside commission past its due day")
 def test_a_commission_with_a_remedy_set_aside_past_its_due_day_holds_the_skip() -> None:
     w = quiet()
     before = replace(b.place(w, 1, "night"), ledger=(replace(Open("d_three", 1), set_aside=True),))
