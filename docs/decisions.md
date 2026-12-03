@@ -298,18 +298,14 @@ played morning brings ordinary customers after its story beats, each with a smal
   features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
   `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
   Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
-  between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached in a steered
-  run like every case ("Every visit and case is reached").
+  between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
+  the named seeds ("Every visit and case is reached").
 - **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
   harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw keep the readings and bags
   they had, in the same order, so their draws are unchanged. Every visit drawn before green comes in winter and
-  thaw only (`seasons` in `customers.json`); green and harvest draw grown copies of some of them (`<visit>_green`,
-  `<visit>_harvest`). **A grown bag is drawn whole by every seed:** each regular holds as many grown visits as they can
-  come on the season's played days, less the days their own beats bring them, so every grown visit comes in the
-  sweep's steered runs, which share one seed ("Every visit and case is reached"). That is green 25 (Hob 6, Ivy 5,
-  Amos 8, Wilf 6) and harvest 12 (Hob 2, Ivy 3, Amos 3, Wilf 4); a bigger green bag leaves some visit undrawn on any
-  one seed. Green's 27 written customers therefore come 25, where its old all-season bag of 32 brought 26 or 27, about
-  0.2 hours less on customers a run in `sim.hours`. A grown visit says its first visit's lines plus one new line
+  thaw only (`seasons` in `customers.json`); green and harvest each draw a grown copy of every one of them
+  (`<visit>_green`, `<visit>_harvest`), in the same order, so each grown bag holds as many visits per regular as the
+  old all-season bag did and draws as many customers. A grown visit says its first visit's lines plus one new line
   per added feature, stated outright, before the village news, on a grown case (`<case>_green`, `<case>_harvest`) that
   keeps the family's features and adds its own: the chest asks whether it leaves them short of breath and whether it
   keeps them awake at night, the hands whether there's pus in it and whether it itches, the stomach whether they've
