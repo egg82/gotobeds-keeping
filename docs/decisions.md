@@ -84,7 +84,8 @@ piece and the fog and light from them, and the turning pages name the season.
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
-or trimming. It prices every command by its kind, and each price is set from real play, from the time each command
+or trimming. The band is read on a policy's mean over its runs: a single run a little under 10 hours asks for nothing,
+a policy mean under 10 hours does (design session ruling on #457). It prices every command by its kind, and each price is set from real play, from the time each command
 was committed, never guessed once play has measured it (owner, on #308).
 
 - **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
@@ -282,7 +283,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
   they were; a slot with nobody left to draw brings fewer customers than it writes down. A "back again" opening is ruled
-  out. Nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
+  out. Short mornings are the accepted price of no repeats within a season: `sim.customers_season` keeps each season's
+  slots short in the readout, so a season that thins further shows. Nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
   how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes; the repeats are now 0, and
   `--reach` prints per policy and season the customers drawn against the written count, the slots short of it and the
   repeats over the runs (`sim.customers_season`), readouts and never failures. The pool grows from those readouts.

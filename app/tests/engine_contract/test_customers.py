@@ -94,6 +94,22 @@ def test_a_villager_whose_bag_is_spent_is_out_of_the_draw_until_the_season_turns
         assert sum(WHO[v] == "cy" for v in came) == 1, "cy has one problem, so comes once"
 
 
+@pytest.mark.parametrize("seed", range(12))
+def test_a_slot_has_the_written_count_unless_every_villager_left_to_come_is_spent(seed: int) -> None:
+    for season, days in (("cold", [d for d in DAYS if d < 182]), ("warm", [d for d in DAYS if d >= 182])):
+        used = Counter[str]()
+        bag = {v: len([p for p in ps if season == "cold" or p != COLD_ONLY]) for v, ps in PROBLEMS.items()}
+        for d in days:
+            for slot in (Slot.MORNING, Slot.AFTERNOON):
+                got = {WHO[v] for v in coming(W, seed, d, slot)}
+                want = _day(d)["customers"].get(slot.value, 0)
+                away = {"bo"} if d == 2 else set[str]()
+                assert len(coming(W, seed, d, slot)) <= want, "never more than the day writes"
+                if len(got) < want:
+                    assert all(used[v] == bag[v] for v in bag if v not in got | away), "short only when nobody is left to draw"
+                used.update(got)
+
+
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:
     items = ("x", "y", "z", "w")
     state, drawn = State(seed=9, day=1, slot=Slot.MORNING, hours_left=4, turn=0), list[str]()
