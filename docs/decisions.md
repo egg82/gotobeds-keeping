@@ -106,7 +106,10 @@ fill and never costs the read: it never holds the save's row, gives up rather th
 writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
 While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
 build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
-reads wrote snapshots; once the old pods are gone the save's next read settles it. Without it a
+reads wrote snapshots; once the old pods are gone the save's next read settles it. Those whole-log loads, and the
+first reads that arrive together after a deploy, take turns in each process, at most half its pooled connections at
+once, so they never take the connections other players' requests need; one that waits past the pool's checkout budget
+answers 503 and the page retries (docs/engineering.md, "Replay cost"). Without it a
 late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
 read (the wrong shape) is skipped and the whole log replayed.
 

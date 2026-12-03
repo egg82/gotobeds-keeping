@@ -107,7 +107,8 @@ def is_write(statement: str) -> bool:
 
 
 def track(engine: Engine) -> None:
-    """Records on the current Attempt, for every transaction `engine` runs, whether a write reached COMMIT."""
+    """Records on the current Attempt, for every transaction `engine` runs, whether a write reached COMMIT; a write sent
+    in autocommit (unit.write_one) has, once it is sent."""
 
     @event.listens_for(engine, "begin")
     def begin(conn: Any) -> None:
@@ -118,6 +119,8 @@ def track(engine: Engine) -> None:
     def execute(conn: Any, cursor: Any, statement: str, *rest: Any) -> None:
         if (found := _current.get()) is not None and is_write(statement):
             found.wrote = True
+            if getattr(cursor.connection, "autocommit", False):   # it commits as it runs: sent is as good as COMMIT
+                found.committed_write = True
 
     @event.listens_for(engine, "commit")
     def commit(conn: Any) -> None:

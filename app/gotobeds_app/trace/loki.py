@@ -2,6 +2,7 @@
 
 import json
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -101,7 +102,9 @@ def _ns(at: datetime) -> int:
 
 
 def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) -> list[PageLine]:
-    """Every page event of `save_id` logged between `start` and `end` at any of `bases`, in time order."""
+    """Every page event of `save_id` logged between `start` and `end` at any of `bases`, in time order. A full page
+    resumes at its last line's time, read again and deduplicated, so a line sharing that time is not skipped; a full
+    page all at one time cannot be paged past, so the rest of that time is skipped and said on stderr."""
     raw: dict[str, int] = {}
     for base in bases:
         for lo, hi in _windows(start, end):
@@ -112,6 +115,10 @@ def fetch(bases: Sequence[str], save_id: int, start: datetime, end: datetime) ->
                 raw.update({line: ns for ns, line in found})
                 if len(found) < LIMIT:
                     break
-                cursor = found[-1][0] + 1
+                cursor = found[-1][0]
+                if found[0][0] == cursor:
+                    print(f"{base}: {LIMIT} lines share one time ({cursor} ns); any more at that time are skipped",
+                          file=sys.stderr)
+                    cursor += 1
     parsed = (parse(line) for line in raw)
     return sorted((p for p in parsed if p is not None), key=lambda p: p.at)
