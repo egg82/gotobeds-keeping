@@ -2,13 +2,16 @@
 row for its whole transaction, so one request at a time writes it and the count it checks is the count it extends.
 
 A failover error is not swallowed: it leaves as Unavailable("database") with the error as its cause, so the request's
-route class can replay it or answer 503 (db/failover.py)."""
+route class can replay it or answer 503 (db/failover.py). `keep` is the exception: a snapshot a read leaves is a cache,
+so it gives up on any database error rather than fail the read."""
 
 import logging
 import secrets
 from collections.abc import Callable, Sequence
 
-from sqlalchemy import Connection, Engine
+import psycopg
+from sqlalchemy import Connection, Engine, text
+from sqlalchemy.exc import DBAPIError
 
 from .. import logs
 from ..clock import Clock
@@ -19,6 +22,8 @@ from .interface import MAX_SAVES, Command, Info, Json, NotFound, Snapshot, Stale
 from .rules import rules_digest
 
 log = logging.getLogger("gotobeds.saves")
+KEEP_LOCK_WAIT = "1ms"
+"""How long `keep` waits on a lock a command holds before it gives up: in effect never."""
 
 
 def _info(record: rows.SaveRecord) -> Info:
@@ -101,6 +106,20 @@ class PgSaves:
             logs.info(log, "save.command", save=save_id, position=held.commands + i, kind=c.kind, seconds_since=since)
             previous = now
         return _info(record)
+
+    def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:
+        try:
+            with failover.untracked(), unit.begin(self._engine) as conn:
+                conn.execute(text(f"SET LOCAL lock_timeout = '{KEEP_LOCK_WAIT}'"))
+                kept = rows.keep_snapshot(conn, account_id, save_id, self._release, self._rules,
+                                          rows.SnapshotRecord(snapshot.position, snapshot.state))
+        except (DBAPIError, psycopg.Error) as ex:
+            failure = failover.classify(ex)
+            cause = ex.orig if isinstance(ex, DBAPIError) else ex
+            logs.warning(log, "save.snapshot_not_kept", save=save_id, position=snapshot.position,
+                         kind="other" if failure is None else failure.kind, sqlstate=getattr(cause, "sqlstate", None) or "")
+            return
+        logs.info(log, "save.snapshot_kept", save=save_id, position=snapshot.position, written=kept)
 
     def delete(self, account_id: int, save_id: int) -> None:
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:

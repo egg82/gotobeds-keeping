@@ -17,7 +17,7 @@ from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
-from .save_views import replayed
+from .save_views import current, replayed
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, SaveId, Svc
 from .views.achievements import keep_earned
@@ -37,8 +37,8 @@ class CommandBody(BaseModel):
 def get_state(save_id: SaveId, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
-    stored = svc.saves.load(account, save_id)
-    return state_view(save_id, replayed(stored, svc.world), svc.world, later_save=stored.info.number > 1)
+    stored, state = current(svc, account, save_id)
+    return state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
 
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
@@ -47,7 +47,7 @@ def get_wait_preview(save_id: SaveId, target: str, account: Account, svc: Svc) -
     """What a `wait_for` command naming `target` (a feast or event id) would pass, from the save's current state."""
     if account is None:
         raise NotFound()
-    state = replayed(svc.saves.load(account, save_id), svc.world)
+    state = current(svc, account, save_id)[1]
     return preview_view(engine.preview_wait(state, svc.world, target), state, svc.world)
 
 
@@ -57,7 +57,7 @@ def get_end_slot_preview(save_id: SaveId, account: Account, svc: Svc) -> EndSlot
     """What an `end_slot` command would let go and where it lands, from the save's current state. Never refused."""
     if account is None:
         raise NotFound()
-    return end_slot_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+    return end_slot_view(current(svc, account, save_id)[1], svc.world)
 
 
 @router.get("/saves/{save_id}/waitable", response_model=WaitablesView,
@@ -66,7 +66,7 @@ def get_waitable(save_id: SaveId, account: Account, svc: Svc) -> WaitablesView:
     """Every feast and event a `wait_for` could name from the save's current state, each with its preview or why not."""
     if account is None:
         raise NotFound()
-    return waitables_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+    return waitables_view(current(svc, account, save_id)[1], svc.world)
 
 
 @router.get("/saves/{save_id}/schedule", response_model=ScheduleView,
@@ -76,7 +76,7 @@ def get_schedule(save_id: SaveId, account: Account, svc: Svc) -> ScheduleView:
     beyond, and who is expected each day."""
     if account is None:
         raise NotFound()
-    return schedule_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world)
+    return schedule_view(current(svc, account, save_id)[1], svc.world)
 
 
 @router.get("/saves/{save_id}/grimoire", response_model=GrimoireView,
@@ -86,7 +86,7 @@ def get_grimoire(save_id: SaveId, account: Account, svc: Svc) -> GrimoireView:
     Reading it is free and changes nothing."""
     if account is None:
         raise NotFound()
-    return grimoire_view(replayed(svc.saves.load(account, save_id), svc.world), svc.world, svc.named)
+    return grimoire_view(current(svc, account, save_id)[1], svc.world, svc.named)
 
 
 @router.get("/saves/{save_id}/unthreadings/{case_id}", response_model=UnthreadingView,
@@ -97,7 +97,7 @@ def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -
     and the hours a releasing from there needs."""
     if account is None or case_id not in svc.unthreads:
         raise NotFound()
-    table = svc.unthread_table(case_id, replayed(svc.saves.load(account, save_id), svc.world).wall)
+    table = svc.unthread_table(case_id, current(svc, account, save_id)[1].wall)
     if table is None:
         raise NotFound()
     return UnthreadingView(
