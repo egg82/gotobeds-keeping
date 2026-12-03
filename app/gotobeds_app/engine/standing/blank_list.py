@@ -12,6 +12,7 @@ the causeway is empty. It is not a patron's name, so the readings of how many na
 from dataclasses import dataclass
 
 from ..content import YOURS, Entry
+from ..passing.kept import Kept
 from ..state import State
 from ..world import World
 
@@ -35,7 +36,18 @@ def entries(world: World) -> tuple[Entry, ...]:
 
 
 def list_names(state: State, world: World) -> tuple[ListName, ...]:
-    """The patrons' names written, one per patron, in the order written."""
+    """The patrons' names written, one per patron, in the order written. Kept per state (`passing/kept.py`): the
+    Assessor's ladder and the marsh's hold read the days they were written for every day they look at."""
+    kept = _names_kept.of(state, world)
+    if None not in kept:
+        kept[None] = _list_names(state, world)
+    return kept[None]
+
+
+_names_kept = Kept[None, tuple[ListName, ...]]()
+
+
+def _list_names(state: State, world: World) -> tuple[ListName, ...]:
     on_list = {e.id: e.about[1] for e in entries(world) if e.about[1] != YOURS}
     out: dict[str, ListName] = {}
     for entry, day in state.learned:
@@ -52,5 +64,12 @@ def yours_written(state: State, world: World) -> int | None:
 
 
 def written_on(state: State, world: World) -> frozenset[int]:
-    """The days a name was written: the water mark's reading after each moves (`marsh/hold.py`)."""
-    return frozenset(n.day for n in list_names(state, world))
+    """The days a name was written: the water mark's reading after each moves (`marsh/hold.py`). Kept per state, as
+    `list_names` is."""
+    kept = _days_kept.of(state, world)
+    if None not in kept:
+        kept[None] = frozenset(n.day for n in list_names(state, world))
+    return kept[None]
+
+
+_days_kept = Kept[None, frozenset[int]]()
