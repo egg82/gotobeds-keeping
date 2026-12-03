@@ -3,6 +3,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
+from gotobeds_app.engine.marsh.assessor import riders
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
@@ -206,3 +207,13 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1" in out
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
+
+
+def test_seed_25_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+    """Two of Cobb's visits fell on unplayed days and used to be told on one played morning (#478)."""
+    world = library().world()
+    run = play(library(), 25, "random", 263)
+    assert run.failures == ()
+    law = world.content.assessor
+    assert law is not None
+    assert len({s.scene for s in law.stages} & set(riders(run.state, world, 261))) == 1

@@ -103,5 +103,5 @@ def test_the_freeze_lets_the_candlemas_queue_write_the_first_meeting_with_mr_cob
     while counter(state, w) != "broker_queue":
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
     after = apply(state, Next(), w)
-    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_church_door"]
+    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
     assert check_ending(state, after, w) == []

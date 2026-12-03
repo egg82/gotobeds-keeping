@@ -21,11 +21,15 @@ Ids are unique per list (`duplicate_id`); a `level` not above the stage before i
 stage is `unknown_id`. What the ids name is
 checked across kinds (`content/checks.py`). The numbers are placeholders under #64."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from typing import Any
 
 from ..fields import Fault, at, count, faults_as, listed, obj, text, unique
 from .error import ContentFormatError, source
+
+
+TELLING = frozenset({"id", "name", "label", "level", "scene", "source"})
+"""The `Stage` fields that only say what the page shows or where the stage sits; every other field is an effect."""
 
 
 @dataclass(frozen=True)
@@ -43,6 +47,11 @@ class Stage:
     """Days Ebba's recipe book is away from a visit at this stage; 0: it stays."""
     seal_nights: int = 0
     """Nights the back room is sealed from a visit at this stage, its own night first; 0: none."""
+
+    @property
+    def has_effect(self) -> bool:
+        """Whether a visit at this stage does anything beyond the telling: any field outside `TELLING` is an effect."""
+        return any(getattr(self, f.name) for f in fields(self) if f.name not in TELLING)
 
 
 @dataclass(frozen=True)
