@@ -9,12 +9,18 @@ write records the writing build's release, and a build older than a save's last 
 
 Commands are opaque here (a kind and a JSON payload); the engine defines and validates them."""
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
+from sqlalchemy import Connection
+
 type Json = dict[str, object]
+type Count = Callable[[Connection, datetime], None]
+"""A count an append runs in its own transaction, given the clock's time, after the log's checks and before it writes:
+raising refuses the append and rolls the count back with it. Another system's limit (accounts.Accounts.command_count),
+handed in by the caller so this module need not know whose."""
 
 MAX_SAVES = 5
 """Live saves per account."""
@@ -96,8 +102,8 @@ class TooManySaves(SaveError):
 
 
 class Unavailable(SaveError):
-    """The save cannot be served by this process: `reason` is "newer_build" (a later release last wrote it) or
-    "database" (no database, or it failed)."""
+    """The save cannot be served by this process: `reason` is "newer_build" (a later release last wrote it),
+    "database" (no database, or it failed) or "busy" (as many long loads as the process allows are running)."""
 
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
@@ -118,9 +124,11 @@ class Saves(Protocol):
         Unavailable("newer_build")."""
         ...
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
+               count: Count | None = None) -> Info:
         """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands and
-        stays within MAX_COMMANDS. NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
+        stays within MAX_COMMANDS and `count`, when given, does not raise (whatever it raises leaves, and nothing is
+        written). NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
         build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
         the save's snapshot. Each command is stamped with the clock's time and logged as `save.command` (its position,
         kind and the seconds since the save's previous command, left out when that one's time is unknown), never with
@@ -154,7 +162,8 @@ class NullSaves:
     def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
         raise Unavailable("database")
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
+               count: Count | None = None) -> Info:
         raise Unavailable("database")
 
     def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:

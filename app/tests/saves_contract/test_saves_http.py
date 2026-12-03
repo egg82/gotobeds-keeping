@@ -66,7 +66,7 @@ def test_a_save_last_written_by_a_newer_build_is_a_503_for_an_older_one(db_url: 
             close()
     for release, status in ((4, 503), (5, 200), (6, 200)):
         client = make_client(release)
-        client.cookies.set("gotobeds_session", made.token)
+        client.cookies.set("__Host-gotobeds_session", made.token)
         response = client.get(f"/api/saves/{save.save_id}")
         assert response.status_code == status, release
         if status == 503:
@@ -94,6 +94,6 @@ def test_a_save_a_newer_build_wrote_is_listed_without_a_summary_by_an_older_one(
         for close in closers:
             close()
     client = make_client(4)
-    client.cookies.set("gotobeds_session", made.token)
+    client.cookies.set("__Host-gotobeds_session", made.token)
     listed = client.get("/api/saves").json()["saves"]
     assert [(s["number"], s["summary"] is None) for s in listed] == [(1, False), (2, True)]

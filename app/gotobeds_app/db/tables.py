@@ -1,7 +1,7 @@
 """The tables, as SQLAlchemy Core sees them. The schema itself changes only by an Alembic revision (alembic/versions),
 expand-then-contract: the build already running must still work on the new schema. Wall times are the caller's clock."""
 
-from sqlalchemy import BigInteger, Boolean, Column, DateTime, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData, Table, Text, false
+from sqlalchemy import BigInteger, Boolean, Column, Date, DateTime, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData, Table, Text, false
 from sqlalchemy.dialects.postgresql import JSONB
 
 metadata = MetaData()
@@ -52,6 +52,15 @@ tries = Table(
     Column("at", DateTime(timezone=True), nullable=False),
     Index("tries_kind_who_at", "kind", "who", "at"),
     Index("tries_kind_at", "kind", "at"),
+)
+
+daily_tries = Table(
+    "daily_tries", metadata,
+    Column("kind", Text, primary_key=True),
+    Column("who", LargeBinary, primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("n", Integer, nullable=False),
+    Index("daily_tries_kind_day", "kind", "day"),
 )
 
 save_commands = Table(

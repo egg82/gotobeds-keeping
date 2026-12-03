@@ -1,12 +1,14 @@
-"""Rate-limit tries: one row per counted request, shared by every pod. `who` is whatever the caller keys a client by
+"""Rate-limit tries, shared by every pod: one row per counted request (`tries`), or for a daily limit one row per kind,
+client and day holding that day's count (`daily_tries`). `who` is whatever the caller keys a client by
 (accounts/limits.py stores a keyed hash, never an address). The policy is the caller's; this module holds, counts,
-trims and inserts in the caller's transaction. Wall times are the caller's clock, never the database's."""
+trims and inserts in the caller's transaction. Wall times and days are the caller's clock, never the database's."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import Connection, delete, func, insert, select
+from sqlalchemy.dialects.postgresql import insert as upsert
 
-from .tables import tries
+from .tables import daily_tries, tries
 
 _LOCK_SPACE = 0x74727931   # 'try1': the advisory lock space the tries are serialised in
 
@@ -34,3 +36,16 @@ def count(conn: Connection, kind: str, who: bytes, since: datetime) -> tuple[int
 
 def add(conn: Connection, kind: str, who: bytes, at: datetime) -> None:
     conn.execute(insert(tries).values(kind=kind, who=who, at=at))
+
+
+def bump(conn: Connection, kind: str, who: bytes, day: date) -> int:
+    """Adds one to `who`'s count of `kind` on `day` and returns it, in one statement. The row stays locked until the
+    transaction ends, so a client's concurrent counts take turns; a rollback takes the try back."""
+    new = upsert(daily_tries).values(kind=kind, who=who, day=day, n=1)
+    counted = new.on_conflict_do_update(index_elements=["kind", "who", "day"], set_={"n": daily_tries.c.n + 1})
+    return int(conn.execute(counted.returning(daily_tries.c.n)).scalar_one())
+
+
+def trim_days(conn: Connection, kind: str, before: date) -> int:
+    """Deletes every client's counts of `kind` on days before `before`; how many went."""
+    return conn.execute(delete(daily_tries).where(daily_tries.c.kind == kind, daily_tries.c.day < before)).rowcount
