@@ -210,11 +210,18 @@ class adds none.
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
 `app/gotobeds_app/sim/readout.py`), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
-a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. The prices are meant
-to come from real play ("Play time", below); until then each keeps what the readout charged before it priced by
-command, and a kind it never charged is 0. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
-beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`: a readout, never a
-failure.
+a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. Those prices are the model's, and `--reach` reads the 10 to 14 hour band on them (`hours_model`). Real play is
+measured apart, in `app/gotobeds_app/sim/story/measured.py`, never blended with them: the median gap before a command (with its
+quartiles and n) from the API's `save.command` log lines, which carry the command's kind and `seconds_since` and nothing
+about the player, gaps over `AWAY_SECONDS` dropped. A kind needs 5 commands to be priced there; a Next's kind (scene, let
+go, closes terms) is not in the log line, so those stay unmeasured. **The sample is two players, mostly days 1 and 2,
+where cases are smallest, so measured minutes understate later play: read the band on `hours_model` until measured play
+covers more than the first week.** `--reach` prints that limit once as `sim.measured_sample`. Each `sim.hours` line carries
+`hours_model` and `hours_measured` side by side, the second over the measured kinds only with `unpriced_kinds` the kinds
+the runs applied that it leaves out. `sim.hours_kind` splits both by season and kind (a serve or let-go at an ordinary
+customer's counter is `customer_<kind>`), with the mean commands beside each and `source=model`, or `source=measured`
+with `n`, `median` and `iqr`; an unmeasured kind's `hours_measured` is `unpriced`. A `total` row per season adds each
+column (`app/gotobeds_app/sim/story/pacing.py`).
 
 Each seeded run and each policy run in the sweep (beside its `sim.run` or `sim.pace` line) reads out night work against
 open nights over every window of days in `app/gotobeds_app/sim/story/night_windows.json`, one `sim.night_window` line a

@@ -10,7 +10,9 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
+from .story.measured import MEASURED
 from .story.nights import Nights
+from .story.pacing import Pacing
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
@@ -122,7 +124,12 @@ class Readout:
     assessor_level: int = 0
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
-    """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`)."""
+    """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`, the model)."""
+    measured_minutes: float = 0.0
+    """The same commands priced by what real play measured (`measured.py`): only kinds it covers, so partial while
+    `unmeasured` is not empty. Never blended with `minutes`."""
+    unmeasured: Counter[str] = field(default_factory=Counter[str])
+    """The commands applied whose kind real play has not measured, by kind: their time is in no `measured_minutes`."""
     closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the vignettes done front-room slots closed on, in the order said."""
     martinmas_post: int | None = None
@@ -154,6 +161,8 @@ class Readout:
     """Night work against open nights over each named window of days (`story/nights.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
+    pacing: Pacing = field(default_factory=Pacing)
+    """The minutes by season and kind of command, model and measured (`story/pacing.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -192,11 +201,16 @@ class Readout:
         self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
         self.minutes += MINUTES[kind]
+        real = MEASURED.get(kind)
+        self.measured_minutes += real.median if real else 0.0
+        if real is None:
+            self.unmeasured[kind] += 1
         self.diagnoses += isinstance(command, Serve)
         served = isinstance(command, Serve) and is_customer(world, command.visit)
         self.customers += served
         let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
         self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
+        self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, MINUTES[kind], real)
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
