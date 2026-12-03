@@ -11,7 +11,7 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_asked, check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_not_checked,
+from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.history import check_history, shown_entries
@@ -61,6 +61,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         for seed, (runs, shut) in zip(range(1, seeds + 1), pool.each(seeded, [(s, target) for s in range(1, seeds + 1)]), strict=True):
             for run in runs:
                 print_run(run, world)
+                print_nights(run)
                 print_repeats(run, plain_pools(library))
                 print_customers(run, customer_pools(library))
                 failures += run.failures
@@ -77,6 +78,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     paced, pace = pace_failures(library, jobs=jobs)
     for run in paced:
         print_pace(run)
+        print_nights(run)
     failures += [*pace, *step_failures(world, paced)]
     for named in check_names(library, jobs=jobs):
         print_named(named)

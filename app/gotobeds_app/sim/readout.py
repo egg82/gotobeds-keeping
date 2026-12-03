@@ -10,6 +10,7 @@ from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSl
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
+from .story.nights import Nights
 from .story.rounds import Rounds
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
@@ -148,6 +149,8 @@ class Readout:
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
     """(visit, case) for each case a visit carries that the run took on: its diagnosis case once served, or the ring,
     releasing, calling back or forgetting a reply owes once promised (`branches/reached.py`)."""
+    nights: Nights = field(default_factory=Nights)
+    """Night work against open nights over each named window of days (`story/nights.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -165,6 +168,7 @@ class Readout:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
                 self.rounds.slot(world, season, state.day, here)
+        self.nights.reach(state, world)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
@@ -181,6 +185,7 @@ class Readout:
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
+        self.nights.record(before, command)
         kind = beat_kind(command, before, after)
         self.minutes += MINUTES[kind]
         self.diagnoses += isinstance(command, Serve)

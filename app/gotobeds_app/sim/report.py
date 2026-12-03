@@ -148,6 +148,21 @@ def print_pace(run: Run) -> None:
               workings=counted(run), final_day=run.state.day)
 
 
+def _each(values: tuple[int | bool | None, ...]) -> str:
+    return ",".join("-" if v is None else str(int(v)) for v in values)
+
+
+def print_nights(run: Run) -> None:
+    """Each named window's night work against its open nights (`story/nights.py`): per night the jobs open and whether
+    the night is open (1 or 0, `-` never reached), the distinct jobs, those due inside it, and the open nights. A
+    readout, never a failure."""
+    for c in run.readout.nights.counts():
+        more = "-" if c.more_work is None else str(c.more_work).lower()
+        logs.info(LOG, "sim.night_window", seed=run.seed, player=run.player, window=c.window.id,
+                  days=f"{c.window.first}-{c.window.last}", work=_each(c.work), open=_each(c.open), jobs=c.jobs,
+                  due_inside=c.due, nights=c.nights, unreached=c.unreached, more_work_than_nights=more)
+
+
 def print_squeeze(runs: int, squeezed: int) -> None:
     """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for. Any
     is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
