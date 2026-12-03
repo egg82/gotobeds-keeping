@@ -14,9 +14,10 @@ LAST = RING_DUE_DAY + SLACK_DAYS - 1
 
 
 def test_a_ring_hangs_with_its_holders_and_holds_slack_for_the_stated_days() -> None:
-    s = hung_and_clear(world())
+    w = world()
+    s = hung_and_clear(w)
     [ring] = s.wall
-    assert ring == Hung("r", RING_DUE_DAY, HOLDERS) and holds_through(ring) == LAST and SLACK_DAYS >= 1
+    assert ring == Hung("r", RING_DUE_DAY, HOLDERS) and holds_through(w, ring) == LAST and SLACK_DAYS >= 1
 
 
 def test_a_slack_ring_still_hangs_through_its_last_day() -> None:

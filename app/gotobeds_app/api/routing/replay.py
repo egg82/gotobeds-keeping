@@ -14,6 +14,7 @@ from fastapi import Request, Response
 from ... import logs
 from ...db import failover, unit
 from ...saves.interface import Unavailable
+from ..errors import ErrorBody
 from .body_cap import CappedRoute
 
 log = logging.getLogger("gotobeds.db")
@@ -53,7 +54,11 @@ async def _attempt(handler: Handler, request: Request, may_replay: bool) -> Resp
 
 class ReplayRoute(CappedRoute):
     """The route class of every route that touches the database: the body is capped (body_cap.py) and read once, then
-    the handler runs under `once`."""
+    the handler runs under `once`. It documents the 503 a second failover answers."""
+
+    def __init__(self, path: str, endpoint: Callable[..., Any], **kwargs: Any) -> None:
+        kwargs["responses"] = {503: {"model": ErrorBody}, **(kwargs.get("responses") or {})}
+        super().__init__(path, endpoint, **kwargs)
 
     async def run(self, handler: Handler, request: Request) -> Response:
         return await once(handler, request)

@@ -21,6 +21,7 @@ from ..services import Services
 from . import accounts_routes, case_routes, errors, play_routes, saves_routes
 from .views import achievements, forgetting, page_events
 from .origin import OriginCheck
+from .routing.declared import strip_default_validation
 
 SERVER_PREFIXES = ("/api/",)
 SERVER_EXACT = ("/healthz", "/openapi.json")
@@ -75,6 +76,7 @@ def create_app(clock: Clock = system) -> FastAPI:
         return Health(status="ok", version=version)
 
     errors.install(app)
+    strip_default_validation(app)
     app.include_router(accounts_routes.router)
     app.include_router(saves_routes.router)
     app.include_router(play_routes.router)

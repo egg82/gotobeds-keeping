@@ -98,7 +98,7 @@ def listed(state: State, world: World) -> dict[Job, tuple[int | None, int]]:
                  for w in call_work(state, world)})
     jobs.update({("forgetting", w.visit): (None, w.due) for w in forget_work(state, world)})
     if not frozen(state):
-        jobs.update({("renew", f"{h.ring}@{h.due}"): (h.due, holds_through(h) or 0) for h in state.wall if h.due is not None})
+        jobs.update({("renew", f"{h.ring}@{h.due}"): (h.due, holds_through(world, h) or 0) for h in state.wall if h.due is not None})
     return jobs
 
 

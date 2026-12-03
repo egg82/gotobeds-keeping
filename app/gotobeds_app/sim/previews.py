@@ -23,12 +23,12 @@ def _lapsed(before: State, after: State) -> list[str]:
     return [beat for beat, result in after.results[len(before.results):] if result == "none"]
 
 
-def _rings_gave_way(before: State, after: State, shown: tuple[Due, ...], invariant: str) -> list[Violation]:
+def _rings_gave_way(before: State, after: State, world: World, shown: tuple[Due, ...], invariant: str) -> list[Violation]:
     """Exactly the rings `shown` to give way left the wall as lapsed, in order, and none still hangs past its last day."""
     want = [d.ref for d in shown if d.kind == "ring"]
     got = [ring for ring, how in after.released[len(before.released):] if how == "lapsed"]
     found = [] if got == want else [Violation(invariant, f"{len(want)} rings previewed to give way {want}, {got} did")]
-    if after.ending is None and any((last := holds_through(h)) is not None and last < after.day for h in after.wall):
+    if after.ending is None and any((last := holds_through(world, h)) is not None and last < after.day for h in after.wall):
         found.append(Violation(invariant, "a ring past its last day still hangs on the wall"))
     return found
 
@@ -42,7 +42,7 @@ def check_wait(before: State, after: State, preview: WaitPreview, world: World) 
         found.append(Violation(WAIT_PREVIEW, f"{len(due)} previewed to fall due {due}, lapsed {sorted(_lapsed(before, after))}"))
     if after.ending is None and any(o.due < after.day and not o.set_aside for o in after.ledger):
         found.append(Violation(WAIT_PREVIEW, "a commission past its day is still on the ledger"))
-    return found + _rings_gave_way(before, after, preview.due, WAIT_PREVIEW)
+    return found + _rings_gave_way(before, after, world, preview.due, WAIT_PREVIEW)
 
 
 def _settled(before: State, world: World, beat: str) -> str:
@@ -89,4 +89,4 @@ def check_end_slot(before: State, after: State, preview: EndSlotPreview, world: 
     want = tuple(replace(o, asking=False) for o in (*before.ledger, *opened) if o.visit not in gone)
     if after.ledger != want:
         found.append(Violation(END_SLOT_PREVIEW, "the ledger is not the previewed one"))
-    return found + _rings_gave_way(before, after, preview.lapses, END_SLOT_PREVIEW)
+    return found + _rings_gave_way(before, after, world, preview.lapses, END_SLOT_PREVIEW)

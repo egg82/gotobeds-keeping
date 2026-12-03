@@ -13,7 +13,7 @@ from gotobeds_app.engine import (
     SLOT_HOURS, ContentFormatError, Next, Open, Slot, State, World, standing, visit_from_data,
 )
 from gotobeds_app.services import shipped
-from gotobeds_app.sim.branches import floor
+from gotobeds_app.sim.branches import floor, floor_runs
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
 from gotobeds_app.sim.readout import Readout
@@ -125,6 +125,17 @@ def test_a_target_no_route_reaches_and_a_held_line_no_longer_checked_both_fail()
     assert checked.runs == 1
 
 
+def test_the_floor_over_several_jobs_finds_what_one_job_finds_and_still_fails_a_planted_case():
+    w = shipped().world()
+    route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
+    one = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
+    many = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False, jobs=2)
+    assert one.floors and many == one
+    unreached = missing(next(r for r in load_routes(w) if r.to == "honest_prices"), "wat_teaches_calling", "ask")
+    planted = check_floor(shipped(), (unreached,), {}, frozenset({"way:wat"}), day=WAT_WAY_DAY, checked=False, jobs=2)
+    assert [f.violation.detail for f in planted.failures] == ["way:wat reached by no route"]
+
+
 def _raw(visit: str) -> dict[str, Any]:
     return next(v for v in json.loads((DATA / "visits.json").read_text()) if v["id"] == visit)
 
@@ -156,25 +167,36 @@ def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_r
     route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
     clean = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     assert clean.squeezed == 0 and not any(f.violation.invariant == SQUEEZE_UNRULED for f in clean.failures)
-    real, squeezed = floor.play, _squeezed()
+    real, squeezed = floor_runs.play, _squeezed()
 
     def planted_play(*args: Any, **kwargs: Any) -> Run:
         return replace(real(*args, **kwargs), readout=squeezed)
 
-    monkeypatch.setattr(floor, "play", planted_play)
+    monkeypatch.setattr(floor_runs, "play", planted_play)
     planted = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     [squeeze] = [f.violation.detail for f in planted.failures if f.violation.invariant == SQUEEZE_UNRULED]
     assert planted.squeezed == planted.runs > 0 and squeeze.startswith(f"{planted.runs} of {planted.runs} floor runs")
     assert "A promised remedy is set aside, and collected" in squeeze
 
 
-def test_a_route_that_renews_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
+def test_a_route_that_works_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
     from gotobeds_app.sim.branches.routes import route_player
     from gotobeds_app.sim.run import play
     lib = shipped()
     late = next(r for r in load_routes(lib.world()) if r.late)
     on_time = replace(late, late=False)
-    renewals = [[d for d, kind in play(lib, 1, "late", 50, using=route_player(r), checked=False).state.workings
+    renewals = [[d for d, kind in play(lib, 1, "late", 246, using=route_player(r), checked=False).state.workings
                  if kind == "keeping" and d > 40] for r in (on_time, late)]
-    assert renewals == [[42, 44, 46], [45, 47, 49]]
+    assert renewals == [[42, 46, 240], [42, 46, 243]], "Mother Sedge's rings hold one night; Kit's holds four"
     assert missing(late, "wat_kit_renewal", "diagnosis").late
+
+
+def test_a_route_that_works_late_burns_a_forgetting_on_its_due_night_and_still_renews_a_ring_due_before_it():
+    from gotobeds_app.sim.branches.routes import route_player
+    from gotobeds_app.sim.run import play
+    lib = shipped()
+    late = next(r for r in load_routes(lib.world()) if r.late and ("lettice_forget", "lettice_forget_owed") in r.aims)
+    nights = [[(d, kind) for d, kind in play(lib, 1, "late", 53, using=route_player(r), checked=False).state.workings
+               if d > 40] for r in (replace(late, late=False), late)]
+    assert nights == [[(41, "forgetting"), (42, "keeping"), (46, "keeping")],
+                      [(42, "keeping"), (46, "keeping"), (51, "forgetting")]]

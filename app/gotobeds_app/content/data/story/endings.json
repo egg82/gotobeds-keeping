@@ -19,7 +19,7 @@
        {"patron": "abner"}
      ],
      "source": "bible"},
-    {"id": "into_the_marsh", "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
+    {"id": "into_the_marsh", "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_dawn_returned", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
   ],
   "source": "bible"
 }

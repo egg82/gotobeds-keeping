@@ -171,6 +171,9 @@ class State:
     """The villagers who have been at the counter, in order, each once: the one record of who is met
     (`standing/met.py`). Written wherever a beat of theirs reaches the counter and goes or is acted on (`counter/visits.py`,
     `meet`); a beat let go unreached leaves it alone."""
+    returned: tuple[int, str] | None = None
+    """(day, villager id) of the last return scene shown (`counter/visits.py`, `go`); None before. A `when` on `returned`
+    reads it: whether a return was shown this day."""
     introducing: bool = False
     """The "Introduce the shop" switch (`counter/introduce.py`), set by the save's `Name` and by `IntroduceShop`."""
     bar_introduced: bool = False
