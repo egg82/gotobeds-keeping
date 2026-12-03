@@ -1226,8 +1226,11 @@ the skip after the ending only the rule that it stops on a ring's slack window (
 skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
-grimoire entries learned on them (the shopkeeper's line on Ebba's list) and their `step`, exactly as the engine's
-`scene_step` writes it (Sent home's forgetting and labels). A scene's `step` is one of a closed list in code, and the
+grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
+their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). An ending's own
+scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
+its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
 whose beats all wait on another ending has nothing that comes, so its slots pass on their own and the skip shown runs
 on past it: one ending's days never stop another's skip. The page shows no commission and no shelf to put
