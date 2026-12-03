@@ -1,6 +1,6 @@
 {
- "save_id": 39,
- "commands": 214,
+ "save_id": 40,
+ "commands": 211,
  "day": 240,
  "month": 9,
  "day_of_month": 29,
@@ -54,7 +54,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "due": {
     "day": 240,
@@ -159,7 +159,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "trust": 2
   },

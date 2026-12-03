@@ -1,5 +1,5 @@
 {
- "save_id": 35,
+ "save_id": 36,
  "commands": 31,
  "day": 10,
  "month": 2,
@@ -60,7 +60,7 @@
    "villager": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "due": {
     "day": 13,
@@ -151,7 +151,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "due": {
     "day": 240,
@@ -277,7 +277,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "trust": 0
   },

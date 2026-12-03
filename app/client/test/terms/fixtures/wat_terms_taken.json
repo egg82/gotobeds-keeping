@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 35,
+  "save_id": 36,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -15,128 +15,36 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "ivy_stomach_bad",
+   "beat": "wilf_stomach_chill",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
     }
    ],
    "lines": [
     {
-     "id": "ivy_arrives",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Ivy Pask ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "slips in quietly",
-       "points_at": [],
-       "cue": "door"
-      },
-      {
-       "text": ", still in widow's black.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "ivy_greets",
+     "id": "wilf_stomach_chill_ask",
      "speaker": {
       "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
-     },
-     "mood": "sheepish",
-     "spans": [
-      {
-       "text": "I hope I'm not in your way. I sat up with my husband through all his illness last year, and I still never know what time of day it is.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "ivy_stomach_bad_ask",
-     "speaker": {
-      "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
+      "id": "wilf",
+      "name": "Wilf Saberton"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I was sick half the night. I expect I caught a chill, sleeping cold. Could you make me up ",
+       "text": "My belly's bad. Mum says it's from eating too fast and I'm to have ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "some warm ginger",
+       "text": "peppermint water",
        "points_at": [
         {
          "kind": "condition",
-         "id": "stomach_chill"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": "?",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "ivy_stomach_bad_signs",
-     "speaker": {
-      "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "It came on after supper",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "after_food"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ". I'd kept a bit of mutton too long, I think. And ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "I've been hot and cold ever since",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "feverish"
+         "id": "indigestion"
         }
        ],
        "cue": null
@@ -152,16 +60,60 @@
      "light": null
     },
     {
-     "id": "ivy_stomach_bad_news",
+     "id": "wilf_stomach_chill_signs",
      "speaker": {
       "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
+      "id": "wilf",
+      "name": "Wilf Saberton"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them.",
+       "text": "It hurts the same whether I've eaten or not",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "after_food"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ". And ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "I'm hot all over",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "feverish"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ". Mum felt my head.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "wilf_stomach_chill_news",
+     "speaker": {
+      "kind": "villager",
+      "id": "wilf",
+      "name": "Wilf Saberton"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Somebody let the geese out at the inn, and they went right up the street. I caught three of them.",
        "points_at": [],
        "cue": null
       }
@@ -171,7 +123,7 @@
      "light": null
     }
    ],
-   "case": "stomach_bad",
+   "case": "stomach_chill",
    "guided": false,
    "trade": null,
    "picks": null,
@@ -231,7 +183,7 @@
     "villager": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "due": {
      "day": 13,
@@ -346,7 +298,7 @@
     "asked_by": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "due": {
      "day": 240,
@@ -447,7 +399,7 @@
     "patron": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "trust": 0
    },
