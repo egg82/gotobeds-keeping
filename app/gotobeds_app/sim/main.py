@@ -19,6 +19,7 @@ from .story.pace import pace_failures, step_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
+from .branches.pool import Forked
 
 
 def target_day(library: Library) -> int:
@@ -38,9 +39,15 @@ def customer_pools(library: Library) -> dict[str, int]:
     return {} if pool is None else {s.id: len(pool.of(s.id)) for s in library.calendar.seasons}
 
 
+def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
+    """Seed `job[0]` played to day `job[1]` by each player, then by the player who never opens the back room."""
+    seed, target = job
+    return tuple(play(library, seed, player, target) for player in PLAYERS), check_shop(library, seed, target)
+
+
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette and customer repeats,
-    and with the player who never opens the back room (`branches/shop.py`), then the shop's introductions
+    and with the player who never opens the back room (`branches/shop.py`), a seed to a process of `jobs`, then the shop's introductions
     (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs, and every customer on a day asking for ones who ask wrong asking wrong (`branches/reached.py`), and every
     entry a meeting or a beat shown writes, written in one of the policies' runs (`story/history.py`); last, Cobb's stage
@@ -50,21 +57,20 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
-    for seed in range(1, seeds + 1):
-        for player in PLAYERS:
-            run = play(library, seed, player, target)
-            print_run(run, world)
-            print_repeats(run, plain_pools(library))
-            print_customers(run, customer_pools(library))
-            failures += run.failures
-        shut = check_shop(library, seed, target)
-        print_shop(seed, shut)
-        failures += shut
+    with Forked(library, jobs) as pool:
+        for seed, (runs, shut) in zip(range(1, seeds + 1), pool.each(seeded, [(s, target) for s in range(1, seeds + 1)]), strict=True):
+            for run in runs:
+                print_run(run, world)
+                print_repeats(run, plain_pools(library))
+                print_customers(run, customer_pools(library))
+                failures += run.failures
+            print_shop(seed, shut)
+            failures += shut
     introduced = check_introductions(library)
     print_introduced(introduced)
     failures += introduced
     steered: list[Run] = []
-    for branch in (*check_branches(library, jobs=jobs), *check_term_bands(library, world)):
+    for branch in (*check_branches(library, jobs=jobs), *check_term_bands(library, world, jobs=jobs)):
         print_branch(branch)
         failures += branch.failures
         steered.append(branch.run)
@@ -92,13 +98,13 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     return failures
 
 
-def reach(library: Library, seeds: int) -> list[Failure]:
+def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
     reach each ending (`policies/`), printed, never a failure; the failures are the invariants its runs broke."""
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
-    for measured in measure(library, seeds):
+    for measured in measure(library, seeds, jobs=jobs):
         print_reach(measured, world)
         failures += measured.failures
     return failures
@@ -132,11 +138,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--jobs", type=int, default=1,
-                        help="processes the branch runs are played across (the pull request's sim-sweep passes its runner's cores)")
+                        help="processes the seeded, branch and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     logs.setup()
     library = load_content()
-    failures = floor(library) if args.floor else reach(library, args.seeds) if args.reach else \
+    failures = floor(library) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
         endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))

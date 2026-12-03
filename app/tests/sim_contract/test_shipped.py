@@ -156,7 +156,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_names(lib, frozenset({"list_lettice_late"}), checked=False)  # the printing is under test, not the run's checks
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
-    def no_term_bands(lib: Library, world: World) -> list[Branch]:
+    def no_term_bands(lib: Library, world: World, *, jobs: int) -> list[Branch]:
         return []
 
     monkeypatch.setattr(sim_main, "check_term_bands", no_term_bands)
@@ -189,7 +189,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
 def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(
         capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch):
     """The runs themselves are the nightly job's; one hand-built run stands in to keep under the ceiling."""
-    def one_run(lib: Library, seeds: int) -> list[Measured]:
+    def one_run(lib: Library, seeds: int, *, jobs: int) -> list[Measured]:
         world = lib.world()
         ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
         reach = Reach()

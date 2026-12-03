@@ -8,7 +8,8 @@ from gotobeds_app.engine import World
 from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..players import PLAYERS, Player
-from ..run import Failure, play
+from ..branches.pool import Forked
+from ..run import Failure, Run, play
 from ..story.reach import Reach
 from .aims import policy_aims
 from .load import Policy, load_policies, variants
@@ -39,17 +40,24 @@ def ending_day(world: World) -> int:
     return (world.content.endings.day if world.content.endings is not None else 0) + 1
 
 
-def measure(library: Library, seeds: int, only: frozenset[str] | None = None) -> list[Measured]:
-    """Each policy, each variant of it, played with seeds 1..`seeds` to the morning after the ending day; `only` limits it
-    to those policies."""
-    world, found = library.world(), list[Measured]()
-    for policy in (p for p in load_policies() if only is None or p.name in only):
-        for aim in variants(world, policy):
-            name = policy.name if aim is None else f"{policy.name}:{aim}"
-            reach, failures = Reach(), list[Failure]()
-            for seed in range(1, seeds + 1):
-                run = play(library, seed, name, ending_day(world), using=policy_player(world, policy, aim, seed))
-                reach.add(run)
-                failures += run.failures
-            found.append(Measured(policy, aim, reach, tuple(failures)))
-    return found
+def _played(library: Library, job: tuple[int, str | None, int]) -> Run:
+    """The run of seed `job[2]` of the variant aiming at `job[1]` of the `job[0]`th policy: an index, since a worker
+    process reads the policies itself."""
+    i, aim, seed = job
+    world, policy = library.world(), load_policies()[i]
+    name = policy.name if aim is None else f"{policy.name}:{aim}"
+    return play(library, seed, name, ending_day(world), using=policy_player(world, policy, aim, seed))
+
+
+def measure(library: Library, seeds: int, only: frozenset[str] | None = None, jobs: int = 1) -> list[Measured]:
+    """Each policy, each variant of it, played with seeds 1..`seeds` to the morning after the ending day, across `jobs`
+    processes (`branches/pool.py`); `only` limits it to those policies."""
+    world, policies = library.world(), load_policies()
+    kept = [(i, aim) for i, p in enumerate(policies) if only is None or p.name in only for aim in variants(world, p)]
+    found = {key: (Reach(), list[Failure]()) for key in kept}
+    with Forked(library, jobs) as pool:
+        plays = [(i, aim, seed) for i, aim in kept for seed in range(1, seeds + 1)]
+        for (i, aim, _), run in zip(plays, pool.each(_played, plays), strict=True):
+            found[i, aim][0].add(run)
+            found[i, aim][1].extend(run.failures)
+    return [Measured(policies[i], aim, reach, tuple(failures)) for (i, aim), (reach, failures) in found.items()]
