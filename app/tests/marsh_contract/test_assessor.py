@@ -133,6 +133,21 @@ def test_a_visit_on_a_day_nobody_played_is_told_once_on_the_next_played_morning(
     assert _beats(late, again, 33) == ["pat_visit", "weighs", "notice", "seal"]
 
 
+@pytest.mark.xfail(strict=True, reason="#478: a lower stage is told on the morning a higher one is")
+def test_a_lower_stage_is_not_told_on_the_morning_a_higher_one_is() -> None:
+    state = on(17, STUCK_FOUR[:3])
+    gap = world(scenes=SCENES, days=_played(17, 26))
+    assert _beats(gap, state, 26) == ["pat_visit", "notice"], "weighs (18) and notice (25) both unplayed: only notice"
+
+
+@pytest.mark.xfail(strict=True, reason="#478: a lower stage is told on the morning a higher one is")
+def test_the_highest_stage_alone_is_told_whichever_order_the_visits_came_in() -> None:
+    state = on(33, STUCK_FOUR[:3])
+    w = world(scenes=SCENES, days=_played(17, 33))
+    assert {d: s for d, s in stages(state, w).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
+    assert _beats(w, state, 33) == ["pat_visit", "notice"], "weighs, notice, then weighs again: only notice"
+
+
 def test_wat_warns_only_of_a_visit_at_his_stage_or_higher() -> None:
     state = on(17, STUCK_FOUR[:3])
     w = world(scenes=SCENES, days=_played(17, 24), assessor=replace(LAW, warning_from=3))
