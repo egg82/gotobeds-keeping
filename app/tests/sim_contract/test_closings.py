@@ -1,12 +1,18 @@
 """The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
-the ones that said a vignette already said that season; and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
+the ones that said a vignette already said that season; the ordinary customers' (`Readout.customer_shares`), which
+prints each season's share of repeats beside `REPEAT_TARGET` and whether it is over, never failing (#429); and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
 repeat, and stays quiet on the shipped day one."""
+import logging
 from dataclasses import replace
+
+import pytest
 
 from gotobeds_app.engine import EndSlot, Idle, Make, Next, Serve, Slot, State, World, apply, closing, new_game
 from gotobeds_app.sim import play
 from gotobeds_app.sim.main import plain_pools
-from gotobeds_app.sim.readout import Readout
+from gotobeds_app.sim.readout import REPEAT_TARGET, Readout
+from gotobeds_app.sim.report import print_customers
+from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import Violation
 from tests.sim_contract.lib import day_one_world, library
@@ -46,6 +52,34 @@ def test_the_pools_printed_beside_it_count_the_season_s_own_and_the_all_year_vig
     pools = plain_pools(library())
     assert set(pools) == {s.id for s in library().calendar.seasons}
     assert pools["winter"] == sum(1 for v in idle.vignettes if not v.off and v.season in (None, "winter"))
+
+
+
+def _came(came: dict[str, list[str]]) -> Readout:
+    readout = Readout()
+    readout.came.update(came)
+    return readout
+
+
+def test_the_customers_share_is_the_season_s_repeats_over_those_who_came_and_at_the_target_is_not_over():
+    assert REPEAT_TARGET == 0.25
+    assert _came({"thaw": ["hob_a", "ivy_b", "hob_c", "hob_a"]}).customer_shares() == {"thaw": (4, 1, 0.25, False)}
+
+
+def test_a_season_past_the_customers_target_reads_over():
+    shares = _came({"green": ["hob_a", "hob_a", "ivy_b"], "harvest": ["hob_a", "ivy_b"]}).customer_shares()
+    assert shares["green"][1:] == (1, pytest.approx(1 / 3), True)
+    assert shares["harvest"][1:] == (0, 0.0, False)
+
+
+def test_the_customers_line_carries_the_share_the_target_and_whether_it_is_over(caplog: pytest.LogCaptureFixture):
+    run = Run(1, "p", 2, State(seed=1, day=1, slot=Slot.MORNING, hours_left=4, turn=0), (), (),
+              _came({"thaw": ["hob_a", "hob_a", "ivy_b"]}), 0)
+    with caplog.at_level(logging.INFO, logger="gotobeds.sim"):
+        print_customers(run, {"thaw": 33})
+    fields = [getattr(r, "fields") for r in caplog.records if r.getMessage() == "sim.customers"]
+    assert fields == [{"seed": 1, "player": "p", "season": "thaw", "came": 3, "repeats": 1, "repeat_rate": 0.33,
+                       "target": 0.25, "over": True, "pool": 33}]
 
 
 LABEL, BACK = "sleep_tea_label", "bryony_back_for_tea"

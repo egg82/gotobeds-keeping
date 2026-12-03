@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "ivy_hands_festered",
+  "beat": "hob_ache_rheumatism",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "ivy",
-    "name": "Ivy Pask",
-    "portrait": "ivy"
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
    }
   ],
   "lines": [
    {
-    "id": "ivy_hands_festered_ask",
+    "id": "hob_ache_rheumatism_ask",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "worried",
     "spans": [
      {
-      "text": "I cut my thumb on the bread knife. I thought ",
+      "text": "I think I've ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "some comfrey ointment",
+      "text": "sprained my knee",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chilblains"
+        "id": "sprain"
        }
       ],
       "cue": null
      },
      {
-      "text": " would heal it.",
+      "text": " getting the cows in. Could you make me up a cold compress for it?",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "ivy_hands_festered_signs",
+    "id": "hob_ache_rheumatism_signs",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "The cut has split open again",
+      "text": "It's swollen up round the joint",
       "points_at": [
        {
         "kind": "feature",
-        "id": "split"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": ", and ",
+      "text": ", mind, and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it's gone hot and red",
+      "text": "it's always worse in wet weather",
       "points_at": [
        {
         "kind": "feature",
-        "id": "hot"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": " all round it.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "ivy_hands_festered_news",
+    "id": "hob_ache_rheumatism_news",
     "speaker": {
      "kind": "villager",
-     "id": "ivy",
-     "name": "Ivy Pask"
+     "id": "hob",
+     "name": "Hob Dunnage"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Amos Rook, the sexton, asked me to help with the church flowers on Sunday. I said I would, if my hand is better.",
+      "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
       "points_at": [],
       "cue": null
      }
@@ -126,22 +126,24 @@
     "light": null
    }
   ],
-  "case": "hands_festered",
+  "case": "ache_rheumatism",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
     },
-    "trades": "She pays in eggs from her hens.",
+    "trades": "He pays for his chest syrup in butter from his dairy.",
     "history": [
-     "She lost her husband last year, at the end of a long illness."
+     "He keeps the dairy, and his paddock runs beside Wat Fenner's."
     ],
-    "ebba": []
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
    }
   ],
   "guides_make": null,

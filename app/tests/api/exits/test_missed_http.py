@@ -1,10 +1,16 @@
 """A wrong serve of an ordinary customer leaves with the regular's `missed` exit, a right one with the served exit
 (docs/decisions.md, "The front room's ordinary customers"). The reply's `meets` field picks it, over the real API."""
+from functools import cache
+from itertools import count
 from typing import Any
 
 import pytest
+from fastapi import FastAPI
+from sqlalchemy import update
 
 from gotobeds_app import engine
+from gotobeds_app.db.engine import Database
+from gotobeds_app.db.tables import saves
 from gotobeds_app.minigames.diagnosis import Answer, winners
 from gotobeds_app.services import shipped
 from tests.api.seeded import seed
@@ -17,8 +23,25 @@ FIRST = (engine.Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), eng
 """Day one's guided First done, so the morning's customer is at the counter."""
 
 
+@cache
+def asking_wrong() -> int:
+    """A seed whose day-one customer asks for the wrong remedy, so a reply meets only the request: about a third of the
+    pool asks for the right one, and a save's own seed is random."""
+    def customer(seed: int) -> engine.Visit:
+        state = engine.new_game(seed, WORLD)
+        for command in FIRST:
+            state = engine.apply(state, command, WORLD)
+        return WORLD.content.visit_by_id[engine.counter(state, WORLD) or ""]
+    return next(s for s in count(1) if any(r.meets == "request" for r in customer(s).on_outcome.values()))
+
+
 def at_customer(make_client: Maker) -> tuple[Save, engine.Visit]:
     save = Save(make_client)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    database: Database = app.state.database
+    with database.engine.begin() as conn:
+        conn.execute(update(saves).where(saves.c.id == save.id).values(seed=asking_wrong()))
     queue = list(FIRST)
     state = seed(save, lambda s: queue.pop(0) if queue else None)
     return save, WORLD.content.visit_by_id[engine.counter(state, WORLD) or ""]

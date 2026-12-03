@@ -79,6 +79,10 @@ RUN_HOURS = (10.0, 14.0)
 """The hours a run to a first ending is expected to take (docs/decisions.md): printed beside each policy's estimate,
 never a target or a failure."""
 
+REPEAT_TARGET = 0.25
+"""The most of a season's ordinary customers that should bring a villager-and-problem pair already seen that season
+(docs/decisions.md, "The front room's ordinary customers"): printed beside each season's repeats, never a failure."""
+
 MARTINMAS = "martinmas"
 """The feast the first year's story runs to; where Ebba stands then is read out to tune her pace."""
 
@@ -129,6 +133,8 @@ class Readout:
     """Of `minutes`, those spent on ordinary customers: each one served or let go (`MINUTES`)."""
     came: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the ordinary customers each slot reached brought, in the order they came (`engine/counter/customers.py`)."""
+    came_on: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
+    """The same customers by the day they came."""
     slots: set[tuple[int, str]] = field(default_factory=set[tuple[int, str]])
     """The slots reached, so each one's customers are counted once."""
     taken: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
@@ -143,6 +149,7 @@ class Readout:
             here = [b for b in slot_beats(state, world, state.day, state.slot) if is_customer(world, b)]
             if here:
                 self.came.setdefault(world.calendar.facts(state.day).season or "-", []).extend(here)
+                self.came_on.setdefault(state.day, []).extend(here)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)
@@ -190,6 +197,11 @@ class Readout:
     def customer_repeats(self) -> dict[str, tuple[int, int]]:
         """Per season, (ordinary customers who came, those who brought a villager-and-problem pair already seen that season)."""
         return {season: (len(came), len(came) - len(set(came))) for season, came in sorted(self.came.items())}
+
+    def customer_shares(self) -> dict[str, tuple[int, int, float, bool]]:
+        """Per season, (came, repeats, the repeats' share of those who came, whether that share is over `REPEAT_TARGET`)."""
+        return {season: (came, repeats, repeats / came, repeats / came > REPEAT_TARGET)
+                for season, (came, repeats) in self.customer_repeats().items()}
 
     def total(self) -> Counter[str]:
         out: Counter[str] = Counter()
