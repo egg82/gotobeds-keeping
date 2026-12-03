@@ -23,7 +23,7 @@ slot). A save named before introductions counts every step with `greys` as done 
 `unchanged` when the switch already reads `on`. The record is kept while the switch is off.
 
 A thing the save has already used counts as introduced, in every save: as a command applies, `used` records each step
-whose `points_at` that command used (`_uses`), not shown. It changes nothing a command does."""
+whose `points_at` that command used (`_uses`), not shown, until an ending is fixed. It changes nothing a command does."""
 
 from dataclasses import replace
 
@@ -170,8 +170,9 @@ def _uses(before: State, world: World, command: Command) -> set[str]:
 
 
 def used(before: State, after: State, command: Command, world: World) -> State:
-    """`after` with each step `command` used recorded as done (`_uses`), dated by `before`; unchanged when none."""
-    targets = _uses(before, world, command)
+    """`after` with each step `command` used recorded as done (`_uses`), dated by `before`; unchanged when none, and once an
+    ending is fixed, when the save changes only by its time and the ending's own scenes."""
+    targets = set[str]() if frozen(before) else _uses(before, world, command)
     new = tuple((s.id, before.day, before.slot, False) for s in world.content.introductions
                 if s.points_at in targets and not done(after, s))
     return replace(after, introduced=(*after.introduced, *new)) if new else after

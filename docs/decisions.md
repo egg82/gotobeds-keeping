@@ -294,6 +294,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
   regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
   none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
+- **A round of villagers within each season.** Within a season, no villager comes twice while another with visits left
+  who could have come that slot hasn't come once (design session ruling on #475, which the independent villager draw
+  broke: one winter gave Ivy three visits before Nan her only one). A season deals its villagers in seeded, shuffled
+  rounds from the stream the draw already uses, and a slot takes, of those who can come, the one with the fewest turns,
+  earliest in that round's shuffle. A villager a filter passes over (day one's asked-wrong filter, a villager the day's own
+  beats bring, or one already in the slot) keeps their turns, comes first once they can, and never holds the slot; a spent
+  bag drops them. The simulator prints beside `sim.customers_season` the spread (largest count less smallest among the
+  villagers with visits left, `spread`, and `spread_clear` without those the days away explain) and refuses any run that
+  draws a villager twice while another available one with visits left has not come (`customer_round`,
+  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view are
+  unchanged (`tests/playtest_contract`).
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
@@ -1240,7 +1251,7 @@ on the ledger passes on its own. The simulator fails any command, once an ending
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
 their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
-their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). An ending's own
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
 scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
 its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
