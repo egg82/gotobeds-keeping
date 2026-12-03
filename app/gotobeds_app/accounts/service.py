@@ -46,7 +46,7 @@ class PgAccounts:
             now = self._clock()
             if client is not None:
                 limits.take(conn, limits.NEW_ACCOUNT, limits.client_key(self._rate_key, client), now)
-            pruned = rows.prune_unused(conn, now - timedelta(seconds=PRUNE_AFTER_S), PRUNE_BATCH)
+            pruned = rows.prune_unused(conn, now - timedelta(seconds=PRUNE_AFTER_S), now, PRUNE_BATCH)
             account_id = rows.create_account(conn, now)
             rows.insert_session(conn, account_id, token_hash(token), now)
         logs.info(log, "account.created", account=account_id, pruned=pruned)

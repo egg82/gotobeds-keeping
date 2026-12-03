@@ -25,8 +25,8 @@ nothing and changes nothing.
   save (the number against measured play: docs/engineering.md, "Replay cost").
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
-and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no transfer code that expired within the last
-PRUNE_AFTER_S (a session made, or a code expiring, exactly PRUNE_AFTER_S ago still keeps it). Every `create` deletes
+and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no live transfer code (a session
+made exactly PRUNE_AFTER_S ago still keeps it; a code expiring exactly now does not). Every `create` deletes
 unused accounts, with their sessions and codes, in the transaction that makes the new one: at most PRUNE_BATCH of
 them, lowest id first, the rest on later calls. A refused `create` deletes nothing. An account that holds a save or
 an achievement is never deleted, and nothing else deletes an account for being unused."""
