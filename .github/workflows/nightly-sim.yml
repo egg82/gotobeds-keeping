@@ -114,8 +114,9 @@ jobs:
   report:
     # A red nightly is a defect like any other, and nobody watches the Actions tab: it opens an issue labelled
     # nightly-red, or comments on the one already open, with the run and its violation lines.
+    # A job that runs past its timeout ends cancelled, not failed, and failure() alone skips the report then.
     needs: [simulate, floor, reach, endings, capture]
-    if: failure()
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
