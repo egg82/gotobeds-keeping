@@ -1,5 +1,4 @@
 from dataclasses import replace
-from functools import partial
 
 import pytest
 
@@ -10,7 +9,7 @@ from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.branches import Branch, Named, check_names, names
+from gotobeds_app.sim.branches import Branch, Named, check_names
 from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
 from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim import Failure, Readout, Run
@@ -151,9 +150,8 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return check_branches(lib, frozenset({"bryony_slept"}), jobs=jobs)
 
     monkeypatch.setattr(sim_main, "check_branches", one_branch)
-    def one_name(lib: Library) -> tuple[Named, ...]:
-        monkeypatch.setattr(names, "play", partial(play, checked=False))  # the printing is under test, not the run's checks
-        return check_names(lib, frozenset({"list_lettice_late"}))
+    def one_name(lib: Library, *, jobs: int) -> tuple[Named, ...]:
+        return check_names(lib, frozenset({"list_lettice_late"}), checked=False)  # the printing is under test, not the run's checks
 
     monkeypatch.setattr(sim_main, "check_names", one_name)
     def no_term_bands(lib: Library, world: World) -> list[Branch]:
@@ -169,7 +167,7 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return Climbed((), ())
 
     monkeypatch.setattr(sim_main, "check_assessor", no_climb)
-    def no_pace(lib: Library) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:  # its own tests: test_policies.py
+    def no_pace(lib: Library, *, jobs: int) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:  # its own tests: test_policies.py
         return (), ()
 
     monkeypatch.setattr(sim_main, "pace_failures", no_pace)
