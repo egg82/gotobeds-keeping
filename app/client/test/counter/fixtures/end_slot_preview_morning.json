@@ -43,14 +43,14 @@
    "takes": []
   },
   {
-   "beat": "hob_hands_chapped",
+   "beat": "ivy_hands_festered",
    "kind": "diagnosis",
    "effect": "leaves",
    "who": [
     {
-     "id": "hob",
-     "name": "Hob Dunnage",
-     "portrait": "hob"
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
     }
    ],
    "due": null,

@@ -84,7 +84,8 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
 
 /** The notes on the wall, lit while the step about them is the one now. */
 function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
-  const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0);
+  const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0, counter?.slot ?? null,
+    counter?.recipes.map((r) => r.id) ?? []);
   if (stepAt(counter?.introductions ?? null, WALL) !== null) notes.classList.add('target');
   return notes;
 }
@@ -117,7 +118,8 @@ function stove(doc: Document): HTMLElement {
   return coals;
 }
 
-/** The mortar opens its sheet while something can be made, or to say the recipe book is away; otherwise it is inert. Making's guided
+/** The mortar opens its sheet while something can be made or only the hours refuse it (its card says so), or to say
+ * the recipe book is away; otherwise it is inert. Making's guided
  * First lights it as the one control that acts. */
 function mortar(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'mortar', 'icon grade', 'var(--su)')];

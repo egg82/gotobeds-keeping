@@ -136,7 +136,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      no ingredient, an `on_outcome.<k>.credits` naming no villager (or `not_patron` there for one who is not a patron),
      a `picks[j].lines[m]` naming no
      line, or a `when.beat` naming no visit or scene; a
-     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `wants.recipe` (no recipe), `wants.event` (no calendar event), `wants.line`, `wants.come`, `wants.now`, `wants.later` or `wants.let_go` (no line) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
+     scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `wants.recipe` (no recipe), `wants.event` (no calendar event), `wants.line`, `wants.come`, `wants.now`, `wants.later`, `wants.short` or `wants.let_go` (no line) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
      (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
      line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).

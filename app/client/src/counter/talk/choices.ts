@@ -9,9 +9,9 @@ import { sheet } from '../../grimoire/draw';
 import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { hoursFigure, takesFigure, type SlotFacts } from '../facts';
+import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
-import { figureEl, plural } from '../figure';
+import { costEls, figureEl } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -108,8 +108,7 @@ function stoodDownLook(doc: Document, o: Offer, visit: CounterView): HTMLButtonE
   const button = actionButton(doc, o.action, o.fill, 'obj choice primary greyed', toLetGo);
   button.dataset['stoodDown'] = '';
   button.setAttribute('aria-disabled', 'true');
-  const why = visit.serve_refused === 'slot_closed' ? 'the slot is closed' : 'more than are left';
-  button.setAttribute('aria-label', `${o.label}: takes ${plural(visit.serve_hours, 'hour')}, ${why}`);
+  button.setAttribute('aria-label', refusedName(o.label, visit.serve_hours, visit.serve_refused ?? 'not_enough_hours'));
   return button;
 }
 
@@ -183,11 +182,15 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** A diagnosis whose serve takes hours: what it takes ("1 h"), and, when the slot has fewer, what is left ("0 h left"). */
+/** A diagnosis whose serve takes hours: whose serve it is and what it takes ("Serving Ivy · Takes 1 h", the name from
+ * the visit's `who`), and, when the slot has fewer, what is left ("0 h left"). Its accessible name is whose it is. */
 function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
-  const card = el(doc, 'div', 'case-slot trade-card cost-card', figureEl(doc, takesFigure(visit.serve_hours), 'cost'));
-  const left = visit.serve_refused === null || slot === null ? null : hoursFigure(slot);
-  if (left !== null) card.append(figureEl(doc, left, 'cost short'));
+  const whose = `Serving ${firstName(visit)}`;
+  const [takes, ...left] = costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot));
+  const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', whose), ' · ', ...(takes === undefined ? [] : [takes]));
+  const card = el(doc, 'div', 'case-slot trade-card cost-card', row, ...left);
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-label', whose);
   return card;
 }
 

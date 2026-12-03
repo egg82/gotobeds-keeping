@@ -18,42 +18,42 @@
  "slot_closed": false,
  "hours_left": 0,
  "counter": {
-  "beat": "amos_hands_chapped",
+  "beat": "nan_cough_chesty",
   "kind": "diagnosis",
   "who": [
    {
-    "id": "amos",
-    "name": "Amos Rook",
-    "portrait": "amos"
+    "id": "nan",
+    "name": "Nan Teale",
+    "portrait": "nan"
    }
   ],
   "lines": [
    {
-    "id": "amos_hands_chapped_ask",
+    "id": "nan_cough_chesty_ask",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "nan",
+     "name": "Nan Teale"
     },
-    "mood": "worried",
+    "mood": "cross",
     "spans": [
      {
-      "text": "The spade has split my hands. I thought ",
+      "text": "I'll have ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "comfrey ointment",
+      "text": "coltsfoot",
       "points_at": [
        {
         "kind": "condition",
-        "id": "chilblains"
+        "id": "dry_cough"
        }
       ],
       "cue": null
      },
      {
-      "text": " would do.",
+      "text": " for my chest, the way Ebba used to give it me.",
       "points_at": [],
       "cue": null
      }
@@ -63,41 +63,41 @@
     "light": null
    },
    {
-    "id": "amos_hands_chapped_signs",
+    "id": "nan_cough_chesty_signs",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "nan",
+     "name": "Nan Teale"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "The skin's split across both palms",
+      "text": "It rattles",
       "points_at": [
        {
         "kind": "feature",
-        "id": "split"
+        "id": "rattles"
        }
       ],
       "cue": null
      },
      {
-      "text": ", but ",
+      "text": ". I can hear it myself. And ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "it isn't hot or red",
+      "text": "there's no fever",
       "points_at": [
        {
         "kind": "feature",
-        "id": "hot"
+        "id": "feverish"
        }
       ],
       "cue": null
      },
      {
-      "text": ". It's only sore.",
+      "text": ", before you ask. I'm not in my bed, am I?",
       "points_at": [],
       "cue": null
      }
@@ -107,16 +107,16 @@
     "light": null
    },
    {
-    "id": "amos_hands_chapped_news",
+    "id": "nan_cough_chesty_news",
     "speaker": {
      "kind": "villager",
-     "id": "amos",
-     "name": "Amos Rook"
+     "id": "nan",
+     "name": "Nan Teale"
     },
     "mood": "neutral",
     "spans": [
      {
-      "text": "Someone has been cutting reed along the churchyard ditch without asking. I'll find out who.",
+      "text": "Our Bryony has been out on the marsh since before it was light. I don't hold with it.",
       "points_at": [],
       "cue": null
      }
@@ -126,23 +126,23 @@
     "light": null
    }
   ],
-  "case": "hands_chapped",
+  "case": "cough_chesty",
   "guided": false,
   "trade": null,
   "picks": null,
   "pages": [
    {
     "villager": {
-     "id": "amos",
-     "name": "Amos Rook",
-     "portrait": "amos"
+     "id": "nan",
+     "name": "Nan Teale",
+     "portrait": "nan"
     },
-    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
     "history": [
-     "He is the sexton. Every Saturday he reads the water level off the post at the landing and chalks the number on the church door, across the street from the shop."
+     "She is Bryony's gran, and she is eighty-four."
     ],
     "ebba": [
-     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+     "Nan Teale, chest linctus. She will tell you how to make it. Let her."
     ]
    }
   ],

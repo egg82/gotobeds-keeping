@@ -56,13 +56,16 @@ export class FakeElement {
   get text(): string { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
 
   private matches(sel: string): boolean {
-    const key = /^\[data-key="(.*)"\]$/.exec(sel);
-    if (key !== null) return this.dataset['key'] === key[1];
+    const data = /^\[data-([a-z]+)="(.*)"\]$/.exec(sel);
+    if (data !== null) return this.dataset[data[1] ?? ''] === data[2];
     const [tag = '', ...classes] = sel.split('.');
     return (tag === '' || tag === this.tag) && classes.every((c) => this.classes().includes(c));
   }
   all(): FakeElement[] {
     return this.kids.flatMap((k) => (typeof k === 'string' ? [] : [k, ...k.all()]));
+  }
+  closest<T = HTMLElement>(sel: string): T | null {
+    return (this.matches(sel) ? this : this.parent?.closest<T>(sel) ?? null) as T | null;
   }
   querySelector<T = HTMLElement>(sel: string): T | null {
     return (this.all().find((e) => e.matches(sel)) ?? null) as T | null;

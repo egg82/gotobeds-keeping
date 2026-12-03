@@ -13,7 +13,7 @@ from gotobeds_app.engine.passing.empty import holding, passes
 from tests.visits_contract import build as b
 from tests.visits_contract import stocked as s
 
-LINES = {"line": "l_want", "come": "l_come", "now": "l_now", "later": "l_later", "let_go": "l_let_go", "decline": "Leave them"}
+LINES = {"line": "l_want", "come": "l_come", "now": "l_now", "later": "l_later", "short": "l_short", "let_go": "l_let_go", "decline": "Leave them"}
 WANT = {"recipe": "pickle", "event": "thu", **LINES}
 
 

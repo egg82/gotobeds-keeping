@@ -3,10 +3,12 @@
 // have a remedy from the shelf set aside for it in one tap, and one it marks `declinable` turned down: neither costs
 // hours, so nothing asks first. Once one is set aside the note says whom it was made for and when they call back for it:
 // there is nothing to hand over, since their return takes it. Below them, each want the shop has: its own line, then the
-// arrival it waits on or, once that has come, the API's line on when it can be made; it can be turned down the same way.
+// arrival it waits on or, once that has come, the API's line on when it can be made, and, while the mortar offers its
+// make, what it takes (with the hours left when the API says they refuse it); it can be turned down the same way.
 import type { LedgerView, TermView, WantView } from '../../api';
 import { el } from '../dom';
-import { dayFactsOf, dayText } from '../facts';
+import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
+import { priceEl } from '../figure';
 import type { Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
@@ -91,21 +93,26 @@ export function wantUnder(want: WantView, today: number): string | null {
   return `${want.event_name} comes ${want.arrives.day === today ? 'today' : `on ${dayFactsOf(want.arrives).weekday}`}.`;
 }
 
-/** A want: the shop's own line, what `wantUnder` says, and turning it down. It is never owed, so it has no due day. */
-function drawWant(doc: Document, want: WantView, send: Send, today: number): HTMLElement {
+/** A want: the shop's own line, what `wantUnder` says, what its make takes while the mortar offers it (`offered`, the
+ * recipe ids the API lists: those it accepts and those only the hours refuse) with the hours left when they refuse it,
+ * and turning it down. It is never owed, so it has no due day. */
+function drawWant(doc: Document, want: WantView, send: Send, today: number, slot: SlotFacts | null, offered: string[]): HTMLElement {
   const li = decision(el(doc, 'li', 'note want', el(doc, 'b', 'who', want.line.spans.map((s) => s.text).join(''))));
   li.dataset['visit'] = want.scene;
   const under = wantUnder(want, today);
   if (under !== null) li.append(el(doc, 'span', 'due', under));
+  if (offered.includes(want.recipe)) li.append(priceEl(doc, costFigures(want.make_hours, want.make_refused, slot), 'cost'));
   li.append(actionButton(doc, 'note_decline', { name: want.decline, visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
   return li;
 }
 
-/** `today`: the day number the wall is read on. */
-export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0): HTMLElement {
+/** `today`: the day number the wall is read on; `slot`, the slot now, for the hours left beside a want's make; `offered`,
+ * the recipes the mortar lists now. */
+export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0,
+  slot: SlotFacts | null = null, offered: string[] = []): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
   for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), send));
-  for (const want of wants) wall.append(drawWant(doc, want, send, today));
+  for (const want of wants) wall.append(drawWant(doc, want, send, today, slot, offered));
   return wall;
 }

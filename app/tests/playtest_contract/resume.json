@@ -1,0 +1,684 @@
+{
+ "customers": [
+  {
+   "book": {
+    "ebba": [
+     "Bryony, for the bramble cuts on her hands. She won't ask, so put it in her basket."
+    ],
+    "history": [
+     "She is seventeen and lives with her gran, Nan Teale.",
+     "She is to marry Tom Reeder at Lady Day."
+    ],
+    "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
+    "villager": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   },
+   "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "bryony_yawn",
+     "kind": "fact",
+     "record": null,
+     "text": "She came in about Gran and yawned halfway through asking. It was Bryony who wasn't sleeping.",
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "written": {
+      "closed": [],
+      "day": 1,
+      "day_of_month": 2,
+      "events": [],
+      "feast": {
+       "hour": null,
+       "id": "candlemas",
+       "name": "Candlemas"
+      },
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [],
+      "weather": "fog",
+      "weekday": "monday"
+     }
+    },
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "case_bryony_gran_tired",
+     "kind": "fact",
+     "record": {
+      "lines": [
+       "Found: Bryony's not sleeping",
+       "Gave her sleep tea, for herself.",
+       "She paid me in sundew and asked me not to tell Gran.",
+       "Not what was asked. What was wrong."
+      ]
+     },
+     "text": "Bryony wanted something for Gran, who was getting tired, she said. She yawned halfway through saying it.",
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "written": {
+      "closed": [],
+      "day": 1,
+      "day_of_month": 2,
+      "events": [],
+      "feast": {
+       "hour": null,
+       "id": "candlemas",
+       "name": "Candlemas"
+      },
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [],
+      "weather": "fog",
+      "weekday": "monday"
+     }
+    }
+   ],
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  },
+  {
+   "book": {
+    "ebba": [],
+    "history": [
+     "The shop was hers until the morning she left, three years ago."
+    ],
+    "trades": "She kept this shop and traded with the whole village.",
+    "villager": {
+     "id": "ebba",
+     "name": "Ebba",
+     "portrait": null
+    }
+   },
+   "entries": [],
+   "villager": {
+    "id": "ebba",
+    "name": "Ebba",
+    "portrait": null
+   }
+  },
+  {
+   "book": {
+    "ebba": [
+     "Josiah, for his back when the salt sacks have straind it. Warm it in your hands before you rub it in."
+    ],
+    "history": [
+     "Coldhythe is the next town upriver, and everything Mardle sends away goes out on his cart.",
+     "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe goes to her for the old work, the way Mardle came here to Ebba."
+    ],
+    "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
+    "villager": {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "portrait": "josiah"
+    }
+   },
+   "entries": [
+    {
+     "closed_by": null,
+     "hand": "mine",
+     "id": "josiah_sedge",
+     "kind": "fact",
+     "record": null,
+     "text": "Mother Sedge has shut her door on Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "written": {
+      "closed": [],
+      "day": 2,
+      "day_of_month": 3,
+      "events": [
+       {
+        "hour": null,
+        "id": "carter",
+        "name": "The carter"
+       }
+      ],
+      "feast": null,
+      "month": 2,
+      "moon": "waning_gibbous",
+      "season": "winter",
+      "village_names": [
+       "Carter"
+      ],
+      "weather": "fog",
+      "weekday": "tuesday"
+     }
+    }
+   ],
+   "villager": {
+    "id": "josiah",
+    "name": "Josiah Thurlow",
+    "portrait": "josiah"
+   }
+  },
+  {
+   "book": {
+    "ebba": [
+     "Wilf, for his hands. Look at the cuts yourself, he'll say they've heeled."
+    ],
+    "history": [
+     "He is twelve, and he will bet you on anything.",
+     "He sets his eel trap in the dyke behind the cottage of Abner Thew, the old thatcher."
+    ],
+    "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
+    "villager": {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    }
+   },
+   "entries": [],
+   "villager": {
+    "id": "wilf",
+    "name": "Wilf Saberton",
+    "portrait": "wilf"
+   }
+  }
+ ],
+ "notes": {
+  "blank_list": {
+   "lines": [
+    {
+     "name": null,
+     "written": null,
+     "yours": false
+    },
+    {
+     "name": null,
+     "written": null,
+     "yours": false
+    },
+    {
+     "name": null,
+     "written": null,
+     "yours": false
+    },
+    {
+     "name": null,
+     "written": null,
+     "yours": false
+    },
+    {
+     "name": null,
+     "written": null,
+     "yours": true
+    }
+   ],
+   "pinned": false
+  },
+  "ways": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "pieces": [
+     {
+      "finishes": false,
+      "hand": "ebba",
+      "id": "bryony_way_never",
+      "text": "Bryony. She has never asked the marsh for so much as a fine day, and that matters.",
+      "written": null
+     },
+     {
+      "finishes": false,
+      "hand": "mine",
+      "id": "bryony_way_post",
+      "text": null,
+      "written": null
+     },
+     {
+      "finishes": false,
+      "hand": "mine",
+      "id": "bryony_way_sundew",
+      "text": "She paid for her sleep tea with a sprig of sundew. Ebba never told anyone where it grows, but Bryony went picking with her as a girl.",
+      "written": {
+       "closed": [],
+       "day": 1,
+       "day_of_month": 2,
+       "events": [],
+       "feast": {
+        "hour": null,
+        "id": "candlemas",
+        "name": "Candlemas"
+       },
+       "month": 2,
+       "moon": "waning_gibbous",
+       "season": "winter",
+       "village_names": [],
+       "weather": "fog",
+       "weekday": "monday"
+      }
+     },
+     {
+      "finishes": false,
+      "hand": "mine",
+      "id": "bryony_way_lady_day",
+      "text": null,
+      "written": null
+     },
+     {
+      "finishes": false,
+      "hand": "mine",
+      "id": "bryony_way_untied",
+      "text": null,
+      "written": null
+     },
+     {
+      "finishes": true,
+      "hand": "mine",
+      "id": "bryony_way_offer",
+      "text": null,
+      "written": null
+     }
+    ],
+    "reach": {
+     "by": null,
+     "slot": null,
+     "status": "open",
+     "who": null
+    },
+    "total": 5,
+    "written": 1
+   }
+  ]
+ },
+ "state": {
+  "assessor": {
+   "book_back": null,
+   "count": null,
+   "last_visit": null,
+   "level": 0,
+   "next_visit": {
+    "if_moving": null,
+    "if_stuck": null,
+    "known": true,
+    "on": {
+     "closed": [],
+     "day": 4,
+     "day_of_month": 5,
+     "events": [
+      {
+       "hour": 10,
+       "id": "cobb",
+       "name": "Cobb"
+      }
+     ],
+     "feast": null,
+     "month": 2,
+     "moon": "waning_gibbous",
+     "season": "winter",
+     "village_names": [
+      "Cobb"
+     ],
+     "weather": "fog",
+     "weekday": "thursday"
+    },
+    "stage": null
+   },
+   "sealed": null,
+   "signs": [],
+   "stage": null,
+   "stages": [
+    {
+     "book_away_days": 0,
+     "id": "weighs",
+     "label": "weighs your stock",
+     "level": 1,
+     "name": "weighs your rare stock against the ledger",
+     "seal_nights": 0
+    },
+    {
+     "book_away_days": 14,
+     "id": "notice",
+     "label": "notice; book taken",
+     "level": 2,
+     "name": "serves a notice and takes Ebba's recipe book to the county",
+     "seal_nights": 0
+    },
+    {
+     "book_away_days": 0,
+     "id": "seal",
+     "label": "back room sealed",
+     "level": 3,
+     "name": "seals the back room",
+     "seal_nights": 5
+    }
+   ],
+   "warning": []
+  },
+  "call_work": [],
+  "chalk": {
+   "readings": [
+    {
+     "inches": 52,
+     "stuck": false
+    },
+    {
+     "inches": 54,
+     "stuck": false
+    },
+    {
+     "inches": 56,
+     "stuck": false
+    },
+    {
+     "inches": 58,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0
+  },
+  "closing": null,
+  "commands": 13,
+  "costs": {
+   "forgot_ebba": false,
+   "kept_label": null,
+   "memories_spent": 0,
+   "mornings_slept": 0,
+   "next_keeping_years": 3,
+   "next_memory": "Sleep tea",
+   "room_after_next": null,
+   "sleep_band": 0,
+   "takes_last_years": false,
+   "years_after_next": 3,
+   "years_limit": 45,
+   "years_spent": 0
+  },
+  "counter": null,
+  "day": 2,
+  "day_of_month": 3,
+  "feast": null,
+  "figures": [],
+  "forget_work": [],
+  "hours_left": 6,
+  "introductions": {
+   "greyed": [],
+   "on": true,
+   "step": {
+    "id": "make_by_day",
+    "line": "The mortar is for the daytime, at the counter. What the note on the wall asks for can be made by day.",
+    "points_at": "open_mortar"
+   }
+  },
+  "ledger": [],
+  "month": 2,
+  "moon": "waning_gibbous",
+  "night_work": [],
+  "offered_wait": null,
+  "opening": null,
+  "recipes": [],
+  "release_work": [],
+  "save_id": 0,
+  "season": "winter",
+  "shelves": [
+   {
+    "clue": [],
+    "found": false,
+    "id": "front",
+    "jars": [
+     {
+      "icon": "jar_flask_gold",
+      "id": "coltsfoot",
+      "label": "Coltsfoot",
+      "mark": 3
+     },
+     {
+      "icon": "jar_flask_grey",
+      "id": "goose_grease",
+      "label": "Goose fat",
+      "mark": 0
+     },
+     {
+      "icon": "jar_vial",
+      "id": "feverfew",
+      "label": "Feverfew",
+      "mark": 4
+     },
+     {
+      "icon": "jar_flask_red",
+      "id": "horehound",
+      "label": "Horehound",
+      "mark": 1
+     },
+     {
+      "icon": "jar_flask_blue",
+      "id": "elder_rob",
+      "label": "Elder rob",
+      "mark": 2
+     }
+    ],
+    "name": "The shelf by the door"
+   },
+   {
+    "clue": [
+     {
+      "backdrop": null,
+      "figures": [],
+      "id": "shelf_ebba_clue",
+      "light": null,
+      "mood": "neutral",
+      "spans": [
+       {
+        "cue": null,
+        "points_at": [],
+        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went."
+       }
+      ],
+      "speaker": {
+       "id": null,
+       "kind": "shop",
+       "name": null
+      }
+     }
+    ],
+    "found": false,
+    "id": "ebba",
+    "jars": [
+     {
+      "icon": "jar_pink",
+      "id": "yarrow",
+      "label": "Yarrow",
+      "mark": 4
+     },
+     {
+      "icon": "jar_tall_green",
+      "id": "tansy",
+      "label": "Tansy",
+      "mark": 1
+     },
+     {
+      "icon": "jar_squat",
+      "id": "henbane",
+      "label": "Henbane",
+      "mark": 5
+     },
+     {
+      "icon": "jar_tall_red",
+      "id": "rue",
+      "label": "Rue",
+      "mark": 0
+     },
+     {
+      "icon": "jar_wide_blue",
+      "id": "vervain",
+      "label": "Vervain",
+      "mark": 3
+     },
+     {
+      "icon": "jar_capped",
+      "id": "mugwort",
+      "label": "Mugwort",
+      "mark": 2
+     }
+    ],
+    "name": "Ebba's shelf"
+   }
+  ],
+  "slot": "night",
+  "slot_closed": false,
+  "slot_done": false,
+  "sourcing": [],
+  "stay_up": {
+   "hours": 6,
+   "later": [],
+   "sleeps": {
+    "closed": [],
+    "day": 3,
+    "day_of_month": 4,
+    "events": [],
+    "feast": null,
+    "month": 2,
+    "moon": "waning_gibbous",
+    "season": "winter",
+    "village_names": [],
+    "weather": "fog",
+    "weekday": "wednesday"
+   },
+   "workable": true
+  },
+  "stock": [
+   {
+    "count": 1,
+    "icon": "fish",
+    "id": "cold_eel",
+    "kind": "ingredient",
+    "name": "Eel"
+   },
+   {
+    "count": 1,
+    "icon": "salt",
+    "id": "salt",
+    "kind": "ingredient",
+    "name": "Salt"
+   },
+   {
+    "count": 1,
+    "icon": "sundew",
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew"
+   }
+  ],
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "trust": 4
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": null
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
+    },
+    "trust": 0
+   }
+  ],
+  "village_names": [
+   "Carter"
+  ],
+  "wall": [],
+  "wants": [
+   {
+    "arrives": null,
+    "come": true,
+    "decline": "Leave them unsalted",
+    "event": "carter",
+    "event_name": "The carter",
+    "line": {
+     "backdrop": null,
+     "figures": [],
+     "id": "want_salt_come",
+     "light": null,
+     "mood": "neutral",
+     "spans": [
+      {
+       "cue": null,
+       "points_at": [],
+       "text": "The salt has come."
+      }
+     ],
+     "speaker": {
+      "id": null,
+      "kind": "shop",
+      "name": null
+     }
+    },
+    "make_hours": 2,
+    "make_refused": null,
+    "recipe": "salt_eel",
+    "scene": "salt_jar_empty",
+    "under": {
+     "backdrop": null,
+     "figures": [],
+     "id": "want_salt_later",
+     "light": null,
+     "mood": "neutral",
+     "spans": [
+      {
+       "cue": null,
+       "points_at": [],
+       "text": "You can salt them in the morning."
+      }
+     ],
+     "speaker": {
+      "id": null,
+      "kind": "shop",
+      "name": null
+     }
+    }
+   }
+  ],
+  "weather": "fog",
+  "weekday": "tuesday",
+  "you": {
+   "gender": "she",
+   "genders": [
+    "she",
+    "he",
+    "they"
+   ],
+   "name": "Tester",
+   "name_max": 24
+  }
+ }
+}

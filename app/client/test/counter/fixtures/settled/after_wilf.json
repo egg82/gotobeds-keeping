@@ -86,6 +86,8 @@
     },
     "come": false,
     "under": null,
+    "make_hours": 2,
+    "make_refused": null,
     "decline": "Leave them unsalted",
     "event": "carter",
     "event_name": "The carter",

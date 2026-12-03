@@ -41,6 +41,11 @@ export function figureEl(doc: Document, f: Figure, className = ''): HTMLElement 
   return node;
 }
 
+/** A commitment's cost figures ("Takes 2 h", then "1 h left" when the hours refuse it), the second marked short. */
+export function costEls(doc: Document, figures: Figure[]): HTMLElement[] {
+  return figures.map((f, i) => figureEl(doc, f, i === 0 ? 'cost' : 'cost short'));
+}
+
 export function partsSay(parts: Part[]): string {
   return parts.map((p) => (typeof p === 'string' ? p : p.say)).join('. ');
 }

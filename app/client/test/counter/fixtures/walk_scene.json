@@ -351,6 +351,7 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
+   "refused": null,
    "owed_to": [],
    "preselected": null
   }

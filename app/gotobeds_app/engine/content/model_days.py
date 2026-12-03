@@ -27,6 +27,8 @@ class Want:
     """What the note says under `come` while the recipe can be made now."""
     later: str
     """What the note says under `come` while the recipe is known but the slot is one where `Make` is refused by slot."""
+    short: str
+    """What the note says under `come` while only the slot's hours refuse the make (`not_enough_hours`)."""
     let_go: str
     """What the end-of-slot sheet says when ending the slot with it open walks past it, so it holds no slot again."""
     decline: str

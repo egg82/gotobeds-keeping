@@ -75,7 +75,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         yield from (Problem(f"scenes[{i}].wants.{k}", "unknown_id") for k, x, known in (() if s.wants is None else (
             ("recipe", s.wants.recipe, {r.id for r in content.recipes}), ("event", s.wants.event, events),
-            *((k, getattr(s.wants, k), lines) for k in ("line", "come", "now", "later", "let_go")))) if x not in known)
+            *((k, getattr(s.wants, k), lines) for k in ("line", "come", "now", "later", "short", "let_go")))) if x not in known)
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"
         yield from (Problem(f"{w}.inputs.{x}", "unknown_id") for x, _ in r.inputs if x not in ingredients)
@@ -98,7 +98,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
-    speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.later, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
+    speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.later, s.wants.short, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
