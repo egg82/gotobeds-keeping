@@ -213,8 +213,10 @@ failure.
 Each seeded run and each policy run in the sweep (beside its `sim.run` or `sim.pace` line) reads out night work against
 open nights over every window of days in `app/gotobeds_app/sim/story/night_windows.json`, one `sim.night_window` line a
 window: per night the jobs open and whether the night is open (`-` for a night the run never reached), the distinct jobs
-open on any of its nights, how many of those fall due inside it, the open nights, and whether the jobs outnumber the
-nights. A job is whatever the night's listings offer: a commission owed a threading, a releasing, a calling back or a
+open on any of its nights, how many of those fall due inside it, the open nights, whether the jobs outnumber the
+nights, and the tightest run of nights inside it (`tightest`, `tightest_days`): over every run a to b, the jobs whose
+every workable night lies in it less its open nights, at its largest. Above 0, no way of playing finishes every job in
+that run, so the player must let one go; jobs outnumbering the window's nights alone can still all fit. A job is whatever the night's listings offer: a commission owed a threading, a releasing, a calling back or a
 forgetting, or a ring on the wall from its due day until it gives way. Each takes the whole night, so a job is a night;
 a stay-up's extra hours are not counted as a night. A new window is a row in the data file, with no code. A readout,
 never a failure (`app/gotobeds_app/sim/story/nights.py`).
