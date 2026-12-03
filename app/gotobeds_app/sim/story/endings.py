@@ -77,7 +77,7 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
     stepped = state
     for b, _ in new:
         stepped = scene_step(stepped, world, scenes[b]) if b in scenes and _ending_scene(world, state, b) else stepped
-    if after.passed[:len(state.passed)] == state.passed and set(after.passed[len(state.passed):]) <= {b for b, _ in new}:
+    if set(state.passed) ^ set(after.passed) <= {b for b, _ in new}:
         stepped = replace(stepped, passed=after.passed)
     moved = [f.name for f in fields(State) if f.name not in TIME and getattr(stepped, f.name) != getattr(after, f.name)]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
