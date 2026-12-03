@@ -6,8 +6,6 @@ handing the tea over ends no scene (`counter/hand_over.py`), except where a test
 from dataclasses import replace
 from typing import Any
 
-import pytest
-
 from gotobeds_app.engine import (EndSlot, HandOver, Next, Serve, State, Trade, World, apply, content_from_data, counter,
                                  preview_end_slot)
 
@@ -129,7 +127,6 @@ def test_ending_the_slot_writes_the_grimoire_between_beats_as_next_does() -> Non
     assert [r for r in apply(start, EndSlot(), w).results if r[1] == "seen"] == [("s_one", "seen"), ("s_two", "seen")]
 
 
-@pytest.mark.xfail(strict=True, reason="Next holds before it writes (#471)")
 def test_next_brings_a_beat_placed_before_that_waits_on_the_entry_the_beat_at_the_counter_writes() -> None:
     """`s_two` is placed first and waits on a name written on Ebba's list once `s_one` is seen: the one `Next` that lets
     `s_one` go brings it, as the end of the slot does."""
