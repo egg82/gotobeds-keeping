@@ -2461,7 +2461,7 @@ voice, before they ask for anything. The narration says only what the shopkeeper
 widow's black, Mr Cobb stopping to read the church door); ages, trades and routines come out in their own greeting or a
 later visit, never as a stated fact. An arrival reads right before any beat that can follow it, the back step
 included. A villager is met once a visit with them has been at the counter, so letting the slot or the day end over a
-visit that never reached it leaves them unmet, and they arrive when they do come. Nothing opens beside them. What the
+visit that never reached it leaves them unmet, and they arrive when they do come, once: a beat let go unreached that later reaches the counter meets them then, so a second scene of theirs the same day opens with no second arrival. Nothing opens beside them. What the
 shopkeeper knows of them is on their page in the grimoire, which the counter already opens, and their account-book page
 there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears
 it (`learned` by `met` for what the arrival showed, or by `shown` for a beat's lines), so the page fills in over their
