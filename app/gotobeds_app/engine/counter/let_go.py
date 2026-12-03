@@ -5,11 +5,13 @@ at the counter, so it goes as by `Next()`; the rest go before they reach it and 
 from dataclasses import replace
 
 from ..day import ORDER
+from ..endings.pick import fix
 from ..passing.beat_state import comes
+from ..standing.known import write
 from ..state import State
 from ..world import World
 from . import terms
-from .order import slot_beats
+from .order import hold, slot_beats
 from .visits import go, let_go_one
 
 
@@ -17,13 +19,24 @@ def _unreached(state: State, beat: str) -> State:
     return replace(state, passed=(*state.passed, beat))
 
 
+def let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, State] | None:
+    """The beat at the counter and the state once it has gone as a command lets it (`play.py`, `apply`): the grimoire
+    written, the ending fixed and a beat it made come held for next, so a beat that waits on what the one before it
+    writes comes. `at_counter` is whether the player has reached it; if not it goes unreached (`State.passed`). None when
+    the counter is empty. The one step `let_go_slot` and the end-of-slot preview both take."""
+    one = let_go_one(state, world)
+    if one is None:
+        return None
+    beat, after = one
+    return beat, hold(state, fix(write(after if at_counter else _unreached(after, beat), world), world), world)
+
+
 def let_go_slot(state: State, world: World) -> State:
     """Every beat still to come in the current slot goes as by `Next()`, one at a time. The first is at the counter; the
     rest go before they reach it (`State.passed`)."""
     at_counter = True
-    while (gone := let_go_one(state, world)) is not None:
-        state = gone[1] if at_counter else _unreached(gone[1], gone[0])
-        at_counter = False
+    while (gone := let_go_next(state, world, at_counter)) is not None:
+        state, at_counter = gone[1], False
     return terms.close(state, world)
 
 

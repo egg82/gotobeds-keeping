@@ -457,6 +457,8 @@ came round again once it went (#352). When the same command also lets the beat a
 come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
+Ending a slot lets each beat go by the same step as `Next()`, grimoire written and ending fixed between beats, so it
+lets go exactly the beats a run of `Next()` would, and the sheet previews that step (#462).
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
