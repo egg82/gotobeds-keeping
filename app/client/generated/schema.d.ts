@@ -2104,7 +2104,7 @@ export interface components {
              * @enum {string}
              */
             kind: "feast" | "event";
-            preview: components["schemas"]["WaitPreviewView"] | null;
+            arrives: components["schemas"]["DayView"] | null;
             /** Refused */
             refused: string | null;
         };
