@@ -113,6 +113,12 @@ player tables are backed up and wiped when it deploys, and the tests that replay
 retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split
 test.
 
+A tester's save in play is the exception (#396). On every change her log replays to where she left it, her resume view
+is unchanged, and any state diff is named in the PR. Her resume view is what the API shows at her last command: the
+counter screen's state view and the grimoire's customers and notes pages, held against a capture from the API
+(`tests/playtest_contract/`, `capture.py`). A change she can see fails there; one that moves only a field no view
+draws passes, and the PR says which field moved.
+
 The same goes for every working: the same ingredients and moves always give the same result. Chance appears only
 where the game says so, and then only as an upside (a chance of a bonus), never a chance of failing; the default is
 no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a missed roll feels like being cheated).
