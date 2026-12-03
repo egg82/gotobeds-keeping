@@ -8,7 +8,8 @@ route: {"to": ending id (the ending it is a route to), "name": text (says what s
                  "declined", or "owed": promised and its work left undone, so the promise lapses),
         "best"?: [patron, ...] (each of their visits before the ending day served for the most trust, `trust.py`), "let_go"?: [patron, ...] (each of their visits let go),
         "let_go_every_visit"?: true (every visit of anyone let go), "harmless"?: true (no keeping, renewal, calling back
-        or forgetting is ever worked), "renews_late"?: true (each ring renewed only on the last night it holds)}
+        or forgetting is ever worked), "works_late"?: true (each ring renewed only on the last night it holds, and each
+        forgetting burnt only on its due night)}
 ```
 
 Aims come first, then `best`, then the let-go aims, and a visit takes the first aim naming it. A route reaching no
@@ -21,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, Thread, World, holds_through
+from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, Thread, World, forget_work, holds_through, renewals
 
 from ..players import Player
 from .placed import LET_GO, placed_days
@@ -46,7 +47,7 @@ class Route:
     best: tuple[str, ...] = ()
     """The patrons whose visits it serves for the most trust."""
     late: bool = False
-    """It renews each ring only on the last night it holds."""
+    """It renews each ring only on the last night it holds, and burns each forgetting only on its due night."""
 
 
 def _patron_visits(world: World, patrons: list[str], every: bool) -> tuple[Aim, ...]:
@@ -81,7 +82,7 @@ def bad_aims(world: World, route: Route) -> list[str]:
 def load_routes(world: World, path: Path = ROUTES_FILE) -> tuple[Route, ...]:
     data = json.loads(path.read_text())
     return tuple(Route(str(r["to"]), str(r["name"]), _aims(world, r), bool(r.get("harmless", False)),
-                       tuple(str(p) for p in r.get("best", ())), bool(r.get("renews_late", False)))
+                       tuple(str(p) for p in r.get("best", ())), bool(r.get("works_late", False)))
                  for r in data["routes"])
 
 
@@ -92,21 +93,33 @@ def missing(route: Route, beat: str, kind: str) -> Route:
 
 
 def early(state: State, world: World, command: Command) -> bool:
-    """`command` renews a ring that would still hold unrenewed tomorrow."""
-    last = isinstance(command, Renew) and next((holds_through(world, h) for h in state.wall if h.ring == command.ring), None)
+    """`command` renews a ring that would still hold unrenewed tomorrow, or burns a forgetting not yet due tonight."""
+    if isinstance(command, Burn):
+        last = next((b.due for b in forget_work(state, world) if b.visit == command.visit), None)
+    else:
+        last = isinstance(command, Renew) and next((holds_through(world, h) for h in state.wall if h.ring == command.ring), None)
     return isinstance(last, int) and state.day < last
+
+
+def on_its_last_night(state: State, world: World, command: Command) -> Command:
+    """`command`, or in place of a working `early` holds back, a renewal on its ring's last night, else ending the slot."""
+    if not early(state, world, command):
+        return command
+    due = (Renew(r.ring) for r in renewals(state, world) if r.refused is None and not early(state, world, Renew(r.ring)))
+    return next(due, EndSlot())
 
 
 def route_player(route: Route) -> Player:
     """The steered player for `route`'s aims; it ends the slot in place of a harmful working on a harmless route, and
-    of a renewal before the ring's last night on a route that renews late."""
+    of a renewal before the ring's last night or a forgetting before its due night on a route that works late."""
     player = steered(route.aims)
     if not (route.harmless or route.late):
         return once_per_state(player)
 
     def held(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
-        return EndSlot() if route.harmless and isinstance(command, HARMFUL) or route.late and early(state, world, command) \
-            else command
+        if route.harmless and isinstance(command, HARMFUL):
+            return EndSlot()
+        return on_its_last_night(state, world, command) if route.late else command
 
     return once_per_state(held)
