@@ -6,6 +6,7 @@ from typing import Annotated
 
 from fastapi import Depends, Request, Response
 
+from ..saves.interface import NotFound
 from ..services import Services
 
 COOKIE = "gotobeds_session"
@@ -42,3 +43,14 @@ def client_address(request: Request) -> str:
 
 
 Account = Annotated[int | None, Depends(current)]
+
+BIGINT = range(-2**63, 2**63)   # the column's range: an id outside it is no save's, so it is a missing save
+
+
+def bounded_save_id(save_id: int) -> int:
+    if save_id not in BIGINT:
+        raise NotFound()
+    return save_id
+
+
+SaveId = Annotated[int, Depends(bounded_save_id)]

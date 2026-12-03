@@ -3,7 +3,6 @@ instead of answering an undeclared 503 (api/routing/replay.py). A router that fo
 here, and a planted one proves the check can fail."""
 from collections.abc import Iterator
 
-import pytest
 from fastapi import APIRouter, FastAPI
 from fastapi.dependencies.models import Dependant
 from fastapi.routing import APIRoute
@@ -36,11 +35,10 @@ def routes_of(app: FastAPI) -> list[APIRoute]:
 
 def unreplayed(app: FastAPI) -> list[str]:
     """`METHOD path` of each route that takes Account or Svc without being a ReplayRoute."""
-    return [f"{sorted(r.methods)[0]} {r.path}" for r in routes_of(app)
+    return [f"{sorted(r.methods or [""])[0]} {r.path}" for r in routes_of(app)
             if READS_THE_DATABASE & set(_calls(r.dependant)) and not isinstance(r, ReplayRoute)]
 
 
-@pytest.mark.xfail(strict=True, reason="the case and forgetting routes lack route_class=ReplayRoute")
 def test_every_route_that_reads_the_database_is_replayed() -> None:
     app = create_app()
     assert any(isinstance(r, ReplayRoute) for r in routes_of(app))  # control: the check sees the real routes

@@ -86,8 +86,8 @@
               }
             }
           },
-          "401": {
-            "description": "Unauthorized",
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -96,8 +96,8 @@
               }
             }
           },
-          "503": {
-            "description": "Service Unavailable",
+          "401": {
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -157,8 +157,28 @@
               }
             }
           },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -187,16 +207,6 @@
               }
             }
           },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          },
           "429": {
             "description": "A limit on this client is reached (accounts/interface.py).",
             "headers": {
@@ -212,16 +222,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -258,8 +258,28 @@
               }
             }
           },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -288,16 +308,6 @@
               }
             }
           },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          },
           "429": {
             "description": "A limit on this client is reached (accounts/interface.py).",
             "headers": {
@@ -313,16 +323,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -389,8 +389,8 @@
               }
             }
           },
-          "409": {
-            "description": "Conflict",
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -399,8 +399,8 @@
               }
             }
           },
-          "503": {
-            "description": "Service Unavailable",
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -461,7 +461,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -469,7 +469,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -481,15 +481,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       },
@@ -515,6 +515,16 @@
           "204": {
             "description": "Successful Response"
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -524,16 +534,6 @@
               }
             },
             "description": "Request Entity Too Large"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "Not Found"
           },
           "503": {
             "content": {
@@ -545,15 +545,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -587,7 +587,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -595,7 +595,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -607,15 +607,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -659,16 +659,6 @@
               }
             }
           },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
           "422": {
             "content": {
               "application/json": {
@@ -688,6 +678,16 @@
               }
             },
             "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -722,7 +722,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -730,7 +730,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -742,15 +742,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -785,7 +785,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -793,7 +793,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -805,15 +805,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -848,7 +848,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -856,7 +856,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -868,15 +868,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -911,7 +911,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -919,7 +919,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -931,15 +931,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -954,21 +954,21 @@
         "operationId": "get_unthreading_api_saves__save_id__unthreadings__case_id__get",
         "parameters": [
           {
-            "name": "save_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "title": "Save Id"
-            }
-          },
-          {
             "name": "case_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "title": "Case Id"
+            }
+          },
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
             }
           }
         ],
@@ -983,7 +983,7 @@
               }
             }
           },
-          "404": {
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -991,7 +991,7 @@
                 }
               }
             },
-            "description": "Not Found"
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -1003,15 +1003,15 @@
             },
             "description": "Service Unavailable"
           },
-          "422": {
-            "description": "Validation Error",
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           }
         }
       }
@@ -1055,6 +1055,16 @@
               }
             }
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -1064,6 +1074,16 @@
               }
             },
             "description": "Request Entity Too Large"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           },
           "404": {
             "content": {
@@ -1084,26 +1104,6 @@
               }
             },
             "description": "Conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "Unprocessable Entity"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "Service Unavailable"
           }
         }
       }
@@ -1137,6 +1137,16 @@
               }
             }
           },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1146,16 +1156,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
         }
       }
@@ -1189,6 +1189,16 @@
               }
             }
           },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1198,16 +1208,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
         }
       }
@@ -1241,6 +1241,16 @@
               }
             }
           },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1250,16 +1260,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
         }
       }
@@ -1293,6 +1293,16 @@
               }
             }
           },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1302,16 +1312,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
         }
       }
@@ -1370,6 +1370,16 @@
           "204": {
             "description": "Successful Response"
           },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request Entity Too Large",
             "content": {
@@ -1386,16 +1396,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1472,8 +1472,8 @@
           "204": {
             "description": "Successful Response"
           },
-          "413": {
-            "description": "Request Entity Too Large",
+          "422": {
+            "description": "Unprocessable Entity",
             "content": {
               "application/json": {
                 "schema": {
@@ -1482,8 +1482,8 @@
               }
             }
           },
-          "422": {
-            "description": "Unprocessable Entity",
+          "413": {
+            "description": "Request Entity Too Large",
             "content": {
               "application/json": {
                 "schema": {
@@ -3413,19 +3413,6 @@
           "forgot_ebba"
         ],
         "title": "GrimoireView"
-      },
-      "HTTPValidationError": {
-        "properties": {
-          "detail": {
-            "items": {
-              "$ref": "#/components/schemas/ValidationError"
-            },
-            "type": "array",
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "title": "HTTPValidationError"
       },
       "Health": {
         "properties": {
@@ -6454,46 +6441,6 @@
         ],
         "title": "UnthreadingView",
         "description": "A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.\nTake charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and\nevery other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.\nIt carries no answer: which plans release stays on the server."
-      },
-      "ValidationError": {
-        "properties": {
-          "loc": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Location"
-          },
-          "msg": {
-            "type": "string",
-            "title": "Message"
-          },
-          "type": {
-            "type": "string",
-            "title": "Error Type"
-          },
-          "input": {
-            "title": "Input"
-          },
-          "ctx": {
-            "type": "object",
-            "title": "Context"
-          }
-        },
-        "type": "object",
-        "required": [
-          "loc",
-          "msg",
-          "type"
-        ],
-        "title": "ValidationError"
       },
       "VisitView": {
         "properties": {
