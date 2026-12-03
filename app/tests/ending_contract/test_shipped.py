@@ -3,7 +3,9 @@ order, coloured by the promises kept at the counter; the ending stays fixed what
 turned down, are echoed that morning; and the simulator's ending check goes red on a moved ending or a broken rule."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Reached, State, ending, fix
+import pytest
+
+from gotobeds_app.engine import Reached, State, WaitFor, apply, ending, fix
 from gotobeds_app.sim.story.endings import broken_rule, check_ending
 from tests.ending_contract.build import on, world
 from tests.ending_contract.shipped_walk import beats as _beats, shipped_world as _world, walk as _walk
@@ -74,3 +76,11 @@ def test_the_simulator_s_ending_check_goes_red_on_a_broken_rule():
         "ab_mix reached without the ways its row requires"
     assert broken_rule(on(trust={"a": 4}, finished={"a": 1, "b": 1}), w, Reached("ab_mix", "mix", "light")) == \
         "ab_mix reached with a patron's trust at 0 or below"
+
+
+@pytest.mark.xfail(strict=True, reason="#475: a WaitFor after the ending records the calendar's introduction, which the freeze check refuses")
+def test_a_wait_after_the_ending_is_fixed_changes_nothing_but_the_time_even_on_a_calendar_never_opened():
+    w, state = _world(), _martinmas()
+    state = replace(state, day=429, bar_introduced=False, introduced=tuple(i for i in state.introduced if i[0] != "calendar"))
+    after = apply(state, WaitFor("lammas"), w)
+    assert check_ending(state, after, w) == []
