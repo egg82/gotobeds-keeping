@@ -2298,6 +2298,9 @@ text). Ebba's hand is the same face slanted. A glyph that reads as another lette
 and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
 Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
+Every villager who speaks a line or visits has a face in the faces spec, the same pack and style as the rest and
+distinct from every other: Wat from the military sheet (a worn, grey-streaked face for a man of thirty-four who looks
+fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, who speaks no line, has none.
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
