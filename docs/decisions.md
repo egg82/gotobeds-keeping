@@ -246,11 +246,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
   saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
   player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an
-  empty counter, would come after the hours had ruled out its make (design ruling on #433); later mornings have two, and three once the keeping (the second
-  working) is taught;
-  afternoons have none. Each played day writes both counts, `customers` and `customers_taught`, and the pool names the
-  working that switches between them (`"taught": "keeping"`): the rise keys on the first keeping on `State.workings`,
-  never on a day number, since a player who turns Wat down learns the keeping later, or never (design ruling on #428).
+  empty counter, would come after the hours had ruled out its make (design ruling on #433). From day 4 to the ending
+  day every played morning has three, for every player; afternoons have none (design ruling on #432). With two, a
+  player who never does the keeping, or first does it on night 42 as most do, ran 9 to 10 hours, under the band.
+  - **Retired: three only once the keeping is taught** (design ruling on #428). Mornings had two until the first
+    keeping on `State.workings`, then three. The ruling on #432 retired it: once three came for everyone early on, a
+    count that fell back to two for a player who never keeps read as the shop going quiet, so the count no longer
+    depends on the workings at all.
   A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a day: the check
   refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
   hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
@@ -284,15 +286,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   The fourth family (the ache) was added for this rather than more faces: the only regulars with a face and no pool
   visits yet are Josiah, whom the bible brings on Tuesdays and Fridays, and Cobb, who comes on Thursdays and is the law,
   so at most a handful of thaw's mornings could take them; Agnes comes only once Nan is gone, which the seed cannot
-  know. Wilf, at twelve, has no rheumatism.
+  know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
+  regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
+  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. That holds thaw to about one in
+  eight. Hob already had the largest bag.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Its case counts toward the diagnosis ramp and the recipe floor, but never
   toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
   (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
-- **No draw is kept on the state.** The streams' counts at any slot follow from the calendar, the content and the night
-  the keeping was first done, which is never undone, so the draw is a pure function of the seed and that night
-  (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
+- **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
+  draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 
 - **Rejected:** a new villager role for the customers, so that they use the shared exits. The ruling names the named
   regulars first, and a role belongs to the villager, so Hob cannot be a regular in his own visits and a customer in

@@ -2184,6 +2184,51 @@
   {"id": "wilf_stomach_indigestion_other", "speaker": "wilf", "mood": "cross", "source": "draft", "text": "Barley water all day? I'd rather have the bellyache."},
   {"id": "wilf_stomach_indigestion_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's the ginger Mum wanted. Thanks."},
   {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."},
+  {"id": "ivy_stomach_bad_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I was sick half the night. I expect I caught a chill, sleeping cold. Could you make me up "},
+    {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": "?"}
+  ]},
+  {"id": "ivy_stomach_bad_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It came on after supper", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". I'd kept a bit of mutton too long, I think. And "},
+    {"text": "I've been hot and cold ever since", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
+  ]},
+  {"id": "ivy_stomach_bad_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them."},
+  {"id": "ivy_stomach_bad_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Only barley water, all day? I'll do as you say. I won't keep mutton that long again."},
+  {"id": "ivy_stomach_bad_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Warm ginger is what I came for."},
+  {"id": "ivy_stomach_bad_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Peppermint water? I've a fever with it, but thank you."},
+  {"id": "amos_hands_festered_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My thumb has been burning since I mended the lych-gate. I'd like "},
+    {"text": "some comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": " for it, if you'd be so good."}
+  ]},
+  {"id": "amos_hands_festered_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "A splinter went in, and the skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": " where it went. Now "},
+    {"text": "it's gone hot and red all round", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
+  ]},
+  {"id": "amos_hands_festered_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The bell rope has worn through at the top. I've told the churchwardens, and they've told me to tie a knot in it."},
+  {"id": "amos_hands_festered_real", "speaker": "amos", "mood": "sheepish", "source": "draft", "text": "A poultice to draw it, then. I'll keep it on, though the bell rope won't thank me."},
+  {"id": "amos_hands_festered_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the comfrey I asked for."},
+  {"id": "amos_hands_festered_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Goose fat? It's hot as well as split, but very well."},
+  {"id": "wilf_stomach_chill_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My belly's bad. Mum says it's from eating too fast and I'm to have "},
+    {"text": "peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": "."}
+  ]},
+  {"id": "wilf_stomach_chill_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "It hurts the same whether I've eaten or not", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". And "},
+    {"text": "I'm hot all over", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ". Mum felt my head."}
+  ]},
+  {"id": "wilf_stomach_chill_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Somebody let the geese out at the inn, and they went right up the street. I caught three of them."},
+  {"id": "wilf_stomach_chill_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Warm ginger? That's better than peppermint. I'll tell Mum you said."},
+  {"id": "wilf_stomach_chill_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Peppermint water, like Mum said. Thanks."},
+  {"id": "wilf_stomach_chill_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Barley water? I haven't eaten anything bad. All right."},
   {"id": "hob_ache_rheumatism_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},

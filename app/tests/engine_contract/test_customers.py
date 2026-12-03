@@ -25,8 +25,6 @@ def _visit(villager: str, ident: str) -> dict[str, Any]:
 def _day(day: int) -> dict[str, Any]:
     out: dict[str, Any] = {"day": day, "morning": ["story"] if day == 2 else [], "afternoon": [], "night": [], "source": "draft"}
     out["customers"] = {"morning": 1} if day == 1 else {"morning": 3, "afternoon": 1}
-    if day >= 3:
-        out["customers_taught"] = {"morning": 4}
     return out
 
 
@@ -86,13 +84,6 @@ def test_a_villagers_problem_never_comes_again_before_their_bag_for_the_season_h
             theirs = [v for v in came if WHO[v] == villager]
             assert all(len(set(theirs[i:i + bag])) == len(theirs[i:i + bag]) for i in range(0, len(theirs), bag))
     assert Counter(WHO[v] for v in cold).keys() == set(PROBLEMS), "every villager the cold pool holds comes"
-
-
-def test_the_taught_counts_come_only_on_days_after_the_night_the_working_was_first_done() -> None:
-    assert [len(coming(W, 5, 4, Slot.MORNING, since)) for since in (None, 1, 3, 4)] == [3, 4, 4, 3]
-    assert coming(W, 5, 2, Slot.MORNING, 1) == coming(W, 5, 2, Slot.MORNING), "a day with no taught counts keeps its own"
-    early = [coming(W, 5, d, s, None) for d in (1, 2) for s in (Slot.MORNING, Slot.AFTERNOON)]
-    assert early == [coming(W, 5, d, s, 2) for d in (1, 2) for s in (Slot.MORNING, Slot.AFTERNOON)], "the days before it draw the same"
 
 
 def test_nth_is_the_draw_a_kept_count_would_make() -> None:

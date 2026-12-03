@@ -15,18 +15,18 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "hob_ache_rheumatism",
+   "beat": "ivy_stomach_bad",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "hob",
-     "name": "Hob Dunnage",
-     "portrait": "hob"
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
     }
    ],
    "lines": [
     {
-     "id": "hob_arrives",
+     "id": "ivy_arrives",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -35,17 +35,17 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Hob Dunnage ",
+       "text": "Ivy Pask ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "stamps the yard off his boots",
+       "text": "slips in quietly",
        "points_at": [],
        "cue": "door"
       },
       {
-       "text": " on your mat as he comes in. He smells of the cowshed.",
+       "text": ", still in widow's black.",
        "points_at": [],
        "cue": null
       }
@@ -55,16 +55,16 @@
      "light": null
     },
     {
-     "id": "hob_greets",
+     "id": "ivy_greets",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
-     "mood": "glad",
+     "mood": "sheepish",
      "spans": [
       {
-       "text": "The cows are in a mood today, the whole herd of them. I've come in here for a bit of peace.",
+       "text": "I hope I'm not in your way. I sat up with my husband through all his illness last year, and I still never know what time of day it is.",
        "points_at": [],
        "cue": null
       }
@@ -74,31 +74,31 @@
      "light": null
     },
     {
-     "id": "hob_ache_rheumatism_ask",
+     "id": "ivy_stomach_bad_ask",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I think I've ",
+       "text": "I was sick half the night. I expect I caught a chill, sleeping cold. Could you make me up ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "sprained my knee",
+       "text": "some warm ginger",
        "points_at": [
         {
          "kind": "condition",
-         "id": "sprain"
+         "id": "stomach_chill"
         }
        ],
        "cue": null
       },
       {
-       "text": " getting the cows in. Could you make me up a cold compress for it?",
+       "text": "?",
        "points_at": [],
        "cue": null
       }
@@ -108,35 +108,35 @@
      "light": null
     },
     {
-     "id": "hob_ache_rheumatism_signs",
+     "id": "ivy_stomach_bad_signs",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "It's swollen up round the joint",
+       "text": "It came on after supper",
        "points_at": [
         {
          "kind": "feature",
-         "id": "swollen"
+         "id": "after_food"
         }
        ],
        "cue": null
       },
       {
-       "text": ", mind, and ",
+       "text": ". I'd kept a bit of mutton too long, I think. And ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "it's always worse in wet weather",
+       "text": "I've been hot and cold ever since",
        "points_at": [
         {
          "kind": "feature",
-         "id": "damp"
+         "id": "feverish"
         }
        ],
        "cue": null
@@ -152,16 +152,16 @@
      "light": null
     },
     {
-     "id": "hob_ache_rheumatism_news",
+     "id": "ivy_stomach_bad_news",
      "speaker": {
       "kind": "villager",
-      "id": "hob",
-      "name": "Hob Dunnage"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "My new heifer has learned to lift the paddock gate with her nose. I found her in Wat's yard this morning.",
+       "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them.",
        "points_at": [],
        "cue": null
       }
@@ -171,7 +171,7 @@
      "light": null
     }
    ],
-   "case": "ache_rheumatism",
+   "case": "stomach_bad",
    "guided": false,
    "trade": null,
    "picks": null,

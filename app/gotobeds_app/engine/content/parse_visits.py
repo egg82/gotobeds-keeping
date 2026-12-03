@@ -236,13 +236,12 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
     o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_taught", "customers_ask"))
+            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask"))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
     return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
-                     _customers(o.get("customers_taught"), at(where, "customers_taught")),
                      choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None)
 
 

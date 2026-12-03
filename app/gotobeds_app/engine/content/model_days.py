@@ -83,9 +83,6 @@ class PlayedDay:
     customers: Mapping[Slot, int] = MappingProxyType({})
     """How many of the front room's ordinary customers come in each front-room slot, after the slot's placed beats (a
     slot not listed has none); who they are is Chance's (`counter/customers.py`)."""
-    customers_taught: Mapping[Slot, int] = MappingProxyType({})
-    """How many come in each slot once the working the pool names as `taught` has first been done on an earlier night
-    (`kinds/customers.py`); a slot not listed keeps its `customers`."""
     customers_ask: str | None = None
     """`"wrong"`: the day's customers are drawn only from pool visits whose ask is wrong, ones with a reply that meets
     only the request (`counter/customers.py`, `asks_wrong`); None: from the whole pool."""
@@ -93,7 +90,6 @@ class PlayedDay:
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
         object.__setattr__(self, "customers", MappingProxyType(dict(self.customers)))
-        object.__setattr__(self, "customers_taught", MappingProxyType(dict(self.customers_taught)))
 
 
 @dataclass(frozen=True)
