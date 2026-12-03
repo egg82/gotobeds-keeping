@@ -1,7 +1,9 @@
 """The account routes over HTTP: the session cookie, the Origin check, transfer codes and joining."""
+import logging
 import re
 from collections.abc import Callable
 
+import pytest
 from fastapi.testclient import TestClient
 
 W = {"Origin": "https://testserver"}
@@ -103,3 +105,35 @@ def test_a_session_under_the_old_name_moves_to_the_host_only_name(make_client: M
     assert "domain" not in old.lower()
     after = make_client(1).get("/api/saves", headers={"Cookie": f"__Host-gotobeds_session={token}"})
     assert [s["save_id"] for s in after.json()["saves"]] == [save_id]
+
+
+def moved_lines(caplog: pytest.LogCaptureFixture) -> list[dict[str, object]]:
+    return [dict(getattr(r, "fields", {})) for r in caplog.records if r.getMessage() == "session.cookie_moved"]
+
+
+def test_a_move_to_the_host_only_name_is_logged_by_account_tag_never_token(make_client: Maker,
+                                                                           caplog: pytest.LogCaptureFixture):
+    caplog.set_level(logging.INFO)
+    token, _ = made_token(make_client(1))
+    stays = make_client(1).get("/api/saves", headers={"Cookie": f"__Host-gotobeds_session={token}"})
+    assert stays.status_code == 200 and moved_lines(caplog) == []  # control: a session already moved logs no move
+    make_client(1).get("/api/saves", headers={"Cookie": f"gotobeds_session={token}"})
+    [line] = moved_lines(caplog)
+    assert line["new"] == "absent" and isinstance(line["account"], str) and len(line["account"]) == 8
+    assert token not in "\n".join(f"{r.getMessage()} {getattr(r, 'fields', '')}" for r in caplog.records)
+
+
+def test_an_old_name_session_wins_over_a_host_only_cookie_that_names_none(make_client: Maker,
+                                                                          caplog: pytest.LogCaptureFixture):
+    caplog.set_level(logging.INFO)
+    token, save_id = made_token(make_client(1))
+    both = {"Cookie": f"__Host-gotobeds_session=no-such-session; gotobeds_session={token}"}
+    found = make_client(1).get("/api/saves", headers=both)
+    assert [s["save_id"] for s in found.json()["saves"]] == [save_id]
+    new, old = sorted(found.headers.get_list("set-cookie"))
+    assert new.startswith(f"__Host-gotobeds_session={token};")
+    assert old.startswith("gotobeds_session=") and "max-age=0" in old.lower()
+    assert [line["new"] for line in moved_lines(caplog)] == ["dead"]
+    assert make_client(1).post("/api/saves", headers={**W, **both}).status_code == 201
+    listed = make_client(1).get("/api/saves", headers={"Cookie": f"__Host-gotobeds_session={token}"}).json()["saves"]
+    assert save_id in [s["save_id"] for s in listed] and len(listed) == 2  # the new game went to the old account
