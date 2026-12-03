@@ -85,6 +85,17 @@ def start_attempt() -> Attempt:
     return found
 
 
+@contextmanager
+def untracked() -> Generator[None]:
+    """Leaves the block's transactions off the current Attempt: for a write that running the request again repeats
+    harmlessly, so a failover later in the request may still replay it."""
+    token = _current.set(None)
+    try:
+        yield
+    finally:
+        _current.reset(token)
+
+
 def replayable(attempt: Attempt, failure: Failure) -> bool:
     """Whether the request that met `failure` may run again: not after a write reached COMMIT, and not when the pool
     already spent its whole budget finding a writable connection."""

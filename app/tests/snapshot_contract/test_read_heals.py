@@ -14,7 +14,6 @@ from tests.snapshot_contract.digest import other_rules
 from tests.snapshot_contract.served import Served, served
 
 AT = 20
-pytestmark = pytest.mark.xfail(strict=True, reason="only a command writes a snapshot: every read replays the whole log")
 
 
 @pytest.fixture

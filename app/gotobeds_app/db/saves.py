@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Connection, Row, and_, delete, func, insert, or_, select, update
+from sqlalchemy import Connection, Row, and_, delete, func, insert, literal, or_, select, update
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import insert as upsert
 
 from . import accounts as account_rows
@@ -132,6 +133,24 @@ def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], no
             where=or_(save_snapshots.c.position < new.excluded.position, save_snapshots.c.rules != new.excluded.rules))
         counted = counted.add_cte(new.cte("snapshot"))
     return _record(conn.execute(counted.returning(*saves.c)).one())
+
+
+def keep_snapshot(conn: Connection, account_id: int, save_id: int, release: int, rules: str, snapshot: SnapshotRecord) -> bool:
+    """Writes `snapshot`, made under `rules`, as the save's snapshot without holding the save's row; whether it was
+    written. Nothing is written when the account has no such save, a later release than `release` last wrote it, its log
+    is shorter than the snapshot's position, or its snapshot is at a later position, or at the same one under the same
+    rules. The caller bounds lock waits: a command being written holds the snapshot row, and a first snapshot's foreign
+    key check waits on the save's row while a command holds it."""
+    source = select(saves.c.id, literal(snapshot.position), literal(rules), literal(snapshot.state, JSONB)).where(
+        saves.c.id == save_id, saves.c.account_id == account_id, saves.c.release <= release,
+        saves.c.commands >= snapshot.position)
+    new = upsert(save_snapshots).from_select(["save_id", "position", "rules", "state"], source)
+    new = new.on_conflict_do_update(
+        index_elements=[save_snapshots.c.save_id],
+        set_={"position": new.excluded.position, "rules": new.excluded.rules, "state": new.excluded.state},
+        where=or_(save_snapshots.c.position < new.excluded.position,
+                  and_(save_snapshots.c.position == new.excluded.position, save_snapshots.c.rules != new.excluded.rules)))
+    return conn.execute(new).rowcount == 1
 
 
 def last_committed(conn: Connection, save_id: int, commands: int) -> datetime | None:
