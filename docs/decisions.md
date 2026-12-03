@@ -1249,7 +1249,7 @@ on the ledger passes on its own. The simulator fails any command, once an ending
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
 their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
-their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). An ending's own
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
 scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
 its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
