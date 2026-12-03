@@ -11,6 +11,7 @@ from gotobeds_app.engine import Term, Visit, World, band as band_of
 from ..run import play
 from .check import SEED, Branch, stood
 from .placed import placed_days
+from .pool import map_forked
 from .steer import steered
 from .terms import PREFIX
 from .trust import trust_aims
@@ -34,23 +35,30 @@ def _branch(library: Library, world: World, term: Term, visit: Visit, band: str,
     return Branch(f"{term.id} on {visit.id}", band, run, taken, f"{visit.villager}'s trust")
 
 
+Band = tuple[str, str, tuple[tuple[str, int], ...], bool]
+"""A term's id, a band it names, the ids of the visits offering it to try in turn with each one's day, and whether runs
+are checked: ids, since content does not pickle."""
+
+
+def _first_taken(library: Library, job: Band) -> Branch | None:
+    """The branch of the first visit where the run takes the term, else of the last one tried; None with none to try."""
+    term_id, band, visits, checked = job
+    world, found = library.world(), None
+    term = _offering(world, placed_days(world))[term_id][0]
+    for visit, day in visits:
+        found = _branch(library, world, term, world.content.visit_by_id[visit], band, day, checked)
+        if found.came and not found.failures:
+            break
+    return found
+
+
 def check_term_bands(library: Library, world: World, only: frozenset[str] | None = None,
                      states: frozenset[str] | None = None, at: frozenset[str] | None = None,
-                     checked: bool = True) -> list[Branch]:
-    """One branch per term with `trust` and band it names: the first visit offering it where the run takes it, else
-    the last one tried. `only` limits it to those terms, `states` to those bands, `at` to those visits; `checked` is
-    `play`'s."""
+                     checked: bool = True, jobs: int = 1) -> list[Branch]:
+    """One branch per term with `trust` and band it names (`_first_taken`), across `jobs` processes (`pool.py`).
+    `only` limits it to those terms, `states` to those bands, `at` to those visits; `checked` is `play`'s."""
     days = placed_days(world)
-    out: list[Branch] = []
-    for term, visits in _offering(world, days).values():
-        if only is not None and term.id not in only:
-            continue
-        for band in (b for b in term.trust if states is None or b in states):
-            tried = (_branch(library, world, term, visit, band, days[visit.id], checked) for visit in visits if at is None or visit.id in at)
-            found: Branch | None = None
-            for found in tried:
-                if found.came and not found.failures:
-                    break
-            if found is not None:
-                out.append(found)
-    return out
+    bands: list[Band] = [(term.id, band, tuple((v.id, days[v.id]) for v in visits if at is None or v.id in at), checked)
+                         for term, visits in _offering(world, days).values() if only is None or term.id in only
+                         for band in term.trust if states is None or band in states]
+    return [b for b in map_forked(library, _first_taken, bands, jobs) if b is not None]

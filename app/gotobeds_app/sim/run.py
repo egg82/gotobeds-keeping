@@ -2,6 +2,7 @@
 
 import random
 from dataclasses import dataclass
+from itertools import chain
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Command, State, World, new_game
@@ -45,8 +46,8 @@ class Run:
 def _advance(state: State, library: Library, world: World, player: Player, rng: random.Random,
              checked: bool) -> tuple[Command | None, State | None, list[Violation], int]:
     refused = 0
-    choices = (player(state, library, world, rng) for _ in range(RETRIES))
-    for command in (*choices, *every_command(state, library, world)):
+    choices = [player(state, library, world, rng) for _ in range(RETRIES)]  # every retry is asked: each may draw from `rng`
+    for command in chain(choices, every_command(state, library, world)):
         after, bad = (attempt if checked else plain)(state, command, world)
         if after is not None or bad:
             return command, after, bad, refused

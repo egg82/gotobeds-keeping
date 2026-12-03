@@ -11,6 +11,7 @@ for the one made first, `random` for any owed one or none."""
 
 import random
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
@@ -219,31 +220,69 @@ def ring_horizon(state: State) -> int:
     return min(lasts, default=state.day + 10**6)
 
 
+@dataclass(frozen=True)
+class _Plan:
+    """What the working player chooses from a state before it draws from the run's `rng`: a command outright, else a
+    visit to serve (`_serve` may draw the answer), else commands to draw one of, else the waits it may draw one of a
+    quarter of the time, unless a remedy it owes is lacking."""
+    command: Command | None = None
+    serve: Visit | None = None
+    choices: tuple[Command, ...] = ()
+    later: tuple[Waitable, ...] = ()
+    lacking: bool = False
+
+
+_plans_of: list[tuple[State, World, Library, dict[tuple[frozenset[str], bool], _Plan]]] = []
+
+
+def _plan(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> _Plan:
+    """`_planned`, kept for the state asked about last: a step asks the same state once per retry, and only the draws
+    differ between them."""
+    if not _plans_of or _plans_of[0][0] is not state or _plans_of[0][1] is not world or _plans_of[0][2] is not library:
+        _plans_of[:] = [(state, world, library, {})]
+    kept = _plans_of[0][3]
+    if (avoid, obliging) not in kept:
+        kept[avoid, obliging] = _planned(state, library, world, avoid, obliging)
+    return kept[avoid, obliging]
+
+
+def _planned(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> _Plan:
+    work = _owed_work(state, library, world, avoid, obliging)
+    if work is not None:
+        return _Plan(command=work)
+    targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
+    if targets:
+        return _Plan(serve=targets[0])
+    choices = term_picks(state, world) or [c for c in picks(state, world) if _payable(state, world, c)]
+    if choices:
+        return _Plan(choices=tuple(choices))
+    beat = counter(state, world)
+    if beat is not None:
+        visit = _visit(world, beat)
+        trade = visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS
+        return _Plan(command=Trade(beat) if trade else Next())
+    night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
+    if any(w.visit not in avoid for w in night) or renewals(state, world):
+        return _Plan(command=EndSlot())  # a wait would give up the nights the owed threading or renewal needs
+    later = tuple(w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state))
+    lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
+    return _Plan(later=later, lacking=lacking)  # lacking: a wait would give up the afternoon that sources it
+
+
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
                    avoid: frozenset[str] = frozenset()) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
-    work = _owed_work(state, library, world, avoid, obliging)
-    if work is not None:
-        return work
-    targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
-    if targets:
-        return _serve(library, targets[0], rng, obliging)
-    choices = term_picks(state, world) or [c for c in picks(state, world) if _payable(state, world, c)]
-    if choices:
-        return rng.choice(choices)
-    beat = counter(state, world)
-    if beat is not None:
-        visit = _visit(world, beat)
-        return Trade(beat) if visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS else Next()
-    night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
-    if any(w.visit not in avoid for w in night) or renewals(state, world):
-        return EndSlot()  # a wait would give up the nights the owed threading or renewal needs
-    later = [w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state)]
-    if not (later and rng.random() < 0.25):
+    plan = _plan(state, library, world, avoid, obliging)
+    if plan.command is not None:
+        return plan.command
+    if plan.serve is not None:
+        return _serve(library, plan.serve, rng, obliging)
+    if plan.choices:
+        return rng.choice(plan.choices)
+    if not (plan.later and rng.random() < 0.25):
         return EndSlot()
-    lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
-    return EndSlot() if lacking else WaitFor(rng.choice(later).id)  # a wait would give up the afternoon that sources it
+    return EndSlot() if plan.lacking else WaitFor(rng.choice(plan.later).id)
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:

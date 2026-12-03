@@ -15,7 +15,7 @@ from gotobeds_app.engine import World, when_of
 from ..run import Failure, Run, play
 from ..branches.check import Branch, together
 from .held import judged, load_held
-from ..branches.pool import map_forked
+from ..branches.pool import Forked
 from ..branches.steer import Aim
 from .workings import paced, working_aims
 
@@ -78,23 +78,49 @@ def _came(run: Run, scene: str) -> bool:
     return any(b == scene for b, _ in run.state.results)
 
 
-def climb(library: Library, target: Target) -> Branch:
-    """The branch of `target`: its scene brought by the first of Cobb's visits a paced run brings it on, that run played
-    again checked; otherwise the last visit's run, unchecked, and the scene not come."""
-    world, run = library.world(), None
+Toward = tuple[Target, int, bool]
+"""The run toward a target's visit, by its index in `Target.visits`, checked or not."""
+
+
+def _toward(library: Library, toward: Toward) -> Run:
+    target, i, checked = toward
+    world, (visit, day) = library.world(), target.visits[i]
     aims = (*target.ahead, *((v, s) for v, s in working_aims(world).items() if v not in dict(target.ahead)))
-    for visit, day in target.visits:
-        name = f"assessor:{target.stage}:{visit}"
-        run = play(library, SEED, name, day, using=paced(aims, target.level, visit), checked=False)
-        if _came(run, target.scene):
-            checked = play(library, SEED, name, day, using=paced(aims, target.level, visit))
-            return Branch(target.scene, target.stage, checked, _came(checked, target.scene), "Cobb's ladder at")
-    if run is None:
-        run = play(library, SEED, f"assessor:{target.stage}", 1, checked=False)
-    return Branch(target.scene, target.stage, run, False, "Cobb's ladder at")
+    return play(library, SEED, f"assessor:{target.stage}:{visit}", day, using=paced(aims, target.level, visit), checked=checked)
+
+
+def _climbed(library: Library, pool: Forked, found: list[Target], width: int) -> list[Branch]:
+    """Each target's branch: its scene brought by the first of Cobb's visits a paced run brings it on, that run played
+    again checked; otherwise the last visit's run, unchecked, and the scene not come. The visits are tried earliest
+    first, `width` of each target still searching at a time, every target's in one round; a run past the first that
+    brings the scene is played and set aside, so the branches are the ones a search one visit at a time finds."""
+    tried, came, last = [0] * len(found), dict[int, int](), dict[int, Run]()
+    while searching := [k for k, t in enumerate(found) if k not in came and tried[k] < len(t.visits)]:
+        batch = [(k, i) for k in searching for i in range(tried[k], min(tried[k] + width, len(found[k].visits)))]
+        for (k, i), run in zip(batch, pool.map(_toward, [(found[k], i, False) for k, i in batch]), strict=True):
+            if k in came:
+                continue
+            if _came(run, found[k].scene):
+                came[k] = i
+            else:
+                last[k] = run
+        for k in searching:
+            tried[k] += width
+    checked = dict(zip(came, pool.map(_toward, [(found[k], i, True) for k, i in came.items()]), strict=True))
+    out: list[Branch] = []
+    for k, t in enumerate(found):
+        run = checked.get(k) or last.get(k) or play(library, SEED, f"assessor:{t.stage}", 1, checked=False)
+        out.append(Branch(t.scene, t.stage, run, k in checked and _came(run, t.scene), "Cobb's ladder at"))
+    return out
+
+
+def climb(library: Library, target: Target) -> Branch:
+    """The branch of `target` (`_climbed`), played in this process."""
+    return _climbed(library, Forked(library), [target], 1)[0]
 
 
 def check_assessor(library: Library, jobs: int = 1, held_file: Path = HELD_FILE) -> Climbed:
     """Every target's branch, played across `jobs` processes, judged against the held list."""
-    branches = tuple(map_forked(library, climb, list(targets(library.world())), jobs))
+    with Forked(library, jobs) as pool:
+        branches = tuple(_climbed(library, pool, list(targets(library.world())), max(jobs, 1)))
     return Climbed(branches, judged(branches, load_held(held_file), "assessor"))
