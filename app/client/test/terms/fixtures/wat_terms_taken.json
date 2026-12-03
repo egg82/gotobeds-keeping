@@ -15,7 +15,7 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "ivy_ache_rheumatism",
+   "beat": "ivy_stomach_bad",
    "kind": "diagnosis",
    "who": [
     {
@@ -26,7 +26,7 @@
    ],
    "lines": [
     {
-     "id": "ivy_ache_rheumatism_ask",
+     "id": "ivy_stomach_bad_ask",
      "speaker": {
       "kind": "villager",
       "id": "ivy",
@@ -35,22 +35,22 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "My knuckles ache in the mornings. I think it's ",
+       "text": "I was sick half the night. I expect I caught a chill, sleeping cold. Could you make me up ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "rheumatism",
+       "text": "some warm ginger",
        "points_at": [
         {
          "kind": "condition",
-         "id": "rheumatism"
+         "id": "stomach_chill"
         }
        ],
        "cue": null
       },
       {
-       "text": ". Could you make me up some willow-bark tea?",
+       "text": "?",
        "points_at": [],
        "cue": null
       }
@@ -60,7 +60,7 @@
      "light": null
     },
     {
-     "id": "ivy_ache_rheumatism_signs",
+     "id": "ivy_stomach_bad_signs",
      "speaker": {
       "kind": "villager",
       "id": "ivy",
@@ -69,32 +69,32 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The knuckles have swollen, look",
+       "text": "It came on after supper",
        "points_at": [
         {
          "kind": "feature",
-         "id": "swollen"
+         "id": "after_food"
         }
        ],
        "cue": null
       },
       {
-       "text": ". And ",
+       "text": ". I'd kept a bit of mutton too long, I think. And ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "they're always worse when it's damp",
+       "text": "I've been hot and cold ever since",
        "points_at": [
         {
          "kind": "feature",
-         "id": "damp"
+         "id": "feverish"
         }
        ],
        "cue": null
       },
       {
-       "text": ", which is most of the time here.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }
@@ -104,7 +104,7 @@
      "light": null
     },
     {
-     "id": "ivy_ache_rheumatism_news",
+     "id": "ivy_stomach_bad_news",
      "speaker": {
       "kind": "villager",
       "id": "ivy",
@@ -113,7 +113,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The landlady at the inn has a new girl helping in the kitchen. She dropped a whole tray of cups on her first day.",
+       "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them.",
        "points_at": [],
        "cue": null
       }
@@ -123,7 +123,7 @@
      "light": null
     }
    ],
-   "case": "ache_rheumatism",
+   "case": "stomach_bad",
    "guided": false,
    "trade": null,
    "picks": null,
