@@ -1,7 +1,7 @@
 """Steered runs played across worker processes: each run is deterministic and independent of the others, so `jobs`
 processes forked from this one play them and send the runs back in order, and the checks that read them are unchanged.
 A check that reads one run alone (a branch's judge) is made in the worker that played it.
-The pull request's `sim-sweep` job passes `--jobs` to fit its timeout; locally the default plays them in this process."""
+CI passes `--jobs` to fit its timeouts; locally the default plays them in this process."""
 
 import multiprocessing
 from collections.abc import Callable, Iterator
