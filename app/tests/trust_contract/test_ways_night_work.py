@@ -3,8 +3,6 @@ work owed settles at night, so a way finished by a morning's scene that waits on
 not left open for something else to close unseen (#486)."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import Reach, State, World, new_game, reach
 from gotobeds_app.engine.day import Slot
 from gotobeds_app.engine.state import Open
@@ -25,7 +23,6 @@ def test_the_night_before_the_morning_scene_can_still_do_the_work() -> None:
     assert r is not None and r.open
 
 
-@pytest.mark.xfail(strict=True, reason="#486: owed night work is taken to settle at any slot from now")
 def test_the_morning_scene_comes_before_the_work_is_done() -> None:
     r, _ = _bryony_on(89, Slot.MORNING)
     assert r is not None and (r.finished, r.open) == (False, False)
