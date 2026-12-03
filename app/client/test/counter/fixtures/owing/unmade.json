@@ -1,5 +1,5 @@
 {
- "save_id": 29,
+ "save_id": 30,
  "commands": 15,
  "day": 4,
  "month": 2,
@@ -212,7 +212,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
-    "portrait": null
+    "portrait": "wat"
    },
    "trust": 0
   },

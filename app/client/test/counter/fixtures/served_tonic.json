@@ -146,7 +146,7 @@
     "patron": {
      "id": "wat",
      "name": "Wat Fenner",
-     "portrait": null
+     "portrait": "wat"
     },
     "trust": 0
    },

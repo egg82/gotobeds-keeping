@@ -14,7 +14,7 @@ const before = night as StateView;
 const after = (tied as CommandResult).state;
 
 const room = backRoomFrom(before);
-assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner',
+assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: 'wat', who: 'Wat Fenner',
   renew: null }]);
 assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said(w.price) })), [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
@@ -66,7 +66,7 @@ assert.equal(said(backRoomFrom({ ...after, costs: { ...after.costs, years_spent:
 const slackState = slackNight as StateView;
 const [slack] = backRoomFrom(slackState).rings;
 assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: shown(slack.renew.price) } }, {
-  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
+  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: 'wat', who: 'Wat Fenner',
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',

@@ -388,6 +388,58 @@
   },
   {
    "villager": {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
+   },
+   "book": {
+    "villager": {
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
+    },
+    "trades": "She pays in eggs from her hens.",
+    "ebba": []
+   },
+   "entries": [
+    {
+     "id": "ivy_widowed",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She lost her husband last year, after nursing him through a long illness.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
+  },
+  {
+   "villager": {
     "id": "josiah",
     "name": "Josiah Thurlow",
     "portrait": "josiah"
