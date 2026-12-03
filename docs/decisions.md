@@ -1457,9 +1457,11 @@ back-room latch. Read on a played Thursday, the same lines are what she finds on
 number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
 the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
 stale. The morning tells the
-highest stage read since the played day before and no lower one (design ruling on #478): a weighing told beside the
-notice would warn of what has already happened, so the lower stage's scene is dropped, whichever order the visits
-came in. Its effects still happened on its Thursday, and `cobb_inspector` is learned on meeting him, not on the weighing.
+highest stage read since the played day before, and any lower one only if it carries an effect (`Stage.has_effect`,
+every `Stage` field outside `TELLING`; design ruling on #478). A weighing told beside the notice would warn of what has
+already happened, so it is dropped, whichever order the visits came in; a notice told beside the seal stays, since it
+is how the player hears the book is taken, and the two come in level order. `cobb_inspector` is learned on meeting him,
+not on the weighing.
 Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
 effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
 

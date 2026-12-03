@@ -1,7 +1,7 @@
 """The Assessor (`engine/marsh/assessor.py`): his ladder read from the chalk, his visits, the book away, the sealed back
 room and the scenes that ride along. The calendar is build.py's (chalk on Saturdays: days 6, 13, 20, 27, 34) with
 Cobb on Thursdays (days 4, 11, 18, 25, 32, 39)."""
-from dataclasses import replace
+from dataclasses import fields, replace
 
 import pytest
 
@@ -9,7 +9,7 @@ from gotobeds_app.engine import (NO_CONTENT, Assessor, Days, Make, PlayedDay, Re
                                  Stage, State, Visit, World, by_heart, book_back, calendar_from_data, calls, counter,
                                  enter, is_shut, level_now, make, owe, sealed_until)
 from gotobeds_app.content import check_content
-from gotobeds_app.engine.content.assessor import assessor_from_data
+from gotobeds_app.engine.content.assessor import TELLING, assessor_from_data
 from gotobeds_app.engine.content.error import ContentFormatError
 from tests.marsh_contract.build import calendar_data, on
 
@@ -130,7 +130,7 @@ def test_a_visit_on_a_day_nobody_played_is_told_once_on_the_next_played_morning(
     again = on(27, (*STUCK_FOUR[:3], 22))
     assert {d: s for d, s in stages(again, world()).items() if s} == {18: "weighs", 25: "notice", 32: "seal"}
     late = world(scenes=SCENES, days=_played(17, 33))
-    assert _beats(late, again, 33) == ["pat_visit", "seal"]
+    assert _beats(late, again, 33) == ["pat_visit", "notice", "seal"], "the weighing drops; the notice took the book"
 
 
 def test_a_lower_stage_is_not_told_on_the_morning_a_higher_one_is() -> None:
@@ -144,6 +144,22 @@ def test_the_highest_stage_alone_is_told_whichever_order_the_visits_came_in() ->
     w = world(scenes=SCENES, days=_played(17, 33))
     assert {d: s for d, s in stages(state, w).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
     assert _beats(w, state, 33) == ["pat_visit", "notice"], "weighs, notice, then weighs again: only notice"
+
+
+def test_every_stage_field_but_the_telling_ones_counts_as_an_effect() -> None:
+    plain = Stage("s", "n", "l", 1, "sc", "draft")
+    assert not plain.has_effect
+    for f in fields(Stage):
+        if f.name not in TELLING:
+            assert replace(plain, **{f.name: 1}).has_effect, f"{f.name} is not counted as an effect"
+    assert TELLING <= {f.name for f in fields(Stage)}
+
+
+def test_a_stage_that_takes_something_is_told_beside_a_higher_one() -> None:
+    state = on(33, (*STUCK_FOUR[:3], 22))
+    w = world(scenes=SCENES, days=_played(17, 19, 33))
+    assert _beats(w, state, 19) == ["pat_visit", "weighs"]
+    assert _beats(w, state, 33) == ["pat_visit", "notice", "seal"], "the book is taken (notice) and the room sealed"
 
 
 def test_wat_warns_only_of_a_visit_at_his_stage_or_higher() -> None:
