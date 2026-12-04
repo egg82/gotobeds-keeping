@@ -84,7 +84,9 @@ piece and the fog and light from them, and the turning pages name the season.
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a
 failure, and each player policy's estimated hours a run beside this band, so it is plain whether content needs adding
-or trimming. The band is read on a policy's mean over its runs: a single run a little under 10 hours asks for nothing,
+or trimming. The band is read on `hours_model`, the simulator's priced hours, as a relative pacing check between
+policies and across changes, not as real playtime: logged play puts a first ending at about 3 to 5 hours, and the owner
+has accepted the shorter game (2026-12-03). Nothing is padded or tuned toward length. The band is read on a policy's mean over its runs: a single run a little under 10 hours asks for nothing,
 a policy mean under 10 hours does (design session ruling on #457). A policy that pursues one way can fall a little
 under the band on `hours_model`, because it skips other story by choice; that is not a pacing fault (#528: in green,
 aims_one for nine_nights and sent_home ran 0.32-0.39 h under the others, all of it story serves, releasings, terms
@@ -284,7 +286,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a day: the check
   refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
   hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
-  hour band.
+  hour band, read on `hours_model` as a relative check, not real playtime.
 - **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
   April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
   their own manner, so each has one served, one let-go and one missed exit shared by all their ordinary visits. A serve
