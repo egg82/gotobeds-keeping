@@ -22,7 +22,7 @@ import { loadCounter, openShop, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { DOWN_LINE, play, settle, type Step } from './talk/play';
+import { DOWN_LINE, REFUSED_LINE, play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import { atEnd, keptIndex, talkFor, type Item, type Talk } from './talk/talk';
 import { fitBackdrop, takeOver } from './backdrop';
@@ -164,6 +164,7 @@ export class CounterState implements PageState {
     this.show(doc, layer);
     const room = this.room;
     if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
+    if (loaded.kind === 'refused') room?.querySelector('.surface')?.append(notice(doc, REFUSED_LINE));
     if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
     if (loaded.kind === 'counter' && needsName(loaded.counter)) {
       this.stack.push(new OpeningState(this.stack, loaded.counter, (counter) => this.named(counter)));

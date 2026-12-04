@@ -15,6 +15,15 @@ from .day_views import MarkView, day_view
 log = logging.getLogger("gotobeds.api")
 
 
+class LogRefused(RuntimeError):
+    """A stored log the current rules refuse on replay: a defect in a rules change, never the player's. The save is
+    untouched; the API answers 503 `save_refused` for it, and the list shows it without a summary."""
+
+    def __init__(self, save_id: int, position: int, reason: str):
+        super().__init__(f"stored log refused on replay: {reason}")
+        self.save_id, self.position, self.reason = save_id, position, reason
+
+
 class SaveSummary(BaseModel):
     """Where the save's calendar stands, from replaying its log; the page never shows a year."""
 
@@ -39,7 +48,8 @@ class SaveInfo(BaseModel):
     """When its log last grew, or when it was made. For ordering; never shown as a time ago."""
     commands: int
     summary: SaveSummary | None
-    """None only when a newer build last wrote the save and this one cannot replay it; the page shows its number alone."""
+    """None when a newer build last wrote the save and this one cannot replay it, or when the current rules refuse its
+    log (`save.replay_refused`, a defect); the page shows its number alone."""
 
 
 def replayed(stored: Stored, world: engine.World, whole: Callable[[], Stored]) -> tuple[Stored, engine.State]:
@@ -54,11 +64,26 @@ def replayed(stored: Stored, world: engine.World, whole: Callable[[], Stored]) -
         except ValueError:
             logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=stored.snapshot.position)
             stored = whole()
+    commands = [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail]
     try:
-        return stored, engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail], world,
-                                     start=start)
+        return stored, engine.replay(stored.seed, commands, world, start=start)
     except engine.Refused as refused:
-        raise RuntimeError(f"stored log refused on replay: {refused.reason}") from refused
+        first = 0 if start is None or stored.snapshot is None else stored.snapshot.position
+        position = first + refused_at(stored.seed, commands, world, start)
+        logs.error(log, "save.replay_refused", save=stored.info.save_id, position=position, reason=refused.reason)
+        raise LogRefused(stored.info.save_id, position, refused.reason) from refused
+
+
+def refused_at(seed: int, commands: list[engine.Command], world: engine.World, start: engine.State | None) -> int:
+    """The index of the first command the rules refuse, stepping from `start` (or a new game); only after a replay was
+    refused, so the ordinary read pays nothing for it."""
+    state = engine.new_game(seed, world) if start is None else start
+    for index, command in enumerate(commands):
+        try:
+            state = engine.apply(state, command, world)
+        except engine.Refused:
+            return index
+    return len(commands)
 
 
 def loaded(svc: Services, account_id: int, save_id: int, stored: Stored) -> tuple[Stored, engine.State]:
@@ -90,9 +115,12 @@ def summary_of(state: engine.State, world: engine.World) -> SaveSummary:
 
 def summarised(svc: Services, account_id: int, info: Info) -> SaveInfo:
     """The save with its summary, replayed from its log. A save a newer build last wrote cannot be replayed here and
-    has no summary; any other failure is the caller's."""
+    has no summary; nor has one whose log the current rules refuse, logged so the list still loads. Any other failure
+    is the caller's."""
     try:
         stored, state = current(svc, account_id, info.save_id)
+    except LogRefused:
+        return save_info(info, None)
     except Unavailable as unavailable:
         if unavailable.reason != "newer_build":
             raise

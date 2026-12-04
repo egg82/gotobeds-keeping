@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException
 from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused, RateLimited
 from ..engine import Refused
 from ..saves.interface import LogFull, NotFound, Stale, TooManySaves, Unavailable
+from .save_views import LogRefused
 
 RETRY_AFTER_S = 5
 
@@ -78,6 +79,10 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(Unavailable)
     def unavailable(request: Request, ex: Unavailable) -> JSONResponse:
         return _unavailable()
+
+    @app.exception_handler(LogRefused)
+    def log_refused(request: Request, ex: LogRefused) -> JSONResponse:
+        return body(503, "save_refused")
 
     @app.exception_handler(AccountsUnavailable)
     def accounts_unavailable(request: Request, ex: AccountsUnavailable) -> JSONResponse:
