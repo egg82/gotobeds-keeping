@@ -1461,9 +1461,8 @@ First and stays a threading. Four days because the bible's "within days" is shor
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play. Mother Sedge's three
 rings hang slack for one night each (`slack` in `rings.json`): they are renewed in one tap with nothing to make, so
 their one night needs no cart day. A stay-up is deliberately left as the way out of their crowded night: a night bought
-with the next morning's sleep, the counter slot slept through, stated before the player commits. Day 47 is played for
-that reason, with its ordinary morning, so the morning a stay-up on night 46 costs holds customers (design ruling on
-#166).
+with sleep, stated before the player commits. Day 47 is not a played day, so a stay-up on night 46 costs the sleep and
+no counter; a skipped morning costs no more than the spend.
 
 The bible has Wat's second ask bring more keepings than the nights allow: of Mother Sedge's three rings, one falls due
 in 2 days and the other two on the same night in 6 (owner, 2026-12-03). That is the ferryman's on day 42 and the
