@@ -38,17 +38,17 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Bryony Teale ",
+      "text": "Bryony Teale comes in out of the fog, and ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "comes in out of the fog",
+      "text": "the bell over the door rings",
       "points_at": [],
       "cue": "door"
      },
      {
-      "text": " with her basket on her arm, and stamps the frost off her boots on the mat.",
+      "text": ". She has her basket on her arm and stamps the frost off her boots on the mat.",
       "points_at": [],
       "cue": null
      }

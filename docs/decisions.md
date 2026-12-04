@@ -1914,10 +1914,15 @@ written into the line. Each ending has two or three shared exits and the visit's
 neighbouring visits differ and the same visit always says the same one. The content check holds the rule
 (`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
 reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
-it that carries one, and every exit line has the door's cue.
+it that carries one, and every exit line has a door's cue.
 
-The door's sound is the exit line's span `cue`, `"door"`; the page plays the existing door gust for it once, as the
-line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). No new audio was cut for it.
+The door's sound is the span `cue`, `"door"`, on an exit line and on a visitor's arrival; the page plays the shop door's
+bell for it once, as the line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). The bell is a
+CC0 pair of brass strikes (freesound 531031), cut through `tools/assets/specs/sound.py`. The bell hangs over the shop
+door only: a line at the back step (a visit that opens there) carries the cue `"back_door"` instead, which plays the
+gust, and the exit check accepts either cue. A line is cued by where it happens, never by its words.
+A shop-door line may say the bell rings, because the bell is what plays; one that says the door closes softly still
+has the bell ring, once.
 
 Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
 Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
@@ -2484,7 +2489,7 @@ The page plays music by place: a quiet, sparse loop outside the door on the titl
 with every layer, and the same track thinned to its slowest layer in the back room. Outside the window it plays rain
 only on a day the calendar says rains, and wind on any other (design ruling on #113). Stepping from the shop into the
 back room fades the full mix to the thinned one in step, quiets the weather, brings a clock up and lets in one gust at
-the door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
+the back room's door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
 of it plays under the shop's own music. The place is a field each page state gives (`hearing()`), and the weather is
 the calendar's id on the day, never a roll or the wall clock. Nothing is timed and no server state changes: the fades
 are presentation, and the only thing kept is the player's Sound and Volume choice, per browser with the other prefs.
@@ -2494,7 +2499,7 @@ no autoplay and no prompt to enable it (design ruling on #113).
 A phone holds no more than 48 MB of decoded sound at once (a decoded second is 4 bytes a channel at 48 kHz), in any
 place and while crossing between two: the page decodes only the current place's sounds and drops the rest once they
 have faded out, the shop's music is one whole phrase of 60 s or less, chosen where the bars after it sound most like
-its first bars, and every bed and the gust are mono. The causeway's loop stays whole, in mono, because its bars do not
+its first bars, and every bed, the gust and the bell are mono. The causeway's loop stays whole, in mono, because its bars do not
 fall on an even grid to cut on. `app/client/test/sound/budget.test.ts` sums it from sizes captured from the real cut
 set.
 

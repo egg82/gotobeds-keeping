@@ -28,7 +28,7 @@
   {"id": "bryony_caught_out", "speaker": "bryony", "mood": "sheepish", "source": "draft",
    "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it once it's made."},
   {"id": "bryony_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony tucks the cloth back over her basket and "}, {"text": "ducks out under the low lintel", "cue": "door"}, {"text": ". Gran will have an opinion on whatever is in it by supper."}
+    {"text": "Bryony tucks the cloth back over her basket and "}, {"text": "ducks out under the low lintel, and the bell rings behind her", "cue": "door"}, {"text": ". Gran will have an opinion on whatever is in it by supper."}
   ]},
   {"id": "bryony_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Bryony "}, {"text": "steps down into the yard with her empty basket", "cue": "door"}, {"text": "."}
@@ -1205,24 +1205,24 @@
   ]},
   {"id": "abner_maud_sleep_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"No, of course. I shouldn't have asked,\" Abner says. He "},
-    {"text": "closes the door as quietly as he can", "cue": "door"},
+    {"text": "closes the door as quietly as he can, but the bell over it rings all the same", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Nan Teale "},
-    {"text": "stumps off across the yard at her own pace", "cue": "door"},
+    {"text": "stumps off across the yard at her own pace", "cue": "back_door"},
     {"text": ". Nan wants it by "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"Don't think I'll stop asking,\" Nan says, and "},
-    {"text": "she turns her back on your step and goes", "cue": "door"},
+    {"text": "she turns her back on your step and goes", "cue": "back_door"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"I'll walk round that fair on good knees and hate every step,\" Nan says. "},
-    {"text": "You shut the back door after her", "cue": "door"},
+    {"text": "You shut the back door after her", "cue": "back_door"},
     {"text": "."}
   ]},
   {"id": "bryony_keep_cottage_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1319,7 +1319,7 @@
   ]},
   {"id": "abner_maud_dropsy_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"Well. She's breathing, and she's cross with me. I'll count that.\" Abner "},
-    {"text": "pulls the door to gently", "cue": "door"},
+    {"text": "pulls the door to gently, and the bell gives one small ring", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "abner_maud_changing_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1506,7 +1506,7 @@
   ]},
   {"id": "amos_bell_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"The handbell will have to do,\" Amos says, and he "},
-    {"text": "lets the door close softly", "cue": "door"},
+    {"text": "lets the door close softly, and the bell over it rings once", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "josiah_shawl_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1830,7 +1830,7 @@
   ]},
   {"id": "wilf_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wilf grins and "},
-    {"text": "is off out of the door", "cue": "door"},
+    {"text": "is off out of the door, and the bell jangles behind him", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "wilf_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -2463,15 +2463,15 @@
   {"id": "wilf_stomach_chill_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". They make me curl up like a hedgehog."}]},
   {"id": "wilf_ache_stiff_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It gets better once I'm moving about", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's worst first thing, when I get up."}]},
   {"id": "wilf_ache_sprain_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't make it better", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's worse when I try to run."}]},
-  {"id": "bryony_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Bryony Teale "}, {"text": "comes in out of the fog", "cue": "door"}, {"text": " with her basket on her arm, and stamps the frost off her boots on the mat."}]},
+  {"id": "bryony_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Bryony Teale comes in out of the fog, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": ". She has her basket on her arm and stamps the frost off her boots on the mat."}]},
   {"id": "bryony_greets", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "It's bitter out, and the fog's right down over the posts. Gran said I'd catch my death coming out in it, but I've never caught anything yet."},
   {"id": "wilf_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Wilf Saberton "}, {"text": "is at the door", "cue": "door"}, {"text": " with his sleeves wet to the elbow."}]},
   {"id": "wilf_greets", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "I bet you a penny I can tell what's in every jar on that shelf without reading the labels."},
-  {"id": "josiah_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Josiah Thurlow "}, {"text": "comes in", "cue": "door"}, {"text": " from his cart with the cold on his coat."}]},
+  {"id": "josiah_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "The bell over the door rings", "cue": "door"}, {"text": " and Josiah Thurlow comes in from his cart with the cold on his coat."}]},
   {"id": "josiah_greets", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "There you are, then. The road down from Coldhythe is ruts the whole way, and I've been shaken about like a sack of turnips."},
   {"id": "wat_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Wat Fenner "}, {"text": "ducks in under the lintel", "cue": "door"}, {"text": " with straw on his coat, smelling of the stable."}]},
   {"id": "wat_greets", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Good, you're in. I've been turned away from one door already this week, and I've a mare waiting on me at the smithy."},
-  {"id": "lettice_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lettice Crane "}, {"text": "comes in", "cue": "door"}, {"text": " with her sleeves rolled up and an apron still tied over her skirt."}]},
+  {"id": "lettice_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "The bell over the door jangles", "cue": "door"}, {"text": " and Lettice Crane comes in with her sleeves rolled up and an apron still tied over her skirt."}]},
   {"id": "lettice_greets", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "I can't stop long. I've left the girl minding the bar at the Bells, and she'll be giving the ale away."},
   {"id": "abner_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew wipes his boots on the step, twice over, before he looks up at you."},
   {"id": "abner_greets", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I'm sorry, are you open? I can come back later if you're not."},
@@ -2485,6 +2485,6 @@
   {"id": "ivy_greets", "speaker": "ivy", "mood": "sheepish", "source": "draft", "text": "I hope I'm not in your way. I sat up with my husband through all his illness last year, and I still never know what time of day it is."},
   {"id": "amos_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Amos Rook "}, {"text": "comes over from the church across the street", "cue": "door"}, {"text": " with chalk dust on his fingers."}]},
   {"id": "amos_greets", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it."},
-  {"id": "tom_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Tom Reeder "}, {"text": "lets himself in", "cue": "door"}, {"text": " with reed dust on his sleeves and stops just inside the door."}]},
+  {"id": "tom_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Tom Reeder lets himself in, and "}, {"text": "the bell over the door gives a small ring", "cue": "door"}, {"text": ". He has reed dust on his sleeves and stops just inside the door."}]},
   {"id": "tom_greets", "speaker": "tom", "mood": "sheepish", "source": "draft", "text": "Sorry. I've never been in here without Bryony doing the talking."}
 ]

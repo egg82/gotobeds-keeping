@@ -56,9 +56,9 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
              (figures and light only with a backdrop),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
-  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door",
-             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn") or the shop door's
-             sound ("door") at this span; you: the
+  span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door" | "back_door",
+             "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn"), the shop door's
+             bell ("door") or the back door's gust ("back_door") at this span; you: the
              span refers to the player, and says `text` until the player has earned their name ("address") or has a
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case

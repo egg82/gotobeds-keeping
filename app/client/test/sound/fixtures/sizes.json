@@ -3,6 +3,10 @@
   "channels": 1,
   "seconds": 6.839
  },
+ "ambience/door_bell": {
+  "channels": 1,
+  "seconds": 1.2
+ },
  "ambience/gust": {
   "channels": 1,
   "seconds": 3.0
