@@ -9,7 +9,7 @@ from pathlib import Path
 from gotobeds_app import engine
 from tests.sim_contract.lib import library
 
-SAVE = json.loads((Path(__file__).parents[1] / "playtest_contract" / "save6.json").read_text())
+SAVE = json.loads(Path(__file__).with_name("save6.json").read_text())
 INTRO_FIELDS = {"introducing", "bar_introduced", "introduced"}
 
 

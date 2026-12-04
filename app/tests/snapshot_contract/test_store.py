@@ -1,12 +1,14 @@
-"""Snapshot contract: what a store serves as a save's snapshot (saves/interface.py: `Snapshot`, `Stored.snapshot`,
-`Saves.append`, `Saves.delete`; docs/decisions.md, "The game is deterministic; chance decides flavour only")."""
+"""Checkpoint contract: where a store starts a save (saves/interface.py: `Snapshot`, `Stored.snapshot`, `Saves.append`,
+`Saves.delete`; docs/decisions.md, "The game is deterministic; chance decides flavour only"). A command's write leaves
+the save's checkpoint, at the store's format, and every later build reads it whatever its rules."""
 import random
 from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine, func, select, update
 
-from gotobeds_app.db.tables import save_snapshots
+from gotobeds_app import engine
+from gotobeds_app.db.tables import save_checkpoints
 from gotobeds_app.saves.interface import Snapshot, Stale, Unavailable
 from tests.saves_contract.world import World
 from tests.snapshot_contract.digest import other_rules
@@ -14,6 +16,8 @@ from tests.snapshot_contract.runs import WALKS, walk
 from tests.snapshot_contract.store import check_served, commands, grow, wire
 
 W = walk(*WALKS[0])
+FORMAT = engine.FORMAT
+"""The format the test stores write at (`tests/saves_contract/world.py`)."""
 
 
 def fresh(world: World) -> tuple[int, int]:
@@ -21,117 +25,119 @@ def fresh(world: World) -> tuple[int, int]:
     return account, world.saves.create(account).save_id
 
 
-def test_a_new_save_has_no_snapshot(pg: World):
+def point(k: int) -> Snapshot:
+    return Snapshot(k, wire(W, k), FORMAT)
+
+
+def test_a_new_save_has_no_start(pg: World):
     account, save = fresh(pg)
     assert pg.saves.load(account, save).snapshot is None
 
 
-def test_the_snapshot_written_with_the_commands_is_served_at_the_logs_length_exactly_as_written(pg: World):
+def test_the_checkpoint_written_with_the_commands_is_served_at_the_logs_length_exactly_as_written(pg: World):
     account, save = fresh(pg)
     grow(pg.saves, account, save, W, 0, 12)
-    assert pg.saves.load(account, save).snapshot == Snapshot(12, wire(W, 12))
+    assert pg.saves.load(account, save).snapshot == point(12)
 
 
-def test_a_write_with_no_snapshot_leaves_none_where_there_was_none(pg: World):
+def test_a_write_with_no_state_leaves_none_where_there_was_none(pg: World):
     account, save = fresh(pg)
     grow(pg.saves, account, save, W, 0, 12, snapshot=False)
     stored = pg.saves.load(account, save)
     assert stored.snapshot is None and stored.info.commands == 12
 
 
-def test_the_snapshot_is_replaced_forward_by_each_write_that_brings_one(pg: World):
+def test_the_checkpoint_is_moved_forward_by_each_write_that_brings_one(pg: World):
     account, save = fresh(pg)
     at = grow(pg.saves, account, save, W, 0, 12)
     at = grow(pg.saves, account, save, W, at, 13)
     at = grow(pg.saves, account, save, W, at, 30)
-    assert pg.saves.load(account, save).snapshot == Snapshot(30, wire(W, 30))
+    assert pg.saves.load(account, save).snapshot == point(30)
 
 
-def test_a_write_with_no_snapshot_never_leaves_one_that_is_past_the_logs_end_or_is_not_the_state_at_its_position(pg: World):
+def test_a_write_with_no_state_leaves_the_checkpoint_behind_with_the_commands_after_it(pg: World):
     account, save = fresh(pg)
     at = grow(pg.saves, account, save, W, 0, 12)
     grow(pg.saves, account, save, W, at, 20, snapshot=False)
     stored = pg.saves.load(account, save)
-    assert stored.info.commands == 20
+    assert stored.info.commands == 20 and stored.snapshot == point(12)
     check_served(stored, W)
 
 
-def test_a_refused_stale_write_leaves_the_log_and_the_snapshot_as_they_were(pg: World):
+def test_a_refused_stale_write_leaves_the_log_and_the_checkpoint_as_they_were(pg: World):
     account, save = fresh(pg)
     grow(pg.saves, account, save, W, 0, 12)
     with pytest.raises(Stale):
         grow(pg.saves, account, save, W, 5, 30)
     stored = pg.saves.load(account, save)
-    assert stored.info.commands == 12
-    assert stored.snapshot == Snapshot(12, wire(W, 12))
+    assert stored.info.commands == 12 and stored.snapshot == point(12)
 
 
-def test_a_build_older_than_the_saves_writer_cannot_change_its_snapshot(pg: World):
+def test_a_build_older_than_the_saves_writer_cannot_change_its_checkpoint(pg: World):
     account, save = fresh(pg)
     grow(pg.make_saves(5), account, save, W, 0, 12)
     with pytest.raises(Unavailable):
         grow(pg.make_saves(4), account, save, W, 12, 30)
-    stored = pg.make_saves(5).load(account, save)
-    assert stored.snapshot == Snapshot(12, wire(W, 12))
+    assert pg.make_saves(5).load(account, save).snapshot == point(12)
 
 
-def test_a_newer_build_serves_the_snapshot_an_older_one_made(pg: World):
-    """The digest, not the release number, is what a snapshot is read under (docs/decisions.md)."""
+def test_a_newer_build_with_other_rules_starts_from_the_checkpoint_an_older_one_wrote(
+        pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     account, save = fresh(pg)
     grow(pg.make_saves(5), account, save, W, 0, 12)
-    assert pg.make_saves(6).load(account, save).snapshot == Snapshot(12, wire(W, 12))
-
-
-def test_a_snapshot_is_not_served_to_a_build_with_other_rules_but_the_log_is(pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    account, save = fresh(pg)
-    grow(pg.saves, account, save, W, 0, 12)
     with other_rules(tmp_path, monkeypatch, "other"):
-        stored = pg.make_saves(1).load(account, save)
-    assert stored.snapshot is None
-    check_served(stored, W)
-    assert stored.info.commands == 12
+        stored = pg.make_saves(6).load(account, save)
+    assert stored.snapshot == point(12) and stored.tail == ()
 
 
-def test_the_build_that_made_a_snapshot_is_served_it_again_after_another_build_only_read(pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    account, save = fresh(pg)
-    grow(pg.saves, account, save, W, 0, 12)
-    with other_rules(tmp_path, monkeypatch, "other"):
-        pg.make_saves(1).load(account, save)
-    assert pg.make_saves(1).load(account, save).snapshot == Snapshot(12, wire(W, 12))
-
-
-def test_a_build_with_other_rules_never_reads_a_snapshot_the_first_made_even_after_growing_the_log_itself(pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+def test_the_last_checkpoint_is_whoever_wrote_last_whatever_their_rules(
+        pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     account, save = fresh(pg)
     grow(pg.saves, account, save, W, 0, 12)
     with other_rules(tmp_path, monkeypatch, "other"):
         other = pg.make_saves(1)
         grow(other, account, save, W, 12, 20, snapshot=False)
-        assert other.load(account, save).snapshot is None
+        assert other.load(account, save).snapshot == point(12)
         grow(other, account, save, W, 20, 25)
-        assert other.load(account, save).snapshot == Snapshot(25, wire(W, 25))
     back = pg.make_saves(1).load(account, save)
-    assert back.snapshot is None or back.snapshot == Snapshot(12, wire(W, 12))
+    assert back.snapshot == point(25)
     check_served(back, W)
 
 
-def test_a_snapshot_that_somehow_stands_past_the_logs_end_is_not_served(pg: World):
-    """Not reachable through `append`, whose snapshot is always at the log's length it makes; the docstring still promises
-    "at most the log's length", so a row that says otherwise is not served."""
-    account, save = fresh(pg)
-    grow(pg.saves, account, save, W, 0, 12)
-    assert pg.url is not None
-    database = create_engine(pg.url.replace("postgresql://", "postgresql+psycopg://"))
+def _set_checkpoint(world: World, **values: int) -> None:
+    assert world.url is not None
+    database = create_engine(world.url.replace("postgresql://", "postgresql+psycopg://"))
     try:
         with database.begin() as conn:
-            conn.execute(update(save_snapshots).values(position=13))
+            conn.execute(update(save_checkpoints).values(**values))
     finally:
         database.dispose()
+
+
+def test_a_checkpoint_that_somehow_stands_past_the_logs_end_is_not_served(pg: World):
+    """Not reachable through `append`, whose checkpoint is always at the log's length it makes; the docstring still
+    promises "at most the log's length", so a row that says otherwise is not served."""
+    account, save = fresh(pg)
+    grow(pg.saves, account, save, W, 0, 12)
+    _set_checkpoint(pg, position=13)
     stored = pg.saves.load(account, save)
-    assert stored.info.commands == 12
-    assert stored.snapshot is None
+    assert stored.info.commands == 12 and stored.snapshot is None
 
 
-def test_deleting_a_save_takes_its_snapshot_and_only_its_snapshot(pg: World):
+@pytest.mark.parametrize("fmt", [FORMAT + 1, FORMAT - 1])
+def test_a_write_never_moves_the_checkpoint_back_a_format(pg: World, fmt: int):
+    """A store writes at its own format: a checkpoint at a newer one (a build ahead of this store) stays as it is, and
+    one at an older one is moved forward."""
+    account, save = fresh(pg)
+    grow(pg.saves, account, save, W, 0, 12)
+    _set_checkpoint(pg, format=fmt)
+    grow(pg.saves, account, save, W, 12, 13)
+    found = pg.saves.load(account, save).snapshot
+    assert found is not None
+    assert (found.position, found.format) == ((12, fmt) if fmt > FORMAT else (13, FORMAT))
+
+
+def test_deleting_a_save_takes_its_checkpoint_and_only_its_checkpoint(pg: World):
     account, save = fresh(pg)
     other = pg.saves.create(account).save_id
     grow(pg.saves, account, save, W, 0, 12)
@@ -140,24 +146,23 @@ def test_deleting_a_save_takes_its_snapshot_and_only_its_snapshot(pg: World):
     database = create_engine(pg.url.replace("postgresql://", "postgresql+psycopg://"))
     try:
         with database.connect() as conn:
-            assert conn.execute(select(func.count()).select_from(save_snapshots)).scalar_one() == 2
+            assert conn.execute(select(func.count()).select_from(save_checkpoints)).scalar_one() == 2
             pg.saves.delete(account, save)
-            assert conn.execute(select(func.count()).select_from(save_snapshots)).scalar_one() == 1
-            assert pg.saves.load(account, other).snapshot == Snapshot(7, wire(W, 7))
+            assert conn.execute(select(func.count()).select_from(save_checkpoints)).scalar_one() == 1
+            assert pg.saves.load(account, other).snapshot == point(7)
             pg.saves.delete(account, other)
-            assert conn.execute(select(func.count()).select_from(save_snapshots)).scalar_one() == 0
+            assert conn.execute(select(func.count()).select_from(save_checkpoints)).scalar_one() == 0
     finally:
         database.dispose()
 
 
 @pytest.mark.parametrize("seed", range(6))
-def test_whatever_the_sequence_of_writes_and_builds_the_snapshot_served_is_one_the_log_gives(pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, seed: int):
-    """A build with other rules writes the new game's state as its snapshot, which is wrong at every position past 0: the
-    build that serves it would show a wrong state, and the first build must never be served it."""
+def test_whatever_the_sequence_of_writes_and_builds_the_start_served_is_the_last_written_and_the_log_gives_it(
+        pg: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, seed: int):
     rng = random.Random(seed)
     w = walk(*WALKS[1])
     account, save = fresh(pg)
-    at = 0
+    at, last = 0, None
     for step in range(16):
         if at >= len(w.log) - 1:
             break
@@ -168,10 +173,11 @@ def test_whatever_the_sequence_of_writes_and_builds_the_snapshot_served_is_one_t
                 pg.saves.append(account, save, at + 1, commands(w, at + 1, end + 1), wire(w, end + 1))
         elif roll < 0.35:
             with other_rules(tmp_path, monkeypatch, f"other{step}"):
-                pg.make_saves(1).append(account, save, at, commands(w, at, end), wire(w, 0))
-            at = end
+                at = last = grow(pg.make_saves(1), account, save, w, at, end)
         else:
             at = grow(pg.saves, account, save, w, at, end, snapshot=roll < 0.85)
+            last = at if roll < 0.85 else last
         stored = pg.saves.load(account, save)
         check_served(stored, w)
-        assert stored.info.commands == at
+        assert stored.info.commands == at and (stored.snapshot is None) == (last is None)
+        assert stored.snapshot is None or stored.snapshot.position == last

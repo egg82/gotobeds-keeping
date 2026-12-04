@@ -10,8 +10,9 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import insert as upsert
 
 from . import accounts as account_rows
+from .checkpoints import CheckpointRecord, written
 from .places import PlaceRecord
-from .tables import save_commands, save_places, save_snapshots, saves
+from .tables import save_checkpoints, save_commands, save_places, save_snapshots, saves
 
 Json = dict[str, object]
 
@@ -46,10 +47,12 @@ class TimedCommand:
 class SnapshotRecord:
     position: int
     state: Json
+    format: int | None = None
+    """The checkpoint's stored format; None for a snapshot, made under the reader's own rules and so at its format."""
 
 
 type Loaded = tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None, PlaceRecord | None]
-"""A save, the commands from its snapshot's position on, that snapshot, and its place."""
+"""A save, the commands from its start's position on, that start (its snapshot or its checkpoint), and its place."""
 
 
 def _record(row: Row[Any]) -> SaveRecord:
@@ -102,24 +105,31 @@ def every(conn: Connection) -> list[Listed]:
 
 
 def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,
-                  limit: int | None = None) -> Loaded | None:
-    """One save, its snapshot made under `rules` and the commands from the snapshot's position on (the whole log when it
-    has none, or `rules` is None), the first `limit` of them when given, from a single statement so they agree; None
-    when the account has no such save. The snapshot's state is sent on the first row only."""
-    start = func.coalesce(save_snapshots.c.position, 0)
-    snapped = false() if rules is None else and_(save_snapshots.c.save_id == saves.c.id, save_snapshots.c.rules == rules)
-    first = or_(save_commands.c.position.is_(None), save_commands.c.position == start)
+                  limit: int | None = None, cached: bool = True) -> Loaded | None:
+    """One save, where a load starts and the commands from there (the whole log when it has no start, or `rules` is None),
+    the first `limit` of them when given, from a single statement so they agree; None when the account has no such save.
+    The start is its snapshot made under `rules` when that is at least as far as its checkpoint, else its checkpoint,
+    whatever rules made it; never the snapshot when not `cached`. The start's state is sent on the first row only."""
+    snap, point = save_snapshots.c, save_checkpoints.c
+    snapped = false() if rules is None or not cached else and_(snap.save_id == saves.c.id, snap.rules == rules)
+    pointed = false() if rules is None else point.save_id == saves.c.id
+    from_snap = and_(snap.position.is_not(None), or_(point.position.is_(None), snap.position >= point.position))
+    position = case((from_snap, snap.position), else_=point.position)
+    first = or_(save_commands.c.position.is_(None), save_commands.c.position == func.coalesce(position, 0))
     rows = conn.execute(
-        select(*saves.c, save_commands.c.kind, save_commands.c.payload, save_snapshots.c.position.label("snap_position"),
-               case((first, save_snapshots.c.state)).label("snap_state"), save_places.c.position.label("place_position"),
+        select(*saves.c, save_commands.c.kind, save_commands.c.payload, position.label("snap_position"),
+               case((and_(first, from_snap), snap.state), (first, point.state)).label("snap_state"),
+               case((~from_snap, point.format)).label("snap_format"), save_places.c.position.label("place_position"),
                save_places.c.showing.label("place_showing"), case((first, save_places.c.place)).label("place_fields"))
-        .select_from(saves.outerjoin(save_snapshots, snapped).outerjoin(save_places, save_places.c.save_id == saves.c.id)
-                     .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id, save_commands.c.position >= start)))
+        .select_from(saves.outerjoin(save_snapshots, snapped).outerjoin(save_checkpoints, pointed)
+                     .outerjoin(save_places, save_places.c.save_id == saves.c.id)
+                     .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id,
+                                                    save_commands.c.position >= func.coalesce(position, 0))))
         .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position).limit(limit)).all()
     if not rows:
         return None
     head = rows[0]
-    snapshot = None if head.snap_position is None else SnapshotRecord(head.snap_position, dict(head.snap_state))
+    snapshot = None if head.snap_position is None else SnapshotRecord(head.snap_position, dict(head.snap_state), head.snap_format)
     place = None if head.place_position is None else PlaceRecord(head.place_position, head.place_showing, dict(head.place_fields))
     return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot, place
 
@@ -144,21 +154,17 @@ def lock(conn: Connection, account_id: int, save_id: int) -> Locked | None:
 
 
 def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int,
-           snapshot: tuple[str, Json] | None = None, place: PlaceRecord | None = None) -> SaveRecord:
+           checkpoint: CheckpointRecord | None = None, place: PlaceRecord | None = None) -> SaveRecord:
     """Adds `commands` to the log of a save `lock` returned, and records the count, the time and the writing build.
-    `snapshot`, (rules, state), is the state the grown log gives: it replaces the save's snapshot when that is older or
-    made under other rules, in the same statement as the count. `place` replaces the save's place in that statement too."""
+    `checkpoint` is the state the grown log gives: it becomes the save's checkpoint at the log's new length, forward only
+    (`checkpoints.written`), in the same statement as the count. `place` replaces the save's place in that statement
+    too, so the count, the checkpoint and the place commit together or not at all."""
     total = held.commands + len(commands)
     conn.execute(insert(save_commands), [{"save_id": held.id, "position": held.commands + i, "kind": c.kind,
                                           "payload": c.payload, "committed_at": now} for i, c in enumerate(commands)])
     counted = update(saves).where(saves.c.id == held.id).values(commands=total, updated_at=now, release=release)
-    if snapshot is not None:
-        new = upsert(save_snapshots).values(save_id=held.id, position=total, rules=snapshot[0], state=snapshot[1])
-        new = new.on_conflict_do_update(
-            index_elements=[save_snapshots.c.save_id],
-            set_={"position": new.excluded.position, "rules": new.excluded.rules, "state": new.excluded.state},
-            where=or_(save_snapshots.c.position < new.excluded.position, save_snapshots.c.rules != new.excluded.rules))
-        counted = counted.add_cte(new.cte("snapshot"))
+    if checkpoint is not None:
+        counted = counted.add_cte(written(held.id, total, release, checkpoint).cte("checkpoint"))
     if place is not None:
         kept = upsert(save_places).values(save_id=held.id, position=place.position, showing=place.showing, place=place.place)
         kept = kept.on_conflict_do_update(index_elements=[save_places.c.save_id], set_={

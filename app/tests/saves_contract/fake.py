@@ -77,7 +77,7 @@ class FakeSaves:
         with self.s.lock:
             return [self._info(i) for i, r in self.s.saves.items() if r.account == account_id]
 
-    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
+    def load(self, account_id: int, save_id: int, whole: bool = False, cached: bool = True) -> Stored:
         with self.s.lock:
             r = self._own(account_id, save_id)
             if r.release > self.release:

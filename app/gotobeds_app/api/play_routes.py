@@ -128,11 +128,11 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     state = engine.apply(before, command, svc.world)
     passed, skip_said = passing(before, command, svc.world)
     said, meets = said_lines(before, state, command, svc.world)
-    place = next_place(stored.place, before, state, command, said + skip_said, passed, svc.world)
+    place = next_place(save_id, stored.place, before, state, command, said + skip_said, passed, svc.world)
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)), place=place)
     keep_earned(svc, account, state)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
     return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
-                         place=place_view(place, state, svc.world))
+                         place=place_view(save_id, place, state, svc.world))

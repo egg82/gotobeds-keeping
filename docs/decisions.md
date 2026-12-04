@@ -98,51 +98,54 @@ was committed, never guessed once play has measured it (owner, on #308).
 A brew's outcome is fixed by what goes in, and every minigame case is a pure function of its pieces. Chance picks which
 villager comes in and what they say, through seeded shuffle bags drawn from one source per save; it never decides
 whether an ingredient arrives, a puzzle can be solved or a deadline can be met. A save is its seed plus the log of the
-player's commands, so any save can be replayed exactly.
+player's commands. A save's log is exact under the rules it was played under; across a rules change, the checkpoint is
+the truth and the log is history.
 
-Replay starts from the save's snapshot: the state after its latest command, written beside the log in the same
-statement that grows it. The log stays the truth and the snapshot is a cache. It is read only by a build whose package
-digest made it (`app/gotobeds_app/saves/rules.py`), so any deploy that changes the package makes each save's next
-request replay the whole log once, and no build ever reads a state another build's rules produced. A read that replayed
-past its snapshot leaves one at the log length it loaded, so the next read does not replay again. That write is a cache
-fill and never costs the read: it never holds the save's row, gives up rather than wait on a lock a command holds,
-writes nothing over a later snapshot or for a save a later build wrote, and a database error leaves it unwritten.
-While a deploy rolls, old and new pods share each save's one snapshot: each read that replayed takes it for its own
-build at the same position, so reads served by both builds by turns each replay the whole log, as they all did before
-reads wrote snapshots; once the old pods are gone the save's next read settles it. Those whole-log loads, and the
-first reads that arrive together after a deploy, take turns in each process, at most half its pooled connections at
-once, so they never take the connections other players' requests need; one that waits past the pool's checkout budget
-answers 503 and the page retries (docs/engineering.md, "Replay cost"). Without it a
-late-game command measured well past 100 ms on the cluster's slower nodes (docs/engineering.md, "Replay cost"). A snapshot the engine cannot
-read (the wrong shape) is skipped and the whole log replayed.
+Each command writes the save's checkpoint in the statement that grows the log: the state the grown log gives, at the
+log's new length, with the state's stored `FORMAT`, the writing build's package digest
+(`app/gotobeds_app/saves/rules.py`) and its release. Every later build reads it whatever its digest, so new rules take
+over from where the player left off and history already played is never worked out again. Only a command writes it,
+and only forward: never over one at a later position or a newer format. A checkpoint stored
+at an older format is carried to this build's by `UPGRADES` (`app/gotobeds_app/engine/stored/upgrades.py`), small pure
+steps on its JSON before it is decoded. A change to the stored form, or one that removes a content id a state can hold,
+raises `FORMAT` and adds a step, and CI fails until it does (docs/engineering.md, "Checkpoints"). A save left mid-slot
+may show a different customer after a rules change, since the slot's beats are worked out again when it is read; that
+is accepted, and the page's stale-place fallback covers what is drawn.
 
-A load reads only the commands after the snapshot, so once a snapshot covers a log its length costs a request nothing.
-The whole-log replay after a deploy still grows with the log, so each log has a cap, `MAX_COMMANDS`
-(`app/gotobeds_app/saves/interface.py`), set above the most commands a year's open hours allow and far below where a
-whole-log replay runs the pod out of memory (the arithmetic: docs/engineering.md, "Replay cost"). A command that would pass it is refused, 422 `log_full`, the shape every refused command has, and nothing is
-written.
+A read starts from the save's snapshot when this build made it and it is at least as far as the checkpoint, else from
+the checkpoint, and replays the commands after it, normally none. The snapshot is a cache, made and read only under one
+build's digest: a read that replayed past where it started leaves one at the log length it loaded, so the next read does
+not replay again. That write never costs the read: it never holds the save's row, gives up rather than wait on a lock a
+command holds, writes nothing over a later snapshot or for a save a later build wrote, never touches the checkpoint, and
+a database error leaves it unwritten.
 
-- **Rejected:** compacting or truncating a long log to make room. The log would stop being the truth, and a snapshot
-  made under rules a later deploy drops could no longer be rebuilt.
+A checkpoint this build cannot read, or one whose later commands the rules refuse, is passed over for the whole log
+replayed from the seed. That is the last resort: the read logs it, and a log the rules refuse from the seed answers 503
+`save_refused`. The save check holds back a build that would need it for any live save (docs/engineering.md, "The save
+check"). Whole-log loads take turns in each process, at most half its pooled connections at once, so they never take
+the connections other players' requests need; one that waits past the pool's checkout budget answers 503 and the page
+retries (docs/engineering.md, "Replay cost").
 
-- **Rejected:** recording the writing release on each snapshot so an older build's read never takes it back during a
-  deploy. It needs a column every writer sets, and the turn-taking it prevents lasts only while both builds serve, at
-  no more replay than every read paid before.
+A load reads only the commands after where it starts, so a log's length costs a request nothing. The whole-log replay
+still grows with the log, so each log has a cap, `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), set above the
+most commands a year's open hours allow and far below where a whole-log replay runs the pod out of memory (the
+arithmetic: docs/engineering.md, "Replay cost"). A command that would pass it is refused, 422 `log_full`, the shape every
+refused command has, and nothing is written.
+
+- **Rejected:** compacting or truncating a long log to make room. The log is the save's history and what the last
+  resort replays.
+- **Rejected:** pinning each save to the rules it was played under. It needs an engine and views per version behind one
+  API contract, and a pinned save never gets a fix.
+- **Rejected:** rewriting stored logs to fit new rules. Once the customer draw moves, a logged serve's visit is gone and
+  every later command goes with it; a rename worth keeping is an `UPGRADES` step on the checkpoint instead.
 - **Rejected:** keying snapshots by the CI release number. Every deploy would drop them, even one that changed only the
   page; the digest drops them exactly when the code or content replay reads changes.
 - **Rejected:** pickling the state. The stored form is JSON the engine writes and reads back field by field, so a
-  snapshot from the database can never run code.
+  checkpoint from the database can never run code.
 
-Before release, saves are test data (owner, 2026-11-30). A rule change that stops older saves replaying is allowed: the
-player tables are backed up and wiped when it deploys, and the tests that replayed logs stored under older rules are
-retired. The empty-slot rule (#123) did this, retiring `skip_contract/test_stored_logs.py` and the replay-before-the-split
-test.
-
-A tester's save in play is the exception (#396). On every change her log replays to where she left it, her resume view
-is unchanged, and any state diff is named in the PR. Her resume view is what the API shows at her last command: the
-counter screen's state view and the grimoire's customers and notes pages, held against a capture from the API
-(`tests/playtest_contract/`, `capture.py`). A change she can see fails there; one that moves only a field no view
-draws passes, and the PR says which field moved.
+Live saves are kept across every change (the owner, 2026-12-03, after the one wipe): a rules change reaches them through
+their checkpoints. A build that cannot carry every live save forward does not take traffic (the save check), and the
+golden checkpoints in CI hold each stored format loadable under every later build.
 
 The same goes for every working: the same ingredients and moves always give the same result. Chance appears only
 where the game says so, and then only as an upside (a chance of a bonus), never a chance of failing; the default is
@@ -340,8 +343,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   bag drops them. The simulator prints beside `sim.customers_season` the spread (largest count less smallest among the
   villagers with visits left, `spread`, and `spread_clear` without those the days away explain) and refuses any run that
   draws a villager twice while another available one with visits left has not come (`customer_round`,
-  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view are
-  unchanged (`tests/playtest_contract`).
+  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view were
+  unchanged.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Meeting is a separate fact from a result: `State.met` is the one record

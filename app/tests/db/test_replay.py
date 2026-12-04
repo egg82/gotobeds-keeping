@@ -1,5 +1,6 @@
 """The route class replays a failover once, or answers 503 (api/routing/replay.py), against a real database and a real
 read-only primary."""
+from gotobeds_app import engine
 from collections.abc import Generator
 
 import psycopg
@@ -111,7 +112,7 @@ def test_a_read_only_primary_answers_503_and_the_pool_recovers(impl_url: str, im
     admin.execute(sql.SQL("ALTER DATABASE {} SET default_transaction_read_only = on").format(sql.Identifier(name[0])))
     db = quick(impl_url)
     try:
-        saves = PgSaves(db.engine, impl_clock, 0)
+        saves = PgSaves(db.engine, impl_clock, 0, format=engine.FORMAT)
         calls: Calls = []
         router = APIRouter(route_class=ReplayRoute)
 

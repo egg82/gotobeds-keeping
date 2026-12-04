@@ -3,6 +3,7 @@ orders the list and nothing more. `feast` and `village_names` mean the same as o
 
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 
 from pydantic import BaseModel
@@ -52,29 +53,62 @@ class SaveInfo(BaseModel):
     log (`save.replay_refused`, a defect); the page shows its number alone."""
 
 
-def replayed(stored: Stored, world: engine.World, whole: Callable[[], Stored]) -> tuple[Stored, engine.State]:
-    """The state the stored log gives, from its snapshot over the commands after it, and with the save it was replayed
-    from. A snapshot that is not the engine's stored form is passed over: the save `whole` loads, its whole log and no
-    snapshot, is replayed from the seed (the log is the truth). A log the current rules refuse is a defect in a rules
-    change, not the player's: it raises, and the request answers 500."""
-    start = None
-    if stored.snapshot is not None:
+@dataclass(frozen=True)
+class Fallback:
+    """Why a read passed over where it started for the whole log, by codes and positions only."""
+
+    reason: str
+    """"snapshot_unread" (its snapshot or checkpoint cannot be read under this build's form) or "tail_refused" (the
+    rules refuse a command after it)."""
+    position: int
+    """The snapshot's position when unread; the refused command's when refused."""
+    cause: str
+    """The upgrade chain's cause (`Unreadable.cause`, e.g. "no step for FORMAT 1->2") or the rules' refusal code."""
+
+
+type Whole = Callable[[Fallback], Stored]
+"""Loads the save's whole log with no snapshot, told why a read falls back to it."""
+
+
+def replayed(stored: Stored, world: engine.World, whole: Whole) -> tuple[Stored, engine.State]:
+    """The state the stored log gives, and the save it was replayed from: from its snapshot, this build's own or a
+    checkpoint carried through the upgrade chain, over the commands after it. A snapshot that cannot be read, or whose
+    later commands the rules refuse, is passed over for the save `whole` loads, replayed from the seed: the last
+    resort. A log the current rules refuse from the seed is a defect in a rules change, not the player's: it raises."""
+    snapshot = stored.snapshot
+    if snapshot is not None:
         try:
-            start = engine.state_from_wire(stored.snapshot.state)
-        except ValueError:
-            logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=stored.snapshot.position)
-            stored = whole()
-    commands = [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail]
+            start = engine.state_from_stored(engine.FORMAT if snapshot.format is None else snapshot.format, snapshot.state)
+        except engine.Unreadable as unread:
+            fallback = Fallback("snapshot_unread", snapshot.position, unread.cause)
+        else:
+            commands = _commands(stored)
+            try:
+                return stored, engine.replay(stored.seed, commands, world, start=start)
+            except engine.Refused as refused:
+                at = snapshot.position + refused_at(stored.seed, commands, world, start)
+                fallback = Fallback("tail_refused", at, refused.reason)
+        logs.warning(log, f"save.{fallback.reason}", save=stored.info.save_id, position=fallback.position,
+                     format=snapshot.format, cause=fallback.cause)
+        stored = whole(fallback)
+    return stored, _from_seed(stored, world)
+
+
+def _commands(stored: Stored) -> list[engine.Command]:
+    return [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail]
+
+
+def _from_seed(stored: Stored, world: engine.World) -> engine.State:
+    commands = _commands(stored)
     try:
-        return stored, engine.replay(stored.seed, commands, world, start=start)
+        return engine.replay(stored.seed, commands, world)
     except engine.Refused as refused:
-        first = 0 if start is None or stored.snapshot is None else stored.snapshot.position
-        position = first + refused_at(stored.seed, commands, world, start)
+        position = refused_at(stored.seed, commands, world)
         logs.error(log, "save.replay_refused", save=stored.info.save_id, position=position, reason=refused.reason)
         raise LogRefused(stored.info.save_id, position, refused.reason) from refused
 
 
-def refused_at(seed: int, commands: list[engine.Command], world: engine.World, start: engine.State | None) -> int:
+def refused_at(seed: int, commands: list[engine.Command], world: engine.World, start: engine.State | None = None) -> int:
     """The index of the first command the rules refuse, stepping from `start` (or a new game); only after a replay was
     refused, so the ordinary read pays nothing for it."""
     state = engine.new_game(seed, world) if start is None else start
@@ -88,13 +122,13 @@ def refused_at(seed: int, commands: list[engine.Command], world: engine.World, s
 
 def loaded(svc: Services, account_id: int, save_id: int, stored: Stored) -> tuple[Stored, engine.State]:
     """`replayed` for a save `stored` loaded from the store."""
-    return replayed(stored, svc.world, lambda: svc.saves.load(account_id, save_id, whole=True))
+    return replayed(stored, svc.world, lambda fallback: svc.saves.load(account_id, save_id, whole=True))
 
 
 def current(svc: Services, account_id: int, save_id: int) -> tuple[Stored, engine.State]:
-    """The save and the state its log gives, for a read. One that replayed commands past its snapshot (it had none under
-    this build's rules, or one behind the log) leaves this build's snapshot at the log length it loaded, so the next read
-    starts there."""
+    """The save and the state its log gives, for a read. One that replayed commands past its snapshot (it had none, one
+    behind the log, or one it could not use) leaves this build's snapshot at the log length it loaded, so the next read
+    starts there. That is a cache: it never moves the save's checkpoint, which only a command writes."""
     stored, state = loaded(svc, account_id, save_id, svc.saves.load(account_id, save_id))
     if stored.tail:
         start = 0 if stored.snapshot is None else stored.snapshot.position

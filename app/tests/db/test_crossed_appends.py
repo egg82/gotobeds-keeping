@@ -1,6 +1,7 @@
 """Two requests on two saves of one account never deadlock, however their locks cross. Each append is held just after
 it takes its own save's row, until the other request has gone as far as it can, so the crossing is forced rather than
 raced."""
+from gotobeds_app import engine
 import threading
 import time
 from collections.abc import Callable, Generator
@@ -26,7 +27,7 @@ def database(impl_url: str) -> Generator[Database]:
 
 
 def _two_saves(database: Database, clock: Stepped) -> tuple[PgSaves, int, int, int]:
-    saves = PgSaves(database.engine, clock, 1, "a")
+    saves = PgSaves(database.engine, clock, 1, "a", format=engine.FORMAT)
     account = PgAccounts(database.engine, clock).create().account_id
     first, second = saves.create(account).save_id, saves.create(account).save_id
     return saves, account, first, second

@@ -1,4 +1,5 @@
 """One world of accounts and saves, built over Postgres or over the in-memory fake, which the store-level tests share."""
+from gotobeds_app import engine
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -39,7 +40,7 @@ def pg_world(url: str, clock: StepClock, closers: list[Callable[[], None]]) -> W
     def make(release: int) -> Saves:
         db = connect(url)
         closers.append(db.close)
-        return pg_saves(db.engine, clock, release)
+        return pg_saves(db.engine, clock, release, format=engine.FORMAT)
 
     db = connect(url)
     closers.append(db.close)

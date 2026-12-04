@@ -19,6 +19,7 @@ from ..db import accounts as account_rows
 from ..db import failover, unit
 from ..db.gate import Gate
 from ..db import saves as rows
+from ..db.checkpoints import CheckpointRecord
 from ..db.places import PlaceRecord
 from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Count, Info, Json, LogFull, NotFound, Place, Snapshot, Stale, Stored,
                         TooManySaves, Unavailable)
@@ -29,8 +30,8 @@ KEEP_LOCK_WAIT = "1ms"
 """How long `keep` waits on a lock a command holds before it gives up: in effect never."""
 PEEK = 64
 """The most commands a load fetches before it knows whether it is long. An ordinary read's tail is empty or a command
-or two, since each command and each read that replays leaves a snapshot at the log's end; a load with more to fetch (a
-whole log after a deploy, or while two builds take turns with the snapshot) is long and waits for `long_loads`."""
+or two, since each command leaves a checkpoint and each read that replays a snapshot at the log's end; a load with
+more to fetch (a whole log, when neither can be used) is long and waits for `long_loads`."""
 
 
 def _info(record: rows.SaveRecord) -> Info:
@@ -44,14 +45,17 @@ def _unavailable() -> Unavailable:
 
 class PgSaves:
     def __init__(self, engine: Engine, clock: Clock, release: int, rules: str | None = None,
-                 long_loads: Gate | None = None) -> None:
+                 long_loads: Gate | None = None, *, format: int) -> None:
         """`rules` names the rules snapshots are made and read under; by default this build's (`rules_digest`).
-        `long_loads` bounds the requests loading more than PEEK commands at once; None leaves them unbounded."""
+        `long_loads` bounds the requests loading more than PEEK commands at once; None leaves them unbounded. `format`
+        is the stored form a checkpoint is written at, and must be the engine's FORMAT for any store real state goes
+        through: a read runs the upgrade chain from it."""
         self._engine = engine
         self._long_loads = long_loads
         self._clock = clock
         self._release = release
         self._rules = rules_digest() if rules is None else rules
+        self._format = format
 
     def create(self, account_id: int) -> Info:
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
@@ -67,22 +71,22 @@ class PgSaves:
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
             return [_info(r) for r in rows.of_account(conn, account_id)]
 
-    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
-        record, commands, snap, place = self._read(account_id, save_id, None if whole else self._rules)
+    def load(self, account_id: int, save_id: int, whole: bool = False, cached: bool = True) -> Stored:
+        record, commands, snap, place = self._read(account_id, save_id, None if whole else self._rules, cached)
         if snap is not None and snap.position > record.commands:
-            record, commands, snap, place = self._read(account_id, save_id, None)
+            record, commands, snap, place = self._read(account_id, save_id, None, cached)
         if record.release > self._release:
             raise Unavailable("newer_build")
         return Stored(info=_info(record), seed=record.seed, tail=tuple(Command(c.kind, c.payload) for c in commands),
-                      snapshot=None if snap is None else Snapshot(snap.position, snap.state),
+                      snapshot=None if snap is None else Snapshot(snap.position, snap.state, snap.format),
                       place=None if place is None else Place(place.position, place.showing, place.place))
 
-    def _read(self, account_id: int, save_id: int, rules: str | None) -> rows.Loaded:
-        """The save, its snapshot under `rules` (none when None) and its commands from there. A snapshot past the log
-        is a defect `load` reads around, from the seed. A load with more than PEEK commands to fetch holds a permit of
-        `long_loads` for the rest of its request, and waits for one holding no connection. NotFound; Unavailable("busy")
-        when no permit came."""
-        found = self._fetch(account_id, save_id, rules, PEEK)
+    def _read(self, account_id: int, save_id: int, rules: str | None, cached: bool) -> rows.Loaded:
+        """The save, where it starts under `rules` (its snapshot unless not `cached`, else its checkpoint; none when
+        None) and its commands from there. A start past the log is a defect `load` reads around, from the seed. A load
+        with more than PEEK commands to fetch holds a permit of `long_loads` for the rest of its request, and waits for
+        one holding no connection. NotFound; Unavailable("busy") when no permit came."""
+        found = self._fetch(account_id, save_id, rules, cached, PEEK)
         record, _, snap, _ = found
         if record.commands - (0 if snap is None else snap.position) <= PEEK:
             return found
@@ -90,11 +94,11 @@ class PgSaves:
         if self._long_loads is not None and not unit.apart(self._long_loads):
             logs.warning(log, "save.long_load_refused", save=save_id, commands=record.commands)
             raise Unavailable("busy")
-        return self._fetch(account_id, save_id, rules, None)
+        return self._fetch(account_id, save_id, rules, cached, None)
 
-    def _fetch(self, account_id: int, save_id: int, rules: str | None, limit: int | None) -> rows.Loaded:
+    def _fetch(self, account_id: int, save_id: int, rules: str | None, cached: bool, limit: int | None) -> rows.Loaded:
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            found = rows.with_commands(conn, account_id, save_id, rules, limit)
+            found = rows.with_commands(conn, account_id, save_id, rules, limit, cached)
         if found is None:
             raise NotFound()
         return found
@@ -120,7 +124,8 @@ class PgSaves:
             if count is not None:
                 count(conn, now)
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
-                                 now, self._release, None if snapshot is None else (self._rules, snapshot),
+                                 now, self._release,
+                                 None if snapshot is None else CheckpointRecord(self._format, self._rules, snapshot),
                                  None if place is None else PlaceRecord(place.position, place.showing, place.fields))
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
         for i, c in enumerate(commands):

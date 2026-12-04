@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from .. import logs
+from .. import engine, logs
 from ..accounts.achievements import PgAchievements
 from ..accounts.service import PgAccounts
 from ..build_header import name_every_answer
@@ -51,7 +51,7 @@ def wire(database: Database | None, clock: Clock) -> Services:
     (logs.info if rate_key else logs.warning)(logging.getLogger("gotobeds.api"), "api.rate_key",
                                               state="set" if rate_key else "missing")
     return Services(accounts=PgAccounts(database.engine, clock, key, rate_key),
-                    saves=PgSaves(database.engine, clock, release, long_loads=Gate(database.pool)),
+                    saves=PgSaves(database.engine, clock, release, long_loads=Gate(database.pool), format=engine.FORMAT),
                     places=PgPlaces(database.engine),
                     achievements=PgAchievements(database.engine, clock))
 

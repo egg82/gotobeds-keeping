@@ -41,7 +41,7 @@ forward, and a pod asked for a save last written by a newer build answers `save_
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
 the running API (each set's `capture.py` under `app/client/test/*/fixtures/`), never shapes written by hand. The API
 deals every new save a random seed and has no field to name one, so each capture writes its `SEED` into the save's row
-before the first command (as `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code
+before the first command, and a recapture of unchanged code
 writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
 another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
 `tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
@@ -241,22 +241,52 @@ readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
 
 ## The save check
 
-A rules change can leave a stored log the new build refuses. The check is an init container after `migrate`, on the same
-image, env and memory limit. It does what a read does with every live save (the load and replay in `api/save_views.py`,
-then the summary and the state view), logging `saves.check save= position= commands= outcome= reason=` for each save
-that is not newer and `saves.check.done total= ok= failed= newer= seconds=` at the end. It exits 1 when a save fails,
+A new build must carry every live save forward. The check is an init container after `migrate`, on the same image, env
+and memory limit. It does what a read does with every live save (the load in `api/save_views.py`: the checkpoint,
+through the upgrade chain, then the commands after it; then the summary and the state view), logging
+`saves.check save= position= commands= format= outcome= reason= cause=` for each save that is not newer and
+`saves.check.done total= ok= failed= newer= seconds=` at the end. `format` is the stored form of the save's checkpoint.
+It never starts from a snapshot: another pod's read may have left one under the same rules after passing over the
+checkpoint, which would hide what the check is for. A save whose read had to pass over its checkpoint for the whole log
+fails as `outcome=fallback` even when that log replays: a missing or broken upgrade step, caught on real data before
+any player meets it. The line says which: `reason=snapshot_unread` at the checkpoint's position with the chain's
+`cause` ("no step for FORMAT 1->2", "UPGRADES[1] failed: KeyError", "FORMAT 3 is outside 1..2", or "the stored form
+does not decode at FORMAT 2"), or `reason=tail_refused` at the refused command's position with the rules' code as
+`cause`. It exits 1 when a save fails,
 so the new pods stay in `Init:Error` and, with `maxUnavailable: 0`, the old pods keep serving. A save last written by a
 newer release is counted in `newer`, never judged. The database session is read-only, so the check cannot write a
 snapshot or anything else. It lives in `api/` because the saves package may not import the api. An unexpected error
 logs its class name only: a save carries text a player typed.
 
+## Checkpoints
+
+A save's checkpoint is the state its last command gave, stored at the engine's `FORMAT`
+(`app/gotobeds_app/engine/stored/upgrades.py`) and read by every later build (`decisions.md`, "The game is
+deterministic"). The gates in `app/tests/checkpoint_contract/` keep every stored format readable, from no player data,
+each with a planted control:
+
+- **Stored form:** a hash of `State`'s stored form must be the one recorded for `FORMAT` (`test_schema.py`). A change to
+  a field on `State` or anything it holds fails until `FORMAT` goes up, `UPGRADES` gains the step from the old format,
+  the new hash is recorded and the new format's goldens are written.
+- **Chain:** every format from `OLDEST_FORMAT` below `FORMAT` has a step (`test_chain.py`).
+- **Goldens:** simulator states stored once per format under `golden/<format>/` load through the chain and render
+  under the current content (`test_golden.py`). Write a new format's with
+  `python -m tests.checkpoint_contract.write golden` from `app/`; a format's goldens are never rewritten.
+- **Shipped ids:** `ids.json` records every content id of a kind a state can hold (`held.py`) that any release has
+  shipped. It only grows: a change that adds such an id runs `python -m tests.checkpoint_contract.write ids` from
+  `app/`, as it regenerates `openapi.json` for a contract change. An id it records that the content no longer has fails
+  `test_ids.py` unless an `UPGRADES` step handles it and names it in `Step.removes`. Every string a `State` stores is
+  classified in `held.py` as such an id or as free text with its reason, so a new field cannot slip past. Since every
+  merge to `main` releases and the record only grows, it holds at least the last release's ids, with no network or
+  database.
+
 ## Replay cost
 
-Every request rebuilds the save's state by replay, from the snapshot its last command or last replaying read left
-(`decisions.md`, "The game is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
+Every request rebuilds the save's state by replay, from its checkpoint, or the snapshot a replaying read left, over
+the commands after it (`decisions.md`, "The game is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
 stores each simulator log as a real save, cut at the first command on days 30, 150, 284 and 417, and sends the next
-Next, make or night working over HTTP, with no snapshot (the whole log replayed, as the first request after a deploy
-that changed the package) and with one. The bound is 100 ms, past which a response stops feeling instant.
+Next, make or night working over HTTP, with no snapshot (the whole log replayed, as a read now does only when it
+cannot use the checkpoint) and with one. The bound is 100 ms, past which a response stops feeling instant.
 
 To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
 `api` container in the cluster repo's `gotobeds/api.yaml`<!--external-->; the pod sets no CPU limit, and one uvicorn
@@ -292,7 +322,7 @@ round trip. Round trips are counted at the socket by `app/tests/db/wire.py`, and
 | Request | Round trips (before 2026-12-03) | What they are |
 |---|---|---|
 | GET of the state | 3 (3) | the pool's check (`SHOW transaction_read_only`), the session, the load |
-| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
+| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count with the checkpoint and the place, COMMIT; the jars' insert, autocommitted |
 | POST command, no jar yet | 9 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
 
 The per-round-trip cost from the database's far site is `app/gotobeds_app/db/unit.py`'s figure of about 11 ms, the
@@ -301,7 +331,7 @@ repo's claim and never measured. At that figure a GET waits about 33 ms, and a c
 waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
 What remains is the ten round trips by name: the pool's check, kept on every checkout so a failover's read-only
 connection is never lent; the session lookup; the load; BEGIN; the lock; the daily count of commands; the command's
-insert; the count and snapshot; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
+insert; the count with the checkpoint and the place; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
 trim of old daily counts.
 
 Real waits, from each site's api access lines (`http.request`, the `ms` field, status 200), over everything its Loki
@@ -333,14 +363,12 @@ figures, all measured 2026-12-03:
 - **Memory: about 95,000.** Before a load read only the tail, a GET of a save with a current snapshot peaked at
   132 MiB at 50,000 commands, and at 100,000 the pod was OOM-killed under its 192 MiB limit; the hunt that found it
   put the line at about 95,000.
-- **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (the first
-  request after a deploy, replaying the whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and
-  22 ms. The idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not
-  grow with the log. On the slowest nodes the whole-log case scales by the factors above. It comes once per save per
-  deploy only when one build serves and reads come one at a time. While two builds serve (minutes per deploy, since the
-  sites roll independently) each build's read replaces the other's snapshot, so every read of a save served by both
-  replays the whole log, and right after any deploy that changes the package many saves' first reads arrive together.
-  What bounds both is a per-process limit on long loads, those with more than `PEEK` commands to fetch
+- **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (replaying the
+  whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and 22 ms. The idle api holds 68 MiB. A load
+  reads only the commands after where it starts, so that case does not grow with the log. On the slowest nodes the
+  whole-log case scales by the factors above. Since every build reads the checkpoint a command left, a deploy no longer
+  brings it: it comes only for a save with no checkpoint, or one the read must pass over, which the save check holds
+  back. What bounds it is a per-process limit on long loads, those with more than `PEEK` commands to fetch
   (`app/gotobeds_app/saves/service.py`): each holds a permit of a gate sized to half the pool's connections
   (`app/gotobeds_app/db/gate.py`) until its request ends, waits for one holding no connection, and answers 503
   `save_unavailable` when none comes within the pool's checkout budget, so other requests always have the other half.

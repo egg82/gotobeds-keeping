@@ -10,7 +10,11 @@ counted as zero. Each kind's mean is printed as the suggested value beside the r
 (`sim/readout.py`), which charges each command by the same kinds (`beat_kind`).
 
 A Next carries no payload, so whether it saw a scene, let a visit go or closed a terms asking is read from its replay;
-a log this checkout's content refuses leaves its later Nexts as `next_unreplayed`, which no constant prices."""
+a log this checkout's content refuses leaves its later Nexts as `next_unreplayed`, which no constant prices.
+
+This tool reads a save's whole log, so it reads in full only saves whose log replays under the current rules. A save
+played across a rules change is carried by its checkpoint, not its log (docs/decisions.md, "The game is deterministic;
+chance decides flavour only"), and its log may stop replaying partway."""
 
 import argparse
 from collections.abc import Sequence

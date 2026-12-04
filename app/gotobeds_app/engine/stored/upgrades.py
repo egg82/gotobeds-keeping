@@ -1,0 +1,80 @@
+"""The stored form's FORMAT and its upgrade chain: a checkpoint written at an older FORMAT is carried forward one step at
+a time, on its JSON, before `state_from_wire` reads it (docs/decisions.md, "The game is deterministic; chance decides
+flavour only").
+
+When a change moves the state's stored form (a field added, removed, renamed or retyped on `State` or anything it
+holds), FORMAT goes up by one and UPGRADES gains the step from the old number. A change that removes a content id a
+state can hold (`tests/checkpoint_contract/held.py`) does the same, and its step names the ids it retires in
+`removes`. A step is pure and small: it takes the state at its format and gives the state at the next, and raises
+ValueError for data that is not at its format. The checkpoint gates (`tests/checkpoint_contract/`) fail on a moved
+form with no step, a gap in the chain, a golden checkpoint that no longer loads, or a removed id no step names."""
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+
+from ..state import State, Wire, state_from_wire
+
+FORMAT = 1
+"""The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began."""
+OLDEST_FORMAT = 1
+"""The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
+
+
+@dataclass(frozen=True)
+class Step:
+    run: Callable[[Wire], Wire]
+    """The state at the step's format, as stored, to the state at the next."""
+    removes: Mapping[str, frozenset[str]] = field(default_factory=dict[str, frozenset[str]])
+    """The content ids this step retires, by the kind `tests/checkpoint_contract/held.py` names them under: ids a state
+    could hold that the content no longer has, each handled by `run`."""
+
+
+UPGRADES: dict[int, Step] = {}
+"""UPGRADES[f] carries a state stored at format f to format f + 1."""
+
+
+def missing_upgrades() -> list[int]:
+    """Formats from OLDEST_FORMAT below FORMAT with no step: each one strands the checkpoints stored at it."""
+    return [f for f in range(OLDEST_FORMAT, FORMAT) if f not in UPGRADES]
+
+
+class Unreadable(ValueError):
+    """A stored state this build cannot read. `cause` names what failed and never quotes the data: "FORMAT 9 is outside
+    1..2", "no step for FORMAT 1->2", "UPGRADES[1] failed: KeyError" or "the stored form does not decode at FORMAT 2"."""
+
+    def __init__(self, cause: str) -> None:
+        super().__init__(cause)
+        self.cause = cause
+
+
+def upgrade(fmt: int, data: Wire) -> Wire:
+    """The state stored at `fmt`, carried to FORMAT; Unreadable for a format outside OLDEST_FORMAT to FORMAT, a missing
+    step, or a step that raises. What the last step gives is `state_from_wire`'s to judge."""
+    if not OLDEST_FORMAT <= fmt <= FORMAT:
+        raise Unreadable(f"FORMAT {fmt} is outside {OLDEST_FORMAT}..{FORMAT}")
+    for at in range(fmt, FORMAT):
+        if at not in UPGRADES:
+            raise Unreadable(f"no step for FORMAT {at}->{at + 1}")
+        try:
+            data = UPGRADES[at].run(data)
+        except Exception as ex:
+            raise Unreadable(f"UPGRADES[{at}] failed: {type(ex).__name__}") from ex
+    return data
+
+
+def state_from_stored(fmt: int, data: Wire) -> State:
+    """The state a checkpoint stored at `fmt` holds, under this build's form; Unreadable when it cannot be read."""
+    found = upgrade(fmt, data)
+    try:
+        return state_from_wire(found)
+    except ValueError as ex:
+        raise Unreadable(f"the stored form does not decode at FORMAT {FORMAT}") from ex
+
+
+def retired() -> dict[str, set[str]]:
+    """Every content id some step retires, by kind."""
+    found: dict[str, set[str]] = {}
+    for step in UPGRADES.values():
+        for kind, ids in step.removes.items():
+            found.setdefault(kind, set()).update(ids)
+    return found

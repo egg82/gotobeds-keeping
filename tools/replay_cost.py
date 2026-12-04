@@ -3,15 +3,15 @@
 Each simulator run's log is stored in the database as a real save is, through `PgSaves.append`, cut at the first
 command played on each target day; the command played there next (a Next, a make, a night working) is then sent to the
 running API as the page sends it, and the save is cut back to the same length before the next sample. A GET of the state
-is timed too: it is the replay and the view without the write. Each case is timed twice: with no snapshot, so the whole
-log replays (a save's first command after a deploy that changed the package), and with the snapshot at the cut that
-playing over HTTP would have left (every other command).
+is timed too: it is the replay and the view without the write. Each case is timed twice: with no checkpoint, so the
+whole log replays (a read that cannot use the checkpoint), and with the checkpoint at the cut that playing over HTTP
+would have left (every other command).
 
     cd app && PYTHONPATH=. python ../tools/replay_cost.py --api http://127.0.0.1:8991 \\
         --database postgresql+psycopg://postgres@127.0.0.1:55440/gb_replay
 
 The API must run against that database, from the same checkout, constrained as the pod is (see the doc). A tool, not a
-test: it prints a table and asserts only that the API made its snapshots under the rules this checkout names."""
+test: it prints a table and asserts only that the API wrote its checkpoints under the rules this checkout names."""
 
 import argparse
 import http.client
@@ -23,11 +23,10 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
-from sqlalchemy import Engine, create_engine, delete, select, update
-from sqlalchemy.dialects.postgresql import insert as upsert
+from sqlalchemy import Engine, create_engine, delete, insert, select, update
 
 from gotobeds_app import engine
-from gotobeds_app.db.tables import save_commands, save_snapshots, saves
+from gotobeds_app.db.tables import save_checkpoints, save_commands, save_snapshots, saves
 from gotobeds_app.saves.interface import Command
 from gotobeds_app.saves.rules import rules_digest
 from gotobeds_app.saves.service import PgSaves
@@ -123,24 +122,26 @@ def store(api: Api, db: Engine, case: Case) -> int:
                                .returning(saves.c.account_id)).scalar_one()
     wire = [Command(*engine.to_wire(c)) for c in case.log.commands[:case.at]]
     if wire:
-        PgSaves(db, lambda: datetime.now(UTC), 0).append(account, save_id, 0, wire)
+        PgSaves(db, lambda: datetime.now(UTC), 0, format=engine.FORMAT).append(account, save_id, 0, wire)
     return save_id
 
 
 def cut_back(db: Engine, save_id: int, at: int, snapshot: dict[str, object] | None) -> None:
-    """The save's log back to `at` commands, with `snapshot` as its snapshot there, or none."""
+    """The save's log back to `at` commands, with `snapshot` as its checkpoint there, or none, and no snapshot."""
     with db.begin() as conn:
         conn.execute(delete(save_commands).where(save_commands.c.save_id == save_id, save_commands.c.position >= at))
         conn.execute(update(saves).where(saves.c.id == save_id).values(commands=at))
         conn.execute(delete(save_snapshots).where(save_snapshots.c.save_id == save_id))
+        conn.execute(delete(save_checkpoints).where(save_checkpoints.c.save_id == save_id))
         if snapshot is not None:
-            conn.execute(upsert(save_snapshots).values(save_id=save_id, position=at, rules=rules_digest(), state=snapshot))
+            conn.execute(insert(save_checkpoints).values(save_id=save_id, position=at, format=engine.FORMAT,
+                                                         rules=rules_digest(), release=0, state=snapshot))
 
 
 def check_rules(db: Engine, save_id: int) -> None:
     with db.connect() as conn:
-        rules = conn.execute(select(save_snapshots.c.rules).where(save_snapshots.c.save_id == save_id)).scalar_one()
-    assert rules == rules_digest(), "the API runs other rules than this checkout: its snapshots would never be read"
+        rules = conn.execute(select(save_checkpoints.c.rules).where(save_checkpoints.c.save_id == save_id)).scalar_one()
+    assert rules == rules_digest(), "the API runs other rules than this checkout: the timings would not be this checkout's"
 
 
 def measure(api: Api, db: Engine, world: engine.World, case: Case, samples: int,
