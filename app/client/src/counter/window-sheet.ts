@@ -1,6 +1,7 @@
 // The window as its own sheet, opened from the edge shelf (the mock-up's section 6): the same layered view as the
 // window's glass, larger, in a wooden pane, each causeway post numbered from the shop outward. Closed by its button or
 // Escape. It draws the hour, the sky and the figure the counter already holds, so opening it asks the server nothing.
+import type { Screen } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
 import { el } from './dom';
 import type { Counter } from './facts';
@@ -19,6 +20,7 @@ export function viewScale(width: number, height: number): number {
 
 export class WindowSheet implements PageState {
   trace() { return { screen: 'window' }; }
+  keep(): Screen { return { screen: 'window' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

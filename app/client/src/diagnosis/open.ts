@@ -4,16 +4,19 @@ import type { StateStack } from '../shell/stack';
 import { scriptFor } from './guide';
 import { caseOf } from './visit';
 import { DiagnosisState, type Done } from './state';
+import type { Plan } from './reading';
 
-/** Pushes the work surface for `visit`; false when the table could not be fetched (the counter stays as it is). */
+/** Pushes the work surface for `visit`, with what a reload found `pencilled` on it; false when the table could not be
+ * fetched (the counter stays as it is). */
 export async function openCase(
   stack: StateStack, saveId: number, commands: number, visit: CounterView, onDone: Done, fetcher: typeof fetch = fetch,
+  pencilled?: Plan,
 ): Promise<boolean> {
   const id = caseOf(visit);
   if (id === null) return false;
   const table = await getCase(id, fetcher);
   if (!table.ok) return false;
   const script = visit.guided === true ? scriptFor(id) : null;
-  stack.push(new DiagnosisState(stack, { saveId, commands, visit, table: table.value, script }, onDone));
+  stack.push(new DiagnosisState(stack, { saveId, commands, visit, table: table.value, script }, onDone, pencilled));
   return true;
 }

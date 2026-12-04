@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 61,
+  "save_id": 1,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -134,6 +134,7 @@
   }
  ],
  "place": {
+  "screens": [],
   "after": 3,
   "said": [
    {

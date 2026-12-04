@@ -2,10 +2,11 @@
 // state, and sends the night's workings of its own (`renew` from the wall, `thread` from the threading surface laid over
 // it, `unthread`, `call_back` and `burn` from theirs). Anything that ends the
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
+// It keeps what its table reads, and a reload opens it again with the sheet or working that lay over it (`reopen.ts`).
 import './backroom.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { getJars, getState, postCommand, type LineView, type Outcome, type StateView } from '../api';
+import { getJars, getState, postCommand, type LineView, type Outcome, type PlaceView, type Screen, type StateView } from '../api';
 import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -15,7 +16,7 @@ import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE, FULL_DAY_LINE } from '../counter/talk/play';
-import { endSlot } from '../counter/time/end';
+import { EndSheet, endSlot } from '../counter/time/end';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
@@ -23,6 +24,8 @@ import { openBottle } from '../bottle/open';
 import { openForgetting } from '../forgetting/open';
 import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
+import { reopenOver, shopLine, tableOf, type Table } from './reopen';
+import { WorkingState, type Plans } from './working';
 
 export interface Links {
   /** Keeps the counter beneath on the newest state, so the next command it sends follows on from this room's. */
@@ -31,11 +34,6 @@ export interface Links {
   send: Send;
   /** Back to the counter, which redraws from the state last synced. */
   back(): void;
-}
-
-/** A line the shop says on the room's table, from the page rather than the server. */
-function shopLine(id: string, text: string): LineView {
-  return { id, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text, points_at: [], cue: null }], figures: [] };
 }
 
 export class BackRoomState implements PageState {
@@ -53,8 +51,17 @@ export class BackRoomState implements PageState {
   private sending = false;
   /** A jar lit since the shelf was last opened (the account's shelf, read when the room loads and after its commands). */
   private glint = false;
+  /** What `lines` are, for the place: what the place's command said, its note, or nothing the place holds. */
+  private table: Table = null;
 
-  constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly links: Links) {}
+  /** `found`: the place a reload found the room open in, and the screen it had over it, if any. */
+  constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly links: Links,
+    private found: { place: PlaceView; table: Table; over: Screen | null } | null = null) {}
+
+  keep(): Screen {
+    const top = this.stack.top();
+    return { screen: 'back_room', table: top instanceof WorkingState && top.walking ? 'said' : this.table };
+  }
 
   enter(layer: HTMLElement): void {
     this.layer = layer;
@@ -78,7 +85,24 @@ export class BackRoomState implements PageState {
       this.view = state.value;
       this.links.sync(state.value);
     }
+    const found = this.found;
+    this.found = null;
+    if (found !== null && state.ok) [this.table, this.lines] = [found.table, tableOf(found.place, found.table)];
     this.draw();
+    if (found?.over != null && state.ok && this.stack.top() === this) this.reopen(state.value, found.over);
+  }
+
+  /** Opens the sheet or working a reload found over the room, if it can still be opened. */
+  private reopen(view: StateView, over: Screen): void {
+    const { openWindow, openJars } = this.actions(view);
+    const counter = counterFrom(view);
+    reopenOver(over, backRoomFrom(view), {
+      window: openWindow, jars: openJars,
+      end: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
+      calendar: (wait) => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send, wait)),
+      grimoire: (at) => this.stack.push(new GrimoireSheet(this.stack, view.save_id, fetch, at)),
+      work: (work, plan) => this.openWork(view, work, null, plan),
+    });
   }
 
   private async readGlint(): Promise<void> {
@@ -112,9 +136,10 @@ export class BackRoomState implements PageState {
     this.sending = false;
     if (outcome.kind === 'played') {
       this.view = outcome.result.state;
-      this.lines = line === null ? [] : [shopLine(intro, line)];
+      [this.table, this.lines] = line === null ? [null, []] : ['note', [shopLine(intro, line)]];
       this.links.sync(outcome.result.state);
       this.draw();
+      this.stack.kept();
     }
     then();
   }
@@ -134,19 +159,21 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  private openWork(view: StateView, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void {
+  /** Lays the working's surface over the room; `plan` is what a reload found pencilled on it. */
+  private openWork(view: StateView, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement | null,
+    plan: Plans = {}): void {
     if (this.sending) return;
     this.sending = true;
     const at = { saveId: view.save_id, commands: view.commands };
     const settle = (outcome: Outcome | null): void => this.settle(outcome);
-    const opening = !('kind' in work) ? openThreading(this.stack, { ...at, job: work }, settle)
-      : work.kind === 'release' ? openUnthreading(this.stack, { ...at, job: work }, settle)
-        : work.kind === 'call' ? openBottle(this.stack, { ...at, job: work }, settle)
-          : openForgetting(this.stack, { ...at, job: work }, settle);
+    const opening = !('kind' in work) ? openThreading(this.stack, { ...at, job: work }, settle, fetch, plan.ring)
+      : work.kind === 'release' ? openUnthreading(this.stack, { ...at, job: work }, settle, fetch, plan.list)
+        : work.kind === 'call' ? openBottle(this.stack, { ...at, job: work }, settle, fetch, plan.list)
+          : openForgetting(this.stack, { ...at, job: work }, settle, fetch, plan.burn);
     void opening
       .then((opened) => {
         this.sending = false;
-        if (!opened) refuse(control);
+        if (!opened && control !== null) refuse(control);
       });
   }
 
@@ -166,9 +193,10 @@ export class BackRoomState implements PageState {
   private settle(outcome: Outcome | null): void {
     if (outcome?.kind === 'played') {
       this.view = outcome.result.state;
-      this.lines = outcome.result.said;
+      [this.table, this.lines] = ['said', outcome.result.said];
       this.links.sync(outcome.result.state);
       this.draw();
+      this.stack.kept();
       void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();

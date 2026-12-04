@@ -148,7 +148,8 @@ class StateView(BaseModel):
     you: YouView
     """A save with no name and no commands yet is waiting for its `name` command."""
     opening: OpeningView | None
-    """Present exactly while the save waits for its `name` command; None once the player has signed."""
+    """Present while the save waits for its `name` command and through the command that signs it, whose lines are read
+    after signing (a reload mid-lines draws them again); None from the next command on."""
     slot_done: bool
     """The slot holds nothing more: nobody at the counter or still to come, nothing to do that anything open is owed
     (making ahead never holds a slot), and no introduction step pending but the one about the slot passing. The page
@@ -185,7 +186,7 @@ class CommandResult(BaseModel):
 
 
 def opening_view(state: engine.State, content: engine.Content, later_save: bool) -> OpeningView | None:
-    if state.turn != 0 or state.name is not None:
+    if (state.turn, state.name is None) not in ((0, True), (1, False)):
         return None
     opening = content.book.opening
     if opening is None:

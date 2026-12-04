@@ -4,9 +4,10 @@
 // Every step waits for a tap; nothing is timed. On a later save of the same account the API says it is skippable, and
 // Skip goes straight past the lines once signed. The counter underneath stays empty until the opening ends: the last
 // line's button takes the named state to it and the opening's layer eases away, so the first visitor is there as it clears.
+// Once signed, the line being read is kept in the save's place, so a reload opens the lines again where they were.
 import './opening.css';
 import '../book.css';
-import type { LineView, OpeningView, YouView } from '../../api';
+import type { LineView, OpeningView, Screen, YouView } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el, refuse } from '../dom';
 import type { Counter } from '../facts';
@@ -34,10 +35,17 @@ export class OpeningState implements PageState {
   private you: YouView;
   private readonly opening: OpeningView;
 
-  /** `named` hands the counter the state the `name` command returned, before the lines are read. */
-  constructor(private readonly stack: StateStack, private counter: Counter, private readonly named: (counter: Counter) => void) {
+  /** `named` hands the counter the state the `name` command returned, before the lines are read. `reading`: the line a
+   * reload found being read, for a counter already signed. */
+  constructor(private readonly stack: StateStack, private counter: Counter, private readonly named: (counter: Counter) => void,
+    reading: number | null = null) {
     this.you = counter.you;
     this.opening = counter.opening ?? { ebba: [], news_from: 0, unwritten: [], lines: [], label: null, skippable: false };
+    if (reading !== null) [this.step, this.index] = ['lines', Math.min(reading, Math.max(this.opening.lines.length - 1, 0))];
+  }
+
+  keep(): Screen | null {
+    return this.step === 'lines' && !this.finished ? { screen: 'opening', index: this.index } : null;
   }
 
   enter(layer: HTMLElement): void {
@@ -81,7 +89,7 @@ export class OpeningState implements PageState {
   private page(doc: Document): HTMLElement {
     const last = this.index >= this.opening.lines.length - 1;
     const finish = last ? button(doc, 'obj open', OPENING.open, () => this.finish(true)) : null;
-    return drawPage(doc, this.opening.lines, this.index, () => { this.index += 1; this.draw(); }, finish);
+    return drawPage(doc, this.opening.lines, this.index, () => { this.index += 1; this.draw(); this.stack.kept(); }, finish);
   }
 
   /** Skip, while the lines are being read and the API allows it. */
@@ -97,6 +105,7 @@ export class OpeningState implements PageState {
     this.step = step;
     this.index = 0;
     this.draw();
+    this.stack.kept();
   }
 
   private sign(name: string, gender: string, control: HTMLElement): void {
@@ -116,6 +125,7 @@ export class OpeningState implements PageState {
   private finish(ease: boolean): void {
     if (this.finished) return;
     this.finished = true;
+    this.stack.kept();
     this.named(this.counter);
     const layer = this.layer;
     if (!ease || layer === undefined) return void this.stack.pop();

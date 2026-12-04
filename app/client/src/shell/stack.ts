@@ -2,7 +2,9 @@
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
 // what lay beneath comes back as it was. A state that `covers` takes the surface alone and hides the layers beneath.
 // The stack also says what the page should sound like: the place the topmost states stand in and the day's weather,
-// and tells the trace each state it shows and removes (telemetry.ts).
+// and tells the trace each state it shows and removes (telemetry.ts). It gathers what each open state keeps of itself
+// (`keep`), bottom first, for the save's place, so a reload opens the same screens again.
+import type { Screen } from '../api';
 import { traceClosed, traceOpened, type Spot } from '../telemetry';
 
 /** Where the player stands, for the sound (`sound/mix.ts`): the causeway outside the door, the shop, the back room. */
@@ -25,6 +27,9 @@ export interface PageState {
   hearing?(): Partial<Hearing>;
   /** What this state is, for the playthrough trace: a screen or sheet, or a minigame and its case. */
   trace?(): Spot;
+  /** What a reload needs to open this state again as it is drawn now; null or left out when it is not reopened. A state
+   * calls `StateStack.kept` whenever this changes. */
+  keep?(): Screen | null;
 }
 
 interface Entry {
@@ -35,6 +40,7 @@ interface Entry {
 export class StateStack {
   private readonly entries: Entry[] = [];
   private listener: ((hearing: Hearing) => void) | null = null;
+  private keeper: ((screens: Screen[]) => void) | null = null;
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -56,6 +62,7 @@ export class StateStack {
     if (spot !== undefined) traceOpened(spot);
     this.showTopmost();
     this.retune();
+    this.kept();
   }
 
   pop(): PageState | undefined {
@@ -67,6 +74,7 @@ export class StateStack {
     if (spot !== undefined) traceClosed(spot);
     this.showTopmost();
     this.retune();
+    this.kept();
     return entry.state;
   }
 
@@ -79,6 +87,22 @@ export class StateStack {
   /** Every state's trace spot, bottom first: where the player is, for the leave report. */
   spots(): Spot[] {
     return this.entries.flatMap((e) => (e.state.trace === undefined ? [] : [e.state.trace()]));
+  }
+
+  /** What each open state keeps of itself, bottom first, leaving out those that keep nothing. */
+  screens(): Screen[] {
+    return this.entries.flatMap((e) => e.state.keep?.() ?? []);
+  }
+
+  /** The one listener told the open screens after every push and pop and whenever a state's kept part changes; null
+   * stops it. */
+  onKept(keeper: ((screens: Screen[]) => void) | null): void {
+    this.keeper = keeper;
+  }
+
+  /** Tells the keeper the open screens again: a state's kept part changed without a push or pop. */
+  kept(): void {
+    this.keeper?.(this.screens());
   }
 
   /** What the page should sound like now: each field from the topmost state that gives it. */

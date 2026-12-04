@@ -1,7 +1,7 @@
 // The threading surface as a page state pushed over the back room: it takes the screen alone (docs/decisions.md,
 // "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and read live; only tying off goes
 // to the server, as the `thread` command, and what it costs is shown beside the control before it is tapped.
-import type { ThreadingView } from '../api';
+import type { Screen, ThreadingView } from '../api';
 import type { Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
@@ -40,9 +40,15 @@ export class ThreadingState extends WorkingState {
   private ring: Ring;
   private picked: string | null = null;
 
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
+  /** `pencilled`: the cord and the charm in hand as a reload found them, each kept while it still fits this case. */
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: { ring: readonly (string | null)[]; picked: string | null }) {
     super(stack, onDone);
-    this.ring = emptyRing(work.table);
+    this.ring = fits(work.table, pencilled?.ring) ? pencilled.ring : emptyRing(work.table);
+    this.picked = work.table.charms.some((c) => c.id === pencilled?.picked) ? pencilled?.picked ?? null : null;
+  }
+
+  protected plan(): Screen {
+    return { screen: 'threading', visit: this.work.job.tie.visit, ring: [...this.ring], picked: this.picked };
   }
 
   private get guided(): boolean {
@@ -101,4 +107,10 @@ export class ThreadingState extends WorkingState {
     const { job } = this.work;
     void this.commit(control, this.work, job.tie.kind, { visit: job.tie.visit, charms });
   }
+}
+
+function fits(table: ThreadingView, ring: readonly (string | null)[] | undefined): ring is Ring {
+  const placed = (ring ?? []).filter((c): c is string => c !== null);
+  return ring?.length === table.places && new Set(placed).size === placed.length
+    && placed.every((c) => table.charms.some((t) => t.id === c));
 }

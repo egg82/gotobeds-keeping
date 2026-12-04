@@ -1,9 +1,10 @@
 // The diagnosis work surface as a page state pushed over the counter: it takes the surface alone (docs/decisions.md,
 // "Minigames teach by trying, not by text"). The page pencils marks and shows the live reading; only a commit goes to
-// the server, and what the server answers is read at the counter.
+// the server, and what the server answers is read at the counter. The pencilled plan is kept in the save's place
+// until the commit.
 import './diagnosis.css';
 import '../counter/counter.css';
-import { postCommand, type CaseView, type CounterView, type Outcome } from '../api';
+import { postCommand, type CaseView, type CounterView, type Outcome, type Screen } from '../api';
 import { refuse } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
@@ -36,12 +37,22 @@ export class DiagnosisState implements PageState {
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
-  private plan: Plan = EMPTY_PLAN;
+  private plan: Plan;
   /** A committed puzzle waiting on its walk-through: the server's answer, held until the player goes back. */
   private held: Outcome | null = null;
   private sending = false;
 
-  constructor(private readonly stack: StateStack, private readonly work: Work, private readonly onDone: Done) {}
+  /** `pencilled`: the plan as a reload found it; each mark, condition and remedy is kept while it is still this case's. */
+  constructor(private readonly stack: StateStack, private readonly work: Work, private readonly onDone: Done, pencilled: Plan = EMPTY_PLAN) {
+    this.plan = keptPlan(work.table, pencilled);
+  }
+
+  /** The plan until it is committed; nothing after, when a reload comes back to the counter and what the commit said. */
+  keep(): Screen | null {
+    if (this.held !== null) return null;
+    const { marks, condition, remedy } = this.plan;
+    return { screen: 'diagnosis', visit: this.work.visit.beat, marks: { ...marks }, condition, remedy };
+  }
 
   enter(layer: HTMLElement): void {
     this.layer = layer;
@@ -81,6 +92,7 @@ export class DiagnosisState implements PageState {
     layer.replaceChildren(surface);
     const again = focusKey === '' ? null : surface.querySelector<HTMLElement>(`[data-key="${focusKey}"]`);
     (again ?? surface.querySelector<HTMLElement>('.target') ?? surface.querySelector<HTMLElement>('button'))?.focus();
+    this.stack.kept();
   }
 
   private act(action: Action, control: HTMLElement): void {
@@ -127,4 +139,11 @@ export class DiagnosisState implements PageState {
     this.stack.pop();
     this.onDone(outcome);
   }
+}
+
+function keptPlan(table: CaseView, plan: Plan): Plan {
+  const marks = Object.fromEntries(Object.entries(plan.marks).filter(([id]) => table.features.some((f) => f.id === id)));
+  const condition = table.conditions.some((c) => c.id === plan.condition) ? plan.condition : null;
+  const remedy = table.remedies.some((r) => r.id === plan.remedy) ? plan.remedy : null;
+  return { marks, condition, remedy };
 }

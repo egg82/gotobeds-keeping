@@ -1,10 +1,10 @@
 // The grimoire as a sheet laid over the room: opened from the edge shelf, closed by its button or Escape, its pages
 // turned by the arrows on screen or the arrow keys. Two facing pages on a wide screen, one on a phone (the layer's
-// layout). Reading it costs nothing and sends no command.
+// layout). Reading it costs nothing and sends no command; the page open is kept in the save's place.
 import '../counter/counter.css';
 import '../counter/book.css';
 import './grimoire.css';
-import { getGrimoire } from '../api';
+import { getGrimoire, type Screen } from '../api';
 import { el } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
 import type { PageState, StateStack } from '../shell/stack';
@@ -19,9 +19,17 @@ export class GrimoireSheet implements PageState {
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;
   private sections: Section[] = [];
-  private at: At = { section: 0, page: 0 };
+  private at: At;
 
-  constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly fetcher: typeof fetch = fetch) {}
+  /** `at`: the page a reload found open, brought inside the sections once they are read. */
+  constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly fetcher: typeof fetch = fetch,
+    at: At = { section: 0, page: 0 }) {
+    this.at = at;
+  }
+
+  keep(): Screen {
+    return { screen: 'grimoire', section: this.at.section, page: this.at.page };
+  }
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -41,6 +49,7 @@ export class GrimoireSheet implements PageState {
       if (at.section !== this.at.section && section !== undefined) traceOpened({ screen: `grimoire.${section.id}` });
       this.at = at;
       draw();
+      this.stack.kept();
     };
     this.onKey = (e) => {
       if (e.key === 'Escape') this.stack.pop();
