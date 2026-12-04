@@ -140,3 +140,14 @@ def test_the_check_finds_the_primary_and_every_write_errors_in_the_database(db_u
             conn.execute(text("UPDATE saves SET commands = 0"))
     finally:
         engine.dispose()
+
+
+@pytest.mark.parametrize("release", [None, "0"])
+def test_a_build_with_no_release_refuses_to_run_rather_than_pass_with_every_save_counted_newer(
+        release: str | None, db_url: str, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("DATABASE_URL", db_url)
+    if release is None:
+        monkeypatch.delenv("BUILD_RELEASE", raising=False)
+    else:
+        monkeypatch.setenv("BUILD_RELEASE", release)
+    assert save_check.main() == 2

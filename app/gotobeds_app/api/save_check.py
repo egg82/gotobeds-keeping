@@ -85,6 +85,9 @@ def main() -> int:
         print("DATABASE_URL is not set", file=sys.stderr)
         return 2
     release = int(os.environ.get("BUILD_RELEASE", "0"))
+    if release < 1:
+        print("BUILD_RELEASE is not set: every save would count as newer and none would be judged", file=sys.stderr)
+        return 2
     db = read_only(url)
     try:
         with db.connect() as conn:
