@@ -384,6 +384,21 @@ log's cap nor the daily command limit counts it. A place written at another log 
 content change moved the beat), is passed over for the start of the current beat, which is where every save opened
 before places were kept. Menu stays live through a guided First for the same reason.
 
+A reload or a closed tab comes back the same way from a screen laid over the counter, where Menu cannot be reached.
+The place also holds the screens open over the counter, bottom first: one sheet, the diagnosis, the opening's lines
+or the back room, and over the back room one sheet or working. Each holds what the page drew on it that the rules
+never saw: the wait whose costs are open on the calendar, the shelves' order, the grimoire's page, who each mortar card
+is for, a working's or the diagnosis's pencilled plan, the opening's line, and whether the back room's table reads what
+the place's command said or its note. The page tells the server whenever these change; the server holds them to their
+shapes and to the order screens can stand in, and refuses any other write. A command's place opens no screen, and the
+page writes what it still shows once the command lands. On load the page opens each screen again only while it still
+can (the visit still at the counter, the working still offered and workable) and keeps only the plan that still fits
+the case, so a stale screen falls back to the screen's start or to the counter. A charm picked up or a jar lifted is
+kept too; a name typed in the ledger before it is signed is not. Once a commit is played, nothing of its surface is
+kept: a reload during a walk-through comes back to where its Back leads, the counter's reply or the back room's table
+reading what the commit said. The opening's lines are served through the command that signs, so a reload after
+signing reads them again from the same line.
+
 - **Rejected:** a command per line read. It would grow the log by every tap, count against the cap and the daily
   limit, and make replay carry reading that changes nothing the rules know.
 - **Rejected:** keeping the place in the browser. The page would decide what survives, and another device, or a
