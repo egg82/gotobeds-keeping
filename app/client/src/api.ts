@@ -18,6 +18,8 @@ export type LedgerView = components['schemas']['LedgerView'];
 export type WantView = components['schemas']['WantView'];
 export type TermView = components['schemas']['TermView'];
 export type CommandResult = components['schemas']['CommandResult'];
+export type PlaceView = components['schemas']['PlaceView'];
+export type SaidView = components['schemas']['SaidView'];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type OfferedWaitView = components['schemas']['OfferedWaitView'];
 export type ShelfView = components['schemas']['ShelfView'];
@@ -88,6 +90,18 @@ export function createSave(fetcher: typeof fetch = fetch): Promise<Answer<SaveIn
 
 export function getState(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<StateView>> {
   return call(fetcher, `/api/saves/${saveId}/state`);
+}
+
+/** Where the save's player is reading at the counter; the start of the current beat when nothing kept still applies. */
+export function getPlace(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<PlaceView>> {
+  return call(fetcher, `/api/saves/${saveId}/place`);
+}
+
+/** Moves the reading on: the line the slip stands at and whether the days-passed pages are open. Never a command. */
+export function putPlace(saveId: number, body: { after: number; index: number; pages: boolean }, fetcher: typeof fetch = fetch): Promise<Answer<undefined>> {
+  return call(fetcher, `/api/saves/${saveId}/place`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
 }
 
 /** One diagnosis case's public table: pieces and what the grimoire says of them, never the customer's truth. */

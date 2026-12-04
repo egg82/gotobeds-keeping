@@ -364,6 +364,28 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Rejected:** a pool bag of villager-and-problem pairs. Two pairs of one villager could come in one morning; drawing
   the villager first keeps them apart.
 
+## Leaving to the menu comes back to the same place
+
+The player may go to the menu at any point, load the save, and be exactly where they were: the same reply on the slip,
+the same line of a scene, the days-passed pages still open if they had not closed them, an introduction's line still
+showing. Nothing they had not read is skipped.
+
+Where the reader is is not game state, so it never goes in the log. Each save keeps one place beside it (`save_places`):
+the log length and the showing (day, slot and the beat at the counter) it was written for, what the last command said
+with the faces to draw it with, the slip's line, whether the pages are open, and an introduction's line. Every command
+writes the place it leaves: a new reading of what it said at its first line, or, for a command that says nothing,
+passes no day and leaves the same showing (a make at the mortar, a clue found on the shelves), the reading it found.
+The page tells the server each time the reading moves (one write in flight, the newest waiting; the last write wins)
+and draws the counter from the place on every load. The rules never read it, replay never sees it, and neither the
+log's cap nor the daily command limit counts it. A place written at another log length, or for another showing (a
+content change moved the beat), is passed over for the start of the current beat, which is where every save opened
+before places were kept. Menu stays live through a guided First for the same reason.
+
+- **Rejected:** a command per line read. It would grow the log by every tap, count against the cap and the daily
+  limit, and make replay carry reading that changes nothing the rules know.
+- **Rejected:** keeping the place in the browser. The page would decide what survives, and another device, or a
+  cleared browser, would open somewhere else.
+
 ## A shelf is put in order in page state; its clue is the server's
 
 The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label

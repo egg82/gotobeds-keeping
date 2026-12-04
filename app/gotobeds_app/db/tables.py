@@ -80,6 +80,14 @@ save_snapshots = Table(
     Column("state", JSONB, nullable=False),
 )
 
+save_places = Table(
+    "save_places", metadata,
+    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), primary_key=True),
+    Column("position", Integer, nullable=False),
+    Column("showing", Text, nullable=False),
+    Column("place", JSONB, nullable=False),
+)
+
 achievements = Table(
     "achievements", metadata,
     Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),

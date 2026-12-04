@@ -15,6 +15,7 @@ from .content import (CaseTable, Library, RingTable, UnthreadTable, Unthreading,
                       unthread_table_hanging)
 from .engine import Hung, World
 from .saves.interface import NullSaves, Saves
+from .saves.places import NullPlaces, Places
 
 
 @cache
@@ -27,6 +28,7 @@ def shipped() -> Library:
 class Services:
     accounts: Accounts = field(default_factory=NullAccounts)
     saves: Saves = field(default_factory=NullSaves)
+    places: Places = field(default_factory=NullPlaces)
     achievements: Achievements = field(default_factory=NullAchievements)
     world: World = field(default_factory=lambda: shipped().world())
     """What every save is played against: calendar, content and cases, read once when the services are built."""

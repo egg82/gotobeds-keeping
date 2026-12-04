@@ -65,6 +65,18 @@ class Snapshot:
 
 
 @dataclass(frozen=True)
+class Place:
+    """Where the save's player is reading, kept beside the log and never part of it (saves/places.py)."""
+
+    position: int
+    """The log length the place was written at."""
+    showing: str
+    """The showing it was written for, in the API's own key (api/place/views.py)."""
+    fields: Json
+    """What the API keeps in it, opaque here."""
+
+
+@dataclass(frozen=True)
 class Stored:
     """A save, for the engine to replay."""
 
@@ -77,6 +89,8 @@ class Stored:
     count."""
     snapshot: Snapshot | None = None
     """The latest snapshot made under this build's rules, at most the log's length; None when there is none."""
+    place: Place | None = None
+    """The save's place, read in the same statement; None when it has none."""
 
 
 class SaveError(Exception):
@@ -127,12 +141,12 @@ class Saves(Protocol):
         ...
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
-               count: Count | None = None) -> Info:
+               count: Count | None = None, place: Place | None = None) -> Info:
         """Appends `commands` (at least one) atomically, all or none, if the log still has exactly `after` commands and
         stays within MAX_COMMANDS and `count`, when given, does not raise (whatever it raises leaves, and nothing is
         written). NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
         build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
-        the save's snapshot. Each command is stamped with the clock's time and logged as `save.command` (its position,
+        the save's snapshot, and `place`, when given, as its place, in the same statement. Each command is stamped with the clock's time and logged as `save.command` (its position,
         kind, beat when the command names one, and the seconds since the save's previous command, left out when that
         one's time is unknown), never with its payload."""
         ...
@@ -165,7 +179,7 @@ class NullSaves:
         raise Unavailable("database")
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
-               count: Count | None = None) -> Info:
+               count: Count | None = None, place: Place | None = None) -> Info:
         raise Unavailable("database")
 
     def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:

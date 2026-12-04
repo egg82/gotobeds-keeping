@@ -14,6 +14,7 @@ from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingVie
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
+from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
@@ -175,6 +176,8 @@ class CommandResult(BaseModel):
     stopped by a kept input's unchanged line in the shop's voice, or an `end_slot`'s skip line after an arc's end in the
     shop's voice; empty otherwise. The beat has left the counter by then, so this is
     the only place the page learns the reply."""
+    place: PlaceView
+    """Where the player reads from now: a new reading of `said` at its first line, or the one the command found."""
     meets: str | None
     """What the work that concluded a visit met (a `serve`, `hand_over`, `thread`, `unthread` or `call_back`, or a `next`
     that saw a remedy set aside taken): "real_problem", "request" or

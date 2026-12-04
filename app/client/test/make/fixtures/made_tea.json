@@ -424,5 +424,136 @@
  },
  "passed": [],
  "said": [],
+ "place": {
+  "after": 2,
+  "said": [
+   {
+    "line": {
+     "id": "bryony_promised_sleep_tea",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Sleep tea? It was Gran I came about.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "you_tell_bryony_tea",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You tell her plainly that the tea is for her, because she is the one who isn't sleeping. She yawned while she was asking after Gran, and Gran still has an opinion on everything.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "bryony_caught_out",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "sheepish",
+     "spans": [
+      {
+       "text": "Is it that plain? Gran's been saying the same all week. All right, I'll come back for it once it's made.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "bryony_goes_owed",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Bryony ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "steps down into the yard with her empty basket",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

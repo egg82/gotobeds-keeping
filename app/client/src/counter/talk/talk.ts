@@ -1,7 +1,6 @@
 // What the talk slip reads: the reply to the last command (if any), then the lines of the beat now at the counter, one
 // at a time. Who is drawn and which cue plays come from fields on the lines, never from their words.
 import type { CounterView, LineView, PersonView } from '../../api';
-import type { Counter } from '../facts';
 
 type Span = LineView['spans'][number];
 
@@ -23,21 +22,6 @@ export function talkFor(visit: CounterView | null, replies: Item[], closing: Lin
   const own = (asking ? [] : visit?.lines ?? []).map((line): Item => ({ line, people: visit?.who ?? [] }));
   const last: Item[] = visit === null && closing !== null ? [{ line: closing, people: [] }] : [];
   return { items: [...replies, ...own, ...last] };
-}
-
-/** True when `after` is the showing `before` already drew: the same beat, in the same slot of the same day, and the
- * command said nothing new. Its lines were read, so the slip stays where it was (a make at the mortar, a page closed). */
-export function sameShowing(before: Counter | null, after: Counter, replies: Item[]): boolean {
-  const was = before?.visit?.beat;
-  return was !== undefined && replies.length === 0 && was === after.visit?.beat
-    && before?.day.number === after.day.number && before?.slot.id === after.slot.id;
-}
-
-/** Where the slip stands once `after` comes back from a command sent at `index` of a talk that began with `read` replies:
- * the same line of the beat's own when it is the same showing (the replies before it are gone from the new talk, so the
- * place moves back by as many), else the top. */
-export function keptIndex(before: Counter | null, after: Counter, replies: Item[], index: number, read: number): number {
-  return sameShowing(before, after, replies) ? Math.max(0, index - read) : 0;
 }
 
 /** The person drawn while an item is read: the speaker's own entry; a shop line keeps the beat's first person. */

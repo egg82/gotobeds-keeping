@@ -202,8 +202,9 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
-/** The edge shelf. While a guided First runs, every shelf control is inert: only the lit one acts. While a done slot's
- * "Go on" passes it, End stands down: the two would be one button. Menu is never greyed. */
+/** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. While a done slot's
+ * "Go on" passes it, End stands down: the two would be one button. Menu is never greyed or inert: the server keeps the
+ * place, so leaving mid-First comes back to it. */
 function shelf(doc: Document, counter: Counter | null, actions: Actions, guided: boolean): HTMLElement {
   const bar = shelfBar(doc);
   const live = (act: () => void) => (guided ? null : act);
@@ -216,7 +217,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
     counter?.slotDone === true && !guided ? stoodDown(doc, counter) : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
-    shelfButton(doc, 'icons', 'lantern', 'menu', live(() => actions.toTitle())),
+    shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
   return bar;

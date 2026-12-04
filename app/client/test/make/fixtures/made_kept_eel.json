@@ -619,5 +619,36 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 8,
+  "said": [
+   {
+    "line": {
+     "id": "eel_salt_unchanged",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": []
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

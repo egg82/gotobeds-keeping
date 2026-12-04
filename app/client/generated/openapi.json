@@ -1187,6 +1187,153 @@
         }
       }
     },
+    "/api/saves/{save_id}/place": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Place",
+        "description": "Where the save's player is reading; the start of the current beat when nothing still applies.",
+        "operationId": "get_place_api_saves__save_id__place_get",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Post Place",
+        "description": "Moves the reading on: the line the slip stands at, and whether the days-passed pages are open. The last write\nwins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved\npast `after`: the page's next read takes the newer place.",
+        "operationId": "post_place_api_saves__save_id__place_post",
+        "parameters": [
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/cases/{case_id}": {
       "get": {
         "tags": [
@@ -2466,6 +2613,9 @@
             "type": "array",
             "title": "Said"
           },
+          "place": {
+            "$ref": "#/components/schemas/PlaceView"
+          },
           "meets": {
             "anyOf": [
               {
@@ -2483,6 +2633,7 @@
           "state",
           "passed",
           "said",
+          "place",
           "meets"
         ],
         "title": "CommandResult"
@@ -4743,6 +4894,83 @@
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."
       },
+      "PlaceBody": {
+        "properties": {
+          "after": {
+            "type": "integer",
+            "title": "After"
+          },
+          "index": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Index"
+          },
+          "pages": {
+            "type": "boolean",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "after",
+          "index",
+          "pages"
+        ],
+        "title": "PlaceBody"
+      },
+      "PlaceView": {
+        "properties": {
+          "after": {
+            "type": "integer",
+            "title": "After"
+          },
+          "said": {
+            "items": {
+              "$ref": "#/components/schemas/SaidView"
+            },
+            "type": "array",
+            "title": "Said"
+          },
+          "passed": {
+            "items": {
+              "$ref": "#/components/schemas/DayView"
+            },
+            "type": "array",
+            "title": "Passed"
+          },
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "pages": {
+            "type": "boolean",
+            "title": "Pages"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "after",
+          "said",
+          "passed",
+          "index",
+          "pages",
+          "note"
+        ],
+        "title": "PlaceView",
+        "description": "Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the\nstart of the current beat: nothing said, the first line, no pages open, no note."
+      },
       "ReachView": {
         "properties": {
           "status": {
@@ -5223,6 +5451,27 @@
         ],
         "title": "RumourView",
         "description": "Something said about a later day. Never a promise: it may not happen."
+      },
+      "SaidView": {
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "People"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "people"
+        ],
+        "title": "SaidView",
+        "description": "A line a command made someone say, with the people the page may draw while it is read."
       },
       "SaveInfo": {
         "properties": {

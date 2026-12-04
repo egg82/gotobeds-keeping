@@ -310,6 +310,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/place": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Place
+         * @description Where the save's player is reading; the start of the current beat when nothing still applies.
+         */
+        get: operations["get_place_api_saves__save_id__place_get"];
+        put?: never;
+        /**
+         * Post Place
+         * @description Moves the reading on: the line the slip stands at, and whether the days-passed pages are open. The last write
+         *     wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved
+         *     past `after`: the page's next read takes the newer place.
+         */
+        post: operations["post_place_api_saves__save_id__place_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cases/{case_id}": {
         parameters: {
             query?: never;
@@ -740,6 +766,7 @@ export interface components {
             passed: components["schemas"]["DayView"][];
             /** Said */
             said: components["schemas"]["LineView"][];
+            place: components["schemas"]["PlaceView"];
             /** Meets */
             meets: string | null;
         };
@@ -1457,6 +1484,34 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** PlaceBody */
+        PlaceBody: {
+            /** After */
+            after: number;
+            /** Index */
+            index: number;
+            /** Pages */
+            pages: boolean;
+        };
+        /**
+         * PlaceView
+         * @description Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the
+         *     start of the current beat: nothing said, the first line, no pages open, no note.
+         */
+        PlaceView: {
+            /** After */
+            after: number;
+            /** Said */
+            said: components["schemas"]["SaidView"][];
+            /** Passed */
+            passed: components["schemas"]["DayView"][];
+            /** Index */
+            index: number;
+            /** Pages */
+            pages: boolean;
+            /** Note */
+            note: string | null;
+        };
         /**
          * ReachView
          * @description Whether the way can still be finished. Every value comes true: "closed" is never shown while it could be.
@@ -1611,6 +1666,15 @@ export interface components {
             line: components["schemas"]["LineView"];
             /** Icon */
             icon: string | null;
+        };
+        /**
+         * SaidView
+         * @description A line a command made someone say, with the people the page may draw while it is read.
+         */
+        SaidView: {
+            line: components["schemas"]["LineView"];
+            /** People */
+            people: components["schemas"]["PersonView"][];
         };
         /** SaveInfo */
         SaveInfo: {
@@ -3125,6 +3189,124 @@ export interface operations {
                 headers: {
                     /** @description Whole seconds until the same call is no longer refused for this limit. */
                     "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_place_api_saves__save_id__place_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaceView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    post_place_api_saves__save_id__place_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaceBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
                     [name: string]: unknown;
                 };
                 content: {

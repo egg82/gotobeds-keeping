@@ -443,5 +443,469 @@
  },
  "passed": [],
  "said": [],
+ "place": {
+  "after": 213,
+  "said": [
+   {
+    "line": {
+     "id": "abner_years_again_goes_left",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "\"I won't ask you again. I'm sorry I did.\" ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "Abner is out of the door before you can say otherwise",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "abner",
+      "name": "Abner Thew",
+      "portrait": "abner"
+     }
+    ]
+   }
+  ],
+  "passed": [
+   {
+    "day": 216,
+    "month": 9,
+    "day_of_month": 5,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 217,
+    "month": 9,
+    "day_of_month": 6,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 218,
+    "month": 9,
+    "day_of_month": 7,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 219,
+    "month": 9,
+    "day_of_month": 8,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 220,
+    "month": 9,
+    "day_of_month": 9,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 221,
+    "month": 9,
+    "day_of_month": 10,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 222,
+    "month": 9,
+    "day_of_month": 11,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "new",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 223,
+    "month": 9,
+    "day_of_month": 12,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": null
+   },
+   {
+    "day": 224,
+    "month": 9,
+    "day_of_month": 13,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 225,
+    "month": 9,
+    "day_of_month": 14,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 226,
+    "month": 9,
+    "day_of_month": 15,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 227,
+    "month": 9,
+    "day_of_month": 16,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 228,
+    "month": 9,
+    "day_of_month": 17,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 229,
+    "month": 9,
+    "day_of_month": 18,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "first_quarter",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 230,
+    "month": 9,
+    "day_of_month": 19,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 231,
+    "month": 9,
+    "day_of_month": 20,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 232,
+    "month": 9,
+    "day_of_month": 21,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 233,
+    "month": 9,
+    "day_of_month": 22,
+    "weekday": "tuesday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   {
+    "day": 234,
+    "month": 9,
+    "day_of_month": 23,
+    "weekday": "wednesday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 235,
+    "month": 9,
+    "day_of_month": 24,
+    "weekday": "thursday",
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 236,
+    "month": 9,
+    "day_of_month": 25,
+    "weekday": "friday",
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 237,
+    "month": 9,
+    "day_of_month": 26,
+    "weekday": "saturday",
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "full",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 238,
+    "month": 9,
+    "day_of_month": 27,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   {
+    "day": 239,
+    "month": 9,
+    "day_of_month": 28,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   }
+  ],
+  "index": 0,
+  "pages": true,
+  "note": null
+ },
  "meets": null
 }

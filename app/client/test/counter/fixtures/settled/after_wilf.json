@@ -513,5 +513,52 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 5,
+  "said": [
+   {
+    "line": {
+     "id": "wilf_leaves_pail",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Wilf tips the eels into the tub on your step and goes off into the fog with his empty pail. ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "The door bangs shut behind him",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

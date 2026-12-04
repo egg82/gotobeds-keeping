@@ -441,5 +441,80 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 1,
+  "said": [
+   {
+    "line": {
+     "id": "bryony_takes_tonic",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "glad",
+     "spans": [
+      {
+       "text": "Ta. She'll pull a face, but she'll take it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "bryony_goes_served",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Bryony tucks the cloth back over her basket and ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "ducks out under the low lintel, and the bell rings behind her",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ". Gran will have an opinion on whatever is in it by supper.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": "request"
 }

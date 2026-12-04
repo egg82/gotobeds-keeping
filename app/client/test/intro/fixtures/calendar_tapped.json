@@ -545,5 +545,13 @@
  },
  "passed": [],
  "said": [],
+ "place": {
+  "after": 2,
+  "said": [],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": "The calendar shows when each note on the wall falls due, and which days the cart comes."
+ },
  "meets": null
 }

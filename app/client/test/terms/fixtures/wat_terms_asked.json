@@ -628,5 +628,47 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 28,
+  "said": [
+   {
+    "line": {
+     "id": "wat_leaves_ring",
+     "speaker": {
+      "kind": "villager",
+      "id": "wat",
+      "name": "Wat Fenner"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Then it's yours to do. I'll leave his ring here with you.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": "wat"
+     },
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

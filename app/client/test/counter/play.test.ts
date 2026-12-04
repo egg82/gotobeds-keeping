@@ -6,6 +6,7 @@ import { DOWN_LINE, FULL_DAY_LINE, play } from '../../src/counter/talk/play';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
+import { repliesOf } from '../../src/counter/talk/place';
 
 const bryony = counterFrom(bryonyState as StateView);
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
@@ -30,8 +31,8 @@ assert.equal(played.kind, 'moved');
 if (played.kind === 'moved') {
   assert.equal(played.counter.visit?.beat, 'sleep_tea_label', "Ebba's label comes straight after Bryony");
   assert.equal(played.counter.commands, (servedTonic as CommandResult).state.commands);
-  assert.deepEqual(played.replies.map((r) => r.line.id), ['bryony_takes_tonic', 'bryony_goes_served']);
-  assert.deepEqual(played.replies.map((r) => r.people[0]?.id), ['bryony', 'bryony'], 'her exit is drawn with her');
+  assert.deepEqual(repliesOf(played.place).map((r) => r.line.id), ['bryony_takes_tonic', 'bryony_goes_served']);
+  assert.deepEqual(repliesOf(played.place).map((r) => r.people[0]?.id), ['bryony', 'bryony'], 'her exit is drawn with her');
 }
 
 // A command sent after another has landed names the newer log length.
@@ -43,11 +44,11 @@ assert.ok(later.calls[0]?.includes(`"after":${wilf.commands}`) && wilf.commands 
 // 409 stale: the state is reloaded and drawn, quietly: the counter changing is the feedback.
 const stale = serving(json({ error: 'stale' }, 409), json((wilfAfterNext as CommandResult).state));
 const reloaded = await play(bryony, 'next', {}, stale.fetcher);
-assert.deepEqual(stale.calls.map((c) => c.split(' ').slice(0, 2).join(' ')), [`POST /api/saves/${bryony.saveId}/commands`, `GET /api/saves/${bryony.saveId}/state`]);
+assert.deepEqual(stale.calls.map((c) => c.split(' ').slice(0, 2).join(' ')), [`POST /api/saves/${bryony.saveId}/commands`, `GET /api/saves/${bryony.saveId}/state`, `GET /api/saves/${bryony.saveId}/place`]);
 assert.equal(reloaded.kind, 'moved');
 if (reloaded.kind === 'moved') {
   assert.equal(reloaded.counter.visit?.beat, 'wilf_eels', 'the page now draws the log as it really is');
-  assert.deepEqual(reloaded.replies, []);
+  assert.deepEqual(repliesOf(reloaded.place), []);
 }
 const staleDown = serving(json({ error: 'stale' }, 409), json({ error: 'x' }, 503));
 assert.deepEqual(await play(bryony, 'next', {}, staleDown.fetcher), { kind: 'held', message: DOWN_LINE }, 'a stale answer whose reload fails keeps what is drawn');

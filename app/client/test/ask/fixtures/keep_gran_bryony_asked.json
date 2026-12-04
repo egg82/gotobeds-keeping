@@ -648,5 +648,70 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 61,
+  "said": [
+   {
+    "line": {
+     "id": "bryony_asks_keep_gran",
+     "speaker": {
+      "kind": "villager",
+      "id": "bryony",
+      "name": "Bryony Teale"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "Keep Gran just as she is till the wedding. There, I've said it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "gran_button_cold",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "She presses a button from Gran's coat into your hand, and her fingers are cold.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }
