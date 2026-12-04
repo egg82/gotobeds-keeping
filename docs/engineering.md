@@ -21,6 +21,7 @@ One container image, several commands, each run by its own Kubernetes workload s
 | `api` Deployment | `python -m gotobeds_app.api` | requests | Stateless; replicas behind the gateway. Holds no shared state in process memory. |
 | `web` Deployment | `python -m gotobeds_app.web` | page loads | Serves the page bundle and the assets volume (read-only). The only workload that mounts the volume. |
 | `migrate` init container | `python -m gotobeds_app.db migrate` | n/a | Runs before `api` starts, from the same image. |
+| save check init container | `python -m gotobeds_app.api.save_check` | n/a | Runs after `migrate`, before `api` starts, from the same image: see "The save check". |
 | `jobs` | `python -m gotobeds_app.jobs <name>` | work queued | A worker Deployment or CronJob, added only when the first background work exists (retention, LLM lines if any). A job claims its work in Postgres before doing it. |
 
 The web process only answers requests: no background loops in `api` or `web`. A new kind of work that would grow on
@@ -237,6 +238,17 @@ never a failure (`app/gotobeds_app/sim/story/nights.py`).
 Beside it each run prints one `sim.slept_mornings` line: how many mornings its stay-ups and night releasings slept
 through, how many of those fall on a day with no played-day entry in the content, and each of those as `night:day`. A
 readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
+
+## The save check
+
+A rules change can leave a stored log the new build refuses. The check is an init container after `migrate`, on the same
+image, env and memory limit. It does what a read does with every live save (the load and replay in `api/save_views.py`,
+then the summary and the state view), logging `saves.check save= position= commands= outcome= reason=` for each save
+that is not newer and `saves.check.done total= ok= failed= newer= seconds=` at the end. It exits 1 when a save fails,
+so the new pods stay in `Init:Error` and, with `maxUnavailable: 0`, the old pods keep serving. A save last written by a
+newer release is counted in `newer`, never judged. The database session is read-only, so the check cannot write a
+snapshot or anything else. It lives in `api/` because the saves package may not import the api. An unexpected error
+logs its class name only: a save carries text a player typed.
 
 ## Replay cost
 
