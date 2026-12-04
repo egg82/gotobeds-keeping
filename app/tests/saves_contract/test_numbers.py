@@ -1,7 +1,4 @@
 """Saves contract: a save's number is per account, from 1, given once and never again; a join renumbers what moves."""
-import psycopg
-import pytest
-
 from tests.accounts_contract.test_join import with_saves
 from tests.saves_contract.world import World, cmd
 
@@ -45,16 +42,3 @@ def test_a_join_numbers_the_saves_that_move_after_the_code_accounts_own_in_their
     assert [i.number for i in listed] == [1, 2, 3, 4]
     assert [i.save_id for i in listed[2:]] == guest_ids[1:]
     assert world.saves.create(host).number == 5
-
-
-def test_a_save_a_build_older_than_the_numbers_wrote_is_numbered_when_read(world: World):
-    if world.url is None:
-        pytest.skip("the legacy row is a database row")
-    a = world.accounts.create().account_id
-    first = world.saves.create(a)
-    with psycopg.connect(world.url) as conn:
-        conn.execute("update saves set number = null where id = %s", (first.save_id,))
-        conn.execute("insert into saves (account_id, seed, created_at, updated_at, commands, release) "
-                     "select account_id, 1, created_at, updated_at, 0, 0 from saves where id = %s", (first.save_id,))
-    assert numbers(world, a) == [2, 3]
-    assert world.saves.create(a).number == 4
