@@ -45,10 +45,11 @@ def _unavailable() -> Unavailable:
 
 class PgSaves:
     def __init__(self, engine: Engine, clock: Clock, release: int, rules: str | None = None,
-                 long_loads: Gate | None = None, format: int = 1) -> None:
+                 long_loads: Gate | None = None, *, format: int) -> None:
         """`rules` names the rules snapshots are made and read under; by default this build's (`rules_digest`).
         `long_loads` bounds the requests loading more than PEEK commands at once; None leaves them unbounded. `format`
-        is the stored form a checkpoint is written at: the app passes the engine's FORMAT."""
+        is the stored form a checkpoint is written at, and must be the engine's FORMAT for any store real state goes
+        through: a read runs the upgrade chain from it."""
         self._engine = engine
         self._long_loads = long_loads
         self._clock = clock
@@ -70,22 +71,22 @@ class PgSaves:
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
             return [_info(r) for r in rows.of_account(conn, account_id)]
 
-    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
-        record, commands, snap, place = self._read(account_id, save_id, None if whole else self._rules)
+    def load(self, account_id: int, save_id: int, whole: bool = False, cached: bool = True) -> Stored:
+        record, commands, snap, place = self._read(account_id, save_id, None if whole else self._rules, cached)
         if snap is not None and snap.position > record.commands:
-            record, commands, snap, place = self._read(account_id, save_id, None)
+            record, commands, snap, place = self._read(account_id, save_id, None, cached)
         if record.release > self._release:
             raise Unavailable("newer_build")
         return Stored(info=_info(record), seed=record.seed, tail=tuple(Command(c.kind, c.payload) for c in commands),
                       snapshot=None if snap is None else Snapshot(snap.position, snap.state, snap.format),
                       place=None if place is None else Place(place.position, place.showing, place.place))
 
-    def _read(self, account_id: int, save_id: int, rules: str | None) -> rows.Loaded:
-        """The save, where it starts under `rules` (its snapshot or checkpoint; none when None) and its commands from
-        there. A start past the log is a defect `load` reads around, from the seed. A load with more than PEEK commands to fetch holds a permit of
-        `long_loads` for the rest of its request, and waits for one holding no connection. NotFound; Unavailable("busy")
-        when no permit came."""
-        found = self._fetch(account_id, save_id, rules, PEEK)
+    def _read(self, account_id: int, save_id: int, rules: str | None, cached: bool) -> rows.Loaded:
+        """The save, where it starts under `rules` (its snapshot unless not `cached`, else its checkpoint; none when
+        None) and its commands from there. A start past the log is a defect `load` reads around, from the seed. A load
+        with more than PEEK commands to fetch holds a permit of `long_loads` for the rest of its request, and waits for
+        one holding no connection. NotFound; Unavailable("busy") when no permit came."""
+        found = self._fetch(account_id, save_id, rules, cached, PEEK)
         record, _, snap, _ = found
         if record.commands - (0 if snap is None else snap.position) <= PEEK:
             return found
@@ -93,11 +94,11 @@ class PgSaves:
         if self._long_loads is not None and not unit.apart(self._long_loads):
             logs.warning(log, "save.long_load_refused", save=save_id, commands=record.commands)
             raise Unavailable("busy")
-        return self._fetch(account_id, save_id, rules, None)
+        return self._fetch(account_id, save_id, rules, cached, None)
 
-    def _fetch(self, account_id: int, save_id: int, rules: str | None, limit: int | None) -> rows.Loaded:
+    def _fetch(self, account_id: int, save_id: int, rules: str | None, cached: bool, limit: int | None) -> rows.Loaded:
         with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            found = rows.with_commands(conn, account_id, save_id, rules, limit)
+            found = rows.with_commands(conn, account_id, save_id, rules, limit, cached)
         if found is None:
             raise NotFound()
         return found

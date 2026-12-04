@@ -1,5 +1,6 @@
 """Achievements on Postgres (`accounts/achievements.py`): kept once with the time first earned, unseen until the shelf
 shows them, outliving the save that earned them, carried by a join, and sparing their account from the prune."""
+from gotobeds_app import engine
 import logging
 from collections.abc import Generator
 from contextlib import nullcontext
@@ -41,7 +42,7 @@ def test_a_jar_is_kept_once_with_the_time_it_was_first_earned(database: Database
 
 
 def test_deleting_the_save_that_earned_a_jar_keeps_the_jar(database: Database, impl_clock: Stepped):
-    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)
+    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
     jars = PgAchievements(database.engine, impl_clock)
     account = accounts.create().account_id
     save = saves.create(account).save_id
@@ -78,7 +79,7 @@ def test_a_join_between_the_append_and_keeping_the_jars_is_logged_not_raised(
         database: Database, impl_clock: Stepped, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture,
         in_unit: bool):
     """In a request's unit the jars' insert is autocommitted (`unit.write_one`); outside one it has its own transaction."""
-    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)
+    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
     here, there = accounts.create(), accounts.create()
     save = saves.create(here.account_id).save_id
     saves.append(here.account_id, save, 0, [Command("x", {})])

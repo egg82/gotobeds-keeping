@@ -1,6 +1,7 @@
 """The snapshot a read leaves (`Saves.keep`) on a real database: never ahead of the log, never over a later one, never
 for a save a later build wrote, and never at the read's cost: no raise, no lock wait, no write a failover replay would
 count as committed."""
+from gotobeds_app import engine
 import time
 from collections.abc import Generator
 
@@ -31,7 +32,7 @@ def _save(database: Database, clock: Stepped, rules: str = "old", snapshot: bool
     """A save of LOG that build 1 wrote under `rules` with no checkpoint, and with the snapshot a read under `rules` left
     at the log's end unless told otherwise."""
     account = PgAccounts(database.engine, clock).create().account_id
-    saves = PgSaves(database.engine, clock, 1, rules)
+    saves = PgSaves(database.engine, clock, 1, rules, format=engine.FORMAT)
     save_id = saves.create(account).save_id
     saves.append(account, save_id, 0, LOG)
     if snapshot:
@@ -48,7 +49,7 @@ def _row(engine: Engine) -> tuple[int, str, str] | None:
 def test_a_kept_snapshot_replaces_another_builds_at_the_same_position_and_is_read_back(database: Database,
                                                                                         impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
-    new = PgSaves(database.engine, impl_clock, 1, "new")
+    new = PgSaves(database.engine, impl_clock, 1, "new", format=engine.FORMAT)
     assert new.load(account, save_id).snapshot is None
     new.keep(account, save_id, Snapshot(3, {"by": "new"}))
     assert new.load(account, save_id).snapshot == Snapshot(3, {"by": "new"})
@@ -57,20 +58,20 @@ def test_a_kept_snapshot_replaces_another_builds_at_the_same_position_and_is_rea
 def test_a_kept_snapshot_never_replaces_a_later_one_of_any_rules(database: Database, impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
     for rules in ("old", "new"):
-        PgSaves(database.engine, impl_clock, 1, rules).keep(account, save_id, Snapshot(2, {"by": "late read"}))
+        PgSaves(database.engine, impl_clock, 1, rules, format=engine.FORMAT).keep(account, save_id, Snapshot(2, {"by": "late read"}))
     assert _row(database.engine) == (3, "old", "old")
 
 
 def test_a_kept_snapshot_at_the_same_position_under_the_same_rules_writes_nothing(database: Database,
                                                                                   impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
-    PgSaves(database.engine, impl_clock, 1, "old").keep(account, save_id, Snapshot(3, {"by": "again"}))
+    PgSaves(database.engine, impl_clock, 1, "old", format=engine.FORMAT).keep(account, save_id, Snapshot(3, {"by": "again"}))
     assert _row(database.engine) == (3, "old", "old")
 
 
 def test_a_kept_snapshot_moves_one_behind_the_log_forward(database: Database, impl_clock: Stepped):
     account, save_id = _save(database, impl_clock, snapshot=False)
-    saves = PgSaves(database.engine, impl_clock, 1, "old")
+    saves = PgSaves(database.engine, impl_clock, 1, "old", format=engine.FORMAT)
     saves.keep(account, save_id, Snapshot(1, {"by": "first"}))
     saves.keep(account, save_id, Snapshot(3, {"by": "whole"}))
     assert _row(database.engine) == (3, "old", "whole")
@@ -82,9 +83,9 @@ def test_nothing_is_kept_ahead_of_the_log_for_another_account_or_for_a_save_a_la
     account, save_id = _save(database, impl_clock, snapshot=False)
     position, owner, release = {"ahead of the log": (4, account, 1), "another account": (3, account + 1, 1),
                                 "a later build wrote it": (3, account, 0)}[why]
-    PgSaves(database.engine, impl_clock, release, "new").keep(owner, save_id, Snapshot(position, {"by": "new"}))
+    PgSaves(database.engine, impl_clock, release, "new", format=engine.FORMAT).keep(owner, save_id, Snapshot(position, {"by": "new"}))
     assert _row(database.engine) is None
-    PgSaves(database.engine, impl_clock, 1, "new").keep(account, save_id, Snapshot(3, {"by": "control"}))
+    PgSaves(database.engine, impl_clock, 1, "new", format=engine.FORMAT).keep(account, save_id, Snapshot(3, {"by": "control"}))
     assert _row(database.engine) == (3, "new", "control")
 
 
@@ -103,7 +104,7 @@ def test_keeping_never_waits_on_a_command_being_written(database: Database, impl
         if held == "the snapshot's row":
             holder.execute("UPDATE save_snapshots SET position = position WHERE save_id = %s", (save_id,))
         started = time.perf_counter()
-        PgSaves(reader.engine, impl_clock, 1, "new").keep(account, save_id, Snapshot(3, {"by": "new"}))
+        PgSaves(reader.engine, impl_clock, 1, "new", format=engine.FORMAT).keep(account, save_id, Snapshot(3, {"by": "new"}))
         assert time.perf_counter() - started < 1
     finally:
         holder.rollback()
@@ -117,7 +118,7 @@ def test_a_read_only_primary_leaves_the_read_answerable_and_writes_nothing(datab
     account, save_id = _save(database, impl_clock)
     demoted = create_engine("postgresql+psycopg://", poolclass=NullPool, creator=lambda: psycopg.connect(
         impl_url, options="-c default_transaction_read_only=on"))
-    saves = PgSaves(demoted, impl_clock, 1, "new")
+    saves = PgSaves(demoted, impl_clock, 1, "new", format=engine.FORMAT)
     stored = saves.load(account, save_id)
     saves.keep(account, save_id, Snapshot(3, {"by": "new"}))
     assert stored.info.commands == 3 and _row(database.engine) == (3, "old", "old")
@@ -127,8 +128,8 @@ def test_a_read_only_primary_leaves_the_read_answerable_and_writes_nothing(datab
 def test_a_kept_snapshot_is_not_a_write_that_stops_a_failover_replay(database: Database, impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
     attempt = failover.start_attempt()
-    PgSaves(database.engine, impl_clock, 1, "new").keep(account, save_id, Snapshot(3, {"by": "new"}))
+    PgSaves(database.engine, impl_clock, 1, "new", format=engine.FORMAT).keep(account, save_id, Snapshot(3, {"by": "new"}))
     assert _row(database.engine) == (3, "new", "new")
     assert not attempt.committed_write
-    PgSaves(database.engine, impl_clock, 1, "new").append(account, save_id, 3, [Command("w", {})])
+    PgSaves(database.engine, impl_clock, 1, "new", format=engine.FORMAT).append(account, save_id, 3, [Command("w", {})])
     assert attempt.committed_write

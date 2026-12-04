@@ -1,5 +1,6 @@
 """PgSaves and PgAccounts on a real database: the paths the routes do not reach yet (append, a newer build) and what is
 stored. The full behaviour is the contract suites'."""
+from gotobeds_app import engine
 import hashlib
 import threading
 from collections.abc import Generator
@@ -29,7 +30,7 @@ def scalar(db: Database, sql: str) -> object:
 
 
 def test_append_extends_the_log_forward_only_and_stamps_the_save(database: Database, impl_clock: Stepped):
-    saves, accounts = PgSaves(database.engine, impl_clock, 3), PgAccounts(database.engine, impl_clock)
+    saves, accounts = PgSaves(database.engine, impl_clock, 3, format=engine.FORMAT), PgAccounts(database.engine, impl_clock)
     account = accounts.create().account_id
     made = saves.create(account)
     impl_clock.advance(60)
@@ -47,7 +48,7 @@ def test_append_extends_the_log_forward_only_and_stamps_the_save(database: Datab
 
 def test_append_waits_for_the_save_row_lock_then_sees_the_count_that_row_ended_at(database: Database, impl_url: str,
                                                                                 impl_clock: Stepped):
-    saves, accounts = PgSaves(database.engine, impl_clock, 1), PgAccounts(database.engine, impl_clock)
+    saves, accounts = PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT), PgAccounts(database.engine, impl_clock)
     account = accounts.create().account_id
     save_id = saves.create(account).save_id
     outcome: list[object] = []
@@ -73,7 +74,7 @@ def test_append_waits_for_the_save_row_lock_then_sees_the_count_that_row_ended_a
 def test_an_older_build_neither_reads_nor_writes_what_a_newer_one_wrote(database: Database, impl_clock: Stepped):
     accounts = PgAccounts(database.engine, impl_clock)
     account = accounts.create().account_id
-    new, old = PgSaves(database.engine, impl_clock, 2), PgSaves(database.engine, impl_clock, 1)
+    new, old = PgSaves(database.engine, impl_clock, 2, format=engine.FORMAT), PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
     save_id = old.create(account).save_id
     new.append(account, save_id, 0, [Command("x", {})])
     for call in (lambda: old.load(account, save_id), lambda: old.append(account, save_id, 1, [Command("y", {})])):

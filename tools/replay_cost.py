@@ -122,7 +122,7 @@ def store(api: Api, db: Engine, case: Case) -> int:
                                .returning(saves.c.account_id)).scalar_one()
     wire = [Command(*engine.to_wire(c)) for c in case.log.commands[:case.at]]
     if wire:
-        PgSaves(db, lambda: datetime.now(UTC), 0).append(account, save_id, 0, wire)
+        PgSaves(db, lambda: datetime.now(UTC), 0, format=engine.FORMAT).append(account, save_id, 0, wire)
     return save_id
 
 

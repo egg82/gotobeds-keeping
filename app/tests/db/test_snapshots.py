@@ -1,6 +1,7 @@
 """Where a load starts, on a real database: the checkpoint a command writes with its commands, read by every build
 whatever its rules and only ever moved forward, or the snapshot a read left under this build's rules when it is at least
 as far; read back with the log in one load. `keep` never touches the checkpoint."""
+from gotobeds_app import engine
 from collections.abc import Callable, Generator
 from pathlib import Path
 from typing import Any
@@ -26,7 +27,7 @@ def database(impl_url: str) -> Generator[Database]:
 
 def _save(database: Database, impl_clock: Stepped) -> tuple[int, int]:
     account = PgAccounts(database.engine, impl_clock).create().account_id
-    return account, PgSaves(database.engine, impl_clock, 1, "a").create(account).save_id
+    return account, PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT).create(account).save_id
 
 
 def _checkpoint(database: Database) -> tuple[Any, ...] | None:
@@ -50,22 +51,22 @@ def test_a_checkpoint_is_written_with_its_commands_and_read_back_at_the_log_leng
 
 
 def test_every_build_reads_the_checkpoint_and_its_own_snapshot_wins_only_when_as_far(database: Database, impl_clock: Stepped):
-    a, b = PgSaves(database.engine, impl_clock, 1, "a"), PgSaves(database.engine, impl_clock, 1, "b")
+    a, b = PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT), PgSaves(database.engine, impl_clock, 1, "b", format=engine.FORMAT)
     account, save_id = _save(database, impl_clock)
     a.append(account, save_id, 0, [Command("x", {})], snapshot={"by": "a"})
-    assert b.load(account, save_id).snapshot == Snapshot(1, {"by": "a"}, 1)
+    assert b.load(account, save_id).snapshot == Snapshot(1, {"by": "a"}, engine.FORMAT)
     b.keep(account, save_id, Snapshot(1, {"by": "b read"}))
     assert (a.load(account, save_id).snapshot, b.load(account, save_id).snapshot) == (
-        Snapshot(1, {"by": "a"}, 1), Snapshot(1, {"by": "b read"}))
+        Snapshot(1, {"by": "a"}, engine.FORMAT), Snapshot(1, {"by": "b read"}))
     a.append(account, save_id, 1, [Command("y", {})], snapshot={"by": "a again"})
-    assert b.load(account, save_id).snapshot == Snapshot(2, {"by": "a again"}, 1)
+    assert b.load(account, save_id).snapshot == Snapshot(2, {"by": "a again"}, engine.FORMAT)
 
 
 def test_keeping_a_snapshot_never_touches_the_checkpoint(database: Database, impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
-    PgSaves(database.engine, impl_clock, 1, "a").append(account, save_id, 0, [Command("x", {})], snapshot={"by": "a"})
-    PgSaves(database.engine, impl_clock, 1, "b").keep(account, save_id, Snapshot(1, {"by": "b"}))
-    assert _checkpoint(database) == (1, 1, "a", 1, "a")
+    PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT).append(account, save_id, 0, [Command("x", {})], snapshot={"by": "a"})
+    PgSaves(database.engine, impl_clock, 1, "b", format=engine.FORMAT).keep(account, save_id, Snapshot(1, {"by": "b"}))
+    assert _checkpoint(database) == (1, engine.FORMAT, "a", 1, "a")
 
 
 @pytest.mark.parametrize("position,fmt,moves", [(1, 3, False), (2, 2, False), (2, 3, False), (2, 4, True), (3, 3, True),
@@ -84,7 +85,7 @@ def test_a_checkpoint_moves_only_forward_never_to_a_lower_position_or_an_older_f
 
 
 def test_a_checkpoint_past_the_log_is_not_served(database: Database, impl_clock: Stepped):
-    saves = PgSaves(database.engine, impl_clock, 1, "a")
+    saves = PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT)
     account, save_id = _save(database, impl_clock)
     saves.append(account, save_id, 0, [Command("x", {})], snapshot={"at": 1})
     with database.engine.begin() as conn:
@@ -110,7 +111,7 @@ def _rows_read(database: Database, load: Callable[[], Stored]) -> tuple[Stored, 
 
 @pytest.mark.parametrize("start", ["checkpoint", "snapshot"])
 def test_a_load_reads_only_the_commands_after_its_start(database: Database, impl_clock: Stepped, start: str):
-    saves = PgSaves(database.engine, impl_clock, 1, "a")
+    saves = PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT)
     account, save_id = _save(database, impl_clock)
     saves.append(account, save_id, 0, [Command("x", {"i": i}) for i in range(40)], snapshot={"at": 40})
     saves.append(account, save_id, 40, [Command("y", {}), Command("z", {})] * 20)
@@ -122,10 +123,10 @@ def test_a_load_reads_only_the_commands_after_its_start(database: Database, impl
 
 
 def test_deleting_a_save_removes_its_checkpoint_and_snapshot(database: Database, impl_clock: Stepped):
-    saves = PgSaves(database.engine, impl_clock, 1, "a")
+    saves = PgSaves(database.engine, impl_clock, 1, "a", format=engine.FORMAT)
     account, save_id = _save(database, impl_clock)
     saves.append(account, save_id, 0, [Command("x", {})], snapshot={"at": 1})
-    PgSaves(database.engine, impl_clock, 1, "b").keep(account, save_id, Snapshot(1, {"at": 1}))
+    PgSaves(database.engine, impl_clock, 1, "b", format=engine.FORMAT).keep(account, save_id, Snapshot(1, {"at": 1}))
     saves.delete(account, save_id)
     with database.engine.connect() as conn:
         assert conn.execute(text("SELECT (SELECT count(*) FROM save_checkpoints) + (SELECT count(*) FROM save_snapshots)")).scalar_one() == 0
@@ -133,8 +134,8 @@ def test_deleting_a_save_removes_its_checkpoint_and_snapshot(database: Database,
 
 def test_by_default_a_checkpoint_carries_this_builds_digest_and_the_writers_release(database: Database, impl_clock: Stepped):
     account, save_id = _save(database, impl_clock)
-    PgSaves(database.engine, impl_clock, 4).append(account, save_id, 0, [Command("x", {})], snapshot={"by": "me"})
-    assert _checkpoint(database) == (1, 1, rules_digest(), 4, "me")
+    PgSaves(database.engine, impl_clock, 4, format=engine.FORMAT).append(account, save_id, 0, [Command("x", {})], snapshot={"by": "me"})
+    assert _checkpoint(database) == (1, engine.FORMAT, rules_digest(), 4, "me")
 
 
 def test_the_digest_moves_with_any_source_or_data_and_not_with_the_page_bundle(tmp_path: Path):

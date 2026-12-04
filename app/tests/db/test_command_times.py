@@ -1,5 +1,6 @@
 """Each committed command's time on a real database: stamped by the app's clock as it is written, logged with the
 seconds since the save's previous command, and NULL, never guessed, for a row written before the column existed."""
+from gotobeds_app import engine
 import logging
 import shutil
 from datetime import datetime
@@ -37,7 +38,7 @@ def test_each_command_is_stamped_by_the_clock_and_logged_with_the_gap_since_the_
         impl_url: str, impl_clock: Stepped, caplog: pytest.LogCaptureFixture):
     caplog.set_level(logging.INFO, logger="gotobeds.saves")
     db = connect(impl_url)
-    saves = PgSaves(db.engine, impl_clock, 1, "a")
+    saves = PgSaves(db.engine, impl_clock, 1, "a", format=engine.FORMAT)
     account = PgAccounts(db.engine, impl_clock).create().account_id
     save_id = saves.create(account).save_id
     first = impl_clock.now
@@ -74,7 +75,7 @@ def test_a_command_written_before_the_column_reads_null_and_the_next_gap_is_left
     migrate(impl_url)
     caplog.set_level(logging.INFO, logger="gotobeds.saves")
     db = connect(impl_url)
-    PgSaves(db.engine, impl_clock, 1, "a").append(account[0], save[0], 1, [Command("next", {})])
+    PgSaves(db.engine, impl_clock, 1, "a", format=engine.FORMAT).append(account[0], save[0], 1, [Command("next", {})])
     db.close()
     assert _times(impl_url, save[0]) == [None, impl_clock.now]
     assert _lines(caplog) == [{"save": save[0], "position": 1, "kind": "next", "beat": None, "seconds_since": None}]

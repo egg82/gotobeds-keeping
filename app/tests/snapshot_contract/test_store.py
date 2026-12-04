@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import create_engine, func, select, update
 
+from gotobeds_app import engine
 from gotobeds_app.db.tables import save_checkpoints
 from gotobeds_app.saves.interface import Snapshot, Stale, Unavailable
 from tests.saves_contract.world import World
@@ -15,8 +16,8 @@ from tests.snapshot_contract.runs import WALKS, walk
 from tests.snapshot_contract.store import check_served, commands, grow, wire
 
 W = walk(*WALKS[0])
-FORMAT = 1
-"""The format the test stores write at (`PgSaves`' default)."""
+FORMAT = engine.FORMAT
+"""The format the test stores write at (`tests/saves_contract/world.py`)."""
 
 
 def fresh(world: World) -> tuple[int, int]:

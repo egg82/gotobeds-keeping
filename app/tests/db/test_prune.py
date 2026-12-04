@@ -1,4 +1,5 @@
 """Pruning of unused accounts by the writer that makes new ones: what goes, and what is never touched."""
+from gotobeds_app import engine
 from collections.abc import Generator
 
 import pytest
@@ -36,7 +37,7 @@ def test_an_account_is_pruned_only_past_the_time(database: Database, impl_clock:
 
 def test_old_accounts_with_a_save_a_young_session_or_a_live_code_stay_and_the_empty_one_goes(
         database: Database, impl_clock: Stepped):
-    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)
+    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
     empty, with_save, session, code = (accounts.create().account_id for _ in range(4))
     saves.create(with_save)
     impl_clock.advance(PRUNE_AFTER_S + 10)
@@ -64,7 +65,7 @@ def test_a_save_less_account_with_a_session_older_than_the_time_goes_with_its_se
 
 def test_a_join_that_left_an_old_empty_account_does_not_get_it_pruned_while_it_has_a_save(
         database: Database, impl_clock: Stepped):
-    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1)
+    accounts, saves = PgAccounts(database.engine, impl_clock), PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
     host = accounts.create().account_id
     saves.create(host)
     guest = accounts.create()
