@@ -615,6 +615,9 @@ with a guided First plays its surface whatever the count, since that is where th
 are unchanged: every case still passes the solver from every start, so a case that later gains a second answer is
 already a sound puzzle.
 
+Maud's releases served in turn have one winning set by construction (#518 search), so they play as one tap; unthreading
+stays the rarest working, as the design doc ranks it (design session, 2026-12-03, #518).
+
 Only the owner raises a
 ceiling, after playtest, never to fit one case.
 
