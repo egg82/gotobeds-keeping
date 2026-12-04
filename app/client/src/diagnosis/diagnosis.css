@@ -26,7 +26,6 @@
 .dx-request .portrait { flex: none; align-self: flex-start; }
 .dx-request .said { --fr: var(--f-paper); flex: 1; min-width: 0; display: grid; gap: .3em; padding: .55em .8em; color: var(--g1); }
 .dx-request .line { margin: 0; font-size: max(1.05em, calc(var(--u) * 2.6px * var(--ts, 1))); line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
-.dx-request .line.narration { font-style: italic; }
 .dx-request mark.linked { background: none; color: inherit; text-decoration: underline dotted #8a5a12;
   text-decoration-thickness: max(2px, calc(var(--u) * .4px)); text-underline-offset: .2em; }
 .dx-request mark.linked.lit { background: var(--amb-glow); text-decoration-style: solid; box-shadow: 0 0 0 .12em var(--amb-glow); }

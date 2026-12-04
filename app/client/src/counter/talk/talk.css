@@ -18,9 +18,13 @@
 .slip.empty.narration .line { margin: 0; font-size: 1em; color: var(--g7); }
 .slip .who { display: block; font-weight: 400; font-size: .85em; letter-spacing: .04em; color: var(--g4); }
 .slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
-/* Narration reads apart from speech at a glance: italic and a lighter ink, as the diagnosis request sets it; speech
-   stays upright in the darkest ink under the speaker's name. */
-.slip.narration .line { color: var(--g4); font-style: italic; }
+/* Narration reads apart from speech at a glance: no name, a lighter ink, and a thin rule in that ink with the text set
+   off it, as the diagnosis request marks it; speech stays in the darkest ink under the speaker's name. No slant: neither
+   face ships an italic, and synthesis stays off here (docs/decisions.md, "Real art only"). The opening's page is all
+   narration, with no speech to set it apart from, so it keeps its own inks and no rule. */
+.slip.narration:not(.empty, .opening-page) .line, .dx-request .line.narration {
+  color: var(--g4); border-left: max(2px, calc(var(--iu) * 1px)) solid currentColor; padding-left: .5em;
+}
 .slip .foot { margin-top: auto; padding-top: .4em; display: flex; align-items: center; justify-content: space-between; gap: .6em; }
 .slip .go { margin-left: auto; font-size: 1.1em; min-height: 2.8em; }
 .pips { display: inline-flex; gap: calc(var(--u) * 1px); }
