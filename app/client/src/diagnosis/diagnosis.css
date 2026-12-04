@@ -16,7 +16,15 @@
   background: var(--g1);
   color: var(--g8);
 }
-.diagnosis-layer[data-layout="wide"] { grid-template-columns: min(100%, 64em); }
+.diagnosis-layer[data-layout="wide"] { grid-template-columns: min(100%, 110em); }
+/* Wide: what she says on the left with the way out under it, the guide, table and remedies on the right, so the whole
+   surface fits one screen at the largest text size (#548). */
+[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr;
+  grid-template-areas: "request guide" "request main" "foot main"; align-items: start; }
+[data-layout="wide"] .dx-request { grid-area: request; }
+[data-layout="wide"] :is(.dx-guide, .dx-rules) { grid-area: guide; }
+[data-layout="wide"] .dx-main { grid-area: main; align-content: start; }
+[data-layout="wide"] .dx-foot { grid-area: foot; align-self: end; }
 .diagnosis-layer[data-layout="tall"] { grid-template-columns: minmax(0, 1fr); }
 
 .dx { display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }

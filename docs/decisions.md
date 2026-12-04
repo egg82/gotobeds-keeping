@@ -2507,6 +2507,10 @@ fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, w
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
+Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
+150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
+or its box grows; a box only scrolls when its contents are a long run (the calendar's week, the grimoire), with its
+scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

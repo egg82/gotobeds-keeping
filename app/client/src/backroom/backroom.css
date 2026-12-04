@@ -11,8 +11,9 @@
   grid-template-areas: "win wall" "plaque wall" "years wall";
 }
 /* The wall gets more of the room than the front's band: the table below it holds only the night's slips, and the band
-   holds the rings with the choices row under them (window sizes down to 1024 by 768). */
-[data-layout="wide"] .counter.back { grid-template-rows: 62% 26% 12%; }
+   holds the rings with the choices row under them (window sizes down to 1024 by 768); at a larger text size the band
+   grows into the table rather than cut a ring's Renew off (#548). */
+[data-layout="wide"] .counter.back { grid-template-rows: minmax(62%, max-content) minmax(0, 1fr) 12%; }
 /* The wall and the choices row stack in their own column, so the row takes the height its cards need under the wall and
    the wall keeps the rest, whatever the stack of window, date and years at the left comes to. */
 .back .wall-col { grid-area: wall; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); min-width: 0; min-height: 0; }

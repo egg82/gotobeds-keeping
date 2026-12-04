@@ -5,6 +5,10 @@
 .opening { position: absolute; inset: 0; display: grid; place-items: safe center; padding: 1.2em 16px; box-sizing: border-box;
   color: var(--g8); overflow: auto; }
 .opening-stage { position: relative; z-index: 2; width: min(100%, 46em); display: grid; gap: calc(var(--iu) * 4px); justify-items: stretch; }
+/* Wide, once the lines start: the book beside the lines rather than over them, so both fit at the largest text (#548). */
+[data-layout="wide"] .opening.at-lines .opening-stage:has(> .book) { width: min(100%, 92em); align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+[data-layout="wide"] .opening.at-lines .opening-foot { grid-column: 1 / -1; }
 
 /* The window's causeway behind a line: the sheet's pane without its frame, over the whole layer. */
 .wv-pane.opening-view { position: absolute; inset: 0; z-index: 0; max-height: none; aspect-ratio: auto; height: auto; border: 0;

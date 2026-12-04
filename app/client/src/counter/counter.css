@@ -145,6 +145,11 @@
 .sheet-layer { place-content: center; background: rgba(9, 13, 11, .6); }
 .sheet { color: var(--g1); padding: 1em; width: min(92vw, 56em); display: grid; gap: 1em; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+/* The calendar keeps to the screen at any text size (#548): wider as the type grows, and when the week is still too
+   tall its leaves scroll in their own box, the head and the waits staying in view. */
+.calendar-sheet { width: min(96vw, 80em); max-height: calc(100vh - var(--u) * 4px); box-sizing: border-box;
+  grid-template-rows: auto minmax(0, 1fr) auto; }
+.calendar-sheet > .cal { min-height: 0; overflow-y: auto; }
 .wallcal {
   list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
   grid-template-columns: 1.5fr 1fr 1fr;

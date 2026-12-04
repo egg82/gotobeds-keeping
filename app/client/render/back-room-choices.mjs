@@ -63,9 +63,10 @@ for (const size of SIZES) {
   lines.push(`${size[0]}x${size[1]}: ${found.length === 0 ? 'ok' : found.join('; ')}`);
   ok &&= found.length === 0;
 }
-const PLANT = '.back .wall-col > .keepings { flex: 0 0 300px; }';
+// The band grows into the table at a larger text size (#548), so the plant pins it back to its old share as well.
+const PLANT = '.back .wall-col > .keepings { flex: 0 0 300px; } [data-layout="wide"] .counter.back { grid-template-rows: 62% 26% 12%; }';
 const caught = await drawn(browser, [1280, 720], PLANT);
-lines.push(`1280x720, plant "a wall that will not give up its height": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+lines.push(`1280x720, plant "a wall that will not give up its height, in a band that will not grow": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
 ok &&= caught.length > 0;
 await browser.close();
 console.log(lines.join('\n'));

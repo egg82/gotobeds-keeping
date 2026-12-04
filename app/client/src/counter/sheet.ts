@@ -34,7 +34,7 @@ export class CalendarSheet implements PageState {
     const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const head = el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Calendar'), close);
     const week = this.counter === null ? el(doc, 'div', 'cal') : drawCalendar(doc, this.counter, []);
-    const sheet = sheetOf(el(doc, 'div', 'sheet', head, week));
+    const sheet = sheetOf(el(doc, 'div', 'sheet calendar-sheet', head, week));
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
