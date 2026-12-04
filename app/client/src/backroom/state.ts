@@ -6,7 +6,7 @@
 import './backroom.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { getJars, getState, postCommand, type LineView, type Outcome, type PlaceView, type Screen, type StateView } from '../api';
+import { getJars, getState, postCommand, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type WalkView } from '../api';
 import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -56,7 +56,7 @@ export class BackRoomState implements PageState {
 
   /** `found`: the place a reload found the room open in, and the screen it had over it, if any. */
   constructor(private readonly stack: StateStack, private readonly saveId: number, private readonly links: Links,
-    private found: { place: PlaceView; table: Table; over: Screen | null } | null = null) {}
+    private found: { place: PlaceView; table: Table; over: Screen | null; walk: WalkView | null } | null = null) {}
 
   keep(): Screen {
     const top = this.stack.top();
@@ -89,11 +89,11 @@ export class BackRoomState implements PageState {
     this.found = null;
     if (found !== null && state.ok) [this.table, this.lines] = [found.table, tableOf(found.place, found.table)];
     this.draw();
-    if (found?.over != null && state.ok && this.stack.top() === this) this.reopen(state.value, found.over);
+    if (found?.over != null && state.ok && this.stack.top() === this) this.reopen(state.value, found.over, found.walk);
   }
 
   /** Opens the sheet or working a reload found over the room, if it can still be opened. */
-  private reopen(view: StateView, over: Screen): void {
+  private reopen(view: StateView, over: Screen, walk: WalkView | null): void {
     const { openWindow, openJars } = this.actions(view);
     const counter = counterFrom(view);
     reopenOver(over, backRoomFrom(view), {
@@ -102,7 +102,7 @@ export class BackRoomState implements PageState {
       calendar: (wait) => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send, wait)),
       grimoire: (at) => this.stack.push(new GrimoireSheet(this.stack, view.save_id, fetch, at)),
       work: (work, plan) => this.openWork(view, work, null, plan),
-    });
+    }, walk);
   }
 
   private async readGlint(): Promise<void> {
@@ -159,17 +159,19 @@ export class BackRoomState implements PageState {
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }
 
-  /** Lays the working's surface over the room; `plan` is what a reload found pencilled on it. */
+  /** Lays the working's surface over the room; `plan` is what a reload found pencilled on it, and whether its walk-through
+   * was open. */
   private openWork(view: StateView, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement | null,
     plan: Plans = {}): void {
     if (this.sending) return;
     this.sending = true;
     const at = { saveId: view.save_id, commands: view.commands };
     const settle = (outcome: Outcome | null): void => this.settle(outcome);
-    const opening = !('kind' in work) ? openThreading(this.stack, { ...at, job: work }, settle, fetch, plan.ring)
-      : work.kind === 'release' ? openUnthreading(this.stack, { ...at, job: work }, settle, fetch, plan.list)
-        : work.kind === 'call' ? openBottle(this.stack, { ...at, job: work }, settle, fetch, plan.list)
-          : openForgetting(this.stack, { ...at, job: work }, settle, fetch, plan.burn);
+    const walked = plan.walked !== undefined;
+    const opening = !('kind' in work) ? openThreading(this.stack, { ...at, job: work }, settle, fetch, plan.ring, walked)
+      : work.kind === 'release' ? openUnthreading(this.stack, { ...at, job: work }, settle, fetch, plan.list, plan.walked?.unthreading ?? null)
+        : work.kind === 'call' ? openBottle(this.stack, { ...at, job: work }, settle, fetch, plan.list, walked)
+          : openForgetting(this.stack, { ...at, job: work }, settle, fetch, plan.burn, walked);
     void opening
       .then((opened) => {
         this.sending = false;

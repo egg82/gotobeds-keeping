@@ -6,7 +6,7 @@
 import '../threading/threading.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { postCommand, type Outcome, type Screen } from '../api';
+import { postCommand, type Outcome, type Screen, type UnthreadingView } from '../api';
 import { refuse } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
@@ -19,6 +19,8 @@ export interface Plans {
   ring?: { ring: readonly (string | null)[]; picked: string | null };
   list?: readonly string[];
   burn?: { light: string | null; wet: string | null; cut: string | null };
+  /** The commit was played and its walk-through open; a releasing's keeping as it hung before the commit. */
+  walked?: { unthreading: UnthreadingView | null };
 }
 
 /** `list` when every id in it is one of `ids`, it is no longer than `most` and, if `once`, names each id once; else none. */
@@ -49,7 +51,8 @@ export abstract class WorkingState implements PageState {
   protected held: Outcome | null = null;
   protected sending = false;
 
-  constructor(protected readonly stack: StateStack, private readonly onDone: Done) {}
+  /** `walked`: a reload found this working's commit played and its walk-through open, with no answer to hand back. */
+  constructor(protected readonly stack: StateStack, private readonly onDone: Done, private readonly walked = false) {}
 
   /** A guided First runs: Escape and Back do nothing until it is done. */
   protected abstract get firstRuns(): boolean;
@@ -57,17 +60,22 @@ export abstract class WorkingState implements PageState {
   protected abstract get walks(): boolean;
   /** The surface drawn whole from the plan as it stands. */
   protected abstract surface(doc: Document, walking: boolean, leave: Leave): HTMLElement;
-  /** The plan as it stands, for the place. */
-  protected abstract plan(): Screen;
+  /** The plan as it stands, for the place, `walked` once its commit is played and the walk-through is open. */
+  protected abstract plan(walked: boolean): Screen;
 
   /** Committed and played, waiting on the walk-through: what the room's table reads is what the commit said. */
   get walking(): boolean {
-    return this.held?.kind === 'played';
+    return this.held?.kind === 'played' || this.walked;
   }
 
-  /** The plan while it can still change; nothing once committed, when a reload comes back to the room. */
+  /** The plan is committed, or was when a reload found the walk-through open: it no longer changes. */
+  protected get locked(): boolean {
+    return this.held !== null || this.walked;
+  }
+
+  /** The plan, and once committed and played its walk-through, which a reload opens again over the room. */
   keep(): Screen | null {
-    return this.held === null ? this.plan() : null;
+    return this.walking || this.held === null ? this.plan(this.walking) : null;
   }
 
   enter(layer: HTMLElement): void {
@@ -76,7 +84,7 @@ export abstract class WorkingState implements PageState {
     this.observer = new ResizeObserver(() => applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight)));
     this.observer.observe(layer);
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    this.onKey = (e) => { if (e.key === 'Escape' && !this.firstRuns && this.held === null) this.leave(); };
+    this.onKey = (e) => { if (e.key === 'Escape' && !this.firstRuns && !this.locked) this.leave(); };
     layer.ownerDocument.addEventListener('keydown', this.onKey);
     this.draw('');
   }
@@ -92,7 +100,7 @@ export abstract class WorkingState implements PageState {
     if (layer === undefined) return;
     const leave = { back: () => this.leave(), done: () => this.finish(), firstRuns: this.firstRuns };
     const rulesOpen = layer.querySelector<HTMLDetailsElement>('details.rules')?.open ?? false;
-    const surface = this.surface(layer.ownerDocument, this.held !== null, leave);
+    const surface = this.surface(layer.ownerDocument, this.locked, leave);
     layer.replaceChildren(surface);
     const rules = surface.querySelector<HTMLDetailsElement>('details.rules');
     if (rules !== null) rules.open = rulesOpen;
@@ -123,10 +131,11 @@ export abstract class WorkingState implements PageState {
     this.onDone(null);
   }
 
-  /** Back to the room, handing it what the server answered. */
+  /** Back to the room, handing it what the server answered; after a walk-through a reload opened, nothing, since the
+   * room was drawn from the save after the commit. */
   protected finish(): void {
     const outcome = this.held;
-    if (outcome === null) return;
+    if (outcome === null && !this.walked) return;
     this.stack.pop();
     this.onDone(outcome);
   }

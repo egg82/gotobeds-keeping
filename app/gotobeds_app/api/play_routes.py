@@ -13,7 +13,7 @@ from pydantic import BaseModel, JsonValue
 from .. import engine
 from ..saves.interface import Command, NotFound, Stale
 from .errors import COMMANDS_LIMITED, ErrorBody
-from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
+from .case_routes import UnthreadingView, unthreading_view
 from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
 from .place.views import next_place, place_view
@@ -99,16 +99,10 @@ def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -
     and the hours a releasing from there needs."""
     if account is None or case_id not in svc.unthreads:
         raise NotFound()
-    table = svc.unthread_table(case_id, current(svc, account, save_id)[1].wall)
-    if table is None:
+    view = unthreading_view(svc, case_id, current(svc, account, save_id)[1])
+    if view is None:
         raise NotFound()
-    return UnthreadingView(
-        id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, done=table.done,
-        gone=list(table.gone), inert=list(table.inert),
-        charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
-        subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
-        guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
-                        why=s.why) for s in table.steps])
+    return view
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

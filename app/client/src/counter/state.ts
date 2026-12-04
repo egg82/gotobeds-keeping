@@ -4,7 +4,7 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import { getPlace, onPlayed, postCommand, type Outcome, type PlaceView, type Screen, type StateView } from '../api';
+import { getPlace, onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type StateView, type WalkView } from '../api';
 import type { Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { screenOf } from './reopen';
@@ -119,11 +119,11 @@ export class CounterState implements PageState {
   }
 
   /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
-  private open(screen: Screen, above: Screen | null = null): void {
+  private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
       stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), findClue: (s) => this.findClue(s),
-      guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (plan) => this.openCase(null, plan),
-    });
+      guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (plan, walked) => this.openCase(null, plan, walked),
+    }, walk);
     if (state !== null) this.stack.push(state);
   }
 
@@ -195,7 +195,7 @@ export class CounterState implements PageState {
       this.stack.push(new OpeningState(this.stack, loaded.counter, (counter) => this.named(counter)));
     } else {
       this.openPages();
-      if (first !== undefined && this.stack.depth === 1) this.open(first, above ?? null);
+      if (first !== undefined && this.stack.depth === 1) this.open(first, above ?? null, loaded.kind === 'counter' ? loaded.walk : null);
     }
   }
 
@@ -232,11 +232,11 @@ export class CounterState implements PageState {
     void play(this.counter, kind, payload).then((step) => this.apply(step, control));
   }
 
-  /** Lays the diagnosis work surface over the counter, with what a reload found `pencilled` on it; what the commit came
-   * to is settled here when it comes back. */
-  private openCase(control: HTMLElement | null, pencilled?: Plan): void {
+  /** Lays the diagnosis work surface over the counter, with what a reload found `pencilled` on it (and the visit of a
+   * walk-through it found open, `walked`); what the commit came to is settled here when it comes back. */
+  private openCase(control: HTMLElement | null, pencilled?: Plan, walked?: CounterView): void {
     const { counter } = this;
-    const visit = counter?.visit ?? null;
+    const visit = walked ?? counter?.visit ?? null;
     if (counter === null || visit === null || this.sending) return;
     this.sending = true;
     const back = (outcome: Outcome | null) => {
@@ -250,7 +250,7 @@ export class CounterState implements PageState {
         if (this.room !== undefined) refocus(this.room);
       });
     };
-    void openCase(this.stack, counter.saveId, counter.commands, visit, back, fetch, pencilled).then((opened) => {
+    void openCase(this.stack, counter.saveId, counter.commands, visit, back, fetch, pencilled, walked !== undefined).then((opened) => {
       this.sending = false;
       if (!opened && control !== null) refuse(control);
     });

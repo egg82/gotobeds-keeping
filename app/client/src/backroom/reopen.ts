@@ -1,9 +1,9 @@
 // What a reload brings back over the back room (`state.ts`): the lines its table read, and the sheet or working that
 // lay over it, opened again while the room still offers it. A working's pencilled plan goes to its surface, which keeps
 // only what still fits its case.
-import type { LineView, PlaceView, Screen } from '../api';
+import type { LineView, PlaceView, Screen, WalkView } from '../api';
 import type { At } from '../grimoire/model';
-import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, WorkFacts } from './facts';
+import { backRoomFrom, type BackRoom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
 import type { Plans } from './working';
 
 /** What the room's table reads, as a place keeps it: what the place's command said, its note, or nothing. */
@@ -36,9 +36,14 @@ function workable<T extends Work>(works: T[], visit: string): T | undefined {
   return works.find((w) => w.visit === visit && w.workable);
 }
 
-/** Opens `over` again through `hands`; a working the room no longer offers, or offers but cannot be worked, stays shut. */
-export function reopenOver(over: Screen, room: BackRoom, hands: Over): void {
-  const open = (work: Work | undefined, plan: Plans): void => { if (work !== undefined) hands.work(work, plan); };
+/** Opens `over` again through `hands`; a working the room no longer offers, or offers but cannot be worked, stays shut.
+ * A walk-through is drawn from the room as `walk` says it stood before the commit, and stays shut without it. */
+export function reopenOver(over: Screen, now: BackRoom, hands: Over, walk: WalkView | null = null): void {
+  const walked = 'walked' in over && over.walked;
+  if (walked && (walk === null || (over.screen === 'unthreading' && walk.unthreading === null))) return;
+  const room = walked && walk !== null ? backRoomFrom(walk.state) : now;
+  const done = walked && walk !== null ? { walked: { unthreading: walk.unthreading } } : {};
+  const open = (work: Work | undefined, plan: Plans): void => { if (work !== undefined) hands.work(work, { ...plan, ...done }); };
   switch (over.screen) {
     case 'window': return hands.window();
     case 'jars': return hands.jars();

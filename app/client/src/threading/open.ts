@@ -3,13 +3,13 @@ import { getThreading } from '../api';
 import type { StateStack } from '../shell/stack';
 import { ThreadingState, type Done, type Job } from './state';
 
-/** Pushes the surface for `job`, with what a reload found `pencilled` on it; false when the table could not be fetched (the room stays as it is). */
+/** Pushes the surface for `job`, with what a reload found `pencilled` on it and whether its walk-through was open; false when the table could not be fetched (the room stays as it is). */
 export async function openThreading(
   stack: StateStack, at: { saveId: number; commands: number; job: Job }, onDone: Done, fetcher: typeof fetch = fetch,
-  pencilled?: { ring: readonly (string | null)[]; picked: string | null },
+  pencilled?: { ring: readonly (string | null)[]; picked: string | null }, walked = false,
 ): Promise<boolean> {
   const table = await getThreading(at.job.threading, fetcher);
   if (!table.ok) return false;
-  stack.push(new ThreadingState(stack, { ...at, table: table.value }, onDone, pencilled));
+  stack.push(new ThreadingState(stack, { ...at, table: table.value }, onDone, pencilled, walked));
   return true;
 }

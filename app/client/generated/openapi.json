@@ -1193,7 +1193,7 @@
           "play"
         ],
         "summary": "Get Place",
-        "description": "Where the save's player is reading; the start of the current beat when nothing still applies.",
+        "description": "Where the save's player is reading, with what an open walk-through is drawn from; the start of the current beat\nwhen nothing still applies.",
         "operationId": "get_place_api_saves__save_id__place_get",
         "parameters": [
           {
@@ -1212,7 +1212,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaceView"
+                  "$ref": "#/components/schemas/KeptPlaceView"
                 }
               }
             }
@@ -3176,17 +3176,22 @@
       },
       "DiagnosisScreen": {
         "properties": {
-          "screen": {
-            "type": "string",
-            "const": "diagnosis",
-            "title": "Screen"
-          },
           "visit": {
             "type": "string",
             "maxLength": 80,
             "minLength": 1,
             "pattern": "^[A-Za-z0-9_.:-]+$",
             "title": "Visit"
+          },
+          "walked": {
+            "type": "boolean",
+            "title": "Walked",
+            "default": false
+          },
+          "screen": {
+            "type": "string",
+            "const": "diagnosis",
+            "title": "Screen"
           },
           "marks": {
             "patternProperties": {
@@ -3238,8 +3243,8 @@
         },
         "type": "object",
         "required": [
-          "screen",
-          "visit"
+          "visit",
+          "screen"
         ],
         "title": "DiagnosisScreen"
       },
@@ -3668,17 +3673,22 @@
       },
       "ForgettingScreen": {
         "properties": {
-          "screen": {
-            "type": "string",
-            "const": "forgetting",
-            "title": "Screen"
-          },
           "visit": {
             "type": "string",
             "maxLength": 80,
             "minLength": 1,
             "pattern": "^[A-Za-z0-9_.:-]+$",
             "title": "Visit"
+          },
+          "walked": {
+            "type": "boolean",
+            "title": "Walked",
+            "default": false
+          },
+          "screen": {
+            "type": "string",
+            "const": "forgetting",
+            "title": "Screen"
           },
           "light": {
             "anyOf": [
@@ -3725,8 +3735,8 @@
         },
         "type": "object",
         "required": [
-          "screen",
-          "visit"
+          "visit",
+          "screen"
         ],
         "title": "ForgettingScreen"
       },
@@ -4298,6 +4308,132 @@
         ],
         "title": "KeptLabelView",
         "description": "The label the shopkeeper kept back when the blank labels were written in (State.kept_label)."
+      },
+      "KeptPlaceView": {
+        "properties": {
+          "screens": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PlainScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/CalendarScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ShelvesScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/GrimoireScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/MakeScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/BackRoomScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/DiagnosisScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ThreadingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ForgettingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/OpeningScreen"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "screen",
+                "mapping": {
+                  "back_room": "#/components/schemas/BackRoomScreen",
+                  "bottle": "#/components/schemas/PlanScreen",
+                  "calendar": "#/components/schemas/CalendarScreen",
+                  "diagnosis": "#/components/schemas/DiagnosisScreen",
+                  "end_slot": "#/components/schemas/PlainScreen",
+                  "forgetting": "#/components/schemas/ForgettingScreen",
+                  "grimoire": "#/components/schemas/GrimoireScreen",
+                  "jars": "#/components/schemas/PlainScreen",
+                  "make": "#/components/schemas/MakeScreen",
+                  "opening": "#/components/schemas/OpeningScreen",
+                  "shelves": "#/components/schemas/ShelvesScreen",
+                  "source": "#/components/schemas/PlainScreen",
+                  "threading": "#/components/schemas/ThreadingScreen",
+                  "unthreading": "#/components/schemas/PlanScreen",
+                  "wait": "#/components/schemas/PlainScreen",
+                  "window": "#/components/schemas/PlainScreen"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Screens",
+            "default": []
+          },
+          "after": {
+            "type": "integer",
+            "title": "After"
+          },
+          "said": {
+            "items": {
+              "$ref": "#/components/schemas/SaidView"
+            },
+            "type": "array",
+            "title": "Said"
+          },
+          "passed": {
+            "items": {
+              "$ref": "#/components/schemas/DayView"
+            },
+            "type": "array",
+            "title": "Passed"
+          },
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "pages": {
+            "type": "boolean",
+            "title": "Pages"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "walk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WalkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "after",
+          "said",
+          "passed",
+          "index",
+          "pages",
+          "note",
+          "walk"
+        ],
+        "title": "KeptPlaceView"
       },
       "LeaveEvent": {
         "properties": {
@@ -5423,6 +5559,18 @@
       },
       "PlanScreen": {
         "properties": {
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          },
+          "walked": {
+            "type": "boolean",
+            "title": "Walked",
+            "default": false
+          },
           "screen": {
             "type": "string",
             "enum": [
@@ -5430,13 +5578,6 @@
               "bottle"
             ],
             "title": "Screen"
-          },
-          "visit": {
-            "type": "string",
-            "maxLength": 80,
-            "minLength": 1,
-            "pattern": "^[A-Za-z0-9_.:-]+$",
-            "title": "Visit"
           },
           "plan": {
             "items": {
@@ -5453,8 +5594,8 @@
         },
         "type": "object",
         "required": [
-          "screen",
-          "visit"
+          "visit",
+          "screen"
         ],
         "title": "PlanScreen",
         "description": "A releasing's charms taken off, or a bottle's layers put in, in order."
@@ -7094,17 +7235,22 @@
       },
       "ThreadingScreen": {
         "properties": {
-          "screen": {
-            "type": "string",
-            "const": "threading",
-            "title": "Screen"
-          },
           "visit": {
             "type": "string",
             "maxLength": 80,
             "minLength": 1,
             "pattern": "^[A-Za-z0-9_.:-]+$",
             "title": "Visit"
+          },
+          "walked": {
+            "type": "boolean",
+            "title": "Walked",
+            "default": false
+          },
+          "screen": {
+            "type": "string",
+            "const": "threading",
+            "title": "Screen"
           },
           "ring": {
             "items": {
@@ -7142,8 +7288,8 @@
         },
         "type": "object",
         "required": [
-          "screen",
-          "visit"
+          "visit",
+          "screen"
         ],
         "title": "ThreadingScreen"
       },
@@ -7529,6 +7675,30 @@
           "items"
         ],
         "title": "WaitablesView"
+      },
+      "WalkView": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/StateView"
+          },
+          "unthreading": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UnthreadingView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "unthreading"
+        ],
+        "title": "WalkView",
+        "description": "What a walk-through open on top of the place is drawn from."
       },
       "WantView": {
         "properties": {

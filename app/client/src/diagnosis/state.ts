@@ -42,16 +42,25 @@ export class DiagnosisState implements PageState {
   private held: Outcome | null = null;
   private sending = false;
 
-  /** `pencilled`: the plan as a reload found it; each mark, condition and remedy is kept while it is still this case's. */
-  constructor(private readonly stack: StateStack, private readonly work: Work, private readonly onDone: Done, pencilled: Plan = EMPTY_PLAN) {
+  /** `pencilled`: the plan as a reload found it; each mark, condition and remedy is kept while it is still this case's.
+   * `walked`: the reload found its serve played and the walk-through open, with no answer to hand back. */
+  constructor(private readonly stack: StateStack, private readonly work: Work, private readonly onDone: Done, pencilled: Plan = EMPTY_PLAN,
+    private readonly walked = false) {
     this.plan = keptPlan(work.table, pencilled);
   }
 
-  /** The plan until it is committed; nothing after, when a reload comes back to the counter and what the commit said. */
+  /** The serve is sent, or was when a reload found the walk-through open: the plan no longer changes. */
+  private get locked(): boolean {
+    return this.held !== null || this.walked;
+  }
+
+  /** The plan, and once the serve is played its walk-through, which a reload opens again; nothing for a serve that went
+   * stale, whose answer the counter takes. */
   keep(): Screen | null {
-    if (this.held !== null) return null;
+    const walked = this.walked || this.held?.kind === 'played';
+    if (this.held !== null && !walked) return null;
     const { marks, condition, remedy } = this.plan;
-    return { screen: 'diagnosis', visit: this.work.visit.beat, marks: { ...marks }, condition, remedy };
+    return { screen: 'diagnosis', visit: this.work.visit.beat, marks: { ...marks }, condition, remedy, walked };
   }
 
   enter(layer: HTMLElement): void {
@@ -60,7 +69,7 @@ export class DiagnosisState implements PageState {
     this.observer = new ResizeObserver(() => applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight)));
     this.observer.observe(layer);
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    this.onKey = (e) => { if (e.key === 'Escape' && !this.guided && this.held === null) this.leave(); };
+    this.onKey = (e) => { if (e.key === 'Escape' && !this.guided && !this.locked) this.leave(); };
     layer.ownerDocument.addEventListener('keydown', this.onKey);
     this.draw('');
   }
@@ -76,9 +85,9 @@ export class DiagnosisState implements PageState {
 
   private ui(): Ui {
     const { table, script } = this.work;
-    const step = script === null || this.held !== null ? null : currentStep(script, this.plan);
+    const step = script === null || this.locked ? null : currentStep(script, this.plan);
     return {
-      table, plan: this.plan, reading: readingOf(table, this.plan.marks), step, guided: this.guided, locked: this.held !== null,
+      table, plan: this.plan, reading: readingOf(table, this.plan.marks), step, guided: this.guided, locked: this.locked,
       act: (action, control) => this.act(action, control),
     };
   }
@@ -88,7 +97,7 @@ export class DiagnosisState implements PageState {
     const layer = this.layer;
     if (layer === undefined) return;
     const leave = { back: () => this.leave(), done: () => this.finish() };
-    const surface = drawSurface(layer.ownerDocument, this.ui(), this.work.visit, this.work.script, this.held !== null, leave);
+    const surface = drawSurface(layer.ownerDocument, this.ui(), this.work.visit, this.work.script, this.locked, leave);
     layer.replaceChildren(surface);
     const again = focusKey === '' ? null : surface.querySelector<HTMLElement>(`[data-key="${focusKey}"]`);
     (again ?? surface.querySelector<HTMLElement>('.target') ?? surface.querySelector<HTMLElement>('button'))?.focus();
@@ -132,10 +141,11 @@ export class DiagnosisState implements PageState {
     this.onDone(null);
   }
 
-  /** Back to the counter, handing it what the server answered. */
+  /** Back to the counter, handing it what the server answered; after a walk-through a reload opened, nothing, since the
+   * counter was drawn from the save after the serve. */
   private finish(): void {
     const outcome = this.held;
-    if (outcome === null) return;
+    if (outcome === null && !this.walked) return;
     this.stack.pop();
     this.onDone(outcome);
   }

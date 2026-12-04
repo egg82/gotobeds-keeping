@@ -42,13 +42,13 @@ export class BottleState extends WorkingState {
   private pencil: Plan;
 
   /** `pencilled`: the layers put in as a reload found them, kept while each is still one of this case's items. */
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[]) {
-    super(stack, onDone);
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[], walked = false) {
+    super(stack, onDone, walked);
     this.pencil = keptList(pencilled, work.table.items.map((i) => i.id), work.table.layers, false);
   }
 
-  protected plan(): Screen {
-    return { screen: 'bottle', visit: this.work.job.visit, plan: [...this.pencil] };
+  protected plan(walked: boolean): Screen {
+    return { screen: 'bottle', visit: this.work.job.visit, plan: [...this.pencil], walked };
   }
 
   private get guided(): boolean {
@@ -66,7 +66,7 @@ export class BottleState extends WorkingState {
 
   private ui(): Ui {
     const { table, job } = this.work;
-    const locked = this.held !== null;
+    const { locked } = this;
     const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), layers: table.layers, guided: this.guided,
       locked, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
     return { table, hand, held: job.held, act: (action, control) => this.act(action, control) };

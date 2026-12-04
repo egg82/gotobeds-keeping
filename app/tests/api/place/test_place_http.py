@@ -12,10 +12,18 @@ from tests.api.test_make_http import Maker, Save
 W = {"Origin": "https://testserver"}
 
 
-def place(save: Save) -> dict[str, Any]:
+def kept(save: Save) -> dict[str, Any]:
+    """The place as `GET place` serves it, with what an open walk-through is drawn from (`walk`)."""
     got = save.client.get(f"/api/saves/{save.id}/place")
     assert got.status_code == 200
     return got.json()
+
+
+def place(save: Save) -> dict[str, Any]:
+    """The place itself, as a command's result carries it: no walk-through open, so no `walk`."""
+    body = kept(save)
+    assert body.pop("walk") is None
+    return body
 
 
 def put(save: Save, after: int, index: int, pages: bool = False) -> int:

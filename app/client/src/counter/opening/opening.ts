@@ -16,6 +16,7 @@ import { play } from '../talk/play';
 import { currentPrefs } from '../../shell/prefs';
 import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
 import { drawBook, type News } from './book';
+import { ledgerDraft, type Draft } from './draft';
 import { drawPage } from './page';
 import { OPENING } from './text';
 
@@ -34,12 +35,14 @@ export class OpeningState implements PageState {
   private finished = false;
   private you: YouView;
   private readonly opening: OpeningView;
+  private readonly draft: Draft;
 
   /** `named` hands the counter the state the `name` command returned, before the lines are read. `reading`: the line a
    * reload found being read, for a counter already signed. */
   constructor(private readonly stack: StateStack, private counter: Counter, private readonly named: (counter: Counter) => void,
     reading: number | null = null) {
     this.you = counter.you;
+    this.draft = ledgerDraft(counter.saveId);
     this.opening = counter.opening ?? { ebba: [], news_from: 0, unwritten: [], lines: [], label: null, skippable: false };
     if (reading !== null) [this.step, this.index] = ['lines', Math.min(reading, Math.max(this.opening.lines.length - 1, 0))];
   }
@@ -81,7 +84,7 @@ export class OpeningState implements PageState {
     const fresh = !reading ? 'entries' : this.index === this.opening.news_from ? 'news' : null;
     const sign = reading ? null : (name: string, gender: string, control: HTMLElement) => this.sign(name, gender, control);
     const parts: HTMLElement[] = [];
-    if ((this.shownLine()?.backdrop ?? 'counter') === 'counter') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh));
+    if ((this.shownLine()?.backdrop ?? 'counter') === 'counter') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh, this.draft));
     if (reading) parts.push(this.page(doc));
     return el(doc, 'div', 'opening-stage', ...parts, this.foot(doc));
   }
@@ -114,6 +117,7 @@ export class OpeningState implements PageState {
     void play(this.counter, 'name', { name, gender, introduce: currentPrefs().introduce === 'on' }).then((step) => {
       this.sending = false;
       if (step.kind !== 'moved') return refuse(control);
+      this.draft.write('');
       this.counter = step.counter;
       this.you = step.counter.you;
       if (this.opening.lines.length === 0) return this.finish(false);

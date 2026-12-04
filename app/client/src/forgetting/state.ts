@@ -41,15 +41,15 @@ export class ForgettingState extends WorkingState {
 
   /** `pencilled`: where to light, what to wet and which tie to cut as a reload found them; each is kept while it is
    * still one of this bundle's herbs or ties. */
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: Plan) {
-    super(stack, onDone);
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: Plan, walked = false) {
+    super(stack, onDone, walked);
     const herb = (id: string | null | undefined): string | null => (work.table.herbs.some((h) => h.id === id) ? id ?? null : null);
     const tie = pencilled?.cut ?? null;
     this.pencil = { light: herb(pencilled?.light), wet: herb(pencilled?.wet), cut: work.table.ties.some((t) => t.id === tie) ? tie : null };
   }
 
-  protected plan(): Screen {
-    return { screen: 'forgetting', visit: this.work.job.visit, ...this.pencil };
+  protected plan(walked: boolean): Screen {
+    return { screen: 'forgetting', visit: this.work.job.visit, ...this.pencil, walked };
   }
 
   private get guided(): boolean {
@@ -66,7 +66,7 @@ export class ForgettingState extends WorkingState {
 
   private ui(): Ui {
     const { table } = this.work;
-    const locked = this.held !== null;
+    const { locked } = this;
     const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), guided: this.guided, locked,
       memories: this.work.job.blanks.length,
       step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };

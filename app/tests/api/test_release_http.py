@@ -12,7 +12,7 @@ from tests.back_room_contract.test_release import world
 from tests.minigames.unthread.sample import first, maud
 
 
-def _fixture(make_client: Maker) -> Save:
+def release_save(make_client: Maker) -> Save:
     save = Save(make_client)
     app = save.client.app
     assert isinstance(app, FastAPI)
@@ -22,15 +22,15 @@ def _fixture(make_client: Maker) -> Save:
     return save
 
 
-def _owed_at_night(save: Save) -> None:
+def owed_at_night(save: Save) -> None:
     assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "renew"}).status_code == 200
     while save.state()["slot"] != "night":
         assert save.send("end_slot").status_code == 200
 
 
 def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make_client: Maker) -> None:
-    save = _fixture(make_client)
-    _owed_at_night(save)
+    save = release_save(make_client)
+    owed_at_night(save)
     state = save.state()
     [work] = state["release_work"]
     assert (work["visit"], work["release"], work["ring"], work["hours"], work["workable"]) == ("v_pat", "first", "r", 6, True)
@@ -40,7 +40,7 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
 
 
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
-    save = _fixture(make_client)
+    save = release_save(make_client)
     table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
     assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "done"}
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
@@ -52,8 +52,8 @@ def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
 
 
 def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_client: Maker) -> None:
-    save = _fixture(make_client)
-    _owed_at_night(save)
+    save = release_save(make_client)
+    owed_at_night(save)
     spoiled = save.send("unthread", {"visit": "v_pat", "charms": ["thread"]})
     assert (spoiled.status_code, spoiled.json()) == (422, {"error": "unreleased"})
     done = save.send("unthread", {"visit": "v_pat", "charms": ["lead"]}).json()
@@ -66,7 +66,7 @@ def test_unthread_releases_says_the_reply_and_sleeps_through_the_morning(make_cl
 def test_a_case_opens_on_its_ring_as_the_save_left_it(make_client: Maker) -> None:
     """The fixture's two cases share ring `r`: once Maud's releasing lets it out (lead, button and Abner's charm off), the
     First's table opens with the lead gone from the whole cord."""
-    save = _fixture(make_client)
+    save = release_save(make_client)
     assert save.send("serve", {"visit": "v_pat", "condition": "c1", "remedy": "real"}).status_code == 200
     while save.state()["slot"] != "night":
         assert save.send("end_slot").status_code == 200

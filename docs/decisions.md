@@ -394,10 +394,14 @@ shapes and to the order screens can stand in, and refuses any other write. A com
 page writes what it still shows once the command lands. On load the page opens each screen again only while it still
 can (the visit still at the counter, the working still offered and workable) and keeps only the plan that still fits
 the case, so a stale screen falls back to the screen's start or to the counter. A charm picked up or a jar lifted is
-kept too; a name typed in the ledger before it is signed is not. Once a commit is played, nothing of its surface is
-kept: a reload during a walk-through comes back to where its Back leads, the counter's reply or the back room's table
-reading what the commit said. The opening's lines are served through the command that signs, so a reload after
-signing reads them again from the same line.
+kept too. A walk-through after a played commit is kept as which surface and visit it follows, and no text: reading
+it, the server checks the log's last command is that commit and serves the save as it stood before it, from which the
+page draws the header and the locked plan as the walk-through did. One the log does not bear out falls back to where
+its Back leads, the counter's reply or the back room's table reading what the commit said. The opening's lines are
+served through the command that signs, so a reload after signing reads them again from the same line. A name typed in
+the ledger and not yet signed is the one thing kept in the browser rather than the place: it is the player's own words
+before they are a command, so it never goes to the server or a log, and signing clears it; a browser whose storage is
+missing or refuses shows the field empty.
 
 - **Rejected:** a command per line read. It would grow the log by every tap, count against the cap and the daily
   limit, and make replay carry reading that changes nothing the rules know.

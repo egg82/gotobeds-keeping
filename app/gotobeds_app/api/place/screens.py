@@ -59,33 +59,38 @@ class BackRoomScreen(BaseModel):
     """What the room's table reads: what the place's command said, its note, or nothing yet."""
 
 
-class DiagnosisScreen(BaseModel):
-    screen: Literal["diagnosis"]
+class Worked(BaseModel):
+    """A surface whose one command commits it: the diagnosis and the night's workings."""
+
     visit: Id
+    walked: bool = False
+    """The commit was played and its walk-through is open, the plan locked as it was committed; the place belongs to
+    the log length after that commit, whose last command is it."""
+
+
+class DiagnosisScreen(Worked):
+    screen: Literal["diagnosis"]
     marks: dict[Id, Literal["yes", "no"]] = Field(default={}, max_length=MANY)
     condition: Id | None = None
     remedy: Id | None = None
 
 
-class ThreadingScreen(BaseModel):
+class ThreadingScreen(Worked):
     screen: Literal["threading"]
-    visit: Id
     ring: list[Id | None] = Field(default=[], max_length=MANY)
     """The charm in each place of the cord, or None for an empty one."""
     picked: Id | None = None
 
 
-class PlanScreen(BaseModel):
+class PlanScreen(Worked):
     """A releasing's charms taken off, or a bottle's layers put in, in order."""
 
     screen: Literal["unthreading", "bottle"]
-    visit: Id
     plan: list[Id] = Field(default=[], max_length=MANY)
 
 
-class ForgettingScreen(BaseModel):
+class ForgettingScreen(Worked):
     screen: Literal["forgetting"]
-    visit: Id
     light: Id | None = None
     wet: Id | None = None
     cut: Id | None = None
